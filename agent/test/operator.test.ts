@@ -110,3 +110,52 @@ test("a clean page run is recorded by element names; runs that needed the model 
   assert.equal(recordRun("x", assistant([{ ...click, state: "output-error" }, { type: "text", text: "好" }]), options), undefined, "failed");
   assert.equal(recordRun("x", assistant([{ type: "text", text: "先点" }, click]), options), undefined, "no closing reply yet");
 });
+
+// Registers a fake component the way core's useAgentControl does.
+function registerControl(element: HTMLElement, control: Record<string, unknown>) {
+  const key = Symbol.for("forge-ui.agent-controls");
+  const store = globalThis as { [key]?: Map<object, () => unknown> };
+  const registry = (store[key] ??= new Map());
+  const handle = {};
+  registry.set(handle, () => ({ element, control }));
+  return () => registry.delete(handle);
+}
+
+test("registered controls are one line with value and options, and set_fields sets them through their own API", async () => {
+  document.body.insertAdjacentHTML("beforeend", `
+    <p>可见性</p><div role="radiogroup" id="visibility"><button role="radio">私有</button><button role="radio">团队</button></div>
+    <div role="combobox" aria-label="李雷的角色" id="role">成员</div>
+    <button role="switch" aria-label="周报摘要" id="digest"></button>`);
+  let visibility = "private";
+  let role = "member";
+  let digest = false;
+  const unregister = [
+    registerControl(document.getElementById("visibility")!, { kind: "radio", get value() { return visibility; }, options: [{ value: "private", label: "私有" }, { value: "team", label: "团队" }], set: (next: string) => { visibility = next; } }),
+    registerControl(document.getElementById("role")!, { kind: "select", get value() { return role; }, options: [{ value: "member", label: "成员" }, { value: "admin", label: "管理员" }], set: (next: string) => { role = next; } }),
+    registerControl(document.getElementById("digest")!, { kind: "switch", get value() { return digest; }, set: (next: boolean) => { digest = next; } }),
+  ];
+  try {
+    const page = readPage();
+    assert.match(page, /单选组「可见性」 当前「私有」 可选：私有｜团队 可直接设值/);
+    assert.doesNotMatch(page, /单选「团队」/, "options inside a control are not listed on their own");
+    assert.match(page, /下拉框「李雷的角色」 当前「成员」 可选：成员｜管理员/);
+    assert.match(page, /开关「周报摘要」 已关闭/);
+
+    const tools = Object.fromEntries(pageTools({ mode: "direct" }).map(item => [item.name, item]));
+    const output = await tools.set_fields.execute({ fields: [
+      { id: idOf(page, "单选组「可见性」"), name: "可见性", value: "团队" },
+      { id: idOf(page, "李雷的角色"), name: "李雷的角色", value: "管理员" },
+      { id: idOf(page, "开关「周报摘要」"), name: "周报摘要", value: true },
+      { id: idOf(page, "输入框「姓名」"), name: "姓名", value: "Atlas" },
+      { id: idOf(page, "李雷的角色"), name: "李雷的角色", value: "不存在" },
+    ] });
+    assert.deepEqual([visibility, role, digest], ["team", "admin", true]);
+    assert.equal((document.getElementById("name") as HTMLInputElement).value, "Atlas");
+    assert.match(String(output), /✗「李雷的角色」：没有「不存在」这个选项/);
+
+    const fieldsOff = pageTools({ mode: "direct", fields: false }).map(item => item.name);
+    assert.ok(!fieldsOff.includes("set_fields"));
+  } finally {
+    unregister.forEach(remove => remove());
+  }
+});

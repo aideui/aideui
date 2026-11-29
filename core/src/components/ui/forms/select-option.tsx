@@ -5,6 +5,7 @@ import { useCallback, useId, useLayoutEffect, useRef, useState, type CSSProperti
 import type { MotionPreference } from "../../../lib/motion";
 import { useReducedMotion } from "../../../internal/motion";
 import { cn } from "../../../lib/utils";
+import { useAgentControl } from "../../../lib/agent-control";
 import { AltArrowDownLinear, CheckCircleLinear, CloseCircleLinear } from "../../../icons";
 import { formAccents, type FormAccentColor } from "./form-utils";
 import { FieldFrame } from "./field-utils";
@@ -144,6 +145,17 @@ export function SelectOption(props: SelectOptionProps) {
     ], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
     return () => animation?.cancel();
   }, [selectionKey, reduced, isMultiple]);
+
+  useAgentControl(triggerRef, {
+    kind: isMultiple ? "multiselect" : "select",
+    value: isMultiple ? selectedValues : selectedValues[0] ?? null,
+    options,
+    disabled: isDisabled,
+    set: (next) => {
+      if (isMultiple) (props.onChange as ((value: string[]) => void) | undefined)?.(Array.isArray(next) ? next : [String(next)]);
+      else (props.onChange as ((value: string) => void) | undefined)?.(String(next));
+    },
+  });
 
   function removeTag(v: string) {
     if (!isMultiple || isDisabled) return;

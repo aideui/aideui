@@ -6,7 +6,8 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { useAgentControl } from "../../../lib/agent-control";
 import type { MotionPreference } from "../../../lib/motion";
 import { cn } from "../../../lib/utils";
 import { CheckboxVisual } from "../checkbox";
@@ -68,11 +69,20 @@ export interface RadioGroupProps {
 
 /** One choice from a list. Arrow keys move and select; Tab leaves the group. */
 export function RadioGroup({ options, value, defaultValue, onChange, name, required, disabled, color = "blue", orientation = "vertical", ariaLabel, className }: RadioGroupProps) {
+  // Held here rather than in Base UI so the agent bridge can set it when the caller passes no value.
+  const [internal, setInternal] = useState<string | null>(defaultValue ?? null);
+  const current = value === undefined ? internal : value;
+  const change = (next: string) => {
+    if (value === undefined) setInternal(next);
+    onChange?.(next);
+  };
+  const rootRef = useRef<HTMLDivElement>(null);
+  useAgentControl(rootRef, { kind: "radio", value: current, options, disabled, set: (next) => change(String(next)) });
   return (
     <RadioGroupPrimitive
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={(next) => onChange?.(next as string)}
+      ref={rootRef}
+      value={current}
+      onValueChange={(next) => change(next as string)}
       name={name}
       required={required}
       disabled={disabled}
@@ -116,11 +126,19 @@ export function CheckboxGroup({ options, value, defaultValue, onChange, selectAl
   const box = (checked: boolean, indeterminate: boolean) => (
     <span aria-hidden className="relative size-5 shrink-0"><CheckboxVisual checked={checked} indeterminate={indeterminate} color={color} motion={motion} /></span>
   );
+  const [internal, setInternal] = useState<string[]>(defaultValue ?? []);
+  const current = value ?? internal;
+  const change = (next: string[]) => {
+    if (value === undefined) setInternal(next);
+    onChange?.(next);
+  };
+  const rootRef = useRef<HTMLDivElement>(null);
+  useAgentControl(rootRef, { kind: "checkboxes", value: current, options, disabled, set: (next) => change(Array.isArray(next) ? next : [String(next)]) });
   return (
     <CheckboxGroupPrimitive
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={(next) => onChange?.(next)}
+      ref={rootRef}
+      value={current}
+      onValueChange={(next) => change(next)}
       allValues={selectAllLabel ? allValues : undefined}
       disabled={disabled}
       aria-label={ariaLabel}

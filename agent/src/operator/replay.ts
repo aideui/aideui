@@ -53,11 +53,16 @@ export function recordRun(request: string, assistant: UIMessage, { replayable, a
     if (output && typeof output === "object" && output.denied) return undefined;
     if (name === "read_page") continue;
     const input = { ...(part.input as Record<string, unknown>) };
-    if (pageTargets.has(name) && typeof input.id === "string") {
-      const label = labelOf(input.id);
-      delete input.id;
-      if (label) Object.assign(input, { name: label.name }, label.group ? { group: label.group } : {});
-      else if (typeof input.name !== "string") return undefined;
+    if (pageTargets.has(name)) {
+      const named = Array.isArray(input.fields) ? (input.fields as Record<string, unknown>[]).map(field => ({ ...field })) : [input];
+      for (const target of named) {
+        if (typeof target.id !== "string") continue;
+        const label = labelOf(target.id);
+        delete target.id;
+        if (label) Object.assign(target, { name: label.name }, label.group ? { group: label.group } : {});
+        else if (typeof target.name !== "string") return undefined;
+      }
+      if (Array.isArray(input.fields)) input.fields = named;
     }
     steps.push({ tool: name, input });
   }

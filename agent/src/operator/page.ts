@@ -19,6 +19,58 @@ const ROLE_NAMES: Record<string, string> = {
 
 const MAX_ELEMENTS = 150;
 
+/** Mirrors AgentControl in @forge-ui-official/core; read through globalThis so any core version can register. */
+export type PageControl = {
+  kind: "select" | "multiselect" | "radio" | "checkboxes" | "switch";
+  value: string | string[] | boolean | null;
+  options?: { value: string; label: string; disabled?: boolean }[];
+  disabled?: boolean;
+  set: (value: string | string[] | boolean) => void;
+};
+
+const CONTROLS_KEY = Symbol.for("forge-ui.agent-controls");
+let controlsEnabled = true;
+
+/** Off: the agent sees only the DOM and operates it by clicking and typing. */
+export function setControlsEnabled(enabled: boolean) {
+  controlsEnabled = enabled;
+}
+
+function controlsOnPage() {
+  const found = new Map<Element, PageControl>();
+  if (!controlsEnabled) return found;
+  const registry = (globalThis as { [CONTROLS_KEY]?: Map<object, () => { element: HTMLElement; control: PageControl } | undefined> })[CONTROLS_KEY];
+  for (const read of registry?.values() ?? []) {
+    const entry = read();
+    if (entry?.element.isConnected) found.set(entry.element, entry.control);
+  }
+  return found;
+}
+
+// Controls as of the current readPage; actions read the registry afresh, since a control's value and
+// change handler are replaced on every render.
+let controls = new Map<Element, PageControl>();
+
+/** The component state behind an element the page registered with the agent bridge, as it is now. */
+export function controlOf(element: Element) {
+  return controlsOnPage().get(element);
+}
+
+const CONTROL_NAMES: Record<PageControl["kind"], string> = { select: "下拉框", multiselect: "多选下拉框", radio: "单选组", checkboxes: "复选组", switch: "开关" };
+
+function controlState(control: PageControl): string[] {
+  const labelOf = (value: string) => control.options?.find(option => option.value === value)?.label ?? value;
+  const state: string[] = [];
+  if (control.disabled) state.push("不可用");
+  if (control.kind === "switch") state.push(control.value === true ? "已开启" : "已关闭");
+  else if (Array.isArray(control.value)) state.push(control.value.length ? `已选「${control.value.map(labelOf).join("、")}」` : "未选");
+  else state.push(typeof control.value === "string" && control.value ? `当前「${labelOf(control.value)}」` : "未选");
+  const options = (control.options ?? []).filter(option => !option.disabled).map(option => clean(option.label, 20));
+  if (options.length) state.push(`可选：${options.slice(0, 30).join("｜")}${options.length > 30 ? "…" : ""}`);
+  state.push("可直接设值");
+  return state;
+}
+
 // Ids stay with their element across reads, so an id from an earlier read still means the same thing.
 let nextId = 1;
 const ids = new WeakMap<Element, string>();
@@ -69,6 +121,8 @@ function nameOf(element: Element): string {
     const text = labelledBy.split(/\s+/).map(id => document.getElementById(id)?.textContent ?? "").join(" ");
     if (clean(text)) return clean(text);
   }
+  // A group's text is its options; the caption above it is its name.
+  if (controls.has(element) && element.getAttribute("role") !== "switch") return groupOf(element, "") ?? "无名称";
   if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) {
     const label = element.labels?.[0]?.textContent;
     if (clean(label)) return clean(label);
@@ -151,7 +205,13 @@ function groupOf(element: Element, name: string) {
  */
 export function readPage() {
   for (const [id, element] of elements) if (!element.isConnected) elements.delete(id);
-  const found = [...document.querySelectorAll(`${INTERACTIVE}, ${LANDMARKS}`)].filter(element => !element.closest(HIDDEN_FROM_AGENT) && isShown(element));
+  controls = controlsOnPage();
+  const roots = [...controls.keys()];
+  // A registered control is one line; its option buttons and inner inputs are not listed separately.
+  const insideControl = (element: Element) => roots.some(root => root !== element && root.contains(element));
+  const found = [...new Set([...document.querySelectorAll(`${INTERACTIVE}, ${LANDMARKS}`), ...roots])]
+    .filter(element => !element.closest(HIDDEN_FROM_AGENT) && isShown(element) && !insideControl(element))
+    .sort((left, right) => (left.compareDocumentPosition(right) & 4 /* DOCUMENT_POSITION_FOLLOWING */ ? -1 : 1));
   const names = new Map(found.map(element => [element, element.matches(LANDMARKS) ? "" : nameOf(element)]));
   // A button inside a link with the same text is one control to the user; keep the outer one.
   const candidates = found.filter(element => {
@@ -166,10 +226,11 @@ export function readPage() {
   const kept = new Set(ranked.slice(0, MAX_ELEMENTS));
   const line = (element: Element) => {
     if (element.matches(LANDMARKS)) return `[${idOf(element)}] ${landmarkLine(element)}${visible.has(element) ? "" : " （视口外）"}`;
-    const role = roleOf(element);
     const name = names.get(element) || "无名称";
     const group = groupOf(element, name);
-    const parts = [`[${idOf(element)}]`, `${ROLE_NAMES[role] ?? role}「${name}」${group ? `（${group}）` : ""}`, ...stateOf(element)];
+    const control = controls.get(element);
+    const kind = control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? roleOf(element);
+    const parts = [`[${idOf(element)}]`, `${kind}「${name}」${group ? `（${group}）` : ""}`, ...(control ? controlState(control) : stateOf(element))];
     if (!visible.has(element)) parts.push("（视口外）");
     return parts.join(" ");
   };

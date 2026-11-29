@@ -9,7 +9,7 @@ import { splitBlocks, proseOf } from "./catalog/blocks";
 import { Command, PendingBlock, renderCatalog, sourcesFrom } from "./catalog/render";
 import { uiToolNames, type UiToolName } from "./catalog/schema";
 import { endRun, endRunSoon, holdRun, setStopHandler } from "./operator/overlay";
-import { findByName, readPage } from "./operator/page";
+import { findByName, readPage, setControlsEnabled } from "./operator/page";
 import { findPlaybook, forgetRun, loadRuns, recordRun, rememberRun, type Playbook } from "./operator/replay";
 import { cancelPageActions, pageTools, type OperateMode } from "./operator/tools";
 import type { AgentTool } from "./tool";
@@ -22,6 +22,8 @@ export type OperateOptions = {
   /** Client-side navigation, e.g. Next.js `router.push`. Defaults to a full page load. */
   navigate?: (path: string) => void;
   defaultMode?: OperateMode;
+  /** Let the agent set form fields directly (components registered through core's agent bridge). Default true. */
+  fields?: boolean;
 };
 
 export type ForgeAgentProps = {
@@ -57,7 +59,7 @@ const pageToolNames = new Set(pageTools({ mode: "direct" }).map(item => item.nam
 const MODE_LABELS: Record<OperateMode, string> = { show: "演示给我看", direct: "直接帮我做" };
 const MODES = (Object.keys(MODE_LABELS) as OperateMode[]).map(id => ({ id, label: MODE_LABELS[id] }));
 // Page tools whose input points at an element; a replay finds it again by name.
-const PAGE_TARGETS = new Set(["click", "type_text", "select_option", "scroll_to"]);
+const PAGE_TARGETS = new Set(["click", "type_text", "select_option", "scroll_to", "set_fields"]);
 
 type MessagePart = UIMessage["parts"][number];
 
@@ -126,7 +128,9 @@ export function ForgeAgent({ endpoint, title = "AI 助手", greeting = "有什�
   // Set by 停止 so a cancelled page action does not send its error back and start another round.
   const stoppedRef = useRef(false);
   const haltRef = useRef(() => undefined as void);
-  const tools = operateOptions ? [...pageTools({ mode, navigate: operateOptions.navigate }), ...appTools] : appTools;
+  const fields = operateOptions?.fields ?? true;
+  setControlsEnabled(fields);
+  const tools = operateOptions ? [...pageTools({ mode, navigate: operateOptions.navigate, fields }), ...appTools] : appTools;
   // Latest tools and context for callbacks that run after render (sending, tool calls).
   const toolsRef = useRef(tools);
   const contextRef = useRef(context);
@@ -232,12 +236,14 @@ export function ForgeAgent({ endpoint, title = "AI 助手", greeting = "有什�
       for (const step of playbook.steps) {
         const item = toolsRef.current.find(entry => entry.name === step.tool);
         if (!item) throw new Error(`没有 ${step.tool} 这个工具`);
+        const locate = (target: Record<string, unknown>) => {
+          if (typeof target.name !== "string") return target;
+          const id = findByName(target.name, typeof target.group === "string" ? target.group : undefined);
+          if (!id) throw new Error(`页面上找不到唯一的「${target.name}」`);
+          return { ...target, id };
+        };
         let input = step.input;
-        if (PAGE_TARGETS.has(step.tool) && typeof input.name === "string") {
-          const id = findByName(input.name, typeof input.group === "string" ? input.group : undefined);
-          if (!id) throw new Error(`页面上找不到唯一的「${input.name}」`);
-          input = { ...input, id };
-        }
+        if (PAGE_TARGETS.has(step.tool)) input = Array.isArray(input.fields) ? { ...input, fields: (input.fields as Record<string, unknown>[]).map(locate) } : locate(input);
         const parsed = item.input.safeParse(input);
         if (!parsed.success || item.needsApproval || (item.needsApprovalFor && safely(() => item.needsApprovalFor!(parsed.data), true))) throw new Error("这一步要由模型判断");
         parts.push({ type: `tool-${step.tool}`, toolCallId: generateId(), state: "input-available", input: parsed.data } as MessagePart);
