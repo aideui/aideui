@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { HomeAgentDemo } from "./home-agent-demo";
 
 const templateLoading = () => <p className="home-template-loading" role="status">正在加载模板…</p>;
 const OverviewExample = dynamic(() => import("../templates/(dashboards)/dashboards/ecommerce-1/page"), { loading: templateLoading });
@@ -155,6 +156,7 @@ function AiComposerSample() {
 }
 
 const examples = [
+  { label: "AI 操作", href: "/agent" },
   { label: "组件", href: "/components" },
   { label: "数据概览", href: "/templates/dashboards/ecommerce-1" },
   { label: "财务", href: "/templates/dashboards/finance-1" },
@@ -164,16 +166,16 @@ const examples = [
 
 export function HomeHero({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(0);
-  const Example = [OverviewExample, FinanceExample, AgentExample, BoardExample][active - 1];
+  const Example = [OverviewExample, FinanceExample, AgentExample, BoardExample][active - 2];
   return <>
     <div className="home-hero-copy">{children}</div>
     <section className="home-showcase" aria-label="Forge 组件与模板示例">
       <div className="home-showcase-heading">
         <TabBar ariaLabel="展示示例" color="black" appearance="dock" tabs={examples.map((example, index) => ({ label: example.label, active: active === index, id: `home-example-${index}`, controls: "home-example-panel" }))} onChange={setActive} />
-        <a href={examples[active].href}>{active === 0 ? "浏览全部组件" : "打开完整模板"} <span aria-hidden="true">↗</span></a>
+        <a href={examples[active].href}>{["了解 Forge Agent", "浏览全部组件"][active] ?? "打开完整模板"} <span aria-hidden="true">↗</span></a>
       </div>
       <div className="home-hero-stage" id="home-example-panel" role="tabpanel" aria-labelledby={`home-example-${active}`}>
-        {active === 0 ? <Wall /> : <div className="home-template-preview" key={active}><Example /></div>}
+        {active === 0 ? <HomeAgentDemo /> : active === 1 ? <Wall /> : <div className="home-template-preview" key={active}><Example /></div>}
       </div>
     </section>
   </>;
