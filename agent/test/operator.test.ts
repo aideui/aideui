@@ -325,7 +325,7 @@ test("set_fields refuses unclear values instead of guessing, and reads back what
       field("「交付日」", "交付日", ""),
       field("「成员」", "成员", ["李雷"]),
       field("「标签」", "标签", ["甲", "乙"]),
-      field("「树」", "树", ["研发 / 前端", "研发 / 后端"]),
+      field("「树」", "树", ["研发/前端", "研发／后端"]),
       field("「临时」", "临时", "乙"),
     ] })).catch((error: Error) => error.message));
     assert.match(output, /✗「部门」：「工程」对应多个选项：总部 \/ 工程、分部 \/ 工程，请写完整/);
