@@ -3,6 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRightLinear } from "@forge-ui-official/core/icons";
 import { asset } from "@/lib/asset";
+import { HomeAgentCompare } from "./home-agent-compare";
+import { HomeAgentKit } from "./home-agent-kit";
+import { AGENT_ENTRIES } from "../agent/_kit/_agent-meta";
 import { HomeCopyPrompt } from "./home-copy-prompt";
 import { HomePageTabs, HomeToolTabs } from "./home-section-tabs";
 import { changelogHref } from "../docs/_changelog";
@@ -30,20 +33,6 @@ function MoreLink({ href, children, external }: { href: string; children: ReactN
     : <Link href={href} className="home-more-link">{content}</Link>;
 }
 
-const stats = [
-  { value: "3 次", before: "原来 16 次", label: "工具调用" },
-  { value: "12k", before: "原来 31k", label: "输入 token" },
-  { value: "5/5", before: "原来 4/5", label: "表单一次改对" },
-  { value: "5/5", before: "原来 0/3", label: "表格按内容勾选" },
-];
-
-const pageLines = [
-  ["e12", "数字输入「预算」", "当前 5000，范围 0～1000000"],
-  ["e13", "滑块「优先级」", "当前 30，范围 0～100，步长 10"],
-  ["e14", "下拉框「城市」", "当前「深圳」，可选：北京｜上海｜广州｜深圳"],
-  ["e15", "日期「交付日期」", "未填，格式 YYYY-MM-DD"],
-];
-
 const footerColumns = [
   { title: "产品", links: [{ label: "组件", href: "/components" }, { label: "页面组件", href: "/blocks" }, { label: "模板", href: "/templates" }, { label: "Forge Starter", href: "https://github.com/forge-ui/forge-starter" }] },
   { title: "文档", links: [{ label: "快速开始", href: "/docs/quick-start" }, { label: "使用指南", href: "/guides" }, { label: "文章", href: "/articles" }, { label: "详细安装", href: "/docs/installation" }, { label: "故障排查", href: "/docs/troubleshoot" }, { label: "更新日志", href: "/docs/changelog" }] },
@@ -55,62 +44,30 @@ export function HomeSections() {
   return (
     <>
       <section className="home-section">
-        <SectionHeading eyebrow="Forge Agent" title="组件自己告诉助手怎么改，" muted="一句话改完一整页。">
-          页面里的助手直接读组件的状态，用组件自己的 onChange 设值，每一项都读回核对。表单、表格、日期、级联、树选择都已接入。
+        <SectionHeading eyebrow="Forge Agent" title="接上 Forge Agent，" muted="改页面又快又准。">
+          组件把状态交给助手，少走弯路，改完自己核对。
         </SectionHeading>
-        <div className="home-stats">
-          {stats.map((stat) => (
-            <div key={stat.label} className="home-stat-item">
-              <p className="home-stat-label">{stat.label}</p>
-              <p className="home-stat-value">{stat.value}</p>
-              <p className="home-stat-before">{stat.before}</p>
-            </div>
-          ))}
-          <p className="home-stats-note">同一模型（qwen3.8-flash）、同一任务，接入组件直连前后对比，5 次取中位数。</p>
+        <HomeAgentCompare />
+        <div className="home-link-row">
+          <code className="home-install">npm i @forge-ui-official/agent</code>
+          <MoreLink href="/agent">了解 Forge Agent</MoreLink>
         </div>
-        <div className="home-agent-grid">
-          <div className="home-agent-card home-agent-card-wide">
-            <pre className="home-code">
-              <span className="home-code-muted">read_page()</span>
-              {pageLines.map(([id, name, state]) => (
-                <span key={id}><b>{id}</b> {name}：{state}</span>
-              ))}
-            </pre>
-            <p><strong>读的是组件。</strong>每个控件报出名字、当前值、范围和格式，助手照着填，日期、数字、选项都对得上。</p>
-          </div>
-          <div className="home-agent-card">
-            <div className="home-agent-ask">
-              <p>要点「提交审批」吗？</p>
-              <span>改好的 6 项会提交给财务。</span>
-              <div><b>提交</b><i>先不提交</i></div>
-            </div>
-            <p><strong>提交前先问你。</strong>提交、删除、付款这类按钮，助手停下来等你点头。</p>
-          </div>
-          <div className="home-agent-card">
-            <pre className="home-code">
-              <span className="home-code-muted">set_fields(6 项)</span>
-              <span>✓ 预算 已设为 12000</span>
-              <span>✓ 交付日期 已设为 2026-12-15</span>
-              <span>✓ 标签 已设为 复投、重点</span>
-              <span className="home-code-warn">✗ 截止时间 14:05 不在可选时间上</span>
-            </pre>
-            <p><strong>一次改好，逐项核对。</strong>设完立刻读回，不对的写清楚原因。</p>
-          </div>
-          <div className="home-agent-card home-agent-card-wide">
-            <pre className="home-code">
-              <span><b>$</b> npm i @forge-ui-official/agent</span>
-              <span className="home-code-muted">{"// app/layout.tsx"}</span>
-              <span>{"<ForgeAgent endpoint=\"/api/agent\" operate />"}</span>
-            </pre>
-            <p><strong>两行接入。</strong>Forge 组件开箱就能被操作，自己写的组件用 useAgentControl 一样接进来。</p>
-          </div>
+      </section>
+
+      <section className="home-section">
+        <SectionHeading eyebrow="智能体组件" title="AI 功能的界面，" muted="已经替你做好。">
+          对话、思考、工具调用、确认，{AGENT_ENTRIES.length} 个组件开箱即用。
+        </SectionHeading>
+        <HomeAgentKit />
+        <div className="home-link-row">
+          <MoreLink href="/agent">浏览全部智能体组件</MoreLink>
+          <MoreLink href="/agent/scenarios">看完整场景</MoreLink>
         </div>
-        <MoreLink href="/agent">了解 Forge Agent</MoreLink>
       </section>
 
       <section className="home-section">
         <SectionHeading eyebrow="组件与整页" title="从一个组件，" muted="到一整套后台。">
-          60 多个组件、70 个页面组件、8 套多页模板，共用一套 token。每个页面组件都是完整源码，一行 shadcn 命令装进项目。
+          60 多个组件、70 个整页、8 套模板，一套规范。
         </SectionHeading>
         <HomePageTabs />
         <div className="home-link-row">
@@ -121,8 +78,8 @@ export function HomeSections() {
       </section>
 
       <section className="home-section home-section-last">
-        <SectionHeading eyebrow="给编码助手" title="让编码助手，" muted="照着 Forge 的规范写页面。">
-          装好之后，Claude Code、Codex、Cursor 写页面前会先查 Forge 里有什么，再按规范组合。
+        <SectionHeading eyebrow="给编码助手" title="让编码助手，" muted="照着规范写页面。">
+          Claude Code、Codex、Cursor 装好就会用。
           <HomeCopyPrompt />
         </SectionHeading>
         <HomeToolTabs />

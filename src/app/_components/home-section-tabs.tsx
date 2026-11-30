@@ -1,43 +1,43 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import { asset } from "@/lib/asset";
+
+const loading = () => <p className="home-template-loading" role="status">正在加载模板…</p>;
 
 const pages = [
-  { name: "agent-run", title: "任务会话" },
-  { name: "ai-workspace-overview", title: "智能体工作台" },
-  { name: "workflow-builder", title: "工作流编排" },
-  { name: "kanban-board", title: "项目看板" },
-  { name: "transactions-table", title: "交易流水" },
-  { name: "order-form", title: "分步表单" },
+  { name: "analytics", title: "数据分析", Template: dynamic(() => import("../templates/(dashboards)/dashboards/analytics/page"), { loading }) },
+  { name: "project-2", title: "项目管理", Template: dynamic(() => import("../templates/(dashboards)/dashboards/project-2/page"), { loading }) },
+  { name: "finance-1", title: "财务概览", Template: dynamic(() => import("../templates/(dashboards)/dashboards/finance-1/page"), { loading }) },
+  { name: "ecommerce-3", title: "订单工作台", Template: dynamic(() => import("../templates/(dashboards)/dashboards/ecommerce-3/page"), { loading }) },
+  { name: "crm", title: "客户分析", Template: dynamic(() => import("../templates/(dashboards)/dashboards/crm/page"), { loading }) },
 ];
 
 export function HomePageTabs() {
   const [active, setActive] = useState(0);
-  const page = pages[active];
+  const { Template } = pages[active];
   return (
     <div className="home-pages">
-      <div className="home-segment" role="tablist" aria-label="页面示例">
+      <div className="home-segment" role="tablist" aria-label="模板示例">
         {pages.map((item, index) => (
           <button key={item.name} type="button" role="tab" aria-selected={index === active} aria-controls="home-pages-panel" onClick={() => setActive(index)}>
             {item.title}
           </button>
         ))}
       </div>
-      <Link href={`/blocks/${page.name}`} id="home-pages-panel" role="tabpanel" className="home-pages-frame">
-        <img src={asset(`/images/home/block-${page.name}.webp`)} alt={`${page.title}页面`} loading="lazy" />
-      </Link>
+      <div id="home-pages-panel" role="tabpanel" className="home-pages-frame">
+        <div className="home-pages-live"><Template /></div>
+      </div>
     </div>
   );
 }
 
 const tools = [
-  { title: "Skill", body: "组件清单、页面规范和审计清单，编码助手按需读取。", command: "curl -fsSL https://www.forgeui.org/install-skill.sh | bash", href: "/docs/ui-for-agents" },
-  { title: "MCP", body: "查组件参数、页面组件源码和模板。", command: "claude mcp add --transport http forge https://www.forgeui.org/api/mcp", href: "/docs/mcp" },
-  { title: "AGENTS.md", body: "放在项目根目录的使用规则，不装插件也能用。", command: "curl -fsSL https://www.forgeui.org/agents-md > AGENTS.md", href: "/docs/agents-md" },
-  { title: "DESIGN.md", body: "一页纸的视觉规则：颜色、字色层级、圆角和状态。", command: "curl -fsSL https://www.forgeui.org/DESIGN.md > DESIGN.md", href: "/docs/design-md" },
+  { title: "Skill", body: "组件清单和页面规范。", command: "curl -fsSL https://www.forgeui.org/install-skill.sh | bash", href: "/docs/ui-for-agents" },
+  { title: "MCP", body: "查组件参数和整页源码。", command: "claude mcp add --transport http forge https://www.forgeui.org/api/mcp", href: "/docs/mcp" },
+  { title: "AGENTS.md", body: "放项目根目录，不装插件也能用。", command: "curl -fsSL https://www.forgeui.org/agents-md > AGENTS.md", href: "/docs/agents-md" },
+  { title: "DESIGN.md", body: "一页纸的视觉规则。", command: "curl -fsSL https://www.forgeui.org/DESIGN.md > DESIGN.md", href: "/docs/design-md" },
 ];
 
 export function HomeToolTabs() {

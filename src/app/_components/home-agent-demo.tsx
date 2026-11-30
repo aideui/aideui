@@ -1,30 +1,72 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Button, Datepicker, NumberField, SelectOption, Slider, TagInput, Toggle } from "@forge-ui-official/core";
-import { CheckCircleLinear, StarsLinear } from "@forge-ui-official/core/icons";
+import {
+  AgentMessage,
+  AgentParts,
+  ChatInputBar,
+  Conversation,
+  IconButton,
+  LineChartStatCard,
+  ProgressStatCard,
+  ProgressBar,
+  SmoothLineChart,
+  StatusBadge,
+  WheelChartStatCard,
+} from "@forge-ui-official/core";
+import type { AgentMessagePart, AgentToolPart } from "@forge-ui-official/core";
+import { ArrowRightDownLinear, ArrowRightUpLinear, FolderBoldDuotone, PenNewSquareLinear, PlusLinear, StarsLinear, UserBoldDuotone, UsersGroupTwoRoundedBoldDuotone } from "@forge-ui-official/core/icons";
+import { KpiMetrics } from "@/blocks/kpi-metrics/kpi-metrics";
+import { RankingList } from "@/blocks/ranking-list/ranking-list";
+import { TrendChart } from "@/blocks/trend-chart/trend-chart";
 
-const PROMPT = "预算填 1.2 万，优先级调到 70，城市选广州，12 月 15 日交付，标签加上重点，打开通知，然后保存。";
-
-type Values = { budget: number | null; priority: number; city: string; due?: Date; tags: string[]; notify: boolean };
-
-const START: Values = { budget: 5000, priority: 30, city: "sz", due: undefined, tags: ["复投"], notify: false };
-
-const STEPS: { key: keyof Values; label: string; apply: (values: Values) => Values }[] = [
-  { key: "budget", label: "预算 12000", apply: values => ({ ...values, budget: 12000 }) },
-  { key: "priority", label: "优先级 70", apply: values => ({ ...values, priority: 70 }) },
-  { key: "city", label: "城市 广州", apply: values => ({ ...values, city: "gz" }) },
-  { key: "due", label: "交付日期 2026-12-15", apply: values => ({ ...values, due: new Date(2026, 11, 15) }) },
-  { key: "tags", label: "标签 复投、重点", apply: values => ({ ...values, tags: ["复投", "重点"] }) },
-  { key: "notify", label: "通知 已开启", apply: values => ({ ...values, notify: true }) },
+const MONTHS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+const METRICS = ["全部", "收入", "支出", "利润"];
+const RANGES = ["近 6 个月", "近 12 个月"];
+const SERIES = [
+  { label: "收入", up: true, color: "var(--fg-blue-500)", data: [420, 500, 610, 560, 720, 650, 700, 760, 820, 730, 680, 760] },
+  { label: "支出", up: false, color: "var(--fg-red-500)", data: [500, 540, 590, 600, 560, 640, 600, 610, 650, 600, 560, 550] },
+  { label: "利润", up: true, color: "var(--fg-green-500)", data: [180, 230, 310, 270, 380, 320, 360, 420, 470, 400, 380, 450] },
 ];
 
-// Timeline in ticks of 450ms: type the prompt, read the page, set each field, then ask before saving.
-const TYPED = 8;
-const READ = TYPED + 2;
-const FIRST_FIELD = READ + 2;
-const ASK = FIRST_FIELD + STEPS.length * 2 + 1;
-const END = ASK + 12;
+type Project = { id: string; name: string; owner: string; label: string; color: "purple" | "cyan" | "green" | "yellow"; progress: number; date: string };
+
+const PROJECTS: Project[] = [
+  { id: "web", name: "官网改版", owner: "林晓 · 设计组", label: "进行中", color: "purple", progress: 82, date: "12月6日" },
+  { id: "app", name: "移动端 2.0", owner: "周航 · 客户端", label: "进行中", color: "cyan", progress: 64, date: "12月20日" },
+  { id: "ads", name: "双十二投放", owner: "陈默 · 市场部", label: "已暂停", color: "yellow", progress: 30, date: "12月12日" },
+];
+
+type Board = { metric: number; range: number; shipped: boolean; archived: boolean };
+type Step = { tool: string; target?: string; focus?: string; apply?: (board: Board) => Board };
+
+const PROMPT = "单独看利润，时间改成近 6 个月；官网改版已经上线了，进度改成 100%；双十二投放归档。";
+
+const STEPS: Step[] = [
+  { tool: "read_page" },
+  { tool: "click", target: "利润", focus: "chart", apply: board => ({ ...board, metric: 3 }) },
+  { tool: "click", target: "近 6 个月", focus: "chart", apply: board => ({ ...board, range: 0 }) },
+  { tool: "set_fields", target: "官网改版 · 进度 100%", focus: "web", apply: board => ({ ...board, shipped: true }) },
+];
+
+// Ticks of 400ms: type the prompt, send it, run each step, then wait for approval before archiving.
+const TYPING = 14;
+const SENT = TYPING + 2;
+const STEP_TICKS = 4;
+const ASK = SENT + STEPS.length * STEP_TICKS;
+const END = ASK + 18;
+
+const ARCHIVE: Step = { tool: "click", target: "归档 · 双十二投放", apply: board => ({ ...board, archived: true }) };
+const DONE_REPLY = "已切到利润、近 6 个月，官网改版标为已完成，双十二投放已归档。";
+const MODES = [{ id: "show", label: "演示给我看" }, { id: "direct", label: "直接帮我做" }];
+
+const toolPart = (step: Step, index: number, state: AgentToolPart["state"], reason?: string): AgentToolPart => ({
+  type: `tool-${step.tool}`,
+  toolCallId: `call-${index}`,
+  state,
+  input: step.target ? { name: step.target } : undefined,
+  ...(reason ? { approval: { id: `call-${index}`, requestReason: reason } } : {}),
+});
 
 const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const prefersReducedMotion = () => window.matchMedia(MOTION_QUERY).matches;
@@ -34,80 +76,193 @@ function subscribeMotion(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-function useTick(playing: boolean) {
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setTick(current => (current >= END ? 0 : current + 1)), 450);
-    return () => window.clearInterval(timer);
-  }, [playing]);
-  return [tick, setTick] as const;
+function Segment({ items, active, label }: { items: string[]; active: number; label: string }) {
+  return (
+    <div className="inline-flex shrink-0 items-center gap-1 rounded-full bg-fg-grey-100 p-1 text-xs" role="group" aria-label={label}>
+      {items.map((item, index) => (
+        <span key={item} aria-current={index === active} className={index === active ? "rounded-full bg-background px-3 py-1.5 text-fg-black shadow-sm" : "px-3 py-1.5 text-fg-grey-500"}>{item}</span>
+      ))}
+    </div>
+  );
+}
+
+const money = (value: number) => `¥${(value * 10).toLocaleString("en-US")}`;
+
+function Dashboard({ board, focus }: { board: Board; focus?: string }) {
+  const months = board.range === 0 ? 6 : 12;
+  const labels = MONTHS.slice(-months);
+  const visible = board.metric === 0 ? SERIES : [SERIES[board.metric - 1]];
+  const active = months - 2;
+  const projects = PROJECTS.filter(project => !(board.archived && project.id === "ads")).map(project => (
+    project.id === "web" && board.shipped ? { ...project, label: "已完成", color: "green" as const, progress: 100 } : project
+  ));
+  const running = projects.filter(project => project.progress < 100).length;
+  const focused = (id: string) => (focus === id ? "home-demo-focus" : undefined);
+
+  return (
+    <div className="home-demo-dashboard">
+      <div className="home-demo-dashboard-head">
+        <div>
+          <h3>项目概览</h3>
+          <p>12 月 · 产品部</p>
+        </div>
+        <Segment items={RANGES} active={board.range} label="时间范围" />
+      </div>
+
+      <KpiMetrics className="grid grid-cols-3 items-stretch gap-4 [&>*]:!w-full">
+        <ProgressStatCard density="compact" size="wide" theme="purple" title="进行中项目" subtitle="本周 +2" value={String(45 + running)} trend="10%" trendDirection="up" progressValue={62} progressColor="red" icon={<FolderBoldDuotone size={20} />} />
+        <LineChartStatCard density="compact" size="wide" title="活跃客户" subtitle="今日 +12" value="1,456" trend="8%" trendDirection="up" chartColor="green" icon={<UserBoldDuotone size={20} />} />
+        <WheelChartStatCard density="compact" size="wide" title="团队投入" subtitle="本周 +5" value="324" trend="5%" trendDirection="up" wheelColor="red" wheelPercent={80} icon={<UsersGroupTwoRoundedBoldDuotone size={20} />} />
+      </KpiMetrics>
+
+      <div className="home-demo-dashboard-row">
+        <TrendChart className={focused("chart")}>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-medium text-fg-black">收支趋势</h3>
+              <p className="text-sm text-fg-grey-500">{RANGES[board.range]}</p>
+            </div>
+            <Segment items={METRICS} active={board.metric} label="指标" />
+          </div>
+          <div className="flex items-center gap-6">
+            {visible.map(series => (
+              <div key={series.label}>
+                <div className="flex items-center gap-2">
+                  <div className="flex size-9 items-center justify-center rounded-full text-white" style={{ backgroundColor: series.color }}>
+                    {series.up ? <ArrowRightUpLinear size={16} /> : <ArrowRightDownLinear size={16} />}
+                  </div>
+                  <div>
+                    <div className="text-xs text-fg-grey-500">{series.label}</div>
+                    <div className="text-base font-semibold text-fg-black tabular-nums">{money(series.data.slice(-months).reduce((total, value) => total + value, 0))}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <SmoothLineChart
+            key={`${board.metric}-${board.range}`}
+            series={visible.map(series => ({ data: series.data.slice(-months), color: series.color, label: series.label }))}
+            accent="purple"
+            activeIndex={active}
+            showTooltip
+            tooltipItems={visible.map(series => ({ label: series.label, value: money(series.data.slice(-months)[active]), trend: series.up ? "up" : "down", color: series.color }))}
+            showYAxis
+            yAxisLabels={["¥10k", "¥8k", "¥6k", "¥4k", "¥2k", "0"]}
+            yDomain={[0, 1000]}
+            xAxisLabels={labels}
+            height="h-60"
+          />
+        </TrendChart>
+
+        <RankingList
+          density="compact"
+          title="近期项目"
+          subtitle={`${projects.length} 个项目`}
+          items={
+            <div className="home-demo-projects">
+              {projects.map(project => (
+                <div key={project.id} className={focused(project.id)}>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-medium text-fg-black">{project.name}</div>
+                      <div className="truncate text-xs text-fg-grey-500">{project.owner} · 截止 {project.date}</div>
+                    </div>
+                    <StatusBadge label={project.label} color={project.color} />
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <ProgressBar value={project.progress} color={project.color} className="flex-1" />
+                    <span className="w-10 text-right text-xs tabular-nums text-fg-grey-700">{project.progress}%</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          }
+        />
+      </div>
+    </div>
+  );
 }
 
 export function HomeAgentDemo() {
   const reduced = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => false);
-  const [hovered, setHovered] = useState(false);
-  const [rawTick] = useTick(!reduced && !hovered);
-  const tick = reduced ? END : rawTick;
+  const [paused, setPaused] = useState(false);
+  const [approval, setApproval] = useState<"waiting" | "approved" | "denied">("waiting");
+  const [rawTick, setTick] = useState(0);
+  const [mode, setMode] = useState("show");
+  useEffect(() => {
+    if (reduced || paused) return;
+    const timer = window.setInterval(() => setTick(current => {
+      if (current < END) return current + 1;
+      setApproval("waiting");
+      return 0;
+    }), 400);
+    return () => window.clearInterval(timer);
+  }, [reduced, paused]);
+  const tick = reduced ? ASK : rawTick;
 
-  const done = Math.max(0, Math.min(STEPS.length, Math.floor((tick - FIRST_FIELD) / 2) + 1));
-  const values = STEPS.slice(0, done).reduce((current, step) => step.apply(current), START);
-  const active = tick >= FIRST_FIELD && done <= STEPS.length && tick < ASK ? STEPS[done - 1]?.key : undefined;
-  const typed = PROMPT.slice(0, Math.ceil((PROMPT.length * Math.min(tick, TYPED)) / TYPED));
-  const field = (key: keyof Values) => `home-demo-field${active === key ? " is-active" : ""}`;
+  const started = Math.min(STEPS.length, Math.floor((tick - SENT) / STEP_TICKS) + 1);
+  const finished = Math.max(0, Math.min(STEPS.length, Math.floor((tick - SENT - 2) / STEP_TICKS) + 1));
+  const board = STEPS.slice(0, finished).reduce<Board>((current, step) => step.apply?.(current) ?? current, { metric: 0, range: 1, shipped: false, archived: approval === "approved" });
+  const focus = tick >= ASK ? (approval === "waiting" ? "ads" : undefined) : STEPS[finished - 1]?.focus;
+  const typed = tick < SENT ? PROMPT.slice(0, Math.ceil((PROMPT.length * Math.min(tick, TYPING)) / TYPING)) : "";
+
+  const scriptedParts: AgentMessagePart[] = STEPS.slice(0, Math.max(0, started)).map((step, index) => toolPart(step, index, index < finished ? "output-available" : "input-available"));
+  if (tick >= ASK) {
+    if (approval === "waiting") scriptedParts.push(toolPart(ARCHIVE, STEPS.length, "approval-requested", "归档后项目会从概览移走，需要你确认。"));
+    else scriptedParts.push(toolPart(ARCHIVE, STEPS.length, approval === "approved" ? "output-available" : "output-denied"));
+    if (approval !== "waiting") scriptedParts.push({ type: "text", text: approval === "approved" ? DONE_REPLY : "好的，双十二投放先保留，其余三项已改好。" });
+  }
+
+  const restart = () => { setApproval("waiting"); setTick(0); };
 
   return (
-    <div className="home-demo" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-      <div className="home-demo-page" aria-label="项目设置示例">
-        <div className="home-demo-page-head">
-          <div>
-            <p className="home-demo-crumb">项目 / 华东增长计划</p>
-            <h3>项目设置</h3>
-          </div>
-          <Button color="blue" size="sm">保存设置</Button>
-        </div>
-        <div className="home-demo-grid">
-          <div className={field("budget")}><NumberField label="预算" min={0} max={1000000} value={values.budget} suffix="元" /></div>
-          <div className={field("city")}>
-            <SelectOption width="100%" label="城市" value={values.city} options={[{ value: "bj", label: "北京" }, { value: "sh", label: "上海" }, { value: "gz", label: "广州" }, { value: "sz", label: "深圳" }]} color="blue" />
-          </div>
-          <div className={field("priority")}><Slider label="优先级" min={0} max={100} step={10} value={values.priority} color="blue" /></div>
-          <div className={field("due")}><Datepicker className="w-full" label="交付日期" value={values.due} placeholder="选择日期" color="blue" /></div>
-          <div className={field("tags")}><TagInput label="标签" value={values.tags} color="blue" /></div>
-          <div className={`${field("notify")} home-demo-switch`}>
-            <span>接收进度通知</span>
-            <Toggle color="blue" checked={values.notify} ariaLabel="接收进度通知" />
-          </div>
-        </div>
+    <div className="home-demo" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="home-demo-board" aria-label="项目概览示例">
+        <Dashboard board={board} focus={focus} />
       </div>
 
-      <aside className="home-demo-agent" aria-label="Forge Agent 操作过程">
-        <div className="home-demo-agent-head">
-          <StarsLinear size={16} color="currentColor" aria-hidden="true" />
-          Forge Agent
+      <aside className="home-demo-agent" aria-label="Forge Agent">
+        <header className="flex h-12 shrink-0 items-center justify-between border-b border-fg-grey-200 pl-4 pr-2">
+          <span className="flex items-center gap-1.5 text-sm font-medium tracking-fg text-fg-black"><StarsLinear size={16} color="var(--accent)" />Forge Agent</span>
+          <div className="flex items-center">
+            <IconButton variant="ghost" shape="square" size="sm" aria-label="新对话" title="新对话" onClick={restart}><PenNewSquareLinear size={16} /></IconButton>
+            <IconButton variant="ghost" shape="square" size="sm" aria-label="关闭" title="关闭" tabIndex={-1}><PlusLinear size={18} className="rotate-45" /></IconButton>
+          </div>
+        </header>
+        <div className="flex min-h-0 flex-1 flex-col">
+          <Conversation followKey={`${started}-${approval}`}>
+            {tick >= SENT && (
+              <>
+                <AgentMessage role="user">{PROMPT}</AgentMessage>
+                <div data-role="assistant" className="flex min-w-0 flex-col gap-1.5">
+                  <AgentParts
+                    size="sm"
+                    parts={scriptedParts}
+                    status={tick < ASK ? "streaming" : "ready"}
+                    onToolApproval={response => setApproval(response.approved ? "approved" : "denied")}
+                  />
+                </div>
+              </>
+            )}
+          </Conversation>
         </div>
-        <div className="home-demo-thread">
-          {tick > 0 && <p className="home-demo-user">{typed}</p>}
-          {tick >= READ && <p className="home-demo-tool"><CheckCircleLinear size={14} color="currentColor" aria-hidden="true" />读取页面：6 个控件</p>}
-          {tick >= FIRST_FIELD && (
-            <div className="home-demo-steps">
-              <p className="home-demo-tool"><CheckCircleLinear size={14} color="currentColor" aria-hidden="true" />一次设置 6 项，逐项读回</p>
-              <ul>
-                {STEPS.map((step, index) => (
-                  <li key={step.key} data-state={index < done ? "done" : "wait"}>{index < done ? "✓" : "·"} {step.label}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {tick >= ASK && (
-            <div className="home-demo-ask">
-              <p>6 项都改好了。要点「保存设置」吗？</p>
-              <div>
-                <Button color="blue" size="sm">保存</Button>
-                <Button color="black" variant="tertiary" size="sm">先不保存</Button>
-              </div>
-            </div>
-          )}
+        <div className="shrink-0 px-3 pb-3">
+          <ChatInputBar
+            multiline
+            sendOnEnter
+            density="compact"
+            showAttachment={false}
+            locale="zh"
+            placeholder="问问题，或让我帮你操作页面…"
+            value={typed}
+            onChange={() => undefined}
+            onSend={() => setTick(SENT)}
+            hasMessages={tick >= SENT}
+            permissions={MODES}
+            permission={mode}
+            onPermissionChange={setMode}
+            permissionMenuLabel="操作页面的方式"
+          />
         </div>
       </aside>
     </div>

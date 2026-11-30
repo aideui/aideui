@@ -78,7 +78,7 @@ function LivePreview({ entry }: { entry: AgentEntryMeta }) {
   );
 }
 
-function EntryCard({ entry }: { entry: AgentEntryMeta }) {
+export function EntryCard({ entry }: { entry: AgentEntryMeta }) {
   const name = entry.title.split(" · ")[0];
   const purpose = AGENT_PURPOSE[entry.slug];
   return (
