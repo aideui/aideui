@@ -1,8 +1,9 @@
 "use client";
 
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type Key, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type Key, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { AltArrowDownLinear, AltArrowRightLinear, ListCheckLinear } from "../icons";
 import { cn } from "../lib/utils";
+import { useAgentControl } from "../lib/agent-control";
 import { Checkbox } from "../components/ui/checkbox";
 import { DropdownMenu } from "../components/ui/dropdown-menu";
 import { ToolbarSelectDropdown } from "../components/ui/toolbar";
@@ -47,7 +48,10 @@ export type TableGridProps<T> = Pick<
   | "onExpandedRowKeysChange"
   | "hiddenColumnKeys"
   | "virtualized"
->;
+> & {
+  /** Registers the whole table (rooted at `root`, which also holds the pager) with the page's agent bridge. */
+  agent?: { root: RefObject<HTMLElement | null>; page?: { current: number; total: number; onPageChange?: (page: number) => void } };
+};
 
 type FlatRow<T> = { row: T; rowIndex: number; key: Key; depth: number; hasChildren: boolean; label: string };
 
@@ -146,6 +150,7 @@ export function TableGrid<T>({
   onExpandedRowKeysChange,
   hiddenColumnKeys,
   virtualized,
+  agent,
 }: TableGridProps<T>) {
   const columns = hiddenColumnKeys?.size ? allColumns.filter((column) => !hiddenColumnKeys.has(column.key)) : allColumns;
   const [ownExpanded, setOwnExpanded] = useState<Set<Key>>(() => new Set(defaultExpandedRowKeys ?? []));
@@ -191,6 +196,32 @@ export function TableGrid<T>({
     for (const item of items) { if (checked) next.add(item.key); else next.delete(item.key); }
     onSelectedRowKeysChange?.(next);
   };
+
+  const columnLabel = (col: (typeof columns)[number]) => (typeof col.header === "string" && col.header ? col.header : col.key);
+  const fallbackRoot = useRef<HTMLElement | null>(null);
+  useAgentControl(agent?.root ?? fallbackRoot, {
+    kind: "table",
+    columns: columns.map((col) => ({ key: col.key, label: columnLabel(col), sortable: col.sortable || undefined })),
+    rowCount: flat.length,
+    selected: showCheckbox ? (indexMode ? selectable.filter(isKeySelected) : flat.filter(isKeySelected)).map((item) => String(item.key)).concat(indexMode ? [] : [...(selectedRowKeys ?? [])].filter((key) => !flat.some((item) => item.key === key)).map(String)) : undefined,
+    sort: sortColumnKey ? { column: sortColumnKey, direction: sortDirection } : undefined,
+    page: agent?.page && { current: agent.page.current, total: agent.page.total },
+    loading: loading || undefined,
+    select: showCheckbox ? (keys) => {
+      const wanted = new Set(keys);
+      if (!indexMode) {
+        const offPage = [...(selectedRowKeys ?? [])].filter((key) => !flat.some((item) => item.key === key));
+        onSelectedRowKeysChange?.(new Set([...offPage, ...flat.filter((item) => wanted.has(String(item.key))).map((item) => item.key)]));
+        return;
+      }
+      for (const item of selectable) {
+        const want = wanted.has(String(item.key));
+        if (want !== isKeySelected(item)) onSelectRow?.(item.rowIndex, want);
+      }
+    } : undefined,
+    sortBy: onSort ? (column) => { if (columns.some((col) => col.key === column && col.sortable)) onSort(column); } : undefined,
+    goToPage: agent?.page?.onPageChange && ((page) => agent.page?.onPageChange?.(Math.min(Math.max(1, Math.round(page)), agent.page.total))),
+  }, Boolean(agent));
 
   const hasExpandColumn = Boolean(expandable) && !getRowChildren;
   const leadingCells = (showCheckbox ? 1 : 0) + (hasExpandColumn ? 1 : 0);
@@ -296,7 +327,7 @@ export function TableGrid<T>({
           <thead className={cn(maxHeight !== undefined && "sticky -top-px z-[2]")}>
             <tr className="border-t border-b border-fg-grey-200">
               {showCheckbox && (
-                <th data-col-key="__select" className={cn("w-14 px-6 py-4 bg-background text-left", pinClass("__select"))} style={pinStyle("__select")}>
+                <th data-col-key="__select" data-agent-covered className={cn("w-14 px-6 py-4 bg-background text-left", pinClass("__select"))} style={pinStyle("__select")}>
                   <Checkbox
                     aria-label="选择全部行"
                     checked={allSelected}
@@ -315,6 +346,7 @@ export function TableGrid<T>({
                 const sortButton = col.sortable ? (
                   <button
                     type="button"
+                    data-agent-covered
                     aria-label={`按${typeof col.header === "string" ? col.header : col.key}排序`}
                     onClick={() => onSort?.(col.key)}
                     className={cn(
@@ -387,13 +419,14 @@ export function TableGrid<T>({
               return (
                 <Fragment key={key}>
                   <tr
+                    data-row-key={String(key)}
                     data-selected={selected || undefined}
                     data-depth={depth || undefined}
                     className="border-b border-fg-grey-200 bg-background"
                     style={virtual ? { height: virtualized!.rowHeight } : undefined}
                   >
                     {showCheckbox && (
-                      <td className={cn("w-14 px-6 py-4", pinClass("__select"))} style={pinStyle("__select")}>
+                      <td data-agent-covered className={cn("w-14 px-6 py-4", pinClass("__select"))} style={pinStyle("__select")}>
                         {(!indexMode || depth === 0) && <Checkbox
                           aria-label={`选择第 ${item.label} 行`}
                           checked={selected}
@@ -421,6 +454,7 @@ export function TableGrid<T>({
                       return (
                         <td
                           key={col.key}
+                          data-col-key={col.key}
                           data-forge-table-identity={isTableIdentityColumn(col, colIndex) ? "" : undefined}
                           data-pinned={col.pinned}
                           {...columnAlignDataAttrs(col)}

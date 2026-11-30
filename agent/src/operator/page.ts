@@ -20,13 +20,28 @@ const ROLE_NAMES: Record<string, string> = {
 const MAX_ELEMENTS = 150;
 
 /** Mirrors AgentControl in @forge-ui-official/core; read through globalThis so any core version can register. */
-export type PageControl = {
+export type PageFieldControl = {
   kind: "select" | "multiselect" | "radio" | "checkboxes" | "switch";
   value: string | string[] | boolean | null;
   options?: { value: string; label: string; disabled?: boolean }[];
   disabled?: boolean;
   set: (value: string | string[] | boolean) => void;
 };
+
+export type PageTableControl = {
+  kind: "table";
+  columns: { key: string; label: string; sortable?: boolean }[];
+  rowCount: number;
+  selected?: string[];
+  sort?: { column: string; direction?: "asc" | "desc" };
+  page?: { current: number; total: number };
+  loading?: boolean;
+  select?: (keys: string[]) => void;
+  sortBy?: (column: string) => void;
+  goToPage?: (page: number) => void;
+};
+
+export type PageControl = PageFieldControl | PageTableControl;
 
 const CONTROLS_KEY = Symbol.for("forge-ui.agent-controls");
 
@@ -57,9 +72,49 @@ export function controlOf(element: Element) {
   return controlsOnPage().get(element);
 }
 
-const CONTROL_NAMES: Record<PageControl["kind"], string> = { select: "下拉框", multiselect: "多选下拉框", radio: "单选组", checkboxes: "复选组", switch: "开关" };
+const CONTROL_NAMES: Record<PageControl["kind"], string> = { select: "下拉框", multiselect: "多选下拉框", radio: "单选组", checkboxes: "复选组", switch: "开关", table: "表格" };
 
-function controlState(control: PageControl): string[] {
+const MAX_TABLE_ROWS = 50;
+
+/** Rows a registered table has rendered, keyed as the table keys them, with each column's text. */
+export function tableRows(element: Element) {
+  return [...element.querySelectorAll("tr[data-row-key]")]
+    .filter(row => !row.closest(HIDDEN_FROM_AGENT))
+    .map(row => ({
+      key: row.getAttribute("data-row-key") ?? "",
+      cells: Object.fromEntries([...row.querySelectorAll(":scope > td[data-col-key]")].map(cell => [cell.getAttribute("data-col-key") ?? "", clean(cell.textContent, 40)])),
+    }));
+}
+
+export const columnLabel = (control: PageTableControl, key: string) => control.columns.find(column => column.key === key)?.label ?? key;
+
+// A table is a summary line, its columns and its rendered rows, so the model reads the data without
+// one element per cell. Row keys are what operate_table takes; the row's own buttons stay listed.
+function tableLines(control: PageTableControl, element: Element): string[] {
+  const state: string[] = [`共 ${control.rowCount} 行`];
+  if (control.page) state.push(`第 ${control.page.current}/${control.page.total} 页`);
+  if (control.sort) state.push(`按「${columnLabel(control, control.sort.column)}」${control.sort.direction === "desc" ? "降序" : control.sort.direction === "asc" ? "升序" : "排序"}`);
+  if (control.selected) state.push(control.selected.length ? `已选 ${control.selected.length} 行` : "未选行");
+  if (control.loading) state.push("加载中");
+  const actions = [control.select && "选行", control.sortBy && control.columns.some(column => column.sortable) && "排序", control.page && control.goToPage && "翻页"].filter(Boolean);
+  if (actions.length) state.push(`可直接${actions.join("、")}`);
+  const sortable = control.columns.filter(column => column.sortable).map(column => column.label);
+  const rows = tableRows(element);
+  const selected = new Set(control.selected ?? []);
+  const lines = [state.join(" "), `  列：${control.columns.map(column => column.label).join("｜")}${sortable.length ? `（可排序：${sortable.join("、")}）` : ""}`];
+  for (const row of rows.slice(0, MAX_TABLE_ROWS)) lines.push(`  行 ${row.key}：${control.columns.map(column => row.cells[column.key] || "—").join("｜")}${selected.has(row.key) ? " [已选]" : ""}`);
+  if (!rows.length) lines.push(`  （${control.loading ? "加载中" : "没有行"}）`);
+  else if (rows.length > MAX_TABLE_ROWS || rows.length < control.rowCount) lines.push(`  只列出 ${Math.min(rows.length, MAX_TABLE_ROWS)} 行，其余在表格里滚动后可见`);
+  return lines;
+}
+
+/** A table as it is now, in the same lines readPage uses; operate_table returns it so the next step sees the rows. */
+export function tableView(element: Element) {
+  const control = controlOf(element);
+  return control?.kind === "table" ? tableLines(control, element).join("\n") : "";
+}
+
+function controlState(control: PageFieldControl): string[] {
   const labelOf = (value: string) => control.options?.find(option => option.value === value)?.label ?? value;
   const state: string[] = [];
   if (control.disabled) state.push("不可用");
@@ -130,7 +185,7 @@ function roleOf(element: Element) {
 }
 
 function nameOf(element: Element): string {
-  const explicit = element.getAttribute("data-agent-name") ?? element.getAttribute("aria-label");
+  const explicit = element.getAttribute("data-agent-name") ?? element.getAttribute("aria-label") ?? (controls.get(element)?.kind === "table" ? element.getAttribute("data-agent-table") : null);
   if (explicit) return clean(explicit);
   const labelledBy = element.getAttribute("aria-labelledby");
   if (labelledBy) {
@@ -138,7 +193,7 @@ function nameOf(element: Element): string {
     if (clean(text)) return clean(text);
   }
   // A group's text is its options; the caption above it is its name.
-  if (controls.has(element) && element.getAttribute("role") !== "switch") return groupOf(element, "") ?? "无名称";
+  if (controls.has(element) && element.getAttribute("role") !== "switch") return (controls.get(element)?.kind === "table" ? undefined : groupOf(element, "")) ?? "无名称";
   if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) {
     const label = element.labels?.[0]?.textContent;
     if (clean(label)) return clean(label);
@@ -205,6 +260,9 @@ function landmarkLine(element: Element) {
 
 // The short caption a control sits under, e.g. 主色 for a row of colour swatches.
 function groupOf(element: Element, name: string) {
+  // A button in a table row belongs to that row: 编辑（行 u2）.
+  const row = element.closest("tr[data-row-key]");
+  if (row && row !== element && [...controls.keys()].some(root => root.contains(row))) return `行 ${clean(row.getAttribute("data-row-key"), 30)}`;
   let node: Element | null = element;
   for (let depth = 0; node && depth < 4; depth++, node = node.parentElement) {
     const label = node.matches("[role='group'], [role='radiogroup'], [role='tablist'], fieldset") ? node.getAttribute("aria-label") ?? node.querySelector("legend")?.textContent : undefined;
@@ -225,8 +283,9 @@ export function readPage(options: ReadOptions = lastRead) {
   for (const [id, element] of elements) if (!element.isConnected) elements.delete(id);
   controls = options.controls === false ? new Map() : controlsOnPage();
   const roots = [...controls.keys()];
-  // A registered control is one line; its option buttons and inner inputs are not listed separately.
-  const insideControl = (element: Element) => roots.some(root => root !== element && root.contains(element));
+  // A registered control is one line; its option buttons and inner inputs are not listed separately. A
+  // table keeps its rows' own buttons and drops only what operate_table does (row checkboxes, sort, pager).
+  const insideControl = (element: Element) => roots.some(root => root !== element && root.contains(element) && (controls.get(root)?.kind !== "table" || Boolean(element.closest("[data-agent-covered]"))));
   const found = [...new Set([...document.querySelectorAll(`${INTERACTIVE}, ${LANDMARKS}`), ...roots])]
     .filter(element => !element.closest(HIDDEN_FROM_AGENT) && isShown(element) && !insideControl(element))
     .sort((left, right) => (left.compareDocumentPosition(right) & 4 /* DOCUMENT_POSITION_FOLLOWING */ ? -1 : 1));
@@ -248,7 +307,12 @@ export function readPage(options: ReadOptions = lastRead) {
     const group = groupOf(element, name);
     const control = controls.get(element);
     const kind = control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? roleOf(element);
-    const parts = [`[${idOf(element)}]`, `${kind}「${name}」${group ? `（${group}）` : ""}`, ...(control ? [...controlState(control), ...validityOf(element)] : stateOf(element))];
+    const head = `[${idOf(element)}] ${kind}「${name}」${group && control?.kind !== "table" ? `（${group}）` : ""}`;
+    if (control?.kind === "table") {
+      const [state, ...rows] = tableLines(control, element);
+      return [`${head} ${state}${visible.has(element) ? "" : " （视口外）"}`, ...rows].join("\n");
+    }
+    const parts = [head, ...(control ? [...controlState(control), ...validityOf(element)] : stateOf(element))];
     if (!visible.has(element)) parts.push("（视口外）");
     return parts.join(" ");
   };

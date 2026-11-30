@@ -209,3 +209,65 @@ test("set_fields reads back: a refused value fails, validation is reported, comm
     unregister.forEach(remove => remove());
   }
 });
+
+test("a registered table is read as columns and rows, and operate_table sorts, pages and selects with readback", async () => {
+  const people = [{ id: "u1", name: "李雷", age: "30" }, { id: "u2", name: "王芳", age: "25" }];
+  document.body.querySelector("main")!.insertAdjacentHTML("beforeend", `
+    <div id="members" data-agent-table="成员">
+      <table><thead><tr><th data-agent-covered><input type="checkbox" aria-label="选择全部行"></th><th>姓名</th><th>年龄 <button data-agent-covered aria-label="按年龄排序"></button></th><th></th></tr></thead>
+      <tbody>${people.map(person => `<tr data-row-key="${person.id}"><td data-agent-covered><input type="checkbox" aria-label="选择第 1 行"></td><td data-col-key="name">${person.name}</td><td data-col-key="age">${person.age}</td><td data-col-key="actions"><button>编辑</button></td></tr>`).join("")}</tbody></table>
+      <div data-agent-covered><button aria-label="下一页">›</button></div>
+    </div>`);
+  let selected: string[] = [];
+  let sort: { column: string; direction: "asc" | "desc" } | undefined;
+  let page = 1;
+  const unregister = registerControl(document.getElementById("members")!, {
+    kind: "table",
+    columns: [{ key: "name", label: "姓名" }, { key: "age", label: "年龄", sortable: true }, { key: "actions", label: "actions" }],
+    rowCount: 2,
+    get selected() { return selected; },
+    get sort() { return sort; },
+    get page() { return { current: page, total: 3 }; },
+    select: (keys: string[]) => { selected = keys; },
+    // Cycles asc → desc like the table's sort button.
+    sortBy: (column: string) => { sort = { column, direction: sort?.column === column && sort.direction === "asc" ? "desc" : "asc" }; },
+    goToPage: (next: number) => { page = next; },
+  });
+  try {
+    const view = readPage();
+    assert.match(view, /表格「成员」 共 2 行 第 1\/3 页 未选行 可直接选行、排序、翻页/);
+    assert.match(view, /  列：姓名｜年龄｜actions（可排序：年龄）/);
+    assert.match(view, /  行 u2：王芳｜25｜编辑/);
+    assert.match(view, /按钮「编辑」（行 u1）/, "row buttons stay listed under their row");
+    assert.doesNotMatch(view, /选择全部行|按年龄排序|下一页/, "what operate_table does is not listed again");
+
+    const tools = Object.fromEntries(pageTools({ mode: "direct" }).map(item => [item.name, item]));
+    const id = idOf(view, "表格「成员」");
+    const output = String(await tools.operate_table.execute({ id, name: "成员", sort: { column: "年龄", direction: "desc" }, page: 2, select: ["u2", "李雷"] }));
+    assert.ok(output.startsWith("已操作 表格「成员」：\n✓ 已按「年龄」降序\n✓ 已翻到第 2 页\n✓ 已选中 u2、u1"), output);
+    assert.deepEqual(sort, { column: "age", direction: "desc" }, "the sort button is pressed until the direction fits");
+    assert.match(readPage(), /第 2\/3 页 按「年龄」降序 已选 2 行/);
+    assert.match(readPage(), /行 u1：李雷｜30｜编辑 \[已选\]/);
+    assert.match(output, /现在的表格「成员」：共 2 行 第 2\/3 页/, "the result carries the table as it is now");
+    await tools.operate_table.execute({ id, name: "成员", select: [] });
+    assert.deepEqual(selected, []);
+    await tools.operate_table.execute({ id, name: "成员", select: '["u2", "u1"]' });
+    assert.deepEqual(selected, ["u2", "u1"], "keys sent as one string are split");
+    await tools.operate_table.execute({ id, name: "成员", select: [] });
+    await tools.operate_table.execute({ id, name: "成员", select: "all" });
+    assert.deepEqual(selected, ["u1", "u2"]);
+
+    const partial = String(await Promise.resolve(tools.operate_table.execute({ id, name: "成员", sort: { column: "姓名", direction: "asc" }, select: ["u9"] })).catch((error: Error) => error.message));
+    assert.match(partial, /✗ 排序：「姓名」不能排序/);
+    assert.match(partial, /✗ 选行：当前页没有这些行：u9/);
+    assert.deepEqual(selected, ["u1", "u2"], "an unknown row leaves the selection alone");
+
+    await assert.rejects(Promise.resolve(tools.set_fields.execute({ fields: [{ id, name: "成员", value: "x" }] })), /用 operate_table/);
+    assert.equal(pageTools({ mode: "direct", fields: false }).some(item => item.name === "operate_table"), false);
+    assert.doesNotMatch(readPage({ controls: false }), /表格「成员」/);
+    assert.match(readPage({ controls: false }), /按钮「下一页」/, "without the bridge the pager is plain buttons");
+  } finally {
+    readPage({ controls: true });
+    unregister();
+  }
+});
