@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-import { Fragment, type CSSProperties, type Key, type ReactNode } from "react";
+import { Fragment, useRef, type CSSProperties, type Key, type ReactNode } from "react";
 import { cn } from "../../lib/utils";
 import {
   AltArrowLeftLinear,
@@ -719,9 +719,10 @@ function PaginationControls({
   onPageChange?: (page: number) => void;
 }) {
   return (
-    <div className="flex justify-start items-start gap-2">
+    <div data-agent-covered className="flex justify-start items-start gap-2">
       <button
         type="button"
+        aria-label="上一页"
         onClick={() => onPageChange?.(Math.max(1, currentPage - 1))}
         disabled={currentPage <= 1}
         className="p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
@@ -742,6 +743,8 @@ function PaginationControls({
           <button
             key={page}
             type="button"
+            aria-label={`第 ${page} 页`}
+            aria-current={page === currentPage ? "page" : undefined}
             onClick={() => onPageChange?.(page)}
             className={cn(
               "w-10 h-10 p-2 rounded-full flex justify-center items-center gap-1 overflow-hidden cursor-pointer",
@@ -758,6 +761,7 @@ function PaginationControls({
       )}
       <button
         type="button"
+        aria-label="下一页"
         onClick={() => onPageChange?.(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage >= totalPages}
         className="p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
@@ -815,9 +819,12 @@ export function DataTable<T>({
   className,
 }: DataTableProps<T>) {
   const [hidden, setHidden] = useHiddenColumns(hiddenColumnKeys, onHiddenColumnKeysChange);
+  const root = useRef<HTMLDivElement>(null);
   return (
     <div
+      ref={root}
       data-forge-data-table
+      data-agent-table={title || "表格"}
       className={cn(
         "w-full rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex flex-col justify-start items-start overflow-hidden",
         className
@@ -877,6 +884,7 @@ export function DataTable<T>({
         onExpandedRowKeysChange={onExpandedRowKeysChange}
         hiddenColumnKeys={hidden}
         virtualized={virtualized}
+        agent={{ root, page: showPagination ? { current: currentPage, total: totalPages, onPageChange } : undefined }}
       />
 
       {/* Footer */}
@@ -971,9 +979,12 @@ export function FullWidthTable<T>({
   className,
 }: FullWidthTableProps<T>) {
   const [hidden, setHidden] = useHiddenColumns(hiddenColumnKeys, onHiddenColumnKeysChange);
+  const root = useRef<HTMLDivElement>(null);
   return (
     <div
+      ref={root}
       data-forge-full-width-table
+      data-agent-table={title || "表格"}
       className={cn(
         "w-full rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex flex-col justify-start items-start overflow-hidden",
         className
@@ -1049,6 +1060,7 @@ export function FullWidthTable<T>({
         onExpandedRowKeysChange={onExpandedRowKeysChange}
         hiddenColumnKeys={hidden}
         virtualized={virtualized}
+        agent={{ root, page: showPagination ? { current: currentPage, total: totalPages, onPageChange } : undefined }}
       />
 
       {/* Footer */}

@@ -1,13 +1,13 @@
 {
   "package": "@forge-ui-official/core",
-  "version": "0.11.6",
+  "version": "0.12.0",
   "source": "core/src/index.ts",
-  "revision": "6fb36372ced1e0c5f21e94952e990ab4536855c4",
+  "revision": "d82f1ce468fa525a363d7d58e63dd41f03d1150b",
   "dirty": false,
-  "exportFingerprint": "68403d01b78646025fe582c52fd692b243b185e0",
-  "generatedAt": "2026-11-30T11:15:54+08:00",
+  "exportFingerprint": "d59c8e1bd70f2db5eee80feb58d0aab51c9fea2f",
+  "generatedAt": "2026-11-30T12:13:37+08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
-  "componentCount": 753,
+  "componentCount": 756,
   "oneShotDefaultCount": 24,
   "components": [
     {
@@ -656,6 +656,15 @@
       ]
     },
     {
+      "name": "AgentFieldControl",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
       "name": "AgentFlowchart",
       "kind": "value",
       "source": "core/src/components/ui/agent/agent-flowchart.tsx",
@@ -1283,6 +1292,24 @@
       "kind": "type",
       "source": "core/src/components/ui/agent/agent-run.tsx",
       "module": "agent/agent-run",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "AgentTableColumn",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "AgentTableControl",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -43616,7 +43643,7 @@
       "module": "core/src/lib/agent-control",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "(ref: RefObject<HTMLElement | null>, control: AgentControl) => void",
+      "signature": "(ref: RefObject<HTMLElement | null>, control: AgentControl, enabled?: boolean) => void",
       "props": [
         {
           "name": "current",

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { defineTool, type AgentTool } from "../tool";
 import { beginRun, finishStep, pointAt, ripple, setStep, sleep } from "./overlay";
-import { controlOf, describe, elementFor, isRisky, isSensitive, peekElement, readPage, validityOf, type PageControl } from "./page";
+import { columnLabel, controlOf, describe, elementFor, isRisky, isSensitive, peekElement, readPage, tableRows, tableView, validityOf, type PageFieldControl, type PageTableControl } from "./page";
 
 /** 演示给我看: the pointer travels and every step is paced to be followed. 直接帮我做: the same steps, the pointer only hops. */
 export type OperateMode = "show" | "direct";
@@ -10,7 +10,7 @@ export type PageToolsOptions = {
   mode: OperateMode;
   /** Client-side navigation, e.g. Next.js `router.push`. Defaults to a full page load. */
   navigate?: (path: string) => void;
-  /** Include set_fields, which sets several form fields at once. Default true. */
+  /** Include set_fields and operate_table, which act on registered components directly. Default true. */
   fields?: boolean;
 };
 
@@ -99,7 +99,7 @@ const asList = (value: FieldValue) => (Array.isArray(value) ? value : typeof val
 const asBoolean = (value: FieldValue) => value === true || (typeof value === "string" && /^(true|on|开|开启|打开|是|启用)$/i.test(value.trim()));
 
 // Options are matched by label (what the model reads on the page) or by value.
-function optionValue(control: PageControl, wanted: string) {
+function optionValue(control: PageFieldControl, wanted: string) {
   const options = (control.options ?? []).filter(option => !option.disabled);
   const byValue = options.find(option => option.value === wanted);
   return byValue ? byValue.value : pick(options, option => option.label, wanted).value;
@@ -108,7 +108,7 @@ function optionValue(control: PageControl, wanted: string) {
 /** What setting one field means: the value it should end up with, how to read it back, how to apply it. */
 type FieldPlan = { target: unknown; read: () => unknown; show: (value: unknown) => string; apply: () => void };
 
-function planControl(element: HTMLElement, control: PageControl, value: FieldValue): FieldPlan {
+function planControl(element: HTMLElement, control: PageFieldControl, value: FieldValue): FieldPlan {
   if (control.disabled) throw new Error("当前不可用");
   const labelOf = (item: unknown) => control.options?.find(option => option.value === item)?.label ?? String(item);
   const show = (current: unknown) => (typeof current === "boolean" ? (current ? "开启" : "关闭") : Array.isArray(current) ? current.map(labelOf).join("、") || "空" : current == null || current === "" ? "空" : labelOf(current));
@@ -118,7 +118,11 @@ function planControl(element: HTMLElement, control: PageControl, value: FieldVal
   else if (typeof value === "string") target = optionValue(control, value);
   else throw new Error("这里要一个选项文字");
   // Read through the registry each time: the value and change handler are replaced on every render.
-  return { target, show, read: () => controlOf(element)?.value ?? null, apply: () => (controlOf(element) ?? control).set(target) };
+  const now = () => {
+    const current = controlOf(element);
+    return current && current.kind !== "table" ? current : undefined;
+  };
+  return { target, show, read: () => now()?.value ?? null, apply: () => (now() ?? control).set(target) };
 }
 
 function planNative(element: HTMLElement, value: FieldValue): FieldPlan {
@@ -147,6 +151,54 @@ const sameValue = (left: unknown, right: unknown) => {
   const normal = (value: unknown) => JSON.stringify(Array.isArray(value) ? [...value].sort() : value ?? null);
   return normal(left) === normal(right);
 };
+
+/**
+ * Waits until `done` holds: a few macrotasks for synchronous re-renders, then polling while the page
+ * loads data (sorting or paging often fetches). False when it never held.
+ */
+async function waitUntil(done: () => boolean, started: number, maxMs = 5000) {
+  for (let tick = 0; tick < 40; tick++) {
+    if (done()) return true;
+    await nextTask();
+  }
+  for (let waited = 0; waited < maxMs; waited += 50) {
+    checkpoint(started);
+    if (done()) return true;
+    await sleep(50);
+  }
+  return done();
+}
+
+const tableOf = (element: Element) => {
+  const control = controlOf(element);
+  return control?.kind === "table" ? control : undefined;
+};
+
+// Also takes a JSON array sent as a string ('["SO-1", "SO-2"]'), another thing models do.
+const rowList = (value: string | string[]) => (Array.isArray(value) ? value : value.split(/[\s、,，|｜]+/)).map(item => item.replace(/^[[\s"'「]+|[\]\s"'」]+$/g, "")).filter(Boolean);
+const selectAll = (value: string | string[]) => (typeof value === "string" ? value : value.length === 1 ? value[0] : "").trim().toLowerCase() === "all";
+
+const DIRECTION_NAMES = { asc: "升序", desc: "降序" } as const;
+
+// Columns by key or by the label the model read in the table's column list.
+function columnOf(control: PageTableControl, wanted: string) {
+  return control.columns.find(column => column.key === wanted) ?? pick(control.columns, column => column.label, wanted);
+}
+
+// Rows by key, or by the text of one of their cells when exactly one row has it ("李雷").
+function rowKeysOf(element: Element, wanted: string[]) {
+  const rows = tableRows(element);
+  const keys: string[] = [];
+  const missing: string[] = [];
+  for (const item of wanted) {
+    const byKey = rows.find(row => row.key === item);
+    const byText = byKey ? [] : rows.filter(row => Object.values(row.cells).includes(item));
+    const row = byKey ?? (byText.length === 1 ? byText[0] : undefined);
+    if (row) keys.push(row.key);
+    else missing.push(item);
+  }
+  return { keys, missing };
+}
 
 /** Fields whose change commits something (the app marks them), confirmed by the user like risky clicks. */
 const needsConfirm = (element: Element | undefined) => Boolean(element?.closest("[data-agent-confirm]"));
@@ -320,6 +372,7 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
           try {
             const element = elementFor(field.id, field.name);
             const control = controlOf(element);
+            if (control?.kind === "table") throw new Error("这是表格，用 operate_table");
             const plan = control ? planControl(element, control, field.value) : planNative(element, field.value);
             const before = plan.read();
             if (sameValue(before, plan.target)) {
@@ -356,6 +409,82 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
       }),
     }),
     defineTool({
+      name: "operate_table",
+      description: "直接操作标了「可直接选行/排序/翻页」的表格，不用逐个点勾选框、排序按钮和页码。sort：column 填列名，direction 填 asc（升序）或 desc（降序）；page：页码；select：要选中的行（填「行 xxx」里的 xxx），会替换为这组行，传空数组取消选择，传 all（不是数组）选中当前页全部行。按排序→翻页→选行的顺序执行，select 针对的是排序、翻页之后的那一页；要按内容挑行时先排序翻页，看返回的行再选。每项读回核对，✗ 的没有生效，要如实处理。返回操作后的表格。行里的按钮（编辑、删除等）仍用 click。",
+      input: z.object({
+        ...target,
+        sort: z.object({ column: z.string().min(1).max(60), direction: z.enum(["asc", "desc"]) }).optional(),
+        page: z.number().int().min(1).optional(),
+        // Models often send the keys as one string ("SO-1, SO-2"), so a string is split like a list.
+        select: z.union([z.array(z.string().max(100)).max(200), z.string().max(4000)]).optional(),
+      }),
+      labelFor: ({ name, sort, page, select: given }) => {
+        const select = given === undefined ? undefined : selectAll(given) ? "all" : rowList(given);
+        return  `操作表格「${name}」：${[sort && `按${sort.column}${DIRECTION_NAMES[sort.direction]}`, page && `第 ${page} 页`, select && (select === "all" ? "全选本页" : select.length ? `选 ${select.length} 行` : "取消选择")].filter(Boolean).join("、")}`;
+      },
+      needsApprovalFor: ({ id }) => needsConfirm(peekElement(id)),
+      execute: ({ id, name, sort, page, select: given }) => step(`操作表格「${name}」`, async started => {
+        const select = given === undefined ? undefined : selectAll(given) ? "all" : rowList(given);
+        const element = elementFor(id, name);
+        const initial = tableOf(element);
+        if (!initial) throw new Error(`${describe(element)} 不是可直接操作的表格`);
+        if (!sort && page === undefined && !select) throw new Error("sort、page、select 至少要给一项");
+        if (animate) {
+          await pointAt(element, animate);
+          await ripple(animate);
+        }
+        const current = () => tableOf(element) ?? initial;
+        const results: string[] = [];
+        const attempt = async (label: string, action: () => Promise<string>) => {
+          checkpoint(started);
+          try {
+            results.push(await action());
+          } catch (error) {
+            results.push(`✗ ${label}：${(error instanceof Error ? error.message : String(error)).split("\n")[0]}`);
+          }
+        };
+        if (sort) await attempt("排序", async () => {
+          const column = columnOf(current(), sort.column);
+          const wanted = `按「${column.label}」${DIRECTION_NAMES[sort.direction]}`;
+          if (!column.sortable || !current().sortBy) throw new Error(`「${column.label}」不能排序`);
+          const matches = () => current().sort?.column === column.key && current().sort?.direction === sort.direction;
+          // A sort button cycles through its states, so press it until the direction is the wanted one.
+          for (let press = 0; press < 3 && !matches(); press++) {
+            const before = JSON.stringify(current().sort ?? null);
+            current().sortBy?.(column.key);
+            await waitUntil(() => JSON.stringify(current().sort ?? null) !== before && !current().loading, started);
+          }
+          if (!matches()) throw new Error(`页面没有排成${wanted}，现在是${current().sort ? `按「${columnLabel(current(), current().sort!.column)}」${current().sort!.direction ? DIRECTION_NAMES[current().sort!.direction!] : ""}` : "未排序"}`);
+          return `✓ 已${wanted}`;
+        });
+        if (page !== undefined) await attempt("翻页", async () => {
+          const pager = current().page;
+          if (!pager || !current().goToPage) throw new Error("这个表格不能翻页");
+          if (page > pager.total) throw new Error(`只有 ${pager.total} 页`);
+          if (pager.current === page) return `✓ 本来就在第 ${page} 页`;
+          current().goToPage?.(page);
+          if (!(await waitUntil(() => current().page?.current === page && !current().loading, started))) throw new Error(`没有翻到第 ${page} 页，现在是第 ${current().page?.current} 页`);
+          return `✓ 已翻到第 ${page} 页`;
+        });
+        if (select) await attempt("选行", async () => {
+          if (!current().select || !current().selected) throw new Error("这个表格不能选行");
+          const { keys, missing } = select === "all" ? { keys: tableRows(element).map(row => row.key), missing: [] } : rowKeysOf(element, select);
+          if (missing.length) throw new Error(`当前页没有这些行：${missing.join("、")}，没有改选择`);
+          const onPage = new Set(tableRows(element).map(row => row.key));
+          const chosen = () => current().selected!.filter(key => onPage.has(key));
+          const wanted = new Set(keys);
+          const matches = () => chosen().length === wanted.size && chosen().every(key => wanted.has(key));
+          if (matches()) return keys.length ? `✓ 本来就选中了 ${keys.join("、")}` : "✓ 本来就没有选中的行";
+          current().select?.(keys);
+          if (!(await waitUntil(matches, started, 1000))) throw new Error(`页面没有接受，现在选中的是 ${chosen().join("、") || "无"}`);
+          return keys.length ? `✓ 已选中 ${keys.join("、")}` : "✓ 已取消选择";
+        });
+        const failed = results.filter(line => line.startsWith("✗")).length;
+        if (failed === results.length) throw new Error(`都没有完成：\n${results.join("\n")}`);
+        return [failed ? `有 ${failed} 项没有完成，其余已完成：` : `已操作 ${describe(element)}：`, ...results, `现在的${describe(element)}：${tableView(element)}`].join("\n");
+      }),
+    }),
+    defineTool({
       name: "scroll_to",
       description: "把某个元素滚到视口中间（传 id 和 name），或按方向滚动页面（direction：up、down、top、bottom）。",
       input: z.object({ id: target.id.optional(), name: target.name.optional(), direction: z.enum(["up", "down", "top", "bottom"]).optional() }),
@@ -389,5 +518,5 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
       }),
     }),
   ];
-  return fields ? tools : tools.filter(item => item.name !== "set_fields");
+  return fields ? tools : tools.filter(item => item.name !== "set_fields" && item.name !== "operate_table");
 }

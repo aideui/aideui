@@ -59,7 +59,7 @@ const pageToolNames = new Set(pageTools({ mode: "direct" }).map(item => item.nam
 const MODE_LABELS: Record<OperateMode, string> = { show: "演示给我看", direct: "直接帮我做" };
 const MODES = (Object.keys(MODE_LABELS) as OperateMode[]).map(id => ({ id, label: MODE_LABELS[id] }));
 // Page tools whose input points at an element; a replay finds it again by name.
-const PAGE_TARGETS = new Set(["click", "type_text", "select_option", "scroll_to", "set_fields"]);
+const PAGE_TARGETS = new Set(["click", "type_text", "select_option", "scroll_to", "set_fields", "operate_table"]);
 
 type MessagePart = UIMessage["parts"][number];
 
