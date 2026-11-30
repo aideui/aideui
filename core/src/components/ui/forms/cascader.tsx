@@ -1,9 +1,10 @@
 "use client";
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AltArrowDownLinear, AltArrowRightLinear, CheckCircleLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { useAgentControl, type AgentControlOption } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingIconButtonClass, type FloatingFieldShape } from "./floating-field";
@@ -51,6 +52,26 @@ function resolvePath(options: CascaderOption[], path: string[]) {
   return picked;
 }
 
+// A path as one option value for the agent bridge; the unit separator never appears in option values.
+const PATH_KEY = "\u001f";
+
+/** Every path the user could commit, labelled the way the field shows it. */
+function choosablePaths(options: CascaderOption[], changeOnSelect: boolean, separator: string) {
+  const paths: AgentControlOption[] = [];
+  const walk = (level: CascaderOption[], values: string[], labels: string[]) => {
+    for (const option of level) {
+      if (option.disabled) continue;
+      const nextValues = [...values, option.value];
+      const nextLabels = [...labels, option.label];
+      const isLeaf = !option.children?.length;
+      if (isLeaf || changeOnSelect) paths.push({ value: nextValues.join(PATH_KEY), label: nextLabels.join(separator) });
+      if (!isLeaf) walk(option.children!, nextValues, nextLabels);
+    }
+  };
+  walk(options, [], []);
+  return paths;
+}
+
 /** Pick from nested options column by column: region → city → district, category → subcategory. */
 export function Cascader({ options, value, defaultValue = [], onChange, changeOnSelect = false, label, placeholder, separator = " / ", clearable = true, disabled = false, errorMessage, name, color = "blue", shape = "rounded", motion = "auto", locale = "zh", width, className }: CascaderProps) {
   const [inner, setInner] = useState(defaultValue);
@@ -72,6 +93,20 @@ export function Cascader({ options, value, defaultValue = [], onChange, changeOn
     if (value === undefined) setInner(nextPath);
     onChange?.(nextPath, next);
   }
+  const paths = useMemo(() => choosablePaths(options, changeOnSelect, separator), [options, changeOnSelect, separator]);
+  useAgentControl(fieldRef, {
+    kind: "cascader",
+    label: label ?? placeholder,
+    value: path.length ? path.join(PATH_KEY) : null,
+    options: paths,
+    disabled,
+    clearable,
+    set: (next) => {
+      const key = String(Array.isArray(next) ? next.join(PATH_KEY) : next);
+      if (!key && clearable) return commit([]);
+      if (paths.some(option => option.value === key)) commit(resolvePath(options, key.split(PATH_KEY)));
+    },
+  });
 
   function choose(level: number, option: CascaderOption) {
     if (option.disabled) return;

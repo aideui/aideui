@@ -2,6 +2,7 @@
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useCallback, useState, useRef, useEffect, useId, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { formatAgentDate, parseAgentDate, useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import {
   CalendarLinear,
@@ -137,6 +138,32 @@ export function Datepicker({
 
   const isError = state === "error";
   const isDisabled = state === "disabled";
+  // Dates the calendar would grey out are refused, so the agent cannot pick what the user could not.
+  const agentDay = (text: unknown) => {
+    const date = parseAgentDate(String(text ?? ""), "YYYY-MM-DD");
+    return date && !blocked(date) ? date : null;
+  };
+  useAgentControl(calendarOnly ? panelRef : anchorRef, {
+    kind: mode === "range" ? "daterange" : "date",
+    format: "YYYY-MM-DD",
+    label: label ?? placeholder,
+    value: mode === "range" ? (rangeStart ? [formatAgentDate(rangeStart, "YYYY-MM-DD")!, formatAgentDate(rangeEnd, "YYYY-MM-DD") ?? ""] : null) : formatAgentDate(value, "YYYY-MM-DD"),
+    min: formatAgentDate(minDate, "YYYY-MM-DD") ?? undefined,
+    max: formatAgentDate(maxDate, "YYYY-MM-DD") ?? undefined,
+    disabled: isDisabled,
+    clearable: false,
+    set: (next) => {
+      if (mode === "single") {
+        const date = agentDay(Array.isArray(next) ? next[0] : next);
+        if (date) onChange?.(date);
+        return;
+      }
+      const [startText, endText] = Array.isArray(next) ? next : String(next).split(/\s*(?:~|至|到|—|,)\s*/);
+      const start = agentDay(startText);
+      const end = agentDay(endText);
+      if (start && end && start <= end) onRangeChange?.(start, end);
+    },
+  });
   const isFocus = state === "focus" || open;
   const hasValue = mode === "single" ? !!value : !!(rangeStart && rangeEnd);
   const isFilled = state === "filled" || (hasValue && !open);
@@ -194,7 +221,7 @@ export function Datepicker({
   }
 
   function handleDayClick(date: Date) {
-    if (blocked(date)) return;
+    if (isDisabled || blocked(date)) return;
     setFocusedDate(date); setHoverDate(undefined);
     if (mode === "single") { onChange?.(date); if (!inline) { setOpen(false); triggerRef.current?.focus(); } return; }
     if (!pickingEnd || !pickedStart) {
@@ -364,7 +391,7 @@ export function Datepicker({
                             aria-label={formatDate(new Date(viewYear, viewMonth, day), locale)}
                             data-date={toDateNum(new Date(viewYear, viewMonth, day))}
                             tabIndex={day === tabDay ? 0 : -1}
-                            disabled={blocked(new Date(viewYear, viewMonth, day))}
+                            disabled={isDisabled || blocked(new Date(viewYear, viewMonth, day))}
                             onKeyDown={event => dayKey(event, new Date(viewYear, viewMonth, day))}
                             onPointerEnter={() => pickingEnd && setHoverDate(new Date(viewYear, viewMonth, day))}
                             aria-pressed={!!isEndpoint}

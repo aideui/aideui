@@ -4,6 +4,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useId, useRef, useState } from "react";
 import { CalendarLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { formatAgentDate, parseAgentDate, useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { Datepicker } from "./datepicker";
 import { FieldFrame } from "./field-utils";
@@ -62,6 +63,31 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
+  const agentFormat = withSeconds ? "YYYY-MM-DD HH:mm:ss" : "YYYY-MM-DD HH:mm";
+  useAgentControl(fieldRef, {
+    kind: "date",
+    format: agentFormat,
+    label: label ?? placeholder,
+    value: formatAgentDate(current, agentFormat),
+    min: formatAgentDate(minDate, agentFormat) ?? undefined,
+    max: formatAgentDate(maxDate, agentFormat) ?? undefined,
+    step,
+    clearable,
+    disabled,
+    set: (next) => {
+      if (next === "" && clearable) return commit(null);
+      let date = parseAgentDate(String(next), agentFormat);
+      // A bound shown at minute precision stands for the bound itself when the minute would fall outside
+      // it (14:05 against a 14:05:37 minimum), as the picker clamps there.
+      if (date && minDate && date < minDate && formatAgentDate(minDate, agentFormat) === formatAgentDate(date, agentFormat)) date = new Date(minDate);
+      if (date && maxDate && date > maxDate && formatAgentDate(maxDate, agentFormat) === formatAgentDate(date, agentFormat)) date = new Date(maxDate);
+      // Out-of-range, off-step or malformed values are refused, as the picker would never offer them.
+      // The picker clamps to its bounds, so a bound off the step can still be chosen.
+      const atBound = date && ((minDate && date.getTime() === minDate.getTime()) || (maxDate && date.getTime() === maxDate.getTime()));
+      const onStep = date && (atBound || (date.getMinutes() % step === 0 && (!withSeconds || date.getSeconds() % step === 0)));
+      if (date && onStep && !(minDate && date < minDate) && !(maxDate && date > maxDate)) commit(date);
+    },
+  });
   const time: TimeParts | null = draft ? [draft.getHours(), draft.getMinutes(), draft.getSeconds()] : null;
   const withDate = (day: Date) => {
     const next = new Date(day);

@@ -1,7 +1,8 @@
 "use client";
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
-import { useRef, type ButtonHTMLAttributes } from "react";
+import { useRef, type ButtonHTMLAttributes, type Ref } from "react";
+import { useAgentControl } from "../../lib/agent-control";
 import type { MotionPreference } from "../../lib/motion";
 import { cn } from "../../lib/utils";
 
@@ -58,6 +59,7 @@ export function Checkbox({
   className,
   onClick,
   "aria-label": ariaLabel,
+  ref,
   ...props
 }: {
   checked?: boolean;
@@ -70,11 +72,20 @@ export function Checkbox({
   name?: string;
   value?: string;
   required?: boolean;
+  ref?: Ref<HTMLButtonElement>;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) {
   const prevented = useRef(false);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  useAgentControl(buttonRef, { kind: "checkbox", value: indeterminate ? null : checked, disabled, set: next => onChange?.(Boolean(next)) }, Boolean(onChange));
+  const attachRef = (node: HTMLButtonElement | null) => {
+    buttonRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
   return (
     <CheckboxPrimitive.Root
       {...(props as Record<string, unknown>)}
+      ref={attachRef}
       nativeButton
       render={<button type="button" />}
       checked={checked}

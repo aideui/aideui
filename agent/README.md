@@ -137,9 +137,12 @@ export const POST = createAgentHandler({
 
 ### 直接设置表单项
 
-core 的下拉框（`SelectOption`，单选和多选）、`RadioGroup`、`CheckboxGroup`、`Toggle` 会把当前值和可选项报给助手。助手读到的是一行 `下拉框「李雷的角色」 当前「成员」 可选：管理员｜成员｜只读 可直接设值`，用 `set_fields` 一次设好整页要改的项，连同普通输入框和文本框，不用逐个点开再选。
+core 里所有带值的表单组件都会把当前值和可选项报给助手：下拉框（`SelectOption`、`Combobox`、`TreeSelect`，单选和多选）、`Cascader`、`RadioGroup`、`CheckboxGroup`、`ToggleGroup`、`Transfer`、`Toggle`、`Checkbox`、`NumberField`、`Slider`（含范围）、`RatingStars`、`DatePicker`（含范围）、`DateTimePicker`、`TimePicker`、`PeriodPicker`、`TagInput`。助手读到的是一行 `下拉框「李雷的角色」 当前「成员」 可选：管理员｜成员｜只读 可直接设值`，用 `set_fields` 一次设好整页要改的项，连同普通输入框和文本框，不用逐个点开再选。
 
-- 值走组件自己的 `onChange`，和用户操作一样经过你的状态和校验。
+- 值走组件自己的 `onChange`，和用户操作一样经过你的状态和校验。没传 `value` 的非受控用法也能设。
+- 日期类控件会报格式和可选范围（`格式 YYYY-MM-DD 范围 2026-01-01～2026-12-31`），模型写成「2026年11月30日」「下午2点05分」「2026年第4季度」也会换成控件的格式；日历里灰掉的日子、超出范围的数字、不在步长上的刻度都会被拒绝并说明原因。
+- 写得不明确的值会被拒绝而不是猜：「工程」同时对应「总部 / 工程」和「分部 / 工程」、开关传了「maybe」、一个时间框里写了两个时间。「1.2万」按 12000，范围是 0～1 的字段里「50%」按 0.5。
+- 文件上传和验证码输入不接入：文件要用户自己选，验证码属于敏感字段。颜色和图标选择器是一排带名字的按钮，助手直接点。
 - 每一项都会读回核对：页面拒绝或改写了这个值，就如实报失败；校验没通过会带上提示文字。有失败的那次不会被记成可重放的操作。
 - 在 `onChange` 里调 `isAgentChange()`（从 `@forge-ui-official/core` 引入）可以分辨这次改动是不是助手做的，用来留痕。它只用来区分是谁改的，不是权限：真正写入数据仍要走服务端校验和确认。
 - 自己写的组件也能接入：
@@ -152,7 +155,7 @@ useAgentControl(ref, { kind: "select", value, options, disabled, set: next => on
 return <div ref={ref} role="combobox" aria-label="负责人">…</div>;
 ```
 
-`kind` 可选 `select`、`multiselect`、`radio`、`checkboxes`、`switch`。不想让助手直接设值时传 `operate={{ fields: false }}`，它就只点击和输入。
+`kind` 可选 `select`、`multiselect`、`radio`、`checkboxes`、`cascader`、`transfer`、`switch`、`checkbox`、`number`、`slider`、`rating`、`range`、`date`、`daterange`、`tags`。数字类可带 `min`、`max`、`step`，日期类带 `format`（如 `YYYY-MM-DD`、`HH:mm`、`YYYY-Qn`），标签可带 `maxCount`；元素本身没有可读名称时用 `label` 补上；不能清空的传 `clearable: false`；组件会改写值（去空格、选齐子项折成父项）时传 `normalize`，助手按改写后的值核对。日期的读写可以用 core 导出的 `formatAgentDate`、`parseAgentDate`。不想让助手直接设值时传 `operate={{ fields: false }}`，它就只点击和输入。
 
 在一个项目设置页上实测（qwen3.8-flash，各 5 次取中位数）：改名、可见性、两位成员的角色、通知开关、渠道和标签，最后点完成，工具调用从 16 次降到 3 次，输入 token 从 3.1 万降到 1.2 万，5 次全部改对（只点击和输入时 4 次改对）。
 

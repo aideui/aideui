@@ -2,7 +2,7 @@
 
 Package: @forge-ui-official/core@0.12.0
 Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 03b445f2a2f68ae07b9dcc9a7c433f730554231cdb959f069cbd783bd500bd15
+Source fingerprint: 65ae5b6427a1d49b5f7f04a0d1c00e65f980cdc8cf03b8e5862291a7be7bdf98
 
 ## Adopted rules / 采用规则
 

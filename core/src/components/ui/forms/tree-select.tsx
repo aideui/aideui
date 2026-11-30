@@ -4,6 +4,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useId, useMemo, useRef, useState } from "react";
 import { AltArrowDownLinear, CloseCircleLinear, MagniferLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { Tree, type TreeNode } from "../tree";
 import { FieldFrame } from "./field-utils";
@@ -99,6 +100,37 @@ export function TreeSelect(props: TreeSelectProps) {
     if (props.value === undefined) setInnerMulti(next);
     (props.onChange as ((ids: string[]) => void) | undefined)?.(next);
   }
+  // Options carry their path ("研发 / 前端"), so same-named nodes in different branches stay apart.
+  const agentOptions = useMemo(() => [...index.entries()].map(([id, { node, parents }]) => ({
+    value: id,
+    label: [...parents.map(parent => textOf(index.get(parent)!.node)), textOf(node)].join(" / "),
+    disabled: node.disabled || parents.some(parent => index.get(parent)?.node.disabled),
+  })), [index]);
+  const highest = (list: string[]) => list.filter(id => !index.get(id)?.parents.some(parent => list.includes(parent)));
+  // Disabled nodes stay as they are: kept when already chosen, never added.
+  const agentWanted = (next: unknown) => (Array.isArray(next) ? next : [next]).map(String).filter(id => index.has(id) && (ids.includes(id) || !agentOptions.find(option => option.value === id)?.disabled));
+  // A parent stands for its branch, as when the user checks it in the tree. Chosen nodes the user could
+  // not uncheck (disabled, or under a disabled parent) stay chosen exactly as they were.
+  const locked = (id: string) => Boolean(index.get(id)?.node.disabled || index.get(id)?.parents.some(parent => index.get(parent)?.node.disabled));
+  const allLeaves = (id: string): string[] => {
+    const node = index.get(id)!.node;
+    return node.children?.length ? node.children.flatMap(child => allLeaves(child.id)) : [id];
+  };
+  const agentChecked = (next: unknown) => {
+    const enabledLeaves = (id: string): string[] => (locked(id) ? [] : allLeaves(id).filter(leaf => !locked(leaf)));
+    const kept = ids.filter(locked);
+    const checked = normalizeChecked([...new Set([...agentWanted(next).flatMap(enabledLeaves), ...kept])], index);
+    return [...new Set([...checked, ...kept])];
+  };
+  useAgentControl(fieldRef, {
+    kind: multiple ? "multiselect" : "select",
+    label: label ?? placeholder,
+    value: multiple ? shown : single,
+    options: agentOptions,
+    disabled,
+    normalize: next => (multiple ? highest(agentChecked(next)) : agentWanted(next)[0] ?? null),
+    set: next => (multiple ? setMulti(agentChecked(next)) : setSingle(agentWanted(next)[0] ?? null)),
+  });
   const removeBranch = (id: string) => {
     const drop = new Set([id, ...[...index.entries()].filter(([, entry]) => entry.parents.includes(id)).map(([key]) => key)]);
     setMulti(ids.filter(item => !drop.has(item) && !index.get(id)?.parents.includes(item)));

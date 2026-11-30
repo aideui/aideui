@@ -1,9 +1,10 @@
 "use client";
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import { useId, useRef, type ReactNode, type RefObject } from "react";
+import { useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { AltArrowDownLinear, CheckCircleLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { useControllableOpen } from "../../../internal/floating";
 import { FieldFrame } from "./field-utils";
@@ -106,6 +107,22 @@ export function Combobox(props: ComboboxProps) {
   const isError = state === "error";
   const resolvedPlaceholder = placeholder ?? (locale === "en" ? "Search…" : "搜索...");
   const resolvedEmpty = emptyText ?? (locale === "en" ? "No results" : "没有匹配项");
+  // Held here rather than in Base UI so the agent bridge can set it when the caller passes no value.
+  const [internal, setInternal] = useState<string | string[] | null>(() => props.defaultValue ?? (props.multiple ? [] : null));
+  const current = props.value === undefined ? internal : props.value;
+  const change = (next: string | string[] | null) => {
+    if (props.value === undefined) setInternal(next);
+    if (props.multiple) props.onChange?.((next as string[]) ?? []);
+    else props.onChange?.(next as string | null);
+  };
+  useAgentControl(anchorRef, {
+    kind: props.multiple ? "multiselect" : "select",
+    label: label ?? placeholder,
+    value: current,
+    options: options.map(option => ({ value: option.value, label: option.label, disabled: option.disabled })),
+    disabled,
+    set: (next) => change(props.multiple ? (Array.isArray(next) ? next.map(String) : [String(next)]) : Array.isArray(next) ? String(next[0] ?? "") || null : String(next) || null),
+  });
 
   const input = (
     <ComboboxPrimitive.Input
@@ -149,9 +166,8 @@ export function Combobox(props: ComboboxProps) {
           <ComboboxPrimitive.Root
             {...shared}
             multiple
-            value={props.value === undefined ? undefined : props.value.map(value => findOption(options, value)).filter((option): option is ComboboxOption => !!option)}
-            defaultValue={props.defaultValue?.map(value => findOption(options, value)).filter((option): option is ComboboxOption => !!option)}
-            onValueChange={(next: ComboboxOption[]) => props.onChange?.(next.map(option => option.value))}
+            value={((current as string[] | null) ?? []).map(value => findOption(options, value)).filter((option): option is ComboboxOption => !!option)}
+            onValueChange={(next: ComboboxOption[]) => change(next.map(option => option.value))}
           >
             <ComboboxPrimitive.Chips ref={anchorRef} className={cn(floatingFieldClass({ state, shape, color }), "min-h-12 flex-wrap py-2")}>
               <ComboboxPrimitive.Value>
@@ -172,9 +188,8 @@ export function Combobox(props: ComboboxProps) {
         ) : (
           <ComboboxPrimitive.Root
             {...shared}
-            value={props.value === undefined ? undefined : findOption(options, props.value)}
-            defaultValue={findOption(options, props.defaultValue)}
-            onValueChange={(next: ComboboxOption | null) => props.onChange?.(next?.value ?? null)}
+            value={findOption(options, current as string | null)}
+            onValueChange={(next: ComboboxOption | null) => change(next?.value ?? null)}
           >
             <ComboboxPrimitive.InputGroup ref={anchorRef} className={cn(floatingFieldClass({ state, shape, color }), "h-12")}>
               {input}

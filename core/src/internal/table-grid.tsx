@@ -207,7 +207,9 @@ export function TableGrid<T>({
     sort: sortColumnKey ? { column: sortColumnKey, direction: sortDirection } : undefined,
     page: agent?.page && { current: agent.page.current, total: agent.page.total },
     loading: loading || undefined,
-    select: showCheckbox ? (keys) => {
+    // Includes rows a virtualized body has not mounted, and leaves out child rows in index mode.
+    selectable: showCheckbox ? selectable.map((item) => String(item.key)) : undefined,
+    select: showCheckbox && (indexMode ? onSelectRow : onSelectedRowKeysChange) ? (keys) => {
       const wanted = new Set(keys);
       if (!indexMode) {
         const offPage = [...(selectedRowKeys ?? [])].filter((key) => !flat.some((item) => item.key === key));

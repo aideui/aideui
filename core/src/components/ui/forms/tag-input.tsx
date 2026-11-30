@@ -3,6 +3,7 @@
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CloseCircleLinear } from "../../../icons";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingInputClass, type FloatingFieldShape } from "./floating-field";
@@ -36,6 +37,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
   const [draft, setDraft] = useState("");
   const [rejected, setRejected] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
   const inputId = useId();
   const errorId = useId();
   const accent = formAccents[color];
@@ -48,7 +50,28 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
     onChange?.(next);
   }
 
+  // The agent replaces the whole list; values the field would reject are left out and the reason shown.
   const splitter = new RegExp(`[${separators.map(char => char.replace(/[\\\]^-]/g, "\\$&")).join("")}\\n]`);
+  // Trimmed and deduplicated as typing them would be; validation still decides what is kept.
+  const agentTags = (next: unknown) => [...new Set((Array.isArray(next) ? next.map(String) : String(next).split(splitter)).map(text => text.trim()).filter(Boolean))].slice(0, max);
+  useAgentControl(fieldRef, {
+    kind: "tags",
+    label: label ?? placeholder,
+    value: tags,
+    maxCount: max,
+    disabled,
+    normalize: agentTags,
+    set: (next) => {
+      let problem: string | null = null;
+      const accepted = agentTags(next).filter(tag => {
+        const message = validate?.(tag);
+        if (message) problem ??= message;
+        return !message;
+      });
+      setRejected(problem);
+      update(accepted);
+    },
+  });
 
   /** Adds every valid value; invalid ones stay in the input with the first error shown. */
   function add(raw: string) {
@@ -82,6 +105,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
   return (
     <FieldFrame label={label} errorMessage={message ?? undefined} showError={state === "error"} errorId={errorId} inputId={inputId} className={cn("max-w-full", className)}>
       <div
+        ref={fieldRef}
         onClick={() => inputRef.current?.focus()}
         className={cn(floatingFieldClass({ state, shape, color }), "min-h-12 flex-wrap gap-1.5 py-2 cursor-text")}
       >

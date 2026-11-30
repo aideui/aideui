@@ -159,7 +159,7 @@ export function ForgeAgent({ endpoint, title = "AI 助手", greeting = "有什�
     const item = toolsRef.current.find(entry => entry.name === name);
     if (!item) return addToolOutput({ tool: name, toolCallId, state: "output-error", errorText: `浏览器里没有 ${name} 这个工具` });
     const parsed = item.input.safeParse(input);
-    if (!parsed.success) return addToolOutput({ tool: name, toolCallId, state: "output-error", errorText: "参数不正确：" + parsed.error.issues.map(issue => issue.message).join("；") });
+    if (!parsed.success) return addToolOutput({ tool: name, toolCallId, state: "output-error", errorText: "参数不正确：" + parsed.error.issues.map(issue => (issue.path.length ? `${issue.path.join(".")}：` : "") + issue.message).join("；") });
     try {
       addToolOutput({ tool: name, toolCallId, output: (await item.execute(parsed.data)) ?? { done: true } });
     } catch (error) {

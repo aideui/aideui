@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- agent bridge 补齐所有带值的表单组件：`Combobox`、`TreeSelect`、`Cascader`、`ToggleGroup`、`Transfer`、`Checkbox`、`NumberField`、`Slider`（含范围）、`RatingStars`、`Datepicker`（含范围）、`DateTimePicker`、`TimePicker`、`PeriodPicker`、`TagInput`。日期类报格式和可选范围，数字类报范围和步长；助手设的值和用户在界面上能选的一致，灰掉的日期、不在步长上的时间会被拒绝。
+- 上面这些组件不受控时（只传 `defaultValue`）由组件自己保存当前值，行为不变。
+- `useAgentControl` 新增 `kind`：`cascader`、`transfer`、`checkbox`、`number`、`slider`、`rating`、`range`、`date`、`daterange`、`tags`，以及 `label`、`min`、`max`、`step`、`format`、`maxCount`；新导出 `formatAgentDate`、`parseAgentDate`。
+- `Checkbox` 支持 `ref`。
+- 助手不能改禁用的控件和禁用的选项，禁用选项保持原状态；`Checkbox` 半选时报为没有确定值。
+- `useAgentControl` 新增 `clearable`（为 false 时不接受清空）、`normalize`（组件会改写值时，告诉助手实际会存成什么，比如树选择选齐子项后显示为父项）；表格新增 `selectable`。
+- 表格没传选行回调时，不再对助手声明可以选行。
+- 修复：禁用的 `Datepicker`（含 `calendarOnly`）仍能点日期。
+
 ## 0.12.0
 
 - 新增 agent bridge：`SelectOption`（单选、多选）、`RadioGroup`、`CheckboxGroup`、`Toggle` 会把当前值和可选项报给页面上的助手（Forge Agent 0.6），助手通过组件自己的 `onChange` 直接设值，不用模拟点击。`DataTable`、`FullWidthTable` 报列、当前页的行、选中、排序和页码，助手可以直接排序、翻页、选行。

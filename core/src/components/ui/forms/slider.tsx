@@ -1,7 +1,8 @@
 "use client";
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import type { FormAccentColor } from "./form-utils";
 
@@ -68,12 +69,34 @@ export function Slider<Value extends SliderValue = number>(props: SliderProps<Va
   } = props;
   const isRange = Array.isArray(props.value ?? props.defaultValue);
   const thumbs = isRange ? [0, 1] : [0];
+  // Held here rather than in Base UI so the agent bridge can set it when the caller passes no value.
+  const [internal, setInternal] = useState<SliderValue>(props.defaultValue ?? (isRange ? [min, max] : min));
+  const current = props.value === undefined ? internal : props.value;
+  const change = (next: SliderValue) => {
+    if (props.value === undefined) setInternal(next);
+    props.onChange?.(next as Value);
+  };
+  const rootRef = useRef<HTMLDivElement>(null);
+  useAgentControl(rootRef, {
+    kind: isRange ? "range" : "slider",
+    label: typeof label === "string" ? label : ariaLabel,
+    value: current,
+    min,
+    max,
+    step,
+    disabled,
+    set: (next) => {
+      const numbers = (Array.isArray(next) ? next : [next]).map(Number);
+      change(isRange ? [numbers[0], numbers[1] ?? numbers[0]] : numbers[0]);
+      props.onCommit?.((isRange ? [numbers[0], numbers[1] ?? numbers[0]] : numbers[0]) as Value);
+    },
+  });
 
   return (
     <SliderPrimitive.Root
-      value={props.value}
-      defaultValue={props.defaultValue}
-      onValueChange={next => props.onChange?.(next as Value)}
+      ref={rootRef}
+      value={current}
+      onValueChange={next => change(next as SliderValue)}
       onValueCommitted={next => props.onCommit?.(next as Value)}
       min={min}
       max={max}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { AltArrowLeftLinear, AltArrowRightLinear, MagniferLinear } from "../../../icons";
+import { useAgentControl } from "../../../lib/agent-control";
 import type { MotionPreference } from "../../../lib/motion";
 import { cn } from "../../../lib/utils";
 import { CheckboxVisual } from "../checkbox";
@@ -106,6 +107,23 @@ export function Transfer({ items, value, defaultValue = [], onChange, titles, se
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
+  // Disabled items cannot be moved by hand, so the agent keeps them where they are.
+  const agentChosen = (next: unknown) => {
+    const wanted = new Set((Array.isArray(next) ? next : [next]).map(String));
+    return items.filter(item => item.disabled ? chosenSet.has(item.value) : wanted.has(item.value)).map(item => item.value);
+  };
+  const rootRef = useRef<HTMLDivElement>(null);
+  useAgentControl(rootRef, {
+    kind: "transfer",
+    label: typeof rightTitle === "string" ? rightTitle : undefined,
+    value: chosen,
+    options: items.map(item => ({ value: item.value, label: item.label, disabled: item.disabled })),
+    normalize: next => agentChosen(next),
+    set: (next) => {
+      update(agentChosen(next));
+      setChecked(new Set());
+    },
+  });
   function toggle(itemValue: string) {
     setChecked(current => { const next = new Set(current); if (next.has(itemValue)) next.delete(itemValue); else next.add(itemValue); return next; });
   }
@@ -119,7 +137,7 @@ export function Transfer({ items, value, defaultValue = [], onChange, titles, se
 
   const moveButton = "flex size-9 cursor-pointer items-center justify-center rounded-full bg-background text-fg-grey-700 outline outline-1 outline-offset-[-1px] outline-fg-grey-200 transition-colors hover:bg-fg-grey-100 hover:text-fg-black disabled:cursor-not-allowed disabled:opacity-40";
   return (
-    <div className={cn("flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center", className)}>
+    <div ref={rootRef} className={cn("flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center", className)}>
       <Pane title={leftTitle} items={left} checked={checked} onToggle={toggle} onToggleAll={toggleAll} searchable={searchable} color={color} motion={motion} locale={locale} emptyText={emptyText} />
       <div className="flex shrink-0 justify-center gap-2 sm:flex-col">
         <button type="button" aria-label={locale === "en" ? "Move to selected" : "移到已选"} disabled={!leftChecked.length} onClick={() => move(leftChecked, true)} className={moveButton}><AltArrowRightLinear size={18} className="max-sm:rotate-90" /></button>

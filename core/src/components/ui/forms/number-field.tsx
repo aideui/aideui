@@ -1,8 +1,9 @@
 "use client";
 
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
-import { useId, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { MinusLinear, PlusLinear } from "../../../icons";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
 import type { FormAccentColor } from "./form-utils";
@@ -63,6 +64,23 @@ export function NumberField({
   const inputId = useId();
   const errorId = useId();
   const isError = state === "error";
+  // Held here rather than in Base UI so the agent bridge can set it when the caller passes no value.
+  const [internal, setInternal] = useState<number | null>(defaultValue ?? null);
+  const current = value === undefined ? internal : value;
+  const change = (next: number | null) => {
+    if (value === undefined) setInternal(next);
+    onChange?.(next);
+  };
+  const inputRef = useRef<HTMLInputElement>(null);
+  useAgentControl(inputRef, {
+    kind: "number",
+    value: current,
+    min,
+    max,
+    step,
+    disabled: state === "disabled",
+    set: (next) => change(next === "" || next === null ? null : Number(next)),
+  });
 
   return (
     <FieldFrame
@@ -75,9 +93,8 @@ export function NumberField({
       className={cn("max-w-full", className)}
     >
       <NumberFieldPrimitive.Root
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={next => onChange?.(next)}
+        value={current}
+        onValueChange={change}
         min={min}
         max={max}
         step={step}
@@ -93,6 +110,7 @@ export function NumberField({
           </NumberFieldPrimitive.Decrement>
           <span className="flex min-w-0 flex-1 items-center justify-center gap-1">
             <NumberFieldPrimitive.Input
+              ref={inputRef}
               id={inputId}
               placeholder={placeholder}
               aria-invalid={isError || undefined}
