@@ -384,11 +384,21 @@ export function describe(element: Element) {
   return `${control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? "元素"}「${nameOf(element)}」`;
 }
 
-const RISKY_WORDS = /提交|删除|移除|清空|支付|付款|购买|下单|创建|保存|确认|确定|发送|发布|注销|退出登录|submit|delete|remove|pay|purchase|confirm|send|publish/i;
+// English verbs must end a word, so "Saved filters" or "Payment method" is not a commit while
+// "Resubmit" and "Unpublish" still are.
+const RISKY_WORDS = /提交|删除|移除|清空|支付|付款|购买|下单|创建|保存|确认|确定|发送|发布|注销|退出登录|(submit|delete|remove|pay|purchase|confirm|send|publish|save|create|checkout|place order|sign out|log out)\b/i;
+
+// Controls that only change the view (sort, filter, page, select rows, expand). A column called 下单日期
+// does not turn its sort button into a commit.
+const VIEW_ONLY = /^(按.+(排序|筛选)|筛选.*|选择(全部行|第 .+ 行)|第 \d+ 页|上一页|下一页|展开.*|收起.*|调整.+列宽|sort by .+|filter( by)? .+|page \d+|next page|previous page|expand.*|collapse.*)$/i;
+// Field names that contain a risky verb: 创建时间, 付款方式, 发布人.
+const FIELD_NAMES = /(提交|删除|创建|保存|发送|发布|下单|支付|付款|确认)(日期|时间|人|方式|状态|渠道|金额|数量)|\b(submit(ted)?|creat(ed|ion)|sav(ed)?|sent|publish(ed)?|pay(ment)?|purchase|order|delet(ed|ion))\s+(date|time|by|method|status|channel|amount)\b/gi;
 
 /** Clicks that commit something: the user confirms before the agent presses them. */
 export function isRisky(element: Element) {
   if (element.closest("[data-agent-confirm]")) return true;
   if ((element instanceof HTMLButtonElement || element instanceof HTMLInputElement) && element.type === "submit" && element.form) return true;
-  return RISKY_WORDS.test(nameOf(element));
+  const name = nameOf(element);
+  if (VIEW_ONLY.test(name)) return false;
+  return RISKY_WORDS.test(name.replace(FIELD_NAMES, ""));
 }
