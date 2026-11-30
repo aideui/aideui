@@ -2,12 +2,12 @@
   "package": "@forge-ui-official/core",
   "version": "0.11.6",
   "source": "core/src/index.ts",
-  "revision": "afdbaede9c6e74be24175be0750da2ec722cd38e",
+  "revision": "6fb36372ced1e0c5f21e94952e990ab4536855c4",
   "dirty": false,
-  "exportFingerprint": "95f4476b93b833f391536b049efdbea823038388",
-  "generatedAt": "2026-11-25T14:21:49+08:00",
+  "exportFingerprint": "68403d01b78646025fe582c52fd692b243b185e0",
+  "generatedAt": "2026-11-30T11:15:54+08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
-  "componentCount": 746,
+  "componentCount": 753,
   "oneShotDefaultCount": 24,
   "components": [
     {
@@ -501,6 +501,52 @@
       "kind": "type",
       "source": "core/src/components/ui/agent/agent-code-block.tsx",
       "module": "agent/agent-code-block",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "AgentControl",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "AgentControlEntry",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "AgentControlOption",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "agentControls",
+      "kind": "value",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "signature": "() => AgentControlEntry[]",
+      "props": []
+    },
+    {
+      "name": "AgentControlValue",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -24924,6 +24970,16 @@
       "props": []
     },
     {
+      "name": "isAgentChange",
+      "kind": "value",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "signature": "() => boolean",
+      "props": []
+    },
+    {
       "name": "Kbd",
       "kind": "value",
       "source": "core/src/components/ui/data-display.tsx",
@@ -43550,6 +43606,23 @@
           "optional": false,
           "type": "string",
           "description": ""
+        }
+      ]
+    },
+    {
+      "name": "useAgentControl",
+      "kind": "value",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "signature": "(ref: RefObject<HTMLElement | null>, control: AgentControl) => void",
+      "props": [
+        {
+          "name": "current",
+          "optional": false,
+          "type": "HTMLElement | null",
+          "description": "The current value of the ref."
         }
       ]
     },

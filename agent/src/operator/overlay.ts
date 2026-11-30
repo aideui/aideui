@@ -155,7 +155,8 @@ export function endRun() {
 async function settleScroll(element: Element) {
   let last = element.getBoundingClientRect().top;
   for (let frame = 0, still = 0; frame < 60 && still < 3; frame++) {
-    await new Promise(requestAnimationFrame);
+    // Background tabs get no animation frames; the timeout keeps the run going there.
+    await Promise.race([new Promise(requestAnimationFrame), sleep(100)]);
     const top = element.getBoundingClientRect().top;
     still = Math.abs(top - last) < 0.5 ? still + 1 : 0;
     last = top;
@@ -174,7 +175,7 @@ export async function pointAt(element: Element, animate: boolean, center = false
     // A tall block (e.g. generated code) is shown from its top, clear of a sticky header, not cut in the middle.
     if (rect.height > innerHeight * 0.6) scrollBy({ top: rect.top - 96, behavior });
     else element.scrollIntoView({ block: "center", behavior });
-    await settleScroll(element);
+    if (behavior === "smooth") await settleScroll(element);
   }
   const { cursor, ring } = ensureLayer();
   const target = element.getBoundingClientRect();

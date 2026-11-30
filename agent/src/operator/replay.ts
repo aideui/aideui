@@ -51,13 +51,20 @@ export function recordRun(request: string, assistant: UIMessage, { replayable, a
     if (!replayable.has(name) || approved.has(part.toolCallId) || part.state !== "output-available") return undefined;
     const output = part.output as { denied?: boolean } | undefined;
     if (output && typeof output === "object" && output.denied) return undefined;
+    // A batch where some field failed or did not validate is not a run worth repeating.
+    if (typeof part.output === "string" && /^[✗!] /m.test(part.output)) return undefined;
     if (name === "read_page") continue;
     const input = { ...(part.input as Record<string, unknown>) };
-    if (pageTargets.has(name) && typeof input.id === "string") {
-      const label = labelOf(input.id);
-      delete input.id;
-      if (label) Object.assign(input, { name: label.name }, label.group ? { group: label.group } : {});
-      else if (typeof input.name !== "string") return undefined;
+    if (pageTargets.has(name)) {
+      const named = Array.isArray(input.fields) ? (input.fields as Record<string, unknown>[]).map(field => ({ ...field })) : [input];
+      for (const target of named) {
+        if (typeof target.id !== "string") continue;
+        const label = labelOf(target.id);
+        delete target.id;
+        if (label) Object.assign(target, { name: label.name }, label.group ? { group: label.group } : {});
+        else if (typeof target.name !== "string") return undefined;
+      }
+      if (Array.isArray(input.fields)) input.fields = named;
     }
     steps.push({ tool: name, input });
   }

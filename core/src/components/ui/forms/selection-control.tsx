@@ -9,6 +9,7 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useReducedMotion } from "../../../internal/motion";
 import { cn } from "../../../lib/utils";
+import { useAgentControl } from "../../../lib/agent-control";
 import { CheckboxVisual } from "../checkbox";
 import { formAccents, type FormAccentColor } from "./form-utils";
 
@@ -70,6 +71,7 @@ export function Toggle({
   const active = checked ?? internalChecked;
   const noMotion = useReducedMotion(motion);
   const thumbRef = useRef<HTMLSpanElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const drag = useRef<ToggleDrag | null>(null);
   const skipClick = useRef(false);
   const clickDetail = useRef(0);
@@ -101,6 +103,8 @@ export function Toggle({
     if (checked === undefined) setInternalChecked(next);
     onChange?.(next);
   }
+
+  useAgentControl(rootRef, { kind: "switch", value: active, disabled, set: (next) => change(next === true || next === "true" || next === "on") });
 
   function cancelDrag() {
     drag.current = null;
@@ -149,6 +153,7 @@ export function Toggle({
 
   return (
     <SwitchPrimitive.Root
+      ref={rootRef}
       checked={active}
       disabled={disabled}
       name={name}

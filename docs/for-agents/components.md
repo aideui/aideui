@@ -1,6 +1,6 @@
 # Forge 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.11.6，共 746 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.11.6，共 753 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/forge-skill/SKILL.md)
 
@@ -25,6 +25,11 @@
 | AgentCodeDiffType | type | [源码](../../core/src/components/ui/agent/agent-code-block.tsx) | [agent-code-block](../../skills/forge-skill/references/components/agent-code-block.md) |
 | AgentCodeFoldRange | type | [源码](../../core/src/components/ui/agent/agent-code-block.tsx) | [agent-code-block](../../skills/forge-skill/references/components/agent-code-block.md) |
 | AgentCodePiece | type | [源码](../../core/src/components/ui/agent/agent-code-block.tsx) | [agent-code-block](../../skills/forge-skill/references/components/agent-code-block.md) |
+| AgentControl | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
+| AgentControlEntry | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
+| AgentControlOption | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
+| agentControls | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
+| AgentControlValue | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | AgentDiffChange | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentDiffColumn | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentDiffRow | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
@@ -431,6 +436,7 @@
 | InsightChart | type | [源码](../../core/src/components/ui/agent/insight-cards.tsx) | [insight-cards](../../skills/forge-skill/references/components/insight-cards.md) |
 | InsightSeries | type | [源码](../../core/src/components/ui/agent/insight-cards.tsx) | [insight-cards](../../skills/forge-skill/references/components/insight-cards.md) |
 | InsightTone | type | [源码](../../core/src/components/ui/agent/insight-cards.tsx) | [insight-cards](../../skills/forge-skill/references/components/insight-cards.md) |
+| isAgentChange | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | Kbd | value | [源码](../../core/src/components/ui/data-display.tsx) | [data-display](../../skills/forge-skill/references/components/data-display.md) |
 | KebabMenu | value | [源码](../../core/src/components/ui/kebab-menu.tsx) | [kebab-menu](../../skills/forge-skill/references/components/kebab-menu.md) |
 | KebabMenuAccent | type | [源码](../../core/src/components/ui/kebab-menu.tsx) | [kebab-menu](../../skills/forge-skill/references/components/kebab-menu.md) |
@@ -745,6 +751,7 @@
 | TypefaceBlock | value | [源码](../../core/src/components/ui/style-guide.tsx) | [style-guide](../../skills/forge-skill/references/components/style-guide.md) |
 | TypographySizeRow | value | [源码](../../core/src/components/ui/style-guide.tsx) | [style-guide](../../skills/forge-skill/references/components/style-guide.md) |
 | TypographyWeightSample | value | [源码](../../core/src/components/ui/style-guide.tsx) | [style-guide](../../skills/forge-skill/references/components/style-guide.md) |
+| useAgentControl | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | UserCard | value | [源码](../../core/src/components/ui/user-card.tsx) | [user-card](../../skills/forge-skill/references/components/user-card.md) |
 | useToast | value | [源码](../../core/src/components/ui/toast.tsx) | [toast](../../skills/forge-skill/references/components/toast.md) |
 | WalletGoalCard | value | [源码](../../core/src/components/ui/wallet-goal-card.tsx) | [wallet-goal-card](../../skills/forge-skill/references/components/wallet-goal-card.md) |
