@@ -88,6 +88,7 @@ export function PeriodPicker({ granularity, value, defaultValue = null, onChange
     min: formatAgentDate(minDate, agentFormat) ?? undefined,
     max: formatAgentDate(maxDate, agentFormat) ?? undefined,
     disabled,
+    clearable,
     set: (next) => {
       if (next === "" && clearable) return commit(null);
       const start = parseAgentDate(String(next), agentFormat);

@@ -74,12 +74,16 @@ function pointerSequence(element: HTMLElement, x: number, y: number) {
   element.click();
 }
 
-// Exact text first, then a partial match ("思源黑体" finds "思源黑体 Source Han Sans").
+// Exact text first, then a partial match ("思源黑体" finds "思源黑体 Source Han Sans"). A partial match
+// that fits several options is refused rather than guessed ("工程" under both 总部 and 分部).
 function pick<T>(items: T[], textOf: (item: T) => string, wanted: string): T {
   const text = (item: T) => textOf(item).replace(/\s+/g, " ").trim();
-  const found = items.find(item => text(item) === wanted) ?? items.find(item => text(item).includes(wanted) || (text(item) && wanted.includes(text(item))));
-  if (!found) throw new Error(`没有「${wanted}」这个选项，可选：${items.map(text).filter(Boolean).join("、") || "（列表为空）"}`);
-  return found;
+  const exact = items.find(item => text(item) === wanted);
+  if (exact) return exact;
+  const partial = items.filter(item => text(item).includes(wanted) || (text(item) && wanted.includes(text(item))));
+  if (partial.length > 1) throw new Error(`「${wanted}」对应多个选项：${partial.map(text).slice(0, 10).join("、")}，请写完整`);
+  if (!partial.length) throw new Error(`没有「${wanted}」这个选项，可选：${items.map(text).filter(Boolean).join("、") || "（列表为空）"}`);
+  return partial[0];
 }
 
 type FieldValue = string | string[] | boolean | number;
@@ -95,8 +99,16 @@ const nextTask = () => new Promise<void>(resolve => {
   channel.port2.postMessage(null);
 });
 
-const asList = (value: FieldValue) => (Array.isArray(value) ? value : typeof value === "string" ? value.split(/[、,，|｜;；\n]/).map(item => item.trim()).filter(Boolean) : typeof value === "number" ? [String(value)] : []);
-const asBoolean = (value: FieldValue) => value === true || (typeof value === "string" && /^(true|on|yes|1|开|开启|打开|是|启用|勾选|选中)$/i.test(value.trim()));
+const asList = (value: FieldValue) => (Array.isArray(value) ? value : typeof value === "string" ? value.split(/[、,，|｜;；\n]/) : typeof value === "number" ? [String(value)] : []).map(item => item.trim()).filter(Boolean);
+
+// Anything else ("maybe") is refused instead of read as off.
+function asBoolean(value: FieldValue) {
+  if (typeof value === "boolean") return value;
+  const text = String(value).trim();
+  if (/^(true|on|yes|1|开|开启|打开|是|启用|勾选|选中)$/i.test(text)) return true;
+  if (/^(false|off|no|0|关|关闭|否|停用|禁用|不勾选|取消勾选|未勾选|不选)$/i.test(text)) return false;
+  throw new Error(`这里要 true 或 false，「${text}」不明确`);
+}
 
 // Options are matched by label (what the model reads on the page) or by value. Paths ("广东 / 深圳")
 // also match without their separators ("广东深圳").
@@ -104,6 +116,8 @@ function optionValue(control: PageFieldControl, wanted: string) {
   const options = (control.options ?? []).filter(option => !option.disabled);
   const byValue = options.find(option => option.value === wanted);
   if (byValue) return byValue.value;
+  const off = (control.options ?? []).find(option => option.disabled && (option.value === wanted || option.label === wanted));
+  if (off) throw new Error(`「${off.label}」当前不可选`);
   try {
     return pick(options, option => option.label, wanted).value;
   } catch (error) {
@@ -114,15 +128,21 @@ function optionValue(control: PageFieldControl, wanted: string) {
   }
 }
 
-// Numbers as people write them: "1,200", "３", "4.5 星".
+// Numbers as people write them: "1,200", "３", "1.2万", "4.5 星". A percent is read as a fraction
+// when the field's range is 0–1. Several numbers ("1-2") are refused rather than cut to the first.
+const MULTIPLIERS: Record<string, number> = { 千: 1e3, k: 1e3, 万: 1e4, w: 1e4, 亿: 1e8 };
 function asNumber(value: FieldValue, control: PageFieldControl) {
-  const text = typeof value === "number" ? String(value) : Array.isArray(value) || typeof value === "boolean" ? "" : value.normalize("NFKC").replace(/[,\s]/g, "");
-  const found = text.match(/^-?\d+(\.\d+)?/);
-  const number = found ? Number(found[0]) : NaN;
   const min = typeof control.min === "number" ? control.min : undefined;
   const max = typeof control.max === "number" ? control.max : undefined;
   const bounds = min !== undefined || max !== undefined ? `，范围 ${min ?? "不限"}～${max ?? "不限"}` : "";
-  if (!Number.isFinite(number)) throw new Error(`这里要一个数字${bounds}`);
+  const text = typeof value === "number" ? String(value) : Array.isArray(value) || typeof value === "boolean" ? "" : value.normalize("NFKC").replace(/[,\s]/g, "");
+  const found = text.match(/^(-?\d+(?:\.\d+)?)(千|k|万|w|亿)?(%)?([^\d]*)$/i);
+  if (!found) throw new Error(`这里要一个数字${bounds}`);
+  let number = Number(found[1]) * (found[2] ? MULTIPLIERS[found[2].toLowerCase()] : 1);
+  if (found[3]) {
+    if (max === undefined) throw new Error(`「${text}」是百分比，这个控件没有标范围，请直接填数值`);
+    if (max <= 1) number /= 100;
+  }
   if ((min !== undefined && number < min) || (max !== undefined && number > max)) throw new Error(`${number} 超出范围${bounds}`);
   const step = control.kind === "number" ? undefined : control.step ?? 1;
   const base = min ?? 0;
@@ -148,11 +168,17 @@ export function normalizeDate(text: string, format = "YYYY-MM-DD") {
   const source = text.normalize("NFKC").trim();
   const hint = `格式 ${format}`;
   const afternoon = /下午|晚上|傍晚|pm/i.test(source);
+  const morning = /上午|凌晨|早上|am/i.test(source);
   const numbers = (source.match(/\d+/g) ?? []).map(Number);
+  // More numbers than the format holds ("14:05 and 16:30") is two values, not one.
+  const most: Record<string, number> = { YYYY: 1, "YYYY-Qn": 2, "YYYY-MM": 2, "HH:mm": 3, "HH:mm:ss": 3, "YYYY-MM-DD": 3, "YYYY-MM-DD HH:mm": 6, "YYYY-MM-DD HH:mm:ss": 6 };
+  if (numbers.length > (most[format] ?? 3)) throw new Error(`「${text}」里有多个值，这里只要一个，${hint}`);
   const time = (values: number[], withSeconds: boolean) => {
     const [given, minute = 0, second = 0] = values;
     if (given === undefined) throw new Error(`缺少时间，${hint}`);
-    const hour = afternoon && given < 12 ? given + 12 : given;
+    if ((afternoon || morning) && given > 12) throw new Error(`「${text}」不是有效时间，${hint}`);
+    // 12 AM is midnight, 12 PM is noon.
+    const hour = afternoon && given < 12 ? given + 12 : morning && given === 12 ? 0 : given;
     if (hour > 23 || minute > 59 || second > 59) throw new Error(`「${text}」不是有效时间，${hint}`);
     return withSeconds ? `${pad(hour)}:${pad(minute)}:${pad(second)}` : `${pad(hour)}:${pad(minute)}`;
   };
@@ -200,21 +226,37 @@ function checkBounds(control: PageFieldControl, value: string) {
 const isEmpty = (value: FieldValue) => value === "" || (Array.isArray(value) && !value.length);
 
 /** What setting one field means: the value it should end up with, how to read it back, how to apply it. */
-type FieldPlan = { target: unknown; read: () => unknown; show: (value: unknown) => string; apply: () => void };
+type FieldPlan = { target: unknown; read: () => unknown; show: (value: unknown) => string; apply: () => void; ordered?: boolean };
+
+/** Read back when the control has left the page: nothing can be confirmed. */
+const UNREADABLE = Symbol("unreadable");
+
+// Time pickers offer whole steps of minutes (and seconds); other values cannot be picked by hand.
+function checkStep(control: PageFieldControl, value: string) {
+  const step = control.step;
+  const time = value.match(/(\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (!step || step === 1 || !time) return value;
+  if (Number(time[2]) % step || Number(time[3] ?? 0) % step) throw new Error(`${value} 不在可选时间上，分钟${time[3] ? "和秒" : ""}要是 ${step} 的整数倍`);
+  return value;
+}
 
 function planControl(element: HTMLElement, control: PageFieldControl, value: FieldValue): FieldPlan {
   if (control.disabled) throw new Error("当前不可用");
   const labelOf = (item: unknown) => control.options?.find(option => option.value === item)?.label ?? String(item);
   const joiner = control.kind === "range" ? "～" : control.kind === "daterange" ? " ~ " : "、";
-  const show = (current: unknown) => (typeof current === "boolean" ? (current ? (control.kind === "checkbox" ? "已勾选" : "开启") : control.kind === "checkbox" ? "未勾选" : "关闭") : Array.isArray(current) ? current.map(labelOf).join(joiner) || "空" : current == null || current === "" ? "空" : labelOf(current));
+  const show = (current: unknown) => (typeof current === "boolean" ? (current ? (control.kind === "checkbox" ? "已勾选" : "开启") : control.kind === "checkbox" ? "未勾选" : "关闭") : Array.isArray(current) ? current.map(labelOf).join(joiner) || "空" : current == null || current === "" ? (control.kind === "checkbox" ? "半选" : "空") : labelOf(current));
+  if (isEmpty(value) && control.clearable === false) throw new Error("这个控件不能清空");
   let target: string | string[] | boolean | number | number[] | null;
   switch (control.kind) {
     case "switch": case "checkbox":
       target = asBoolean(value);
       break;
-    case "multiselect": case "checkboxes": case "transfer":
-      target = asList(value).map(item => optionValue(control, item));
+    case "multiselect": case "checkboxes": case "transfer": {
+      // Disabled options keep their state, as they would for the user.
+      const kept = (control.options ?? []).filter(option => option.disabled && Array.isArray(control.value) && control.value.map(String).includes(option.value)).map(option => option.value);
+      target = [...new Set([...asList(value).filter(item => !kept.includes(item) && !kept.some(key => labelOf(key) === item)).map(item => optionValue(control, item)), ...kept])];
       break;
+    }
     case "number":
       target = isEmpty(value) ? null : asNumber(value, control);
       break;
@@ -228,7 +270,7 @@ function planControl(element: HTMLElement, control: PageFieldControl, value: Fie
       break;
     }
     case "date":
-      target = isEmpty(value) ? "" : checkBounds(control, normalizeDate(String(value), control.format));
+      target = isEmpty(value) ? "" : checkStep(control, checkBounds(control, normalizeDate(String(value), control.format)));
       break;
     case "daterange": {
       const [start, end] = asPair(value).map(item => checkBounds(control, normalizeDate(item, control.format)));
@@ -255,9 +297,16 @@ function planControl(element: HTMLElement, control: PageFieldControl, value: Fie
     const current = controlOf(element);
     return current && current.kind !== "table" ? current : undefined;
   };
-  // A cleared date or number reads back as null; the plan targets that too.
-  const settled = target === "" ? null : target;
-  return { target: settled, show, read: () => { const current = now()?.value ?? null; return current === "" ? null : current; }, apply: () => (now() ?? control).set(target ?? "") };
+  // A cleared date or number reads back as null; the plan targets that too. When the component rewrites
+  // values (a tree folds a full branch into its parent), the readback is checked against its rewrite.
+  const rewritten = control.normalize && target !== null ? control.normalize(target) : target;
+  const settled = rewritten === "" ? null : rewritten;
+  const read = () => {
+    const current = now();
+    if (!current) return UNREADABLE;
+    return current.value === "" || current.value === undefined ? null : current.value;
+  };
+  return { target: settled, show, read, apply: () => (now() ?? control).set(target ?? ""), ordered: control.kind === "tags" || control.kind === "range" || control.kind === "daterange" };
 }
 
 function planNative(element: HTMLElement, value: FieldValue): FieldPlan {
@@ -282,8 +331,10 @@ function planNative(element: HTMLElement, value: FieldValue): FieldPlan {
   throw new Error("不能直接设值，请用 click 或 type_text");
 }
 
-const sameValue = (left: unknown, right: unknown) => {
-  const normal = (value: unknown) => JSON.stringify(Array.isArray(value) ? [...value].sort() : value ?? null);
+// Selections compare as sets; tags and ranges keep their order.
+const sameValue = (left: unknown, right: unknown, ordered = false) => {
+  if (left === UNREADABLE || right === UNREADABLE) return false;
+  const normal = (value: unknown) => JSON.stringify(Array.isArray(value) && !ordered ? [...value].map(String).sort() : value ?? null);
   return normal(left) === normal(right);
 };
 
@@ -311,7 +362,11 @@ const tableOf = (element: Element) => {
 
 // Also takes a JSON array sent as a string ('["SO-1", "SO-2"]'), another thing models do.
 const rowList = (value: string | string[]) => (Array.isArray(value) ? value : value.split(/[\s、,，|｜]+/)).map(item => item.replace(/^[[\s"'「]+|[\]\s"'」]+$/g, "")).filter(Boolean);
-const selectAll = (value: string | string[]) => (typeof value === "string" ? value : value.length === 1 ? value[0] : "").trim().toLowerCase() === "all";
+// "all" selects every row; ["all"] does too unless a row is keyed "all".
+const selectAll = (value: string | string[], element?: Element) => {
+  if (typeof value === "string") return value.trim().toLowerCase() === "all";
+  return value.length === 1 && value[0].trim().toLowerCase() === "all" && !(element && tableRows(element).some(row => row.key === value[0].trim()));
+};
 
 const DIRECTION_NAMES = { asc: "升序", desc: "降序" } as const;
 
@@ -511,7 +566,7 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
             const value = Array.isArray(field.value) ? field.value.map(String) : field.value;
             const plan = control ? planControl(element, control, value) : planNative(element, typeof value === "number" ? String(value) : value);
             const before = plan.read();
-            if (sameValue(before, plan.target)) {
+            if (sameValue(before, plan.target, plan.ordered)) {
               results.push(`✓ ${describe(element)} 本来就是「${plan.show(before)}」`);
               continue;
             }
@@ -524,12 +579,13 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
             // Read back after the app re-renders: a parent may refuse the value or rewrite it, and the next
             // field's change handler must already see this one.
             let now = plan.read();
-            for (let tick = 0; tick < 40 && !sameValue(now, plan.target); tick++) {
+            for (let tick = 0; tick < 40 && !sameValue(now, plan.target, plan.ordered); tick++) {
               await nextTask();
               now = plan.read();
             }
-            if (sameValue(now, plan.target)) results.push(`✓ ${describe(element)} 已设为「${plan.show(now)}」`);
-            else if (!sameValue(now, before)) results.push(`✗「${field.name}」：页面把它改成了「${plan.show(now)}」，不是要设的「${plan.show(plan.target)}」`);
+            if (now === UNREADABLE) results.push(`✗「${field.name}」：设置后这个控件不在页面上了，无法确认是否生效`);
+            else if (sameValue(now, plan.target, plan.ordered)) results.push(`✓ ${describe(element)} 已设为「${plan.show(now)}」`);
+            else if (!sameValue(now, before, plan.ordered)) results.push(`✗「${field.name}」：页面把它改成了「${plan.show(now)}」，不是要设的「${plan.show(plan.target)}」`);
             else results.push(`✗「${field.name}」：没有生效，页面没有接受「${plan.show(plan.target)}」`);
           } catch (error) {
             results.push(`✗「${field.name}」：${(error instanceof Error ? error.message : String(error)).split("\n")[0]}`);
@@ -560,8 +616,8 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
       },
       needsApprovalFor: ({ id }) => needsConfirm(peekElement(id)),
       execute: ({ id, name, sort, page, select: given }) => step(`操作表格「${name}」`, async started => {
-        const select = given === undefined ? undefined : selectAll(given) ? "all" : rowList(given);
         const element = elementFor(id, name);
+        const select = given === undefined ? undefined : selectAll(given, element) ? "all" : rowList(given);
         const initial = tableOf(element);
         if (!initial) throw new Error(`${describe(element)} 不是可直接操作的表格`);
         if (!sort && page === undefined && !select) throw new Error("sort、page、select 至少要给一项");
@@ -603,10 +659,17 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
           return `✓ 已翻到第 ${page} 页`;
         });
         if (select) await attempt("选行", async () => {
+          // Selecting after a failed sort or page change would pick rows from the wrong view.
+          if (results.some(line => line.startsWith("✗"))) throw new Error("前面的排序或翻页没有完成，没有改选择");
           if (!current().select || !current().selected) throw new Error("这个表格不能选行");
-          const { keys, missing } = select === "all" ? { keys: tableRows(element).map(row => row.key), missing: [] } : rowKeysOf(element, select);
+          const selectable = current().selectable ? new Set(current().selectable) : undefined;
+          const rows = tableRows(element).filter(row => !selectable || selectable.has(row.key));
+          if (select === "all" && !rows.length) throw new Error(current().rowCount ? "当前页的行还没有显示出来，没有改选择" : "表格里没有行");
+          const { keys, missing } = select === "all" ? { keys: rows.map(row => row.key), missing: [] } : rowKeysOf(element, select);
           if (missing.length) throw new Error(`当前页没有这些行：${missing.join("、")}，没有改选择`);
-          const onPage = new Set(tableRows(element).map(row => row.key));
+          const locked = selectable ? keys.filter(key => !selectable.has(key)) : [];
+          if (locked.length) throw new Error(`这些行不能单独选：${locked.join("、")}，没有改选择`);
+          const onPage = new Set(rows.map(row => row.key));
           const chosen = () => current().selected!.filter(key => onPage.has(key));
           const wanted = new Set(keys);
           const matches = () => chosen().length === wanted.size && chosen().every(key => wanted.has(key));

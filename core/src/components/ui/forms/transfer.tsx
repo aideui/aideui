@@ -107,16 +107,20 @@ export function Transfer({ items, value, defaultValue = [], onChange, titles, se
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
+  // Disabled items cannot be moved by hand, so the agent keeps them where they are.
+  const agentChosen = (next: unknown) => {
+    const wanted = new Set((Array.isArray(next) ? next : [next]).map(String));
+    return items.filter(item => item.disabled ? chosenSet.has(item.value) : wanted.has(item.value)).map(item => item.value);
+  };
   const rootRef = useRef<HTMLDivElement>(null);
   useAgentControl(rootRef, {
     kind: "transfer",
     label: typeof rightTitle === "string" ? rightTitle : undefined,
     value: chosen,
     options: items.map(item => ({ value: item.value, label: item.label, disabled: item.disabled })),
+    normalize: next => agentChosen(next),
     set: (next) => {
-      const wanted = new Set((Array.isArray(next) ? next : [next]).map(String));
-      // Disabled items cannot be moved by hand, so the agent keeps them where they are.
-      update(items.filter(item => item.disabled ? chosenSet.has(item.value) : wanted.has(item.value)).map(item => item.value));
+      update(agentChosen(next));
       setChecked(new Set());
     },
   });

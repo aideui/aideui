@@ -100,6 +100,7 @@ export function Cascader({ options, value, defaultValue = [], onChange, changeOn
     value: path.length ? path.join(PATH_KEY) : null,
     options: paths,
     disabled,
+    clearable,
     set: (next) => {
       const key = String(Array.isArray(next) ? next.join(PATH_KEY) : next);
       if (!key && clearable) return commit([]);

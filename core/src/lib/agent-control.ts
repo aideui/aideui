@@ -45,6 +45,13 @@ export type AgentFieldControl = {
   format?: AgentDateFormat;
   /** Tags: how many values it holds at most. */
   maxCount?: number;
+  /** False when the field cannot be emptied; empty values are then refused. */
+  clearable?: boolean;
+  /**
+   * What `set(value)` would end up storing, when the component rewrites it: a tree folding a full
+   * branch into its parent, tags trimmed or deduplicated. The agent compares its readback against this.
+   */
+  normalize?: (value: AgentControlValue) => AgentControlValue | null;
   set: (value: AgentControlValue) => void;
 };
 
@@ -67,6 +74,8 @@ export type AgentTableControl = {
   loading?: boolean;
   /** Replaces the selection with these row keys (rows on the current page). */
   select?: (keys: string[]) => void;
+  /** Rendered rows that can be selected, when not all can (index-based selection skips child rows). */
+  selectable?: string[];
   /** Same as pressing the column's sort button once. */
   sortBy?: (column: string) => void;
   goToPage?: (page: number) => void;
@@ -103,6 +112,18 @@ export function agentControls(): AgentControlEntry[] {
 }
 
 /** Registers a component with the page's agent bridge while it is mounted. */
+// Disabled fields and options are out of reach for the agent as they are for the user: a disabled
+// option keeps its state, whatever the requested value says.
+function guardedSet(control: AgentFieldControl, value: AgentControlValue) {
+  if (control.disabled) return;
+  const off = new Set((control.options ?? []).filter(option => option.disabled).map(option => option.value));
+  if (off.size && Array.isArray(value)) {
+    const now = Array.isArray(control.value) ? control.value.map(String) : [];
+    value = [...value.map(String).filter(item => !off.has(item)), ...now.filter(item => off.has(item))];
+  } else if (off.has(String(value))) return;
+  control.set(value);
+}
+
 export function useAgentControl(ref: RefObject<HTMLElement | null>, control: AgentControl, enabled = true) {
   const latest = useRef(control);
   useLayoutEffect(() => {
@@ -123,7 +144,7 @@ export function useAgentControl(ref: RefObject<HTMLElement | null>, control: Age
     };
     const read = (): AgentControl => {
       const control = latest.current;
-      if (control.kind !== "table") return { ...control, set: attributed((value: AgentControlValue) => latest.current.kind !== "table" && latest.current.set(value)) };
+      if (control.kind !== "table") return { ...control, set: attributed((value: AgentControlValue) => { if (latest.current.kind !== "table") guardedSet(latest.current, value); }) };
       const current = () => latest.current as AgentTableControl;
       return {
         ...control,

@@ -40,6 +40,8 @@ export type PageFieldControl = {
   /** For date kinds: YYYY-MM-DD, YYYY-MM-DD HH:mm(:ss), HH:mm(:ss), YYYY-MM, YYYY-Qn or YYYY. */
   format?: string;
   maxCount?: number;
+  clearable?: boolean;
+  normalize?: (value: PageFieldValue) => PageFieldValue | null;
   set: (value: PageFieldValue) => void;
 };
 
@@ -52,6 +54,7 @@ export type PageTableControl = {
   page?: { current: number; total: number };
   loading?: boolean;
   select?: (keys: string[]) => void;
+  selectable?: string[];
   sortBy?: (column: string) => void;
   goToPage?: (page: number) => void;
 };
@@ -149,7 +152,7 @@ function controlState(control: PageFieldControl): string[] {
   const bounds = control.min !== undefined || control.max !== undefined ? `范围 ${control.min ?? "不限"}～${control.max ?? "不限"}` : "";
   switch (control.kind) {
     case "switch": state.push(control.value === true ? "已开启" : "已关闭"); break;
-    case "checkbox": state.push(control.value === true ? "已勾选" : "未勾选"); break;
+    case "checkbox": state.push(control.value === true ? "已勾选" : control.value === null ? "半选" : "未勾选"); break;
     case "number": case "slider": case "rating": case "range":
       state.push(empty ? "未填" : `当前 ${Array.isArray(control.value) ? control.value.join("～") : control.value}`, bounds);
       if (control.step && control.step !== 1) state.push(`步长 ${control.step}`);

@@ -6,6 +6,10 @@
 - 上面这些组件不受控时（只传 `defaultValue`）由组件自己保存当前值，行为不变。
 - `useAgentControl` 新增 `kind`：`cascader`、`transfer`、`checkbox`、`number`、`slider`、`rating`、`range`、`date`、`daterange`、`tags`，以及 `label`、`min`、`max`、`step`、`format`、`maxCount`；新导出 `formatAgentDate`、`parseAgentDate`。
 - `Checkbox` 支持 `ref`。
+- 助手不能改禁用的控件和禁用的选项，禁用选项保持原状态；`Checkbox` 半选时报为没有确定值。
+- `useAgentControl` 新增 `clearable`（为 false 时不接受清空）、`normalize`（组件会改写值时，告诉助手实际会存成什么，比如树选择选齐子项后显示为父项）；表格新增 `selectable`。
+- 表格没传选行回调时，不再对助手声明可以选行。
+- 修复：禁用的 `Datepicker`（含 `calendarOnly`）仍能点日期。
 
 ## 0.12.0
 

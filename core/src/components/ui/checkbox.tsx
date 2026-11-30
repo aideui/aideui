@@ -76,7 +76,7 @@ export function Checkbox({
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) {
   const prevented = useRef(false);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
-  useAgentControl(buttonRef, { kind: "checkbox", value: checked, disabled, set: next => onChange?.(Boolean(next)) }, Boolean(onChange));
+  useAgentControl(buttonRef, { kind: "checkbox", value: indeterminate ? null : checked, disabled, set: next => onChange?.(Boolean(next)) }, Boolean(onChange));
   const attachRef = (node: HTMLButtonElement | null) => {
     buttonRef.current = node;
     if (typeof ref === "function") ref(node);

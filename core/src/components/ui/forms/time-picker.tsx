@@ -164,6 +164,7 @@ export function TimePicker({ value, defaultValue, onChange, withSeconds = false,
     value: parsed ? format(parsed) : null,
     step,
     disabled,
+    clearable,
     set: (next) => {
       const text = String(next).trim();
       if (!text && clearable) return set("");

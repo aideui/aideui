@@ -106,22 +106,24 @@ export function TreeSelect(props: TreeSelectProps) {
     label: [...parents.map(parent => textOf(index.get(parent)!.node)), textOf(node)].join(" / "),
     disabled: node.disabled || parents.some(parent => index.get(parent)?.node.disabled),
   })), [index]);
+  const highest = (list: string[]) => list.filter(id => !index.get(id)?.parents.some(parent => list.includes(parent)));
+  const agentWanted = (next: unknown) => (Array.isArray(next) ? next : [next]).map(String).filter(id => index.has(id) && !agentOptions.find(option => option.value === id)?.disabled);
+  // A parent stands for its branch, as when the user checks it in the tree.
+  const agentChecked = (next: unknown) => {
+    const leaves = (id: string): string[] => {
+      const node = index.get(id)!.node;
+      return node.disabled ? [] : node.children?.length ? node.children.flatMap(child => leaves(child.id)) : [id];
+    };
+    return normalizeChecked(agentWanted(next).flatMap(leaves), index);
+  };
   useAgentControl(fieldRef, {
     kind: multiple ? "multiselect" : "select",
     label: label ?? placeholder,
     value: multiple ? shown : single,
     options: agentOptions,
     disabled,
-    set: (next) => {
-      const wanted = (Array.isArray(next) ? next : [next]).map(String).filter(id => index.has(id) && !agentOptions.find(option => option.value === id)?.disabled);
-      if (!multiple) return setSingle(wanted[0] ?? null);
-      // A parent stands for its branch, as when the user checks it in the tree.
-      const leaves = (id: string): string[] => {
-        const node = index.get(id)!.node;
-        return node.disabled ? [] : node.children?.length ? node.children.flatMap(child => leaves(child.id)) : [id];
-      };
-      setMulti(normalizeChecked(wanted.flatMap(leaves), index));
-    },
+    normalize: next => (multiple ? highest(agentChecked(next)) : agentWanted(next)[0] ?? null),
+    set: next => (multiple ? setMulti(agentChecked(next)) : setSingle(agentWanted(next)[0] ?? null)),
   });
   const removeBranch = (id: string) => {
     const drop = new Set([id, ...[...index.entries()].filter(([, entry]) => entry.parents.includes(id)).map(([key]) => key)]);

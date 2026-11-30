@@ -151,6 +151,7 @@ export function Datepicker({
     min: formatAgentDate(minDate, "YYYY-MM-DD") ?? undefined,
     max: formatAgentDate(maxDate, "YYYY-MM-DD") ?? undefined,
     disabled: isDisabled,
+    clearable: false,
     set: (next) => {
       if (mode === "single") {
         const date = agentDay(Array.isArray(next) ? next[0] : next);
@@ -220,7 +221,7 @@ export function Datepicker({
   }
 
   function handleDayClick(date: Date) {
-    if (blocked(date)) return;
+    if (isDisabled || blocked(date)) return;
     setFocusedDate(date); setHoverDate(undefined);
     if (mode === "single") { onChange?.(date); if (!inline) { setOpen(false); triggerRef.current?.focus(); } return; }
     if (!pickingEnd || !pickedStart) {
@@ -390,7 +391,7 @@ export function Datepicker({
                             aria-label={formatDate(new Date(viewYear, viewMonth, day), locale)}
                             data-date={toDateNum(new Date(viewYear, viewMonth, day))}
                             tabIndex={day === tabDay ? 0 : -1}
-                            disabled={blocked(new Date(viewYear, viewMonth, day))}
+                            disabled={isDisabled || blocked(new Date(viewYear, viewMonth, day))}
                             onKeyDown={event => dayKey(event, new Date(viewYear, viewMonth, day))}
                             onPointerEnter={() => pickingEnd && setHoverDate(new Date(viewYear, viewMonth, day))}
                             aria-pressed={!!isEndpoint}

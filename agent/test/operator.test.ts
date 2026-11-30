@@ -279,6 +279,75 @@ test("set_fields fills numbers, dates, ranges, paths and tags in each control's 
   }
 });
 
+test("set_fields refuses unclear values instead of guessing, and reads back what the component actually keeps", async () => {
+  document.body.insertAdjacentHTML("beforeend", `
+    <p>部门</p><div id="dept"></div>
+    <p>通知</p><button role="switch" aria-label="通知" id="notify"></button>
+    <p>额度</p><div id="quota"></div>
+    <p>比例</p><div id="ratio"></div>
+    <p>提醒</p><div id="remind"></div>
+    <p>交付日</p><div id="due"></div>
+    <p>成员</p><div id="members"></div>
+    <p>标签</p><div id="labels"></div>
+    <p>树</p><div id="tree"></div>
+    <p>临时</p><div id="gone"></div>`);
+  const state: Record<string, unknown> = { dept: "", notify: true, quota: null, ratio: null, remind: null, due: "2026-11-01", members: ["boss"], labels: [], tree: [], gone: "a" };
+  const live = (key: string, control: Record<string, unknown>) => Object.defineProperty({ ...control, set: (next: unknown) => { state[key] = next; } }, "value", { get: () => state[key], enumerable: true });
+  const fold = (next: string[]) => (next.includes("fe") && next.includes("be") ? ["rd"] : next);
+  const unregister = [
+    registerControl(document.getElementById("dept")!, live("dept", { kind: "cascader", options: [{ value: "hq|eng", label: "总部 / 工程" }, { value: "br|eng", label: "分部 / 工程" }] })),
+    registerControl(document.getElementById("notify")!, live("notify", { kind: "switch" })),
+    registerControl(document.getElementById("quota")!, live("quota", { kind: "number" })),
+    registerControl(document.getElementById("ratio")!, live("ratio", { kind: "number", min: 0, max: 1 })),
+    registerControl(document.getElementById("remind")!, live("remind", { kind: "date", format: "YYYY-MM-DD HH:mm", step: 15 })),
+    registerControl(document.getElementById("due")!, live("due", { kind: "date", format: "YYYY-MM-DD", clearable: false })),
+    registerControl(document.getElementById("members")!, live("members", { kind: "transfer", options: [{ value: "boss", label: "老板", disabled: true }, { value: "li", label: "李雷" }] })),
+    // The component keeps tags in its own order, reversed here, which is not what was asked.
+    registerControl(document.getElementById("labels")!, Object.defineProperty({ kind: "tags", set: (next: string[]) => { state.labels = [...next].reverse(); } }, "value", { get: () => state.labels, enumerable: true })),
+    // A full branch folds into its parent.
+    registerControl(document.getElementById("tree")!, Object.defineProperty({ kind: "multiselect", options: [{ value: "rd", label: "研发" }, { value: "fe", label: "研发 / 前端" }, { value: "be", label: "研发 / 后端" }], normalize: fold, set: (next: string[]) => { state.tree = fold(next); } }, "value", { get: () => state.tree, enumerable: true })),
+  ];
+  let goneControl = registerControl(document.getElementById("gone")!, { kind: "select", value: "a", options: [{ value: "a", label: "甲" }, { value: "b", label: "乙" }], set: () => { goneControl(); } });
+  unregister.push(() => goneControl());
+  try {
+    const page = readPage();
+    const tools = Object.fromEntries(pageTools({ mode: "direct" }).map(item => [item.name, item]));
+    const field = (text: string, name: string, value: unknown) => ({ id: idOf(page, text), name, value });
+    const output = String(await Promise.resolve(tools.set_fields.execute({ fields: [
+      field("「部门」", "部门", "工程"),
+      field("「通知」", "通知", "maybe"),
+      field("「额度」", "额度", "1.2万"),
+      field("「比例」", "比例", "50%"),
+      field("「提醒」", "提醒", "2026-11-30 14:05"),
+      field("「提醒」", "提醒", "2026-11-30 12 AM"),
+      field("「交付日」", "交付日", ""),
+      field("「成员」", "成员", ["李雷"]),
+      field("「标签」", "标签", ["甲", "乙"]),
+      field("「树」", "树", ["研发 / 前端", "研发 / 后端"]),
+      field("「临时」", "临时", "乙"),
+    ] })).catch((error: Error) => error.message));
+    assert.match(output, /✗「部门」：「工程」对应多个选项：总部 \/ 工程、分部 \/ 工程，请写完整/);
+    assert.match(output, /✗「通知」：这里要 true 或 false/);
+    assert.equal(state.notify, true);
+    assert.equal(state.quota, 12000);
+    assert.equal(state.ratio, 0.5);
+    assert.match(output, /2026-11-30 14:05 不在可选时间上，分钟要是 15 的整数倍/);
+    assert.equal(state.remind, "2026-11-30 00:00", "12 AM is midnight");
+    assert.match(output, /✗「交付日」：这个控件不能清空/);
+    assert.deepEqual(state.members, ["li", "boss"], "a disabled member stays chosen");
+    assert.match(output, /✓ 穿梭框「成员」 已设为/);
+    assert.match(output, /✗「标签」：页面把它改成了「乙、甲」/);
+    assert.match(output, /✓ 多选下拉框「树」 已设为「研发」/);
+    assert.match(output, /✗「临时」：设置后这个控件不在页面上了/);
+
+    const twoTimes = String(await Promise.resolve(tools.set_fields.execute({ fields: [field("「提醒」", "提醒", "14:00 and 16:30")] })).catch((error: Error) => error.message));
+    assert.match(twoTimes, /✗「提醒」：.*格式 YYYY-MM-DD HH:mm/);
+    assert.equal(state.remind, "2026-11-30 00:00");
+  } finally {
+    unregister.forEach(remove => remove());
+  }
+});
+
 test("a registered table is read as columns and rows, and operate_table sorts, pages and selects with readback", async () => {
   const people = [{ id: "u1", name: "李雷", age: "30" }, { id: "u2", name: "王芳", age: "25" }];
   document.body.querySelector("main")!.insertAdjacentHTML("beforeend", `
@@ -326,9 +395,13 @@ test("a registered table is read as columns and rows, and operate_table sorts, p
     await tools.operate_table.execute({ id, name: "成员", select: "all" });
     assert.deepEqual(selected, ["u1", "u2"]);
 
-    const partial = String(await Promise.resolve(tools.operate_table.execute({ id, name: "成员", sort: { column: "姓名", direction: "asc" }, select: ["u9"] })).catch((error: Error) => error.message));
+    const partial = String(await Promise.resolve(tools.operate_table.execute({ id, name: "成员", sort: { column: "姓名", direction: "asc" }, select: ["u1"] })).catch((error: Error) => error.message));
     assert.match(partial, /✗ 排序：「姓名」不能排序/);
-    assert.match(partial, /✗ 选行：当前页没有这些行：u9/);
+    assert.match(partial, /✗ 选行：前面的排序或翻页没有完成，没有改选择/);
+    assert.deepEqual(selected, ["u1", "u2"], "a failed sort leaves the selection alone");
+
+    const unknown = String(await Promise.resolve(tools.operate_table.execute({ id, name: "成员", select: ["u9"] })).catch((error: Error) => error.message));
+    assert.match(unknown, /✗ 选行：当前页没有这些行：u9/);
     assert.deepEqual(selected, ["u1", "u2"], "an unknown row leaves the selection alone");
 
     await assert.rejects(Promise.resolve(tools.set_fields.execute({ fields: [{ id, name: "成员", value: "x" }] })), /用 operate_table/);

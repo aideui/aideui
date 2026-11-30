@@ -71,12 +71,15 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
     value: formatAgentDate(current, agentFormat),
     min: formatAgentDate(minDate, agentFormat) ?? undefined,
     max: formatAgentDate(maxDate, agentFormat) ?? undefined,
+    step,
+    clearable,
     disabled,
     set: (next) => {
       if (next === "" && clearable) return commit(null);
       const date = parseAgentDate(String(next), agentFormat);
-      // Out-of-range or malformed values are refused, as the picker would never offer them.
-      if (date && !(minDate && date < minDate) && !(maxDate && date > maxDate)) commit(date);
+      // Out-of-range, off-step or malformed values are refused, as the picker would never offer them.
+      const onStep = date && date.getMinutes() % step === 0 && (!withSeconds || date.getSeconds() % step === 0);
+      if (date && onStep && !(minDate && date < minDate) && !(maxDate && date > maxDate)) commit(date);
     },
   });
   const time: TimeParts | null = draft ? [draft.getHours(), draft.getMinutes(), draft.getSeconds()] : null;

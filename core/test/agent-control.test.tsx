@@ -241,3 +241,33 @@ test("agent bridge: every value component reports and takes its value, uncontrol
     await env.cleanup();
   }
 });
+
+test("agent bridge: disabled fields and options are out of reach, rewrites are reported, tables only offer what they can do", async () => {
+  const env = setup();
+  const calls: string[] = [];
+  try {
+    await act(async () => env.root.render(<>
+      <RadioGroup ariaLabel="锁定" disabled defaultValue="a" options={[{ value: "a", label: "甲" }, { value: "b", label: "乙" }]} onChange={() => calls.push("radio")} />
+      <CheckboxGroup ariaLabel="渠道" defaultValue={["mail"]} options={[{ value: "mail", label: "邮件", disabled: true }, { value: "im", label: "飞书" }, { value: "sms", label: "短信", disabled: true }]} />
+      <Checkbox aria-label="全选" checked={false} indeterminate onChange={() => undefined} />
+      <TreeSelect multiple label="部门" nodes={[{ id: "rd", label: "研发", children: [{ id: "fe", label: "前端" }, { id: "be", label: "后端" }] }]} />
+      <TagInput label="标签" />
+      <DataTable title="只读" columns={[{ key: "name", header: "姓名", render: (row: { id: string }) => row.id }]} rows={[{ id: "u1" }]} getRowKey={row => row.id} showCheckbox />
+    </>));
+    await set("radio", "b");
+    assert.equal(field("radio").value, "a");
+    assert.deepEqual(calls, [], "a disabled group does not call onChange");
+
+    await set("checkboxes", ["im", "sms"]);
+    assert.deepEqual(field("checkboxes").value, ["im", "mail"], "disabled options keep their state");
+
+    assert.equal(field("checkbox").value, null, "a partly checked box reports no definite value");
+
+    assert.deepEqual(field("multiselect").normalize?.(["fe", "be"]), ["rd"], "a full branch folds into its parent");
+    assert.deepEqual(field("tags").normalize?.([" Beta  ", "Beta", "x"]), ["Beta", "x"]);
+
+    assert.equal((control("table").control as AgentTableControl).select, undefined, "no selection handler, no select");
+  } finally {
+    await env.cleanup();
+  }
+});
