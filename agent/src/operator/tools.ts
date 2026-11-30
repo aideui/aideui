@@ -150,9 +150,9 @@ export function normalizeDate(text: string, format = "YYYY-MM-DD") {
   const afternoon = /下午|晚上|傍晚|pm/i.test(source);
   const numbers = (source.match(/\d+/g) ?? []).map(Number);
   const time = (values: number[], withSeconds: boolean) => {
-    let [hour, minute = 0, second = 0] = values;
-    if (hour === undefined) throw new Error(`缺少时间，${hint}`);
-    if (afternoon && hour < 12) hour += 12;
+    const [given, minute = 0, second = 0] = values;
+    if (given === undefined) throw new Error(`缺少时间，${hint}`);
+    const hour = afternoon && given < 12 ? given + 12 : given;
     if (hour > 23 || minute > 59 || second > 59) throw new Error(`「${text}」不是有效时间，${hint}`);
     return withSeconds ? `${pad(hour)}:${pad(minute)}:${pad(second)}` : `${pad(hour)}:${pad(minute)}`;
   };
