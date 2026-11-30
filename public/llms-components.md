@@ -2,7 +2,7 @@
 
 Package: @forge-ui-official/core@0.12.0
 Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 0dedd4bd76f0ec395781809a2700c5309d17d06949d1268ddf0e0c18e9d040cb
+Source fingerprint: 3cef08703f91538e89f3cf484f521937e35f1a171a6a4dcbae90c83b0a3b37d5
 
 ## Adopted rules / 采用规则
 
@@ -1141,7 +1141,10 @@ export type AgentTableControl = {
   loading?: boolean;
   /** Replaces the selection with these row keys (rows on the current page). */
   select?: (keys: string[]) => void;
-  /** Rendered rows that can be selected, when not all can (index-based selection skips child rows). */
+  /**
+   * Keys of every row on the current page that can be selected, rendered or not (a virtualized body
+   * mounts only some; index-based selection skips child rows). "Select all" means these.
+   */
   selectable?: string[];
   /** Same as pressing the column's sort button once. */
   sortBy?: (column: string) => void;

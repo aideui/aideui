@@ -101,7 +101,10 @@ export type AgentTableControl = {
   loading?: boolean;
   /** Replaces the selection with these row keys (rows on the current page). */
   select?: (keys: string[]) => void;
-  /** Rendered rows that can be selected, when not all can (index-based selection skips child rows). */
+  /**
+   * Keys of every row on the current page that can be selected, rendered or not (a virtualized body
+   * mounts only some; index-based selection skips child rows). "Select all" means these.
+   */
   selectable?: string[];
   /** Same as pressing the column's sort button once. */
   sortBy?: (column: string) => void;
