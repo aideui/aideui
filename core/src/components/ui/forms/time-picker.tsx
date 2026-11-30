@@ -4,6 +4,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ClockCircleLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingIconButtonClass, type FloatingFieldShape } from "./floating-field";
@@ -156,6 +157,21 @@ export function TimePicker({ value, defaultValue, onChange, withSeconds = false,
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
+  useAgentControl(fieldRef, {
+    kind: "date",
+    format: withSeconds ? "HH:mm:ss" : "HH:mm",
+    label: label ?? placeholder,
+    value: parsed ? format(parsed) : null,
+    step,
+    disabled,
+    set: (next) => {
+      const text = String(next).trim();
+      if (!text && clearable) return set("");
+      const time = parse(text);
+      // Only times the columns offer: whole steps of minutes (and seconds).
+      if (time && time[0] < 24 && time[1] < 60 && time[2] < 60 && time.slice(1, parts).every(unit => unit % step === 0)) set(format(time));
+    },
+  });
 
   return (
     <FieldFrame label={label} errorMessage={errorMessage} showError={state === "error"} errorId={errorId} inputId={triggerId} className={cn("max-w-full", className)}>

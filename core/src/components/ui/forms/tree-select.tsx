@@ -4,6 +4,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useId, useMemo, useRef, useState } from "react";
 import { AltArrowDownLinear, CloseCircleLinear, MagniferLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { Tree, type TreeNode } from "../tree";
 import { FieldFrame } from "./field-utils";
@@ -99,6 +100,29 @@ export function TreeSelect(props: TreeSelectProps) {
     if (props.value === undefined) setInnerMulti(next);
     (props.onChange as ((ids: string[]) => void) | undefined)?.(next);
   }
+  // Options carry their path ("研发 / 前端"), so same-named nodes in different branches stay apart.
+  const agentOptions = useMemo(() => [...index.entries()].map(([id, { node, parents }]) => ({
+    value: id,
+    label: [...parents.map(parent => textOf(index.get(parent)!.node)), textOf(node)].join(" / "),
+    disabled: node.disabled || parents.some(parent => index.get(parent)?.node.disabled),
+  })), [index]);
+  useAgentControl(fieldRef, {
+    kind: multiple ? "multiselect" : "select",
+    label: label ?? placeholder,
+    value: multiple ? shown : single,
+    options: agentOptions,
+    disabled,
+    set: (next) => {
+      const wanted = (Array.isArray(next) ? next : [next]).map(String).filter(id => index.has(id) && !agentOptions.find(option => option.value === id)?.disabled);
+      if (!multiple) return setSingle(wanted[0] ?? null);
+      // A parent stands for its branch, as when the user checks it in the tree.
+      const leaves = (id: string): string[] => {
+        const node = index.get(id)!.node;
+        return node.disabled ? [] : node.children?.length ? node.children.flatMap(child => leaves(child.id)) : [id];
+      };
+      setMulti(normalizeChecked(wanted.flatMap(leaves), index));
+    },
+  });
   const removeBranch = (id: string) => {
     const drop = new Set([id, ...[...index.entries()].filter(([, entry]) => entry.parents.includes(id)).map(([key]) => key)]);
     setMulti(ids.filter(item => !drop.has(item) && !index.get(id)?.parents.includes(item)));

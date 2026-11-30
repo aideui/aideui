@@ -3,4 +3,4 @@ export * from "./components/layouts";
 export { cn } from "./lib/utils";
 
 export type { MotionPreference } from "./lib/motion";
-export { agentControls, isAgentChange, useAgentControl, type AgentControl, type AgentControlEntry, type AgentFieldControl, type AgentTableColumn, type AgentTableControl, type AgentControlOption, type AgentControlValue } from "./lib/agent-control";
+export { agentControls, formatAgentDate, isAgentChange, parseAgentDate, useAgentControl, type AgentControl, type AgentControlEntry, type AgentDateFormat, type AgentFieldControl, type AgentFieldKind, type AgentTableColumn, type AgentTableControl, type AgentControlOption, type AgentControlValue } from "./lib/agent-control";

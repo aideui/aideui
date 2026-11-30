@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { StarBold } from "../../icons";
 import { useReducedMotion } from "../../internal/motion";
+import { useAgentControl } from "../../lib/agent-control";
 import type { MotionPreference } from "../../lib/motion";
 
 export type RatingStarsSize = "sm" | "md" | "lg";
@@ -27,9 +28,11 @@ export function RatingStars({ value, total = 5, showValue = true, size = "md", c
   const shown = interactive && !disabled ? preview ?? current : current;
   const filled = Math.round(shown);
   const select = (next: number) => { if (interactive && !disabled) onChange?.(Math.min(count, Math.max(0, next))); };
+  const sliderRef = useRef<HTMLDivElement>(null);
+  useAgentControl(sliderRef, { kind: "rating", value: current, min: 0, max: count, step: 1, disabled, set: next => select(Number(next)) }, interactive);
   return <div className={`inline-flex items-center gap-1 ${className}`} data-motion={reduced ? "none" : motion}>
     {showValue && <span className={`${s.text} font-medium text-fg-grey-700 tracking-fg`}>{current.toFixed(1)}/{count}</span>}
-    <div className="inline-flex items-center gap-1" role={interactive ? "slider" : undefined} tabIndex={interactive && !disabled ? 0 : undefined}
+    <div ref={sliderRef} className="inline-flex items-center gap-1" role={interactive ? "slider" : undefined} tabIndex={interactive && !disabled ? 0 : undefined}
       aria-label={interactive ? ariaLabel ?? (locale === "zh" ? "评分" : "Rating") : undefined}
       aria-valuemin={interactive ? 0 : undefined} aria-valuemax={interactive ? count : undefined} aria-valuenow={interactive ? current : undefined}
       aria-valuetext={interactive ? locale === "zh" ? `${current} / ${count} 星` : `${current} of ${count} stars` : undefined} aria-disabled={interactive ? disabled : undefined}

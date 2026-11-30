@@ -210,6 +210,75 @@ test("set_fields reads back: a refused value fails, validation is reported, comm
   }
 });
 
+test("set_fields fills numbers, dates, ranges, paths and tags in each control's own format, and refuses what the control would not offer", async () => {
+  document.body.insertAdjacentHTML("beforeend", `
+    <p>预算</p><div id="budget"></div>
+    <p>上线日期</p><div id="launch"></div>
+    <p>会议时间</p><div id="meeting"></div>
+    <p>考核季度</p><div id="quarter"></div>
+    <p>周期</p><div id="period"></div>
+    <p>音量</p><div id="volume"></div>
+    <p>价格区间</p><div id="price"></div>
+    <p>地区</p><div id="region"></div>
+    <div id="tags"></div>`);
+  const state: Record<string, unknown> = { budget: null, launch: null, meeting: null, quarter: null, period: null, volume: 0, price: [0, 100], region: "", tags: ["旧"] };
+  // Each control reads the live state, as a component does on every render.
+  const live = (key: string, control: Record<string, unknown>) => Object.defineProperty({ ...control, set: (next: unknown) => { state[key] = next; } }, "value", { get: () => state[key], enumerable: true });
+  const unregister = [
+    registerControl(document.getElementById("budget")!, live("budget", { kind: "number", min: 0, max: 100000})),
+    registerControl(document.getElementById("launch")!, live("launch", { kind: "date", format: "YYYY-MM-DD", min: "2026-01-01", max: "2026-12-31"})),
+    registerControl(document.getElementById("meeting")!, live("meeting", { kind: "date", format: "HH:mm", step: 15})),
+    registerControl(document.getElementById("quarter")!, live("quarter", { kind: "date", format: "YYYY-Qn"})),
+    registerControl(document.getElementById("period")!, live("period", { kind: "daterange", format: "YYYY-MM-DD"})),
+    registerControl(document.getElementById("volume")!, live("volume", { kind: "slider", min: 0, max: 100, step: 10})),
+    registerControl(document.getElementById("price")!, live("price", { kind: "range", min: 0, max: 100})),
+    registerControl(document.getElementById("region")!, live("region", { kind: "cascader", options: [{ value: "gd|sz", label: "广东 / 深圳" }, { value: "gd|gz", label: "广东 / 广州" }]})),
+    registerControl(document.getElementById("tags")!, live("tags", { kind: "tags", label: "标签", maxCount: 3})),
+  ];
+  try {
+    const page = readPage();
+    assert.match(page, /数字输入框「预算」 未填 范围 0～100000 可直接设值/);
+    assert.match(page, /日期「上线日期」 未填 格式 YYYY-MM-DD 范围 2026-01-01～2026-12-31/);
+    assert.match(page, /时间「会议时间」 未填 格式 HH:mm 分钟步长 15/);
+    assert.match(page, /季度「考核季度」/);
+    assert.match(page, /范围滑块「价格区间」 当前 0～100 范围 0～100/);
+    assert.match(page, /标签输入「标签」 已有「旧」 最多 3 个/);
+
+    const tools = Object.fromEntries(pageTools({ mode: "direct" }).map(item => [item.name, item]));
+    const field = (text: string, name: string, value: unknown) => ({ id: idOf(page, text), name, value });
+    const output = String(await tools.set_fields.execute({ fields: [
+      field("「预算」", "预算", "12,000"),
+      field("「上线日期」", "上线日期", "2026年3月5日"),
+      field("「会议时间」", "会议时间", "下午2点30分"),
+      field("「考核季度」", "考核季度", "2026年第4季度"),
+      field("「周期」", "周期", "2026/11/01 至 2026/11/30"),
+      field("「音量」", "音量", 70),
+      field("「价格区间」", "价格区间", [20, 80]),
+      field("「地区」", "地区", "广东深圳"),
+      field("「标签」", "标签", ["重点", "复投"]),
+    ] }));
+    assert.doesNotMatch(output, /✗/, output);
+    assert.deepEqual(state, { budget: 12000, launch: "2026-03-05", meeting: "14:30", quarter: "2026-Q4", period: ["2026-11-01", "2026-11-30"], volume: 70, price: [20, 80], region: "gd|sz", tags: ["重点", "复投"] });
+
+    // When nothing took, the call fails as a whole so the model cannot read it as done.
+    const refused = await Promise.resolve(tools.set_fields.execute({ fields: [
+      field("「上线日期」", "上线日期", "2027-01-02"),
+      field("「上线日期」", "上线日期", "2026-02-30"),
+      field("「音量」", "音量", 75),
+      field("「预算」", "预算", "很多"),
+      field("「标签」", "标签", "a、b、c、d"),
+    ] })).then(() => assert.fail("expected every field to be refused"), (error: Error) => error.message);
+    assert.match(refused, /2027-01-02 超出范围 2026-01-01～2026-12-31/);
+    assert.match(refused, /不是有效日期，格式 YYYY-MM-DD/);
+    assert.match(refused, /75 不在刻度上，步长 10/);
+    assert.match(refused, /这里要一个数字，范围 0～100000/);
+    assert.match(refused, /最多 3 个标签/);
+    assert.equal(state.launch, "2026-03-05");
+  } finally {
+    unregister.forEach(remove => remove());
+  }
+});
+
 test("a registered table is read as columns and rows, and operate_table sorts, pages and selects with readback", async () => {
   const people = [{ id: "u1", name: "李雷", age: "30" }, { id: "u2", name: "王芳", age: "25" }];
   document.body.querySelector("main")!.insertAdjacentHTML("beforeend", `

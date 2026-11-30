@@ -20,12 +20,27 @@ const ROLE_NAMES: Record<string, string> = {
 const MAX_ELEMENTS = 150;
 
 /** Mirrors AgentControl in @forge-ui-official/core; read through globalThis so any core version can register. */
+export type PageFieldValue = string | string[] | boolean | number | number[];
+
 export type PageFieldControl = {
-  kind: "select" | "multiselect" | "radio" | "checkboxes" | "switch";
-  value: string | string[] | boolean | null;
+  kind:
+    | "select" | "radio" | "cascader"
+    | "multiselect" | "checkboxes" | "transfer"
+    | "switch" | "checkbox"
+    | "number" | "slider" | "rating" | "range"
+    | "date" | "daterange"
+    | "tags";
+  label?: string;
+  value: PageFieldValue | null;
   options?: { value: string; label: string; disabled?: boolean }[];
   disabled?: boolean;
-  set: (value: string | string[] | boolean) => void;
+  min?: number | string;
+  max?: number | string;
+  step?: number;
+  /** For date kinds: YYYY-MM-DD, YYYY-MM-DD HH:mm(:ss), HH:mm(:ss), YYYY-MM, YYYY-Qn or YYYY. */
+  format?: string;
+  maxCount?: number;
+  set: (value: PageFieldValue) => void;
 };
 
 export type PageTableControl = {
@@ -72,7 +87,19 @@ export function controlOf(element: Element) {
   return controlsOnPage().get(element);
 }
 
-const CONTROL_NAMES: Record<PageControl["kind"], string> = { select: "下拉框", multiselect: "多选下拉框", radio: "单选组", checkboxes: "复选组", switch: "开关", table: "表格" };
+const CONTROL_NAMES: Record<PageControl["kind"], string> = {
+  select: "下拉框", multiselect: "多选下拉框", radio: "单选组", checkboxes: "复选组", cascader: "级联选择", transfer: "穿梭框",
+  switch: "开关", checkbox: "复选框", number: "数字输入框", slider: "滑块", rating: "评分", range: "范围滑块",
+  date: "日期", daterange: "日期范围", tags: "标签输入", table: "表格",
+};
+
+const DATE_NAMES: Record<string, string> = { "HH:mm": "时间", "HH:mm:ss": "时间", "YYYY-MM": "月份", "YYYY-Qn": "季度", YYYY: "年份" };
+
+/** What the page calls a registered control: a time picker is 时间 even though it is a date kind. */
+export function controlName(control: PageControl) {
+  if (control.kind === "date" && control.format) return DATE_NAMES[control.format] ?? (control.format.includes(":") ? "日期时间" : "日期");
+  return CONTROL_NAMES[control.kind];
+}
 
 const MAX_TABLE_ROWS = 50;
 
@@ -118,13 +145,31 @@ function controlState(control: PageFieldControl): string[] {
   const labelOf = (value: string) => control.options?.find(option => option.value === value)?.label ?? value;
   const state: string[] = [];
   if (control.disabled) state.push("不可用");
-  if (control.kind === "switch") state.push(control.value === true ? "已开启" : "已关闭");
-  else if (Array.isArray(control.value)) state.push(control.value.length ? `已选「${control.value.map(labelOf).join("、")}」` : "未选");
-  else state.push(typeof control.value === "string" && control.value ? `当前「${labelOf(control.value)}」` : "未选");
-  const options = (control.options ?? []).filter(option => !option.disabled).map(option => clean(option.label, 20));
-  if (options.length) state.push(`可选：${options.slice(0, 30).join("｜")}${options.length > 30 ? "…" : ""}`);
+  const empty = control.value == null || control.value === "" || (Array.isArray(control.value) && !control.value.length);
+  const bounds = control.min !== undefined || control.max !== undefined ? `范围 ${control.min ?? "不限"}～${control.max ?? "不限"}` : "";
+  switch (control.kind) {
+    case "switch": state.push(control.value === true ? "已开启" : "已关闭"); break;
+    case "checkbox": state.push(control.value === true ? "已勾选" : "未勾选"); break;
+    case "number": case "slider": case "rating": case "range":
+      state.push(empty ? "未填" : `当前 ${Array.isArray(control.value) ? control.value.join("～") : control.value}`, bounds);
+      if (control.step && control.step !== 1) state.push(`步长 ${control.step}`);
+      break;
+    case "date": case "daterange":
+      state.push(empty ? "未填" : `当前「${Array.isArray(control.value) ? control.value.join(" ~ ") : control.value}」`, `格式 ${control.format ?? "YYYY-MM-DD"}`, bounds);
+      if (control.step && control.step !== 1 && control.format?.startsWith("HH")) state.push(`分钟步长 ${control.step}`);
+      break;
+    case "tags":
+      state.push(empty ? "无标签" : `已有「${(control.value as string[]).join("、")}」`);
+      if (control.maxCount) state.push(`最多 ${control.maxCount} 个`);
+      break;
+    default:
+      if (Array.isArray(control.value)) state.push(empty ? "未选" : `已选「${control.value.map(String).map(labelOf).join("、")}」`);
+      else state.push(typeof control.value === "string" && control.value ? `当前「${labelOf(control.value)}」` : "未选");
+  }
+  const options = (control.options ?? []).filter(option => !option.disabled).map(option => clean(option.label, 30));
+  if (options.length) state.push(`可选：${options.slice(0, 30).join("｜")}${options.length > 30 ? `…（共 ${options.length} 项，可直接写选项文字）` : ""}`);
   state.push("可直接设值");
-  return state;
+  return state.filter(Boolean);
 }
 
 const textOfIds = (ids: string | null) => (ids ?? "").split(/\s+/).filter(Boolean).map(id => document.getElementById(id)?.textContent ?? "").join(" ");
@@ -193,7 +238,9 @@ function nameOf(element: Element): string {
     if (clean(text)) return clean(text);
   }
   // A group's text is its options; the caption above it is its name.
-  if (controls.has(element) && element.getAttribute("role") !== "switch") return (controls.get(element)?.kind === "table" ? undefined : groupOf(element, "")) ?? "无名称";
+  // The component's own label (or placeholder) stands in when no caption sits above it.
+  const control = controls.get(element);
+  if (control && element.getAttribute("role") !== "switch" && !(element instanceof HTMLInputElement)) return (control.kind === "table" ? undefined : groupOf(element, "") ?? (control.label && clean(control.label))) ?? "无名称";
   if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) {
     const label = element.labels?.[0]?.textContent;
     if (clean(label)) return clean(label);
@@ -306,7 +353,7 @@ export function readPage(options: ReadOptions = lastRead) {
     const name = names.get(element) || "无名称";
     const group = groupOf(element, name);
     const control = controls.get(element);
-    const kind = control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? roleOf(element);
+    const kind = control ? controlName(control) : ROLE_NAMES[roleOf(element)] ?? roleOf(element);
     const head = `[${idOf(element)}] ${kind}「${name}」${group && control?.kind !== "table" ? `（${group}）` : ""}`;
     if (control?.kind === "table") {
       const [state, ...rows] = tableLines(control, element);
@@ -381,7 +428,7 @@ export function peekElement(id: string) {
 
 export function describe(element: Element) {
   const control = controlOf(element);
-  return `${control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? "元素"}「${nameOf(element)}」`;
+  return `${control ? controlName(control) : ROLE_NAMES[roleOf(element)] ?? "元素"}「${nameOf(element)}」`;
 }
 
 const RISKY_WORDS = /提交|删除|移除|清空|支付|付款|购买|下单|创建|保存|确认|确定|发送|发布|注销|退出登录|submit|delete|remove|pay|purchase|confirm|send|publish/i;

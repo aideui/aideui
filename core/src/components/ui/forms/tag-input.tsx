@@ -3,6 +3,7 @@
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CloseCircleLinear } from "../../../icons";
+import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingInputClass, type FloatingFieldShape } from "./floating-field";
@@ -36,6 +37,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
   const [draft, setDraft] = useState("");
   const [rejected, setRejected] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
   const inputId = useId();
   const errorId = useId();
   const accent = formAccents[color];
@@ -47,6 +49,26 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
+
+  // The agent replaces the whole list; values the field would reject are left out and the reason shown.
+  useAgentControl(fieldRef, {
+    kind: "tags",
+    label: label ?? placeholder,
+    value: tags,
+    maxCount: max,
+    disabled,
+    set: (next) => {
+      const wanted = (Array.isArray(next) ? next.map(String) : String(next).split(splitter)).map(text => text.trim()).filter(Boolean);
+      let problem: string | null = null;
+      const accepted = [...new Set(wanted)].filter(tag => {
+        const message = validate?.(tag);
+        if (message) problem ??= message;
+        return !message;
+      }).slice(0, max);
+      setRejected(problem);
+      update(accepted);
+    },
+  });
 
   const splitter = new RegExp(`[${separators.map(char => char.replace(/[\\\]^-]/g, "\\$&")).join("")}\\n]`);
 
@@ -82,6 +104,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
   return (
     <FieldFrame label={label} errorMessage={message ?? undefined} showError={state === "error"} errorId={errorId} inputId={inputId} className={cn("max-w-full", className)}>
       <div
+        ref={fieldRef}
         onClick={() => inputRef.current?.focus()}
         className={cn(floatingFieldClass({ state, shape, color }), "min-h-12 flex-wrap gap-1.5 py-2 cursor-text")}
       >

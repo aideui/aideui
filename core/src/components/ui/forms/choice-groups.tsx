@@ -133,7 +133,7 @@ export function CheckboxGroup({ options, value, defaultValue, onChange, selectAl
     onChange?.(next);
   };
   const rootRef = useRef<HTMLDivElement>(null);
-  useAgentControl(rootRef, { kind: "checkboxes", value: current, options, disabled, set: (next) => change(Array.isArray(next) ? next : [String(next)]) });
+  useAgentControl(rootRef, { kind: "checkboxes", value: current, options, disabled, set: (next) => change(Array.isArray(next) ? next.map(String) : [String(next)]) });
   return (
     <CheckboxGroupPrimitive
       ref={rootRef}
@@ -187,16 +187,29 @@ export type ToggleGroupProps = ToggleGroupBase & (
 /** Segmented buttons: one pressed (view switcher) or several (formatting toolbar). */
 export function ToggleGroup(props: ToggleGroupProps) {
   const { options, size = "md", disabled, ariaLabel, className } = props;
-  const toArray = (next: string | string[] | null | undefined) => (next == null ? undefined : Array.isArray(next) ? next : [next]);
+  const toArray = (next: string | string[] | null | undefined) => (next == null ? [] : Array.isArray(next) ? next : [next]);
+  const [internal, setInternal] = useState<string[]>(() => toArray(props.defaultValue));
+  const current = props.value === undefined ? internal : toArray(props.value);
+  const change = (next: string[]) => {
+    if (props.value === undefined) setInternal(next);
+    if (props.multiple) props.onChange?.(next);
+    else props.onChange?.(next[0] ?? null);
+  };
+  const rootRef = useRef<HTMLDivElement>(null);
+  useAgentControl(rootRef, {
+    kind: props.multiple ? "checkboxes" : "radio",
+    label: ariaLabel,
+    value: props.multiple ? current : current[0] ?? null,
+    options: options.map(option => ({ value: option.value, label: option.label ?? option.ariaLabel ?? option.value, disabled: option.disabled })),
+    disabled,
+    set: (next) => change(toArray(next as string | string[]).slice(0, props.multiple ? undefined : 1)),
+  });
   return (
     <ToggleGroupPrimitive
+      ref={rootRef}
       multiple={props.multiple}
-      value={props.value === null ? [] : toArray(props.value)}
-      defaultValue={toArray(props.defaultValue)}
-      onValueChange={(next) => {
-        if (props.multiple) props.onChange?.(next as string[]);
-        else props.onChange?.((next[0] as string | undefined) ?? null);
-      }}
+      value={current}
+      onValueChange={(next) => change(next as string[])}
       disabled={disabled}
       loopFocus
       aria-label={ariaLabel}

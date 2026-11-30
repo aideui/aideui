@@ -4,6 +4,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useId, useRef, useState } from "react";
 import { CalendarLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { formatAgentDate, parseAgentDate, useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { Datepicker } from "./datepicker";
 import { FieldFrame } from "./field-utils";
@@ -62,6 +63,22 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
+  const agentFormat = withSeconds ? "YYYY-MM-DD HH:mm:ss" : "YYYY-MM-DD HH:mm";
+  useAgentControl(fieldRef, {
+    kind: "date",
+    format: agentFormat,
+    label: label ?? placeholder,
+    value: formatAgentDate(current, agentFormat),
+    min: formatAgentDate(minDate, agentFormat) ?? undefined,
+    max: formatAgentDate(maxDate, agentFormat) ?? undefined,
+    disabled,
+    set: (next) => {
+      if (next === "" && clearable) return commit(null);
+      const date = parseAgentDate(String(next), agentFormat);
+      // Out-of-range or malformed values are refused, as the picker would never offer them.
+      if (date && !(minDate && date < minDate) && !(maxDate && date > maxDate)) commit(date);
+    },
+  });
   const time: TimeParts | null = draft ? [draft.getHours(), draft.getMinutes(), draft.getSeconds()] : null;
   const withDate = (day: Date) => {
     const next = new Date(day);

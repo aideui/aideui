@@ -152,7 +152,7 @@ export function SelectOption(props: SelectOptionProps) {
     options,
     disabled: isDisabled,
     set: (next) => {
-      if (isMultiple) (props.onChange as ((value: string[]) => void) | undefined)?.(Array.isArray(next) ? next : [String(next)]);
+      if (isMultiple) (props.onChange as ((value: string[]) => void) | undefined)?.(Array.isArray(next) ? next.map(String) : [String(next)]);
       else (props.onChange as ((value: string) => void) | undefined)?.(String(next));
     },
   });

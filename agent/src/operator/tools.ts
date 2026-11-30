@@ -82,7 +82,7 @@ function pick<T>(items: T[], textOf: (item: T) => string, wanted: string): T {
   return found;
 }
 
-type FieldValue = string | string[] | boolean;
+type FieldValue = string | string[] | boolean | number;
 
 // One macrotask through MessageChannel (React's scheduler uses the same, and it is not throttled in
 // background tabs), so the app re-renders between fields and change handlers see the previous field.
@@ -95,15 +95,109 @@ const nextTask = () => new Promise<void>(resolve => {
   channel.port2.postMessage(null);
 });
 
-const asList = (value: FieldValue) => (Array.isArray(value) ? value : typeof value === "string" ? value.split(/[、,，|｜]/).map(item => item.trim()).filter(Boolean) : []);
-const asBoolean = (value: FieldValue) => value === true || (typeof value === "string" && /^(true|on|开|开启|打开|是|启用)$/i.test(value.trim()));
+const asList = (value: FieldValue) => (Array.isArray(value) ? value : typeof value === "string" ? value.split(/[、,，|｜;；\n]/).map(item => item.trim()).filter(Boolean) : typeof value === "number" ? [String(value)] : []);
+const asBoolean = (value: FieldValue) => value === true || (typeof value === "string" && /^(true|on|yes|1|开|开启|打开|是|启用|勾选|选中)$/i.test(value.trim()));
 
-// Options are matched by label (what the model reads on the page) or by value.
+// Options are matched by label (what the model reads on the page) or by value. Paths ("广东 / 深圳")
+// also match without their separators ("广东深圳").
 function optionValue(control: PageFieldControl, wanted: string) {
   const options = (control.options ?? []).filter(option => !option.disabled);
   const byValue = options.find(option => option.value === wanted);
-  return byValue ? byValue.value : pick(options, option => option.label, wanted).value;
+  if (byValue) return byValue.value;
+  try {
+    return pick(options, option => option.label, wanted).value;
+  } catch (error) {
+    const bare = (text: string) => text.replace(/[\s/／>＞、,，-]+/g, "");
+    const loose = options.filter(option => bare(option.label) === bare(wanted));
+    if (loose.length === 1) return loose[0].value;
+    throw error;
+  }
 }
+
+// Numbers as people write them: "1,200", "３", "4.5 星".
+function asNumber(value: FieldValue, control: PageFieldControl) {
+  const text = typeof value === "number" ? String(value) : Array.isArray(value) || typeof value === "boolean" ? "" : value.normalize("NFKC").replace(/[,\s]/g, "");
+  const found = text.match(/^-?\d+(\.\d+)?/);
+  const number = found ? Number(found[0]) : NaN;
+  const min = typeof control.min === "number" ? control.min : undefined;
+  const max = typeof control.max === "number" ? control.max : undefined;
+  const bounds = min !== undefined || max !== undefined ? `，范围 ${min ?? "不限"}～${max ?? "不限"}` : "";
+  if (!Number.isFinite(number)) throw new Error(`这里要一个数字${bounds}`);
+  if ((min !== undefined && number < min) || (max !== undefined && number > max)) throw new Error(`${number} 超出范围${bounds}`);
+  const step = control.kind === "number" ? undefined : control.step ?? 1;
+  const base = min ?? 0;
+  if (step && Math.abs((number - base) / step - Math.round((number - base) / step)) > 1e-9) throw new Error(`${number} 不在刻度上，步长 ${step}（从 ${base} 起）`);
+  return number;
+}
+
+// Two values from an array or one string ("10~20", "2026-11-01 至 2026-11-30").
+function asPair(value: FieldValue): [string, string] {
+  const parts = Array.isArray(value) ? value : typeof value === "string" ? value.split(/\s*(?:~|～|至|到|—|－|,|，|\s-\s)\s*/) : [];
+  const items = parts.map(item => String(item).trim()).filter(Boolean);
+  if (items.length !== 2) throw new Error("这里要起止两个值，如 [\"起\", \"止\"]");
+  return [items[0], items[1]];
+}
+
+const pad = (number: number) => String(number).padStart(2, "0");
+
+/**
+ * A date in the control's format from how a model writes it: 2026/11/30, 2026年11月30日 下午2点05分,
+ * 2026年第4季度, 14:05. Throws with the format when the text is not a real date.
+ */
+export function normalizeDate(text: string, format = "YYYY-MM-DD") {
+  const source = text.normalize("NFKC").trim();
+  const hint = `格式 ${format}`;
+  const afternoon = /下午|晚上|傍晚|pm/i.test(source);
+  const numbers = (source.match(/\d+/g) ?? []).map(Number);
+  const time = (values: number[], withSeconds: boolean) => {
+    let [hour, minute = 0, second = 0] = values;
+    if (hour === undefined) throw new Error(`缺少时间，${hint}`);
+    if (afternoon && hour < 12) hour += 12;
+    if (hour > 23 || minute > 59 || second > 59) throw new Error(`「${text}」不是有效时间，${hint}`);
+    return withSeconds ? `${pad(hour)}:${pad(minute)}:${pad(second)}` : `${pad(hour)}:${pad(minute)}`;
+  };
+  const day = ([year, month, date]: number[]) => {
+    if (year === undefined || month === undefined || date === undefined || year < 1000) throw new Error(`「${text}」缺少年月日，${hint}`);
+    const real = new Date(year, month - 1, date);
+    if (month < 1 || month > 12 || real.getDate() !== date) throw new Error(`「${text}」不是有效日期，${hint}`);
+    return `${year}-${pad(month)}-${pad(date)}`;
+  };
+  switch (format) {
+    case "YYYY": {
+      const year = numbers.find(number => number >= 1000);
+      if (!year) throw new Error(`这里要年份，${hint}`);
+      return String(year);
+    }
+    case "YYYY-Qn": {
+      const year = numbers.find(number => number >= 1000);
+      const quarter = source.match(/(?:Q|第)\s*([1-4])|([1-4])\s*季/i);
+      if (!year || !quarter) throw new Error(`这里要年份和季度，${hint}，如 2026-Q4`);
+      return `${year}-Q${quarter[1] ?? quarter[2]}`;
+    }
+    case "YYYY-MM": {
+      const [year, month] = numbers;
+      if (!year || year < 1000 || !month || month > 12) throw new Error(`这里要年份和月份，${hint}`);
+      return `${year}-${pad(month)}`;
+    }
+    case "HH:mm": case "HH:mm:ss":
+      return time(numbers, format === "HH:mm:ss");
+    case "YYYY-MM-DD HH:mm": case "YYYY-MM-DD HH:mm:ss":
+      if (numbers.length < 4) throw new Error(`这里要日期和时间，${hint}`);
+      return `${day(numbers)} ${time(numbers.slice(3), format.endsWith(":ss"))}`;
+    default:
+      return day(numbers);
+  }
+}
+
+// Zero-padded values in one format sort as text, so bounds compare without parsing.
+function checkBounds(control: PageFieldControl, value: string) {
+  const min = control.min === undefined ? undefined : String(control.min);
+  const max = control.max === undefined ? undefined : String(control.max);
+  if ((min && value < min) || (max && value > max)) throw new Error(`${value} 超出范围 ${min ?? "不限"}～${max ?? "不限"}`);
+  return value;
+}
+
+const isEmpty = (value: FieldValue) => value === "" || (Array.isArray(value) && !value.length);
 
 /** What setting one field means: the value it should end up with, how to read it back, how to apply it. */
 type FieldPlan = { target: unknown; read: () => unknown; show: (value: unknown) => string; apply: () => void };
@@ -111,18 +205,59 @@ type FieldPlan = { target: unknown; read: () => unknown; show: (value: unknown) 
 function planControl(element: HTMLElement, control: PageFieldControl, value: FieldValue): FieldPlan {
   if (control.disabled) throw new Error("当前不可用");
   const labelOf = (item: unknown) => control.options?.find(option => option.value === item)?.label ?? String(item);
-  const show = (current: unknown) => (typeof current === "boolean" ? (current ? "开启" : "关闭") : Array.isArray(current) ? current.map(labelOf).join("、") || "空" : current == null || current === "" ? "空" : labelOf(current));
-  let target: string | string[] | boolean;
-  if (control.kind === "switch") target = asBoolean(value);
-  else if (control.kind === "multiselect" || control.kind === "checkboxes") target = asList(value).map(item => optionValue(control, item));
-  else if (typeof value === "string") target = optionValue(control, value);
-  else throw new Error("这里要一个选项文字");
+  const joiner = control.kind === "range" ? "～" : control.kind === "daterange" ? " ~ " : "、";
+  const show = (current: unknown) => (typeof current === "boolean" ? (current ? (control.kind === "checkbox" ? "已勾选" : "开启") : control.kind === "checkbox" ? "未勾选" : "关闭") : Array.isArray(current) ? current.map(labelOf).join(joiner) || "空" : current == null || current === "" ? "空" : labelOf(current));
+  let target: string | string[] | boolean | number | number[] | null;
+  switch (control.kind) {
+    case "switch": case "checkbox":
+      target = asBoolean(value);
+      break;
+    case "multiselect": case "checkboxes": case "transfer":
+      target = asList(value).map(item => optionValue(control, item));
+      break;
+    case "number":
+      target = isEmpty(value) ? null : asNumber(value, control);
+      break;
+    case "slider": case "rating":
+      target = asNumber(value, control);
+      break;
+    case "range": {
+      const [low, high] = asPair(value).map(item => asNumber(item, control));
+      if (low > high) throw new Error("起点不能大于终点");
+      target = [low, high];
+      break;
+    }
+    case "date":
+      target = isEmpty(value) ? "" : checkBounds(control, normalizeDate(String(value), control.format));
+      break;
+    case "daterange": {
+      const [start, end] = asPair(value).map(item => checkBounds(control, normalizeDate(item, control.format)));
+      if (start > end) throw new Error("开始日期不能晚于结束日期");
+      target = [start, end];
+      break;
+    }
+    case "tags": {
+      const tags = [...new Set(asList(value))];
+      if (control.maxCount && tags.length > control.maxCount) throw new Error(`最多 ${control.maxCount} 个标签`);
+      target = tags;
+      break;
+    }
+    default:
+      if ((typeof value !== "string" && typeof value !== "number") || value === "") {
+        // Only a cascader with a clear button takes an empty value; it reads back as no path.
+        if (control.kind === "cascader" && value === "") { target = ""; break; }
+        throw new Error("这里要一个选项文字");
+      }
+      target = optionValue(control, String(value));
+  }
   // Read through the registry each time: the value and change handler are replaced on every render.
   const now = () => {
     const current = controlOf(element);
     return current && current.kind !== "table" ? current : undefined;
   };
-  return { target, show, read: () => now()?.value ?? null, apply: () => (now() ?? control).set(target) };
+  // A cleared date or number reads back as null; the plan targets that too.
+  const settled = target === "" ? null : target;
+  return { target: settled, show, read: () => { const current = now()?.value ?? null; return current === "" ? null : current; }, apply: () => (now() ?? control).set(target ?? "") };
 }
 
 function planNative(element: HTMLElement, value: FieldValue): FieldPlan {
@@ -360,8 +495,8 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
     }),
     defineTool({
       name: "set_fields",
-      description: "一次设置同一页面上的多个表单项，按顺序执行，只返回一次最新页面。适用于标了「可直接设值」的控件和普通输入框、文本框、原生下拉框。每项都会读回核对，结果里 ✗ 的没有生效、! 的校验未通过，要如实处理。value：输入框填文字；下拉框、单选组填选项文字；多选下拉框、复选组填选项文字数组（会替换为这组选项）；开关填 true 或 false。只填不提交，保存类按钮仍用 click。",
-      input: z.object({ fields: z.array(z.object({ ...target, value: z.union([z.string().max(2000), z.array(z.string().max(100)).max(50), z.boolean()]) })).min(1).max(30) }),
+      description: "一次设置同一页面上的多个表单项，按顺序执行，只返回一次最新页面。适用于标了「可直接设值」的控件和普通输入框、文本框、原生下拉框。每项都会读回核对，结果里 ✗ 的没有生效、! 的校验未通过，要如实处理。value：输入框填文字；下拉框、单选组、级联选择填选项文字；多选下拉框、复选组、穿梭框填选项文字数组（会替换为这组选项）；开关、复选框填 true 或 false；数字输入框、滑块、评分填数字；范围滑块填 [起, 止]；日期、时间、月份、季度、年份按控件标的格式填；日期范围填 [开始, 结束]；标签输入填标签数组（会替换全部标签）；填空字符串表示清空。只填不提交，保存类按钮仍用 click。",
+      input: z.object({ fields: z.array(z.object({ ...target, value: z.union([z.string().max(2000), z.number(), z.array(z.union([z.string().max(100), z.number()])).max(50), z.boolean()]) })).min(1).max(30) }),
       labelFor: ({ fields }) => fields.length === 1 ? `设置「${fields[0].name}」` : `设置 ${fields.length} 项：${fields.map(field => field.name).join("、").slice(0, 40)}`,
       needsApprovalFor: ({ fields }) => fields.some(field => needsConfirm(peekElement(field.id))),
       execute: ({ fields }) => step(`设置 ${fields.length} 项`, async started => {
@@ -373,7 +508,8 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
             const element = elementFor(field.id, field.name);
             const control = controlOf(element);
             if (control?.kind === "table") throw new Error("这是表格，用 operate_table");
-            const plan = control ? planControl(element, control, field.value) : planNative(element, field.value);
+            const value = Array.isArray(field.value) ? field.value.map(String) : field.value;
+            const plan = control ? planControl(element, control, value) : planNative(element, typeof value === "number" ? String(value) : value);
             const before = plan.read();
             if (sameValue(before, plan.target)) {
               results.push(`✓ ${describe(element)} 本来就是「${plan.show(before)}」`);

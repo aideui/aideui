@@ -5,6 +5,20 @@ import { DataTable } from "../src/components/ui/data-table";
 import { CheckboxGroup, RadioGroup } from "../src/components/ui/forms/choice-groups";
 import { SelectOption } from "../src/components/ui/forms/select-option";
 import { Toggle } from "../src/components/ui/forms/selection-control";
+import { Checkbox } from "../src/components/ui/checkbox";
+import { RatingStars } from "../src/components/ui/rating-stars";
+import { Cascader } from "../src/components/ui/forms/cascader";
+import { Combobox } from "../src/components/ui/forms/combobox";
+import { DateTimePicker } from "../src/components/ui/forms/date-time-picker";
+import { Datepicker } from "../src/components/ui/forms/datepicker";
+import { NumberField } from "../src/components/ui/forms/number-field";
+import { PeriodPicker } from "../src/components/ui/forms/period-picker";
+import { Slider } from "../src/components/ui/forms/slider";
+import { TagInput } from "../src/components/ui/forms/tag-input";
+import { TimePicker } from "../src/components/ui/forms/time-picker";
+import { Transfer } from "../src/components/ui/forms/transfer";
+import { TreeSelect } from "../src/components/ui/forms/tree-select";
+import { ToggleGroup } from "../src/components/ui/forms/choice-groups";
 import { flush, setup } from "./helpers/dom";
 const protocol = "node:";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -13,7 +27,7 @@ const { test } = require(`${protocol}test`);
 const ROLES = [{ value: "owner", label: "管理员" }, { value: "member", label: "成员" }];
 const control = (kind: string, index = 0) => agentControls().filter(entry => entry.control.kind === kind)[index];
 const field = (kind: string, index = 0) => control(kind, index).control as AgentFieldControl;
-async function set(kind: string, value: string | string[] | boolean, index = 0) {
+async function set(kind: string, value: string | string[] | boolean | number | number[], index = 0) {
   const entry = control(kind, index).control;
   if (entry.kind === "table") throw new Error("not a field");
   await act(async () => entry.set(value));
@@ -134,6 +148,95 @@ test("agent bridge: a data table reports columns, selection, sort and page and c
     await act(async () => table().goToPage?.(9));
     await flush();
     assert.deepEqual(table().page, { current: 3, total: 3 }, "pages are clamped to the range");
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("agent bridge: every value component reports and takes its value, uncontrolled, and refuses what its UI would not offer", async () => {
+  const env = setup();
+  const dates: string[] = [];
+  function Calendars() {
+    const [day, setDay] = useState<Date | undefined>();
+    const [range, setRange] = useState<[Date | undefined, Date | undefined]>([undefined, undefined]);
+    return <>
+      <Datepicker label="交付日" value={day} onChange={next => { setDay(next); dates.push(next.toDateString()); }} minDate={new Date(2026, 0, 1)} maxDate={new Date(2026, 11, 31)} />
+      <Datepicker label="周期" mode="range" rangeStart={range[0]} rangeEnd={range[1]} onRangeChange={(start, end) => setRange([start ?? undefined, end ?? undefined])} />
+    </>;
+  }
+  const kinds = (kind: string) => agentControls().filter(entry => entry.control.kind === kind).length;
+  try {
+    await act(async () => env.root.render(<>
+      <NumberField label="预算" min={0} max={100} />
+      <Slider label="音量" min={0} max={100} step={10} />
+      <Slider label="价格" defaultValue={[0, 100]} min={0} max={100} />
+      <RatingStars value={0} onChange={() => undefined} ariaLabel="满意度" />
+      <Checkbox aria-label="同意" checked={false} onChange={() => undefined} />
+      <TagInput label="标签" max={2} />
+      <Combobox label="城市" options={[{ value: "sz", label: "深圳" }, { value: "gz", label: "广州" }]} />
+      <Cascader label="地区" options={[{ value: "gd", label: "广东", children: [{ value: "sz", label: "深圳" }] }]} />
+      <TreeSelect multiple label="部门" nodes={[{ id: "rd", label: "研发", children: [{ id: "fe", label: "前端" }, { id: "be", label: "后端" }] }]} />
+      <Transfer items={[{ value: "a", label: "甲" }, { value: "b", label: "乙", disabled: true }]} />
+      <ToggleGroup ariaLabel="视图" options={[{ value: "list", label: "列表" }, { value: "board", label: "看板" }]} />
+      <DateTimePicker label="开会" />
+      <TimePicker label="提醒" step={15} />
+      <PeriodPicker label="季度" granularity="quarter" />
+      <Calendars />
+    </>));
+    assert.equal(kinds("date"), 4);
+
+    await set("number", 42);
+    assert.equal(field("number").value, 42);
+    assert.deepEqual([field("number").min, field("number").max], [0, 100]);
+
+    await set("slider", 70);
+    assert.equal(field("slider").value, 70);
+    await set("range", [20, 80]);
+    assert.deepEqual(field("range").value, [20, 80]);
+    assert.equal(field("rating").max, 5);
+
+    await set("tags", ["重点", "重点", "复投", "多余"]);
+    assert.deepEqual(field("tags").value, ["重点", "复投"], "duplicates go and the list stops at max");
+
+    await set("select", "gz");
+    assert.equal(field("select").value, "gz");
+
+    const cascader = field("cascader");
+    assert.deepEqual(cascader.options?.map(option => option.label), ["广东 / 深圳"]);
+    await set("cascader", cascader.options![0].value);
+    assert.equal(field("cascader").value, cascader.options![0].value);
+
+    const tree = field("multiselect");
+    assert.deepEqual(tree.options?.map(option => option.label), ["研发", "研发 / 前端", "研发 / 后端"]);
+    await set("multiselect", ["rd"]);
+    assert.deepEqual(field("multiselect").value, ["rd"], "a parent stands for its whole branch");
+
+    await set("transfer", ["a", "b"]);
+    assert.deepEqual(field("transfer").value, ["a"], "disabled items stay where they are");
+
+    await set("radio", "board");
+    assert.equal(field("radio").value, "board");
+
+    const date = (label: string) => agentControls().map(entry => entry.control as AgentFieldControl).find(item => item.kind === "date" && item.label === label)!;
+    await act(async () => date("开会").set("2026-11-30 14:05"));
+    await act(async () => date("提醒").set("09:30"));
+    await act(async () => date("季度").set("2026-Q4"));
+    await act(async () => date("交付日").set("2027-01-01"));
+    await act(async () => date("交付日").set("2026-03-05"));
+    await flush();
+    assert.equal(date("开会").value, "2026-11-30 14:05");
+    assert.equal(date("开会").format, "YYYY-MM-DD HH:mm");
+    assert.equal(date("提醒").value, "09:30");
+    assert.equal(date("季度").value, "2026-Q4");
+    assert.equal(date("交付日").value, "2026-03-05");
+    assert.equal(dates.length, 1, "a day outside the calendar's range is refused");
+
+    await act(async () => date("提醒").set("09:20"));
+    await flush();
+    assert.equal(date("提醒").value, "09:30", "a minute the 15-minute columns do not offer is refused");
+
+    await set("daterange", ["2026-11-01", "2026-11-30"]);
+    assert.deepEqual(field("daterange").value, ["2026-11-01", "2026-11-30"]);
   } finally {
     await env.cleanup();
   }

@@ -4,6 +4,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useId, useRef, useState } from "react";
 import { AltArrowLeftLinear, AltArrowRightLinear, CalendarLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
+import { formatAgentDate, parseAgentDate, useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingIconButtonClass, type FloatingFieldShape } from "./floating-field";
@@ -78,6 +79,21 @@ export function PeriodPicker({ granularity, value, defaultValue = null, onChange
     return Boolean((minDate && end < minDate) || (maxDate && start > maxDate));
   };
   const commit = (next: Date | null) => { if (value === undefined) setInner(next); onChange?.(next); };
+  const agentFormat = granularity === "year" ? "YYYY" : granularity === "quarter" ? "YYYY-Qn" : "YYYY-MM";
+  useAgentControl(fieldRef, {
+    kind: "date",
+    format: agentFormat,
+    label: label ?? placeholder,
+    value: formatAgentDate(current, agentFormat),
+    min: formatAgentDate(minDate, agentFormat) ?? undefined,
+    max: formatAgentDate(maxDate, agentFormat) ?? undefined,
+    disabled,
+    set: (next) => {
+      if (next === "" && clearable) return commit(null);
+      const start = parseAgentDate(String(next), agentFormat);
+      if (start && !outOfRange(start)) commit(start);
+    },
+  });
   const step = granularity === "year" ? 10 : 1;
   const heading = granularity === "year" ? `${decadeStart} – ${decadeStart + 9}` : locale === "en" ? String(page) : `${page}年`;
   const todayKey = periodKey(new Date(), granularity);
