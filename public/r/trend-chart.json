@@ -5,7 +5,7 @@
   "title": "趋势图表卡",
   "description": "对比不同周期的业务走势，适用于收入、订单和流量分析。",
   "dependencies": [
-    "@forge-ui-official/core@^0.11.6"
+    "@forge-ui-official/core@^0.12.0"
   ],
   "meta": {
     "category": "图表与指标",
@@ -1510,7 +1510,7 @@
       }
     ],
     "core": {
-      "version": "^0.11.6",
+      "version": "^0.12.0",
       "components": [
         "ChartHeader",
         "ChartMetricRow",

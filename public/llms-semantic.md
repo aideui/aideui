@@ -1,8 +1,8 @@
 # Forge UI Kit
 
-Package: @forge-ui-official/core@0.11.6
+Package: @forge-ui-official/core@0.12.0
 Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: fb5222946475eb64d281cf4b6f6411e797afaa501e1066e209891953cd949f51
+Source fingerprint: 03b445f2a2f68ae07b9dcc9a7c433f730554231cdb959f069cbd783bd500bd15
 
 ## Adopted rules / 采用规则
 

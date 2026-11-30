@@ -1,6 +1,6 @@
 # Forge 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.11.6，共 753 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.12.0，共 756 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/forge-skill/SKILL.md)
 
@@ -34,6 +34,7 @@
 | AgentDiffColumn | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentDiffRow | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentDiffTable | value | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
+| AgentFieldControl | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | AgentFlowchart | value | [源码](../../core/src/components/ui/agent/agent-flowchart.tsx) | [agent-flowchart](../../skills/forge-skill/references/components/agent-flowchart.md) |
 | AgentFlowEdge | type | [源码](../../core/src/components/ui/agent/agent-flowchart.tsx) | [agent-flowchart](../../skills/forge-skill/references/components/agent-flowchart.md) |
 | AgentFlowKind | type | [源码](../../core/src/components/ui/agent/agent-flowchart.tsx) | [agent-flowchart](../../skills/forge-skill/references/components/agent-flowchart.md) |
@@ -54,6 +55,8 @@
 | AgentPlanProps | type | [源码](../../core/src/components/ui/agent/agent-run.tsx) | [agent-run](../../skills/forge-skill/references/components/agent-run.md) |
 | AgentSession | type | [源码](../../core/src/components/ui/agent/agent-panel.tsx) | [agent-panel](../../skills/forge-skill/references/components/agent-panel.md) |
 | AgentStepStatus | type | [源码](../../core/src/components/ui/agent/agent-run.tsx) | [agent-run](../../skills/forge-skill/references/components/agent-run.md) |
+| AgentTableColumn | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
+| AgentTableControl | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | AgentTask | type | [源码](../../core/src/components/ui/agent/agent-task-rows.tsx) | [agent-task-rows](../../skills/forge-skill/references/components/agent-task-rows.md) |
 | AgentTaskChild | type | [源码](../../core/src/components/ui/agent/agent-task-rows.tsx) | [agent-task-rows](../../skills/forge-skill/references/components/agent-task-rows.md) |
 | AgentTaskRows | value | [源码](../../core/src/components/ui/agent/agent-task-rows.tsx) | [agent-task-rows](../../skills/forge-skill/references/components/agent-task-rows.md) |
