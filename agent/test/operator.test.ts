@@ -69,12 +69,14 @@ test("submit buttons and destructive words need confirmation", () => {
   assert.equal(isRisky(elementFor(idOf(view, "第 2 页"))), false);
   assert.equal(isRisky(elementFor(idOf(view, "立即下单"))), true);
   assert.equal(isRisky(elementFor(idOf(view, "下一页"))), true, "an area the app marks for confirmation still asks");
-  document.querySelector("main")!.insertAdjacentHTML("beforeend", `<button>Save</button><button>Sort by created date</button><button>Payment method</button><button>Saved filters</button><button>按提交时间排序</button><button>查看付款方式</button><button>确认删除筛选条件</button>`);
+  document.querySelector("main")!.insertAdjacentHTML("beforeend", `<button>Save</button><button>Sort by created date</button><button>Payment method</button><button>Saved filters</button><button>Resubmit</button><button>Unpublish</button><button>按提交时间排序</button><button>查看付款方式</button><button>确认删除筛选条件</button>`);
   const english = readPage();
   assert.equal(isRisky(elementFor(idOf(english, "「Save」"))), true);
   assert.equal(isRisky(elementFor(idOf(english, "Sort by created date"))), false);
   assert.equal(isRisky(elementFor(idOf(english, "Payment method"))), false);
   assert.equal(isRisky(elementFor(idOf(english, "Saved filters"))), false);
+  assert.equal(isRisky(elementFor(idOf(english, "Resubmit"))), true);
+  assert.equal(isRisky(elementFor(idOf(english, "Unpublish"))), true);
   assert.equal(isRisky(elementFor(idOf(english, "按提交时间排序"))), false);
   assert.equal(isRisky(elementFor(idOf(english, "查看付款方式"))), false);
   assert.equal(isRisky(elementFor(idOf(english, "确认删除筛选条件"))), true);

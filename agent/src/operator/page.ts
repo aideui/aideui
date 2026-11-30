@@ -384,8 +384,9 @@ export function describe(element: Element) {
   return `${control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? "元素"}「${nameOf(element)}」`;
 }
 
-// English verbs match as whole words, so "Saved filters" or "Payment method" is not a commit.
-const RISKY_WORDS = /提交|删除|移除|清空|支付|付款|购买|下单|创建|保存|确认|确定|发送|发布|注销|退出登录|\b(submit|delete|remove|pay|purchase|confirm|send|publish|save|create|checkout|place order|sign out|log out)\b/i;
+// English verbs must end a word, so "Saved filters" or "Payment method" is not a commit while
+// "Resubmit" and "Unpublish" still are.
+const RISKY_WORDS = /提交|删除|移除|清空|支付|付款|购买|下单|创建|保存|确认|确定|发送|发布|注销|退出登录|(submit|delete|remove|pay|purchase|confirm|send|publish|save|create|checkout|place order|sign out|log out)\b/i;
 
 // Controls that only change the view (sort, filter, page, select rows, expand). A column called 下单日期
 // does not turn its sort button into a commit.
