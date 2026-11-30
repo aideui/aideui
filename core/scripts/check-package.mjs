@@ -27,12 +27,13 @@ const [pack] = JSON.parse(
 // 0.9.0 for the agent run and governance kit (Reasoning, ToolCall, Question, Approval, AgentPlan…);
 // 0.11.0 for the floating and input primitives (Popover, DropdownMenu, Combobox, NumberField, Slider…)
 // and the admin kit (Alert, Tree, Cascader, TimePicker, TagInput, Transfer, Splitter…),
-// DataTable admin features, DateTimePicker, PeriodPicker and TreeSelect.
+// DataTable admin features, DateTimePicker, PeriodPicker and TreeSelect;
+// 0.13.0 for the agent bridge in every value-bearing form component.
 const limits = {
   packed: 1_160_000,
   unpacked: 4_550_000,
   entries: 680,
-  sourceMaps: 2_450_000,
+  sourceMaps: 2_520_000,
   normalJsRaw: 41_000,
   normalJsGzip: 20_000,
   inlinedRaw: 90_000,
