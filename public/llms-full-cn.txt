@@ -2,7 +2,7 @@
 
 Package: @forge-ui-official/core@0.11.6
 Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 1f839419f2fbea18f57d2c6f0dbfcbdfbe107bf506d40bba1f2b6573af0e0133
+Source fingerprint: fb5222946475eb64d281cf4b6f6411e797afaa501e1066e209891953cd949f51
 
 中文入口：采用正文与英文入口完全同源，保留 API 原名。
 
@@ -290,7 +290,7 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
-## Public exports (746, values and types distinguished)
+## Public exports (753, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -311,6 +311,11 @@ export function ModuleOverview() {
 - AgentCodeDiffType [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodeFoldRange [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodePiece [type] — core/src/components/ui/agent/agent-code-block.tsx
+- AgentControl [type] — core/src/lib/agent-control.ts
+- AgentControlEntry [type] — core/src/lib/agent-control.ts
+- AgentControlOption [type] — core/src/lib/agent-control.ts
+- agentControls [value] — core/src/lib/agent-control.ts
+- AgentControlValue [type] — core/src/lib/agent-control.ts
 - AgentDiffChange [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffColumn [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffRow [type] — core/src/components/ui/agent/agent-diff-table.tsx
@@ -717,6 +722,7 @@ export function ModuleOverview() {
 - InsightChart [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightSeries [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightTone [type] — core/src/components/ui/agent/insight-cards.tsx
+- isAgentChange [value] — core/src/lib/agent-control.ts
 - Kbd [value] — core/src/components/ui/data-display.tsx
 - KebabMenu [value] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuAccent [type] — core/src/components/ui/kebab-menu.tsx
@@ -1031,6 +1037,7 @@ export function ModuleOverview() {
 - TypefaceBlock [value] — core/src/components/ui/style-guide.tsx
 - TypographySizeRow [value] — core/src/components/ui/style-guide.tsx
 - TypographyWeightSample [value] — core/src/components/ui/style-guide.tsx
+- useAgentControl [value] — core/src/lib/agent-control.ts
 - UserCard [value] — core/src/components/ui/user-card.tsx
 - useToast [value] — core/src/components/ui/toast.tsx
 - WalletGoalCard [value] — core/src/components/ui/wallet-goal-card.tsx

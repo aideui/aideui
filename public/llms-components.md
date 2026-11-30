@@ -2,13 +2,13 @@
 
 Package: @forge-ui-official/core@0.11.6
 Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 1f839419f2fbea18f57d2c6f0dbfcbdfbe107bf506d40bba1f2b6573af0e0133
+Source fingerprint: fb5222946475eb64d281cf4b6f6411e797afaa501e1066e209891953cd949f51
 
 ## Adopted rules / 采用规则
 
 Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://www.forgeui.org/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @forge-ui-official/core/icons. Missing capabilities: FORGE-GAP, ask before adding public primitives. In forge-starter use its host skills for routes, permission and data integration.
 
-## Public exports (746, values and types distinguished)
+## Public exports (753, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -29,6 +29,11 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - AgentCodeDiffType [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodeFoldRange [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodePiece [type] — core/src/components/ui/agent/agent-code-block.tsx
+- AgentControl [type] — core/src/lib/agent-control.ts
+- AgentControlEntry [type] — core/src/lib/agent-control.ts
+- AgentControlOption [type] — core/src/lib/agent-control.ts
+- agentControls [value] — core/src/lib/agent-control.ts
+- AgentControlValue [type] — core/src/lib/agent-control.ts
 - AgentDiffChange [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffColumn [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffRow [type] — core/src/components/ui/agent/agent-diff-table.tsx
@@ -435,6 +440,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - InsightChart [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightSeries [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightTone [type] — core/src/components/ui/agent/insight-cards.tsx
+- isAgentChange [value] — core/src/lib/agent-control.ts
 - Kbd [value] — core/src/components/ui/data-display.tsx
 - KebabMenu [value] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuAccent [type] — core/src/components/ui/kebab-menu.tsx
@@ -749,6 +755,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - TypefaceBlock [value] — core/src/components/ui/style-guide.tsx
 - TypographySizeRow [value] — core/src/components/ui/style-guide.tsx
 - TypographyWeightSample [value] — core/src/components/ui/style-guide.tsx
+- useAgentControl [value] — core/src/lib/agent-control.ts
 - UserCard [value] — core/src/components/ui/user-card.tsx
 - useToast [value] — core/src/components/ui/toast.tsx
 - WalletGoalCard [value] — core/src/components/ui/wallet-goal-card.tsx
@@ -1019,6 +1026,67 @@ export type AgentCodePiece = {
   change?: "add" | "del";
 };
 ```
+
+---
+
+Source: skills/forge-skill/references/components/agent-control.md
+
+# agent-control
+
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/agent-control.ts`；core **0.11.6**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentControl (type)
+
+```ts
+export type AgentControl = {
+  kind: "select" | "multiselect" | "radio" | "checkboxes" | "switch";
+  value: AgentControlValue | null;
+  options?: AgentControlOption[];
+  disabled?: boolean;
+  set: (value: AgentControlValue) => void;
+};
+```
+
+## AgentControlEntry (type)
+
+```ts
+export type AgentControlEntry = { element: HTMLElement; control: AgentControl };
+```
+
+## AgentControlOption (type)
+
+```ts
+export type AgentControlOption = { value: string; label: string; disabled?: boolean };
+```
+
+## agentControls (value)
+
+```ts
+() => AgentControlEntry[]
+```
+
+## AgentControlValue (type)
+
+```ts
+export type AgentControlValue = string | string[] | boolean;
+```
+
+## isAgentChange (value)
+
+```ts
+() => boolean
+```
+
+## useAgentControl (value)
+
+```ts
+(ref: RefObject<HTMLElement | null>, control: AgentControl) => void
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `current` | 是 | `HTMLElement \| null` | The current value of the ref. |
 
 ---
 
