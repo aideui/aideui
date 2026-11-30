@@ -110,7 +110,7 @@ export function TreeSelect(props: TreeSelectProps) {
   // Disabled nodes stay as they are: kept when already chosen, never added.
   const agentWanted = (next: unknown) => (Array.isArray(next) ? next : [next]).map(String).filter(id => index.has(id) && (ids.includes(id) || !agentOptions.find(option => option.value === id)?.disabled));
   // A parent stands for its branch, as when the user checks it in the tree. Chosen nodes the user could
-  // not uncheck (disabled, or under a disabled parent) stay chosen with their leaves.
+  // not uncheck (disabled, or under a disabled parent) stay chosen exactly as they were.
   const locked = (id: string) => Boolean(index.get(id)?.node.disabled || index.get(id)?.parents.some(parent => index.get(parent)?.node.disabled));
   const allLeaves = (id: string): string[] => {
     const node = index.get(id)!.node;
@@ -119,7 +119,7 @@ export function TreeSelect(props: TreeSelectProps) {
   const agentChecked = (next: unknown) => {
     const enabledLeaves = (id: string): string[] => (locked(id) ? [] : allLeaves(id).filter(leaf => !locked(leaf)));
     const kept = ids.filter(locked);
-    const checked = normalizeChecked([...new Set([...agentWanted(next).flatMap(enabledLeaves), ...kept.flatMap(allLeaves)])], index);
+    const checked = normalizeChecked([...new Set([...agentWanted(next).flatMap(enabledLeaves), ...kept])], index);
     return [...new Set([...checked, ...kept])];
   };
   useAgentControl(fieldRef, {

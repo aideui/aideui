@@ -77,8 +77,10 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
     set: (next) => {
       if (next === "" && clearable) return commit(null);
       let date = parseAgentDate(String(next), agentFormat);
-      // A bound shown at minute precision stands for the bound itself, as the picker clamps to it.
-      for (const bound of [minDate, maxDate]) if (date && bound && formatAgentDate(bound, agentFormat) === String(next).trim()) date = new Date(bound);
+      // A bound shown at minute precision stands for the bound itself when the minute would fall outside
+      // it (14:05 against a 14:05:37 minimum), as the picker clamps there.
+      if (date && minDate && date < minDate && formatAgentDate(minDate, agentFormat) === formatAgentDate(date, agentFormat)) date = new Date(minDate);
+      if (date && maxDate && date > maxDate && formatAgentDate(maxDate, agentFormat) === formatAgentDate(date, agentFormat)) date = new Date(maxDate);
       // Out-of-range, off-step or malformed values are refused, as the picker would never offer them.
       // The picker clamps to its bounds, so a bound off the step can still be chosen.
       const atBound = date && ((minDate && date.getTime() === minDate.getTime()) || (maxDate && date.getTime() === maxDate.getTime()));

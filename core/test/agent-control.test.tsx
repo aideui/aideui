@@ -247,6 +247,7 @@ test("agent bridge: every value component reports and takes its value, uncontrol
 test("agent bridge: disabled fields and options are out of reach, rewrites are reported, tables only offer what they can do", async () => {
   const env = setup();
   const calls: string[] = [];
+  const archived: string[][] = [];
   try {
     await act(async () => env.root.render(<>
       <RadioGroup ariaLabel="锁定" disabled defaultValue="a" options={[{ value: "a", label: "甲" }, { value: "b", label: "乙" }]} onChange={() => calls.push("radio")} />
@@ -254,7 +255,7 @@ test("agent bridge: disabled fields and options are out of reach, rewrites are r
       <Checkbox aria-label="全选" checked={false} indeterminate onChange={() => undefined} />
       <TreeSelect multiple label="部门" nodes={[{ id: "rd", label: "研发", children: [{ id: "fe", label: "前端" }, { id: "be", label: "后端" }] }]} />
       <TreeSelect multiple label="项目" defaultValue={["a", "x"]} nodes={[{ id: "a", label: "甲" }, { id: "b", label: "乙" }, { id: "x", label: "封存", disabled: true }]} />
-      <TreeSelect multiple label="归档" defaultValue={["a", "x"]} nodes={[{ id: "a", label: "甲" }, { id: "b", label: "乙" }, { id: "x", label: "旧部门", disabled: true, children: [{ id: "x1", label: "一组" }] }]} />
+      <TreeSelect multiple label="归档" onChange={ids => archived.push(ids)} defaultValue={["a", "x"]} nodes={[{ id: "a", label: "甲" }, { id: "b", label: "乙" }, { id: "x", label: "旧部门", disabled: true, children: [{ id: "x1", label: "一组" }] }]} />
       <DateTimePicker label="开会" step={15} minDate={new Date(2026, 10, 10, 14, 5)} />
       <TagInput label="标签" />
       <DataTable title="只读" columns={[{ key: "name", header: "姓名", render: (row: { id: string }) => row.id }]} rows={[{ id: "u1" }]} getRowKey={row => row.id} showCheckbox />
@@ -275,6 +276,7 @@ test("agent bridge: disabled fields and options are out of reach, rewrites are r
     assert.deepEqual([...(field("multiselect", 1).value as string[])].sort(), ["b", "x"], "a chosen disabled node stays chosen");
     await set("multiselect", ["b"], 2);
     assert.deepEqual([...(field("multiselect", 2).value as string[])].sort(), ["b", "x"], "a chosen disabled branch stays chosen");
+    assert.deepEqual([...archived[0]].sort(), ["b", "x"], "its children are not added to the value");
     const meeting = field("date");
     await act(async () => meeting.set("2026-11-10 14:05"));
     await flush();
