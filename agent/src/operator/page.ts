@@ -29,16 +29,17 @@ export type PageControl = {
 };
 
 const CONTROLS_KEY = Symbol.for("forge-ui.agent-controls");
-let controlsEnabled = true;
 
-/** Off: the agent sees only the DOM and operates it by clicking and typing. */
-export function setControlsEnabled(enabled: boolean) {
-  controlsEnabled = enabled;
-}
+export type ReadOptions = {
+  /** List registered controls with their value and options. Off: the agent sees only the DOM. Default true. */
+  controls?: boolean;
+};
+
+// How the last read was made, so pages attached to errors match what the model has been reading.
+let lastRead: ReadOptions = {};
 
 function controlsOnPage() {
   const found = new Map<Element, PageControl>();
-  if (!controlsEnabled) return found;
   const registry = (globalThis as { [CONTROLS_KEY]?: Map<object, () => { element: HTMLElement; control: PageControl } | undefined> })[CONTROLS_KEY];
   for (const read of registry?.values() ?? []) {
     const entry = read();
@@ -68,6 +69,21 @@ function controlState(control: PageControl): string[] {
   const options = (control.options ?? []).filter(option => !option.disabled).map(option => clean(option.label, 20));
   if (options.length) state.push(`可选：${options.slice(0, 30).join("｜")}${options.length > 30 ? "…" : ""}`);
   state.push("可直接设值");
+  return state;
+}
+
+const textOfIds = (ids: string | null) => (ids ?? "").split(/\s+/).filter(Boolean).map(id => document.getElementById(id)?.textContent ?? "").join(" ");
+
+/** Required and validation state, as the form shows it: an invalid field carries its message. */
+export function validityOf(element: Element): string[] {
+  const state: string[] = [];
+  const field = element.closest("[data-invalid], [data-required]");
+  if (element.matches("[required], [aria-required='true']") || field?.hasAttribute("data-required")) state.push("必填");
+  const invalid = element.getAttribute("aria-invalid") === "true" || element.hasAttribute("data-invalid") || element.querySelector("[aria-invalid='true'], [data-invalid]");
+  if (invalid) {
+    const message = clean(textOfIds(element.getAttribute("aria-errormessage")) || textOfIds(element.getAttribute("aria-describedby")), 60);
+    state.push(message ? `校验未通过「${message}」` : "校验未通过");
+  }
   return state;
 }
 
@@ -137,6 +153,7 @@ function stateOf(element: Element): string[] {
   const description = element.getAttribute("data-agent-description");
   if (description) state.push(clean(description, 80));
   if (isSensitive(element)) return [...state, "敏感字段，不可读写"];
+  state.push(...validityOf(element));
   if (element.matches(":disabled, [aria-disabled='true']")) state.push("不可用");
   const checked = element instanceof HTMLInputElement && ["checkbox", "radio"].includes(element.type) ? element.checked : element.getAttribute("aria-checked") === "true";
   if (checked) state.push("已勾选");
@@ -203,9 +220,10 @@ function groupOf(element: Element, name: string) {
  * The page as the model sees it: the main content first (controls under their captions, headings and
  * code blocks as anchors), then the site chrome. Off-screen items are marked so the model scrolls.
  */
-export function readPage() {
+export function readPage(options: ReadOptions = lastRead) {
+  lastRead = options;
   for (const [id, element] of elements) if (!element.isConnected) elements.delete(id);
-  controls = controlsOnPage();
+  controls = options.controls === false ? new Map() : controlsOnPage();
   const roots = [...controls.keys()];
   // A registered control is one line; its option buttons and inner inputs are not listed separately.
   const insideControl = (element: Element) => roots.some(root => root !== element && root.contains(element));
@@ -230,7 +248,7 @@ export function readPage() {
     const group = groupOf(element, name);
     const control = controls.get(element);
     const kind = control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? roleOf(element);
-    const parts = [`[${idOf(element)}]`, `${kind}「${name}」${group ? `（${group}）` : ""}`, ...(control ? controlState(control) : stateOf(element))];
+    const parts = [`[${idOf(element)}]`, `${kind}「${name}」${group ? `（${group}）` : ""}`, ...(control ? [...controlState(control), ...validityOf(element)] : stateOf(element))];
     if (!visible.has(element)) parts.push("（视口外）");
     return parts.join(" ");
   };
@@ -298,7 +316,8 @@ export function peekElement(id: string) {
 }
 
 export function describe(element: Element) {
-  return `${ROLE_NAMES[roleOf(element)] ?? "元素"}「${nameOf(element)}」`;
+  const control = controlOf(element);
+  return `${control ? CONTROL_NAMES[control.kind] : ROLE_NAMES[roleOf(element)] ?? "元素"}「${nameOf(element)}」`;
 }
 
 const RISKY_WORDS = /提交|删除|移除|清空|支付|付款|购买|下单|创建|保存|确认|确定|发送|发布|注销|退出登录|submit|delete|remove|pay|purchase|confirm|send|publish/i;

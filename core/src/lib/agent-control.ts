@@ -20,6 +20,17 @@ export type AgentControl = {
 
 export type AgentControlEntry = { element: HTMLElement; control: AgentControl };
 
+// Bumped while an agent's `set` runs, so change handlers can tell an agent's edit from the user's.
+let agentChanges = 0;
+
+/**
+ * True inside a change handler that an agent triggered through `set` (synchronously). Use it to record
+ * who made the change or to treat agent edits differently; it is attribution, not authorization.
+ */
+export function isAgentChange() {
+  return agentChanges > 0;
+}
+
 type Registry = Map<object, () => AgentControlEntry | undefined>;
 
 // Shared through globalThis so the agent package finds controls even when it bundles its own copy of core.
@@ -44,7 +55,15 @@ export function useAgentControl(ref: RefObject<HTMLElement | null>, control: Age
   useLayoutEffect(() => {
     const key = {};
     const controls = registry();
-    controls.set(key, () => (ref.current ? { element: ref.current, control: latest.current } : undefined));
+    const set = (value: AgentControlValue) => {
+      agentChanges++;
+      try {
+        latest.current.set(value);
+      } finally {
+        agentChanges--;
+      }
+    };
+    controls.set(key, () => (ref.current ? { element: ref.current, control: { ...latest.current, set } } : undefined));
     return () => {
       controls.delete(key);
     };

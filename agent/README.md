@@ -131,9 +131,30 @@ export const POST = createAgentHandler({
 | 属性 | 作用 |
 |---|---|
 | `data-agent-ignore` | 这块区域助手看不到、也不能操作 |
-| `data-agent-confirm` | 点这块里的元素前先请用户确认 |
+| `data-agent-confirm` | 点这块里的元素、或直接设置这块里的表单项前，先请用户确认（例如改了就自动保存的设置） |
 | `data-agent-name="…"` | 给没有文字的控件起名字（图标按钮、色块） |
 | `data-agent-description="…"` | 补一句说明，比如「会立即生效」 |
+
+### 直接设置表单项
+
+core 的下拉框（`SelectOption`，单选和多选）、`RadioGroup`、`CheckboxGroup`、`Toggle` 会把当前值和可选项报给助手。助手读到的是一行 `下拉框「李雷的角色」 当前「成员」 可选：管理员｜成员｜只读 可直接设值`，用 `set_fields` 一次设好整页要改的项，连同普通输入框和文本框，不用逐个点开再选。
+
+- 值走组件自己的 `onChange`，和用户操作一样经过你的状态和校验。
+- 每一项都会读回核对：页面拒绝或改写了这个值，就如实报失败；校验没通过会带上提示文字。有失败的那次不会被记成可重放的操作。
+- 在 `onChange` 里调 `isAgentChange()`（从 `@forge-ui-official/core` 引入）可以分辨这次改动是不是助手做的，用来留痕。它只用来区分是谁改的，不是权限：真正写入数据仍要走服务端校验和确认。
+- 自己写的组件也能接入：
+
+```tsx
+import { useAgentControl } from "@forge-ui-official/core";
+
+const ref = useRef<HTMLDivElement>(null);
+useAgentControl(ref, { kind: "select", value, options, disabled, set: next => onChange(String(next)) });
+return <div ref={ref} role="combobox" aria-label="负责人">…</div>;
+```
+
+`kind` 可选 `select`、`multiselect`、`radio`、`checkboxes`、`switch`。不想让助手直接设值时传 `operate={{ fields: false }}`，它就只点击和输入。
+
+在一个项目设置页上实测（qwen3.8-flash，各 5 次取中位数）：改名、可见性、两位成员的角色、通知开关、渠道和标签，最后点完成，工具调用从 16 次降到 3 次，输入 token 从 3.1 万降到 1.2 万，5 次全部改对（只点击和输入时 4 次改对）。
 
 用 Next.js 时把路由跳转交给它，避免整页刷新：
 
@@ -204,7 +225,7 @@ const playbooks = [
 | `context` | 每次发送时附带的页面信息，可以是函数，例如当前路由和选中的记录 |
 | `tools` | 浏览器工具，用 `defineTool` 定义 |
 | `toolLabels` | 服务端工具在界面上显示的名称 |
-| `operate` | 操作页面；`true` 或 `{ navigate, defaultMode }` |
+| `operate` | 操作页面；`true` 或 `{ navigate, defaultMode, fields }` |
 | `playbooks` / `remember` / `version` | 重放，见上 |
 | `storageKey` | 对话存到 localStorage 的键；不传则刷新后清空 |
 | `defaultOpen` | 默认展开 |

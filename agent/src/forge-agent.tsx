@@ -9,7 +9,7 @@ import { splitBlocks, proseOf } from "./catalog/blocks";
 import { Command, PendingBlock, renderCatalog, sourcesFrom } from "./catalog/render";
 import { uiToolNames, type UiToolName } from "./catalog/schema";
 import { endRun, endRunSoon, holdRun, setStopHandler } from "./operator/overlay";
-import { findByName, readPage, setControlsEnabled } from "./operator/page";
+import { findByName, readPage } from "./operator/page";
 import { findPlaybook, forgetRun, loadRuns, recordRun, rememberRun, type Playbook } from "./operator/replay";
 import { cancelPageActions, pageTools, type OperateMode } from "./operator/tools";
 import type { AgentTool } from "./tool";
@@ -128,9 +128,7 @@ export function ForgeAgent({ endpoint, title = "AI 助手", greeting = "有什�
   // Set by 停止 so a cancelled page action does not send its error back and start another round.
   const stoppedRef = useRef(false);
   const haltRef = useRef(() => undefined as void);
-  const fields = operateOptions?.fields ?? true;
-  setControlsEnabled(fields);
-  const tools = operateOptions ? [...pageTools({ mode, navigate: operateOptions.navigate, fields }), ...appTools] : appTools;
+  const tools = operateOptions ? [...pageTools({ mode, navigate: operateOptions.navigate, fields: operateOptions.fields ?? true }), ...appTools] : appTools;
   // Latest tools and context for callbacks that run after render (sending, tool calls).
   const toolsRef = useRef(tools);
   const contextRef = useRef(context);
@@ -151,7 +149,7 @@ export function ForgeAgent({ endpoint, title = "AI 助手", greeting = "有什�
         ...(toolsRef.current.some(item => item.name === "read_page") ? { operateMode: MODE_LABELS[modeRef.current] } : {}),
       },
       // The page as it is right now, so every model step starts from fresh element ids.
-      page: toolsRef.current.some(item => item.name === "read_page") ? readPage() : undefined,
+      page: toolsRef.current.some(item => item.name === "read_page") ? readPage({ controls: toolsRef.current.some(item => item.name === "set_fields") }) : undefined,
       tools: toolsRef.current.map(item => ({ name: item.name, description: item.description, inputSchema: z.toJSONSchema(item.input), needsApproval: item.needsApproval })),
     }),
     prepareSendMessagesRequest: ({ id, messages: current, body, trigger, messageId }) => ({ body: { ...body, id, messages: trimSnapshots(current), trigger, messageId } }),

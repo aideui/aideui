@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { defineTool, type AgentTool } from "../tool";
 import { beginRun, finishStep, pointAt, ripple, setStep, sleep } from "./overlay";
-import { controlOf, describe, elementFor, isRisky, isSensitive, peekElement, readPage, type PageControl } from "./page";
+import { controlOf, describe, elementFor, isRisky, isSensitive, peekElement, readPage, validityOf, type PageControl } from "./page";
 
 /** 演示给我看: the pointer travels and every step is paced to be followed. 直接帮我做: the same steps, the pointer only hops. */
 export type OperateMode = "show" | "direct";
@@ -105,29 +105,51 @@ function optionValue(control: PageControl, wanted: string) {
   return byValue ? byValue.value : pick(options, option => option.label, wanted).value;
 }
 
-function setControl(control: PageControl, value: FieldValue) {
+/** What setting one field means: the value it should end up with, how to read it back, how to apply it. */
+type FieldPlan = { target: unknown; read: () => unknown; show: (value: unknown) => string; apply: () => void };
+
+function planControl(element: HTMLElement, control: PageControl, value: FieldValue): FieldPlan {
   if (control.disabled) throw new Error("当前不可用");
-  if (control.kind === "switch") return control.set(asBoolean(value));
-  if (control.kind === "multiselect" || control.kind === "checkboxes") return control.set(asList(value).map(item => optionValue(control, item)));
-  if (typeof value !== "string") throw new Error("这里要一个选项文字");
-  control.set(optionValue(control, value));
+  const labelOf = (item: unknown) => control.options?.find(option => option.value === item)?.label ?? String(item);
+  const show = (current: unknown) => (typeof current === "boolean" ? (current ? "开启" : "关闭") : Array.isArray(current) ? current.map(labelOf).join("、") || "空" : current == null || current === "" ? "空" : labelOf(current));
+  let target: string | string[] | boolean;
+  if (control.kind === "switch") target = asBoolean(value);
+  else if (control.kind === "multiselect" || control.kind === "checkboxes") target = asList(value).map(item => optionValue(control, item));
+  else if (typeof value === "string") target = optionValue(control, value);
+  else throw new Error("这里要一个选项文字");
+  // Read through the registry each time: the value and change handler are replaced on every render.
+  return { target, show, read: () => controlOf(element)?.value ?? null, apply: () => (controlOf(element) ?? control).set(target) };
 }
 
-function setNative(element: HTMLElement, value: FieldValue) {
+function planNative(element: HTMLElement, value: FieldValue): FieldPlan {
   if (isSensitive(element)) throw new Error("密码、验证码等敏感字段需要用户自己填写");
   if (element.matches(":disabled")) throw new Error("当前不可用");
+  const changed = () => element.dispatchEvent(new Event("change", { bubbles: true }));
   if (element instanceof HTMLSelectElement) {
     if (typeof value !== "string") throw new Error("这里要一个选项文字");
-    setNativeValue(element, pick([...element.options], item => item.text, value).value);
-  } else if (element instanceof HTMLInputElement && ["checkbox", "radio"].includes(element.type)) {
-    if (element.checked !== asBoolean(value) || element.type === "radio") element.click();
-    return;
-  } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+    const target = pick([...element.options], item => item.text, value).value;
+    const show = (current: unknown) => [...element.options].find(option => option.value === current)?.text.trim() ?? String(current);
+    return { target, show, read: () => element.value, apply: () => { setNativeValue(element, target); changed(); } };
+  }
+  if (element instanceof HTMLInputElement && ["checkbox", "radio"].includes(element.type)) {
+    const target = element.type === "radio" || asBoolean(value);
+    return { target, show: current => (current ? "已勾选" : "未勾选"), read: () => element.checked, apply: () => element.click() };
+  }
+  if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
     if (Array.isArray(value)) throw new Error("这里要一段文字");
-    setNativeValue(element, String(value));
-  } else throw new Error("不能直接设值，请用 click 或 type_text");
-  element.dispatchEvent(new Event("change", { bubbles: true }));
+    const target = String(value);
+    return { target, show: current => String(current) || "空", read: () => element.value, apply: () => { setNativeValue(element, target); changed(); } };
+  }
+  throw new Error("不能直接设值，请用 click 或 type_text");
 }
+
+const sameValue = (left: unknown, right: unknown) => {
+  const normal = (value: unknown) => JSON.stringify(Array.isArray(value) ? [...value].sort() : value ?? null);
+  return normal(left) === normal(right);
+};
+
+/** Fields whose change commits something (the app marks them), confirmed by the user like risky clicks. */
+const needsConfirm = (element: Element | undefined) => Boolean(element?.closest("[data-agent-confirm]"));
 
 const target = { id: z.string().regex(/^e\d+$/, "用 read_page 结果里的编号，如 e12"), name: z.string().min(1).max(60) };
 
@@ -167,7 +189,7 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
       labelFor: () => "读取页面",
       description: "读取当前页面：地址、标题、各级标题，以及所有可操作元素（[编号] 类型「名称」 状态）。操作页面前先调用；之后每个操作的结果都会带上最新页面。",
       input: z.object({}),
-      execute: () => readPage(),
+      execute: () => readPage({ controls: fields }),
     }),
     defineTool({
       name: "open_page",
@@ -286,35 +308,51 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
     }),
     defineTool({
       name: "set_fields",
-      description: "一次设置同一页面上的多个表单项，按顺序执行，只返回一次最新页面。适用于标了「可直接设值」的控件和普通输入框、文本框、原生下拉框。value：输入框填文字；下拉框、单选组填选项文字；多选下拉框、复选组填选项文字数组（会替换为这组选项）；开关填 true 或 false。只填不提交，保存类按钮仍用 click。",
+      description: "一次设置同一页面上的多个表单项，按顺序执行，只返回一次最新页面。适用于标了「可直接设值」的控件和普通输入框、文本框、原生下拉框。每项都会读回核对，结果里 ✗ 的没有生效、! 的校验未通过，要如实处理。value：输入框填文字；下拉框、单选组填选项文字；多选下拉框、复选组填选项文字数组（会替换为这组选项）；开关填 true 或 false。只填不提交，保存类按钮仍用 click。",
       input: z.object({ fields: z.array(z.object({ ...target, value: z.union([z.string().max(2000), z.array(z.string().max(100)).max(50), z.boolean()]) })).min(1).max(30) }),
       labelFor: ({ fields }) => fields.length === 1 ? `设置「${fields[0].name}」` : `设置 ${fields.length} 项：${fields.map(field => field.name).join("、").slice(0, 40)}`,
+      needsApprovalFor: ({ fields }) => fields.some(field => needsConfirm(peekElement(field.id))),
       execute: ({ fields }) => step(`设置 ${fields.length} 项`, async started => {
         const results: string[] = [];
+        const touched: HTMLElement[] = [];
         for (const field of fields) {
           checkpoint(started);
           try {
             const element = elementFor(field.id, field.name);
+            const control = controlOf(element);
+            const plan = control ? planControl(element, control, field.value) : planNative(element, field.value);
+            const before = plan.read();
+            if (sameValue(before, plan.target)) {
+              results.push(`✓ ${describe(element)} 本来就是「${plan.show(before)}」`);
+              continue;
+            }
             if (animate) {
               await pointAt(element, animate);
               await ripple(animate);
             }
-            const control = controlOf(element);
-            if (control) setControl(control, field.value);
-            else setNative(element, field.value);
-            // The next field's change handler must see this one applied: wait for the app to re-render.
-            const before = JSON.stringify(control?.value ?? null);
-            for (let tick = 0; tick < 20; tick++) {
+            plan.apply();
+            touched.push(element);
+            // Read back after the app re-renders: a parent may refuse the value or rewrite it, and the next
+            // field's change handler must already see this one.
+            let now = plan.read();
+            for (let tick = 0; tick < 40 && !sameValue(now, plan.target); tick++) {
               await nextTask();
-              if (control ? JSON.stringify(controlOf(element)?.value ?? null) !== before : tick >= 1) break;
+              now = plan.read();
             }
-            results.push(`✓ ${describe(element)}`);
+            if (sameValue(now, plan.target)) results.push(`✓ ${describe(element)} 已设为「${plan.show(now)}」`);
+            else if (!sameValue(now, before)) results.push(`✗「${field.name}」：页面把它改成了「${plan.show(now)}」，不是要设的「${plan.show(plan.target)}」`);
+            else results.push(`✗「${field.name}」：没有生效，页面没有接受「${plan.show(plan.target)}」`);
           } catch (error) {
             results.push(`✗「${field.name}」：${(error instanceof Error ? error.message : String(error)).split("\n")[0]}`);
           }
         }
-        if (results.every(line => line.startsWith("✗"))) throw new Error(`都没有设置成功：\n${results.join("\n")}`);
-        return `已设置：\n${results.join("\n")}`;
+        // Validation runs on change in many forms; report what the fields now say about themselves.
+        await nextTask();
+        const invalid = touched.flatMap(element => validityOf(element).filter(item => item.startsWith("校验")).map(item => `! ${describe(element)} ${item}`));
+        const failed = results.filter(line => line.startsWith("✗")).length;
+        if (failed === results.length) throw new Error(`都没有设置成功：\n${results.join("\n")}`);
+        const head = failed ? `有 ${failed} 项没有设置成功，其余已设置：` : "已设置：";
+        return [head, ...results, ...invalid].join("\n");
       }),
     }),
     defineTool({

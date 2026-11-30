@@ -51,6 +51,8 @@ export function recordRun(request: string, assistant: UIMessage, { replayable, a
     if (!replayable.has(name) || approved.has(part.toolCallId) || part.state !== "output-available") return undefined;
     const output = part.output as { denied?: boolean } | undefined;
     if (output && typeof output === "object" && output.denied) return undefined;
+    // A batch where some field failed or did not validate is not a run worth repeating.
+    if (typeof part.output === "string" && /^[✗!] /m.test(part.output)) return undefined;
     if (name === "read_page") continue;
     const input = { ...(part.input as Record<string, unknown>) };
     if (pageTargets.has(name)) {
