@@ -78,8 +78,9 @@ function pointerSequence(element: HTMLElement, x: number, y: number) {
 // that fits several options is refused rather than guessed ("工程" under both 总部 and 分部).
 function pick<T>(items: T[], textOf: (item: T) => string, wanted: string): T {
   const text = (item: T) => textOf(item).replace(/\s+/g, " ").trim();
-  const exact = items.find(item => text(item) === wanted);
-  if (exact) return exact;
+  const exact = items.filter(item => text(item) === wanted);
+  if (exact.length > 1) throw new Error(`有 ${exact.length} 个都叫「${wanted}」的选项，无法区分`);
+  if (exact.length) return exact[0];
   const partial = items.filter(item => text(item).includes(wanted) || (text(item) && wanted.includes(text(item))));
   if (partial.length > 1) throw new Error(`「${wanted}」对应多个选项：${partial.map(text).slice(0, 10).join("、")}，请写完整`);
   if (!partial.length) throw new Error(`没有「${wanted}」这个选项，可选：${items.map(text).filter(Boolean).join("、") || "（列表为空）"}`);
@@ -135,8 +136,9 @@ function asNumber(value: FieldValue, control: PageFieldControl) {
   const min = typeof control.min === "number" ? control.min : undefined;
   const max = typeof control.max === "number" ? control.max : undefined;
   const bounds = min !== undefined || max !== undefined ? `，范围 ${min ?? "不限"}～${max ?? "不限"}` : "";
-  const text = typeof value === "number" ? String(value) : Array.isArray(value) || typeof value === "boolean" ? "" : value.normalize("NFKC").replace(/[,\s]/g, "");
-  const found = text.match(/^(-?\d+(?:\.\d+)?)(千|k|万|w|亿)?(%)?([^\d]*)$/i);
+  // Commas group thousands; a space between digits ("1 2") is two numbers, not twelve.
+  const text = typeof value === "number" ? String(value) : Array.isArray(value) || typeof value === "boolean" ? "" : value.normalize("NFKC").replace(/(\d),(?=\d{3})/g, "$1").trim();
+  const found = text.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))\s*(千|k|万|w|亿)?\s*(%)?([^\d.]*)$/i);
   if (!found) throw new Error(`这里要一个数字${bounds}`);
   let number = Number(found[1]) * (found[2] ? MULTIPLIERS[found[2].toLowerCase()] : 1);
   if (found[3]) {
@@ -165,7 +167,8 @@ const pad = (number: number) => String(number).padStart(2, "0");
  * 2026年第4季度, 14:05. Throws with the format when the text is not a real date.
  */
 export function normalizeDate(text: string, format = "YYYY-MM-DD") {
-  const source = text.normalize("NFKC").trim();
+  // Fractions of a second ("14:05:30.000") are not a separate value.
+  const source = text.normalize("NFKC").trim().replace(/(:\d{2})\.\d+/, "$1");
   const hint = `格式 ${format}`;
   const afternoon = /下午|晚上|傍晚|pm/i.test(source);
   const morning = /上午|凌晨|早上|am/i.test(source);
@@ -235,7 +238,8 @@ const UNREADABLE = Symbol("unreadable");
 function checkStep(control: PageFieldControl, value: string) {
   const step = control.step;
   const time = value.match(/(\d{2}):(\d{2})(?::(\d{2}))?$/);
-  if (!step || step === 1 || !time) return value;
+  // A picker clamps to its bounds, so a bound off the step can still be picked.
+  if (!step || step === 1 || !time || value === control.min || value === control.max) return value;
   if (Number(time[2]) % step || Number(time[3] ?? 0) % step) throw new Error(`${value} 不在可选时间上，分钟${time[3] ? "和秒" : ""}要是 ${step} 的整数倍`);
   return value;
 }
@@ -280,7 +284,7 @@ function planControl(element: HTMLElement, control: PageFieldControl, value: Fie
     }
     case "tags": {
       const tags = [...new Set(asList(value))];
-      if (control.maxCount && tags.length > control.maxCount) throw new Error(`最多 ${control.maxCount} 个标签`);
+      if (control.maxCount !== undefined && tags.length > control.maxCount) throw new Error(`最多 ${control.maxCount} 个标签`);
       target = tags;
       break;
     }
@@ -362,11 +366,8 @@ const tableOf = (element: Element) => {
 
 // Also takes a JSON array sent as a string ('["SO-1", "SO-2"]'), another thing models do.
 const rowList = (value: string | string[]) => (Array.isArray(value) ? value : value.split(/[\s、,，|｜]+/)).map(item => item.replace(/^[[\s"'「]+|[\]\s"'」]+$/g, "")).filter(Boolean);
-// "all" selects every row; ["all"] does too unless a row is keyed "all".
-const selectAll = (value: string | string[], element?: Element) => {
-  if (typeof value === "string") return value.trim().toLowerCase() === "all";
-  return value.length === 1 && value[0].trim().toLowerCase() === "all" && !(element && tableRows(element).some(row => row.key === value[0].trim()));
-};
+// Only the string "all" selects every row; in a list, "all" is a row key like any other.
+const selectAll = (value: string | string[]) => typeof value === "string" && value.trim().toLowerCase() === "all";
 
 const DIRECTION_NAMES = { asc: "升序", desc: "降序" } as const;
 
@@ -617,7 +618,7 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
       needsApprovalFor: ({ id }) => needsConfirm(peekElement(id)),
       execute: ({ id, name, sort, page, select: given }) => step(`操作表格「${name}」`, async started => {
         const element = elementFor(id, name);
-        const select = given === undefined ? undefined : selectAll(given, element) ? "all" : rowList(given);
+        const select = given === undefined ? undefined : selectAll(given) ? "all" : rowList(given);
         const initial = tableOf(element);
         if (!initial) throw new Error(`${describe(element)} 不是可直接操作的表格`);
         if (!sort && page === undefined && !select) throw new Error("sort、page、select 至少要给一项");
@@ -662,14 +663,20 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
           // Selecting after a failed sort or page change would pick rows from the wrong view.
           if (results.some(line => line.startsWith("✗"))) throw new Error("前面的排序或翻页没有完成，没有改选择");
           if (!current().select || !current().selected) throw new Error("这个表格不能选行");
+          // The table lists every selectable key on the page, including rows a virtualized body has not
+          // mounted; without that list, only rendered rows are known.
           const selectable = current().selectable ? new Set(current().selectable) : undefined;
-          const rows = tableRows(element).filter(row => !selectable || selectable.has(row.key));
-          if (select === "all" && !rows.length) throw new Error(current().rowCount ? "当前页的行还没有显示出来，没有改选择" : "表格里没有行");
-          const { keys, missing } = select === "all" ? { keys: rows.map(row => row.key), missing: [] } : rowKeysOf(element, select);
-          if (missing.length) throw new Error(`当前页没有这些行：${missing.join("、")}，没有改选择`);
+          const rendered = tableRows(element).map(row => row.key);
+          const pageKeys = selectable ? [...selectable] : rendered;
+          if (select === "all" && !pageKeys.length) throw new Error(current().rowCount ? "当前页的行还没有显示出来，没有改选择" : "表格里没有行");
+          const found = select === "all" ? { keys: pageKeys, missing: [] } : rowKeysOf(element, select);
+          const keys = found.keys;
+          const missing = found.missing.filter(key => !selectable?.has(key));
+          keys.push(...found.missing.filter(key => selectable?.has(key)));
+          if (missing.length) throw new Error(`当前页没有这些行：${missing.join("、")}，没有改选择${missing.some(key => key.toLowerCase() === "all") ? "（全选要传字符串 \"all\"，不是数组）" : ""}`);
           const locked = selectable ? keys.filter(key => !selectable.has(key)) : [];
           if (locked.length) throw new Error(`这些行不能单独选：${locked.join("、")}，没有改选择`);
-          const onPage = new Set(rows.map(row => row.key));
+          const onPage = new Set(pageKeys);
           const chosen = () => current().selected!.filter(key => onPage.has(key));
           const wanted = new Set(keys);
           const matches = () => chosen().length === wanted.size && chosen().every(key => wanted.has(key));

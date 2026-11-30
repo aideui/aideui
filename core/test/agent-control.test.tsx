@@ -212,7 +212,9 @@ test("agent bridge: every value component reports and takes its value, uncontrol
     assert.deepEqual(field("multiselect").value, ["rd"], "a parent stands for its whole branch");
 
     await set("transfer", ["a", "b"]);
-    assert.deepEqual(field("transfer").value, ["a"], "disabled items stay where they are");
+    assert.deepEqual(field("transfer").value, [], "moving a disabled item is refused");
+    await set("transfer", ["a"]);
+    assert.deepEqual(field("transfer").value, ["a"]);
 
     await set("radio", "board");
     assert.equal(field("radio").value, "board");
@@ -251,6 +253,8 @@ test("agent bridge: disabled fields and options are out of reach, rewrites are r
       <CheckboxGroup ariaLabel="渠道" defaultValue={["mail"]} options={[{ value: "mail", label: "邮件", disabled: true }, { value: "im", label: "飞书" }, { value: "sms", label: "短信", disabled: true }]} />
       <Checkbox aria-label="全选" checked={false} indeterminate onChange={() => undefined} />
       <TreeSelect multiple label="部门" nodes={[{ id: "rd", label: "研发", children: [{ id: "fe", label: "前端" }, { id: "be", label: "后端" }] }]} />
+      <TreeSelect multiple label="项目" defaultValue={["a", "x"]} nodes={[{ id: "a", label: "甲" }, { id: "b", label: "乙" }, { id: "x", label: "封存", disabled: true }]} />
+      <DateTimePicker label="开会" step={15} minDate={new Date(2026, 10, 10, 14, 5)} />
       <TagInput label="标签" />
       <DataTable title="只读" columns={[{ key: "name", header: "姓名", render: (row: { id: string }) => row.id }]} rows={[{ id: "u1" }]} getRowKey={row => row.id} showCheckbox />
     </>));
@@ -259,11 +263,22 @@ test("agent bridge: disabled fields and options are out of reach, rewrites are r
     assert.deepEqual(calls, [], "a disabled group does not call onChange");
 
     await set("checkboxes", ["im", "sms"]);
-    assert.deepEqual(field("checkboxes").value, ["im", "mail"], "disabled options keep their state");
+    assert.deepEqual(field("checkboxes").value, ["mail"], "asking for a disabled option is refused as a whole");
+    await set("checkboxes", ["im"]);
+    assert.deepEqual(field("checkboxes").value, ["im", "mail"], "a chosen disabled option stays chosen");
 
     assert.equal(field("checkbox").value, null, "a partly checked box reports no definite value");
 
     assert.deepEqual(field("multiselect").normalize?.(["fe", "be"]), ["rd"], "a full branch folds into its parent");
+    await set("multiselect", ["b"], 1);
+    assert.deepEqual([...(field("multiselect", 1).value as string[])].sort(), ["b", "x"], "a chosen disabled node stays chosen");
+    const meeting = field("date");
+    await act(async () => meeting.set("2026-11-10 14:05"));
+    await flush();
+    assert.equal(field("date").value, "2026-11-10 14:05", "the lower bound is pickable even off the step");
+    await act(async () => field("date").set("2026-11-10 14:20"));
+    await flush();
+    assert.equal(field("date").value, "2026-11-10 14:05", "other off-step minutes are refused");
     assert.deepEqual(field("tags").normalize?.([" Beta  ", "Beta", "x"]), ["Beta", "x"]);
 
     assert.equal((control("table").control as AgentTableControl).select, undefined, "no selection handler, no select");

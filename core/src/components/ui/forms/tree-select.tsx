@@ -107,12 +107,14 @@ export function TreeSelect(props: TreeSelectProps) {
     disabled: node.disabled || parents.some(parent => index.get(parent)?.node.disabled),
   })), [index]);
   const highest = (list: string[]) => list.filter(id => !index.get(id)?.parents.some(parent => list.includes(parent)));
-  const agentWanted = (next: unknown) => (Array.isArray(next) ? next : [next]).map(String).filter(id => index.has(id) && !agentOptions.find(option => option.value === id)?.disabled);
+  // Disabled nodes stay as they are: kept when already chosen, never added.
+  const agentWanted = (next: unknown) => (Array.isArray(next) ? next : [next]).map(String).filter(id => index.has(id) && (ids.includes(id) || !agentOptions.find(option => option.value === id)?.disabled));
   // A parent stands for its branch, as when the user checks it in the tree.
   const agentChecked = (next: unknown) => {
     const leaves = (id: string): string[] => {
       const node = index.get(id)!.node;
-      return node.disabled ? [] : node.children?.length ? node.children.flatMap(child => leaves(child.id)) : [id];
+      if (node.disabled) return ids.includes(id) ? [id] : [];
+      return node.children?.length ? node.children.flatMap(child => leaves(child.id)) : [id];
     };
     return normalizeChecked(agentWanted(next).flatMap(leaves), index);
   };

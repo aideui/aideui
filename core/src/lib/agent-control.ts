@@ -74,7 +74,10 @@ export type AgentTableControl = {
   loading?: boolean;
   /** Replaces the selection with these row keys (rows on the current page). */
   select?: (keys: string[]) => void;
-  /** Rendered rows that can be selected, when not all can (index-based selection skips child rows). */
+  /**
+   * Keys of every row on the current page that can be selected, rendered or not (a virtualized body
+   * mounts only some; index-based selection skips child rows). "Select all" means these.
+   */
   selectable?: string[];
   /** Same as pressing the column's sort button once. */
   sortBy?: (column: string) => void;
@@ -119,7 +122,9 @@ function guardedSet(control: AgentFieldControl, value: AgentControlValue) {
   const off = new Set((control.options ?? []).filter(option => option.disabled).map(option => option.value));
   if (off.size && Array.isArray(value)) {
     const now = Array.isArray(control.value) ? control.value.map(String) : [];
-    value = [...value.map(String).filter(item => !off.has(item)), ...now.filter(item => off.has(item))];
+    // Asking for a disabled option that is not already chosen is refused as a whole.
+    if (value.some(item => off.has(String(item)) && !now.includes(String(item)))) return;
+    value = [...new Set([...value.map(String), ...now.filter(item => off.has(item))])];
   } else if (off.has(String(value))) return;
   control.set(value);
 }

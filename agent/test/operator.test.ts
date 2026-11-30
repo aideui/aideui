@@ -315,6 +315,7 @@ test("set_fields refuses unclear values instead of guessing, and reads back what
     const field = (text: string, name: string, value: unknown) => ({ id: idOf(page, text), name, value });
     const output = String(await Promise.resolve(tools.set_fields.execute({ fields: [
       field("「部门」", "部门", "工程"),
+      field("「额度」", "额度", "1 2"),
       field("「通知」", "通知", "maybe"),
       field("「额度」", "额度", "1.2万"),
       field("「比例」", "比例", "50%"),
@@ -329,6 +330,7 @@ test("set_fields refuses unclear values instead of guessing, and reads back what
     assert.match(output, /✗「部门」：「工程」对应多个选项：总部 \/ 工程、分部 \/ 工程，请写完整/);
     assert.match(output, /✗「通知」：这里要 true 或 false/);
     assert.equal(state.notify, true);
+    assert.match(output, /✗「额度」：这里要一个数字/);
     assert.equal(state.quota, 12000);
     assert.equal(state.ratio, 0.5);
     assert.match(output, /2026-11-30 14:05 不在可选时间上，分钟要是 15 的整数倍/);
@@ -403,6 +405,8 @@ test("a registered table is read as columns and rows, and operate_table sorts, p
     const unknown = String(await Promise.resolve(tools.operate_table.execute({ id, name: "成员", select: ["u9"] })).catch((error: Error) => error.message));
     assert.match(unknown, /✗ 选行：当前页没有这些行：u9/);
     assert.deepEqual(selected, ["u1", "u2"], "an unknown row leaves the selection alone");
+    const listed = String(await Promise.resolve(tools.operate_table.execute({ id, name: "成员", select: ["all"] })).catch((error: Error) => error.message));
+    assert.match(listed, /当前页没有这些行：all，没有改选择（全选要传字符串 "all"，不是数组）/, "in a list, all is a row key");
 
     await assert.rejects(Promise.resolve(tools.set_fields.execute({ fields: [{ id, name: "成员", value: "x" }] })), /用 operate_table/);
     assert.equal(pageTools({ mode: "direct", fields: false }).some(item => item.name === "operate_table"), false);
@@ -410,6 +414,29 @@ test("a registered table is read as columns and rows, and operate_table sorts, p
     assert.match(readPage({ controls: false }), /按钮「下一页」/, "without the bridge the pager is plain buttons");
   } finally {
     readPage({ controls: true });
+    unregister();
+  }
+});
+
+test("operate_table selects rows a virtualized body has not mounted", async () => {
+  document.body.querySelector("main")!.insertAdjacentHTML("beforeend", `
+    <div id="orders" data-agent-table="订单"><table><tbody><tr data-row-key="o1"><td data-col-key="no">o1</td></tr><tr data-row-key="o2"><td data-col-key="no">o2</td></tr></tbody></table></div>`);
+  let selected: string[] = [];
+  const all = Array.from({ length: 100 }, (_, index) => `o${index + 1}`);
+  const unregister = registerControl(document.getElementById("orders")!, {
+    kind: "table", columns: [{ key: "no", label: "单号" }], rowCount: 100, selectable: all,
+    get selected() { return selected; },
+    select: (keys: string[]) => { selected = keys; },
+  });
+  try {
+    const view = readPage();
+    const tools = Object.fromEntries(pageTools({ mode: "direct" }).map(item => [item.name, item]));
+    const id = idOf(view, "表格「订单」");
+    await tools.operate_table.execute({ id, name: "订单", select: "all" });
+    assert.equal(selected.length, 100);
+    await tools.operate_table.execute({ id, name: "订单", select: ["o80"] });
+    assert.deepEqual(selected, ["o80"], "a known key off screen can be selected");
+  } finally {
     unregister();
   }
 });

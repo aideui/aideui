@@ -78,7 +78,9 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
       if (next === "" && clearable) return commit(null);
       const date = parseAgentDate(String(next), agentFormat);
       // Out-of-range, off-step or malformed values are refused, as the picker would never offer them.
-      const onStep = date && date.getMinutes() % step === 0 && (!withSeconds || date.getSeconds() % step === 0);
+      // The picker clamps to its bounds, so a bound off the step can still be chosen.
+      const atBound = date && ((minDate && date.getTime() === minDate.getTime()) || (maxDate && date.getTime() === maxDate.getTime()));
+      const onStep = date && (atBound || (date.getMinutes() % step === 0 && (!withSeconds || date.getSeconds() % step === 0)));
       if (date && onStep && !(minDate && date < minDate) && !(maxDate && date > maxDate)) commit(date);
     },
   });
