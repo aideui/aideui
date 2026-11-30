@@ -2,7 +2,7 @@
 
 Package: @forge-ui-official/core@0.12.0
 Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 03b445f2a2f68ae07b9dcc9a7c433f730554231cdb959f069cbd783bd500bd15
+Source fingerprint: 7eb924035c9368a0c341ab02a85537bdcdef2b70636e0735caf905418e4739ce
 
 中文入口：采用正文与英文入口完全同源，保留 API 原名。
 
@@ -290,7 +290,7 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
-## Public exports (756, values and types distinguished)
+## Public exports (760, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -316,11 +316,13 @@ export function ModuleOverview() {
 - AgentControlOption [type] — core/src/lib/agent-control.ts
 - agentControls [value] — core/src/lib/agent-control.ts
 - AgentControlValue [type] — core/src/lib/agent-control.ts
+- AgentDateFormat [type] — core/src/lib/agent-control.ts
 - AgentDiffChange [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffColumn [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffRow [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffTable [value] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentFieldControl [type] — core/src/lib/agent-control.ts
+- AgentFieldKind [type] — core/src/lib/agent-control.ts
 - AgentFlowchart [value] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowEdge [type] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowKind [type] — core/src/components/ui/agent/agent-flowchart.tsx
@@ -666,6 +668,7 @@ export function ModuleOverview() {
 - FolderItem [type] — core/src/components/ui/folder.tsx
 - FolderProps [type] — core/src/components/ui/folder.tsx
 - Form [value] — core/src/components/ui/forms/form.tsx
+- formatAgentDate [value] — core/src/lib/agent-control.ts
 - FormField [value] — core/src/components/ui/forms/form.tsx
 - FormFieldProps [type] — core/src/components/ui/forms/form.tsx
 - FormProps [type] — core/src/components/ui/forms/form.tsx
@@ -815,6 +818,7 @@ export function ModuleOverview() {
 - PaginationColor [type] — core/src/components/ui/pagination.tsx
 - Panel [value] — core/src/components/ui/panel.tsx
 - PanelProps [type] — core/src/components/ui/panel.tsx
+- parseAgentDate [value] — core/src/lib/agent-control.ts
 - PeriodGranularity [type] — core/src/components/ui/forms/period-picker.tsx
 - PeriodPicker [value] — core/src/components/ui/forms/period-picker.tsx
 - PeriodPickerProps [type] — core/src/components/ui/forms/period-picker.tsx

@@ -1,6 +1,6 @@
 # Forge 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.12.0，共 756 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.12.0，共 760 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/forge-skill/SKILL.md)
 
@@ -30,11 +30,13 @@
 | AgentControlOption | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | agentControls | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | AgentControlValue | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
+| AgentDateFormat | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | AgentDiffChange | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentDiffColumn | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentDiffRow | type | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentDiffTable | value | [源码](../../core/src/components/ui/agent/agent-diff-table.tsx) | [agent-diff-table](../../skills/forge-skill/references/components/agent-diff-table.md) |
 | AgentFieldControl | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
+| AgentFieldKind | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | AgentFlowchart | value | [源码](../../core/src/components/ui/agent/agent-flowchart.tsx) | [agent-flowchart](../../skills/forge-skill/references/components/agent-flowchart.md) |
 | AgentFlowEdge | type | [源码](../../core/src/components/ui/agent/agent-flowchart.tsx) | [agent-flowchart](../../skills/forge-skill/references/components/agent-flowchart.md) |
 | AgentFlowKind | type | [源码](../../core/src/components/ui/agent/agent-flowchart.tsx) | [agent-flowchart](../../skills/forge-skill/references/components/agent-flowchart.md) |
@@ -380,6 +382,7 @@
 | FolderItem | type | [源码](../../core/src/components/ui/folder.tsx) | [folder](../../skills/forge-skill/references/components/folder.md) |
 | FolderProps | type | [源码](../../core/src/components/ui/folder.tsx) | [folder](../../skills/forge-skill/references/components/folder.md) |
 | Form | value | [源码](../../core/src/components/ui/forms/form.tsx) | [form](../../skills/forge-skill/references/components/form.md) |
+| formatAgentDate | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | FormField | value | [源码](../../core/src/components/ui/forms/form.tsx) | [form](../../skills/forge-skill/references/components/form.md) |
 | FormFieldProps | type | [源码](../../core/src/components/ui/forms/form.tsx) | [form](../../skills/forge-skill/references/components/form.md) |
 | FormProps | type | [源码](../../core/src/components/ui/forms/form.tsx) | [form](../../skills/forge-skill/references/components/form.md) |
@@ -529,6 +532,7 @@
 | PaginationColor | type | [源码](../../core/src/components/ui/pagination.tsx) | [pagination](../../skills/forge-skill/references/components/pagination.md) |
 | Panel | value | [源码](../../core/src/components/ui/panel.tsx) | [panel](../../skills/forge-skill/references/components/panel.md) |
 | PanelProps | type | [源码](../../core/src/components/ui/panel.tsx) | [panel](../../skills/forge-skill/references/components/panel.md) |
+| parseAgentDate | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/forge-skill/references/components/agent-control.md) |
 | PeriodGranularity | type | [源码](../../core/src/components/ui/forms/period-picker.tsx) | [period-picker](../../skills/forge-skill/references/components/period-picker.md) |
 | PeriodPicker | value | [源码](../../core/src/components/ui/forms/period-picker.tsx) | [period-picker](../../skills/forge-skill/references/components/period-picker.md) |
 | PeriodPickerProps | type | [源码](../../core/src/components/ui/forms/period-picker.tsx) | [period-picker](../../skills/forge-skill/references/components/period-picker.md) |

@@ -6,7 +6,7 @@
 ## Checkbox (value)
 
 ```ts
-({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
+({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -19,6 +19,7 @@
 | `name` | 否 | `string \| undefined` | Form field name; the checkbox submits `value` (default "on") when checked. |
 | `value` | 否 | `string \| undefined` |  |
 | `required` | 否 | `boolean \| undefined` |  |
+| `ref` | 否 | `Ref<HTMLButtonElement> \| undefined` |  |
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `form` | 否 | `string \| undefined` |  |
 | `formAction` | 否 | `string \| ((formData: FormData) => void \| Promise<void>) \| undefined` |  |
@@ -312,7 +313,7 @@ export type CheckboxColor = keyof typeof checkboxColors;
 ## CheckboxControl (value)
 
 ```ts
-({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
+({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -325,6 +326,7 @@ export type CheckboxColor = keyof typeof checkboxColors;
 | `name` | 否 | `string \| undefined` | Form field name; the checkbox submits `value` (default "on") when checked. |
 | `value` | 否 | `string \| undefined` |  |
 | `required` | 否 | `boolean \| undefined` |  |
+| `ref` | 否 | `Ref<HTMLButtonElement> \| undefined` |  |
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `form` | 否 | `string \| undefined` |  |
 | `formAction` | 否 | `string \| ((formData: FormData) => void \| Promise<void>) \| undefined` |  |

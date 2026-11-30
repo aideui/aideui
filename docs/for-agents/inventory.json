@@ -2,12 +2,12 @@
   "package": "@forge-ui-official/core",
   "version": "0.12.0",
   "source": "core/src/index.ts",
-  "revision": "d82f1ce468fa525a363d7d58e63dd41f03d1150b",
+  "revision": "0b096fd519fca38a6ed9405b8dc4149302d89e43",
   "dirty": false,
-  "exportFingerprint": "d59c8e1bd70f2db5eee80feb58d0aab51c9fea2f",
-  "generatedAt": "2026-11-30T12:13:37+08:00",
+  "exportFingerprint": "d42bcd0efbd7b74587e855f8b273e4f09da45f9a",
+  "generatedAt": "2026-11-30T14:10:40+08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
-  "componentCount": 756,
+  "componentCount": 760,
   "oneShotDefaultCount": 24,
   "components": [
     {
@@ -552,6 +552,15 @@
       "props": []
     },
     {
+      "name": "AgentDateFormat",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
       "name": "AgentDiffChange",
       "kind": "type",
       "source": "core/src/components/ui/agent/agent-diff-table.tsx",
@@ -657,6 +666,15 @@
     },
     {
       "name": "AgentFieldControl",
+      "kind": "type",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "AgentFieldKind",
       "kind": "type",
       "source": "core/src/lib/agent-control.ts",
       "module": "core/src/lib/agent-control",
@@ -7718,7 +7736,7 @@
       "module": "checkbox",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, \"aria-label\": ariaLabel, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\" | \"onChange\" | \"type\" | \"value\" | \"name\">) => JSX.Element",
+      "signature": "({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, \"aria-label\": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\" | \"onChange\" | \"type\" | \"value\" | \"name\">) => JSX.Element",
       "props": [
         {
           "name": "checked",
@@ -7766,6 +7784,12 @@
           "name": "required",
           "optional": true,
           "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "optional": true,
+          "type": "Ref<HTMLButtonElement> | undefined",
           "description": ""
         },
         {
@@ -9484,7 +9508,7 @@
       "module": "checkbox",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, \"aria-label\": ariaLabel, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\" | \"onChange\" | \"type\" | \"value\" | \"name\">) => JSX.Element",
+      "signature": "({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, \"aria-label\": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"color\" | \"onChange\" | \"type\" | \"value\" | \"name\">) => JSX.Element",
       "props": [
         {
           "name": "checked",
@@ -9532,6 +9556,12 @@
           "name": "required",
           "optional": true,
           "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "optional": true,
+          "type": "Ref<HTMLButtonElement> | undefined",
           "description": ""
         },
         {
@@ -18174,6 +18204,16 @@
           "description": ""
         }
       ]
+    },
+    {
+      "name": "formatAgentDate",
+      "kind": "value",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "signature": "(date: Date | null | undefined, format: AgentDateFormat) => string | null",
+      "props": []
     },
     {
       "name": "FormField",
@@ -29231,6 +29271,329 @@
       "group": "ui",
       "oneShotDefault": false,
       "props": []
+    },
+    {
+      "name": "parseAgentDate",
+      "kind": "value",
+      "source": "core/src/lib/agent-control.ts",
+      "module": "core/src/lib/agent-control",
+      "group": "ui",
+      "oneShotDefault": false,
+      "signature": "(text: string, format: AgentDateFormat) => Date | null",
+      "props": [
+        {
+          "name": "toString",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a string representation of a string."
+        },
+        {
+          "name": "charAt",
+          "optional": false,
+          "type": "(pos: number) => string",
+          "description": "Returns the character at the specified index."
+        },
+        {
+          "name": "charCodeAt",
+          "optional": false,
+          "type": "(index: number) => number",
+          "description": "Returns the Unicode value of the character at the specified location."
+        },
+        {
+          "name": "concat",
+          "optional": false,
+          "type": "(...strings: string[]) => string",
+          "description": "Returns a string that contains the concatenation of two or more strings."
+        },
+        {
+          "name": "indexOf",
+          "optional": false,
+          "type": "(searchString: string, position?: number) => number",
+          "description": "Returns the position of the first occurrence of a substring."
+        },
+        {
+          "name": "lastIndexOf",
+          "optional": false,
+          "type": "(searchString: string, position?: number) => number",
+          "description": "Returns the last occurrence of a substring in the string."
+        },
+        {
+          "name": "localeCompare",
+          "optional": false,
+          "type": "{ (that: string): number; (that: string, locales?: string | string[], options?: Intl.CollatorOptions): number; (that: string, locales?: Intl.LocalesArgument, options?: Intl.CollatorOptions): number; }",
+          "description": "Determines whether two strings are equivalent in the current locale.\nDetermines whether two strings are equivalent in the current or specified locale."
+        },
+        {
+          "name": "match",
+          "optional": false,
+          "type": "{ (regexp: string | RegExp): RegExpMatchArray | null; (matcher: { [Symbol.match](string: string): RegExpMatchArray | null; }): RegExpMatchArray | null; }",
+          "description": "Matches a string with a regular expression, and returns an array containing the results of that search.\nMatches a string or an object that supports being matched against, and returns an array\ncontaining the results of that search, or null if no matches are found."
+        },
+        {
+          "name": "replace",
+          "optional": false,
+          "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { [Symbol.replace](string: string, replaceValue: string): string; }, replaceValue: string): string; (searchValue: { [Symbol.replace](string: string, replacer: (substring: string, ...args: any[]) => string): string; }, replacer: (substring: string, ...args: any[]) => string): string; }",
+          "description": "Replaces text in a string, using a regular expression or search string.\nPasses a string and {@linkcode replaceValue} to the `[Symbol.replace]` method on {@linkcode searchValue}. This method is expected to implement its own replacement algorithm.\nReplaces text in a string, using an object that supports replacement within a string."
+        },
+        {
+          "name": "search",
+          "optional": false,
+          "type": "{ (regexp: string | RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }",
+          "description": "Finds the first substring match in a regular expression search."
+        },
+        {
+          "name": "slice",
+          "optional": false,
+          "type": "(start?: number, end?: number) => string",
+          "description": "Returns a section of a string."
+        },
+        {
+          "name": "split",
+          "optional": false,
+          "type": "{ (separator: string | RegExp, limit?: number): string[]; (splitter: { [Symbol.split](string: string, limit?: number): string[]; }, limit?: number): string[]; }",
+          "description": "Split a string into substrings using the specified separator and return them as an array."
+        },
+        {
+          "name": "substring",
+          "optional": false,
+          "type": "(start: number, end?: number) => string",
+          "description": "Returns the substring at the specified location within a String object."
+        },
+        {
+          "name": "toLowerCase",
+          "optional": false,
+          "type": "() => string",
+          "description": "Converts all the alphabetic characters in a string to lowercase."
+        },
+        {
+          "name": "toLocaleLowerCase",
+          "optional": false,
+          "type": "{ (locales?: string | string[]): string; (locales?: Intl.LocalesArgument): string; }",
+          "description": "Converts all alphabetic characters to lowercase, taking into account the host environment's current locale."
+        },
+        {
+          "name": "toUpperCase",
+          "optional": false,
+          "type": "() => string",
+          "description": "Converts all the alphabetic characters in a string to uppercase."
+        },
+        {
+          "name": "toLocaleUpperCase",
+          "optional": false,
+          "type": "{ (locales?: string | string[]): string; (locales?: Intl.LocalesArgument): string; }",
+          "description": "Returns a string where all alphabetic characters have been converted to uppercase, taking into account the host environment's current locale."
+        },
+        {
+          "name": "trim",
+          "optional": false,
+          "type": "() => string",
+          "description": "Removes the leading and trailing white space and line terminator characters from a string."
+        },
+        {
+          "name": "length",
+          "optional": false,
+          "type": "number",
+          "description": "Returns the length of a String object."
+        },
+        {
+          "name": "substr",
+          "optional": false,
+          "type": "(from: number, length?: number) => string",
+          "description": "Gets a substring beginning at the specified location and having the specified length."
+        },
+        {
+          "name": "valueOf",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns the primitive value of the specified object."
+        },
+        {
+          "name": "codePointAt",
+          "optional": false,
+          "type": "(pos: number) => number | undefined",
+          "description": "Returns a nonnegative integer Number less than 1114112 (0x110000) that is the code point\nvalue of the UTF-16 encoded code point starting at the string element at position pos in\nthe String resulting from converting this object to a String.\nIf there is no element at that position, the result is undefined.\nIf a valid UTF-16 surrogate pair does not begin at pos, the result is the code unit at pos."
+        },
+        {
+          "name": "includes",
+          "optional": false,
+          "type": "(searchString: string, position?: number) => boolean",
+          "description": "Returns true if searchString appears as a substring of the result of converting this\nobject to a String, at one or more positions that are\ngreater than or equal to position; otherwise, returns false."
+        },
+        {
+          "name": "endsWith",
+          "optional": false,
+          "type": "(searchString: string, endPosition?: number) => boolean",
+          "description": "Returns true if the sequence of elements of searchString converted to a String is the\nsame as the corresponding elements of this object (converted to a String) starting at\nendPosition – length(this). Otherwise returns false."
+        },
+        {
+          "name": "normalize",
+          "optional": false,
+          "type": "{ (form: \"NFC\" | \"NFD\" | \"NFKC\" | \"NFKD\"): string; (form?: string): string; }",
+          "description": "Returns the String value result of normalizing the string into the normalization form\nnamed by form as specified in Unicode Standard Annex #15, Unicode Normalization Forms."
+        },
+        {
+          "name": "repeat",
+          "optional": false,
+          "type": "(count: number) => string",
+          "description": "Returns a String value that is made from count copies appended together. If count is 0,\nthe empty string is returned."
+        },
+        {
+          "name": "startsWith",
+          "optional": false,
+          "type": "(searchString: string, position?: number) => boolean",
+          "description": "Returns true if the sequence of elements of searchString converted to a String is the\nsame as the corresponding elements of this object (converted to a String) starting at\nposition. Otherwise returns false."
+        },
+        {
+          "name": "anchor",
+          "optional": false,
+          "type": "(name: string) => string",
+          "description": "Returns an `<a>` HTML anchor element and sets the name attribute to the text value"
+        },
+        {
+          "name": "big",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<big>` HTML element"
+        },
+        {
+          "name": "blink",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<blink>` HTML element"
+        },
+        {
+          "name": "bold",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<b>` HTML element"
+        },
+        {
+          "name": "fixed",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<tt>` HTML element"
+        },
+        {
+          "name": "fontcolor",
+          "optional": false,
+          "type": "(color: string) => string",
+          "description": "Returns a `<font>` HTML element and sets the color attribute value"
+        },
+        {
+          "name": "fontsize",
+          "optional": false,
+          "type": "{ (size: number): string; (size: string): string; }",
+          "description": "Returns a `<font>` HTML element and sets the size attribute value"
+        },
+        {
+          "name": "italics",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns an `<i>` HTML element"
+        },
+        {
+          "name": "link",
+          "optional": false,
+          "type": "(url: string) => string",
+          "description": "Returns an `<a>` HTML element and sets the href attribute value"
+        },
+        {
+          "name": "small",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<small>` HTML element"
+        },
+        {
+          "name": "strike",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<strike>` HTML element"
+        },
+        {
+          "name": "sub",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<sub>` HTML element"
+        },
+        {
+          "name": "sup",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a `<sup>` HTML element"
+        },
+        {
+          "name": "padStart",
+          "optional": false,
+          "type": "(maxLength: number, fillString?: string) => string",
+          "description": "Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length.\nThe padding is applied from the start (left) of the current string."
+        },
+        {
+          "name": "padEnd",
+          "optional": false,
+          "type": "(maxLength: number, fillString?: string) => string",
+          "description": "Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length.\nThe padding is applied from the end (right) of the current string."
+        },
+        {
+          "name": "trimEnd",
+          "optional": false,
+          "type": "() => string",
+          "description": "Removes the trailing white space and line terminator characters from a string."
+        },
+        {
+          "name": "trimStart",
+          "optional": false,
+          "type": "() => string",
+          "description": "Removes the leading white space and line terminator characters from a string."
+        },
+        {
+          "name": "trimLeft",
+          "optional": false,
+          "type": "() => string",
+          "description": "Removes the leading white space and line terminator characters from a string."
+        },
+        {
+          "name": "trimRight",
+          "optional": false,
+          "type": "() => string",
+          "description": "Removes the trailing white space and line terminator characters from a string."
+        },
+        {
+          "name": "matchAll",
+          "optional": false,
+          "type": "(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>",
+          "description": "Matches a string with a regular expression, and returns an iterable of matches\ncontaining the results of that search."
+        },
+        {
+          "name": "replaceAll",
+          "optional": false,
+          "type": "{ (searchValue: string | RegExp, replaceValue: string): string; (searchValue: string | RegExp, replacer: (substring: string, ...args: any[]) => string): string; }",
+          "description": "Replace all instances of a substring in a string, using a regular expression or search string."
+        },
+        {
+          "name": "at",
+          "optional": false,
+          "type": "(index: number) => string | undefined",
+          "description": "Returns a new String consisting of the single UTF-16 code unit located at the specified index."
+        },
+        {
+          "name": "isWellFormed",
+          "optional": false,
+          "type": "() => boolean",
+          "description": "Returns true if all leading surrogates and trailing surrogates appear paired and in order."
+        },
+        {
+          "name": "toWellFormed",
+          "optional": false,
+          "type": "() => string",
+          "description": "Returns a string where all lone or out-of-order surrogates have been replaced by the Unicode replacement character (U+FFFD)."
+        },
+        {
+          "name": "__@iterator@34",
+          "optional": false,
+          "type": "() => StringIterator<string>",
+          "description": "Iterator"
+        }
+      ]
     },
     {
       "name": "PeriodGranularity",
