@@ -6,6 +6,7 @@
 - 新增 `useAgentControl`，自己写的组件也能接入；`isAgentChange()` 在 `onChange` 里判断这次改动是不是助手做的，用来留痕，不是权限。
 - `RadioGroup`、`CheckboxGroup` 不受控时由组件自己保存选中值（行为不变）。
 - DataTable 行带 `data-row-key`、单元格带 `data-col-key`；分页按钮加了「上一页」「下一页」「第 N 页」的无障碍名称，当前页标 `aria-current="page"`。
+- 白色统计卡片和 ChartHeader 的标签跟随主题强调色（之前写死紫色）；白色卡片的下降趋势显示为红色。
 
 ## 0.11.6
 
