@@ -316,6 +316,7 @@ test("set_fields refuses unclear values instead of guessing, and reads back what
     const output = String(await Promise.resolve(tools.set_fields.execute({ fields: [
       field("「部门」", "部门", "工程"),
       field("「额度」", "额度", "1 2"),
+      field("「额度」", "额度", "1,2345"),
       field("「通知」", "通知", "maybe"),
       field("「额度」", "额度", "1.2万"),
       field("「比例」", "比例", "50%"),
@@ -331,6 +332,7 @@ test("set_fields refuses unclear values instead of guessing, and reads back what
     assert.match(output, /✗「通知」：这里要 true 或 false/);
     assert.equal(state.notify, true);
     assert.match(output, /✗「额度」：这里要一个数字/);
+    assert.match(output, /✗「额度」：「1,2345」不是一个数字/);
     assert.equal(state.quota, 12000);
     assert.equal(state.ratio, 0.5);
     assert.match(output, /2026-11-30 14:05 不在可选时间上，分钟要是 15 的整数倍/);
@@ -436,6 +438,9 @@ test("operate_table selects rows a virtualized body has not mounted", async () =
     assert.equal(selected.length, 100);
     await tools.operate_table.execute({ id, name: "订单", select: ["o80"] });
     assert.deepEqual(selected, ["o80"], "a known key off screen can be selected");
+    document.querySelector('#orders td[data-col-key="no"]')!.textContent = "o90";
+    await tools.operate_table.execute({ id, name: "订单", select: ["o90"] });
+    assert.deepEqual(selected, ["o90"], "a key wins over a cell that shows the same text");
   } finally {
     unregister();
   }

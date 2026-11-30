@@ -137,7 +137,10 @@ function asNumber(value: FieldValue, control: PageFieldControl) {
   const max = typeof control.max === "number" ? control.max : undefined;
   const bounds = min !== undefined || max !== undefined ? `，范围 ${min ?? "不限"}～${max ?? "不限"}` : "";
   // Commas group thousands; a space between digits ("1 2") is two numbers, not twelve.
-  const text = typeof value === "number" ? String(value) : Array.isArray(value) || typeof value === "boolean" ? "" : value.normalize("NFKC").replace(/(\d),(?=\d{3})/g, "$1").trim();
+  const raw = typeof value === "number" ? String(value) : Array.isArray(value) || typeof value === "boolean" ? "" : value.normalize("NFKC").trim();
+  // Commas only as thousands separators ("12,345.6"); "1,2345" is not a number.
+  if (raw.includes(",") && !/^-?\d{1,3}(,\d{3})+(\.\d+)?(?![\d,.])/.test(raw)) throw new Error(`「${raw}」不是一个数字${bounds}`);
+  const text = raw.replace(/,/g, "");
   const found = text.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))\s*(千|k|万|w|亿)?\s*(%)?([^\d.]*)$/i);
   if (!found) throw new Error(`这里要一个数字${bounds}`);
   let number = Number(found[1]) * (found[2] ? MULTIPLIERS[found[2].toLowerCase()] : 1);
@@ -168,7 +171,7 @@ const pad = (number: number) => String(number).padStart(2, "0");
  */
 export function normalizeDate(text: string, format = "YYYY-MM-DD") {
   // Fractions of a second ("14:05:30.000") are not a separate value.
-  const source = text.normalize("NFKC").trim().replace(/(:\d{2})\.\d+/, "$1");
+  const source = text.normalize("NFKC").trim().replace(/(\d:\d{2}:\d{2})\.\d+/, "$1");
   const hint = `格式 ${format}`;
   const afternoon = /下午|晚上|傍晚|pm/i.test(source);
   const morning = /上午|凌晨|早上|am/i.test(source);
@@ -179,6 +182,7 @@ export function normalizeDate(text: string, format = "YYYY-MM-DD") {
   const time = (values: number[], withSeconds: boolean) => {
     const [given, minute = 0, second = 0] = values;
     if (given === undefined) throw new Error(`缺少时间，${hint}`);
+    if (!withSeconds && second) throw new Error(`「${text}」带了秒，这里只到分钟，${hint}`);
     if ((afternoon || morning) && given > 12) throw new Error(`「${text}」不是有效时间，${hint}`);
     // 12 AM is midnight, 12 PM is noon.
     const hour = afternoon && given < 12 ? given + 12 : morning && given === 12 ? 0 : given;
@@ -377,15 +381,18 @@ function columnOf(control: PageTableControl, wanted: string) {
 }
 
 // Rows by key, or by the text of one of their cells when exactly one row has it ("李雷").
-function rowKeysOf(element: Element, wanted: string[]) {
+// A key the table reports wins over cell text, even for a row that is not mounted.
+function rowKeysOf(element: Element, wanted: string[], known: Set<string>) {
   const rows = tableRows(element);
   const keys: string[] = [];
   const missing: string[] = [];
   for (const item of wanted) {
-    const byKey = rows.find(row => row.key === item);
-    const byText = byKey ? [] : rows.filter(row => Object.values(row.cells).includes(item));
-    const row = byKey ?? (byText.length === 1 ? byText[0] : undefined);
-    if (row) keys.push(row.key);
+    if (known.has(item) || rows.some(row => row.key === item)) {
+      keys.push(item);
+      continue;
+    }
+    const byText = rows.filter(row => Object.values(row.cells).includes(item));
+    if (byText.length === 1) keys.push(byText[0].key);
     else missing.push(item);
   }
   return { keys, missing };
@@ -669,10 +676,7 @@ export function pageTools({ mode, navigate = path => location.assign(path), fiel
           const rendered = tableRows(element).map(row => row.key);
           const pageKeys = selectable ? [...selectable] : rendered;
           if (select === "all" && !pageKeys.length) throw new Error(current().rowCount ? "当前页的行还没有显示出来，没有改选择" : "表格里没有行");
-          const found = select === "all" ? { keys: pageKeys, missing: [] } : rowKeysOf(element, select);
-          const keys = found.keys;
-          const missing = found.missing.filter(key => !selectable?.has(key));
-          keys.push(...found.missing.filter(key => selectable?.has(key)));
+          const { keys, missing } = select === "all" ? { keys: pageKeys, missing: [] } : rowKeysOf(element, select, selectable ?? new Set());
           if (missing.length) throw new Error(`当前页没有这些行：${missing.join("、")}，没有改选择${missing.some(key => key.toLowerCase() === "all") ? "（全选要传字符串 \"all\"，不是数组）" : ""}`);
           const locked = selectable ? keys.filter(key => !selectable.has(key)) : [];
           if (locked.length) throw new Error(`这些行不能单独选：${locked.join("、")}，没有改选择`);
