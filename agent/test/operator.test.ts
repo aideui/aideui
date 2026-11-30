@@ -307,7 +307,7 @@ test("set_fields refuses unclear values instead of guessing, and reads back what
     // A full branch folds into its parent.
     registerControl(document.getElementById("tree")!, Object.defineProperty({ kind: "multiselect", options: [{ value: "rd", label: "研发" }, { value: "fe", label: "研发 / 前端" }, { value: "be", label: "研发 / 后端" }], normalize: fold, set: (next: string[]) => { state.tree = fold(next); } }, "value", { get: () => state.tree, enumerable: true })),
   ];
-  let goneControl = registerControl(document.getElementById("gone")!, { kind: "select", value: "a", options: [{ value: "a", label: "甲" }, { value: "b", label: "乙" }], set: () => { goneControl(); } });
+  const goneControl = registerControl(document.getElementById("gone")!, { kind: "select", value: "a", options: [{ value: "a", label: "甲" }, { value: "b", label: "乙" }], set: () => { goneControl(); } });
   unregister.push(() => goneControl());
   try {
     const page = readPage();
