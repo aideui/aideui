@@ -5,7 +5,7 @@
   "title": "排行列表卡",
   "description": "展示商品、渠道或客户的业绩排行，快速识别主要贡献来源。",
   "dependencies": [
-    "@forge-ui-official/core@^0.12.0"
+    "@forge-ui-official/core@^0.13.0"
   ],
   "meta": {
     "category": "数据列表",
@@ -127,7 +127,7 @@
       }
     ],
     "core": {
-      "version": "^0.12.0",
+      "version": "^0.13.0",
       "components": [
         "ChartListItem",
         "ListGroup",

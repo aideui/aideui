@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0
 
 - agent bridge 补齐所有带值的表单组件：`Combobox`、`TreeSelect`、`Cascader`、`ToggleGroup`、`Transfer`、`Checkbox`、`NumberField`、`Slider`（含范围）、`RatingStars`、`Datepicker`（含范围）、`DateTimePicker`、`TimePicker`、`PeriodPicker`、`TagInput`。日期类报格式和可选范围，数字类报范围和步长；助手设的值和用户在界面上能选的一致，灰掉的日期、不在步长上的时间会被拒绝。
 - 上面这些组件不受控时（只传 `defaultValue`）由组件自己保存当前值，行为不变。
@@ -10,6 +10,7 @@
 - `useAgentControl` 新增 `clearable`（为 false 时不接受清空）、`normalize`（组件会改写值时，告诉助手实际会存成什么，比如树选择选齐子项后显示为父项）；表格新增 `selectable`。
 - 表格没传选行回调时，不再对助手声明可以选行。
 - 修复：禁用的 `Datepicker`（含 `calendarOnly`）仍能点日期。
+- 配合 Forge Agent 0.7：`set_fields` 能设上面所有组件，按格式归一日期和数字、逐项读回；`operate_table` 只在传 `"all"` 时全选；风险操作确认不再把「按创建时间排序」这类查看操作当成提交。
 
 ## 0.12.0
 

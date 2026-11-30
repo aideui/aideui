@@ -5,7 +5,7 @@
   "title": "安全设置",
   "description": "密码与强度提示、两步验证、单点登录、登录设备管理与 API 密钥。",
   "dependencies": [
-    "@forge-ui-official/core@^0.12.0"
+    "@forge-ui-official/core@^0.13.0"
   ],
   "meta": {
     "category": "设置",
@@ -43,7 +43,7 @@
       }
     ],
     "core": {
-      "version": "^0.12.0",
+      "version": "^0.13.0",
       "components": [
         "Button",
         "Modal",
