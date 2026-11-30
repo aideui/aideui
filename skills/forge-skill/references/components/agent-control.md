@@ -57,6 +57,13 @@ export type AgentFieldControl = {
   format?: AgentDateFormat;
   /** Tags: how many values it holds at most. */
   maxCount?: number;
+  /** False when the field cannot be emptied; empty values are then refused. */
+  clearable?: boolean;
+  /**
+   * What `set(value)` would end up storing, when the component rewrites it: a tree folding a full
+   * branch into its parent, tags trimmed or deduplicated. The agent compares its readback against this.
+   */
+  normalize?: (value: AgentControlValue) => AgentControlValue | null;
   set: (value: AgentControlValue) => void;
 };
 ```
@@ -94,6 +101,8 @@ export type AgentTableControl = {
   loading?: boolean;
   /** Replaces the selection with these row keys (rows on the current page). */
   select?: (keys: string[]) => void;
+  /** Rendered rows that can be selected, when not all can (index-based selection skips child rows). */
+  selectable?: string[];
   /** Same as pressing the column's sort button once. */
   sortBy?: (column: string) => void;
   goToPage?: (page: number) => void;
