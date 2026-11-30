@@ -62,6 +62,13 @@ test("submit buttons and destructive words need confirmation", () => {
   assert.equal(isRisky(elementFor(idOf(page, "按钮「创建」"))), true);
   assert.equal(isRisky(elementFor(idOf(page, "按钮「删除账号」"))), true);
   assert.equal(isRisky(elementFor(idOf(page, "按钮「橙」"))), false);
+  document.querySelector("main")!.insertAdjacentHTML("beforeend", `<button aria-label="按下单日期排序"></button><button>创建时间</button><button>第 2 页</button><button>立即下单</button><div data-agent-confirm><button>下一页</button></div>`);
+  const view = readPage();
+  assert.equal(isRisky(elementFor(idOf(view, "按下单日期排序"))), false, "sorting by a column named 下单日期 changes only the view");
+  assert.equal(isRisky(elementFor(idOf(view, "创建时间"))), false, "a field name is not a verb");
+  assert.equal(isRisky(elementFor(idOf(view, "第 2 页"))), false);
+  assert.equal(isRisky(elementFor(idOf(view, "立即下单"))), true);
+  assert.equal(isRisky(elementFor(idOf(view, "下一页"))), true, "an area the app marks for confirmation still asks");
 });
 
 test("page tools type through React's value setter, choose options and refuse secrets", async () => {
