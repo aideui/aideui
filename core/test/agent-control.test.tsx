@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { act, useState, type Key } from "react";
-import { agentControls, isAgentChange, type AgentTableControl } from "../src/lib/agent-control";
+import { agentControls, isAgentChange, type AgentFieldControl, type AgentTableControl } from "../src/lib/agent-control";
 import { DataTable } from "../src/components/ui/data-table";
 import { CheckboxGroup, RadioGroup } from "../src/components/ui/forms/choice-groups";
 import { SelectOption } from "../src/components/ui/forms/select-option";
@@ -12,6 +12,7 @@ const { test } = require(`${protocol}test`);
 
 const ROLES = [{ value: "owner", label: "管理员" }, { value: "member", label: "成员" }];
 const control = (kind: string, index = 0) => agentControls().filter(entry => entry.control.kind === kind)[index];
+const field = (kind: string, index = 0) => control(kind, index).control as AgentFieldControl;
 async function set(kind: string, value: string | string[] | boolean, index = 0) {
   const entry = control(kind, index).control;
   if (entry.kind === "table") throw new Error("not a field");
@@ -37,15 +38,15 @@ test("agent bridge: controls report value and options and set through the app's 
   try {
     await act(async () => env.root.render(<Page />));
     assert.equal(agentControls().length, 2);
-    assert.deepEqual(control("select").control.options, ROLES);
-    assert.equal(control("select").control.value, "member");
+    assert.deepEqual(field("select").options, ROLES);
+    assert.equal(field("select").value, "member");
     assert.equal(control("select").element.getAttribute("role"), "combobox");
 
     // Reading the registry again between fields sees the re-rendered handler, so the second edit keeps the first.
     await set("select", "owner", 0);
     await set("select", "owner", 1);
     assert.equal(document.getElementById("members")?.textContent, JSON.stringify({ 李雷: "owner", 王芳: "owner" }));
-    assert.equal(control("select", 1).control.value, "owner");
+    assert.equal(field("select", 1).value, "owner");
     assert.deepEqual(sources, [true, true]);
   } finally {
     await env.cleanup();
@@ -62,17 +63,17 @@ test("agent bridge: a parent that refuses the value keeps it, uncontrolled group
       <Toggle ariaLabel="周报" />
     </>));
     await set("select", "owner");
-    assert.equal(control("select").control.value, "member", "a refused change is not reported as applied");
+    assert.equal(field("select").value, "member", "a refused change is not reported as applied");
 
     await set("radio", "team");
-    assert.equal(control("radio").control.value, "team");
+    assert.equal(field("radio").value, "team");
     assert.equal(document.querySelector('[role="radio"][aria-checked="true"]')?.textContent, "团队");
 
     await set("checkboxes", ["im"]);
-    assert.deepEqual(control("checkboxes").control.value, ["im"]);
+    assert.deepEqual(field("checkboxes").value, ["im"]);
 
     await set("switch", true);
-    assert.equal(control("switch").control.value, true);
+    assert.equal(field("switch").value, true);
     assert.equal(document.querySelector('[role="switch"]')?.getAttribute("aria-checked"), "true");
     assert.equal(isAgentChange(), false, "attribution ends with the agent's call");
 
