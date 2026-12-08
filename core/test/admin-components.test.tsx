@@ -4,7 +4,7 @@ import { Alert, EmptyState, Result, Skeleton, Spinner } from "../src/components/
 import { CopyButton, Descriptions, Kbd, Separator, Tag, Timeline } from "../src/components/ui/data-display";
 import { Popconfirm } from "../src/components/ui/popconfirm";
 import { Tree, type TreeNode } from "../src/components/ui/tree";
-import { Splitter } from "../src/components/ui/splitter";
+import { Splitter, resolveSplitterDrag } from "../src/components/ui/splitter";
 import { Cascader } from "../src/components/ui/forms/cascader";
 import { TimePicker } from "../src/components/ui/forms/time-picker";
 import { TagInput } from "../src/components/ui/forms/tag-input";
@@ -178,6 +178,52 @@ test("Transfer moves checked items between lists", async () => {
     await click(document.querySelectorAll<HTMLElement>('[aria-label="全选"]')[0]);
     assert.equal(option("查看").getAttribute("aria-selected"), "true");
     assert.equal(option("删除").getAttribute("aria-selected"), "false", "disabled items are skipped");
+  } finally { await env.cleanup(); }
+});
+
+test("Splitter drag: resists at the minimum, collapses past half of it, reopens at the minimum", () => {
+  const drag = (pointer: number, collapsed: boolean) => resolveSplitterDrag({ pointer, min: 20, max: 70, collapsible: "end", collapsed });
+  assert.deepEqual(drag(50, false), { size: 50, collapsed: false, shown: 50 }, "follows the pointer inside the limits");
+  const held = drag(80, false);
+  assert.equal(held.size, 70, "the end pane keeps its 30% minimum");
+  assert.ok(held.shown > 70 && held.shown < 74, "and gives way only a little");
+  assert.deepEqual(drag(86, false), { size: 70, collapsed: true, shown: 100 }, "past half of the minimum (15%) it collapses");
+  const sliver = drag(80, true);
+  assert.equal(sliver.collapsed, true, "between the two thresholds the state stays as it is");
+  assert.ok(sliver.shown < 100 && sliver.shown > 96, "a sliver shows the pull back");
+  assert.deepEqual(drag(70, true), { size: 70, collapsed: false, shown: 70 }, "back at the minimum it reopens");
+  assert.deepEqual(resolveSplitterDrag({ pointer: 9, min: 20, max: 70, collapsible: "start", collapsed: false }), { size: 20, collapsed: true, shown: 0 });
+  assert.deepEqual(resolveSplitterDrag({ pointer: 5, min: 20, max: 70, collapsed: false }), { size: 20, collapsed: false, shown: 20 }, "not collapsible: plain clamp");
+});
+
+test("Splitter collapses and reopens within one drag and keeps the state on release", async () => {
+  const env = setup(); const events: boolean[] = [];
+  try {
+    await act(async () => env.root.render(<Splitter defaultSize={50} min={20} max={70} collapsible="end" onCollapsedChange={value => events.push(value)}>{[<p key="a">列表</p>, <p key="b">详情</p>]}</Splitter>));
+    const handle = document.querySelector<HTMLElement>('[role="separator"]')!;
+    const root = handle.parentElement!;
+    root.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 400, right: 1000, bottom: 400, x: 0, y: 0, toJSON() {} });
+    handle.setPointerCapture = () => {};
+    const pointer = async (type: string, clientX: number) => { await act(async () => { handle.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX })); }); };
+    await pointer("pointerdown", 500);
+    await pointer("pointermove", 800);
+    assert.equal(handle.getAttribute("aria-valuenow"), "70", "held at the detail pane's minimum");
+    await pointer("pointermove", 870);
+    assert.equal(handle.hasAttribute("data-collapsed"), true);
+    assert.equal(handle.getAttribute("aria-valuenow"), "100");
+    assert.ok(root.lastElementChild!.hasAttribute("inert"), "the collapsed pane leaves the tab order");
+    await pointer("pointermove", 760);
+    assert.equal(handle.hasAttribute("data-collapsed"), true, "still collapsed between the thresholds");
+    await pointer("pointermove", 650);
+    assert.equal(handle.hasAttribute("data-collapsed"), false, "reopened without letting go");
+    assert.equal(handle.getAttribute("aria-valuenow"), "65", "and follows the pointer at once");
+    await pointer("pointermove", 900);
+    await pointer("pointerup", 900);
+    assert.equal(handle.hasAttribute("data-collapsed"), true, "release keeps what is shown");
+    await press(handle, "Enter");
+    assert.equal(handle.hasAttribute("data-collapsed"), false, "Enter reopens it");
+    assert.equal(handle.getAttribute("aria-valuenow"), "50", "at the size it had before the drag");
+    assert.deepEqual(events, [true, false, true, false]);
   } finally { await env.cleanup(); }
 });
 

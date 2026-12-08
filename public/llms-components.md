@@ -2,7 +2,7 @@
 
 Package: @forge-ui-official/core@0.13.0
 Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 8bcef46baf077959fd790c1a8db709c63d349da922b5953b2fb049b45f439907
+Source fingerprint: 6f3c843f8b1dd6888935e188f433ac8144794d519e17185ecac41b7f8cb58e66
 
 ## Adopted rules / 采用规则
 
@@ -13653,7 +13653,7 @@ Source: skills/forge-skill/references/components/splitter.md
 ## Splitter (value)
 
 ```ts
-({ children, orientation, size, defaultSize, onSizeChange, min, max, handleLabel, className }: SplitterProps) => JSX.Element
+({ children, orientation, size, defaultSize, onSizeChange, min, max, collapsible, collapsed, defaultCollapsed, onCollapsedChange, handleLabel, className }: SplitterProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13665,6 +13665,10 @@ Source: skills/forge-skill/references/components/splitter.md
 | `onSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `min` | 否 | `number \| undefined` |  |
 | `max` | 否 | `number \| undefined` |  |
+| `collapsible` | 否 | `"start" \| "end" \| undefined` | The pane that closes when dragged past half of its minimum size. Dragging back to the minimum reopens it while the pointer is still down. |
+| `collapsed` | 否 | `boolean \| undefined` |  |
+| `defaultCollapsed` | 否 | `boolean \| undefined` |  |
+| `onCollapsedChange` | 否 | `((collapsed: boolean) => void) \| undefined` |  |
 | `handleLabel` | 否 | `string \| undefined` | Accessible name of the drag handle. |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -13681,6 +13685,11 @@ export interface SplitterProps {
   onSizeChange?: (size: number) => void;
   min?: number;
   max?: number;
+  /** The pane that closes when dragged past half of its minimum size. Dragging back to the minimum reopens it while the pointer is still down. */
+  collapsible?: "start" | "end";
+  collapsed?: boolean;
+  defaultCollapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
   /** Accessible name of the drag handle. */
   handleLabel?: string;
   className?: string;
