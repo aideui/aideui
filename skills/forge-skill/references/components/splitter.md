@@ -6,7 +6,7 @@
 ## Splitter (value)
 
 ```ts
-({ children, orientation, size, defaultSize, onSizeChange, min, max, handleLabel, className }: SplitterProps) => JSX.Element
+({ children, orientation, size, defaultSize, onSizeChange, min, max, collapsible, collapsed, defaultCollapsed, onCollapsedChange, handleLabel, className }: SplitterProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -18,6 +18,10 @@
 | `onSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `min` | 否 | `number \| undefined` |  |
 | `max` | 否 | `number \| undefined` |  |
+| `collapsible` | 否 | `"start" \| "end" \| undefined` | The pane that closes when dragged past half of its minimum size. Dragging back to the minimum reopens it while the pointer is still down. |
+| `collapsed` | 否 | `boolean \| undefined` |  |
+| `defaultCollapsed` | 否 | `boolean \| undefined` |  |
+| `onCollapsedChange` | 否 | `((collapsed: boolean) => void) \| undefined` |  |
 | `handleLabel` | 否 | `string \| undefined` | Accessible name of the drag handle. |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -34,6 +38,11 @@ export interface SplitterProps {
   onSizeChange?: (size: number) => void;
   min?: number;
   max?: number;
+  /** The pane that closes when dragged past half of its minimum size. Dragging back to the minimum reopens it while the pointer is still down. */
+  collapsible?: "start" | "end";
+  collapsed?: boolean;
+  defaultCollapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
   /** Accessible name of the drag handle. */
   handleLabel?: string;
   className?: string;
