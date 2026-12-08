@@ -24,28 +24,64 @@ export interface SplitterProps {
 }
 
 const EASE = "var(--forge-motion-feedback-ease, cubic-bezier(0.2, 0.8, 0.2, 1))";
-/** A collapse the drag triggered runs at the layout duration so the pane keeps up with the hand; one from a key or button runs a third longer. */
-const DURATION = {
-  drag: "var(--forge-motion-layout-duration, 200ms)",
-  toggle: "calc(var(--forge-motion-layout-duration, 200ms) * 1.3)",
-} as const;
+/** The same curve as `--forge-motion-feedback-ease`, for motion drawn frame by frame during a drag. */
+const EASE_POINTS = [0.2, 0.8, 0.2, 1] as const;
+/** Key and prop toggles run a third longer than the layout duration; a drag's own motion runs at it. */
+const TOGGLE_DURATION = "calc(var(--forge-motion-layout-duration, 200ms) * 1.3)";
 const CONTENT_FADE = "var(--forge-motion-exit-duration, 120ms)";
-/** Longer than either duration, so the transition is never removed mid-motion. */
-const MOTION_SETTLE_MS = 320;
+/** Share of the pointer's travel past a threshold the pane shows: enough to feel, not enough to read as a resize. */
+const RESISTANCE = 0.3;
 
 /**
- * Where the divider goes for a pointer at `pointer` percent. Inside the limits it follows the pointer.
- * Past the collapsible pane's minimum it holds; past half of that minimum the pane collapses, and it
- * reopens only once the pointer is back at the minimum, so jitter around one threshold never flickers.
+ * Where the divider goes for a pointer at `pointer` percent. `size` is the size to keep, `shown` the
+ * position to draw. Inside the limits both follow the pointer. Past the collapsible pane's minimum it
+ * gives way only a little; past half of that minimum the pane collapses. Collapsed, pulling back shows
+ * a sliver that grows with the pull, and at the minimum it reopens, so jitter around one threshold
+ * never flickers.
  */
 export function resolveSplitterDrag({ pointer, min, max, collapsible, collapsed }: { pointer: number; min: number; max: number; collapsible?: "start" | "end"; collapsed: boolean }) {
   const clamped = Math.min(max, Math.max(min, pointer));
-  if (!collapsible) return { size: clamped, collapsed: false };
+  if (!collapsible) return { size: clamped, collapsed: false, shown: clamped };
   const paneMin = collapsible === "end" ? 100 - max : min;
   const paneSize = collapsible === "end" ? 100 - pointer : pointer;
-  if (paneSize >= paneMin) return { size: clamped, collapsed: false };
-  if (paneSize < paneMin / 2) return { size: clamped, collapsed: true };
-  return { size: clamped, collapsed };
+  const position = (pane: number) => (collapsible === "end" ? 100 - pane : pane);
+  if (paneSize >= paneMin) return { size: clamped, collapsed: false, shown: clamped };
+  if (paneSize < paneMin / 2) return { size: clamped, collapsed: true, shown: position(0) };
+  const shownPane = collapsed ? (paneSize - paneMin / 2) * RESISTANCE : paneMin - (paneMin - paneSize) * RESISTANCE;
+  return { size: clamped, collapsed, shown: position(shownPane) };
+}
+
+/** A cubic-bezier easing at linear progress `t`. */
+export function cubicBezierAt(t: number, [x1, y1, x2, y2]: readonly [number, number, number, number]) {
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  const curve = (a: number, b: number, u: number) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+  let u = t;
+  for (let step = 0; step < 6; step++) {
+    const slope = 3 * x1 * (1 - u) ** 2 + 6 * (x2 - x1) * u * (1 - u) + 3 * (1 - x2) * u * u;
+    if (slope < 1e-6) break;
+    u = Math.min(1, Math.max(0, u - (curve(x1, x2, u) - t) / slope));
+  }
+  return curve(y1, y2, u);
+}
+
+function layoutDurationMs(element: Element) {
+  const value = getComputedStyle(element).getPropertyValue("--forge-motion-layout-duration").trim();
+  const parsed = parseFloat(value);
+  if (!Number.isFinite(parsed)) return 200;
+  return value.endsWith("ms") ? parsed : parsed * 1000;
+}
+
+interface DragGesture {
+  pointerId: number;
+  sizeAtStart: number;
+  collapsed: boolean;
+  target: number;
+  shown: number;
+  tween: { from: number; start: number } | null;
+  frame: number;
+  durationMs: number;
+  released: boolean;
 }
 
 /** Two panes with a draggable divider. Arrow keys resize by 2%, Home/End jump to the limits, Enter collapses the collapsible pane. */
@@ -56,25 +92,12 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
   const isCollapsed = Boolean(collapsible) && (collapsed ?? innerCollapsed);
   const rootRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
-  // Size before the gesture: a pane the drag closed reopens here, not at the limit it was squeezed to.
-  const sizeAtDragStart = useRef(current);
-  // Last collapse state this gesture asked for, so a slow or refusing controlled parent is asked once per crossing.
-  const requestedCollapse = useRef(isCollapsed);
+  // Where a drag draws the divider; null outside a drag. Following is immediate, and every open,
+  // close and settle is a short tween from wherever the divider is, landing exactly on the pointer.
+  const [livePosition, setLivePosition] = useState<number | null>(null);
+  const gesture = useRef<DragGesture | null>(null);
   const horizontal = orientation === "horizontal";
-
-  const [pendingSource, setPendingSource] = useState<keyof typeof DURATION>("toggle");
-  const [shownCollapsed, setShownCollapsed] = useState(isCollapsed);
-  const [motion, setMotion] = useState<keyof typeof DURATION | null>(null);
-  if (shownCollapsed !== isCollapsed) {
-    setShownCollapsed(isCollapsed);
-    setMotion(pendingSource);
-    setPendingSource("toggle");
-  }
-  useEffect(() => {
-    if (!motion) return;
-    const timer = setTimeout(() => setMotion(null), MOTION_SETTLE_MS);
-    return () => clearTimeout(timer);
-  }, [motion, shownCollapsed]);
+  useEffect(() => () => { if (gesture.current) cancelAnimationFrame(gesture.current.frame); }, []);
 
   function set(next: number) {
     const clamped = Math.round(Math.min(max, Math.max(min, next)) * 10) / 10;
@@ -83,42 +106,85 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
     onSizeChange?.(clamped);
   }
 
-  function setCollapsed(next: boolean, source: keyof typeof DURATION) {
+  function setCollapsed(next: boolean) {
     if (!collapsible || next === isCollapsed) return;
-    setPendingSource(source);
     if (collapsed === undefined) setInnerCollapsed(next);
     onCollapsedChange?.(next);
   }
 
+  function tick(time: number) {
+    const drag = gesture.current;
+    if (!drag?.tween) return;
+    const elapsed = time - drag.tween.start;
+    drag.shown = drag.tween.from + (drag.target - drag.tween.from) * cubicBezierAt(elapsed / drag.durationMs, EASE_POINTS);
+    setLivePosition(drag.shown);
+    if (elapsed < drag.durationMs) {
+      drag.frame = requestAnimationFrame(tick);
+      return;
+    }
+    drag.tween = null;
+    drag.frame = 0;
+    if (drag.released) finishDrag();
+  }
+
+  function animate(drag: DragGesture) {
+    drag.tween = { from: drag.shown, start: performance.now() };
+    if (!drag.frame) drag.frame = requestAnimationFrame(tick);
+  }
+
+  function finishDrag() {
+    const drag = gesture.current;
+    if (!drag) return;
+    cancelAnimationFrame(drag.frame);
+    gesture.current = null;
+    setLivePosition(null);
+  }
+
   function fromPointer(event: PointerEvent<HTMLDivElement>) {
+    const drag = gesture.current;
+    if (!drag || drag.released || event.pointerId !== drag.pointerId) return;
     const rect = rootRef.current!.getBoundingClientRect();
     const ratio = horizontal ? (event.clientX - rect.left) / rect.width : (event.clientY - rect.top) / rect.height;
-    const next = resolveSplitterDrag({ pointer: ratio * 100, min, max, collapsible, collapsed: requestedCollapse.current });
-    if (next.collapsed !== requestedCollapse.current) {
-      requestedCollapse.current = next.collapsed;
-      setCollapsed(next.collapsed, "drag");
+    const next = resolveSplitterDrag({ pointer: ratio * 100, min, max, collapsible, collapsed: drag.collapsed });
+    if (next.collapsed !== drag.collapsed) {
+      drag.collapsed = next.collapsed;
+      setCollapsed(next.collapsed);
+      animate(drag);
     }
     if (!next.collapsed) set(next.size);
+    drag.target = next.shown;
+    if (!drag.tween) {
+      drag.shown = drag.target;
+      setLivePosition(drag.shown);
+    }
   }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     event.currentTarget.setPointerCapture(event.pointerId);
-    sizeAtDragStart.current = current;
-    requestedCollapse.current = isCollapsed;
+    if (gesture.current) cancelAnimationFrame(gesture.current.frame);
+    const position = isCollapsed ? (collapsible === "end" ? 100 : 0) : current;
+    gesture.current = { pointerId: event.pointerId, sizeAtStart: current, collapsed: isCollapsed, target: position, shown: position, tween: null, frame: 0, durationMs: layoutDurationMs(event.currentTarget), released: false };
+    setLivePosition(position);
     setDragging(true);
   }
 
   function endDrag() {
-    if (!dragging) return;
+    const drag = gesture.current;
+    if (!drag || drag.released) return;
+    drag.released = true;
     setDragging(false);
-    setPendingSource("toggle");
-    if (isCollapsed && requestedCollapse.current) set(sizeAtDragStart.current);
+    // A pane the drag closed reopens later at its pre-drag size, not at the limit it was squeezed to.
+    if (drag.collapsed) set(drag.sizeAtStart);
+    // Whatever the resistance showed settles onto what is kept.
+    drag.target = drag.collapsed ? (collapsible === "end" ? 100 : 0) : current;
+    if (drag.shown === drag.target && !drag.tween) finishDrag();
+    else animate(drag);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Enter" && collapsible) {
       event.preventDefault();
-      setCollapsed(!isCollapsed, "toggle");
+      setCollapsed(!isCollapsed);
       return;
     }
     const grow = horizontal ? "ArrowRight" : "ArrowDown";
@@ -126,22 +192,22 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
     const next = event.key === grow ? current + 2 : event.key === shrink ? current - 2 : event.key === "Home" ? min : event.key === "End" ? max : null;
     if (next === null) return;
     event.preventDefault();
-    setCollapsed(false, "toggle");
+    setCollapsed(false);
     set(next);
   }
 
   const position = isCollapsed ? (collapsible === "end" ? 100 : 0) : current;
   const firstStyle: CSSProperties = {
-    flexBasis: `${position}%`,
+    flexBasis: `${livePosition ?? position}%`,
     flexShrink: 1,
-    transition: motion ? `flex-basis ${DURATION[motion]} ${EASE}` : undefined,
+    transition: livePosition === null && collapsible ? `flex-basis ${TOGGLE_DURATION} ${EASE}` : undefined,
   };
   // Content leaves before the pane narrows and returns once it has room, so text never reflows mid-motion.
   const paneContentStyle = (pane: "start" | "end"): CSSProperties | undefined => {
     if (collapsible !== pane) return undefined;
     return {
       opacity: isCollapsed ? 0 : 1,
-      transition: isCollapsed || !motion ? `opacity ${CONTENT_FADE} ease-out` : `opacity ${CONTENT_FADE} ease-out calc(${DURATION[motion]} - ${CONTENT_FADE})`,
+      transition: isCollapsed ? `opacity ${CONTENT_FADE} ease-out` : `opacity ${CONTENT_FADE} ease-out ${livePosition === null ? `calc(${TOGGLE_DURATION} - ${CONTENT_FADE})` : "60ms"}`,
     };
   };
 
@@ -166,7 +232,7 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
-        onDoubleClick={() => { setCollapsed(false, "toggle"); set(defaultSize); }}
+        onDoubleClick={() => { setCollapsed(false); set(defaultSize); }}
         className={cn(
           "group relative flex shrink-0 items-center justify-center outline-none touch-none",
           horizontal ? "w-3 cursor-col-resize" : "h-3 cursor-row-resize",

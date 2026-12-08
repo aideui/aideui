@@ -181,15 +181,19 @@ test("Transfer moves checked items between lists", async () => {
   } finally { await env.cleanup(); }
 });
 
-test("Splitter drag: holds at the minimum, collapses past half of it, reopens at the minimum", () => {
+test("Splitter drag: resists at the minimum, collapses past half of it, reopens at the minimum", () => {
   const drag = (pointer: number, collapsed: boolean) => resolveSplitterDrag({ pointer, min: 20, max: 70, collapsible: "end", collapsed });
-  assert.deepEqual(drag(50, false), { size: 50, collapsed: false }, "follows the pointer inside the limits");
-  assert.deepEqual(drag(80, false), { size: 70, collapsed: false }, "the end pane holds its 30% minimum");
-  assert.deepEqual(drag(86, false), { size: 70, collapsed: true }, "past half of the minimum (15%) it collapses");
-  assert.deepEqual(drag(80, true), { size: 70, collapsed: true }, "between the two thresholds the state stays as it is");
-  assert.deepEqual(drag(70, true), { size: 70, collapsed: false }, "back at the minimum it reopens");
-  assert.deepEqual(resolveSplitterDrag({ pointer: 9, min: 20, max: 70, collapsible: "start", collapsed: false }), { size: 20, collapsed: true });
-  assert.deepEqual(resolveSplitterDrag({ pointer: 5, min: 20, max: 70, collapsed: false }), { size: 20, collapsed: false }, "not collapsible: plain clamp");
+  assert.deepEqual(drag(50, false), { size: 50, collapsed: false, shown: 50 }, "follows the pointer inside the limits");
+  const held = drag(80, false);
+  assert.equal(held.size, 70, "the end pane keeps its 30% minimum");
+  assert.ok(held.shown > 70 && held.shown < 74, "and gives way only a little");
+  assert.deepEqual(drag(86, false), { size: 70, collapsed: true, shown: 100 }, "past half of the minimum (15%) it collapses");
+  const sliver = drag(80, true);
+  assert.equal(sliver.collapsed, true, "between the two thresholds the state stays as it is");
+  assert.ok(sliver.shown < 100 && sliver.shown > 96, "a sliver shows the pull back");
+  assert.deepEqual(drag(70, true), { size: 70, collapsed: false, shown: 70 }, "back at the minimum it reopens");
+  assert.deepEqual(resolveSplitterDrag({ pointer: 9, min: 20, max: 70, collapsible: "start", collapsed: false }), { size: 20, collapsed: true, shown: 0 });
+  assert.deepEqual(resolveSplitterDrag({ pointer: 5, min: 20, max: 70, collapsed: false }), { size: 20, collapsed: false, shown: 20 }, "not collapsible: plain clamp");
 });
 
 test("Splitter collapses and reopens within one drag and keeps the state on release", async () => {
