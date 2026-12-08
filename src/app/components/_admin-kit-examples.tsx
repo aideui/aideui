@@ -166,7 +166,7 @@ const CODE_TAGS = `<Tag color="blue">华东区</Tag>
 <Tag color="green" onRemove={remove}>已签约</Tag>
 <Kbd keys={["⌘", "K"]} />
 <Separator label="或" />`;
-const CODE_SPLITTER = `<Splitter defaultSize={40} min={25} max={70}>
+const CODE_SPLITTER = `<Splitter defaultSize={40} min={25} max={70} collapsible="end">
   {[<CustomerList key="list" />, <CustomerDetail key="detail" />]}
 </Splitter>`;
 
@@ -215,9 +215,9 @@ export function DataDisplayKitExamples() {
               </div>
             </div>
           </DocExample>
-          <DocExample id="splitter" title="Splitter" summary="左右或上下两栏，拖动或用方向键调整，双击还原。" code={CODE_SPLITTER} minHeight={240}>
+          <DocExample id="splitter" title="Splitter" summary="左右或上下两栏，拖动或用方向键调整，双击还原。设了 collapsible，把那一栏拖过它最小尺寸的一半就收起，不松手拖回来又展开。" code={CODE_SPLITTER} minHeight={240}>
             <div className="h-48 w-full overflow-hidden rounded-2xl outline outline-1 outline-offset-[-1px] outline-fg-grey-200">
-              <Splitter defaultSize={45} min={30} max={70}>
+              <Splitter defaultSize={45} min={30} max={70} collapsible="end">
                 {[
                   <ul key="list" className="flex flex-col gap-1 p-3 text-sm">{["杭州云栖科技", "宁波海纳贸易", "苏州青禾医疗"].map((name, index) => <li key={name} className={index === 0 ? "truncate rounded-lg bg-fg-grey-100 px-3 py-2 font-medium" : "truncate px-3 py-2 text-fg-grey-700"}>{name}</li>)}</ul>,
                   <div key="detail" className="flex flex-col gap-1 p-4 text-sm"><span className="font-semibold text-fg-black">杭州云栖科技</span><span className="text-fg-grey-700">年度合同 · 12 个席位</span></div>,
@@ -266,6 +266,8 @@ export function DataDisplayKitExamples() {
           row("orientation", "'horizontal' | 'vertical'", "'horizontal'", "左右或上下。"),
           row("size / defaultSize / onSizeChange", "number", "50", "第一栏占比（%）。"),
           row("min / max", "number", "15 / 85", "占比范围。"),
+          row("collapsible", "'start' | 'end'", "—", "可收起的那一栏。拖到它的最小尺寸先停住，再拖过最小尺寸的一半才收起；不松手拖回最小尺寸就展开并继续跟手，松手保留当前状态。Enter 键切换。"),
+          row("collapsed / defaultCollapsed / onCollapsedChange", "boolean", "false", "收起状态。拖拽触发的收起展开用 layout 时长，按键或外部切换慢三成；内容先淡出再收。"),
         ]} />
       </Section>
     </>
