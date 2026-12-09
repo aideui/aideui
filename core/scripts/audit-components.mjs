@@ -275,7 +275,7 @@ printItems("AideUI component audit errors", errors);
 printItems("AideUI component audit warnings", warnings);
 printItems("AideUI showcase audit warnings (opt-in review scope)", showcaseWarnings);
 
-let summary = `\nForge component audit: ${errors.length} error(s), ${warnings.length} warning(s) across ${coreFiles.length} files. Approved semantic aliases: ${approvedSemanticAliasCount}.`;
+let summary = `\nAideUI component audit: ${errors.length} error(s), ${warnings.length} warning(s) across ${coreFiles.length} files. Approved semantic aliases: ${approvedSemanticAliasCount}.`;
 if (includeShowcase) {
   summary += ` Showcase scope: ${showcaseWarnings.length} review warning(s) across ${showcaseFileCount} files.`;
 }

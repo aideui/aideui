@@ -269,7 +269,7 @@ function AgentWorkspace() {
                     .writeText(
                       thread.turns
                         .map(
-                          (t) => `你：${t.text}\n\nForge：${t.snapshot?.text ?? ANSWERS[t.kind]}`,
+                          (t) => `你：${t.text}\n\nAideUI：${t.snapshot?.text ?? ANSWERS[t.kind]}`,
                         )
                         .join("\n\n"),
                     )
