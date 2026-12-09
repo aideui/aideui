@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { AppLayout, Button, type AppLayoutMenuItem, type AppLayoutMode } from "@forge-ui-official/core";
+import { AppLayout, Button, type AppLayoutMenuItem, type AppLayoutMode } from "@aideui/core";
 import { menuSections, previewRoot, routeLabels } from "../sidebar-motion/menu";
 
 type SidebarSettings = {
@@ -74,7 +74,7 @@ export function SidebarFusionPreview({ locale, color, motion }: SidebarSettings)
       />
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 text-xs leading-5 text-fg-grey-700">
-      <p>{locale === "zh" ? "点击 Forge 旁的菜单按钮收起侧栏，再切换菜单和子菜单。窄屏可打开完整预览体验。" : "Collapse the sidebar beside Forge, then try menus and submenus. Open the full preview on a narrow screen."}</p>
+      <p>{locale === "zh" ? "点击 AideUI 旁的菜单按钮收起侧栏，再切换菜单和子菜单。窄屏可打开完整预览体验。" : "Collapse the sidebar beside AideUI, then try menus and submenus. Open the full preview on a narrow screen."}</p>
       <a href={`${embeddedRoot}?${settingsQuery({ locale, color, motion })}`} target="_blank" rel="noopener noreferrer" className={`text-sm font-semibold hover:underline ${color === "blue" ? "text-fg-blue" : color === "purple" ? "text-fg-violet" : "text-fg-black"}`}>
         {locale === "zh" ? "打开完整预览" : "Open full preview"}
       </a>
@@ -126,7 +126,7 @@ export function EmbeddedSidebarPreview() {
       mode={mode}
       accent={settings.color}
       motion={settings.motion}
-      logoText="Forge"
+      logoText="AideUI"
       appName={zh ? "应用布局预览" : "AppLayout preview"}
       appSubtitle={zh ? "本地体验" : "Local preview"}
       profilePosition="sidebar"

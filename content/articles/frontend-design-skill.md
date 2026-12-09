@@ -27,7 +27,7 @@ Skill 是一份放在编码助手 skills 目录里的说明书：一个 `SKILL.m
 
 ### 2. 组件库自带规范类
 
-组件库为编码助手准备的 Skill，告诉它“这套库里有什么组件、什么场景用哪个、参数怎么填、哪些写法不允许”。Forge 的 `forge-skill` 属于这一类。
+组件库为编码助手准备的 Skill，告诉它“这套库里有什么组件、什么场景用哪个、参数怎么填、哪些写法不允许”。AideUI 的 `aideui-skill` 属于这一类。
 
 - 适合：后台、内部系统、SaaS 控制台，任何要长期迭代、多人（和多个 AI）一起写的产品。
 - 局限：只对这个组件库有效；换了组件库，Skill 也要换。
@@ -47,9 +47,9 @@ Skill 是一份放在编码助手 skills 目录里的说明书：一个 `SKILL.m
 - **有没有评测。** 同一批任务，装和不装各跑一遍，看合格率和错误数有没有变化。没有评测，就只能凭感觉判断它有没有用。
 - **会不会撑爆上下文。** Skill 越写越长，助手要读的内容越多，花的时间和 token 也越多。好的做法是主文件只放原则和索引，细节放在参考文档里按需读取，大块的组件参数交给 MCP 查询。
 
-## Forge Skill 是怎么做的
+## AideUI Skill 是怎么做的
 
-```flow 一次任务里，Forge Skill 的各部分按这个顺序被用到
+```flow 一次任务里，AideUI Skill 的各部分按这个顺序被用到
 读 SKILL.md | 52 行，只有工作流和铁律
 按需读参考 | 列表页读 page-patterns，状态读 status-presentation
 查 MCP | 组件参数、页面组件和模板源码
@@ -59,9 +59,9 @@ Skill 是一份放在编码助手 skills 目录里的说明书：一个 `SKILL.m
 - **主文件只放工作流和铁律**：先判断页面角色（列表、详情、表单、看板……），再选模板、页面组件和组件，最后跑检查。
 - **细节按需读取**：组件选型、页面模式、颜色层级、弹窗焦点、状态表达等二十多份参考文档，用到才读。
 - **规则配检查**：写死的颜色、手搓的表格和弹窗、空的点击事件、指向 `#` 的链接，都能被 `forge-check` 和 MCP 的 `check_code` 从源码里查出来。
-- **有公开评测**：20 个后台任务，用 Claude Code 跑，代价是每题平均多花约 50 秒。题目和结果都在 [Forge 仓库](https://github.com/forge-ui/forge/tree/main/evals)。
+- **有公开评测**：20 个后台任务，用 Claude Code 跑，代价是每题平均多花约 50 秒。题目和结果都在 [AideUI 仓库](https://github.com/aideui/aideui/tree/main/evals)。
 
-```stats 装了 Forge Skill 和 MCP 之后，“之前”是没装时的结果
+```stats 装了 AideUI Skill 和 MCP 之后，“之前”是没装时的结果
 合格率 | 90% | 100%
 页面检查无错误 | 95% | 100%
 每页平均警告 | 0.7 | 0
@@ -74,13 +74,13 @@ Skill 是一份放在编码助手 skills 目录里的说明书：一个 `SKILL.m
 - 做后台：组件库 Skill 管组件和规范，团队 Skill 管业务约定。通用审美类 Skill 最好不要同时启用，它会把助手往“每页都不一样”的方向推。
 - 做官网或活动页：用通用审美类 Skill 定视觉方向，组件库 Skill 只用来保证表单、按钮这类基础控件可用。
 
-## 安装 Forge Skill
+## 安装 AideUI Skill
 
 ```bash
-curl -fsSL https://www.forgeui.org/setup.sh | bash
+curl -fsSL https://aideui.com/setup.sh | bash
 ```
 
-脚本会识别本机的 Claude Code、Cursor 和 Codex，同时装好 Skill 和 MCP。其他支持 Agent Skills 格式的工具，可以把 [skills/forge-skill](https://github.com/forge-ui/forge/tree/main/skills/forge-skill) 目录复制到它的 skills 目录里。
+脚本会识别本机的 Claude Code、Cursor 和 Codex，同时装好 Skill 和 MCP。其他支持 Agent Skills 格式的工具，可以把 [skills/aideui-skill](https://github.com/aideui/aideui/tree/main/skills/aideui-skill) 目录复制到它的 skills 目录里。
 
 ## 相关阅读
 

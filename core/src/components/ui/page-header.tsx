@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 import { SearchHeader, TitleHeader } from "../../internal/page-header-variants";
 
 // ============================================================
-// PageHeader — Forge UI Kit page header
+// PageHeader — AideUI Kit page header
 // Icon styles: BoldDuotone for widget icons, Linear for functional icons
-// Wrapper structure (w-6 h-6 p-2 etc.) is the standard Forge icon slot
+// Wrapper structure (w-6 h-6 p-2 etc.) is the standard AideUI icon slot
 // ============================================================
 
 import type { AccentColor } from "./accent-utils";

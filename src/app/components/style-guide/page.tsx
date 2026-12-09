@@ -5,7 +5,7 @@ import {
   TypographyWeightSample,
   TypographySizeRow,
   type ColorScaleStop,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { PreviewBlock } from "../_preview-block";
 import { ApiTable, CodeBlock, InlineCode, type ApiTableRow } from "../_api-table";
@@ -27,7 +27,7 @@ const colorFamilies = [
 const CODE_IMPORT = `import {
   ColorSwatch, ColorSection,
   TypefaceBlock, TypographyWeightSample, TypographySizeRow,
-} from "@forge-ui-official/core";`;
+} from "@aideui/core";`;
 
 const CODE_SWATCH = `<ColorSwatch label="Purple 500" hex="#8E61EE" tone="light" />`;
 
@@ -91,12 +91,12 @@ export default function StyleGuideCasePage() {
     <div className="flex flex-col gap-10">
       <PageHeading
         title="设计规范"
-        hint="了解 Forge 的颜色、字体、字号和字重，建立一致的界面风格。"
+        hint="了解 AideUI 的颜色、字体、字号和字重，建立一致的界面风格。"
       />
 
       <Section
         title="配色体系"
-        description="查看 Forge 的色系、色阶和基础颜色。"
+        description="查看 AideUI 的色系、色阶和基础颜色。"
       >
         <div className="flex flex-col gap-8 w-full">
           {colorFamilies.map((f) => (

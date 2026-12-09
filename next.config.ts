@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       { source: `/${section}/:path*.md`, destination: `/md/${section}/:path*` },
     ]);
   },
-  // Forge Agent moved out of the component library into /agent.
+  // AideUI Agent moved out of the component library into /agent.
   async redirects() {
     return [
       { source: "/components/agent", destination: "/agent/api", permanent: true },

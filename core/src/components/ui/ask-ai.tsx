@@ -67,13 +67,13 @@ function responseLinks(links: AskAiLink[] = []): AskAiLink[] {
 const DEFAULT_SUGGESTIONS = ["这个页面可以做什么？", "下一步该做什么？", "帮我总结当前内容"];
 
 /**
- * The page-header entry to Forge Agent: the header button opens the Forge Agent panel (AgentPanel)
+ * The page-header entry to AideUI Agent: the header button opens the AideUI Agent panel (AgentPanel)
  * with a built-in conversation over `onSend`. For tools, approvals and generative answers, mount
- * ForgeAgent from @forge-ui-official/agent, or pass your own `messages` and `composer`.
+ * AideAgent from @aideui/agent, or pass your own `messages` and `composer`.
  */
 export function AskAi({
   color,
-  label = "Forge Agent",
+  label = "AideUI Agent",
   suggestions = DEFAULT_SUGGESTIONS,
   placeholder = "输入问题…",
   onSend,

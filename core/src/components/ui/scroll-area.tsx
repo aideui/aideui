@@ -24,7 +24,7 @@ export interface ScrollAreaProps {
 const scrollbarClass =
   "flex touch-none select-none rounded-full p-0.5 opacity-0 transition-opacity data-hovering:opacity-100 data-scrolling:opacity-100 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:w-2.5";
 
-/** Native scrolling with thin Forge scrollbars that appear on hover or while scrolling. */
+/** Native scrolling with thin AideUI scrollbars that appear on hover or while scrolling. */
 export function ScrollArea({
   children,
   orientation = "vertical",

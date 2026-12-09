@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "流式消息 Demo · Forge",
+  title: "流式消息 Demo · AideUI",
   robots: { index: false, follow: false },
 };
 

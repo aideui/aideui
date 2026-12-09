@@ -3,10 +3,10 @@ import pages from "@/app/_seo/pages.json";
 import { languageAlternates } from "./i18n-routes";
 
 // www is where the site is served; the apex domain redirects here.
-export const SITE_URL = "https://www.forgeui.org";
-export const SITE_NAME = "Forge UI";
-const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Forge UI · 中文后台 React 组件库" };
-const OG_IMAGE_EN = { url: "/og-en.png", width: 1200, height: 630, alt: "Forge UI · React admin UI kit" };
+export const SITE_URL = "https://aideui.com";
+export const SITE_NAME = "AideUI";
+const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "AideUI · 中文后台 React 组件库" };
+const OG_IMAGE_EN = { url: "/og-en.png", width: 1200, height: 630, alt: "AideUI · React admin UI kit" };
 
 type PageEntry = { title: string; description: string; noindex?: boolean; lang?: "en" };
 

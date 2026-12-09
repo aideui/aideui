@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: { absolute: "全部组件与 API · Forge Agent · Forge UI" },
+  title: { absolute: "全部组件与 API · AideUI Agent · AideUI" },
   alternates: { canonical: "/agent/api" },
 };
 

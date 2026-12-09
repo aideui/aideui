@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IcpFiling } from "@/app/_components/icp-filing";
 import { tagSlug, type Article } from "@/lib/articles";
 
 export function formatDate(date: string) {
@@ -30,7 +31,10 @@ export function PostItem({ article }: { article: Article }) {
 export function ArticleFooter() {
   return (
     <footer className="mt-24 flex items-center justify-between text-sm text-fg-grey-700">
-      <span>© {new Date().getFullYear()} Forge UI · MIT</span>
+      <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span>© {new Date().getFullYear()} AideUI · MIT</span>
+        <IcpFiling />
+      </span>
       <a href="/articles/rss.xml" className="hover:text-fg-black">RSS</a>
     </footer>
   );

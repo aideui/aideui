@@ -1,10 +1,10 @@
 {
-  "package": "@forge-ui-official/core",
-  "version": "0.13.0",
+  "package": "@aideui/core",
+  "version": "0.14.0",
   "source": "core/src/index.ts",
   "revision": "c29a827684d61c9cf2d20be85838205d255aeaa5",
-  "dirty": false,
-  "exportFingerprint": "5be27509d4b77501142c638d7bd23e75202a2bd1",
+  "dirty": true,
+  "exportFingerprint": "16c74040161f5eb62d0f1f8308e5665d648db270",
   "generatedAt": "2026-12-08T17:15:24+08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
   "componentCount": 760,
@@ -181,7 +181,7 @@
           "name": "accent",
           "optional": true,
           "type": "AccentColor | undefined",
-          "description": "Optional Forge theme; omitted preserves the original panel colors."
+          "description": "Optional AideUI theme; omitted preserves the original panel colors."
         },
         {
           "name": "selectedIds",
@@ -1905,7 +1905,7 @@
           "name": "askAi",
           "optional": true,
           "type": "AskAiProps | undefined",
-          "description": "Optional Forge Agent entry for every header variant."
+          "description": "Optional AideUI Agent entry for every header variant."
         },
         {
           "name": "onBack",
@@ -1989,13 +1989,13 @@
           "name": "sidebarWidth",
           "optional": true,
           "type": "string | undefined",
-          "description": "Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density."
+          "description": "Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density."
         },
         {
           "name": "collapsedSidebarWidth",
           "optional": true,
           "type": "string | undefined",
-          "description": "Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density."
+          "description": "Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density."
         },
         {
           "name": "defaultSidebarCollapsed",
@@ -6987,7 +6987,7 @@
           "name": "icon",
           "optional": true,
           "type": "IconComponent | undefined",
-          "description": "Forge icon component reference (e.g. `WalletLinear`). Accent drives its color + bg."
+          "description": "AideUI icon component reference (e.g. `WalletLinear`). Accent drives its color + bg."
         },
         {
           "name": "accent",
@@ -24673,7 +24673,7 @@
           "name": "overflowClassName",
           "optional": true,
           "type": "string | undefined",
-          "description": "Customize the +N overflow chip background & text color. Default: Forge blue."
+          "description": "Customize the +N overflow chip background & text color. Default: AideUI blue."
         },
         {
           "name": "className",
@@ -27416,7 +27416,7 @@
           "name": "askAi",
           "optional": true,
           "type": "AskAiProps | undefined",
-          "description": "Optional Forge Agent entry, with the same configuration as PageHeader."
+          "description": "Optional AideUI Agent entry, with the same configuration as PageHeader."
         },
         {
           "name": "title",
@@ -32781,13 +32781,13 @@
           "name": "width",
           "optional": true,
           "type": "string | undefined",
-          "description": "Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density."
+          "description": "Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density."
         },
         {
           "name": "railWidth",
           "optional": true,
           "type": "string | undefined",
-          "description": "Minimized sidebar rail width. Accepts any CSS length; default keeps the Forge starter density."
+          "description": "Minimized sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density."
         },
         {
           "name": "onMenuCollapse",

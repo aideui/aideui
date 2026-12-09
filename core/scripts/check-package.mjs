@@ -235,17 +235,17 @@ else {
   ];
   for (const variable of requiredTypographyVariables) {
     if (!stylesContents.includes(`${variable}:`)) {
-      errors.push(`dist/styles.css is missing Forge typography contract variable ${variable}`);
+      errors.push(`dist/styles.css is missing AideUI typography contract variable ${variable}`);
     }
   }
 }
 
 if (errors.length > 0) {
-  console.error("Forge package check failed:\n");
+  console.error("AideUI package check failed:\n");
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
   console.log(
-    `Forge package check passed: ${pack.size} B packed, ${pack.unpackedSize} B unpacked, ${pack.entryCount} files, ${sourceMapBytes} B sourcemaps.`,
+    `AideUI package check passed: ${pack.size} B packed, ${pack.unpackedSize} B unpacked, ${pack.entryCount} files, ${sourceMapBytes} B sourcemaps.`,
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { AppLayout, type AppLayoutMenuSection } from "@forge-ui-official/core";
+import { AppLayout, type AppLayoutMenuSection } from "@aideui/core";
 import {
   HomeBoldDuotone,
   FolderBoldDuotone,
@@ -8,7 +8,7 @@ import {
   ListCheckLinear,
   SettingsBoldDuotone,
   ShieldCheckBold,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import { usePathname } from "next/navigation";
 import { PageHeading } from "../_shared";
 
@@ -63,7 +63,7 @@ export default function MenuSectionsCasePage() {
     <div className="flex flex-col gap-6">
       <PageHeading title="应用布局" hint="侧栏分成工作区、智能体和平台三组。选中、子菜单和收窄后的图标在各组里一致。左上角按钮切换侧栏宽度。" />
       <div className="relative h-[560px] overflow-hidden rounded-xl outline outline-1 outline-fg-grey-200 [transform:translateZ(0)]">
-        <AppLayout menuSections={menuSections(base)} profilePosition="sidebar" hideSidebarWidgets hideHeader logoText="Forge 案例">
+        <AppLayout menuSections={menuSections(base)} profilePosition="sidebar" hideSidebarWidgets hideHeader logoText="AideUI 案例">
           <div className="p-8 text-sm text-fg-grey-700">当前页：{currentLabel[currentView] ?? "工作台"}。调整浏览器宽度可以查看移动端抽屉。</div>
         </AppLayout>
       </div>

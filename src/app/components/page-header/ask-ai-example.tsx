@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ComponentProps } from "react";
-import { PageHeader, type AskAiProps, type AskAiSessionItem } from "@forge-ui-official/core";
+import { PageHeader, type AskAiProps, type AskAiSessionItem } from "@aideui/core";
 
 const SEED: AskAiSessionItem[] = [
   { id: "demo-1", title: "这个页面可以做什么？" },
   { id: "demo-2", title: "帮我总结当前内容" },
 ];
 
-/** One Forge Agent entry demo. Each header keeps its own session list. */
+/** One AideUI Agent entry demo. Each header keeps its own session list. */
 export function useAskAiExample(): AskAiProps {
   const [sessions, setSessions] = useState<AskAiSessionItem[]>(SEED);
   const [currentSessionId, setCurrentSessionId] = useState(SEED[0].id);

@@ -139,7 +139,7 @@ export function Approval({ title, description, requester, risk, fields = [], pre
   );
 }
 
-/* ───────────────── ConfirmCard (Forge Agent harness proposals) ───────────────── */
+/* ───────────────── ConfirmCard (AideUI Agent harness proposals) ───────────────── */
 
 export type ConfirmField = ApprovalField;
 

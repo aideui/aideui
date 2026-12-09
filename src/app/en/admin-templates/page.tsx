@@ -16,7 +16,7 @@ const templates = [
   { href: "/templates/agent", title: "AI agent workspace", body: "Streaming answers, stop and retry, tool calls, plan review and interactive inputs.", image: "/images/showcase/agent-workspace.png" },
 ];
 
-const block = `npx shadcn@latest add https://www.forgeui.org/r/orders-table-section.json`;
+const block = `npx shadcn@latest add https://aideui.com/r/orders-table-section.json`;
 
 export default function AdminTemplatesPage() {
   return (
@@ -24,7 +24,7 @@ export default function AdminTemplatesPage() {
       <header className="flex max-w-3xl flex-col gap-5">
         <h1 className="font-display text-4xl font-bold leading-tight tracking-fg text-fg-black">React admin templates for Next.js and shadcn</h1>
         <p className="text-lg leading-8 text-fg-grey-900">
-          Complete admin dashboards built on Next.js 16, React 19 and Tailwind CSS v4 with Forge components. Open any template and click around, copy the pages you need as shadcn blocks, or start a full app with Forge Starter. Free and MIT licensed.
+          Complete admin dashboards built on Next.js 16, React 19 and Tailwind CSS v4 with AideUI components. Open any template and click around, copy the pages you need as shadcn blocks, or start a full app with AideUI Starter. Free and MIT licensed.
         </p>
       </header>
 
@@ -47,17 +47,17 @@ export default function AdminTemplatesPage() {
           <p>70 <Link href="/blocks" className="text-fg-blue underline underline-offset-4">page blocks</Link> cover the most common admin pages: dashboards, data tables, detail views, settings and agent workspaces. Each installs into an existing Next.js project with the shadcn CLI, and the source is yours to edit.</p>
           <Code>{block}</Code>
         </Block>
-        <Block title="Start a full app with Forge Starter">
-          <p><a href="https://github.com/forge-ui/forge-starter" target="_blank" rel="noreferrer" className="text-fg-blue underline underline-offset-4">Forge Starter</a> is a deployable Next.js admin: sign-in, roles and menu permissions, PostgreSQL with Drizzle, a generator that turns an OpenAPI spec into read-only modules, and an Forge Agent assistant that reads your data. It ships the same agent skills, so new pages follow the templates.</p>
+        <Block title="Start a full app with AideUI Starter">
+          <p><a href="https://github.com/aideui/starter" target="_blank" rel="noreferrer" className="text-fg-blue underline underline-offset-4">AideUI Starter</a> is a deployable Next.js admin: sign-in, roles and menu permissions, PostgreSQL with Drizzle, a generator that turns an OpenAPI spec into read-only modules, and an AideUI Agent assistant that reads your data. It ships the same agent skills, so new pages follow the templates.</p>
         </Block>
       </div>
 
       <Block title="FAQ">
         <div className="grid gap-6 md:grid-cols-2">
-          <div><h3 className="font-semibold text-fg-black">Is it free for commercial use?</h3><p>Yes. Components, blocks, templates and Forge Starter are MIT licensed.</p></div>
-          <div><h3 className="font-semibold text-fg-black">Is the data real?</h3><p>No, templates use sample data to show layouts and interactions. Forge Starter shows how to wire real APIs.</p></div>
+          <div><h3 className="font-semibold text-fg-black">Is it free for commercial use?</h3><p>Yes. Components, blocks, templates and AideUI Starter are MIT licensed.</p></div>
+          <div><h3 className="font-semibold text-fg-black">Is the data real?</h3><p>No, templates use sample data to show layouts and interactions. AideUI Starter shows how to wire real APIs.</p></div>
           <div><h3 className="font-semibold text-fg-black">Dark mode?</h3><p>Yes. Add <code className="font-mono text-sm">data-theme=&quot;dark&quot;</code> to <code className="font-mono text-sm">&lt;html&gt;</code>. Primary color, radius and fonts can be changed with the <Link href="/docs/theme" className="text-fg-blue underline underline-offset-4">theme generator</Link>.</p></div>
-          <div><h3 className="font-semibold text-fg-black">How is it different from other open-source admin templates?</h3><p>Templates, blocks and components follow one design system, and Forge ships a <Link href="/en/frontend-design-skill" className="text-fg-blue underline underline-offset-4">skill and checks for AI coding agents</Link>, so pages added later still match.</p></div>
+          <div><h3 className="font-semibold text-fg-black">How is it different from other open-source admin templates?</h3><p>Templates, blocks and components follow one design system, and AideUI ships a <Link href="/en/frontend-design-skill" className="text-fg-blue underline underline-offset-4">skill and checks for AI coding agents</Link>, so pages added later still match.</p></div>
         </div>
       </Block>
     </div>

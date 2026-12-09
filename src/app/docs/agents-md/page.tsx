@@ -19,7 +19,7 @@ const promptSource = fs.readFileSync(
 );
 
 const usageCmd = `# 下载到项目根的 AGENTS.md
-curl -fsSL https://www.forgeui.org/agents-md > AGENTS.md`;
+curl -fsSL https://aideui.com/agents-md > AGENTS.md`;
 
 export default function AgentsMdPage() {
   return (
@@ -30,12 +30,12 @@ export default function AgentsMdPage() {
           { label: "AGENTS.md" },
         ]}
         title="AGENTS.md"
-        description="把 Forge 的使用规则放到项目根目录，编码助手会读取这个文件。"
+        description="把 AideUI 的使用规则放到项目根目录，编码助手会读取这个文件。"
       />
 
       <div className="text-base font-normal leading-[1.8] text-fg-grey-900">
         <p>
-          给编码助手的 Forge 规则。不需要安装 skill，把这一份 Markdown 放到项目根即可。组件多、上下文比较紧的项目，更适合用按需加载的 skill。
+          给编码助手的 AideUI 规则。不需要安装 skill，把这一份 Markdown 放到项目根即可。组件多、上下文比较紧的项目，更适合用按需加载的 skill。
         </p>
         <p className="mt-3 rounded-lg border border-fg-yellow-200 bg-fg-yellow-50 px-4 py-3 text-sm text-fg-black">
           <strong>提示：</strong>
@@ -84,12 +84,12 @@ export default function AgentsMdPage() {
 
       <DocSection id="what-it-does" title="内容覆盖">
         <ul className="ml-5 list-disc space-y-1.5">
-          <li>Forge UI Kit 定位与 AI 的职责边界</li>
+          <li>AideUI Kit 定位与 AI 的职责边界</li>
           <li>5 条铁律（import / token / icon / layout / 看 case 示例）</li>
           <li>组件清单，按用途分组</li>
           <li>颜色 token 全表：8 色 × 10 shade</li>
           <li>
-            Icon 规范：<code className="font-mono text-[13px]">@forge-ui-official/core/icons</code> 用法与两个常见踩坑
+            Icon 规范：<code className="font-mono text-[13px]">@aideui/core/icons</code> 用法与两个常见踩坑
           </li>
           <li>
             <code className="font-mono text-[13px]">AppLayout</code> props 与示例

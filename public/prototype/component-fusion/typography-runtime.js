@@ -1,4 +1,4 @@
-/* Prototype-wide text conformance. Values come from Forge's installed token contract. */
+/* Prototype-wide text conformance. Values come from AideUI's installed token contract. */
 (()=>{
  let pending=false;
  function scan(){

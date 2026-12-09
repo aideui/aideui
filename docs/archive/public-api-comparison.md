@@ -456,7 +456,7 @@
 | accent | `AppLayoutAccentColor \| undefined` | 否 | "blue" |
 | children | `ReactNode` | 是 | 未在参数解构处设置 |
 | logo | `ReactNode` | 否 | 未在参数解构处设置 |
-| logoText | `string \| undefined` | 否 | "Forge" |
+| logoText | `string \| undefined` | 否 | "AideUI" |
 | appName | `string \| undefined` | 否 | 未在参数解构处设置 |
 | appIcon | `string \| undefined` | 否 | 未在参数解构处设置 |
 | appSubtitle | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -508,7 +508,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | color | `AccentColor \| undefined` | 否 | 未在参数解构处设置 |
-| label | `string \| undefined` | 否 | "Forge Agent" |
+| label | `string \| undefined` | 否 | "AideUI Agent" |
 | suggestions | `string[] \| undefined` | 否 | DEFAULT_SUGGESTIONS |
 | placeholder | `string \| undefined` | 否 | "输入问题…" |
 | onSend | `(message: string, request: AskAiRequest) => string \| AskAiResponse \| Promise<string \| AskAiResponse>` | 是 | 未在参数解构处设置 |

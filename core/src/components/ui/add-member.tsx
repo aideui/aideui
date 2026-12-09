@@ -16,7 +16,7 @@ export type AddMemberLabels = {
 };
 export type AddMemberProps = {
   members: AddMemberItem[];
-  /** Optional Forge theme; omitted preserves the original panel colors. */
+  /** Optional AideUI theme; omitted preserves the original panel colors. */
   accent?: AccentColor;
   selectedIds?: string[];
   defaultSelectedIds?: string[];

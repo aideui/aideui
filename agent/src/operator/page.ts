@@ -19,7 +19,7 @@ const ROLE_NAMES: Record<string, string> = {
 
 const MAX_ELEMENTS = 150;
 
-/** Mirrors AgentControl in @forge-ui-official/core; read through globalThis so any core version can register. */
+/** Mirrors AgentControl in @aideui/core; read through globalThis so any core version can register. */
 export type PageFieldValue = string | string[] | boolean | number | number[];
 
 export type PageFieldControl = {

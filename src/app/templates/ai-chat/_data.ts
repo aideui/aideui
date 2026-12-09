@@ -1,4 +1,4 @@
-import type { AgentCodeDiffRow } from "@forge-ui-official/core";
+import type { AgentCodeDiffRow } from "@aideui/core";
 
 export type Project = { id: string; name: string; threadIds: string[] };
 
@@ -246,7 +246,7 @@ export const PLUGINS: Plugin[] = [
   { id: "gitlab", name: "GitLab", description: "合并请求和流水线", section: "开发", letter: "GL", tint: "bg-fg-red-50 text-fg-red", installed: false, author: "社区", tools: ["读取仓库", "创建合并请求", "查看流水线"] },
   { id: "sentry", name: "错误监控", description: "按堆栈定位到代码行", section: "开发", letter: "S", tint: "bg-fg-violet text-white", installed: false, author: "社区", tools: ["查询报错", "关联提交"] },
   { id: "deploy", name: "部署", description: "发版、回滚和查看日志", section: "开发", letter: "↑", tint: "bg-fg-green-50 text-fg-green-500", installed: false, author: "官方", tools: ["发布版本", "回滚", "查看日志"] },
-  { id: "forge", name: "Forge 设计规范", description: "按规范生成和检查后台页面", section: "数据与设计", letter: "F", tint: "bg-fg-yellow text-fg-black", installed: true, author: "官方", tools: ["生成页面", "规范检查"] },
+  { id: "forge", name: "AideUI 设计规范", description: "按规范生成和检查后台页面", section: "数据与设计", letter: "F", tint: "bg-fg-yellow text-fg-black", installed: true, author: "官方", tools: ["生成页面", "规范检查"] },
   { id: "figma", name: "Figma", description: "读取设计稿和组件", section: "数据与设计", letter: "Fi", tint: "bg-fg-violet-100 text-fg-violet", installed: false, author: "社区", tools: ["读取设计稿", "导出切图"] },
   { id: "mysql", name: "MySQL", description: "只读查询和慢查询分析", section: "数据与设计", letter: "My", tint: "bg-fg-cyan-50 text-fg-cyan-500", installed: false, author: "官方", tools: ["执行只读查询", "分析慢查询"] },
   { id: "bi", name: "数据看板", description: "把查询结果做成看板", section: "数据与设计", letter: "B", tint: "bg-fg-blue-50 text-fg-blue-500", installed: false, author: "比特林克", tools: ["生成图表", "发布看板"] },
@@ -263,8 +263,8 @@ export const AUTOMATIONS: Automation[] = [
 
 export const PROJECT_DETAILS: Record<string, { description: string; instructions: string; files: Array<{ name: string; size: string }> }> = {
   website: {
-    description: "比特林克官网改版，Next.js + Forge UI，部署在 184。",
-    instructions: "页面文案用简体中文、正面表述；颜色只用 Forge 主题蓝；改完先在本地截图给我确认。",
+    description: "比特林克官网改版，Next.js + AideUI，部署在 184。",
+    instructions: "页面文案用简体中文、正面表述；颜色只用 AideUI 主题蓝；改完先在本地截图给我确认。",
     files: [
       { name: "官网改版需求.docx", size: "320 KB" },
       { name: "首页线框.fig", size: "4.1 MB" },
@@ -273,7 +273,7 @@ export const PROJECT_DETAILS: Record<string, { description: string; instructions
   },
   console: {
     description: "数据集开发平台的前端控制台，重点是导入向导和样本列表。",
-    instructions: "后端接口以 openapi.yaml 为准；表格用 Forge DataTable；性能问题先量再改。",
+    instructions: "后端接口以 openapi.yaml 为准；表格用 AideUI DataTable；性能问题先量再改。",
     files: [
       { name: "openapi.yaml", size: "86 KB" },
       { name: "样本列表性能记录.md", size: "12 KB" },

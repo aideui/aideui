@@ -1,4 +1,4 @@
-# Forge 路由表（Agent）
+# AideUI 路由表（Agent）
 
 写业务页前：先定场景 → 打开对应 **case 源码** 看 props，不要凭记忆写。
 
@@ -67,7 +67,7 @@
 | Agent | `templates/agent/` | 思考痕迹 + 流式回答 + HITL |
 | 项目 | `templates/project-template/` | 任务成员文件 |
 
-Starter 后台更优先抄 **forge-starter** 的 `accounts` / `approvals` 样板，再回 monorepo 查 props。
+Starter 后台更优先抄 **AideUI Starter** 的 `accounts` / `approvals` 样板，再回 monorepo 查 props。
 
 ## 相关
 

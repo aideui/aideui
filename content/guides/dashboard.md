@@ -1,4 +1,4 @@
-# 用 Forge 搭运营看板
+# 用 AideUI 搭运营看板
 
 ## 需要什么
 
@@ -24,5 +24,5 @@ export function Overview() {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 

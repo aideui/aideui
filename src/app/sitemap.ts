@@ -4,7 +4,7 @@ import { AGENT_ENTRIES } from "./agent/_kit/_agent-meta";
 import { blocks } from "./blocks/_catalog";
 import { SITE_URL } from "@/lib/seo";
 
-// Every indexable page from src/app/_seo/pages.json plus the block detail and Forge Agent pages; redirects,
+// Every indexable page from src/app/_seo/pages.json plus the block detail and AideUI Agent pages; redirects,
 // templates and prototypes are noindex and stay out.
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [

@@ -1,9 +1,9 @@
 # 规范导航
 
-- [forge-skill](../../../skills/forge-skill/SKILL.md)
-- [统一审计清单](../../../skills/forge-skill/references/audit-checklist.md)
-- [页面规范](../../../skills/forge-skill/references/page-recommended-standard.md)
-- [组件规范](../../../skills/forge-skill/references/component-recommended-standard.md)
+- [aideui-skill](../../../skills/aideui-skill/SKILL.md)
+- [统一审计清单](../../../skills/aideui-skill/references/audit-checklist.md)
+- [页面规范](../../../skills/aideui-skill/references/page-recommended-standard.md)
+- [组件规范](../../../skills/aideui-skill/references/component-recommended-standard.md)
 - [线稿图集](../atlas/README.md)（站点：/docs/design-atlas）
 - [历史归档说明](../../archive/README.md)
 

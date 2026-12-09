@@ -50,7 +50,7 @@ const components = checker.getExportsOfModule(moduleSymbol).map(exported => {
 }).sort((left, right) => left.name.localeCompare(right.name, "en"));
 if (!components.length) throw new Error("Empty core export inventory");
 const oldByModule = new Map();
-const docsDir = path.join(root, "skills/forge-skill/references/components");
+const docsDir = path.join(root, "skills/aideui-skill/references/components");
 for (const item of components) {
   const key = path.basename(item.source).replace(/\.tsx?$/, "");
   if (!oldByModule.has(key)) oldByModule.set(key, []);
@@ -58,7 +58,7 @@ for (const item of components) {
 }
 const outputs = new Map();
 for (const [moduleName, exports] of oldByModule) {
-  const selectionPath = path.join(root, "skills/forge-skill/references/component-selection", `${moduleName}.md`);
+  const selectionPath = path.join(root, "skills/aideui-skill/references/component-selection", `${moduleName}.md`);
   const selection = fs.existsSync(selectionPath) ? fs.readFileSync(selectionPath, "utf8").trim() : "";
   const sections = exports.map(item => {
     const source = program.getSourceFile(path.join(root, item.source));
@@ -73,7 +73,7 @@ for (const [moduleName, exports] of oldByModule) {
 }
 const aliases = { charts: "smooth-line-chart", forms: "text-field", "layouts-app-layout": "app-layout", "plus-icon": "plain-icons" };
 for (const [alias, target] of Object.entries(aliases)) {
-  const selectionPath = path.join(root, "skills/forge-skill/references/component-selection", `${alias}.md`);
+  const selectionPath = path.join(root, "skills/aideui-skill/references/component-selection", `${alias}.md`);
   const selection = fs.existsSync(selectionPath) ? fs.readFileSync(selectionPath, "utf8") : "";
   outputs.set(path.join(docsDir, `${alias}.md`), `# ${alias}\n\ncore ${packageInfo.version}。旧模块名兼容导航；不维护第二份 Props。\n\n参阅 [${target}](${target}.md) 与 [完整导出清单](../../../../docs/for-agents/components.md)。\n\n${selection}`);
 }
@@ -83,7 +83,7 @@ const generatedAt = execFileSync("git", ["log", "-1", "--format=%cI", "--", "cor
 const dirty = Boolean(execFileSync("git", ["status", "--porcelain", "--", "core/src", "core/package.json"], { cwd: root, encoding: "utf8" }).trim());
 const inventory = { package: packageInfo.name, version: packageInfo.version, source: "core/src/index.ts", revision, dirty, exportFingerprint, generatedAt, generatedAtBasis: "source revision timestamp for reproducibility", componentCount: components.length, oneShotDefaultCount: components.filter(item => item.oneShotDefault).length, components };
 outputs.set(path.join(root, "docs/for-agents/inventory.json"), JSON.stringify(inventory, null, 2) + "\n");
-outputs.set(path.join(root, "docs/for-agents/components.md"), `# Forge 公开导出清单\n\n由 \`scripts/gen-component-docs.mjs\` 从 \`core/src/index.ts\` 生成；core ${packageInfo.version}，共 ${components.length} 项（区分 value/type，不将类型误称为可渲染组件）。\n\n[机器清单](inventory.json) · [选型与规范](../../skills/forge-skill/SKILL.md)\n\n| 导出 | 种类 | 源码 | API |\n|---|---|---|---|\n${components.map(item => `| ${item.name} | ${item.kind} | [源码](../../${item.source}) | [${path.basename(item.source, path.extname(item.source))}](../../skills/forge-skill/references/components/${path.basename(item.source, path.extname(item.source))}.md) |`).join("\n")}\n`);
+outputs.set(path.join(root, "docs/for-agents/components.md"), `# AideUI 公开导出清单\n\n由 \`scripts/gen-component-docs.mjs\` 从 \`core/src/index.ts\` 生成；core ${packageInfo.version}，共 ${components.length} 项（区分 value/type，不将类型误称为可渲染组件）。\n\n[机器清单](inventory.json) · [选型与规范](../../skills/aideui-skill/SKILL.md)\n\n| 导出 | 种类 | 源码 | API |\n|---|---|---|---|\n${components.map(item => `| ${item.name} | ${item.kind} | [源码](../../${item.source}) | [${path.basename(item.source, path.extname(item.source))}](../../skills/aideui-skill/references/components/${path.basename(item.source, path.extname(item.source))}.md) |`).join("\n")}\n`);
 let drift = false;
 for (const [file, rawContent] of outputs) {
   const content = rawContent.trimEnd() + "\n";

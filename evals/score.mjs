@@ -1,10 +1,10 @@
-// Score one generated page against Forge rules. Used by run.mjs; can also be run on a finished workspace:
+// Score one generated page against AideUI rules. Used by run.mjs; can also be run on a finished workspace:
 //   node evals/score.mjs <workspace> <taskId>
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkCode } from "../public/forge-check.mjs";
+import { checkCode } from "../public/aideui-check.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tasks = JSON.parse(fs.readFileSync(path.join(here, "tasks.json"), "utf8"));
@@ -35,7 +35,7 @@ export function scoreTask(workspace, taskId, compiled = typecheck(workspace)) {
   const files = sources(dir);
   const code = files.map(file => fs.readFileSync(file, "utf8")).join("\n");
   const findings = files.flatMap(file => checkCode(fs.readFileSync(file, "utf8"), path.relative(workspace, file)).findings);
-  const imported = new Set([...code.matchAll(/import\s*\{([^}]+)\}\s*from\s*["']@forge-ui-official\/core["']/g)].flatMap(match => match[1].split(",").map(part => part.replace(/\btype\b/, "").trim().split(/\s+as\s+/)[0]).filter(Boolean)));
+  const imported = new Set([...code.matchAll(/import\s*\{([^}]+)\}\s*from\s*["']@aideui\/core["']/g)].flatMap(match => match[1].split(",").map(part => part.replace(/\btype\b/, "").trim().split(/\s+as\s+/)[0]).filter(Boolean)));
   const pageErrors = compiled.errors.filter(line => line.includes(`app/${taskId}/`));
   const criteria = {
     page: fs.existsSync(path.join(dir, "page.tsx")),

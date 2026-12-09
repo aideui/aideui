@@ -127,7 +127,7 @@ export interface AppLayoutProps {
   defaultLanguage?: AppLayoutLanguage;
   onLanguageChange?: (language: AppLayoutLanguage) => void;
   pageHeaderVariant?: AppLayoutPageHeaderVariant;
-  /** Optional Forge Agent entry for every header variant. */
+  /** Optional AideUI Agent entry for every header variant. */
   askAi?: AskAiProps;
   onBack?: () => void;
   primaryAction?: { label: string; onClick?: () => void };
@@ -147,9 +147,9 @@ export interface AppLayoutProps {
   hideHeader?: boolean;
   /** 完全自定义 sidebar 主体，优先于 menuSections 和旧的两个菜单分组。 */
   sidebarSlot?: ReactNode;
-  /** Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. */
   sidebarWidth?: string;
-  /** Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. */
   collapsedSidebarWidth?: string;
   /** 桌面端侧栏初始收起为窄条，用户仍可通过菜单按钮展开 */
   defaultSidebarCollapsed?: boolean;
@@ -181,7 +181,7 @@ export function AppLayout({
   accent = "blue",
   children,
   logo,
-  logoText = "Forge",
+  logoText = "AideUI",
   appName,
   appIcon,
   appSubtitle,
@@ -530,7 +530,7 @@ export function AppLayout({
             inert={sidebarCollapsed ? true : undefined}
             className="min-w-0 flex-1 flex items-center gap-2 overflow-hidden"
           >
-            {logo ?? <img src={forgeLogoDataUrl} alt="Forge" className={cn("w-8 h-8 shrink-0", mode === "dark" && "invert")} />}
+            {logo ?? <img src={forgeLogoDataUrl} alt="AideUI" className={cn("w-8 h-8 shrink-0", mode === "dark" && "invert")} />}
             <span aria-hidden={sidebarCollapsed || undefined} className={cn("forge-sidebar-logo min-w-0 truncate whitespace-nowrap text-2xl font-semibold leading-8 tracking-fg", config.logoText)}>{logoText}</span>
           </div>
           <button

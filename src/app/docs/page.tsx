@@ -2,7 +2,7 @@ import Link from "next/link";
 import { DocArticle, DocHeader, DocSection } from "./_shared";
 
 const toc = [
-  { id: "what-is-forge", title: "Forge 是什么" },
+  { id: "what-is-forge", title: "AideUI 是什么" },
   { id: "why", title: "为什么做这个" },
   { id: "principles", title: "核心原则" },
   { id: "whats-inside", title: "里面有什么" },
@@ -17,12 +17,12 @@ export default function IntroductionPage() {
           { label: "介绍" },
         ]}
         title="介绍"
-        description="Forge UI Kit 是什么，以及文档站里有哪些内容。"
+        description="AideUI Kit 是什么，以及文档站里有哪些内容。"
       />
 
-      <DocSection id="what-is-forge" title="Forge 是什么">
+      <DocSection id="what-is-forge" title="AideUI 是什么">
         <p>
-          Forge 是一套用于内部后台交付的 React 组件库。技术栈是 Next.js 16、React 19、Tailwind v4 和 TypeScript。图标来自 Solar Icons（React 实现为 MIT，图形为 CC BY 4.0）。
+          AideUI 是一套用于内部后台交付的 React 组件库。技术栈是 Next.js 16、React 19、Tailwind v4 和 TypeScript。图标来自 Solar Icons（React 实现为 MIT，图形为 CC BY 4.0）。
         </p>
         <p>
           库里有按钮、表单、表格、弹窗和布局这些常用组件，也有几套可以复制的业务模板。新项目可以直接用这些组件搭后台，不必每次从空页面开始。
@@ -34,7 +34,7 @@ export default function IntroductionPage() {
           通用组件库通常只提供控件，不管后台页面怎么拼，也不说明编码助手该怎么选用。只按截图生成页面时，间距、颜色和组件选择容易和现有规范不一致。
         </p>
         <p>
-          Forge 把组件、颜色和布局收成同一套用法。人和编码助手都从这套组件里取，页面风格更稳定，业务逻辑仍然由人来确认。
+          AideUI 把组件、颜色和布局收成同一套用法。人和编码助手都从这套组件里取，页面风格更稳定，业务逻辑仍然由人来确认。
         </p>
       </DocSection>
 

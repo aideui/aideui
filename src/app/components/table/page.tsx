@@ -28,14 +28,14 @@ import {
   CircleIcon,
   ToolbarDatepicker,
   ToolbarFilterButton,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import type {
   ColumnDef,
   StatusBadgeColor,
   ProgressBadgeColor,
   AvatarInitialColor,
-} from "@forge-ui-official/core";
-import { AddCircleLinear, CheckCircleLinear, CardBold } from "@forge-ui-official/core/icons";
+} from "@aideui/core";
+import { AddCircleLinear, CheckCircleLinear, CardBold } from "@aideui/core/icons";
 import { TableKitExamples } from "../_table-kit-examples";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
@@ -154,7 +154,7 @@ const CODE_IMPORT = `import {
   CellStatusDot, CellCode, CellRating,
   CellActions, CellLink, CellKebabMenu,
   type ColumnDef,
-} from "@forge-ui-official/core";`;
+} from "@aideui/core";`;
 
 const CODE_PROGRESS_USAGE = `<ProgressBadge label="+12%" color="green" />
 <ProgressBadge label="-5%" color="red" />
@@ -348,7 +348,7 @@ const FILE_PROPS: ApiTableRow[] = [
 const ACTIONS_PROPS: ApiTableRow[] = [
   { attr: "actions", type: "CellActionKey[]", defaultValue: "[]", description: "'mail' | 'phone' | 'chat' | 'eye' | 'pen' | 'trash' 的任意组合。" },
   { attr: "showKebab", type: "boolean", defaultValue: "true", description: "是否追加 kebab menu。" },
-  { attr: "iconColor", type: "string", defaultValue: "'var(--fg-grey-700)'", description: "所有 icon 颜色（@forge-ui-official/core/icons 需用 color prop）。" },
+  { attr: "iconColor", type: "string", defaultValue: "'var(--fg-grey-700)'", description: "所有 icon 颜色（@aideui/core/icons 需用 color prop）。" },
   { attr: "onAction / onKebab", type: "(key) => void", defaultValue: "—", description: "点击回调。" },
 ];
 
@@ -449,7 +449,7 @@ export default function TableCasePage() {
               列头与列内容同向。数字列若必须左对齐，同时写 <code>align: &quot;left&quot;</code> 与非空 <code>alignOverrideReason</code>，单元格再显式传 <code>align=&quot;left&quot;</code>。只改样式、不写原因，会在控制台警告，并标上 <code>data-forge-align-violation</code>。把 <code>CellNumber</code> 放进未声明 <code>valueKind: &quot;number&quot;</code> 的列，列头仍靠左，运行时同样会警告。
             </p>
             <p>
-              本批只交付 core 对齐 API、<code>/cases/table</code> 和本页说明。存量模板页与 forge-starter <code>/ref</code> 留到下一批，不在本页扫改。图表轴、KPI 大数字、表单控件内的数字不套用这条规则。
+              本批只交付 core 对齐 API、<code>/cases/table</code> 和本页说明。存量模板页与 AideUI Starter <code>/ref</code> 留到下一批，不在本页扫改。图表轴、KPI 大数字、表单控件内的数字不套用这条规则。
             </p>
           </div>
         </SubSection>

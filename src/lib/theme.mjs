@@ -8,7 +8,7 @@ const toOklch = converter("oklch");
 export const SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
 export const COLOR_PRESETS = [
-  { id: "forge", label: "Forge 蓝", value: "#3553FF" },
+  { id: "forge", label: "AideUI 蓝", value: "#3553FF" },
   { id: "violet", label: "紫", value: "#7239EA" },
   { id: "teal", label: "青", value: "#0E9F9A" },
   { id: "green", label: "绿", value: "#16A34A" },
@@ -131,10 +131,10 @@ export function themeCss(theme, reference) {
     ...(radiusChanged ? Object.entries(radius).filter(([key]) => key !== "card").map(([key, px]) => `  --radius-${key}: ${px}px;`) : []),
     ...(font.sans ? [`  --font-inter: ${font.sans};`, `  --font-plus-jakarta-sans: ${font.display};`] : []),
   ];
-  if (!declarations.length) return `/* Forge 主题：${summary}。和默认主题相同，不需要额外 CSS。 */\n`;
+  if (!declarations.length) return `/* AideUI 主题：${summary}。和默认主题相同，不需要额外 CSS。 */\n`;
   return [
-    `/* Forge 主题：${summary}`,
-    `   放在 @import "@forge-ui-official/core/styles.css" 之后。:root:root 用来压过 core 的 :root。 */`,
+    `/* AideUI 主题：${summary}`,
+    `   放在 @import "@aideui/core/styles.css" 之后。:root:root 用来压过 core 的 :root。 */`,
     ":root:root {",
     ...declarations,
     "}",

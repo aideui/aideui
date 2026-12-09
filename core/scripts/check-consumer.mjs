@@ -15,7 +15,7 @@ const root = path.resolve(scriptDir, "..");
 const fixtureRoot = path.join(root, "fixtures/next-consumer");
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "forge-core-consumer-"));
 const tarballDir = path.join(tempRoot, "tarball");
-const keepTemp = process.env.FORGE_KEEP_CONSUMER_TMP === "1";
+const keepTemp = process.env.AIDEUI_KEEP_CONSUMER_TMP === "1";
 
 function verifyScenario({ scenario, tarballPath }) {
   const consumerRoot = path.join(tempRoot, scenario.name);
@@ -32,7 +32,7 @@ function verifyScenario({ scenario, tarballPath }) {
   }
   fs.writeFileSync(packageJsonPath, `${JSON.stringify(consumerPackage, null, 2)}\n`);
 
-  const registry = process.env.FORGE_CONSUMER_REGISTRY ?? "https://registry.npmjs.org";
+  const registry = process.env.AIDEUI_CONSUMER_REGISTRY ?? "https://registry.npmjs.org";
   const env = {
     ...process.env,
     CI: "1",
@@ -48,7 +48,7 @@ function verifyScenario({ scenario, tarballPath }) {
 
   const installedPackageJson = path.join(
     consumerRoot,
-    "node_modules/@forge-ui-official/core/package.json",
+    "node_modules/@aideui/core/package.json",
   );
   const installedRealPath = fs.realpathSync(installedPackageJson);
   if (installedRealPath.startsWith(root + path.sep)) {
@@ -76,14 +76,14 @@ function verifyScenario({ scenario, tarballPath }) {
   }
   const html = fs.readFileSync(htmlPath, "utf8");
   for (const marker of [
-    "Forge Core tarball consumer",
-    'aria-label="Forge Agent"',
+    "AideUI Core tarball consumer",
+    'aria-label="AideUI Agent"',
     'data-forge-app-layout="true"',
     "工作区",
     "智能体",
     "平台",
     'data-forge-data-table="true"',
-    'aria-label="Forge Solar icon"',
+    'aria-label="AideUI Solar icon"',
     "bg-fg-violet",
     'class="forge-grid"',
     'class="forge-grid-item"',
@@ -122,7 +122,7 @@ function verifyScenario({ scenario, tarballPath }) {
     .map((file) => fs.readFileSync(file, "utf8"))
     .join("\n");
   if (!css.includes("--fg-violet-500:")) {
-    throw new Error("consumer CSS is missing Forge token styles");
+    throw new Error("consumer CSS is missing AideUI token styles");
   }
   if (!/\.bg-fg-violet(?=[,{])/.test(css)) {
     throw new Error("consumer CSS is missing classes discovered from the package dist source");
@@ -155,13 +155,13 @@ try {
     cssFileCount: verifyScenario({ scenario, tarballPath }),
   }));
 
-  console.log(`Forge tarball consumer check passed: ${pack.filename}`);
+  console.log(`AideUI tarball consumer check passed: ${pack.filename}`);
   for (const { scenario, cssFileCount } of results) {
     console.log(
       `- ${scenario.name}: Next ${scenario.next}, ${cssFileCount} CSS file${cssFileCount === 1 ? "" : "s"} verified`,
     );
   }
 } finally {
-  if (keepTemp) console.log(`Forge consumer fixture kept at ${tempRoot}`);
+  if (keepTemp) console.log(`AideUI consumer fixture kept at ${tempRoot}`);
   else fs.rmSync(tempRoot, { recursive: true, force: true });
 }

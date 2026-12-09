@@ -41,7 +41,7 @@ export default function AgentAllPage() {
     <div className="flex flex-col gap-10">
       <PageHeading
         title="全部组件"
-        hint="Forge Agent 的全部组件在一页：示例按分类排开，最后是完整参数表。单个组件的说明见左侧导航。"
+        hint="AideUI Agent 的全部组件在一页：示例按分类排开，最后是完整参数表。单个组件的说明见左侧导航。"
       />
 
 

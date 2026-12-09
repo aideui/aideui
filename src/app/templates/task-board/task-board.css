@@ -24,7 +24,7 @@
   }
 }
 
-/* Product workspaces retain the shared Forge shell and compact its density. */
+/* Product workspaces retain the shared AideUI shell and compact its density. */
 .agent-product [data-forge-app-content] { padding:0; }
 .agent-product [data-forge-app-content]>div { border-radius:0; outline:none; background:var(--background); }
 .tasks-product [data-forge-app-content]>div>.overflow-auto { min-height:0; }
@@ -405,7 +405,7 @@ body:has(.task-board-shell) .forge-toast-timer { display:none; }
 .task-board-shell [data-forge-app-content] > div { min-height:0; overflow:hidden; }
 
 
-/* Use unmodified Forge MenuItem navigation and the Kit primary action. */
+/* Use unmodified AideUI MenuItem navigation and the Kit primary action. */
 
 
 /* A compact entry expands into one editor containing its tools and actions. */
@@ -654,7 +654,7 @@ body:has(.workspace-product) dialog button[aria-label] .solar-close-circle-linea
 .workspace-product [data-collapsed=true] .workspace-nav-bottom>.forge-menu-item:not(:first-child) { display:none; }
 .workspace-product [data-collapsed=true] .workspace-nav-caption { padding:0; justify-content:center; }
 
-/* Collections inherit the Forge content surface padding and scroll owner. */
+/* Collections inherit the AideUI content surface padding and scroll owner. */
 .workspace-product:has(.workspace-module) [data-forge-app-content]>div>.overflow-auto { overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:var(--fg-grey-300) transparent; }
 .workspace-product .workspace-module { height:auto; padding:0; gap:24px; }
 .workspace-module-scroll { overflow:visible; flex:none; padding:0; }

@@ -61,7 +61,7 @@ test("disabled tag fields expose no active removal operation", async () => {
   const env = await setup(); let calls = 0;
   try {
     for (const disabled of [true,false]) {
-      await env.render(<TextField disabled={disabled} state={disabled ? undefined : "disabled"} tags={[{label:"Forge",value:"forge"}]} onRemoveTag={() => calls++} />);
+      await env.render(<TextField disabled={disabled} state={disabled ? undefined : "disabled"} tags={[{label:"AideUI",value:"forge"}]} onRemoveTag={() => calls++} />);
       assert.equal(document.querySelectorAll("button:not(:disabled)").length,0); assert.equal(calls,0);
     }
   } finally { await env.close(); }
@@ -108,6 +108,6 @@ test("member themes and application/profile menu English labels propagate",()=>{
   for(const accent of ["blue","purple","black"] as const) assert.match(renderToString(<AddMember members={[]} accent={accent} />),/--forge-member-panel:/);
   const profile=renderToString(<ProfileDropdown locale="en" />);
   assert.match(profile,/Edit profile/); assert.doesNotMatch(profile,/编辑资料|个人菜单/);
-  const app=renderToString(<AppSwitcherDropdown locale="en" appName="Forge" />);
+  const app=renderToString(<AppSwitcherDropdown locale="en" appName="AideUI" />);
   assert.match(app,/Switch application/); assert.match(app,/Current application/); assert.doesNotMatch(app,/应用切换/);
 });

@@ -1,37 +1,37 @@
-# Forge UI Kit
+# AideUI Kit
 
-Package: @forge-ui-official/core@0.13.0
-Source: this repository; forge-skill + generated core exports + real page routes
+Package: @aideui/core@0.13.0
+Source: this repository; aideui-skill + generated core exports + real page routes
 Source fingerprint: 6f3c843f8b1dd6888935e188f433ac8144794d519e17185ecac41b7f8cb58e66
 
 中文入口：采用正文与英文入口完全同源，保留 API 原名。
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://www.forgeui.org/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @forge-ui-official/core/icons. Missing capabilities: FORGE-GAP, ask before adding public primitives. In forge-starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In forge-starter use its host skills for routes, permission and data integration.
 
 ## 使用指南与 MCP
 
-https://www.forgeui.org/guides · https://www.forgeui.org/docs/mcp · https://www.forgeui.org/api/mcp (read-only Streamable HTTP)
+https://aideui.com/guides · https://aideui.com/docs/mcp · https://aideui.com/api/mcp (read-only Streamable HTTP)
 
 ---
 
 Source: content/guides/ai.md
 
-# 让 AI 用 Forge
+# 让 AI 用 AideUI
 
 ## 需要什么
 
-先安装唯一规范 forge-skill；MCP 提供可选的检索数据，不能覆盖规范正文。让 AI 先选择 Screen，再选 Blocks，最后查组件 API。
+先安装唯一规范 aideui-skill；MCP 提供可选的检索数据，不能覆盖规范正文。让 AI 先选择 Screen，再选 Blocks，最后查组件 API。
 
 ## 选择配方
 
-forge-skill、MCP、llms.txt 与统一审计清单。Blocks 是复制到项目的源码，不是 core 导出；先通过 MCP get_block 查询安装命令与完整 props。Screens 见 [模板](/templates)，组件见 [案例](/cases)。
+aideui-skill、MCP、llms.txt 与统一审计清单。Blocks 是复制到项目的源码，不是 core 导出；先通过 MCP get_block 查询安装命令与完整 props。Screens 见 [模板](/templates)，组件见 [案例](/cases)。
 
 ## 示例代码
 
 ```tsx
-import { Panel } from "@forge-ui-official/core";
+import { Panel } from "@aideui/core";
 
 export function ReviewScope() {
   return <Panel><p>按 Screen → Blocks → Components 实施，并提交真实验证证据。</p></Panel>;
@@ -40,17 +40,17 @@ export function ReviewScope() {
 
 ## 常见错误与验收
 
-安装：npx skills add https://github.com/forge-ui/forge --skill forge-skill。接入见 /docs/mcp，文本入口为 /llms.txt。示例提问：先检索运营看板 Screen 和趋势 Block，读取状态与布局规范，再给出配方。缺能力标记 FORGE-GAP 并询问；技术检查不能代替浏览器验收。
+安装：npx skills add https://github.com/aideui/aideui --skill aideui-skill。接入见 /docs/mcp，文本入口为 /llms.txt。示例提问：先检索运营看板 Screen 和趋势 Block，读取状态与布局规范，再给出配方。缺能力标记 AIDEUI-GAP 并询问；技术检查不能代替浏览器验收。
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 
 ---
 
 Source: content/guides/dashboard.md
 
-# 用 Forge 搭运营看板
+# 用 AideUI 搭运营看板
 
 ## 需要什么
 
@@ -76,7 +76,7 @@ export function Overview() {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 
 ---
 
@@ -95,7 +95,7 @@ Panel、Modal、Drawer；activity-feed。Blocks 是复制到项目的源码，�
 ## 示例代码
 
 ```tsx
-import { Panel } from "@forge-ui-official/core";
+import { Panel } from "@aideui/core";
 
 export function Details() {
   return <Panel><h2>订单详情</h2><p>订单编号：SO-128</p></Panel>;
@@ -109,7 +109,7 @@ export function Details() {
 ```tsx
 "use client";
 
-import { Modal } from "@forge-ui-official/core";
+import { Modal } from "@aideui/core";
 
 export function DetailDialog({ open, onOpenChange }: {
   open: boolean;
@@ -125,7 +125,7 @@ export function DetailDialog({ open, onOpenChange }: {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-patterns.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-patterns.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 
 ---
 
@@ -144,7 +144,7 @@ StatusBadge soft、ToastProvider/useToast；现有空态与加载组件。Blocks
 ## 示例代码
 
 ```tsx
-import { StatusBadge } from "@forge-ui-official/core";
+import { StatusBadge } from "@aideui/core";
 
 export function PendingStatus() {
   return <StatusBadge variant="soft" color="yellow" label="待处理" />;
@@ -157,7 +157,7 @@ export function PendingStatus() {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 
 ---
 
@@ -176,7 +176,7 @@ Panel、Button；参考真实表单案例。Blocks 是复制到项目的源码�
 ## 示例代码
 
 ```tsx
-import { Button, Panel } from "@forge-ui-official/core";
+import { Button, Panel } from "@aideui/core";
 
 export function BasicForm() {
   return <Panel><form><label>名称<input name="name" required /></label><Button type="submit">保存</Button></form></Panel>;
@@ -189,7 +189,7 @@ export function BasicForm() {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 
 ---
 
@@ -208,7 +208,7 @@ recent-records；DataTable、StatusBadge。Blocks 是复制到项目的源码，
 ## 示例代码
 
 ```tsx
-import { StatusBadge } from "@forge-ui-official/core";
+import { StatusBadge } from "@aideui/core";
 
 export function OrderStatus() {
   return <StatusBadge variant="soft" color="green" label="已完成" />;
@@ -221,7 +221,7 @@ export function OrderStatus() {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-patterns.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-patterns.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 
 ---
 
@@ -240,7 +240,7 @@ Panel、Button；设置类 Screen 或案例。Blocks 是复制到项目的源码
 ## 示例代码
 
 ```tsx
-import { Button, Panel } from "@forge-ui-official/core";
+import { Button, Panel } from "@aideui/core";
 
 export function Settings() {
   return <Panel><h2>通知偏好</h2><label><input type="checkbox" name="email" />邮件通知</label><Button type="button">保存设置</Button></Panel>;
@@ -253,13 +253,13 @@ export function Settings() {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-patterns.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-patterns.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 
 ---
 
 Source: content/guides/starter-module.md
 
-# 在 Forge Starter 加业务模块
+# 在 AideUI Starter 加业务模块
 
 ## 需要什么
 
@@ -267,12 +267,12 @@ Source: content/guides/starter-module.md
 
 ## 选择配方
 
-模块 manifest、Forge Agent 宿主；列表、详情和编辑界面。Blocks 是复制到项目的源码，不是 core 导出；先通过 MCP get_block 查询安装命令与完整 props。Screens 见 [模板](/templates)，组件见 [案例](/cases)。
+模块 manifest、AideUI Agent 宿主；列表、详情和编辑界面。Blocks 是复制到项目的源码，不是 core 导出；先通过 MCP get_block 查询安装命令与完整 props。Screens 见 [模板](/templates)，组件见 [案例](/cases)。
 
 ## 示例代码
 
 ```tsx
-import { Panel } from "@forge-ui-official/core";
+import { Panel } from "@aideui/core";
 
 export function ModuleOverview() {
   return <Panel><h2>客户模块</h2><p>先完成模块声明、权限与数据接口，再接列表。</p></Panel>;
@@ -283,13 +283,13 @@ export function ModuleOverview() {
 
 先确认 Starter 版本具备模块 manifest 和 `module:new`。在不支持该契约的旧版本中停止并升级或询问，不猜测 manifest 字段，也不把新版本接入方式套进旧宿主。
 
-接入时逐项核对：模块标识唯一；页面路由与菜单一致；读写能力声明与 RBAC 守卫一致；Forge Agent 的知识与工具来自同一份模块声明；新模块对话能识别对象且写操作经确认。生成文件只是起点，还要验证实际接口、页面保存、权限拒绝和同一会话续办。
+接入时逐项核对：模块标识唯一；页面路由与菜单一致；读写能力声明与 RBAC 守卫一致；AideUI Agent 的知识与工具来自同一份模块声明；新模块对话能识别对象且写操作经确认。生成文件只是起点，还要验证实际接口、页面保存、权限拒绝和同一会话续办。
 
-在 Starter 中先用 corepack pnpm run 查看脚本，再按该仓 module:new 的帮助创建模块；参数以已安装版本为准，不猜命令。manifest 声明与菜单、路由、RBAC 一起核对；Forge Agent 自动知识由宿主注册链接入，不另造第二份知识库。不要仅交静态 CRUD 即声称模块完成。
+在 Starter 中先用 corepack pnpm run 查看脚本，再按该仓 module:new 的帮助创建模块；参数以已安装版本为准，不猜命令。manifest 声明与菜单、路由、RBAC 一起核对；AideUI Agent 自动知识由宿主注册链接入，不另造第二份知识库。不要仅交静态 CRUD 即声称模块完成。
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
 ## Public exports (760, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
@@ -1264,22 +1264,22 @@ export function ModuleOverview() {
 
 ---
 
-Source: skills/forge-skill/SKILL.md
+Source: skills/aideui-skill/SKILL.md
 
 ---
-name: forge-skill
-description: 使用 Forge / forge-ui 设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
+name: aideui-skill
+description: 使用 AideUI / forge-ui 设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
 ---
 
-# Forge 页面设计与实施
+# AideUI 页面设计与实施
 
 ## 唯一入口与阅读顺序
 
-可选检索入口：[MCP 接入](https://www.forgeui.org/docs/mcp)、[使用指南](https://www.forgeui.org/guides) 与 [llms.txt](https://www.forgeui.org/llms.txt)。MCP 地址为 `https://www.forgeui.org/api/mcp`；只读数据辅助选型，不替代本 skill 规范正文。
+可选检索入口：[MCP 接入](https://aideui.com/docs/mcp)、[使用指南](https://aideui.com/guides) 与 [llms.txt](https://aideui.com/llms.txt)。MCP 地址为 `https://aideui.com/api/mcp`；只读数据辅助选型，不替代本 skill 规范正文。
 
-唯一通用入口是本文件 `forge-skill/SKILL.md`，不同时拼读全局安装版与项目同步版。优先级：用户指定的版本/checkout > starter 已校验的 `docs/forge-skill/upstream/SKILL.md` > 全局安装的 forge-skill。项目内没有同步副本时才用全局版；版本不符应先同步并核对 manifest，不能静默混用。
+唯一通用入口是本文件 `aideui-skill/SKILL.md`，不同时拼读全局安装版与项目同步版。优先级：用户指定的版本/checkout > starter 已校验的 `docs/aideui-skill/upstream/SKILL.md` > 全局安装的 aideui-skill。项目内没有同步副本时才用全局版；版本不符应先同步并核对 manifest，不能静默混用。
 
-在 starter 内先读该仓 AGENTS.md 与本任务对应的 quick-start / new-module / new-page，然后读项目 `docs/forge-skill/upstream/SKILL.md`；依次读 Screens → 主对照 Screen 源码 → Blocks 配方及单项 Props → 所用 Components 契约 → audit-checklist。全局 skill 在 starter 中仅负责找到并转入这一入口；starter 的路由、RBAC、数据与工程规则仍以 starter 专用 skill 为准。
+在 starter 内先读该仓 AGENTS.md 与本任务对应的 quick-start / new-module / new-page，然后读项目 `docs/aideui-skill/upstream/SKILL.md`；依次读 Screens → 主对照 Screen 源码 → Blocks 配方及单项 Props → 所用 Components 契约 → audit-checklist。全局 skill 在 starter 中仅负责找到并转入这一入口；starter 的路由、RBAC、数据与工程规则仍以 starter 专用 skill 为准。
 
 ## 先读项目
 
@@ -1291,43 +1291,43 @@ description: 使用 Forge / forge-ui 设计与实现看板、后台、管理系�
 
 ## Screen → Blocks → Components
 
-1. **Screen**：先选同角色、同业务密度的真实模板，记录源码路径与版本。看板必须从 [10 个 Screen](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md) 起步，不从四张指标卡自由拼页。
-2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md) 列出 70 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
-3. **Components**：使用安装版本真实导出与 Props；查看 [生成 API](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/components/button.md) 和 [组件选型](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-recommended-standard.md)。不要猜测组件、图标、密度或交互参数。
+1. **Screen**：先选同角色、同业务密度的真实模板，记录源码路径与版本。看板必须从 [10 个 Screen](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 起步，不从四张指标卡自由拼页。
+2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 列出 70 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
+3. **Components**：使用安装版本真实导出与 Props；查看 [生成 API](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/components/button.md) 和 [组件选型](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-recommended-standard.md)。不要猜测组件、图标、密度或交互参数。
 
-缺失能力记录 **FORGE-GAP**：业务用途、已查组件与版本、缺口、影响、候选方案。标记并询问用户，不自行手搓公共原语或改 core。
+缺失能力记录 **AIDEUI-GAP**：业务用途、已查组件与版本、缺口、影响、候选方案。标记并询问用户，不自行手搓公共原语或改 core。
 
 ## 模板和源码
 
-- 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md) 的实际路径为准。
-- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
-- 认证页使用 forge-starter 的实际路由，见 [认证模板](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
-- 运行 `node skills/forge-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
-- 脚本优先本地 `FORGE_REPO_DIR` 或当前 checkout，再只读回退 forge-ui/forge 的 main。离线缺源应报错，不能编造模板。
+- 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 的实际路径为准。
+- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
+- 认证页使用 forge-starter 的实际路由，见 [认证模板](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
+- 运行 `node skills/aideui-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
+- 脚本优先本地 `AIDEUI_REPO_DIR` 或当前 checkout，再只读回退 aideui/aideui 的 main。离线缺源应报错，不能编造模板。
 
 ## 采用规则
 
-- [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md) 定布局与看板几何，对应结构线稿见 [线稿图集](https://www.forgeui.org/docs/design-atlas)；[Grid](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/layout-grid.md) 定 API 和固定/比例列边界；[多维图方法](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-design-dimensional.md) 可随包使用，不依赖本机其他 skill。
-- 组件来自 `@forge-ui-official/core`，图标来自 `@forge-ui-official/core/icons`。AppLayout 标识使用 `appName`；不要使用已弃用 teamName 或不存在的 FormField。
-- 默认 accent/focus 为 blue，purple/black 仅为可选主题。7 个色族加 grey/white；token `fg-violet` 对应组件颜色 `"purple"`，见 [Tokens](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/tokens.md)。
-- 状态默认 soft StatusBadge，分类/角色普通文字；一张表通常最多一个状态胶囊列，见 [状态表达](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md)。
-- 核对 [内容契约](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-content-contracts.md)、[弹层焦点](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/overlay-focus.md)、[动效](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/motion.md)。技术检查不等于浏览器和面向使用者的 验收。
+- [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md) 定布局与看板几何，对应结构线稿见 [线稿图集](https://aideui.com/docs/design-atlas)；[Grid](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/layout-grid.md) 定 API 和固定/比例列边界；[多维图方法](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-design-dimensional.md) 可随包使用，不依赖本机其他 skill。
+- 组件来自 `@aideui/core`，图标来自 `@aideui/core/icons`。AppLayout 标识使用 `appName`；不要使用已弃用 teamName 或不存在的 FormField。
+- 默认 accent/focus 为 blue，purple/black 仅为可选主题。7 个色族加 grey/white；token `fg-violet` 对应组件颜色 `"purple"`，见 [Tokens](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/tokens.md)。
+- 状态默认 soft StatusBadge，分类/角色普通文字；一张表通常最多一个状态胶囊列，见 [状态表达](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md)。
+- 核对 [内容契约](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-content-contracts.md)、[弹层焦点](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/overlay-focus.md)、[动效](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/motion.md)。技术检查不等于浏览器和面向使用者的 验收。
 
 ## 交付前
 
-先跑页面检查：MCP 的 `check_code`，或在项目根目录运行 `curl -fsSL https://www.forgeui.org/forge-check.mjs -o forge-check.mjs && node forge-check.mjs src`；错误全部修完，警告逐条确认。再按 [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md) 逐条记录通过、违规、不适用或未验证及证据。跑项目已有 typecheck、lint、测试和文档自检；需要数据库、浏览器、读屏器或实机而未执行的检查明确列出原因。不得把构建通过当视觉/真实操作验收。
+先跑页面检查：MCP 的 `check_code`，或在项目根目录运行 `curl -fsSL https://aideui.com/aideui-check.mjs -o aideui-check.mjs && node aideui-check.mjs src`；错误全部修完，警告逐条确认。再按 [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md) 逐条记录通过、违规、不适用或未验证及证据。跑项目已有 typecheck、lint、测试和文档自检；需要数据库、浏览器、读屏器或实机而未执行的检查明确列出原因。不得把构建通过当视觉/真实操作验收。
 
-接入专项：[Forge Agent 宿主契约](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/ask-ai-host-contract.md)、[交互接入边界](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/interaction-adoption.md)。
+接入专项：[AideUI Agent 宿主契约](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/ask-ai-host-contract.md)、[交互接入边界](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/interaction-adoption.md)。
 
 ---
 
-Source: skills/forge-skill/references/admin-module-playbook.md
+Source: skills/aideui-skill/references/admin-module-playbook.md
 
 > 适用边界：以 SKILL.md 的用户授权范围为先。单页/局部任务只用相关契约；仅设计时不实施，已授权实施时再接对应模块与验证。状态默认 soft StatusBadge。
 
 # Admin Module Playbook
 
-Use this before building back-office systems or modules. The goal is to make the agent think like an admin product designer first, then compose Forge UI components second.
+Use this before building back-office systems or modules. The goal is to make the agent think like an admin product designer first, then compose AideUI components second.
 
 Good admin screens are not reports with many cards. They are work surfaces for managing objects, reviewing state, taking action, and recovering from mistakes.
 
@@ -1335,7 +1335,7 @@ A professional admin product is not one CRUD page. It is a connected system: nav
 
 ## Research Baseline
 
-This playbook combines Forge templates with common patterns from mature admin ecosystems:
+This playbook combines AideUI templates with common patterns from mature admin ecosystems:
 
 - React Admin models a back-office product around `Resource` definitions with list, create, edit, and show surfaces.
 - Refine models resources with list/create/edit/show routes and standard table/form/show/delete actions.
@@ -1347,7 +1347,7 @@ This playbook combines Forge templates with common patterns from mature admin ec
 
 Before writing code, classify the task. A product can combine multiple types.
 
-| Intent | Signals in the request | Primary model | Usual Forge surfaces |
+| Intent | Signals in the request | Primary model | Usual AideUI surfaces |
 |---|---|---|---|
 | Resource management | orders, customers, projects, tasks, files, templates, users, invoices, rules | object lifecycle | list, detail, create/edit, delete/confirm, filters, batch actions |
 | Analytics / monitoring | metrics, trends, dashboard, report, status, anomalies | insight and drill-down | KPI cards, charts, detail table, date filters, export |
@@ -1387,7 +1387,7 @@ Core modules: <Module A>, <Module B>, <Module C>.
 Workbench: shows KPIs, exceptions, assigned work, recent activity, and shortcuts into resource lists.
 Operational loops: <queue -> detail -> action -> feedback>, <create/import -> validate -> review -> publish>.
 Governance: roles, permissions, audit, settings, import/export, notification/job center.
-Closest Forge references: project-template overview/projects/tasks/members/files/invoices, ecommerce products/orders/customers.
+Closest AideUI references: project-template overview/projects/tasks/members/files/invoices, ecommerce products/orders/customers.
 ```
 
 For system requests, build at least:
@@ -1462,7 +1462,7 @@ State model: <states> with <important transitions>.
 List behavior: <search/filter/sort/page/url/bulk>.
 Mutation surfaces: <modal/drawer/full route/inline>.
 Feedback states: <loading/empty/no results/error/permission/success>.
-Closest Forge references: <template/case names>.
+Closest AideUI references: <template/case names>.
 ```
 
 Keep the brief short. Its job is to stop the agent from writing a report-like dashboard when the product needs an operational module.
@@ -1483,7 +1483,7 @@ Choose the surface by product need, not by habit.
 
 In Next.js App Router, if a modal/drawer should be shareable, consider route-backed UI using parallel/intercepting routes. If it is a transient quick action, local state is fine.
 
-Examples from Forge templates:
+Examples from AideUI templates:
 
 - Ecommerce products: product list, product detail, new product, edit product, delete confirmation, product orders tab, reviews tab.
 - Ecommerce orders: order list, order detail, invoice page, new order, delete confirmation, status badges, date/filter toolbar.
@@ -1584,12 +1584,12 @@ A management list usually needs:
 - Pinned columns for wide operational tables when identity/actions must remain visible.
 - Density mode when the same table serves both review and bulk operation workflows.
 
-Forge mapping:
+AideUI mapping:
 
 - Toolbar: `Toolbar`, `ToolbarSearchInput`, `ToolbarFilterButton`, `ToolbarDatepicker`, `ToolbarShowSelect`, `ToolbarActions`.
 - Data: `FullWidthTable` for full-page management lists; `DataTable` for embedded dashboard/detail tables; `StatusBadge`, `CellActions`, `CellKebabMenu`, `KebabMenu`, `Pagination`.
 - Confirmation: `ConfirmationDialog` with controlled `open` / `onOpenChange`; omit `open` only for inline content in an existing host shell. Do not double-wrap controlled mode.
-- Feedback: use inline form/list feedback for validation and recoverable errors. Forge exports `ToastProvider` and `useToast` (`toast`, `dismiss`, `update`). Place the hook below the provider or reuse the host notification system; durable failures still need inline feedback. `NotificationItem` remains suitable for notification centers and job lists.
+- Feedback: use inline form/list feedback for validation and recoverable errors. AideUI exports `ToastProvider` and `useToast` (`toast`, `dismiss`, `update`). Place the hook below the provider or reuse the host notification system; durable failures still need inline feedback. `NotificationItem` remains suitable for notification centers and job lists.
 
 From design systems: data table toolbars commonly host primary actions, search, filtering, table settings, and utilities; selected rows should reveal batch actions rather than forcing repetitive row-by-row work.
 
@@ -1644,9 +1644,9 @@ import {
   ToolbarFilterButton,
   type ColumnDef,
   type KebabMenuItem,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AddCircleLinear, EyeLinear, PenLinear, TrashBinTrashLinear, MagniferLinear } from "@forge-ui-official/core/icons";
+import { AddCircleLinear, EyeLinear, PenLinear, TrashBinTrashLinear, MagniferLinear } from "@aideui/core/icons";
 
 type OrderStatus = "draft" | "pending" | "paid" | "void";
 type OrderRow = { id: string; number: string; customer: string; status: OrderStatus; updatedAt: string };
@@ -1758,7 +1758,7 @@ A detail page usually needs:
 - Danger actions with clear impact.
 - A clear path back to the filtered list, not only browser back.
 
-Forge mapping:
+AideUI mapping:
 
 - Header: `AppLayout pageHeaderVariant="detail"`, `Breadcrumbs`, `PageHeader`.
 - Fields: `DescriptionItem`, `ListGroup`, `ListItem`. `DescriptionItem` uses `content`, not `value`; `ListGroup` requires `title` and `items`.
@@ -1817,7 +1817,7 @@ A create/edit surface usually needs:
 - Long forms may need draft save or autosave; edit routes may need concurrent-edit handling.
 - Conditional fields and repeatable field arrays should be driven by the object schema, not ad hoc visibility hacks.
 
-Forge mapping:
+AideUI mapping:
 
 - Forms: `TextField`, `TextArea`, `SelectOption`, `Datepicker`, `Checkbox`, `FileUpload`, `MediaUpload`, `Stepper`.
 - Actions: `Button`, `IconButton`.
@@ -1837,7 +1837,7 @@ Field error mapping skeleton:
 "use client";
 
 import { useActionState, useState } from "react";
-import { Button, TextField } from "@forge-ui-official/core";
+import { Button, TextField } from "@aideui/core";
 import { createOrder, type OrderFormState } from "../actions";
 
 export function OrderForm() {
@@ -1915,7 +1915,7 @@ Dialog/drawer selection:
 
 - Confirmation dialog: delete, archive, revoke, reset, void invoice, discard changes.
 - Form modal: quick add/edit/assign/change status with a small field count.
-- Drawer: create/update while keeping list context, especially modern admin templates. Forge exports controlled `Drawer` with `open`, `onOpenChange`, `title`, `children`, optional `footer` and `side`; verify installed-version props. A route-backed panel remains a separate navigation choice; do not infer a `Sheet` export.
+- Drawer: create/update while keeping list context, especially modern admin templates. AideUI exports controlled `Drawer` with `open`, `onOpenChange`, `title`, `children`, optional `footer` and `side`; verify installed-version props. A route-backed panel remains a separate navigation choice; do not infer a `Sheet` export.
 - Full route: complex create/edit, deep validation, uploads, multi-step workflows.
 - Alert/banner: non-blocking warnings such as sync delay, read-only mode, partial failure.
 
@@ -1927,7 +1927,7 @@ Compatibility inline-mode skeleton (intentionally omits `open` inside one native
 "use client";
 
 import { useRef } from "react";
-import { ConfirmationDialog } from "@forge-ui-official/core";
+import { ConfirmationDialog } from "@aideui/core";
 
 export function DeleteOrderDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -1998,8 +1998,8 @@ State/action matrix example:
 Typed row action map example:
 
 ```tsx
-import type { KebabMenuItem } from "@forge-ui-official/core";
-import { EyeLinear, PenLinear, TrashBinTrashLinear } from "@forge-ui-official/core/icons";
+import type { KebabMenuItem } from "@aideui/core";
+import { EyeLinear, PenLinear, TrashBinTrashLinear } from "@aideui/core/icons";
 
 type InvoiceStatus = "draft" | "sent" | "paid" | "void";
 type Invoice = { id: string; status: InvoiceStatus };
@@ -2152,7 +2152,7 @@ export default async function OrdersPage({
 // app/orders/_components/orders-screen.tsx
 "use client";
 
-import { AppLayout } from "@forge-ui-official/core";
+import { AppLayout } from "@aideui/core";
 import { useState } from "react";
 import { OrdersTable } from "./orders-table";
 
@@ -2220,7 +2220,7 @@ export async function archiveOrder(
 
 import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { ConfirmationDialog } from "@forge-ui-official/core";
+import { ConfirmationDialog } from "@aideui/core";
 import { archiveOrder, type ArchiveState } from "../actions";
 
 export function ArchiveOrderDialog({ orderId }: { orderId: string }) {
@@ -2379,7 +2379,7 @@ Before coding, decide:
 - What filters and sorts help users find work?
 - What detail tabs reveal related data?
 - What empty/error/permission states are needed?
-- Which Forge template is closest: ecommerce products/orders/customers/categories/sellers, project projects/members/clients/files/invoices/tasks, dashboard analytics/crm/finance/project?
+- Which AideUI template is closest: ecommerce products/orders/customers/categories/sellers, project projects/members/clients/files/invoices/tasks, dashboard analytics/crm/finance/project?
 - What resource contract will be implemented: list/create/show/edit/delete, or a deliberate subset?
 - Which table state should live in URL?
 - Which mutations need modal, drawer, full page, or inline edit?
@@ -2398,11 +2398,11 @@ Then write the UI.
 
 ---
 
-Source: skills/forge-skill/references/ask-ai-host-contract.md
+Source: skills/aideui-skill/references/ask-ai-host-contract.md
 
-# Forge Agent 宿主接入契约
+# AideUI Agent 宿主接入契约
 
-适用当前 core 的 AskAi；API 以[生成参考](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/components/ask-ai.md)为准。以下是源码静态核对，不代替浏览器、辅助技术或业务后端验收。历史来源：[全屏布局记录](https://github.com/forge-ui/forge/blob/main/docs/archive/ask-ai-fullscreen-layout.md)、[面板变更记录](https://github.com/forge-ui/forge/blob/main/docs/archive/changes/2026-10-16-ask-ai-panel.md)。
+适用当前 core 的 AskAi；API 以[生成参考](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/components/ask-ai.md)为准。以下是源码静态核对，不代替浏览器、辅助技术或业务后端验收。历史来源：[全屏布局记录](https://github.com/aideui/aideui/blob/main/docs/archive/ask-ai-fullscreen-layout.md)、[面板变更记录](https://github.com/aideui/aideui/blob/main/docs/archive/changes/2026-10-16-ask-ai-panel.md)。
 
 ## 布局与滚动
 
@@ -2414,7 +2414,7 @@ Source: skills/forge-skill/references/ask-ai-host-contract.md
 ## 面板与宿主
 
 - panelMode 的非模态侧栏在至少1440px时启用，较窄环境回退模态抽屉；仅在 onDockedChange 为 true 时由宿主预留460px，关闭、全屏、窄屏或卸载后释放。来源：core/src/components/ui/ask-ai.tsx 的属性说明与媒体查询。
-- 非模态布局不要锁住整个页面；模态焦点、关闭及 Escape 策略按[浮层规则](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/overlay-focus.md)验收，不用一次静态截图证明。保持稳定宿主实例，避免响应式切换丢失草稿与消息。
+- 非模态布局不要锁住整个页面；模态焦点、关闭及 Escape 策略按[浮层规则](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/overlay-focus.md)验收，不用一次静态截图证明。保持稳定宿主实例，避免响应式切换丢失草稿与消息。
 - 关闭面板不等于取消任务。取消、重试、流式请求、鉴权、持久化和真实录音均由宿主接入；未提供回调时不伪造相应能力。
 - 异步结果绑定发起时的会话与请求身份，不能使用回调执行时恰好选中的会话。状态展示完成不等于真实任务完成。此为宿主约束，不是本轮实现后端或修复竞态的声明。
 
@@ -2424,16 +2424,16 @@ Source: skills/forge-skill/references/ask-ai-host-contract.md
 
 ---
 
-Source: skills/forge-skill/references/audit-checklist.md
+Source: skills/aideui-skill/references/audit-checklist.md
 
-# Forge 统一审计清单
+# AideUI 统一审计清单
 
 ## Screen 元素保真
 
 - SF1：记录主对照 Screen 的源码版本、1440/375 截图与业务替换字段。逐项核对主题主卡、迷你图、图标/首字母头像、地图/旗帜、周期切换、指标行、tooltip、页头操作插槽，不得无理由省略。
 - SF2：每项写通过/违规/不适用/未验证与证据。使用 plain 或自定义 children/items 必须逐项说明省略原因，例如没有历史序列、没有导出权限、地区不对应国家。不得为了截图伪造趋势、国家或可点击但无作用的操作。
 - SF3：机械门禁运行 `pnpm blocks:check` 与 `pnpm test:interactions`：registry 与源码一致、默认迷你图/主题/图标/地图/图例、周期切换真实数据、受控选择、tooltip、插槽兼容。结构检查不替代主 Screen 并排截图和真实 hover/click。
-- SF4：修改共享 Block 后按基线全量重放模板截图并像素比对；画廊允许变化，模板不允许。表格另核 `flex` 预算、minWidth、valueKind 与表头同向，见 [DataTable 选型](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-selection/data-table.md)。
+- SF4：修改共享 Block 后按基线全量重放模板截图并像素比对；画廊允许变化，模板不允许。表格另核 `flex` 预算、minWidth、valueKind 与表头同向，见 [DataTable 选型](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-selection/data-table.md)。
 
 编号底本：forge-starter/docs/audit-checklist.md；归属按 D.md 逐编号 G / G+S / S 审核。本清单只收通用规则及混合规则的通用部分，保留原编号，不重排。宿主路由、权限、存储、toast、数据库工程约定仍由宿主文档管理。
 
@@ -2455,7 +2455,7 @@ Source: skills/forge-skill/references/audit-checklist.md
 ## M
 
 - **M1**（通用部分；starter 适配留宿主）：导航只放真实模块入口；新增/编辑/详情不充当占位模块，逐一验证可达。
-- **M2**（通用）：图标从 @forge-ui-official/core/icons 导入，核对真实导出，沿用模板变体与尺寸，不凭名称猜合法性。
+- **M2**（通用）：图标从 @aideui/core/icons 导入，核对真实导出，沿用模板变体与尺寸，不凭名称猜合法性。
 - **M4**（通用）：禁止 href="#"、不存在路由和空处理器；真实点击需要解决对应任务。
 - **M5**（通用）：分组、命名和顺序符合业务动线；个人资料/安全设置按宿主信息架构归位。
 
@@ -2485,7 +2485,7 @@ Source: skills/forge-skill/references/audit-checklist.md
 - **L5**（通用）：看板从 Screen 起步，记录轨道、列宽、gap、页面组件高与密度；同视口/侧栏并排截图，不仅核对排列。
 - **L6**（通用）：密度符合业务与模板；只用真实存在的 density/size API，不虚构 prop。
 - **L7**（通用）：列宽按内容预算，身份可辨、数字对齐、尾操作 HUG，明确剩宽归属；宽表局部横滚，不强塞最后一列掩盖空白。
-- **L8**（通用）：按角色/模板判定卡壳；ecommerce-2 的 DataTable 在卡内是有效例子，不执行“表绝不能套卡”；公共标题 Panel 未提供时用 FORGE-GAP。
+- **L8**（通用）：按角色/模板判定卡壳；ecommerce-2 的 DataTable 在卡内是有效例子，不执行“表绝不能套卡”；公共标题 Panel 未提供时用 AIDEUI-GAP。
 - **L9**（通用）：比例列用 Grid/GridItem；固定280/336px业务侧栏允许静态 CSS Grid/Flex，不强改8:4。
 - **L10**（通用部分；starter 适配留宿主）：页脚、固定工具与滚动区域不覆盖内容；具体 gutter/scroll 实现由宿主负责。
 
@@ -2548,13 +2548,13 @@ Source: skills/forge-skill/references/audit-checklist.md
 - **T3**：模板圆角24px与 Token20px现状并存，不未经授权改全局 Token；有意偏差单独列出。
 - **T4**：内容组件核到子层，例如表格单元格、详情阅读组件、弹层关闭/焦点；仅 import 相同不算一致。
 - **T6**：Panel 变体与密度须由公开 API 设置，不恢复私有 density 覆盖；registry 每项可独立复制，blocks:check 通过；缺少截图必须标未验收。
-- **T5**：未核实的尺寸、触摸/读屏/软键盘、缺少后台的动作明确列未验证；公共缺口用 FORGE-GAP，等待用户决定。
+- **T5**：未核实的尺寸、触摸/读屏/软键盘、缺少后台的动作明确列未验证；公共缺口用 AIDEUI-GAP，等待用户决定。
 
-尺寸来源见 [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md)，专项见 [内容](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-content-contracts.md)、[焦点](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/overlay-focus.md)、[动效](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/motion.md)。
+尺寸来源见 [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md)，专项见 [内容](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-content-contracts.md)、[焦点](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/overlay-focus.md)、[动效](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/motion.md)。
 
 ---
 
-Source: skills/forge-skill/references/blocks.md
+Source: skills/aideui-skill/references/blocks.md
 
 # 页面组件（Blocks，复制到项目）
 
@@ -2570,7 +2570,7 @@ RegionDistribution 始终保留世界地图；地区传 name/salesLabel/value，
 
 CompositionCard 默认紫色起始配色与图例，segments 含 label/value，可覆盖颜色；plain 省略图例。DashboardHeader 保留 action/dateSelection/primaryAction 插槽，onExport 自动使用带下载图标的真实回调按钮；无授权或未接入操作时不显示假按钮，需在审计中注明原因。示例操作仅为接入边界，不声明导出已经实现。
 
-最小配方见各单项生成文档与 `/r/index.json` 的 meta.example；结构化入口优先，其他 Screen 已验收的 children/items 插槽保持原输出。[表格列宽与数字对齐](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-selection/data-table.md) 适用于 RecentRecords。
+最小配方见各单项生成文档与 `/r/index.json` 的 meta.example；结构化入口优先，其他 Screen 已验收的 children/items 插槽保持原输出。[表格列宽与数字对齐](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-selection/data-table.md) 适用于 RecentRecords。
 
 70 个页面组件分为 11 类，已实现为仓内源码与 registry-item；不是 core 包导出，也不意味着已发布或通过截图验收。画廊 `/blocks` 可按分类筛选；每个 `/blocks/<name>` 提供同源 iframe 预览、1280px 桌面 / 390px 移动视口切换、完整代码、安装、用法、Props 与相关模板。预览路由 `/blocks/<name>/preview` 使用站点内的 AppLayout 外壳，按 registry.json 的 shell.menu / shell.active / shell.title 选择业务菜单、高亮项与顶栏标题；shell 为 none 时不显示后台外壳（认证类页面）；shell 为 frame 时页面组件自带整页外壳（页面结构类布局），预览不再另套；shell.with 指定窄卡页面并排展示的相关页面组件，shell.below 指定在下方接着展示的相关页面组件。菜单定义集中在站点 _shell.tsx，不进入安装源码。预览路由禁止索引，不进入 sitemap 与站内搜索；缩略图进入视口附近后才挂载。
 
@@ -2688,11 +2688,11 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 
 宿主提供 currentCounts/previousCounts（各 30 项）、maximum（至少 1）及起止日期。dateSelection 可放真实 Datepicker，primaryAction 放导出等主操作；不要用 disabled 假按钮代替可用操作。
 
-- 画廊：`/blocks`（74 项共用完整预览数据）；详情：`/blocks/<name>`；公共 API 对照：`/cases/dashboard-kit`。来源为[完整 Screens](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md)。
-- 源码只依赖 React、`@forge-ui-official/core` 及其公开 icons 子路径；配色只使用 fg-* Token（白色/透明基础色除外），不依赖站点私有组件。
+- 画廊：`/blocks`（74 项共用完整预览数据）；详情：`/blocks/<name>`；公共 API 对照：`/cases/dashboard-kit`。来源为[完整 Screens](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md)。
+- 源码只依赖 React、`@aideui/core` 及其公开 icons 子路径；配色只使用 fg-* Token（白色/透明基础色除外），不依赖站点私有组件。
 - 生成：`corepack pnpm blocks:generate`；校验：`corepack pnpm blocks:check`。`public/r/index.json` 为目录，`public/r/<name>.json` 内嵌完整源码，安装目标为 `@components/blocks/<name>.tsx`（遵循用户 components.json 别名）。
 - 依赖 core `^0.6.0`。本次只修改版本，不发布 npm 或网站；公网安装须等待发布授权。可先在本仓使用 workspace core、本地访问 registry。
-- 本地示例：`npx shadcn@latest add http://localhost:3000/r/kpi-metrics.json`。宿主须已有 React 19、Tailwind 4、core 样式及 Token，复制后的文件由用户维护。沿用[安装说明](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/SKILL.md)配置，不附带后台、数据请求、鉴权或持久化。
+- 本地示例：`npx shadcn@latest add http://localhost:3000/r/kpi-metrics.json`。宿主须已有 React 19、Tailwind 4、core 样式及 Token，复制后的文件由用户维护。沿用[安装说明](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/SKILL.md)配置，不附带后台、数据请求、鉴权或持久化。
 - API 以各目录 TSX 类型为准。插槽不会额外套内容容器；接入时保留 Screen 的轨道、className、图域高与 compact 密度。图片、文案、业务回调由宿主提供，未绑定回调不代表业务已实现。
 
 ## 公共组件决策
@@ -2711,7 +2711,7 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 
 ---
 
-Source: skills/forge-skill/references/blocks/agent-catalog.md
+Source: skills/aideui-skill/references/blocks/agent-catalog.md
 
 # 应用智能体目录
 
@@ -2742,7 +2742,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/agent-orchestration.md
+Source: skills/aideui-skill/references/blocks/agent-orchestration.md
 
 # 多智能体编排
 
@@ -2771,7 +2771,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/agent-run.md
+Source: skills/aideui-skill/references/blocks/agent-run.md
 
 # 任务会话
 
@@ -2800,7 +2800,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/agent-usage.md
+Source: skills/aideui-skill/references/blocks/agent-usage.md
 
 # 用量与成本
 
@@ -2829,7 +2829,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/ai-assistant-home.md
+Source: skills/aideui-skill/references/blocks/ai-assistant-home.md
 
 # 智能体对话
 
@@ -2859,7 +2859,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/ai-workspace-overview.md
+Source: skills/aideui-skill/references/blocks/ai-workspace-overview.md
 
 # 智能体工作台
 
@@ -2892,7 +2892,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/autonomous-agents.md
+Source: skills/aideui-skill/references/blocks/autonomous-agents.md
 
 # 自主智能体
 
@@ -2923,7 +2923,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/calendar-month.md
+Source: skills/aideui-skill/references/blocks/calendar-month.md
 
 # 月历日程
 
@@ -2956,7 +2956,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/card-carousel.md
+Source: skills/aideui-skill/references/blocks/card-carousel.md
 
 # 卡片轮播
 
@@ -2980,7 +2980,7 @@ export default function Example() {
 
 | Prop | 必填 | Type |
 |---|---|---|
-| cards | 是 | `({ locale?: "zh" \| "en"; cardNumberLabel?: string; holderNameLabel?: string; cardNumber?: string; holderName?: string; expiry?: string; theme?: import("@forge-ui-official/core").FinancialTheme; variant?: import("@forge-ui-official/core").FinancialVariant; width?: import("@forge-ui-official/core").CardWidth; className?: string; } & { id: string; })[]` |
+| cards | 是 | `({ locale?: "zh" \| "en"; cardNumberLabel?: string; holderNameLabel?: string; cardNumber?: string; holderName?: string; expiry?: string; theme?: import("@aideui/core").FinancialTheme; variant?: import("@aideui/core").FinancialVariant; width?: import("@aideui/core").CardWidth; className?: string; } & { id: string; })[]` |
 | size | 否 | `"default" \| "compact" \| undefined` |
 | index | 否 | `number \| undefined` |
 | defaultIndex | 否 | `number \| undefined` |
@@ -2989,7 +2989,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/cards-management.md
+Source: skills/aideui-skill/references/blocks/cards-management.md
 
 # 企业卡管理
 
@@ -3020,7 +3020,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/categories-table.md
+Source: skills/aideui-skill/references/blocks/categories-table.md
 
 # 商品分类
 
@@ -3051,7 +3051,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/client-directory.md
+Source: skills/aideui-skill/references/blocks/client-directory.md
 
 # 客户名录
 
@@ -3082,7 +3082,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/composition-card.md
+Source: skills/aideui-skill/references/blocks/composition-card.md
 
 # 构成占比卡
 
@@ -3395,7 +3395,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/crm-summary.md
+Source: skills/aideui-skill/references/blocks/crm-summary.md
 
 # 客户经营摘要
 
@@ -3457,7 +3457,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/customer-profile.md
+Source: skills/aideui-skill/references/blocks/customer-profile.md
 
 # 客户详情
 
@@ -3488,7 +3488,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/customers-table.md
+Source: skills/aideui-skill/references/blocks/customers-table.md
 
 # 客户列表
 
@@ -3521,7 +3521,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/deals-table.md
+Source: skills/aideui-skill/references/blocks/deals-table.md
 
 # 商机列表
 
@@ -3554,7 +3554,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/dialog-form.md
+Source: skills/aideui-skill/references/blocks/dialog-form.md
 
 # 弹窗表单
 
@@ -3583,7 +3583,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/file-manager.md
+Source: skills/aideui-skill/references/blocks/file-manager.md
 
 # 文件管理
 
@@ -3615,7 +3615,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/finance-overview.md
+Source: skills/aideui-skill/references/blocks/finance-overview.md
 
 # 财务概览
 
@@ -3643,13 +3643,13 @@ export default function Example() {
 | description | 否 | `string \| undefined` |
 | periodLabel | 否 | `string \| undefined` |
 | accounts | 否 | `FinanceAccount[] \| undefined` |
-| trend | 否 | `{ data: import("@forge-ui-official/core").GroupedBarPoint[]; series: import("@forge-ui-official/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@forge-ui-official/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
+| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
 | goals | 否 | `(WalletGoalCardProps & { id: string; })[] \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
 
-Source: skills/forge-skill/references/blocks/finance-workspace.md
+Source: skills/aideui-skill/references/blocks/finance-workspace.md
 
 # 财务工作区
 
@@ -3742,7 +3742,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/goal-progress-list.md
+Source: skills/aideui-skill/references/blocks/goal-progress-list.md
 
 # 目标进度列表
 
@@ -4069,7 +4069,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/integrations-directory.md
+Source: skills/aideui-skill/references/blocks/integrations-directory.md
 
 # 集成目录
 
@@ -4099,7 +4099,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/invoice-document.md
+Source: skills/aideui-skill/references/blocks/invoice-document.md
 
 # 发票单据
 
@@ -4131,7 +4131,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/invoice-form.md
+Source: skills/aideui-skill/references/blocks/invoice-form.md
 
 # 单卡表单
 
@@ -4163,7 +4163,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/invoices-table.md
+Source: skills/aideui-skill/references/blocks/invoices-table.md
 
 # 发票列表
 
@@ -4195,7 +4195,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/kanban-board.md
+Source: skills/aideui-skill/references/blocks/kanban-board.md
 
 # 项目看板
 
@@ -4226,7 +4226,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/kpi-metrics.md
+Source: skills/aideui-skill/references/blocks/kpi-metrics.md
 
 # KPI 指标行
 
@@ -4250,7 +4250,7 @@ export default function Example() {
 
 | Prop | 必填 | Type |
 |---|---|---|
-| metrics | 否 | `({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import("@forge-ui-official/core").MotionPreference; trend?: string; trendDirection?: import("@forge-ui-official/core").TrendDirection; subtitle?: string; theme?: import("@forge-ui-official/core").CardTheme \| ("dark" \| "orange"); size?: import("@forge-ui-official/core").StatCardSize; icon?: ReactNode; badgeVariant?: import("@forge-ui-official/core").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import("@forge-ui-official/core").CardDensity; width?: import("@forge-ui-official/core").CardWidth; className?: string; } & { id: string; visualization?: "line" \| "bar"; data?: number[]; })[] \| undefined` |
+| metrics | 否 | `({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import("@aideui/core").MotionPreference; trend?: string; trendDirection?: import("@aideui/core").TrendDirection; subtitle?: string; theme?: import("@aideui/core").CardTheme \| ("dark" \| "orange"); size?: import("@aideui/core").StatCardSize; icon?: ReactNode; badgeVariant?: import("@aideui/core").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import("@aideui/core").CardDensity; width?: import("@aideui/core").CardWidth; className?: string; } & { id: string; visualization?: "line" \| "bar"; data?: number[]; })[] \| undefined` |
 | children | 否 | `ReactNode` |
 | className | 否 | `string \| undefined` |
 | variant | 否 | `"chart" \| "plain" \| undefined` |
@@ -4267,7 +4267,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/layout-icon-rail.md
+Source: skills/aideui-skill/references/blocks/layout-icon-rail.md
 
 # 图标栏布局
 
@@ -4296,7 +4296,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/layout-immersive.md
+Source: skills/aideui-skill/references/blocks/layout-immersive.md
 
 # 沉浸式布局
 
@@ -4325,7 +4325,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/layout-settings.md
+Source: skills/aideui-skill/references/blocks/layout-settings.md
 
 # 设置页布局
 
@@ -4354,7 +4354,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/layout-sidebar-profile.md
+Source: skills/aideui-skill/references/blocks/layout-sidebar-profile.md
 
 # 侧栏头像布局
 
@@ -4383,7 +4383,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/layout-topbar-profile.md
+Source: skills/aideui-skill/references/blocks/layout-topbar-profile.md
 
 # 顶栏头像布局
 
@@ -4412,7 +4412,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/lead-detail.md
+Source: skills/aideui-skill/references/blocks/lead-detail.md
 
 # 线索详情
 
@@ -4442,7 +4442,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/leads-table.md
+Source: skills/aideui-skill/references/blocks/leads-table.md
 
 # 销售线索
 
@@ -4475,7 +4475,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/login-form.md
+Source: skills/aideui-skill/references/blocks/login-form.md
 
 # 登录
 
@@ -4509,7 +4509,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/member-profile.md
+Source: skills/aideui-skill/references/blocks/member-profile.md
 
 # 成员详情
 
@@ -4538,7 +4538,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/message-channels.md
+Source: skills/aideui-skill/references/blocks/message-channels.md
 
 # 消息渠道
 
@@ -4569,7 +4569,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/onboarding-flow.md
+Source: skills/aideui-skill/references/blocks/onboarding-flow.md
 
 # 引导流程
 
@@ -4599,7 +4599,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/order-detail.md
+Source: skills/aideui-skill/references/blocks/order-detail.md
 
 # 订单详情
 
@@ -4630,7 +4630,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/order-form.md
+Source: skills/aideui-skill/references/blocks/order-form.md
 
 # 分步表单
 
@@ -4660,7 +4660,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/orders-table-section.md
+Source: skills/aideui-skill/references/blocks/orders-table-section.md
 
 # 订单列表
 
@@ -4694,7 +4694,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/overview-dashboard.md
+Source: skills/aideui-skill/references/blocks/overview-dashboard.md
 
 # 经营概览
 
@@ -4722,14 +4722,14 @@ export default function Example() {
 | description | 否 | `string \| undefined` |
 | periodLabel | 否 | `string \| undefined` |
 | metrics | 否 | `OverviewMetric[] \| undefined` |
-| trend | 否 | `{ data: import("@forge-ui-official/core").GroupedBarPoint[]; series: import("@forge-ui-official/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@forge-ui-official/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
+| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
 | composition | 否 | `DonutChartProps \| undefined` |
 | onExport | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
 
-Source: skills/forge-skill/references/blocks/password-recovery.md
+Source: skills/aideui-skill/references/blocks/password-recovery.md
 
 # 找回密码
 
@@ -4762,7 +4762,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/product-detail.md
+Source: skills/aideui-skill/references/blocks/product-detail.md
 
 # 商品详情
 
@@ -4792,7 +4792,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/product-form.md
+Source: skills/aideui-skill/references/blocks/product-form.md
 
 # 分组表单
 
@@ -4822,7 +4822,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/products-table.md
+Source: skills/aideui-skill/references/blocks/products-table.md
 
 # 商品列表
 
@@ -4856,7 +4856,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/project-overview.md
+Source: skills/aideui-skill/references/blocks/project-overview.md
 
 # 项目概览
 
@@ -4892,7 +4892,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/project-portfolio.md
+Source: skills/aideui-skill/references/blocks/project-portfolio.md
 
 # 项目总览
 
@@ -4922,7 +4922,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/prompt-evals.md
+Source: skills/aideui-skill/references/blocks/prompt-evals.md
 
 # 提示词评测
 
@@ -4952,7 +4952,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/provider-settings-form.md
+Source: skills/aideui-skill/references/blocks/provider-settings-form.md
 
 # 服务配置表单
 
@@ -4981,7 +4981,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/ranking-list.md
+Source: skills/aideui-skill/references/blocks/ranking-list.md
 
 # 排行列表卡
 
@@ -5007,23 +5007,23 @@ export default function Example() {
 |---|---|---|
 | title | 是 | `string` |
 | className | 否 | `string \| undefined` |
-| color | 否 | `import("@forge-ui-official/core").AccentColor \| undefined` |
+| color | 否 | `import("@aideui/core").AccentColor \| undefined` |
 | subtitle | 否 | `string \| undefined` |
 | action | 否 | `ReactNode` |
 | badge | 否 | `ReactNode` |
-| tabs | 否 | `import("@forge-ui-official/core").ListGroupTab[] \| undefined` |
+| tabs | 否 | `import("@aideui/core").ListGroupTab[] \| undefined` |
 | activeTab | 否 | `string \| undefined` |
 | onTabChange | 否 | `((value: string) => void) \| undefined` |
 | closable | 否 | `boolean \| undefined` |
 | onClose | 否 | `(() => void) \| undefined` |
-| density | 否 | `import("@forge-ui-official/core").CardDensity \| undefined` |
+| density | 否 | `import("@aideui/core").CardDensity \| undefined` |
 | items | 否 | `ReactNode` |
 | entries | 否 | `{ id: string; title: string; subtitle?: string; value: string; icon?: ComponentProps<typeof ChartListItem>["icon"]; accent?: ComponentProps<typeof ChartListItem>["accent"]; avatar?: string; }[] \| undefined` |
 | variant | 否 | `"plain" \| "template" \| undefined` |
 
 ---
 
-Source: skills/forge-skill/references/blocks/recent-records.md
+Source: skills/aideui-skill/references/blocks/recent-records.md
 
 # 最近记录表卡
 
@@ -5338,7 +5338,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/region-distribution.md
+Source: skills/aideui-skill/references/blocks/region-distribution.md
 
 # 地区分布卡
 
@@ -5364,17 +5364,17 @@ export default function Example() {
 |---|---|---|
 | title | 否 | `string \| undefined` |
 | className | 否 | `string \| undefined` |
-| color | 否 | `import("@forge-ui-official/core").AccentColor \| undefined` |
+| color | 否 | `import("@aideui/core").AccentColor \| undefined` |
 | subtitle | 否 | `string \| undefined` |
-| variant | 否 | `import("@forge-ui-official/core").MapVariant \| undefined` |
-| highlights | 否 | `import("@forge-ui-official/core").MapContinent[] \| undefined` |
+| variant | 否 | `import("@aideui/core").MapVariant \| undefined` |
+| highlights | 否 | `import("@aideui/core").MapContinent[] \| undefined` |
 | onMenuClick | 否 | `(() => void) \| undefined` |
-| width | 否 | `import("@forge-ui-official/core").CardWidth \| undefined` |
-| regions | 否 | `(Omit<import("@forge-ui-official/core").MapRegion, "flag"> & { flag?: string; countryCode?: string; })[] \| undefined` |
+| width | 否 | `import("@aideui/core").CardWidth \| undefined` |
+| regions | 否 | `(Omit<import("@aideui/core").MapRegion, "flag"> & { flag?: string; countryCode?: string; })[] \| undefined` |
 
 ---
 
-Source: skills/forge-skill/references/blocks/register-form.md
+Source: skills/aideui-skill/references/blocks/register-form.md
 
 # 注册
 
@@ -5408,7 +5408,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/runtime-list.md
+Source: skills/aideui-skill/references/blocks/runtime-list.md
 
 # 运行时管理
 
@@ -5438,7 +5438,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/savings-goals-table.md
+Source: skills/aideui-skill/references/blocks/savings-goals-table.md
 
 # 储蓄目标表
 
@@ -5468,7 +5468,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/sellers-table.md
+Source: skills/aideui-skill/references/blocks/sellers-table.md
 
 # 商家列表
 
@@ -5501,7 +5501,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/settings-billing.md
+Source: skills/aideui-skill/references/blocks/settings-billing.md
 
 # 账单与套餐
 
@@ -5533,7 +5533,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/settings-members.md
+Source: skills/aideui-skill/references/blocks/settings-members.md
 
 # 成员与团队
 
@@ -5564,7 +5564,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/settings-notifications.md
+Source: skills/aideui-skill/references/blocks/settings-notifications.md
 
 # 通知设置
 
@@ -5594,7 +5594,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/settings-profile.md
+Source: skills/aideui-skill/references/blocks/settings-profile.md
 
 # 个人资料设置
 
@@ -5625,7 +5625,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/settings-roles.md
+Source: skills/aideui-skill/references/blocks/settings-roles.md
 
 # 角色与权限
 
@@ -5656,7 +5656,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/settings-security.md
+Source: skills/aideui-skill/references/blocks/settings-security.md
 
 # 安全设置
 
@@ -5686,7 +5686,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/task-detail.md
+Source: skills/aideui-skill/references/blocks/task-detail.md
 
 # 任务详情
 
@@ -5716,7 +5716,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/task-run-detail.md
+Source: skills/aideui-skill/references/blocks/task-run-detail.md
 
 # 任务执行详情
 
@@ -5745,7 +5745,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/transactions-table.md
+Source: skills/aideui-skill/references/blocks/transactions-table.md
 
 # 交易流水
 
@@ -5776,7 +5776,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/trend-chart.md
+Source: skills/aideui-skill/references/blocks/trend-chart.md
 
 # 趋势图表卡
 
@@ -6084,7 +6084,7 @@ export default function Example() {
 | asChild | 否 | `boolean \| undefined` |
 | gap | 否 | `"none" \| "sm" \| "md" \| undefined` |
 | children | 否 | `import("react").ReactNode` |
-| chart | 否 | `{ data: import("@forge-ui-official/core").GroupedBarPoint[]; series: import("@forge-ui-official/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@forge-ui-official/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
+| chart | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
 | periods | 否 | `TrendPeriod[] \| undefined` |
 | variant | 否 | `"plain" \| "template" \| undefined` |
 | activePeriod | 否 | `string \| undefined` |
@@ -6093,7 +6093,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blocks/wealth-overview.md
+Source: skills/aideui-skill/references/blocks/wealth-overview.md
 
 # 资产概览
 
@@ -6118,14 +6118,14 @@ export default function Example() {
 | Prop | 必填 | Type |
 |---|---|---|
 | metrics | 否 | `WealthMetric[] \| undefined` |
-| cards | 否 | `({ locale?: "zh" \| "en"; cardNumberLabel?: string; holderNameLabel?: string; cardNumber?: string; holderName?: string; expiry?: string; theme?: import("@forge-ui-official/core").FinancialTheme; variant?: import("@forge-ui-official/core").FinancialVariant; width?: import("@forge-ui-official/core").CardWidth; className?: string; } & { id: string; })[] \| undefined` |
+| cards | 否 | `({ locale?: "zh" \| "en"; cardNumberLabel?: string; holderNameLabel?: string; cardNumber?: string; holderName?: string; expiry?: string; theme?: import("@aideui/core").FinancialTheme; variant?: import("@aideui/core").FinancialVariant; width?: import("@aideui/core").CardWidth; className?: string; } & { id: string; })[] \| undefined` |
 | goals | 否 | `WealthGoal[] \| undefined` |
 | onAddCard | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
 
-Source: skills/forge-skill/references/blocks/workflow-builder.md
+Source: skills/aideui-skill/references/blocks/workflow-builder.md
 
 # 工作流编辑器
 
@@ -6155,7 +6155,7 @@ export default function Example() {
 
 ---
 
-Source: skills/forge-skill/references/blueprints/approval.md
+Source: skills/aideui-skill/references/blueprints/approval.md
 
 # Blueprint: Approval Workflow
 
@@ -6232,7 +6232,7 @@ pending -> escalated
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Queue: `FullWidthTable`, `Toolbar`, `StatusBadge`, `Pagination`
 - Detail/inspector: `DescriptionItem`, `TabBar`, `ListGroup`, `HistoryGrouped`
@@ -6248,7 +6248,7 @@ pending -> escalated
 
 ---
 
-Source: skills/forge-skill/references/blueprints/crm.md
+Source: skills/aideui-skill/references/blueprints/crm.md
 
 # Blueprint: CRM And Pipeline
 
@@ -6323,7 +6323,7 @@ scheduled -> cancelled
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Pipeline: card/kanban style with `TaskCard`/business cards, filters, and status columns
 - Lists: `FullWidthTable`, `Toolbar`, `StatusBadge`, `Pagination`
@@ -6338,7 +6338,7 @@ scheduled -> cancelled
 
 ---
 
-Source: skills/forge-skill/references/blueprints/data-ops.md
+Source: skills/aideui-skill/references/blueprints/data-ops.md
 
 # Blueprint: Data And Reporting Operations
 
@@ -6414,7 +6414,7 @@ published -> archived
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Workbench: `StatCard`, charts, job warning `ListGroup`
 - Dataset/report lists: `FullWidthTable`, `Toolbar`, `StatusBadge`
@@ -6430,7 +6430,7 @@ published -> archived
 
 ---
 
-Source: skills/forge-skill/references/blueprints/ecommerce.md
+Source: skills/aideui-skill/references/blueprints/ecommerce.md
 
 # Blueprint: Commerce Operations
 
@@ -6520,7 +6520,7 @@ out_of_stock -> active
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Shell: `AppLayout`
 - Workbench: `StatCard`, chart cards, exception `ListGroup`
@@ -6538,7 +6538,7 @@ out_of_stock -> active
 
 ---
 
-Source: skills/forge-skill/references/blueprints/files.md
+Source: skills/aideui-skill/references/blueprints/files.md
 
 # Blueprint: File Operations
 
@@ -6606,7 +6606,7 @@ failed -> uploading (retry)
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - File list: `FullWidthTable`, `Toolbar`, `FileTypeIcon`, `KebabMenu`
 - Grid: `FileCard`
@@ -6626,7 +6626,7 @@ failed -> uploading (retry)
 
 ---
 
-Source: skills/forge-skill/references/blueprints/finance.md
+Source: skills/aideui-skill/references/blueprints/finance.md
 
 # Blueprint: Finance Operations
 
@@ -6702,7 +6702,7 @@ succeeded -> refunded
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Lists: `FullWidthTable`, `Toolbar`, `StatusBadge`, `Pagination`
 - Invoice detail: `DescriptionItem`, line-item `DataTable`, `Button`, `HistoryGrouped`
@@ -6718,7 +6718,7 @@ succeeded -> refunded
 
 ---
 
-Source: skills/forge-skill/references/blueprints/governance.md
+Source: skills/aideui-skill/references/blueprints/governance.md
 
 # Blueprint: Governance And Settings
 
@@ -6796,7 +6796,7 @@ connected -> disconnected
 /settings/danger
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Settings groups: `ListGroup`, `TabBar`, `ButtonGroup`
 - Team: `UserCard`, `AvatarGroup`, `FullWidthTable`, `StatusBadge`
@@ -6812,7 +6812,7 @@ connected -> disconnected
 
 ---
 
-Source: skills/forge-skill/references/blueprints/project-ops.md
+Source: skills/aideui-skill/references/blueprints/project-ops.md
 
 # Blueprint: Project Operations
 
@@ -6899,7 +6899,7 @@ review -> changes_requested -> in_progress
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Closest templates: `/templates/project-template/{overview,projects,members,files,invoices,clients}`; task list `/templates/task-board`, detail `/templates/project-template/tasks/[id]`
 - Shell: `AppLayout`
@@ -6921,7 +6921,7 @@ review -> changes_requested -> in_progress
 
 ---
 
-Source: skills/forge-skill/references/blueprints/support.md
+Source: skills/aideui-skill/references/blueprints/support.md
 
 # Blueprint: Support And Ticketing
 
@@ -6990,7 +6990,7 @@ reopened -> assigned | pending
 /settings/audit
 ```
 
-## Forge Mapping
+## AideUI Mapping
 
 - Inbox: master-detail with `ListGroup` or `DataTable` plus detail panel
 - Conversation: `ContactItem`, `ChatBubble`, `ChatInputBar`
@@ -7010,17 +7010,17 @@ reopened -> assigned | pending
 
 ---
 
-Source: skills/forge-skill/references/cases-index.md
+Source: skills/aideui-skill/references/cases-index.md
 
 # 案例索引
 
-当前仓库案例由 src/app/cases/**/page.tsx 提供；运行 node skills/forge-skill/scripts/list.mjs cases 枚举真实页面，使用 get-case.mjs 获取对应源码。组件 API 以同版本生成目录为准，案例用于组合与交互对照。
+当前仓库案例由 src/app/cases/**/page.tsx 提供；运行 node skills/aideui-skill/scripts/list.mjs cases 枚举真实页面，使用 get-case.mjs 获取对应源码。组件 API 以同版本生成目录为准，案例用于组合与交互对照。
 
-不依赖兄弟仓 metadata/registry；没有本地源码时只读回退 forge-ui/forge。案例、模板和发布包可能不同步，必须记录版本与证据，不能只凭页面标题猜测能力。
+不依赖兄弟仓 metadata/registry；没有本地源码时只读回退 aideui/aideui。案例、模板和发布包可能不同步，必须记录版本与证据，不能只凭页面标题猜测能力。
 
 ---
 
-Source: skills/forge-skill/references/component-content-contracts.md
+Source: skills/aideui-skill/references/component-content-contracts.md
 
 # 组件内容与布局契约
 
@@ -7031,9 +7031,9 @@ Source: skills/forge-skill/references/component-content-contracts.md
 - DescriptionItem/ListItemLeadSlot 的参考预算：默认根字号16px时图片44px、circle icon lg48px（可覆盖）、slot gap8px、label-content gap4px、文字行高20px、尾操作 HUG 不收缩且 gap8px。来源为对应组件源码与已采纳契约，消费项目字体/覆盖需另测。
 - 高度 HUG 内容，不把176px/320px等样本当全站最小宽。信息不足时重排或局部滚动，不能靠 overflow-hidden 隐藏操作。
 - 表格身份列、数字对齐、剩余宽度归属明确；不要把剩余宽强塞最后一列掩盖空隙。图表区分标题、单位、图例和绘图区。
-- 复杂图形标外包络/keep-out、安全区域；数量/内容支持域未知记 FORGE-GAP。Calendar、分页等输入边界、路由与数据归一仍由宿主负责，不把异常现状当规范。
+- 复杂图形标外包络/keep-out、安全区域；数量/内容支持域未知记 AIDEUI-GAP。Calendar、分页等输入边界、路由与数据归一仍由宿主负责，不把异常现状当规范。
 
-本轮未做浏览器内容极限/字体/读屏器验证；按 [审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md) 分开记录源码与实测。
+本轮未做浏览器内容极限/字体/读屏器验证；按 [审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md) 分开记录源码与实测。
 
 ## Dialog / DataTable 解剖方法
 
@@ -7049,7 +7049,7 @@ Source: skills/forge-skill/references/component-content-contracts.md
 
 ---
 
-Source: skills/forge-skill/references/component-recommended-standard.md
+Source: skills/aideui-skill/references/component-recommended-standard.md
 
 # 组件组合默认推荐标准
 
@@ -7081,15 +7081,15 @@ Source: skills/forge-skill/references/component-recommended-standard.md
 
 支持域至少说明：受支持内容类型、主要尺寸/变体、宿主可用宽、溢出策略和责任方。数值上限未知不等于允许任意输入。非有限数值/负数等由参数契约或宿主校验处理，不能用异常渲染现状充当推荐行为。
 
-平台字体、触控目标及复杂图形阈值未核实的，说明影响和临时方案；公共能力缺口用 FORGE-GAP 请求决定。不能把关闭路径或主要操作位置留空。
+平台字体、触控目标及复杂图形阈值未核实的，说明影响和临时方案；公共能力缺口用 AIDEUI-GAP 请求决定。不能把关闭路径或主要操作位置留空。
 
 
-状态表达统一见[状态规则](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md)。现状图中的胶囊是实现记录，不自动成为采用标准。
+状态表达统一见[状态规则](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md)。现状图中的胶囊是实现记录，不自动成为采用标准。
 
 
 ## 复合组件必须核对到内容层
 
-采用DataTable、Modal或Drawer等复合组件时，核对容器、内容子组件及交互三层。仅确认import或外框不能证明组合符合Forge样式。
+采用DataTable、Modal或Drawer等复合组件时，核对容器、内容子组件及交互三层。仅确认import或外框不能证明组合符合AideUI样式。
 
 - 表格按内容选择配套CellText、CellTextSubtitle、CellNumber、CellMuted等；主键的详情按钮或链接放入相应文字单元格。自定义单元格允许保留，但须说明业务需要，并与安装版本case对照字体、字重、行高、数值对齐和溢出。
 - 详情先确定对象标识、状态、关键信息与下一步操作，再选择DescriptionItem、列表或明细表等阅读组件。弹层容器不自动提供信息层次，内容稀少时按任务选择紧凑弹窗或抽屉，不用固定空白撑高。
@@ -7113,11 +7113,11 @@ Source: skills/forge-skill/references/component-recommended-standard.md
 
 ---
 
-Source: skills/forge-skill/references/contracts/component-mapping.md
+Source: skills/aideui-skill/references/contracts/component-mapping.md
 
 > 适用边界：以 SKILL.md 的用户授权范围为先。单页/局部任务只用相关契约；仅设计时不实施，已授权实施时再接对应模块与验证。状态默认 soft StatusBadge。
 
-# Forge Component Mapping Contract
+# AideUI Component Mapping Contract
 
 Use this only after the System Brief, Module Contract, and Page Flow are clear.
 
@@ -7149,27 +7149,27 @@ forms:
 dialogs:
   destructive: "ConfirmationDialog with controlled open/onOpenChange; inline mode only inside an existing shell"
 icons:
-  package: "@forge-ui-official/core/icons"
+  package: "@aideui/core/icons"
   names: []
 missing_primitives:
   drawer: "Drawer (controlled open/onOpenChange); check installed version"
   toast: "ToastProvider + useToast; hook below provider"
 ```
 
-## Forge Rules
+## AideUI Rules
 
 - Use `AppLayout` for admin chrome.
 - Use `FullWidthTable` for full-page management lists; use `DataTable` for embedded tables.
-- Follow [status presentation](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md); use soft StatusBadge as the adopted default; categories and roles stay plain text.
+- Follow [status presentation](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md); use soft StatusBadge as the adopted default; categories and roles stay plain text.
 - Use `DescriptionItem`, `ListGroup`, `HistoryGrouped`, and `TabBar` for detail and inspector surfaces.
 - Use `TextField`, `TextArea`, `SelectOption`, `Datepicker`, `FileUpload`, `MediaUpload`, and `Stepper` for forms.
 - Use controlled `ConfirmationDialog` for standalone confirmation; omit `open` only for inline content in one existing shell.
 - Use `fg-*` color tokens only.
-- Use `@forge-ui-official/core/icons` icons with numeric `size`; currentColor may inherit from className, while an explicit color intentionally overrides it.
+- Use `@aideui/core/icons` icons with numeric `size`; currentColor may inherit from className, while an explicit color intentionally overrides it.
 
 ---
 
-Source: skills/forge-skill/references/contracts/module-contract.md
+Source: skills/aideui-skill/references/contracts/module-contract.md
 
 # Module Contract
 
@@ -7234,7 +7234,7 @@ closest_template: ""
 
 ---
 
-Source: skills/forge-skill/references/contracts/page-flow.md
+Source: skills/aideui-skill/references/contracts/page-flow.md
 
 # Page Flow Contract
 
@@ -7303,7 +7303,7 @@ Settings module:
 
 ---
 
-Source: skills/forge-skill/references/contracts/system-brief.md
+Source: skills/aideui-skill/references/contracts/system-brief.md
 
 # System Brief Contract
 
@@ -7360,16 +7360,16 @@ closest_forge_references: []
 
 ---
 
-Source: skills/forge-skill/references/icons.md
+Source: skills/aideui-skill/references/icons.md
 
-# Icons — @forge-ui-official/core/icons
+# Icons — @aideui/core/icons
 
-Forge 项目唯一 icon 源。禁止用 `lucide-react`、inline SVG 等，**除**文件类型 icon（`public/images/file-icons/*.svg` 是 Figma 原图资产）。
+AideUI 项目唯一 icon 源。禁止用 `lucide-react`、inline SVG 等，**除**文件类型 icon（`public/images/file-icons/*.svg` 是 Figma 原图资产）。
 
 ## 基础用法
 
 ```tsx
-import { MagniferLinear, BellBoldDuotone } from "@forge-ui-official/core/icons";
+import { MagniferLinear, BellBoldDuotone } from "@aideui/core/icons";
 
 <MagniferLinear size={16} color="#71717A" />
 <BellBoldDuotone size={24} color="var(--fg-violet)" />
@@ -7482,39 +7482,39 @@ import { MagniferLinear, BellBoldDuotone } from "@forge-ui-official/core/icons";
 如果不确定某语义的 icon 名：
 
 ```bash
-ls node_modules/@forge-ui-official/core/icons/dist/icons/ | grep -i <关键词>
+ls node_modules/@aideui/core/icons/dist/icons/ | grep -i <关键词>
 ```
 
 常用关键词 → 文件名 映射：用"搜索 = magnifer"、"邮件 = letter"、"钱包 = wallet"、"编辑 = pen"、"删除 = trash" 等英文词 grep。
 
 ---
 
-Source: skills/forge-skill/references/interaction-adoption.md
+Source: skills/aideui-skill/references/interaction-adoption.md
 
 # 交互接入边界
 
-由[旧交互 API 指南](https://github.com/forge-ui/forge/blob/main/docs/archive/design/component-fusion-api-guide.md)提取稳定原则；历史指南中的参数表、示例数量、验收结论不是当前事实。组件属性以[源码生成 API](https://github.com/forge-ui/forge/blob/main/docs/for-agents/components.md)为准，只有明确声明的属性才可传入。
+由[旧交互 API 指南](https://github.com/aideui/aideui/blob/main/docs/archive/design/component-fusion-api-guide.md)提取稳定原则；历史指南中的参数表、示例数量、验收结论不是当前事实。组件属性以[源码生成 API](https://github.com/aideui/aideui/blob/main/docs/for-agents/components.md)为准，只有明确声明的属性才可传入。
 
 - 回调表达操作意图；真实保存、撤销、支付、上传、录音、模型执行、权限校验与取消由宿主完成。点击有反馈不等于业务成功。
 - 未知总量使用不定进度，不伪造百分比。数值动画输入保持数值及真实口径，展示格式不应改变业务值。
 - Toast 需要 ToastProvider；展示时机与业务结果一致，重试/撤销必须有真实回调。持续通知提供明确关闭路径，不以自动消失掩盖错误。参数和返回值查看生成参考。
 - 支持 motion/locale 的组件才传对应属性；减少动效不应关闭业务行为。格式化 locale 与文案语言分开核对，不假定所有组件共享语言参数。
 - 组合案例负责展示状态和布局，不自动提供后端鉴权、幂等、持久化或异常恢复。宿主在真实写入边界校验租户、对象权限与状态。
-- 使用[统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)、[内容契约](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-content-contracts.md)、[浮层与焦点](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/overlay-focus.md)、[动效](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/motion.md)验收，不保留第二套完成门槛。
+- 使用[统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)、[内容契约](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-content-contracts.md)、[浮层与焦点](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/overlay-focus.md)、[动效](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/motion.md)验收，不保留第二套完成门槛。
 
 ---
 
-Source: skills/forge-skill/references/layout-grid.md
+Source: skills/aideui-skill/references/layout-grid.md
 
-# Forge layout grid
+# AideUI layout grid
 
-Read this before choosing page columns or adapting a page to a narrow viewport. APIs are exported from `@forge-ui-official/core`; see `/components/grid` and `/cases/grid` for runnable examples. Existing consumers need a Core version that actually exports Grid/GridItem; do not invent imports against an older installed package.
+Read this before choosing page columns or adapting a page to a narrow viewport. APIs are exported from `@aideui/core`; see `/components/grid` and `/cases/grid` for runnable examples. Existing consumers need a Core version that actually exports Grid/GridItem; do not invent imports against an older installed package.
 
 ## Template first
 
-First verify that the template fits the business task. For new page structures, read [page-design-dimensional](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-design-dimensional.md): basic forms, grouped forms, settings and read-only detail have distinct structures. The product rail below is scenario-specific, not a generic form default.
+First verify that the template fits the business task. For new page structures, read [page-design-dimensional](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-design-dimensional.md): basic forms, grouped forms, settings and read-only detail have distinct structures. The product rail below is scenario-specific, not a generic form default.
 
-Choose the closest Forge template and page role before choosing tracks. Inherit its fixed versus proportional columns, spacing density and wide-screen hierarchy. Record the source template and justify breakpoint changes with actual content-width evidence. Grid defaults are API defaults, not permission to replace template spacing.
+Choose the closest AideUI template and page role before choosing tracks. Inherit its fixed versus proportional columns, spacing density and wide-screen hierarchy. Record the source template and justify breakpoint changes with actual content-width evidence. Grid defaults are API defaults, not permission to replace template spacing.
 
 - Analytics uses four equal metric columns and an 8:4 chart/auxiliary split; its lower rows use three and two equal columns from lg.
 - Product creation uses a flexible main form plus a fixed 280px right rail, 12px outer gap and 8px field/card gaps.
@@ -7544,7 +7544,7 @@ Both components accept normal div attributes, className, style and ref and work 
 ## Composition
 
 ```tsx
-import { Grid, GridItem, StatCard } from "@forge-ui-official/core";
+import { Grid, GridItem, StatCard } from "@aideui/core";
 
 // Plain direct children auto-place into one cell each.
 <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap={16}>
@@ -7581,11 +7581,11 @@ References: [Ant Design](https://ant.design/components/grid-cn/), [MUI](https://
 
 ## 几何与验收单一来源
 
-看板尺寸、轨道公式与模板出处统一见 [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md#看板screen-优先与分层几何)；验收统一见 [审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)。固定280/336px业务侧栏不是比例Grid的默认替代品。
+看板尺寸、轨道公式与模板出处统一见 [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md#看板screen-优先与分层几何)；验收统一见 [审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)。固定280/336px业务侧栏不是比例Grid的默认替代品。
 
 ---
 
-Source: skills/forge-skill/references/motion.md
+Source: skills/aideui-skill/references/motion.md
 
 # 动效采用规则
 
@@ -7599,27 +7599,27 @@ reduced-motion、快速重复操作、退出期间重开和焦点归属必须实
 
 ---
 
-Source: skills/forge-skill/references/official-assets.md
+Source: skills/aideui-skill/references/official-assets.md
 
-# Forge 官方资产索引
+# AideUI 官方资产索引
 
 唯一规范正文为本 skill；组件事实来自当前安装版本及主仓 core 源码，不依赖兄弟仓注册表。
 
-- 组件导出：[清单](https://github.com/forge-ui/forge/blob/main/docs/for-agents/components.md) 与 [JSON](../../../docs/for-agents/inventory.json)。
+- 组件导出：[清单](https://github.com/aideui/aideui/blob/main/docs/for-agents/components.md) 与 [JSON](../../../docs/for-agents/inventory.json)。
 - 组件 API：本目录 components 下按源码模块生成的文档。
-- 页面骨架：[页面模式](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-patterns.md) 与 templates/business.md。
-- 业务流程：[实施手册](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/admin-module-playbook.md)。
-- 发现缺口：标记 FORGE-GAP，说明导出、安装版本、候选影响，询问用户；不手搓替代组件。
+- 页面骨架：[页面模式](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-patterns.md) 与 templates/business.md。
+- 业务流程：[实施手册](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md)。
+- 发现缺口：标记 AIDEUI-GAP，说明导出、安装版本、候选影响，询问用户；不手搓替代组件。
 
 ---
 
-Source: skills/forge-skill/references/overlay-focus.md
+Source: skills/aideui-skill/references/overlay-focus.md
 
 # 弹层、焦点与 Tooltip 契约
 
 提炼自已采纳 batch1-rules-addendum 与 tooltip-group-timing-contract；适用性仍需核对安装版本与宿主组合。
 
-- Modal、Drawer、ConfirmationDialog 和所有菜单、浮层都基于 Base UI，弹层挂到 body 并按打开顺序叠放；弹窗里的菜单不用特殊处理。不要把 Forge 弹层放进宿主自己的原生 `<dialog>.showModal()` 里，原生模态会让外面的弹层不可操作。
+- Modal、Drawer、ConfirmationDialog 和所有菜单、浮层都基于 Base UI，弹层挂到 body 并按打开顺序叠放；弹窗里的菜单不用特殊处理。不要把 AideUI 弹层放进宿主自己的原生 `<dialog>.showModal()` 里，原生模态会让外面的弹层不可操作。
 - Escape 先关闭最上层活动子层，再由宿主处理父层；不能靠 stopPropagation 掩盖多层关闭。
 - 选择或 Escape 后返回仍存在的 trigger；外点尊重新焦点。选择后开启子 Modal/导航则由新目标接管，不强抢旧 trigger。受控 open 由宿主确认回写，拒绝关闭后仍可再次操作。
 - 标题可换行，关闭控件不收缩；正常 body 单滚，头尾超预算时整层单滚；宽代码和表格只在所属区域横滚，不藏关闭按钮。菜单外边预算8px、通知/个人/团队/应用面板16px是采用契约，需按当前实现核对。
@@ -7627,34 +7627,34 @@ Source: skills/forge-skill/references/overlay-focus.md
 - TooltipGroup 仅提供上下文，不生成布局盒/ARIA group；以最近 provider 为作用域，不自动合并。冷 hover 默认200ms（单项 delay 可覆盖），最后实际可见项关闭后 warmWindow 默认500ms；focus 即时开启。仅实际移除更新 warmUntil；计时参数变化会重建，不保证保留内部时序。
 - 分组共享时序/位置，不保证互斥：两个受控 open=true 可同时存在，宿主负责仲裁。位置过渡声明180ms，不等于实机精确时长保证，也不提供 group motion prop。
 
-触摸、读屏器、软键盘、跨浏览器及极端尺寸本轮未验证。验收见 [清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)。
+触摸、读屏器、软键盘、跨浏览器及极端尺寸本轮未验证。验收见 [清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)。
 
 ---
 
-Source: skills/forge-skill/references/page-design-dimensional.md
+Source: skills/aideui-skill/references/page-design-dimensional.md
 
 # 多维页面图方法
 
-使用随本仓独立分发的 [dimensional-drawing](https://github.com/forge-ui/forge/blob/main/skills/dimensional-drawing/SKILL.md) 画静态尺寸图；只有用户明确要求动画成片时才使用 [dimensional-drawing-motion](https://github.com/forge-ui/forge/blob/main/skills/dimensional-drawing-motion/SKILL.md)。install-skill.sh 同时安装三者，不依赖固定本机路径。先选真实同角色 Screen；另行截图验证实际 UI，图纸不能替代运行验收。安装 skill 不自动执行 headless 依赖或下载浏览器。
+使用随本仓独立分发的 [dimensional-drawing](https://github.com/aideui/aideui/blob/main/skills/dimensional-drawing/SKILL.md) 画静态尺寸图；只有用户明确要求动画成片时才使用 [dimensional-drawing-motion](https://github.com/aideui/aideui/blob/main/skills/dimensional-drawing-motion/SKILL.md)。install-skill.sh 同时安装三者，不依赖固定本机路径。先选真实同角色 Screen；另行截图验证实际 UI，图纸不能替代运行验收。安装 skill 不自动执行 headless 依赖或下载浏览器。
 
 1. 标注角色、任务、模板源码/版本、视口、侧栏状态及净内容宽。
 2. 按外壳→页面组件→组件拆槽，标 FILL/FLEX/HUG，说明 padding、gap、宽高、滚动归属。操作先保留 HUG，正文取得非负剩余宽。
 3. 尺寸线、变量表与公式一一对应，区分源码值、公式推导、建议值、未核实；不以截图比例猜参数。
 4. 宽屏与窄屏分别画，保留阅读顺序、关闭/提交入口；长文字重排，宽代码/表局部横滚，不隐藏不可达操作。
-5. 看板必填：Screen 路径与版本、目标/KPI业务入口、轨道/span/断点、section gap、Grid gap、卡padding与内部gap、图域高度与整卡高度的区别、字体层次、滚动与侧栏净宽。公式与数值单一来源见 [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md)。
-6. 交付图纸说明有意偏差与 FORGE-GAP；浏览器验证另记录实际计算样式、截图、真实动作、焦点与溢出。
+5. 看板必填：Screen 路径与版本、目标/KPI业务入口、轨道/span/断点、section gap、Grid gap、卡padding与内部gap、图域高度与整卡高度的区别、字体层次、滚动与侧栏净宽。公式与数值单一来源见 [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md)。
+6. 交付图纸说明有意偏差与 AIDEUI-GAP；浏览器验证另记录实际计算样式、截图、真实动作、焦点与溢出。
 
-验收使用 [统一清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)，不把技术构建或静态图纸当真实展示通过。
+验收使用 [统一清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)，不把技术构建或静态图纸当真实展示通过。
 
 ---
 
-Source: skills/forge-skill/references/page-patterns.md
+Source: skills/aideui-skill/references/page-patterns.md
 
 # Admin Page Patterns
 
-Use this reference before designing common SaaS admin pages. Pick the page type first, then compose the screen from Forge components instead of hand-rolling UI.
+Use this reference before designing common SaaS admin pages. Pick the page type first, then compose the screen from AideUI components instead of hand-rolling UI.
 
-Think in reusable page blocks, similar to shadcn Blocks: shell, toolbar, data body, feedback state, and confirmation flow. Prefer real Forge cases/templates as the source of truth.
+Think in reusable page blocks, similar to shadcn Blocks: shell, toolbar, data body, feedback state, and confirmation flow. Prefer real AideUI cases/templates as the source of truth.
 
 ## Page Selection Decision Tree
 
@@ -7667,7 +7667,7 @@ Before composing JSX, choose the page model:
 5. If the user asks for settings, permissions, integrations, notifications, or rules, model grouped configuration with save/reset behavior and danger zones.
 6. If the page mixes multiple intents, give each intent a clear surface: dashboard for insight, list/detail for operations, settings for configuration.
 
-For dashboards, start from the ten Screens in [screens](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md); missing primitives require FORGE-GAP. Pick the nearest Forge template after the page model is clear. For example, ecommerce products/orders/customers are good CRUD references; project-template projects/members/files/invoices/tasks are good operational module references; dashboards are good entry pages, not replacements for CRUD flows.
+For dashboards, start from the ten Screens in [screens](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md); missing primitives require AIDEUI-GAP. Pick the nearest AideUI template after the page model is clear. For example, ecommerce products/orders/customers are good CRUD references; project-template projects/members/files/invoices/tasks are good operational module references; dashboards are good entry pages, not replacements for CRUD flows.
 
 When a blueprint exists, prefer its module map and state model over inventing generic fields. The page pattern decides the surface; the blueprint decides the business logic.
 
@@ -7675,11 +7675,11 @@ For system generation, combine patterns instead of picking only one: app shell +
 
 ## Pattern Map
 
-| Page / flow | Structure | Forge components | Source examples |
+| Page / flow | Structure | AideUI components | Source examples |
 |---|---|---|---|
 | Full admin system | domain sidebar + workbench + core modules + supporting settings/audit | `AppLayout`, `StatCard`, `FullWidthTable`, `TabBar`, `ListGroup`, `HistoryGrouped`, `ConfirmationDialog` | project-template overview/projects/tasks/members/files/invoices |
 | App shell / navigation | sidebar + topbar + breadcrumbs + user/team entry | `AppLayout`, `SidebarMenu`, `TopBar`, `PageHeader`, `Breadcrumbs` | `components/layouts-app-layout.md`, dashboard-builder templates |
-| Auth | brand area + form + secondary links + loading/error states | `TextField`, `Button`, `Checkbox`, `StyledLink` | compose from form primitives; no Forge auth template yet |
+| Auth | brand area + form + secondary links + loading/error states | `TextField`, `Button`, `Checkbox`, `StyledLink` | compose from form primitives; no AideUI auth template yet |
 | Dashboard | KPI grid + charts + activity/list/map | `StatCard`, `ProgressStatCard`, `ChartCard`, chart family, `MapCard`, `ActivityCard`, `ListGroup` | `cases/card`, `cases/chart`, `templates/(dashboards)/dashboards/*` |
 | Analytics / reporting | metric summary + trends + dimension filters + detail table | `Toolbar`, `ChartCard`, chart family, `DataTable`, `StatCard`, `ButtonGroup` | analytics, CRM, finance dashboards |
 | List page | `AppLayout` + `Toolbar` + `FullWidthTable`/`DataTable` + pagination/actions | `Toolbar`, `ToolbarSearchInput`, `ToolbarFilterButton`, `ToolbarActions`, `FullWidthTable`, `DataTable`, `StatusBadge`, `Pagination`, `KebabMenu` | `cases/toolbar`, `cases/table`, ecommerce/project templates |
@@ -7719,7 +7719,7 @@ For system generation, combine patterns instead of picking only one: app shell +
 
 ## Layout Integrity
 
-Read [the layout grid contract](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/layout-grid.md) for Grid/GridItem props, page width ownership and responsive audit steps. Choose the closest template first and inherit its fixed/proportional columns, spacing and breakpoints before composing components. Do not stack arbitrary `div`s and hope the page fills correctly.
+Read [the layout grid contract](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/layout-grid.md) for Grid/GridItem props, page width ownership and responsive audit steps. Choose the closest template first and inherit its fixed/proportional columns, spacing and breakpoints before composing components. Do not stack arbitrary `div`s and hope the page fills correctly.
 
 Rules:
 
@@ -7745,7 +7745,7 @@ Self-check:
 - Group navigation by business domain: dashboard, core objects, collaboration, finance, settings.
 - Use `pageHeaderVariant="home"` for dashboards/lists and `pageHeaderVariant="detail"` for detail/edit/invoice/task pages.
 - Use `Breadcrumbs` for nested resources.
-- Forge currently has no auth template source. For login/signup/reset/invite pages, compose the skeleton from `TextField`, `Checkbox`, `Button`, and `StyledLink`.
+- AideUI currently has no auth template source. For login/signup/reset/invite pages, compose the skeleton from `TextField`, `Checkbox`, `Button`, and `StyledLink`.
 - Auth forms should cover loading, validation error, disabled submit, and success redirect states.
 
 ## Dashboard
@@ -7873,11 +7873,11 @@ For a full admin module, consider whether it needs:
 
 ---
 
-Source: skills/forge-skill/references/page-recommended-standard.md
+Source: skills/aideui-skill/references/page-recommended-standard.md
 
 # 后台页面推荐标准
 
-结构线稿见[线稿图集](https://www.forgeui.org/docs/design-atlas)：列表、表单、设置、详情四张页面图与本文推荐值一致。
+结构线稿见[线稿图集](https://aideui.com/docs/design-atlas)：列表、表单、设置、详情四张页面图与本文推荐值一致。
 
 状态：2026-11-02 规范推荐稿，供新页面设计、评审与实施选型使用。本文定义**推荐行为与设计起点**，不证明当前 Core、模板或业务页面已经实现；不回填组件实测值，不关闭历史 pending，也不扩大第一批代码改造范围。用户确认范围、页面实现、技术检查与真实页面验收须分别记录。
 
@@ -7983,7 +7983,7 @@ Source: skills/forge-skill/references/page-recommended-standard.md
 
 存在未保存更改时，应用内离开提供“继续编辑”（默认，保留输入）或“放弃更改”（明确放弃后离开）。不默认自动保存，不承诺关闭浏览器后恢复；刷新/关闭页面只能依平台能力提示。只有业务实际支持持久化草稿时才提供“保存草稿”，保存失败继续保留输入。此处是推荐行为，未实现弹窗或后端。
 
-状态表达采用[状态规则](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md)。设置分类宽200与504堆叠条件只是独立审查试排建议，未纳入R1或本版推荐值；分类宽与收起点按业务内容预算确定。
+状态表达采用[状态规则](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md)。设置分类宽200与504堆叠条件只是独立审查试排建议，未纳入R1或本版推荐值；分类宽与收起点按业务内容预算确定。
 
 ## 看板：Screen 优先与分层几何
 
@@ -8034,12 +8034,12 @@ Source: skills/forge-skill/references/page-recommended-standard.md
 - 外壳：AppLayout；面板：Panel（dashboard/template），SurfaceCard 保持原 API。
 - 密度：StatCard、ProgressStatCard、LineChartStatCard、BarChartStatCard、WheelChartStatCard、BalanceCard、ImageStatCard、HighlightCard、ListGroup 使用 density="compact"；不再依赖模板 !important。默认密度不变。
 - 图表：ChartHeader、ChartMetricRow、GroupedBarChart、DivergingBarChart；目标：WalletGoalCard。
-- 17 类可复制 Block 的实现名、目录和支持边界见 [Blocks](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md)，不要从 core import Block。
+- 17 类可复制 Block 的实现名、目录和支持边界见 [Blocks](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md)，不要从 core import Block。
 - 以上为实现状态；前后像素一致须独立验收，当前环境未完成截图，不将尺寸公式当实测。
 
 ---
 
-Source: skills/forge-skill/references/screens.md
+Source: skills/aideui-skill/references/screens.md
 
 # 全部模板 Screen 目录
 
@@ -8047,16 +8047,16 @@ Source: skills/forge-skill/references/screens.md
 
 ## 如何本地预览模板
 
-在用户授权的 Forge 主仓 checkout 中运行（不要在 starter 目录运行模板服务）：
+在用户授权的 AideUI 主仓 checkout 中运行（不要在 starter 目录运行模板服务）：
 
 ```sh
 export PATH=~/.nvm/versions/node/v22.23.2/bin:$PATH
 corepack pnpm dev --hostname 127.0.0.1 --port 3219
 ```
 
-如依赖未安装，先 `corepack pnpm install --frozen-lockfile`。打开 `http://127.0.0.1:3219/templates/dashboards/ecommerce-3`；analytics 为 `/templates/dashboards/analytics`，项目成员页为 `/templates/project-template/members`。路由分组 `(dashboards)` 不进入 URL。完整路由可运行 `node skills/forge-skill/scripts/list.mjs templates`。
+如依赖未安装，先 `corepack pnpm install --frozen-lockfile`。打开 `http://127.0.0.1:3219/templates/dashboards/ecommerce-3`；analytics 为 `/templates/dashboards/analytics`，项目成员页为 `/templates/project-template/members`。路由分组 `(dashboards)` 不进入 URL。完整路由可运行 `node skills/aideui-skill/scripts/list.mjs templates`。
 
-生产预览可先 `corepack pnpm build`，再 `corepack pnpm start --hostname 127.0.0.1 --port 3219`，只在本地监听，不发布。starter 的业务页与 Forge 模板是两个服务：对照时保持同视口、侧栏状态与字号，复用已有 Chrome，不启动系统 Chrome 新 profile。端口被占用时核对服务归属，不能杀其他任务；结束只停止自己创建的服务。没有可运行的源码/服务或浏览器权限时，报告未验证，静态源码不能冒充视觉验收。
+生产预览可先 `corepack pnpm build`，再 `corepack pnpm start --hostname 127.0.0.1 --port 3219`，只在本地监听，不发布。starter 的业务页与 AideUI 模板是两个服务：对照时保持同视口、侧栏状态与字号，复用已有 Chrome，不启动系统 Chrome 新 profile。端口被占用时核对服务归属，不能杀其他任务；结束只停止自己创建的服务。没有可运行的源码/服务或浏览器权限时，报告未验证，静态源码不能冒充视觉验收。
 
 | Screen | 适用场景 | 源码 |
 |---|---|---|
@@ -8071,11 +8071,11 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | project-1 | 项目进展与协作概览 | src/app/templates/(dashboards)/dashboards/project-1/page.tsx |
 | project-2 | 项目任务与资源概览 | src/app/templates/(dashboards)/dashboards/project-2/page.tsx |
 
-具体布局与尺寸见 [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md)；页面组件抽取状态见 [Blocks](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md)。
+具体布局与尺寸见 [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md)；页面组件抽取状态见 [Blocks](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md)。
 
 ## 实现分层
 
-十个页面已直接使用 AppLayout；卡壳用 Panel，页面组件从 blocks/ 复制。原 dashboard-density、DashboardShell、Figma 前缀图表与私有 WalletGoalCard 已删除；公共图表与密度 API 见 [Blocks](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md)。
+十个页面已直接使用 AppLayout；卡壳用 Panel，页面组件从 blocks/ 复制。原 dashboard-density、DashboardShell、Figma 前缀图表与私有 WalletGoalCard 已删除；公共图表与密度 API 见 [Blocks](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md)。
 
 这是源码迁移状态，不是截图验收结论：须逐页比较 1440 与 375 两档、同字体/侧栏/固定数据的前后截图，记录不同尺寸或有意差异，不能用 build 代替。
 
@@ -8241,7 +8241,7 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 
 ---
 
-Source: skills/forge-skill/references/status-presentation.md
+Source: skills/aideui-skill/references/status-presentation.md
 
 # 状态表达
 
@@ -8251,23 +8251,23 @@ Source: skills/forge-skill/references/status-presentation.md
 
 不要用 solid 状态徽章、彩虹分类或自制圆角 pill 替代默认规范；特殊视觉需求先说明依据并获得确认。徽章不是可点击按钮，状态改变需要实际动作、权限和反馈。历史截图里的胶囊只记录现状，不自动成为推荐。
 
-完整验收见 [V6、C5、H7](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)。
+完整验收见 [V6、C5、H7](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)。
 
 ---
 
-Source: skills/forge-skill/references/surface-card.md
+Source: skills/aideui-skill/references/surface-card.md
 
 # SurfaceCard 与标题 Panel 边界
 
-SurfaceCard 已从当前 core 主入口间接导出，Props 和类型见 [生成 API](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/components/surface-card.md)，不要仅 grep 根 index.ts 就判定未导出。它提供中性内容容器，不自动等于后续计划中的模板风格通用标题 Panel。
+SurfaceCard 已从当前 core 主入口间接导出，Props 和类型见 [生成 API](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/components/surface-card.md)，不要仅 grep 根 index.ts 就判定未导出。它提供中性内容容器，不自动等于后续计划中的模板风格通用标题 Panel。
 
-按任务选真实 Screen：ecommerce-2 的表格卡壳是有效模板现状。不要把 ChartCard 伪装非图表面板，也不要把 SurfaceCard 的现有 API 宣称为已完成所有目标 Panel 契约。新增公共 API 时记录 FORGE-GAP 并等待决定，本阶段不修改 core。
+按任务选真实 Screen：ecommerce-2 的表格卡壳是有效模板现状。不要把 ChartCard 伪装非图表面板，也不要把 SurfaceCard 的现有 API 宣称为已完成所有目标 Panel 契约。新增公共 API 时记录 AIDEUI-GAP 并等待决定，本阶段不修改 core。
 
-参阅 [Blocks 计划](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md) 与 [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)。
+参阅 [Blocks 计划](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 与 [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)。
 
 ---
 
-Source: skills/forge-skill/references/templates/auth.md
+Source: skills/aideui-skill/references/templates/auth.md
 
 # 认证页面
 
@@ -8277,7 +8277,7 @@ Source: skills/forge-skill/references/templates/auth.md
 
 ---
 
-Source: skills/forge-skill/references/templates/business.md
+Source: skills/aideui-skill/references/templates/business.md
 
 # 业务模板 — templates/ecommerce
 
@@ -8311,11 +8311,11 @@ Source: skills/forge-skill/references/templates/business.md
 
 ---
 
-Source: skills/forge-skill/references/tokens.md
+Source: skills/aideui-skill/references/tokens.md
 
-# Forge Design Tokens — quick reference
+# AideUI Design Tokens — quick reference
 
-Snapshot of `@forge-ui-official/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
+Snapshot of `@aideui/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
 
 Tailwind usage: `bg-fg-violet-500` / `text-fg-grey-700` / `border-fg-grey-200`. CSS: `var(--fg-violet)` / `var(--accent)`.
 
@@ -8484,7 +8484,7 @@ Set `data-theme="dark"` on `<html>` (or on any container; a nested `data-theme="
 - `bg-fg-black` fills (dark buttons, tooltips, black cards) stay dark in dark mode via `--fg-black-fill`, so white text on them is fine. `text-fg-black` flips to the light ink.
 - Colored text (`text-fg-blue`, `text-fg-green`…) switches to a lighter shade automatically; `bg-fg-*-50/100/200` tints become dark tints; 700–900 text steps become light.
 - In CSS, never hard-code `#fff` / `white` as a background; use `var(--background)`. Mixing a tint: `color-mix(in srgb, var(--fg-blue) 8%, var(--background))`.
-- Brand themes from forgeui.org/docs/theme include the matching dark scale.
+- Brand themes from aideui.com/docs/theme include the matching dark scale.
 
 ## Shape + elevation
 
@@ -8518,14 +8518,14 @@ Set `data-theme="dark"` on `<html>` (or on any container; a nested `data-theme="
 
 ---
 
-Source: skills/forge-skill/references/workflow.md
+Source: skills/aideui-skill/references/workflow.md
 
 # 页面工作流
 
 1. 明确授权范围、用户、对象、任务与页面角色。
 2. 选择真实 Screen；确认安装版本的 Components 和计划 Blocks 边界。
 3. 按页面规范作结构/尺寸决策，再实现真实数据与操作，不编造后端成功。
-4. 对能力缺口提出 FORGE-GAP，等待决定。
-5. 按 [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md) 记录证据与未验证项。
+4. 对能力缺口提出 AIDEUI-GAP，等待决定。
+5. 按 [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md) 记录证据与未验证项。
 
 规范入口是本包 SKILL.md；不依赖外部资产 registry 或维护者图册流水。

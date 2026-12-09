@@ -1,6 +1,6 @@
 # 线稿图集
 
-Forge 组件与页面的结构尺寸线稿（dimensional drawing），站点入口 `/docs/design-atlas`，成品 `public/design/forge-design-atlas.html`。
+AideUI 组件与页面的结构尺寸线稿（dimensional drawing），站点入口 `/docs/design-atlas`，成品 `public/design/aideui-design-atlas.html`。
 
 | 文件 | 内容 |
 |---|---|
@@ -11,4 +11,4 @@ Forge 组件与页面的结构尺寸线稿（dimensional drawing），站点入�
 
 修改后运行 `pnpm design:atlas` 重新生成 HTML，并一起提交。
 
-版本口径：0.2 适用 core 0.10.1。组件图基于 core 0.4.7（c0605f16）绘制，之后尺寸有变化的在 `vars` 里标「0.10 现状」；`status: "outdated"` 的图对应组件已重构，待重画。页面图（列表、表单、设置、详情）的推荐值与 `skills/forge-skill/references/page-recommended-standard.md` 保持一致，改一处须同步另一处。
+版本口径：0.2 适用 core 0.10.1。组件图基于 core 0.4.7（c0605f16）绘制，之后尺寸有变化的在 `vars` 里标「0.10 现状」；`status: "outdated"` 的图对应组件已重构，待重画。页面图（列表、表单、设置、详情）的推荐值与 `skills/aideui-skill/references/page-recommended-standard.md` 保持一致，改一处须同步另一处。

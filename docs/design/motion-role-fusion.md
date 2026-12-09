@@ -1,6 +1,6 @@
 # 动效角色融合
 
-Animate UI 只借两件事：角色怎么划分，以及每个角色用哪一组属性。不把 `motion` 加进 ForgeUI 或 forge-starter 的默认依赖。Dialog 这条链路只用 CSS 和现有 token。
+Animate UI 只借两件事：角色怎么划分，以及每个角色用哪一组属性。不把 `motion` 加进 AideUI 或 AideUI Starter 的默认依赖。Dialog 这条链路只用 CSS 和现有 token。
 
 ## 角色 → token
 
@@ -33,7 +33,7 @@ Animate UI 只借两件事：角色怎么划分，以及每个角色用哪一组
 
 ## Starter
 
-forge-starter 只消费 `@forge-ui-official/core` 和 `styles.css`。它不自带 `motion`。业务页不要为了 Dialog 再装动画库。
+AideUI Starter 只消费 `@aideui/core` 和 `styles.css`。它不自带 `motion`。业务页不要为了 Dialog 再装动画库。
 
 ## 预览
 

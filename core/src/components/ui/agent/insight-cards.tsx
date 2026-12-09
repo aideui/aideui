@@ -2,7 +2,7 @@
 
 /**
  * Interaction pattern adapted from Beautiful UI (MIT, Shane Levine).
- * Forge rewrite: fg-* tokens + solar-icon-set. No third-party chart vendor.
+ * AideUI rewrite: fg-* tokens + solar-icon-set. No third-party chart vendor.
  */
 
 import { useState } from "react";

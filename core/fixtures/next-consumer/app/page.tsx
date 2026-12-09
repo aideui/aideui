@@ -13,12 +13,12 @@ import {
   type ComposerStatus,
   type ColumnDef,
   type AppLayoutMenuSection,
-} from "@forge-ui-official/core";
-import { AppLayout } from "@forge-ui-official/core/components/layouts/app-layout";
-import { BellBoldDuotone } from "@forge-ui-official/core/icons";
-import { PageHeader } from "@forge-ui-official/core/components/ui/page-header";
-import { LiquidTabs } from "@forge-ui-official/core/components/ui/liquid-tabs";
-import { AddMember } from "@forge-ui-official/core/components/ui/add-member";
+} from "@aideui/core";
+import { AppLayout } from "@aideui/core/components/layouts/app-layout";
+import { BellBoldDuotone } from "@aideui/core/icons";
+import { PageHeader } from "@aideui/core/components/ui/page-header";
+import { LiquidTabs } from "@aideui/core/components/ui/liquid-tabs";
+import { AddMember } from "@aideui/core/components/ui/add-member";
 
 type Row = {
   id: string;
@@ -59,7 +59,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-4xl flex-col gap-5 rounded-card bg-white p-5">
           <PageHeader
             variant="title"
-            title="Forge Core tarball consumer"
+            title="AideUI Core tarball consumer"
             showBackButton={false}
             showDatePicker={false}
             showFilters={false}
@@ -69,7 +69,7 @@ export default function Home() {
             primaryAction={{ label: "新建" }}
           />
           <Grid columns={{ base: 1, md: 12 }} gap={{ base: 8, lg: 24 }}>
-            <GridItem span={{ base: "full", md: 8 }}><Button color="purple" iconLeft={<BellBoldDuotone aria-label="Forge Solar icon" />}>根入口组件</Button></GridItem>
+            <GridItem span={{ base: "full", md: 8 }}><Button color="purple" iconLeft={<BellBoldDuotone aria-label="AideUI Solar icon" />}>根入口组件</Button></GridItem>
             <GridItem span={{ base: "full", md: 4 }}>Grid consumer</GridItem>
           </Grid>
           <DataTable

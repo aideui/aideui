@@ -7,7 +7,7 @@ export const metadata = pageMetadata("/en/ai-chat-components");
 
 const usage = `"use client";
 import { useChat } from "@ai-sdk/react";
-import { AgentMessage, AgentParts, ChatInputBar, Conversation } from "@forge-ui-official/core";
+import { AgentMessage, AgentParts, ChatInputBar, Conversation } from "@aideui/core";
 
 export function Chat() {
   const { messages, sendMessage, status } = useChat();
@@ -78,14 +78,14 @@ export default function AiChatComponentsPage() {
           ))}
         </ul>
         <p>
-          Install with <code className="font-mono text-sm">npm install @forge-ui-official/core</code>. Labels default to Chinese; pass <code className="font-mono text-sm">locale=&quot;en&quot;</code> for English. Live examples of the full agent kit — thinking traces, approvals, task rows, diff review — are on the <Link href="/agent" hrefLang="zh-CN" className="text-fg-blue underline underline-offset-4">agent components page</Link> (Chinese), and a complete <Link href="/templates/agent" className="text-fg-blue underline underline-offset-4">agent workspace template</Link> shows them together.
+          Install with <code className="font-mono text-sm">npm install @aideui/core</code>. Labels default to Chinese; pass <code className="font-mono text-sm">locale=&quot;en&quot;</code> for English. Live examples of the full agent kit — thinking traces, approvals, task rows, diff review — are on the <Link href="/agent" hrefLang="zh-CN" className="text-fg-blue underline underline-offset-4">agent components page</Link> (Chinese), and a complete <Link href="/templates/agent" className="text-fg-blue underline underline-offset-4">agent workspace template</Link> shows them together.
         </p>
       </Block>
 
       <Block title="How it compares">
         <ul className="ml-5 list-disc space-y-2">
-          <li><strong className="text-fg-black">Vercel AI Elements</strong> — shadcn-based chat building blocks from the AI SDK team. Forge covers similar ground and adds admin-oriented pieces (approvals, diff tables, task rows) that match its tables, forms and dashboards.</li>
-          <li><strong className="text-fg-black">Ant Design X / TDesign Chat</strong> — AI chat kits from the Ant Design and TDesign ecosystems. Pick them if your app already uses those libraries; pick Forge if you use Tailwind and Next.js.</li>
+          <li><strong className="text-fg-black">Vercel AI Elements</strong> — shadcn-based chat building blocks from the AI SDK team. AideUI covers similar ground and adds admin-oriented pieces (approvals, diff tables, task rows) that match its tables, forms and dashboards.</li>
+          <li><strong className="text-fg-black">Ant Design X / TDesign Chat</strong> — AI chat kits from the Ant Design and TDesign ecosystems. Pick them if your app already uses those libraries; pick AideUI if you use Tailwind and Next.js.</li>
         </ul>
       </Block>
 

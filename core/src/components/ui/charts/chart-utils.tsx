@@ -19,7 +19,7 @@ export function rampColors(accent: AccentColor, count: number): string[] {
   return Array.from({ length: count }, (_, index) => ramp[index % ramp.length]);
 }
 
-// Forge token bg-* class → CSS color mapping for gradients & SVG fills.
+// AideUI token bg-* class → CSS color mapping for gradients & SVG fills.
 export const tailwindColorMap: Record<string, string> = {
   "bg-fg-violet": "var(--fg-violet)",
   "bg-fg-violet-600": "var(--fg-violet-600)",

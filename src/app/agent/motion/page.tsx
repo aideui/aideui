@@ -22,7 +22,7 @@ function Bench({ title, description, children }: { title: string; description: s
 export default function AgentMotionPage() {
   return (
     <div className="flex flex-col gap-8">
-      <PageHeading title="动效" hint="Forge Agent 的几种标志性动效，组件里都已内置。每一块下面的操作区都能直接试。" />
+      <PageHeading title="动效" hint="AideUI Agent 的几种标志性动效，组件里都已内置。每一块下面的操作区都能直接试。" />
       <Bench title="逐字淡入" description="StreamingAnswer：文字按网络到达的节奏缓冲，再逐字淡入（500ms 线性）。点“播放示例”看过程，中途点“停止”，已经显示的部分会留下。">
         <StreamingAnswerDemo />
       </Bench>

@@ -15,7 +15,7 @@ import {
   ProgressBar,
   ChatInputBar,
   type ChatInputBarQuickAction,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 function Panel({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section className="home-panel">
@@ -169,10 +169,10 @@ export function HomeHero({ children }: { children: ReactNode }) {
   const Example = [OverviewExample, FinanceExample, AgentExample, BoardExample][active - 2];
   return <>
     <div className="home-hero-copy">{children}</div>
-    <section className="home-showcase" aria-label="Forge 组件与模板示例">
+    <section className="home-showcase" aria-label="AideUI 组件与模板示例">
       <div className="home-showcase-heading">
         <TabBar ariaLabel="展示示例" color="black" appearance="dock" tabs={examples.map((example, index) => ({ label: example.label, active: active === index, id: `home-example-${index}`, controls: "home-example-panel" }))} onChange={setActive} />
-        <a href={examples[active].href}>{["了解 Forge Agent", "浏览全部组件"][active] ?? "打开完整模板"} <span aria-hidden="true">↗</span></a>
+        <a href={examples[active].href}>{["了解 AideUI Agent", "浏览全部组件"][active] ?? "打开完整模板"} <span aria-hidden="true">↗</span></a>
       </div>
       <div className="home-hero-stage" id="home-example-panel" role="tabpanel" aria-labelledby={`home-example-${active}`}>
         {active === 0 ? <HomeAgentDemo /> : active === 1 ? <Wall /> : <div className="home-template-preview" key={active}><Example /></div>}

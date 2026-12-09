@@ -30,7 +30,7 @@ function toManagerOptions(options: Partial<ToastOptions>) {
   };
 }
 
-/** Exposes Forge's `toast / dismiss / update` API on top of Base UI's toast manager. */
+/** Exposes AideUI's `toast / dismiss / update` API on top of Base UI's toast manager. */
 function ToastApiBridge({ children }: { children: ReactNode }) {
   // The manager object changes with every toast; its methods do not. Depending on the methods keeps
   // useToast() stable, so consumers can list it in effect deps without re-running on each toast.

@@ -1,15 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { AgentMessage, AgentWelcome, CitedAnswer, Reasoning, StreamingAnswer, ThinkingIndicator, ToolCall, ToolCallGroup } from "@forge-ui-official/core";
-import { StarsLinear } from "@forge-ui-official/core/icons";
+import { AgentMessage, AgentWelcome, CitedAnswer, Reasoning, StreamingAnswer, ThinkingIndicator, ToolCall, ToolCallGroup } from "@aideui/core";
+import { StarsLinear } from "@aideui/core/icons";
 
 // Gallery thumbnails drawn at card width, for components whose full demo does not read when
 // shrunk: a panel that opens on a button, a block that starts folded, a stream that waits for a click.
 export const GALLERY_PREVIEWS: Partial<Record<string, () => ReactNode>> = {
   "agent-panel": () => (
     <div className="flex flex-col overflow-hidden rounded-xl border border-fg-grey-200 bg-background shadow-[0_8px_24px_-14px_rgba(77,84,100,0.35)]">
-      <div className="flex h-9 items-center gap-1.5 border-b border-fg-grey-200 px-3 text-xs font-semibold text-fg-black"><StarsLinear size={14} color="var(--accent)" />Forge Agent</div>
+      <div className="flex h-9 items-center gap-1.5 border-b border-fg-grey-200 px-3 text-xs font-semibold text-fg-black"><StarsLinear size={14} color="var(--accent)" />AideUI Agent</div>
       <div className="flex flex-col gap-2 p-3 text-xs">
         <AgentMessage role="user">本周退款最多的是哪款？</AgentMessage>
         <p className="text-fg-black">秋季连帽外套，本周退款 18 笔，主要是尺码偏小。</p>

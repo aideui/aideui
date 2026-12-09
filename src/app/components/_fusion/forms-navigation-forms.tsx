@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Accordion, Button, ButtonGroup, CheckboxControl, Checklist, CommentItem, Datepicker, FileUpload, IconButton, OtpInput, ProgressBar, RadioWithLabel, RatingStars, Stepper, SurfaceCard, TextArea, TextField, Toggle, type FileItem } from "@forge-ui-official/core";
-import { CheckCircleLinear, PenLinear, SunLinear, MoonLinear } from "@forge-ui-official/core/icons";
+import { Accordion, Button, ButtonGroup, CheckboxControl, Checklist, CommentItem, Datepicker, FileUpload, IconButton, OtpInput, ProgressBar, RadioWithLabel, RatingStars, Stepper, SurfaceCard, TextArea, TextField, Toggle, type FileItem } from "@aideui/core";
+import { CheckCircleLinear, PenLinear, SunLinear, MoonLinear } from "@aideui/core/icons";
 import type { FusionExampleProps } from "./types";
 
 import { useActionTimers } from "./actions-shared";
@@ -133,7 +133,7 @@ function CommentExample(p: Props) {
 }
 
 function TagExample(p: Props) {
-  const [tags, setTags] = useState(["Forge", "UI", "React"]), [value, setValue] = useState(""), [active, setActive] = useState<string | undefined>(), [error, setError] = useState<"duplicate" | "limit" | null>(null);
+  const [tags, setTags] = useState(["AideUI", "UI", "React"]), [value, setValue] = useState(""), [active, setActive] = useState<string | undefined>(), [error, setError] = useState<"duplicate" | "limit" | null>(null);
   function add() { const next = value.trim().replace(/,$/, ""); if (!next) return; if (tags.some(tag => tag.toLowerCase() === next.toLowerCase())) { setError("duplicate"); return; } if (tags.length >= 6) { setError("limit"); return; } setTags([...tags, next]); setValue(""); setActive(undefined); setError(null); }
   return <SurfaceCard title={text(p, "项目标签", "Project tags")} action={<span className="text-xs text-fg-grey-700">{tags.length}/6</span>}><TextField label={text(p, "标签", "Tags")} value={value} onChange={next => { setValue(next); setActive(undefined); setError(null); }} color={p.color} locale={p.locale} tags={tags.map(tag => ({ label: tag, value: tag }))} activeTag={active} onRemoveTag={tag => { setTags(tags.filter(item => item !== tag)); setActive(undefined); }} onKeyDown={event => { if (event.nativeEvent.isComposing) return; if (event.key === "Enter" || event.key === ",") { event.preventDefault(); add(); } if (event.key === "Backspace" && !value && tags.length) { event.preventDefault(); const last = tags.at(-1)!; if (active === last) { setTags(tags.slice(0, -1)); setActive(undefined); } else setActive(last); } if (event.key === "Escape") setActive(undefined); }} /><div className="mt-3"><Note>{error === "duplicate" ? text(p, "这个标签已存在。", "This tag already exists.") : error === "limit" ? text(p, "最多添加 6 个标签。", "Add up to six tags.") : text(p, "回车添加；空输入时连按两次退格删除最后一项。", "Enter adds a tag. Press Backspace twice in an empty input to remove the last tag.")}</Note></div></SurfaceCard>;
 }

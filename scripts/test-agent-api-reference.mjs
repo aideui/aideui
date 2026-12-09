@@ -32,7 +32,7 @@ test('every agent component renders its full parameter reference', () => {
     assert.deepEqual(data[name].props.map(p => p.name), component.props.map(p => p.name));
   }
 });
-// 0.9.0 turned Ask AI into the entry to Forge Agent: its fullscreen layer, docked mode and header slots went away on purpose.
+// 0.9.0 turned Ask AI into the entry to AideUI Agent: its fullscreen layer, docked mode and header slots went away on purpose.
 const INTENDED_REMOVALS = {
   exports: ['ASK_AI_FS_LAYER_ATTR', 'ASK_AI_FULLSCREEN_RAIL_WIDTH'],
   AskAi: ['header', 'brand', 'session', 'fullscreen', 'defaultFullscreen', 'onFullscreenChange', 'showFullscreenTrigger', 'searchQuery', 'onSearchQueryChange', 'hasConversation', 'headerLayout', 'panelMode', 'onDockedChange', 'railLabel'],

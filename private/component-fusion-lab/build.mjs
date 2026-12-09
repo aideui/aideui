@@ -49,7 +49,7 @@ if (lab) {
   }
   for (const name of ["forge-tokens.css", "i18n.js", "typography-runtime.js"]) await copyFile(join(lab, `public/${name}`), join(output, name));
   // Sandboxed frames have an opaque origin. Inline font data avoids font CORS and
-  // preserves the same licensed Forge fonts without a new Next response rule.
+  // preserves the same licensed AideUI fonts without a new Next response rule.
   let fonts = await readFile(join(lab, "public/fonts.css"), "utf8");
   for (const name of ["manrope", "plus-jakarta-sans"]) {
     const bytes = await readFile(join(lab, `public/fonts/${name}.woff2`));

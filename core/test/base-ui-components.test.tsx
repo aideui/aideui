@@ -376,7 +376,7 @@ test("Menubar opens a menu and NavigationMenu renders links", async () => {
   try {
     await act(async () => env.root.render(<>
       <Menubar ariaLabel="App" menus={[{ label: "File", items: [{ label: "New" }, { label: "Open" }] }, { label: "Edit", items: [{ label: "Undo" }] }]} />
-      <NavigationMenu ariaLabel="Site" items={[{ label: "Home", href: "/" }, { label: "Products", links: [{ label: "Forge", href: "/forge", description: "UI kit" }] }]} />
+      <NavigationMenu ariaLabel="Site" items={[{ label: "Home", href: "/" }, { label: "Products", links: [{ label: "AideUI", href: "/forge", description: "UI kit" }] }]} />
     </>));
     assert.equal(document.querySelector('[role="menubar"]')?.getAttribute("aria-label"), "App");
     const file = [...document.querySelectorAll<HTMLElement>('[role="menubar"] [aria-haspopup="menu"]')][0];

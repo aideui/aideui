@@ -2,7 +2,7 @@
 
 /**
  * Interaction pattern adapted from Beautiful UI (MIT, Shane Levine).
- * Forge rewrite: fg-* tokens + solar-icon-set.
+ * AideUI rewrite: fg-* tokens + solar-icon-set.
  */
 
 import { CheckCircleLinear, CloseCircleLinear } from "../../../icons";

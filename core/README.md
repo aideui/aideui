@@ -1,11 +1,11 @@
-# @forge-ui-official/core
+# @aideui/core
 
-Forge 的 React 组件包。面向后台业务页，基于 React 19 和 Tailwind v4。文档、组件展示和模板在 [forgeui.org](https://www.forgeui.org)，仓库说明见[根目录 README](https://github.com/forge-ui/forge)。
+AideUI 的 React 组件包。面向后台业务页，基于 React 19 和 Tailwind v4。文档、组件展示和模板在 [aideui.com](https://aideui.com)，仓库说明见[根目录 README](https://github.com/aideui/aideui)。
 
 ## 安装
 
 ```bash
-pnpm add @forge-ui-official/core
+pnpm add @aideui/core
 pnpm add -D tailwindcss @tailwindcss/postcss
 ```
 
@@ -13,17 +13,17 @@ Peer dependencies：React 19、React DOM 19、Next.js 15 或以上、Tailwind CS
 
 ```css
 @import "tailwindcss";
-@import "@forge-ui-official/core/styles.css";
+@import "@aideui/core/styles.css";
 
 /* app/globals.css 用第一行，src/app/globals.css 用第二行，只留一行 */
-@source "../node_modules/@forge-ui-official/core/dist";
-@source "../../node_modules/@forge-ui-official/core/dist";
+@source "../node_modules/@aideui/core/dist";
+@source "../../node_modules/@aideui/core/dist";
 ```
 
 字体：正文用 Inter，标题用 Plus Jakarta Sans。用 `@fontsource-variable/inter` 和 `@fontsource-variable/plus-jakarta-sans` 加载，再设置 `--font-inter` 和 `--font-plus-jakarta-sans`；没设置时退回系统字体。用过 `shadcn init` 的项目，把它写入的 `--font-sans: var(--font-sans)` 改成 `var(--font-inter)`。
 
 ```tsx
-import { Button } from "@forge-ui-official/core";
+import { Button } from "@aideui/core";
 ```
 
 ## 目录
@@ -44,7 +44,7 @@ src/index.ts           包导出入口
 - 组件默认服务后台业务页。字号、字重、颜色、圆角、边框、阴影和间距保持紧凑，方便扫读。
 - Card、table、chart、rail、profile 默认跟着父级 grid 或 flex 走，不在组件内部写死业务宽度。
 - 固定尺寸只用于明确的组件变体或 showcase。生产页面用父级 `minmax`、`clamp`、grid tracks 和 truncation 控制密度。
-- 组件内部用 Forge token 和语义 class，不用 Tailwind 默认色绕过设计系统。
+- 组件内部用 AideUI token 和语义 class，不用 Tailwind 默认色绕过设计系统。
 - 同一类字号、颜色、宽度或状态如果要在业务页反复覆盖，回到 `core` 扩组件或 token，不在页面里写局部样式。
 
 ## AppLayout
@@ -54,7 +54,7 @@ src/index.ts           包导出入口
 `menuSections` 按数组顺序渲染任意多个侧栏分组，沿用菜单项的选中高亮、子菜单展开、收窄图标模式和移动端抽屉。空 `items` 的分组会跳过。`label` 省略或传空字符串时只渲染菜单项，不渲染标题行。
 
 ```tsx
-import { AppLayout, type AppLayoutMenuSection } from "@forge-ui-official/core";
+import { AppLayout, type AppLayoutMenuSection } from "@aideui/core";
 
 const menuSections: AppLayoutMenuSection[] = [
   { label: "工作区", items: [{ label: "总览", href: "/workspace" }] },
@@ -93,7 +93,7 @@ const menuSections: AppLayoutMenuSection[] = [
 默认 `500ms` 线性淡入。新到的内容平滑出现，已经显示的内容保持稳定。默认是纯文本。`format="markdown"` 渲染标题、列表、链接、表格和代码块。Markdown 由运行时依赖 `streamdown` 提供，样式在 `styles.css` 里。
 
 ```tsx
-import { StreamingAnswer } from "@forge-ui-official/core";
+import { StreamingAnswer } from "@aideui/core";
 
 <StreamingAnswer
   key={message.id}
@@ -179,7 +179,7 @@ import { StreamingAnswer } from "@forge-ui-official/core";
 
 `ChatInputBar` 放进 AskAi 的 composer 插槽时，使用紧凑的自动增高输入框和工具菜单。紧凑菜单的无障碍名称用 `toolsMenuLabel`。已有的来源、命令、附件和模型文案仍然可用。
 
-全屏消息应使用自然高度的内容。滚动、回复跟随、回到最新和浮动输入栏的留白由 core 负责。用 `currentSessionId` 在切换外部会话时重置跟随。插槽约定见仓库里的 [`docs/ask-ai-fullscreen-layout.md`](https://github.com/forge-ui/forge/blob/main/docs/archive/ask-ai-fullscreen-layout.md)。
+全屏消息应使用自然高度的内容。滚动、回复跟随、回到最新和浮动输入栏的留白由 core 负责。用 `currentSessionId` 在切换外部会话时重置跟随。插槽约定见仓库里的 [`docs/ask-ai-fullscreen-layout.md`](https://github.com/aideui/aideui/blob/main/docs/archive/ask-ai-fullscreen-layout.md)。
 
 AskAi 管理自己内置的请求生命周期。应用如果有外部的生成或模型状态，可以把 `ChatInputBar` 通过 `AskAi.composer` 传入，插槽自己持有回调和状态。
 
@@ -226,10 +226,10 @@ AskAi 管理自己内置的请求生命周期。应用如果有外部的生成�
 
 ## 交互动效
 
-`OtpInput`、`CalendarCard`、`LiquidTabs`、`AddMember` 从 core 根入口和同名 kebab-case 入口导出，沿用现有 Motion 依赖。样式在 `styles.css` 里，自动继承 Forge 主题。系统开启「减少动态效果」时停用位移和形变。示例：`/cases/motion#otpinput`。
+`OtpInput`、`CalendarCard`、`LiquidTabs`、`AddMember` 从 core 根入口和同名 kebab-case 入口导出，沿用现有 Motion 依赖。样式在 `styles.css` 里，自动继承 AideUI 主题。系统开启「减少动态效果」时停用位移和形变。示例：`/cases/motion#otpinput`。
 
 ```tsx
-import { OtpInput, CalendarCard, LiquidTabs, AddMember } from "@forge-ui-official/core";
+import { OtpInput, CalendarCard, LiquidTabs, AddMember } from "@aideui/core";
 
 <OtpInput length={6} verify={checkCodeOnServer} onSuccess={finishSignIn} />
 <CalendarCard value={date} onChange={setDate} locale="zh-CN" />
@@ -242,12 +242,12 @@ import { OtpInput, CalendarCard, LiquidTabs, AddMember } from "@forge-ui-officia
 - **OtpInput**：2–10 位数字。支持粘贴、`one-time-code` 自动填充、`value` / `defaultValue`、`onChange`、`name` 和 `disabled`。填满时触发 `onComplete`。只有传入 `verify` 才会校验。Promise 未完成时锁定输入，返回 `true` 才触发 `onSuccess`。失败或异常时显示蛋壳裂开反馈；反馈结束后清空输入，传 `clearOnError={false}` 可保留内容供编辑。受控模式通过 `onChange("")` 通知业务方清空，最终值仍由业务方持有。组件内没有内置验证码。`inputLabel`、`hint`、`verifyingLabel`、`successLabel`、`errorLabel` 都可以替换。
 - **CalendarCard**：`value` / `defaultDate` 是本地日期，`onChange` 返回新的 `Date`。未传日期时在客户端读取今天，SSR 不猜测用户时区。日期按钮支持方向键、Page Up/Down 翻月、Home/End 跳到月初或月末。月份选择器可用 Escape 关闭。导航范围是 1900–2100。月底翻月会截到有效日期，支持闰年。`locale` 控制日期语言，`labels` 控制按钮文案。没有 `value` 时自行保存选择。
 - **LiquidTabs**：`tabs` 为 `{ id, label, items, disabled? }[]`，`items` 为 `{ id, title, subtitle?, time?, icon?, disabled? }[]`。`value` / `defaultValue`、`onValueChange` 控制活动标签。`onSelect(item, tabId)` 返回所选行和标签 ID。默认显示三个标签，其余从菜单切换。`visibleCount`、`rows`、`corner` 可调整。方向键、Home/End 切换标签，菜单支持上下方向键和 Escape。`label` / `moreLabel` / `emptyLabel` 可本地化。不内置业务通知。
-- **AddMember**：`members` 为 `{ id, name, role?, avatar?, status?, disabled? }[]`，身份以稳定 `id` 为准。`selectedIds` / `defaultSelectedIds` 与 `onSelectionChange` 支持跨页、跨搜索多选。`open` / `defaultOpen` / `onOpenChange` 控制展开。`onAdd(ids)` 可以返回 Promise，成功后才显示成功，拒绝时保留选择供重试。`clearOnAdd={false}` 可在成功后保留选择。`accent="blue" | "purple" | "black"` 让面板跟随 Forge 主题，省略时保留原配色。`rows` / `search` / `disabled` 控制显示和可用状态。功能文案通过 `labels` 替换。组件只调用业务回调，不自行发送邀请。
+- **AddMember**：`members` 为 `{ id, name, role?, avatar?, status?, disabled? }[]`，身份以稳定 `id` 为准。`selectedIds` / `defaultSelectedIds` 与 `onSelectionChange` 支持跨页、跨搜索多选。`open` / `defaultOpen` / `onOpenChange` 控制展开。`onAdd(ids)` 可以返回 Promise，成功后才显示成功，拒绝时保留选择供重试。`clearOnAdd={false}` 可在成功后保留选择。`accent="blue" | "purple" | "black"` 让面板跟随 AideUI 主题，省略时保留原配色。`rows` / `search` / `disabled` 控制显示和可用状态。功能文案通过 `labels` 替换。组件只调用业务回调，不自行发送邀请。
 
 ### CalendarCard 外观
 
 ```tsx
-import { CalendarCard, DropdownPanel, type ButtonColor } from "@forge-ui-official/core";
+import { CalendarCard, DropdownPanel, type ButtonColor } from "@aideui/core";
 
 // 保留原来的 300px 双层红色卡片，字体继承应用。
 <CalendarCard value={date} onChange={setDate} />
@@ -279,7 +279,7 @@ import { CalendarCard, DropdownPanel, type ButtonColor } from "@forge-ui-officia
 
 0.4.7 把 99 项交互收成 54 项现有组件增强和 45 项组合案例。默认中文，可以切换语言。正式总览是 `/components/interactions`。各示例也在原来的 `/components` 或 `/cases` 里。`/prototype/component-fusion` 用的是同一套实现。
 
-完整说明：[API 用法与业务接入边界](https://github.com/forge-ui/forge/blob/main/docs/archive/design/component-fusion-api-guide.md)、[99 项对照](https://github.com/forge-ui/forge/blob/main/docs/archive/design/component-fusion-implementation.md)。玻璃按钮的装饰背景只属于官网示例，npm 里的 Button 只有玻璃材质。磁吸按钮不带扩散光晕。
+完整说明：[API 用法与业务接入边界](https://github.com/aideui/aideui/blob/main/docs/archive/design/component-fusion-api-guide.md)、[99 项对照](https://github.com/aideui/aideui/blob/main/docs/archive/design/component-fusion-implementation.md)。玻璃按钮的装饰背景只属于官网示例，npm 里的 Button 只有玻璃材质。磁吸按钮不带扩散光晕。
 
 | 组件 | 用途 | 主要参数 |
 | --- | --- | --- |
@@ -385,5 +385,5 @@ pnpm typecheck
 - `core/package.json` 的版本号已递增。根目录 `package.json` 和 lockfile 没有被无关依赖改动污染。
 - `pnpm core:check` 完成源码和测试的类型检查、lint、交互回归、alias gate 和组件审计。默认审计保持 `0 error / 0 warning`。
 - `pnpm core:build`、`pnpm core:check-package`、`pnpm core:check-consumer` 通过。`check-package` 覆盖导出快照、关键拆分入口、文件集合和 raw / gzip 体积。`check-consumer` 从真实 tarball 安装到临时的 Next.js 15 和 16 项目，并验证深入口、SSR、Tailwind `@source` 和生产构建。
-- 发布后再用 Forge Starter 安装刚发布的 npm 包，执行 `pnpm install`、`pnpm typecheck`、`pnpm build`。
+- 发布后再用 AideUI Starter 安装刚发布的 npm 包，执行 `pnpm install`、`pnpm typecheck`、`pnpm build`。
 - 不把 npm token 写进仓库或全局 npmrc。短期可以手动用临时 npmrc 发布。长期优先用 npm trusted publishing。

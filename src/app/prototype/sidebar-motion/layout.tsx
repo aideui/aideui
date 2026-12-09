@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SidebarMotionPreview } from "./preview";
 
 export const metadata: Metadata = {
-  title: "应用布局 · 侧栏动效 · Forge",
+  title: "应用布局 · 侧栏动效 · AideUI",
   robots: { index: false, follow: false },
 };
 

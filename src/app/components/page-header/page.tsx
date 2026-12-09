@@ -2,12 +2,12 @@
 import Link from "next/link";
 
 import { DemoPageHeader } from "./ask-ai-example";
-import { Breadcrumbs } from "@forge-ui-official/core";
+import { Breadcrumbs } from "@aideui/core";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
 import { CodeBlock, InlineCode, type ApiTableRow } from "../_api-table";
 
-const CODE_IMPORT = `import { PageHeader, Breadcrumbs } from "@forge-ui-official/core";`;
+const CODE_IMPORT = `import { PageHeader, Breadcrumbs } from "@aideui/core";`;
 
 const CODE_HEADER_SEARCH = `<PageHeader
   askAi={{ onSend: (message, request) => askYourAiService(message, request) }}
@@ -42,7 +42,7 @@ const CODE_BREADCRUMB_USAGE = `<Breadcrumbs
 />`;
 
 const HEADER_PROPS: ApiTableRow[] = [
-  { attr: "askAi", type: "AskAiProps", defaultValue: "—", description: "两种 Header / AppLayout 共用的 Forge Agent 入口，点开是右侧 AgentPanel。必填 onSend；可选 suggestions、sessions 与 messages / composer 槽位。未配置时隐藏。" },
+  { attr: "askAi", type: "AskAiProps", defaultValue: "—", description: "两种 Header / AppLayout 共用的 AideUI Agent 入口，点开是右侧 AgentPanel。必填 onSend；可选 suggestions、sessions 与 messages / composer 槽位。未配置时隐藏。" },
   { attr: "variant", type: "'search' | 'title'", defaultValue: "'title'", description: "两种布局：search（全局 header 带搜索 + 通知 + profile）与 title（页面标题 + 返回 + actions）。" },
   { attr: "color", type: "'purple' | 'blue' | 'black'", defaultValue: "'blue'", description: "主色（影响通知徽标等）。" },
   { attr: "searchPlaceholder", type: "string", defaultValue: "—", description: "search 变体：搜索框占位。" },
@@ -113,7 +113,7 @@ export default function PageHeaderCasePage() {
           </DocExample>
         </ExampleGrid>
 
-        <SubSection title="Forge Agent 入口" stack>
+        <SubSection title="AideUI Agent 入口" stack>
           <CodeBlock code={`<PageHeader
   title="项目概览"
   askAi={{
@@ -140,7 +140,7 @@ export default function PageHeaderCasePage() {
   messages={<YourTranscript />}
   composer={<ChatInputBar multiline sendOnEnter onSend={send} />}
 />`} />
-          <p className="text-sm text-fg-grey-700">历史会话只吃 props：<InlineCode>sessions</InlineCode> / <InlineCode>currentSessionId</InlineCode> / <InlineCode>onNewSession</InlineCode> / <InlineCode>onSelectSession</InlineCode>，core 不读 localStorage、不调网络。自己有运行时的应用用 <InlineCode>messages</InlineCode> / <InlineCode>composer</InlineCode> 替换默认对话区和输入框；完整的智能体组件见 <Link className="font-semibold text-fg-black underline" href="/agent">Forge Agent</Link>。</p>
+          <p className="text-sm text-fg-grey-700">历史会话只吃 props：<InlineCode>sessions</InlineCode> / <InlineCode>currentSessionId</InlineCode> / <InlineCode>onNewSession</InlineCode> / <InlineCode>onSelectSession</InlineCode>，core 不读 localStorage、不调网络。自己有运行时的应用用 <InlineCode>messages</InlineCode> / <InlineCode>composer</InlineCode> 替换默认对话区和输入框；完整的智能体组件见 <Link className="font-semibold text-fg-black underline" href="/agent">AideUI Agent</Link>。</p>
         </SubSection>
 
       </Section>

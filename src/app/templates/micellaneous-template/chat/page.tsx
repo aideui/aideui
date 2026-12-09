@@ -3,8 +3,8 @@
 import { TemplateSurface as MiscSurface } from "@/app/templates/_shared/template-surface";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AddCircleLinear, PhoneCallingRoundedLinear, VideocameraRecordLinear } from "@forge-ui-official/core/icons";
-import { Avatar, Button, ChatBubble, ChatInputBar, Checkbox, ContactItem, ToolbarSearchInput } from "@forge-ui-official/core";
+import { AddCircleLinear, PhoneCallingRoundedLinear, VideocameraRecordLinear } from "@aideui/core/icons";
+import { Avatar, Button, ChatBubble, ChatInputBar, Checkbox, ContactItem, ToolbarSearchInput } from "@aideui/core";
 import { Modal } from "../../_shared/modal";
 import { MicellaneousPageHeader, MicellaneousTemplateShell } from "../_chrome";
 import { contacts } from "../_data";
@@ -77,7 +77,7 @@ function MicellaneousChatContent() {
             </div>
             <div className="flex flex-1 flex-col gap-4 bg-fg-grey-50 p-5">
               <ChatBubble type="received" avatar={active.avatar} senderName={active.name} content="Can you check the latest CRM customer table spacing?" time="09:30" />
-              <ChatBubble type="sent" color="blue" content="Yes. I will compare it against the Protask screenshot and Forge DataTable." time="09:31" />
+              <ChatBubble type="sent" color="blue" content="Yes. I will compare it against the Protask screenshot and AideUI DataTable." time="09:31" />
               <ChatBubble type="received" avatar={active.avatar} senderName={active.name} variant="file" fileName="Customer_Filter.png" fileSize="1.2 MB" time="09:32" />
               <ChatBubble type="sent" color="blue" variant="voice" voiceDuration="0:18" time="09:35" />
             </div>

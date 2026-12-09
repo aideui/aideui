@@ -1,4 +1,4 @@
-import { BellBoldDuotone } from "@forge-ui-official/core/icons";
+import { BellBoldDuotone } from "@aideui/core/icons";
 import {
   NotificationBadge,
   Label,
@@ -13,7 +13,7 @@ import {
   type CircleIconVariant,
   type ArtisticIconColor,
   type ArtisticIconVariant,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { PageHeading, Section, SubSection, Labeled } from "../_shared";
 
 const notificationColors: NotificationBadgeColor[] = [
@@ -37,7 +37,7 @@ const artisticColors: ArtisticIconColor[] = [
 ];
 const artisticVariants: ArtisticIconVariant[] = ["gradient", "orbs"];
 
-// Forge icon 默认继承 currentColor，variant 内部显式传 color 以固定主题色
+// AideUI icon 默认继承 currentColor，variant 内部显式传 color 以固定主题色
 function DemoGlyph({ size = 16, color = "currentColor" }: { size?: number; color?: string }) {
   return <BellBoldDuotone size={size} color={color} />;
 }

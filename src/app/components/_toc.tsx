@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChatDotsLinear, ArrowRightUpLinear } from "@forge-ui-official/core/icons";
+import { ChatDotsLinear, ArrowRightUpLinear } from "@aideui/core/icons";
 
 type TocItem = { id: string; title: string };
 
@@ -55,7 +55,7 @@ export function ComponentsToc() {
 
         <div className="flex flex-col gap-2">
           <a
-            href="https://github.com/forge-ui/forge/issues/new"
+            href="https://github.com/aideui/aideui/issues/new"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 text-sm font-semibold text-fg-grey-900 hover:text-fg-black transition-colors"

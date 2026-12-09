@@ -1,4 +1,4 @@
-# React Bits 全量动效 → Forge core 映射
+# React Bits 全量动效 → AideUI core 映射
 
 核查日期：2026-09-28。结论：优先为现有 core 组件补全统一反馈，React Bits Micro 是最接近的参考来源。全部 211 项已逐一映射；背景和展示项仍完整列出，归属由实际用途决定。
 
@@ -6,8 +6,8 @@
 
 - 范围为 reactbits.dev 免费主库的五个分类，四种 JS/TS、CSS/Tailwind 代码变体合并计数。React Bits Pro 是另一个付费产品，不混入本次 211 项清单；文档、工具、Pro 页面模板也不计为免费组件。
 - 上游快照：`a0c0548a28fa951a8f5c605d28b2480234bc72e4`。导航 Categories.js 与实时 llms.txt 的 211 个名称集合完全一致，全部找到 TS + Tailwind 主源码。
-- Forge 以当前工作区源码和公共导出核对，HEAD 为 `34d20e468f7dda0135ac2d935385b14a616cadcb`。工作区存在既有合并冲突，因此这里描述的是源码快照，不代表已发布 npm 版本。
-- 方法：全量核对官方目录、效果描述、主源码位置和直接依赖；重点阅读 Micro 的 props、关键状态转换，以及 Forge 菜单、下拉、Tooltip、按钮、开关、Tab、Checklist、Stepper 等实现。归属、优先级和裁剪方案为本次设计判断。
+- AideUI 以当前工作区源码和公共导出核对，HEAD 为 `34d20e468f7dda0135ac2d935385b14a616cadcb`。工作区存在既有合并冲突，因此这里描述的是源码快照，不代表已发布 npm 版本。
+- 方法：全量核对官方目录、效果描述、主源码位置和直接依赖；重点阅读 Micro 的 props、关键状态转换，以及 AideUI 菜单、下拉、Tooltip、按钮、开关、Tab、Checklist、Stepper 等实现。归属、优先级和裁剪方案为本次设计判断。
 - 本轮为目录和源码分析，未逐个运行 211 个演示、未完成视觉验收或性能测试。依赖列仅为 TS-TW 主文件的直接 import，不代表完整传递依赖、包体积或运行成本；没有额外包也可能使用 Canvas/WebGL。
 
 来源：[官网目录](https://reactbits.dev/get-started/index) · [官方机器目录](https://reactbits.dev/llms.txt) · [固定版本导航](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/constants/Categories.js) · [官方效果元数据](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/constants/Information.js) · [固定版本许可证](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/LICENSE.md)。
@@ -35,7 +35,7 @@
 
 ## 3. 从我们的组件出发看实施顺序
 
-| Forge 组件族 | React Bits 参考 | 建议实际补充 | 阶段 |
+| AideUI 组件族 | React Bits 参考 | 建议实际补充 | 阶段 |
 |---|---|---|---|
 | Button / IconButton / IconTrigger | Glide Select 的触发器按压；Hold Button 等状态反馈 | hover、focus-visible、active、disabled 的统一过渡；loading 是需定义的新接口 | 第 1 批 |
 | SelectOption / ToolbarSelectDropdown / TextFieldSelectSuffix | Glide Select | 面板淡入缩放、退出保留挂载、箭头旋转、hover/focus 高亮滑动 | 第 1 批 |
@@ -51,13 +51,13 @@
 | ThinkingTrace / StreamingAnswer | Thought Line、Shiny Text、Text Type | 思考折叠、运行反馈和到达文本显示；复用已有 CSS 动画 | 第 2 批 |
 | PromptBar / ChatInputBar | Prompt Bar、Voice Pill | 发送/停止图标转换、录音状态展开，数据由业务控制 | 第 2 批 |
 | StatCard / BalanceCard / ChartValueRow | Count Up、Counter | 少量关键指标短时数值过渡，普通表格默认静态 | 第 2 批 |
-| ToolbarFavoriteButton | Pulse Heart | 受控收藏反馈，保持 Forge 星形图标语义 | 第 2 批 |
+| ToolbarFavoriteButton | Pulse Heart | 受控收藏反馈，保持 AideUI 星形图标语义 | 第 2 批 |
 | RatingStars | Peek Rating | 现有仅展示；交互评分需新增模式或 RatingInput | 能力扩展 |
 | TextField | Code Slots、Scrub Field | OTPInput / NumberField 候选，分别定义输入契约 | 能力扩展 |
 | Slider / Toast | Wake Slider、Elastic Slider / Swipe Toast | 当前无同等公共组件，按需求新建，不能算已覆盖 | 能力扩展 |
 | ImageGrid / PageDot | Carousel、Masonry | 轮播与瀑布流属于新能力，独立于基础动效统一 | 能力扩展 |
 
-普通按钮的完整 loading/error/success 状态机、完整 Dialog/Drawer、表格排序或拖拽、日期切换、上传进度都不能靠这份主库目录直接补齐。需要从 Forge 自身行为契约设计，视觉节奏复用同一套 motion token。
+普通按钮的完整 loading/error/success 状态机、完整 Dialog/Drawer、表格排序或拖拽、日期切换、上传进度都不能靠这份主库目录直接补齐。需要从 AideUI 自身行为契约设计，视觉节奏复用同一套 motion token。
 
 ## 4. 当前源码对接点
 
@@ -73,23 +73,23 @@
 
 ## 5. 实现建议与复用边界
 
-- 先建立 motion token：快速反馈约 100–140ms、普通开合约 160–220ms、内容切换约 220–280ms，初始位移建议 2–6px。这些是待视觉验收的 Forge 建议值，不是现成 token 或上游必须参数。
+- 先建立 motion token：快速反馈约 100–140ms、普通开合约 160–220ms、内容切换约 220–280ms，初始位移建议 2–6px。这些是待视觉验收的 AideUI 建议值，不是现成 token 或上游必须参数。
 - 基础交互优先使用 CSS transition / keyframes；测量位置、退出延迟和 tooltip 延迟组使用少量 React 状态。只有需要复杂手势或共享布局弹簧时，再评估 Motion 单独依赖。
 - 上游 Glide Select、Branched Menu 等无需 Motion 的版本也能实现主要效果；Specular Button 则依赖 OGL。不要为了所有按钮的轻微按压引入 WebGL。
-- 上游部分组件使用 Hugeicons、React Icons、Lucide 或 react-router-dom；Forge 适配应沿用当前图标入口和路由机制，不因参考动效增加平行体系。当前合并中的图标迁移应以源码为准。
+- 上游部分组件使用 Hugeicons、React Icons、Lucide 或 react-router-dom；AideUI 适配应沿用当前图标入口和路由机制，不因参考动效增加平行体系。当前合并中的图标迁移应以源码为准。
 - 视觉时间不控制真实业务完成状态。关闭期间不可继续点击隐藏选项；关闭后的焦点返回、快速连续开关、Esc、滚动定位、受控值、禁用、SSR 首帧和 reduced-motion 都属于实现验收范围。
 - reduced-motion 下直接切换终态或保留极短淡化，去掉弹簧、位移、拖尾和循环。装饰循环在离屏或终态停止。
 - 简单按钮仍可保持无额外客户端状态的实现；不要为了统一动效把全部 core 包装成一个全局客户端动画容器。
 
-**源码复用边界：** 当前上游许可证为 MIT + Commons Clause，并明确限制重新分发组件本身，包括打包或移植。Forge core 是发布组件的 npm 包，不能把上游视为普通 MIT 直接复制发行。这里的表格是效果与功能映射，不构成源码接入授权。建议在 Forge 原有组件上依据行为需求独立实现通用交互；如果要复用具体上游代码，则需先确认覆盖组件再分发的授权。单改名字、颜色或图标不等于独立实现。[上游许可证](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/LICENSE.md)
+**源码复用边界：** 当前上游许可证为 MIT + Commons Clause，并明确限制重新分发组件本身，包括打包或移植。AideUI core 是发布组件的 npm 包，不能把上游视为普通 MIT 直接复制发行。这里的表格是效果与功能映射，不构成源码接入授权。建议在 AideUI 原有组件上依据行为需求独立实现通用交互；如果要复用具体上游代码，则需先确认覆盖组件再分发的授权。单改名字、颜色或图标不等于独立实现。[上游许可证](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/LICENSE.md)
 
 ## 6. 全量逐项清单
 
-每项给出官方演示、固定版本源码、效果、Forge 对应、建议和适配说明。表内 Forge 链接定位当前本地源文件；链接存在不表示对应能力已经完整实现。
+每项给出官方演示、固定版本源码、效果、AideUI 对应、建议和适配说明。表内 AideUI 链接定位当前本地源文件；链接存在不表示对应能力已经完整实现。
 
 ### Micro（34 项）
 
-| React Bits / 源码 | 动效 | Forge 对应 | 建议 | 适配方式 | 上游直接依赖 |
+| React Bits / 源码 | 动效 | AideUI 对应 | 建议 | 适配方式 | 上游直接依赖 |
 |---|---|---|---|---|---|
 | [Shredder](https://reactbits.dev/micro/shredder) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/Shredder/Shredder.tsx) | 拖拽列表项进入碎纸口，碎片落下，列表补位 | [ListItem](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/list-item.tsx:42)、[FileCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/forms/file-upload.tsx:81) | E 不建议后台 | 后台删除采用确认或撤销反馈；仅可参考删除后行高度收起，碎纸表演不入默认组件 | React / 浏览器 API（未发现额外直接包导入） |
 | [Paper Crumple](https://reactbits.dev/micro/paper-crumple) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/PaperCrumple/PaperCrumple.tsx) | 图片变成可拖动、可揉皱的三维纸张 | [ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16)、[ImageStatCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-stat-card.tsx:30) | D 页面特效 | 适合展示页；无对应基础操作语义 | three |
@@ -101,7 +101,7 @@
 | [Thought Line](https://reactbits.dev/micro/thought-line) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/ThoughtLine/ThoughtLine.tsx) | 思考标题呼吸、计时、步骤出现、完成后文案切换并折叠 | [ThinkingTrace](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/agent/thinking-trace.tsx:61) | B 核心可选 | 衔接现有展开状态；是否自动折叠由使用场景决定 | @hugeicons/core-free-icons、@hugeicons/react、motion/react |
 | [Voice Pill](https://reactbits.dev/micro/voice-pill) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/VoicePill/VoicePill.tsx) | 麦克风扩展成音量条和计时胶囊，结束后缩回 | [ChatInputBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/chat-input-bar.tsx:14)、[PromptBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/agent/prompt-bar.tsx:39) | B 核心可选 | 只抽取录音状态视觉；音量和录音状态由真实音频逻辑输入，模拟波形标注演示 | @hugeicons/core-free-icons、@hugeicons/react |
 | [Slosh Gauge](https://reactbits.dev/micro/slosh-gauge) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/SloshGauge/SloshGauge.tsx) | 液面追随数值并产生倾斜和撞击波纹 | [ProgressBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/progress-bar.tsx:47)、[MeterChart](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/charts/meter-chart.tsx:20)、[ProgressStatCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/progress-stat-card.tsx:41) | B 核心可选 | 只作为独立仪表可选样式；普通进度条保持稳定，数字始终显示真实值 | React / 浏览器 API（未发现额外直接包导入） |
-| [Prompt Bar](https://reactbits.dev/micro/prompt-bar) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/PromptBar/PromptBar.tsx) | 输入就绪时发送块变色，运行时发送箭头变停止图标 | [PromptBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/agent/prompt-bar.tsx:39)、[ChatInputBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/chat-input-bar.tsx:14) | B 核心可选 | 同名为两个独立实现；增强现有 Forge PromptBar，菜单复用统一浮层动效 | @hugeicons/core-free-icons、@hugeicons/react、motion/react |
+| [Prompt Bar](https://reactbits.dev/micro/prompt-bar) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/PromptBar/PromptBar.tsx) | 输入就绪时发送块变色，运行时发送箭头变停止图标 | [PromptBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/agent/prompt-bar.tsx:39)、[ChatInputBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/chat-input-bar.tsx:14) | B 核心可选 | 同名为两个独立实现；增强现有 AideUI PromptBar，菜单复用统一浮层动效 | @hugeicons/core-free-icons、@hugeicons/react、motion/react |
 | [Swipe Toast](https://reactbits.dev/micro/swipe-toast) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/SwipeToast/SwipeToast.tsx) | 消息条上浮、计时线消耗、悬停暂停、下滑消失 | 无直接对应 | C 新增能力候选 | core 尚无独立 Toast 公共导出；新增 Toast 候选，NotificationItem 不是替代品 | @hugeicons/core-free-icons、@hugeicons/react、motion/react |
 | [Sling Button](https://reactbits.dev/micro/sling-button) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/SlingButton/SlingButton.tsx) | 拉弓蓄力并释放发送，按钮回弹 | [ChatInputBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/chat-input-bar.tsx:14)、[PromptBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/agent/prompt-bar.tsx:39)、[IconButton](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/icon-button.tsx:84) | E 不建议后台 | 仅保留按压和发送图标反馈参考；后台高频发送不采用拉弓手势 | @hugeicons/core-free-icons、@hugeicons/react、motion/react |
 | [Bell Toggle](https://reactbits.dev/micro/bell-toggle) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Micro/BellToggle/BellToggle.tsx) | 铃铛摆动、标签交叉淡化、容器宽度变化 | [IconButton](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/icon-button.tsx:84)、[NotificationBadge](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/badge.tsx:17)、[TopBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/topbar.tsx:16) | B 核心可选 | 只在用户切换通知或订阅时反馈；未读数量变化不持续摇动 | @hugeicons/core-free-icons、@hugeicons/react、motion/react |
@@ -128,7 +128,7 @@
 
 ### Components（46 项）
 
-| React Bits / 源码 | 动效 | Forge 对应 | 建议 | 适配方式 | 上游直接依赖 |
+| React Bits / 源码 | 动效 | AideUI 对应 | 建议 | 适配方式 | 上游直接依赖 |
 |---|---|---|---|---|---|
 | [Flex Carousel](https://reactbits.dev/components/flex-carousel) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/FlexCarousel/FlexCarousel.tsx) | 图像带连续移动，边缘折射和点击聚焦 | [ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16) | D 页面特效 | 用于作品或产品展示，持续移动和折射不作为业务默认 | ogl |
 | [Infinite Spiral](https://reactbits.dev/components/infinite-spiral) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/InfiniteSpiral/InfiniteSpiral.tsx) | 图片沿三维螺旋无限运动 | [ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16) | D 页面特效 | 展示页图像装置；没有基础控件对应 | React / 浏览器 API（未发现额外直接包导入） |
@@ -149,7 +149,7 @@
 | [Card Nav](https://reactbits.dev/components/card-nav) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/CardNav/CardNav.tsx) | 导航栏展开为多组链接卡片 | [TopBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/topbar.tsx:16)、[DropdownPanel](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/dropdown-panel.tsx:4) | D 页面特效 | 官网 mega menu 参考；后台下拉保持紧凑 MenuItem 结构 | gsap、react-icons/go |
 | [Stack](https://reactbits.dev/components/stack) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/Stack/Stack.tsx) | 可拖动或切换的堆叠卡片 | [SurfaceCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/surface-card.tsx:13)、[ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16) | C 新增能力候选 | 新增 CardStack 组合候选；不改变 SurfaceCard 基础容器职责 | motion/react |
 | [Fluid Glass](https://reactbits.dev/components/fluid-glass) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/FluidGlass/FluidGlass.tsx) | 三维玻璃折射内容并随交互移动 | [SurfaceCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/surface-card.tsx:13) | D 页面特效 | 展示专用，不能用来替换所有白底信息容器 | @react-three/drei、@react-three/fiber、maath、three |
-| [Pill Nav](https://reactbits.dev/components/pill-nav) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/PillNav/PillNav.tsx) | 胶囊导航的背景扩展与文字切换 | [TabBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/tab-bar.tsx:32)、[ButtonGroup](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/button-group.tsx:24)、[TopBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/topbar.tsx:16) | B 核心可选 | 提取选中层过渡；沿用 Forge 的导航几何和密度 | gsap、react-router-dom |
+| [Pill Nav](https://reactbits.dev/components/pill-nav) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/PillNav/PillNav.tsx) | 胶囊导航的背景扩展与文字切换 | [TabBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/tab-bar.tsx:32)、[ButtonGroup](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/button-group.tsx:24)、[TopBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/topbar.tsx:16) | B 核心可选 | 提取选中层过渡；沿用 AideUI 的导航几何和密度 | gsap、react-router-dom |
 | [Tilted Card](https://reactbits.dev/components/tilted-card) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/TiltedCard/TiltedCard.tsx) | 卡片随指针三维倾斜并带浮动说明 | [ImageStatCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-stat-card.tsx:30)、[UserCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/user-card.tsx:14)、[ProfileCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/profile-card.tsx:9) | D 页面特效 | 仅展示变体，业务卡片内部操作区保持固定 | motion/react |
 | [Masonry](https://reactbits.dev/components/masonry) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/Masonry/Masonry.tsx) | 瀑布流布局与重排过渡 | [ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16) | C 新增能力候选 | 新增 Masonry 布局变体候选；属于布局能力，需先定义测量和响应式规则 | gsap |
 | [Glass Surface](https://reactbits.dev/components/glass-surface) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/GlassSurface/GlassSurface.tsx) | 玻璃表面进行背景折射与光照处理 | [SurfaceCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/surface-card.tsx:13)、[TopBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/topbar.tsx:16) | D 页面特效 | 整体主题研究项，超出本轮组件交互统一范围 | React / 浏览器 API（未发现额外直接包导入） |
@@ -159,7 +159,7 @@
 | [Staggered Menu](https://reactbits.dev/components/staggered-menu) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/StaggeredMenu/StaggeredMenu.tsx) | 大幅菜单层展开，菜单项依次出现 | [SidebarMenu](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/sidebar-menu.tsx:74)、[AppLayout](/Users/hesong/Documents/gihub_space/forge/core/src/components/layouts/app-layout.tsx:148) | B 核心可选 | 仅用于移动侧栏的短时错峰；桌面菜单不等待逐项播放 | gsap |
 | [Model Viewer](https://reactbits.dev/components/model-viewer) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/ModelViewer/ModelViewer.tsx) | 三维模型旋转查看与灯光控制 | 无直接对应 | C 新增能力候选 | 新增独立媒体查看器候选；是业务能力而非控件动效，需单独入口和按需依赖 | @react-three/drei、@react-three/fiber、three、three/examples/jsm/loaders/OBJLoader.js |
 | [Lanyard](https://reactbits.dev/components/lanyard) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/Lanyard/Lanyard.tsx) | 三维证件卡在挂绳上摆动 | [ProfileCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/profile-card.tsx:9)、[UserCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/user-card.tsx:14) | D 页面特效 | 个人介绍展示，不把物理挂绳加入后台资料卡 | @react-three/drei、@react-three/fiber、@react-three/rapier、meshline、three |
-| [Profile Card](https://reactbits.dev/components/profile-card) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/ProfileCard/ProfileCard.tsx) | 个人卡片倾斜并出现全息高光 | [ProfileCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/profile-card.tsx:9)、[UserCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/user-card.tsx:14) | D 页面特效 | 同名功能部分接近，视觉用途不同；保留 Forge 原有资料和操作结构 | React / 浏览器 API（未发现额外直接包导入） |
+| [Profile Card](https://reactbits.dev/components/profile-card) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/ProfileCard/ProfileCard.tsx) | 个人卡片倾斜并出现全息高光 | [ProfileCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/profile-card.tsx:9)、[UserCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/user-card.tsx:14) | D 页面特效 | 同名功能部分接近，视觉用途不同；保留 AideUI 原有资料和操作结构 | React / 浏览器 API（未发现额外直接包导入） |
 | [Dock](https://reactbits.dev/components/dock) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/Dock/Dock.tsx) | 鼠标靠近时图标放大并带动相邻图标 | [IconButton](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/icon-button.tsx:84)、[Toolbar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/toolbar.tsx:26)、[TopBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/topbar.tsx:16) | D 页面特效 | 可供产品快捷启动栏探索；高密度工具栏不改变点击位置和尺寸 | motion/react |
 | [Gooey Nav](https://reactbits.dev/components/gooey-nav) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/GooeyNav/GooeyNav.tsx) | 导航选中时出现粘性融合和粒子形变 | [TabBar](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/tab-bar.tsx:32)、[ToolbarPillTabs](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/toolbar.tsx:409) | B 核心可选 | 保留选中指示器移动；粒子和强粘连作为展示效果，默认关闭 | React / 浏览器 API（未发现额外直接包导入） |
 | [Pixel Card](https://reactbits.dev/components/pixel-card) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/PixelCard/PixelCard.tsx) | 卡片表面像素按状态点亮 | [SurfaceCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/surface-card.tsx:13)、[HighlightCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/highlight-card.tsx:27) | D 页面特效 | 专题或 AI 展示可选，避免像素闪烁覆盖正文 | React / 浏览器 API（未发现额外直接包导入） |
@@ -174,12 +174,12 @@
 | [Elastic Slider](https://reactbits.dev/components/elastic-slider) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/ElasticSlider/ElasticSlider.tsx) | 滑块拖拽和越界产生弹性反馈 | 无直接对应 | C 新增能力候选 | 新增 Slider 候选；与 WakeSlider 共用一个输入契约，样式作为变体 | motion/react |
 | [Counter](https://reactbits.dev/components/counter) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/Counter/Counter.tsx) | 各数位沿竖向滚动形成数字变化 | [StatCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/stat-card.tsx:32)、[BalanceCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/balance-card.tsx:30)、[CellNumber](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/data-table.tsx:432)、[ChartValueRow](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/charts/chart-value-row.tsx:17) | B 核心可选 | 适合少量关键指标；表格数字默认静态，读屏读取最终值 | motion/react |
 | [Infinite Menu](https://reactbits.dev/components/infinite-menu) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/InfiniteMenu/InfiniteMenu.tsx) | 可拖动旋转的三维图像菜单 | [ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16) | D 页面特效 | 属于探索式图像导航；不替换 SidebarMenu 或下拉菜单 | gl-matrix |
-| [Stepper](https://reactbits.dev/components/stepper) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/Stepper/Stepper.tsx) | 步骤标记、连接线和内容面板过渡 | [Stepper](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/stepper.tsx:17) | B 核心可选 | Forge Stepper 目前是无文字的点条指示器；可增强宽度和颜色过渡。带标题、连接线、内容切换的向导需要新增组合组件 | motion/react |
+| [Stepper](https://reactbits.dev/components/stepper) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/Stepper/Stepper.tsx) | 步骤标记、连接线和内容面板过渡 | [Stepper](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/stepper.tsx:17) | B 核心可选 | AideUI Stepper 目前是无文字的点条指示器；可增强宽度和颜色过渡。带标题、连接线、内容切换的向导需要新增组合组件 | motion/react |
 | [Bounce Cards](https://reactbits.dev/components/bounce-cards) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Components/BounceCards/BounceCards.tsx) | 卡片弹跳入场并响应悬停 | [SurfaceCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/surface-card.tsx:13)、[ProjectCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/project-card.tsx:25)、[UserCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/user-card.tsx:14) | D 页面特效 | 可借鉴短时淡入；大幅弹跳不用于业务默认 | gsap |
 
 ### Animations（40 项）
 
-| React Bits / 源码 | 动效 | Forge 对应 | 建议 | 适配方式 | 上游直接依赖 |
+| React Bits / 源码 | 动效 | AideUI 对应 | 建议 | 适配方式 | 上游直接依赖 |
 |---|---|---|---|---|---|
 | [Electric Logo](https://reactbits.dev/animations/electric-logo) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/ElectricLogo/ElectricLogo.tsx) | 标志轮廓呈电流流动并跟随指针 | 无直接对应 | D 页面特效 | 品牌标志动画，没有公共业务组件对应 | ogl |
 | [Dither Veil](https://reactbits.dev/animations/dither-veil) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/DitherVeil/DitherVeil.tsx) | 指针擦开抖色图片，随后逐格恢复 | [ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16)、[ImageStatCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-stat-card.tsx:30) | D 页面特效 | 创意图片揭示，非后台媒体默认展示 | ogl |
@@ -192,7 +192,7 @@
 | [Pixel Swap](https://reactbits.dev/animations/pixel-swap) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/PixelSwap/PixelSwap.tsx) | 像素聚拢遮盖内容，交换后再消散 | [ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16)、[SurfaceCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/surface-card.tsx:13) | D 页面特效 | 展示转场，不适合高频操作反馈 | React / 浏览器 API（未发现额外直接包导入） |
 | [Cursor Grid](https://reactbits.dev/animations/cursor-grid) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/CursorGrid/CursorGrid.tsx) | 指针附近网格点亮并产生点击脉冲 | 无直接对应 | D 页面特效 | 独立装饰画布，非 DataTable 表格 | React / 浏览器 API（未发现额外直接包导入） |
 | [Animated Content](https://reactbits.dev/animations/animated-content) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/AnimatedContent/AnimatedContent.tsx) | 内容入场时位移、缩放和透明度按参数变化 | [DropdownPanel](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/dropdown-panel.tsx:4)、[FilterPanel](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/filter-panel.tsx:7)、[ConfirmationDialog](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/confirmation-dialog.tsx:37)、[ListGroup](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/list-group.tsx:10)、[Datepicker](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/forms/datepicker.tsx:51)、[ToolbarDatepicker](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/toolbar.tsx:205) | A 核心优先 | 只借鉴短位移淡入；浮层需要另做关闭保留挂载，滚动触发包装器不能直接替代浮层状态机 | gsap、gsap/ScrollTrigger |
-| [Fade Content](https://reactbits.dev/animations/fade-content) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/FadeContent/FadeContent.tsx) | 内容达到可视阈值后透明度和模糊过渡 | [DropdownPanel](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/dropdown-panel.tsx:4)、[TooltipBubble](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/tooltip.tsx:41)、[ConfirmationDialog](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/confirmation-dialog.tsx:37) | A 核心优先 | 上游为滚动触发淡入与可选定时消失；只借鉴淡入曲线，Forge 需按 open 状态另做退出保留挂载和取消机制 | gsap、gsap/ScrollTrigger |
+| [Fade Content](https://reactbits.dev/animations/fade-content) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/FadeContent/FadeContent.tsx) | 内容达到可视阈值后透明度和模糊过渡 | [DropdownPanel](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/dropdown-panel.tsx:4)、[TooltipBubble](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/tooltip.tsx:41)、[ConfirmationDialog](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/confirmation-dialog.tsx:37) | A 核心优先 | 上游为滚动触发淡入与可选定时消失；只借鉴淡入曲线，AideUI 需按 open 状态另做退出保留挂载和取消机制 | gsap、gsap/ScrollTrigger |
 | [Electric Border](https://reactbits.dev/animations/electric-border) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/ElectricBorder/ElectricBorder.tsx) | 边框呈抖动电弧和辉光 | [HighlightCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/highlight-card.tsx:27) | D 页面特效 | 强装饰，非选中或错误状态表达 | React / 浏览器 API（未发现额外直接包导入） |
 | [Orbit Images](https://reactbits.dev/animations/orbit-images) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/OrbitImages/OrbitImages.tsx) | 图像沿 SVG 轨道环绕 | [AvatarGroup](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/avatar.tsx:93)、[ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16) | D 页面特效 | 展示页关系示意，成员列表保持可扫描 | motion/react |
 | [Pixel Transition](https://reactbits.dev/animations/pixel-transition) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Animations/PixelTransition/PixelTransition.tsx) | 悬停触发像素遮罩，切换前后内容 | [ImageStatCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-stat-card.tsx:30)、[ImageGrid](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/image-grid.tsx:16) | D 页面特效 | 展示图片转换，不用于菜单进出场 | gsap |
@@ -224,7 +224,7 @@
 
 ### Text Animations（33 项）
 
-| React Bits / 源码 | 动效 | Forge 对应 | 建议 | 适配方式 | 上游直接依赖 |
+| React Bits / 源码 | 动效 | AideUI 对应 | 建议 | 适配方式 | 上游直接依赖 |
 |---|---|---|---|---|---|
 | [Tech Text](https://reactbits.dev/text-animations/tech-text) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/TechText/TechText.tsx) | 字形变为虚线路径，可拖动后弹回 | [PageHeader](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/page-header.tsx:101) | D 页面特效 | 互动品牌标题，不用于业务文字 | React / 浏览器 API（未发现额外直接包导入） |
 | [Text Loop](https://reactbits.dev/text-animations/text-loop) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/TextLoop/TextLoop.tsx) | 文字沿可调 SVG 曲线路径连续流动 | 无直接对应 | D 页面特效 | 页面文字装置，不用于基础组件 | gsap |
@@ -245,7 +245,7 @@
 | [Text Pressure](https://reactbits.dev/text-animations/text-pressure) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/TextPressure/TextPressure.tsx) | 字符按指针位置改变字重宽度 | [PageHeader](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/page-header.tsx:101) | D 页面特效 | 需可变字体和空间，后台排版保持稳定 | React / 浏览器 API（未发现额外直接包导入） |
 | [Curved Loop](https://reactbits.dev/text-animations/curved-loop) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/CurvedLoop/CurvedLoop.tsx) | 文字沿弧线循环并可拖动 | 无直接对应 | D 页面特效 | 页面跑马灯展示，不用于操作标签 | React / 浏览器 API（未发现额外直接包导入） |
 | [Fuzzy Text](https://reactbits.dev/text-animations/fuzzy-text) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/FuzzyText/FuzzyText.tsx) | 文字噪声抖动并响应悬停 | [PageHeader](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/page-header.tsx:101) | D 页面特效 | 适合独立错误页视觉，不遮挡错误说明 | React / 浏览器 API（未发现额外直接包导入） |
-| [Gradient Text](https://reactbits.dev/text-animations/gradient-text) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/GradientText/GradientText.tsx) | 文字渐变色连续流动 | [PageHeader](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/page-header.tsx:101)、[HighlightCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/highlight-card.tsx:27) | D 页面特效 | 品牌展示效果；正文和状态使用 Forge 语义颜色 | motion/react |
+| [Gradient Text](https://reactbits.dev/text-animations/gradient-text) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/GradientText/GradientText.tsx) | 文字渐变色连续流动 | [PageHeader](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/page-header.tsx:101)、[HighlightCard](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/highlight-card.tsx:27) | D 页面特效 | 品牌展示效果；正文和状态使用 AideUI 语义颜色 | motion/react |
 | [Falling Text](https://reactbits.dev/text-animations/falling-text) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/FallingText/FallingText.tsx) | 文字受重力掉落碰撞 | 无直接对应 | D 页面特效 | 页面物理展示，无基础组件对应 | matter-js |
 | [Text Cursor](https://reactbits.dev/text-animations/text-cursor) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/TextCursor/TextCursor.tsx) | 文字跟随鼠标并留下副本拖尾 | 无直接对应 | E 不建议后台 | 不用于后台；持续拖尾影响操作目标与正文阅读 | motion/react |
 | [Decrypted Text](https://reactbits.dev/text-animations/decrypted-text) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/TextAnimations/DecryptedText/DecryptedText.tsx) | 随机字符逐步解码为文字 | [PageHeader](/Users/hesong/Documents/gihub_space/forge/core/src/components/ui/page-header.tsx:101) | D 页面特效 | 专题标题可用；不能把实际加解密状态伪装成动画 | motion/react |
@@ -262,7 +262,7 @@
 
 ### Backgrounds（58 项）
 
-| React Bits / 源码 | 动效 | Forge 对应 | 建议 | 适配方式 | 上游直接依赖 |
+| React Bits / 源码 | 动效 | AideUI 对应 | 建议 | 适配方式 | 上游直接依赖 |
 |---|---|---|---|---|---|
 | [Micro Slats](https://reactbits.dev/backgrounds/micro-slats) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Backgrounds/MicroSlats/MicroSlats.tsx) | 微型栅片形成透视波面，并响应流体扰动 | 无直接对应 | D 页面特效 | 无直接 core 组件对应；仅作官网、登录或专题页面的独立背景，按需加载；不作为 AppLayout 全局默认背景 | ogl |
 | [Shape Waves](https://reactbits.dev/backgrounds/shape-waves) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Backgrounds/ShapeWaves/ShapeWaves.tsx) | 几何图形场沿波纹改变亮度和大小 | 无直接对应 | D 页面特效 | 无直接 core 组件对应；仅作官网、登录或专题页面的独立背景，按需加载；不作为 AppLayout 全局默认背景 | vgpu |
@@ -323,7 +323,7 @@
 | [Liquid Chrome](https://reactbits.dev/backgrounds/liquid-chrome) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Backgrounds/LiquidChrome/LiquidChrome.tsx) | 液态铬表面反射与流动 | 无直接对应 | D 页面特效 | 无直接 core 组件对应；仅作官网、登录或专题页面的独立背景，按需加载；不作为 AppLayout 全局默认背景 | ogl |
 | [Balatro](https://reactbits.dev/backgrounds/balatro) · [源码](https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/ts-tailwind/Backgrounds/Balatro/Balatro.tsx) | 旋涡式像素着色器背景 | 无直接对应 | D 页面特效 | 无直接 core 组件对应；仅作官网、登录或专题页面的独立背景，按需加载；不作为 AppLayout 全局默认背景 | ogl |
 
-## 7. Forge 反向查找与未覆盖项
+## 7. AideUI 反向查找与未覆盖项
 
 另附 `forge-reverse.csv`，覆盖从当前 barrel 解析出的 173 个大写开头的组件/视觉导出（含子组件和视觉辅助件，排除类型与全大写常量）。可按自己的组件名查到全部参考及其中 A/B 候选。A/B/C/D/E 的弱关联会保留，避免把“可参考外观”误认作“可直接替换”。
 
@@ -334,8 +334,8 @@
 ## 8. 交付与核对
 
 - `mapping.csv`：211 行逐项清单，适合筛选和安排实施。
-- `catalog.json`：相同映射、上游固定 SHA、主文件哈希、Forge 源文件哈希与核查范围。
-- `forge-reverse.csv`：从 Forge 导出反查 React Bits 参考。
+- `catalog.json`：相同映射、上游固定 SHA、主文件哈希、AideUI 源文件哈希与核查范围。
+- `forge-reverse.csv`：从 AideUI 导出反查 React Bits 参考。
 - `index.html`：本地可搜索、按分类和建议过滤的清单，不依赖外部脚本或服务。
 
-核对：211 项无重复、无缺失；每项 TS-TW 主源码均存在；所有填写的 Forge 目标均能解析到实际公共导出和存在的本地文件。官方菜单与实时 llms.txt 名称集合一致。仅新增本研究目录，未编辑业务组件、依赖或既有合并冲突。本轮不执行实现测试；浏览器交互与视觉验收留待实际动效改造。
+核对：211 项无重复、无缺失；每项 TS-TW 主源码均存在；所有填写的 AideUI 目标均能解析到实际公共导出和存在的本地文件。官方菜单与实时 llms.txt 名称集合一致。仅新增本研究目录，未编辑业务组件、依赖或既有合并冲突。本轮不执行实现测试；浏览器交互与视觉验收留待实际动效改造。

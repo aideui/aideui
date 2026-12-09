@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Avatar, Button, CommandSearch, Modal, Popover, TabBar, TextArea, Toggle, cn } from "@forge-ui-official/core";
+import { Avatar, Button, CommandSearch, Modal, Popover, TabBar, TextArea, Toggle, cn } from "@aideui/core";
 import {
   AltArrowDownLinear,
   AltArrowRightLinear,
@@ -19,7 +19,7 @@ import {
   PenBold,
   SettingsBold,
   UserPlusBold,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import { PROJECTS, THREADS } from "./_data";
 
 export const BASE = "/templates/ai-chat";
@@ -56,7 +56,7 @@ export function AiChatShell({ children }: { children: ReactNode }) {
         <aside className="flex w-[264px] shrink-0 flex-col">
           <div className="flex h-14 items-center justify-between px-4">
             <Link href={BASE} className="text-base font-semibold tracking-fg">
-              Forge
+              AideUI
             </Link>
             <IconAction label="收起侧栏" onClick={() => setSidebarOpen(false)}>
               <SidebarMinimalisticLinear size={18} />
@@ -212,7 +212,7 @@ function SettingsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
   const [tab, setTab] = useState(0);
   const [theme, setTheme] = useState("跟随系统");
   const [prefs, setPrefs] = useState({ enterToSend: true, showReasoning: true, memory: true, history: true, training: false });
-  const [about, setAbout] = useState("我负责比特林克的官网和数据集控制台前端，用 Next.js 和 Forge UI。回答请用简体中文，代码注释用英文。");
+  const [about, setAbout] = useState("我负责比特林克的官网和数据集控制台前端，用 Next.js 和 AideUI。回答请用简体中文，代码注释用英文。");
   const toggle = (key: keyof typeof prefs) => setPrefs((previous) => ({ ...previous, [key]: !previous[key] }));
 
   return (

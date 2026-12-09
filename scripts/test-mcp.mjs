@@ -14,9 +14,9 @@ test("all tool handlers, pagination, lookup failures", () => {
   assert.equal(component.defaults.variant, '"soft"');
   assert.equal(component.defaults.color, '"grey"');
   assert.ok(component.props.some(prop => prop.name === "label"));
-  assert.ok(component.import.includes("@forge-ui-official/core"));
+  assert.ok(component.import.includes("@aideui/core"));
   const screen = executeTool("get_screen", { slug: "dashboards/analytics" });
-  assert.equal(screen.previewUrl, "https://www.forgeui.org/templates/dashboards/analytics");
+  assert.equal(screen.previewUrl, "https://aideui.com/templates/dashboards/analytics");
 });
 test("search ranks by relevance across languages and keywords", () => {
   const top = (query, type = "all") => executeTool("search", { query, type, page: 1, pageSize: 5 }).items.map(item => item.slug);
@@ -55,7 +55,7 @@ test("recommend and tokens", () => {
   assert.ok(executeTool("get_tokens", { layer: "primitive" }).tokens.some(token => token.name === "--fg-blue-500"));
 });
 test("SDK initialize, every tool, resource, prompt and errors", async () => {
-  const client = new Client({ name: "forge-test", version: "1.0.0" });
+  const client = new Client({ name: "aideui-test", version: "1.0.0" });
   const transport = new StreamableHTTPClientTransport(url, process.env.MCP_TEST_URL ? {} : { fetch: async (input, init) => handleRequest(new Request(input, init)) });
   try {
     await client.connect(transport);
@@ -71,9 +71,9 @@ test("SDK initialize, every tool, resource, prompt and errors", async () => {
     assert.equal((await client.callTool({ name: "list_guides", arguments: {} })).structuredContent.result.pageSize, 20);
     assert.equal((await client.callTool({ name: "get_guide", arguments: { slug: "missing" } })).isError, true);
     assert.equal((await client.listResources()).resources.length, 1);
-    assert.ok((await client.readResource({ uri: "forge://rules" })).contents.length);
+    assert.ok((await client.readResource({ uri: "aideui://rules" })).contents.length);
     assert.equal((await client.listPrompts()).prompts.length, 2);
-    assert.ok((await client.getPrompt({ name: "forge-dashboard", arguments: { goal: "运营看板" } })).messages.length);
+    assert.ok((await client.getPrompt({ name: "aideui-dashboard", arguments: { goal: "运营看板" } })).messages.length);
     assert.equal((await client.callTool({ name: "missing", arguments: {} })).isError, true);
   } finally { await client.close(); }
 });

@@ -20,7 +20,7 @@ const parts: AgentMessagePart[] = [
   { type: "data-unknown", value: 1 },
 ];
 
-test("AgentParts maps AI SDK parts to Forge components", () => {
+test("AgentParts maps AI SDK parts to AideUI components", () => {
   const html = renderToStaticMarkup(<AgentParts parts={parts} />);
   for (const text of ["思考", "getInventory", "getPrice", "调用了 2 次工具", "价格服务超时", "1 个来源", "补货清单.csv", "text/csv"]) assert.ok(html.includes(text), text);
   assert.ok(!html.includes("思考过程"), "reasoning before tool calls is a row of their group, not a block of its own");

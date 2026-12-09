@@ -2,7 +2,7 @@
 
 /**
  * Interaction pattern adapted from Beautiful UI (MIT, Shane Levine).
- * Forge rewrite: fg-* tokens + solar-icon-set. Plays rows in by itself and renders them with
+ * AideUI rewrite: fg-* tokens + solar-icon-set. Plays rows in by itself and renders them with
  * Reasoning; for a live model run, drive Reasoning directly.
  */
 

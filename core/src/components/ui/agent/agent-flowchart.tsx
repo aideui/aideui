@@ -2,7 +2,7 @@
 
 /**
  * Interaction pattern adapted from Beautiful UI (MIT, Shane Levine).
- * Forge rewrite: fg-* tokens. Static/selectable nodes, no drag engine.
+ * AideUI rewrite: fg-* tokens. Static/selectable nodes, no drag engine.
  */
 
 import { useState } from "react";

@@ -10,7 +10,7 @@ const { test } = require(`${nodeProtocol}test`);
 import * as icons from "../src/icons";
 import { BellBoldDuotone, MagniferLinear, PlusLinear } from "../src/icons";
 
-test("Forge icon compatibility layer exposes the complete stable icon surface", () => {
+test("AideUI icon compatibility layer exposes the complete stable icon surface", () => {
   assert.equal(Object.keys(icons).length, 198);
   assert.ok(icons.StopBold);
   assert.ok(BellBoldDuotone);
@@ -23,7 +23,7 @@ test("Forge icon compatibility layer exposes the complete stable icon surface", 
   }
 });
 
-test("Forge icons preserve size, color, accessibility, and inline defaults", () => {
+test("AideUI icons preserve size, color, accessibility, and inline defaults", () => {
   const html = renderToStaticMarkup(
     createElement(BellBoldDuotone, {
       "aria-label": "通知",
@@ -39,7 +39,7 @@ test("Forge icons preserve size, color, accessibility, and inline defaults", () 
   assert.match(html, /display:inline-block/);
 });
 
-test("Forge icons default to the legacy 16px currentColor contract", () => {
+test("AideUI icons default to the legacy 16px currentColor contract", () => {
   const html = renderToStaticMarkup(createElement(MagniferLinear));
 
   assert.match(html, /width:16px/);

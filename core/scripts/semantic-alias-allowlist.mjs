@@ -1,4 +1,4 @@
-// Figma calls these variants "orange", while the source color is Forge Red.
+// Figma calls these variants "orange", while the source color is AideUI Red.
 // Each exact [relative path, alias path, token value] fingerprint is approved once.
 export const approvedSemanticAliases = [
   ["src/components/ui/avatar.tsx", "avatarInitialColors.orange.bg", "bg-fg-red-100"],

@@ -2,7 +2,7 @@
 
 /**
  * Interaction pattern adapted from Beautiful UI (MIT, Shane Levine).
- * Forge implementation with Solar icons and shared component tokens.
+ * AideUI implementation with Solar icons and shared component tokens.
  */
 
 import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";

@@ -20,7 +20,7 @@ export const CODE_IMPORT = `import {
   PromptSuggestions,
   ArtifactCard,
   AgentParts,
-} from "@forge-ui-official/core";`;
+} from "@aideui/core";`;
 
 export const CODE_CONVERSATION = `<Conversation followKey={messages.length}>
   {messages.map(message => (
@@ -269,7 +269,7 @@ export const KIT_CODE = {
 />`,
   welcome: `<AgentWelcome title="你好，我是运营助手" description="改数据前都会先问你。" />
 <ChatInputBar quickActions={quickActions} hasMessages={false} onSend={send} />`,
-  panel: `<AgentPanel title="Forge Agent" open={open} onOpenChange={setOpen} sessions={sessions} onNewChat={newChat}
+  panel: `<AgentPanel title="AideUI Agent" open={open} onOpenChange={setOpen} sessions={sessions} onNewChat={newChat}
   empty={<AgentWelcome size="sm" title="有什么可以帮你？" />} composer={{ onSend: send }}>
   {turns}
 </AgentPanel>`,

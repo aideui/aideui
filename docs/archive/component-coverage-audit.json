@@ -3833,9 +3833,9 @@
                 ]
               },
               "logoText": {
-                "text": "\"Forge 案例\"",
+                "text": "\"AideUI 案例\"",
                 "values": [
-                  "Forge 案例"
+                  "AideUI 案例"
                 ],
                 "inferred": []
               }
@@ -3878,9 +3878,9 @@
                 ]
               },
               "logoText": {
-                "text": "\"Forge 案例\"",
+                "text": "\"AideUI 案例\"",
                 "values": [
-                  "Forge 案例"
+                  "AideUI 案例"
                 ],
                 "inferred": []
               }
@@ -3925,9 +3925,9 @@
                 ]
               },
               "logoText": {
-                "text": "\"Forge 案例\"",
+                "text": "\"AideUI 案例\"",
                 "values": [
-                  "Forge 案例"
+                  "AideUI 案例"
                 ],
                 "inferred": []
               }
@@ -3970,9 +3970,9 @@
                 ]
               },
               "logoText": {
-                "text": "\"Forge 案例\"",
+                "text": "\"AideUI 案例\"",
                 "values": [
-                  "Forge 案例"
+                  "AideUI 案例"
                 ],
                 "inferred": []
               }
@@ -4586,9 +4586,9 @@
               ]
             },
             "logoText": {
-              "text": "\"Forge\"",
+              "text": "\"AideUI\"",
               "values": [
-                "Forge"
+                "AideUI"
               ],
               "inferred": []
             },
@@ -4705,9 +4705,9 @@
               ]
             },
             "logoText": {
-              "text": "\"Forge\"",
+              "text": "\"AideUI\"",
               "values": [
-                "Forge"
+                "AideUI"
               ],
               "inferred": []
             },
@@ -4824,9 +4824,9 @@
               "inferred": []
             },
             "teamName": {
-              "text": "\"Forge Studio\"",
+              "text": "\"AideUI Studio\"",
               "values": [
-                "Forge Studio"
+                "AideUI Studio"
               ],
               "inferred": []
             },
@@ -5000,9 +5000,9 @@
               "inferred": []
             },
             "logoText": {
-              "text": "\"Forge Agent\"",
+              "text": "\"AideUI Agent\"",
               "values": [
-                "Forge Agent"
+                "AideUI Agent"
               ],
               "inferred": []
             },
@@ -37659,9 +37659,9 @@
               "inferred": []
             },
             "content": {
-              "text": "\"Yes. I will compare it against the Protask screenshot and Forge DataTable.\"",
+              "text": "\"Yes. I will compare it against the Protask screenshot and AideUI DataTable.\"",
               "values": [
-                "Yes. I will compare it against the Protask screenshot and Forge DataTable."
+                "Yes. I will compare it against the Protask screenshot and AideUI DataTable."
               ],
               "inferred": []
             },
@@ -38118,7 +38118,7 @@
                 "inferred": []
               },
               "models": {
-                "text": "[{id:\"quick\",label:\"Forge 快速模型\"},{id:\"deep\",label:\"Forge 推理模型\"}]",
+                "text": "[{id:\"quick\",label:\"AideUI 快速模型\"},{id:\"deep\",label:\"AideUI 推理模型\"}]",
                 "values": [],
                 "inferred": []
               },
@@ -38198,7 +38198,7 @@
                 "inferred": []
               },
               "models": {
-                "text": "[{id:\"quick\",label:\"Forge 快速模型\"}]",
+                "text": "[{id:\"quick\",label:\"AideUI 快速模型\"}]",
                 "values": [],
                 "inferred": []
               },
@@ -38282,7 +38282,7 @@
                 "inferred": []
               },
               "models": {
-                "text": "[\n              { id: \"fast\", label: \"Forge Fast\" },\n              { id: \"think\", label: \"Forge Think\" },\n            ]",
+                "text": "[\n              { id: \"fast\", label: \"AideUI Fast\" },\n              { id: \"think\", label: \"AideUI Think\" },\n            ]",
                 "values": [],
                 "inferred": []
               },
@@ -38547,7 +38547,7 @@
                 "inferred": []
               },
               "models": {
-                "text": "[{id:\"quick\",label:\"Forge 快速模型\"},{id:\"deep\",label:\"Forge 推理模型\"}]",
+                "text": "[{id:\"quick\",label:\"AideUI 快速模型\"},{id:\"deep\",label:\"AideUI 推理模型\"}]",
                 "values": [],
                 "inferred": []
               },
@@ -38627,7 +38627,7 @@
                 "inferred": []
               },
               "models": {
-                "text": "[{id:\"quick\",label:\"Forge 快速模型\"}]",
+                "text": "[{id:\"quick\",label:\"AideUI 快速模型\"}]",
                 "values": [],
                 "inferred": []
               },
@@ -39819,7 +39819,7 @@
               "inferred": []
             },
             "models": {
-              "text": "[\n                { id: \"fast\", label: \"Forge Fast\" },\n                { id: \"think\", label: \"Forge Think\" },\n              ]",
+              "text": "[\n                { id: \"fast\", label: \"AideUI Fast\" },\n                { id: \"think\", label: \"AideUI Think\" },\n              ]",
               "values": [],
               "inferred": []
             },
@@ -54869,9 +54869,9 @@
                 "inferred": []
               },
               "title": {
-                "text": "\"Forge\"",
+                "text": "\"AideUI\"",
                 "values": [
-                  "Forge"
+                  "AideUI"
                 ],
                 "inferred": []
               },
@@ -76686,14 +76686,14 @@
                 "inferred": []
               },
               "subtitle": {
-                "text": "en ? \"Forge team · Today\" : \"Forge 团队 · 今天\"",
+                "text": "en ? \"AideUI team · Today\" : \"AideUI 团队 · 今天\"",
                 "values": [
-                  "Forge team · Today",
-                  "Forge 团队 · 今天"
+                  "AideUI team · Today",
+                  "AideUI 团队 · 今天"
                 ],
                 "inferred": [
-                  "Forge team · Today",
-                  "Forge 团队 · 今天"
+                  "AideUI team · Today",
+                  "AideUI 团队 · 今天"
                 ]
               },
               "lead": {
@@ -101196,14 +101196,14 @@
                 ]
               },
               "subtitle": {
-                "text": "en ? \"Today · Forge team\" : \"今天 · Forge 团队\"",
+                "text": "en ? \"Today · AideUI team\" : \"今天 · AideUI 团队\"",
                 "values": [
-                  "Today · Forge team",
-                  "今天 · Forge 团队"
+                  "Today · AideUI team",
+                  "今天 · AideUI 团队"
                 ],
                 "inferred": [
-                  "Today · Forge team",
-                  "今天 · Forge 团队"
+                  "Today · AideUI team",
+                  "今天 · AideUI 团队"
                 ]
               },
               "className": {

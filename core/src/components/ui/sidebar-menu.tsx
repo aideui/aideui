@@ -81,7 +81,7 @@ function SidebarRow({
 
 export function SidebarMenu({
   logo,
-  logoText = "Forge",
+  logoText = "AideUI",
   teamName,
   teamAvatar,
   teamMemberCount,
@@ -108,9 +108,9 @@ export function SidebarMenu({
   accent?: SidebarMenuAccent;
   mode?: SidebarMenuMode;
   bgMode?: SidebarMenuBgMode;
-  /** Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. */
   width?: string;
-  /** Minimized sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Minimized sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. */
   railWidth?: string;
   onMenuCollapse?: () => void;
   className?: string;

@@ -18,7 +18,7 @@ const atlas = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs/design/a
   coreBaseline: string;
   sheets: Sheet[];
 };
-const href = (id: string) => `/design/forge-design-atlas.html#${id}`;
+const href = (id: string) => `/design/aideui-design-atlas.html#${id}`;
 const pageSheets = ["list", "form", "settings", "detail"].map((id) => atlas.sheets.find((sheet) => sheet.id === id)!);
 const outdated = atlas.sheets.filter((sheet) => sheet.status === "outdated");
 
@@ -28,14 +28,14 @@ export default function DesignAtlasPage() {
       <DocHeader
         breadcrumbs={[{ label: "文档", href: "/docs" }, { label: "线稿图集" }]}
         title="线稿图集"
-        description={`Forge 组件与页面的结构尺寸线稿，共 ${atlas.sheets.length} 张：每张图标出槽位、间距与伸缩方式，附变量表、使用规则和待决策项。`}
+        description={`AideUI 组件与页面的结构尺寸线稿，共 ${atlas.sheets.length} 张：每张图标出槽位、间距与伸缩方式，附变量表、使用规则和待决策项。`}
       />
       <DocSection {...toc[0]}>
         <p>
           图集是一个独立的 HTML 页面，黑白线稿，不依赖站点样式，可以直接收藏或离线保存。
         </p>
         <p>
-          <a href="/design/forge-design-atlas.html" className="font-medium text-fg-blue hover:underline">打开线稿图集 →</a>
+          <a href="/design/aideui-design-atlas.html" className="font-medium text-fg-blue hover:underline">打开线稿图集 →</a>
         </p>
       </DocSection>
       <DocSection {...toc[1]}>
@@ -57,7 +57,7 @@ export default function DesignAtlasPage() {
       </DocSection>
       <DocSection {...toc[3]}>
         <p>
-          当前为规范提案 {atlas.version}（{atlas.date}），适用 core {atlas.coreCurrent}。组件图基于 core {atlas.coreBaseline} 绘制，之后尺寸有变化的在对应图内标注；Forge Agent 组件尚未纳入。
+          当前为规范提案 {atlas.version}（{atlas.date}），适用 core {atlas.coreCurrent}。组件图基于 core {atlas.coreBaseline} 绘制，之后尺寸有变化的在对应图内标注；AideUI Agent 组件尚未纳入。
         </p>
         {outdated.length > 0 && (
           <p>

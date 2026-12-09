@@ -10,9 +10,9 @@ export type PageTakeover = {
 };
 
 /**
- * The page takeover Forge Agent shows while it operates a page — the pointer, the frame, the bar with
+ * The page takeover AideUI Agent shows while it operates a page — the pointer, the frame, the bar with
  * 停止, and the user's own clicks and keys held off — for apps that drive the page with their own
- * logic, such as forge-starter filling a form for review. End it before the user has to act.
+ * logic, such as AideUI Starter filling a form for review. End it before the user has to act.
  */
 export function takeOverPage({ label, onStop }: { label: string; onStop?: () => void }): PageTakeover {
   let active = true;

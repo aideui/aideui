@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@forge-ui-official/core";
+import { cn } from "@aideui/core";
 import { asset } from "@/lib/asset";
 import { SiteSearch } from "./site-search";
 import { ThemeToggle } from "./theme-toggle";
@@ -11,7 +11,7 @@ import { LanguageSwitch } from "./language-switch";
 const tabs = [
   { href: "/docs", label: "文档" },
   { href: "/components", label: "组件", also: "/cases" },
-  { href: "/agent", label: "Forge Agent" },
+  { href: "/agent", label: "AideUI Agent" },
   { href: "/blocks", label: "页面组件" },
   { href: "/templates", label: "模板" },
   { href: "/articles", label: "文章" },
@@ -32,9 +32,9 @@ export function SiteHeader({ tone = "default" }: { tone?: "default" | "blend" })
         <div className="flex w-auto shrink-0 items-center px-3 sm:px-4 lg:w-64">
           <Link href="/" className="flex items-center gap-2 sm:px-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/forge-logo-v2.svg")} alt="Forge" className="site-logo size-7" />
+            <img src={asset("/images/aideui-logo-v2.svg")} alt="AideUI" className="site-logo size-7" />
             <span className="hidden font-display text-lg font-bold tracking-fg text-fg-black sm:inline">
-              Forge
+              AideUI
             </span>
           </Link>
         </div>
@@ -69,7 +69,7 @@ export function SiteHeader({ tone = "default" }: { tone?: "default" | "blend" })
           <ThemeToggle />
           <div className="hidden items-center md:flex">
             <a
-              href="https://github.com/forge-ui/forge"
+              href="https://github.com/aideui/aideui"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"

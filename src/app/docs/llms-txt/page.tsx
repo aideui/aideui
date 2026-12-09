@@ -16,8 +16,8 @@ const files = [
   { href: "/DESIGN.md", description: "一页纸视觉规则。" },
 ];
 
-const usage = `请先读 https://www.forgeui.org/llms.txt ，
-再按需读取 llms-components.md 里的组件参数，用 Forge 实现这个页面：……`;
+const usage = `请先读 https://aideui.com/llms.txt ，
+再按需读取 llms-components.md 里的组件参数，用 AideUI 实现这个页面：……`;
 
 export default function LlmsTxtPage() {
   return (
@@ -25,7 +25,7 @@ export default function LlmsTxtPage() {
       <DocHeader
         breadcrumbs={[{ label: "文档", href: "/docs" }, { label: "LLMs.txt" }]}
         title="LLMs.txt"
-        description="把 Forge 文档整理成纯文本，方便 ChatGPT、Claude 等不装 Skill 的助手直接读取。"
+        description="把 AideUI 文档整理成纯文本，方便 ChatGPT、Claude 等不装 Skill 的助手直接读取。"
       />
       <DocSection {...toc[0]}>
         <ul className="flex flex-col gap-3">

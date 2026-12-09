@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { cn, TabBar } from "@forge-ui-official/core";
-import { ArrowRightLinear, ChartSquareLinear, LockKeyholeLinear, PenLinear, StarsLinear, WidgetLinear } from "@forge-ui-official/core/icons";
+import { cn, TabBar } from "@aideui/core";
+import { ArrowRightLinear, ChartSquareLinear, LockKeyholeLinear, PenLinear, StarsLinear, WidgetLinear } from "@aideui/core/icons";
 import { CodeBlock } from "../components/_api-table";
 import { AGENT_DEMOS } from "./_kit/_agent-entries";
 import { GALLERY_PREVIEWS } from "./_kit/_gallery-previews";
@@ -11,11 +11,11 @@ import { AGENT_ENTRIES, AGENT_GROUPS, AGENT_PURPOSE, type AgentEntryMeta } from 
 import { HeroRun } from "./scenarios/_scenarios";
 
 const SETUP = [
-  { title: "装包", code: `pnpm add @forge-ui-official/agent zod` },
+  { title: "装包", code: `pnpm add @aideui/agent zod` },
   {
     title: "服务端接口",
     code: `// app/api/agent/route.ts
-import { createAgentHandler, createOpenAICompatible } from "@forge-ui-official/agent/server";
+import { createAgentHandler, createOpenAICompatible } from "@aideui/agent/server";
 
 const provider = createOpenAICompatible({ name: "my-agent", baseURL: process.env.AGENT_BASE_URL!, apiKey: process.env.AGENT_API_KEY! });
 
@@ -24,10 +24,10 @@ export const POST = createAgentHandler({ model: provider("qwen3.8-flash"), instr
   {
     title: "放上助手",
     code: `"use client";
-import { ForgeAgent } from "@forge-ui-official/agent";
+import { AideAgent } from "@aideui/agent";
 
 export function Assistant() {
-  return <ForgeAgent endpoint="/api/agent" title="问助手" operate />;
+  return <AideAgent endpoint="/api/agent" title="问助手" operate />;
 }`,
   },
 ];
@@ -108,7 +108,7 @@ export function AgentHome() {
         <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div className="flex flex-col gap-6">
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full border-[1.5px] border-transparent px-3 py-1 text-xs font-semibold text-fg-black [background:linear-gradient(var(--background),var(--background))_padding-box,linear-gradient(120deg,var(--fg-blue-500),var(--fg-cyan-500),var(--fg-green-500))_border-box]">
-              <StarsLinear size={14} color="var(--fg-blue-500)" />Forge Agent
+              <StarsLinear size={14} color="var(--fg-blue-500)" />AideUI Agent
             </span>
             <h1 className="font-display text-4xl font-semibold leading-tight tracking-fg text-fg-black md:text-5xl">给后台加一个<br />能干活的 AI 同事</h1>
             <p className="max-w-md text-base leading-7 text-fg-grey-700">回答问题、调用你的接口、用图表和表格作答、在页面上替用户操作。一套运行时，加上做智能体界面要用的全部组件。</p>
@@ -159,7 +159,7 @@ export function AgentHome() {
       <section id="setup" className="flex scroll-mt-24 flex-col gap-6">
         <div className="flex flex-col gap-2">
           <h2 className="font-display text-3xl font-semibold tracking-fg text-fg-black">三步接入</h2>
-          <p className="text-sm leading-6 text-fg-grey-700">已有页头的 <code className="rounded bg-fg-grey-100 px-1 text-[13px]">askAi</code> 入口不用改，打开的就是 Forge Agent 面板。完整说明见 agent 包的 README。</p>
+          <p className="text-sm leading-6 text-fg-grey-700">已有页头的 <code className="rounded bg-fg-grey-100 px-1 text-[13px]">askAi</code> 入口不用改，打开的就是 AideUI Agent 面板。完整说明见 agent 包的 README。</p>
         </div>
         <ol className="flex flex-col gap-4">
           {SETUP.map((step, index) => (

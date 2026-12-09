@@ -9,14 +9,14 @@ import {
   StarBoldDuotone,
   MagniferBoldDuotone,
   SettingsBoldDuotone,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import type {
   AppLayoutMenuItem,
   AppLayoutMode,
   AppLayoutProfile,
   AppLayoutProfilePosition,
   AppLayoutAccentColor,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 
 export type BuilderVariant = {
   slug: string;
@@ -138,14 +138,14 @@ export const favoriteItems: AppLayoutMenuItem[] = [
 ];
 
 export const profile: AppLayoutProfile = {
-  avatar: asset("/images/forge-logo-v2.svg"),
+  avatar: asset("/images/aideui-logo-v2.svg"),
   name: "John Doe Hoegan",
   role: "Manager",
 };
 
 export const teamMeta = {
   teamName: "Sugab's Team",
-  teamAvatar: asset("/images/forge-logo-v2.svg"),
+  teamAvatar: asset("/images/aideui-logo-v2.svg"),
   teamMemberCount: 24,
 };
 

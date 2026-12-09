@@ -10,7 +10,7 @@ import {
   PlainLinear,
   PlayBoldDuotone,
   BookmarkLinear,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import {
   Button,
   IconButton,
@@ -25,7 +25,7 @@ import {
   type IconButtonShape,
   type IconButtonEffect,
   type LinkColor,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { PageHeading, Section, SubSection, Labeled } from "../_shared";
 
 const buttonColors: ButtonColor[] = [
@@ -87,7 +87,7 @@ export default function ButtonLinkCasePage() {
         ))}
       </Section>
 
-      <Section title="按钮尺寸" description="大、中、小三种尺寸，以 Forge 蓝为例对照三种样式。">
+      <Section title="按钮尺寸" description="大、中、小三种尺寸，以 AideUI 蓝为例对照三种样式。">
         {buttonVariants.map((variant) => (
           <SubSection key={variant} title={variant}>
             {buttonSizes.map((size) => (

@@ -49,7 +49,7 @@ import {
   type QuestionAnswer,
   type QueuedPrompt,
   type RunStatus,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 
 /** Quick-action cards for an agent composer; the kinds pick ChatInputBar's built-in illustrations. */
 export const AGENT_QUICK_ACTIONS: ChatInputBarQuickAction[] = [
@@ -163,7 +163,7 @@ export function CitedAnswerDemo() {
         sources={[
           { id: 1, title: "11 月退款单汇总", domain: "订单中心", quote: "本月退款 128 笔，环比 +18%；尺码不符 52 笔。" },
           { id: 2, title: "客服工单分类", domain: "客服系统", quote: "退款原因分布：尺码不符 41%，质量问题 23%。" },
-          { id: 3, title: "商品详情页规范", href: "https://www.forgeui.org/docs", quote: "服装类商品须提供尺码对照表。" },
+          { id: 3, title: "商品详情页规范", href: "https://aideui.com/docs", quote: "服装类商品须提供尺码对照表。" },
         ]}
       />
     </div>
@@ -252,7 +252,7 @@ export function PanelDemo() {
     <div className={box}>
       <Button size="sm" onClick={() => setOpen(true)}>打开面板</Button>
       <AgentPanel
-        title="Forge Agent"
+        title="AideUI Agent"
         open={open}
         onOpenChange={setOpen}
         launcher={false}

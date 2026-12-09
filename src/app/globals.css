@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Forge 设计 token 与基础 body reset */
+/* AideUI 设计 token 与基础 body reset */
 @import "../../core/src/styles/tokens.css";
 
 /* Showcase 与 TypeScript alias 一致，直接展示当前 Core 源码。 */

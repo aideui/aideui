@@ -20,7 +20,7 @@
       "A": 8,
       "C": 13
     },
-    "method": "Official Categories.js vs live llms.txt exact 211-name match; all TS-TW primary sources exist and direct imports indexed; focused source inspection for key Micro and Forge interaction families; no per-demo browser or runtime validation",
+    "method": "Official Categories.js vs live llms.txt exact 211-name match; all TS-TW primary sources exist and direct imports indexed; focused source inspection for key Micro and AideUI interaction families; no per-demo browser or runtime validation",
     "source_urls": [
       "https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/constants/Categories.js",
       "https://github.com/DavidHDev/react-bits/blob/a0c0548a28fa951a8f5c605d28b2480234bc72e4/src/constants/Information.js",
@@ -506,7 +506,7 @@
       ],
       "effect": "文字渐变色连续流动",
       "recommendation": "D",
-      "adaptation": "品牌展示效果；正文和状态使用 Forge 语义颜色",
+      "adaptation": "品牌展示效果；正文和状态使用 AideUI 语义颜色",
       "targets": [
         "PageHeader",
         "HighlightCard"
@@ -1048,7 +1048,7 @@
       ],
       "effect": "内容达到可视阈值后透明度和模糊过渡",
       "recommendation": "A",
-      "adaptation": "上游为滚动触发淡入与可选定时消失；只借鉴淡入曲线，Forge 需按 open 状态另做退出保留挂载和取消机制",
+      "adaptation": "上游为滚动触发淡入与可选定时消失；只借鉴淡入曲线，AideUI 需按 open 状态另做退出保留挂载和取消机制",
       "targets": [
         "DropdownPanel",
         "TooltipBubble",
@@ -2068,7 +2068,7 @@
       ],
       "effect": "胶囊导航的背景扩展与文字切换",
       "recommendation": "B",
-      "adaptation": "提取选中层过渡；沿用 Forge 的导航几何和密度",
+      "adaptation": "提取选中层过渡；沿用 AideUI 的导航几何和密度",
       "targets": [
         "TabBar",
         "ButtonGroup",
@@ -2303,7 +2303,7 @@
       "dependencies": [],
       "effect": "个人卡片倾斜并出现全息高光",
       "recommendation": "D",
-      "adaptation": "同名功能部分接近，视觉用途不同；保留 Forge 原有资料和操作结构",
+      "adaptation": "同名功能部分接近，视觉用途不同；保留 AideUI 原有资料和操作结构",
       "targets": [
         "ProfileCard",
         "UserCard"
@@ -2654,7 +2654,7 @@
       ],
       "effect": "步骤标记、连接线和内容面板过渡",
       "recommendation": "B",
-      "adaptation": "Forge Stepper 目前是无文字的点条指示器；可增强宽度和颜色过渡。带标题、连接线、内容切换的向导需要新增组合组件",
+      "adaptation": "AideUI Stepper 目前是无文字的点条指示器；可增强宽度和颜色过渡。带标题、连接线、内容切换的向导需要新增组合组件",
       "targets": [
         "Stepper"
       ],
@@ -2945,7 +2945,7 @@
       ],
       "effect": "输入就绪时发送块变色，运行时发送箭头变停止图标",
       "recommendation": "B",
-      "adaptation": "同名为两个独立实现；增强现有 Forge PromptBar，菜单复用统一浮层动效",
+      "adaptation": "同名为两个独立实现；增强现有 AideUI PromptBar，菜单复用统一浮层动效",
       "targets": [
         "PromptBar",
         "ChatInputBar"

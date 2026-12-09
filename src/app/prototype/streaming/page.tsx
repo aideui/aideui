@@ -3,7 +3,7 @@
 // Accepted interaction demo, rendered by the shared Core component.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Button, StreamingAnswer } from "@forge-ui-official/core";
+import { Button, StreamingAnswer } from "@aideui/core";
 import { SAMPLES } from "./samples";
 import { useDemoStream } from "./use-demo-stream";
 import styles from "./prototype.module.css";
@@ -104,7 +104,7 @@ export default function StreamingPrototype() {
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <Link href="/agent/motion" className={styles.brand} aria-label="返回 Forge Agent 动效">forge<span> / </span><span>交互实验室</span></Link>
+        <Link href="/agent/motion" className={styles.brand} aria-label="返回 AideUI Agent 动效">forge<span> / </span><span>交互实验室</span></Link>
         <span className={styles.prototypeLabel}>流式消息 · 体验原型</span>
       </header>
 
@@ -153,7 +153,7 @@ export default function StreamingPrototype() {
               <>
                 <div className={styles.question}>{sample.prompt}</div>
                 <div className={styles.response} aria-busy={active}>
-                  <div className={styles.assistantName}><span className={styles.spark}>✳</span> Forge</div>
+                  <div className={styles.assistantName}><span className={styles.spark}>✳</span> AideUI</div>
                   <div className={styles.thinking} data-visible={stream.phase === "waiting"} aria-hidden={stream.phase !== "waiting"}><span />正在整理回答…</div>
                   <StreamingAnswer
                     key={stream.runId}
