@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img alt="AideUI 首页：标题“为日常工作，构建出色界面”，下方是可按组件、数据概览、财务、智能体、看板切换的组件墙" src="./public/images/readme/hero.png" width="1200">
+  <img alt="AideUI 首页：标题“为人和AI，构建出色界面”，下方是可按 AI 操作、组件、数据概览、财务、智能体、看板切换的演示区" src="./public/images/readme/hero.png" width="1200">
 </p>
 
 ### 仓库镜像
