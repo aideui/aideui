@@ -1,12 +1,12 @@
 # AideUI Kit
 
-Package: @aideui/core@0.13.0
+Package: @aideui/core@0.14.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 6f3c843f8b1dd6888935e188f433ac8144794d519e17185ecac41b7f8cb58e66
+Source fingerprint: f78e7b7fb4dde9397709f1db8de3870f2505b3c56d784d2f44e87b1189ba35cb
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In forge-starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
 ## 使用指南与 MCP
 
@@ -1266,7 +1266,7 @@ Source: skills/aideui-skill/SKILL.md
 
 ---
 name: aideui-skill
-description: 使用 AideUI / forge-ui 设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
+description: 使用 AideUI（原 Forge UI）设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
 ---
 
 # AideUI 页面设计与实施
@@ -1281,11 +1281,11 @@ description: 使用 AideUI / forge-ui 设计与实现看板、后台、管理系
 
 ## 先读项目
 
-动手前运行 `node <skill目录>/scripts/project-info.mjs <项目根目录>`：它报告已装的 core 版本与本 skill 描述的版本是否一致、Next/React/Tailwind 版本、是否 forge-starter、项目里已有的页面组件和 AGENTS.md / DESIGN.md / MCP 配置。版本不一致时以项目 node_modules 里的类型为准；已有页面组件优先复用。
+动手前运行 `node <skill目录>/scripts/project-info.mjs <项目根目录>`：它报告已装的 core 版本与本 skill 描述的版本是否一致、Next/React/Tailwind 版本、是否 AideUI Starter、项目里已有的页面组件和 AGENTS.md / DESIGN.md / MCP 配置。版本不一致时以项目 node_modules 里的类型为准；已有页面组件优先复用。
 
 ## 先确定范围
 
-只交付用户授权的页面或系统；单页请求不自动扩成工作台、多模块或治理系统。先说明用户、对象、任务、页面角色、数据来源及完成标准。在 forge-starter 内先走该仓的 quick-start / new-module / new-page / audit skills：主 skill 提供通用规范，starter 负责路由、权限、数据库与工程约定。
+只交付用户授权的页面或系统；单页请求不自动扩成工作台、多模块或治理系统。先说明用户、对象、任务、页面角色、数据来源及完成标准。在 AideUI Starter 内先走该仓的 quick-start / new-module / new-page / audit skills：主 skill 提供通用规范，starter 负责路由、权限、数据库与工程约定。
 
 ## Screen → Blocks → Components
 
@@ -1299,7 +1299,7 @@ description: 使用 AideUI / forge-ui 设计与实现看板、后台、管理系
 
 - 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 的实际路径为准。
 - 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
-- 认证页使用 forge-starter 的实际路由，见 [认证模板](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
+- 认证页使用 AideUI Starter 的实际路由，见 [认证模板](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
 - 运行 `node skills/aideui-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
 - 脚本优先本地 `AIDEUI_REPO_DIR` 或当前 checkout，再只读回退 aideui/aideui 的 main。离线缺源应报错，不能编造模板。
 
@@ -2717,7 +2717,7 @@ Source: skills/aideui-skill/references/blocks/agent-catalog.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
 
 ## 最小可用示例
 
@@ -2748,7 +2748,7 @@ Source: skills/aideui-skill/references/blocks/agent-orchestration.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Panel、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Button、Panel、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -2777,7 +2777,7 @@ Source: skills/aideui-skill/references/blocks/agent-run.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、ChatInputBar、Modal、PageTitleToolbar、StatusBadge。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、ChatInputBar、Modal、PageTitleToolbar、StatusBadge。
 
 ## 最小可用示例
 
@@ -2806,7 +2806,7 @@ Source: skills/aideui-skill/references/blocks/agent-usage.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：ButtonGroup、Panel、ProgressBar、SmoothLineChart、StatCard、StatusBadge、cn。
+依赖：core ^0.14.0；组件：ButtonGroup、Panel、ProgressBar、SmoothLineChart、StatCard、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -2835,7 +2835,7 @@ Source: skills/aideui-skill/references/blocks/ai-assistant-home.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：ChatBubble、ChatInputBar、IconButton、StreamingAnswer。
+依赖：core ^0.14.0；组件：ChatBubble、ChatInputBar、IconButton、StreamingAnswer。
 
 ## 最小可用示例
 
@@ -2865,7 +2865,7 @@ Source: skills/aideui-skill/references/blocks/ai-workspace-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、ButtonGroup、KebabMenu、LineChartStatCard、ListGroup、PageTitleToolbar、PlusIcon、ProgressStatCard、SelectOption、SmoothLineChart。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、ButtonGroup、KebabMenu、LineChartStatCard、ListGroup、PageTitleToolbar、PlusIcon、ProgressStatCard、SelectOption、SmoothLineChart。
 
 ## 最小可用示例
 
@@ -2898,7 +2898,7 @@ Source: skills/aideui-skill/references/blocks/autonomous-agents.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、Checkbox、ConfirmationDialog、Grid、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextArea、TextField。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、Checkbox、ConfirmationDialog、Grid、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -2929,7 +2929,7 @@ Source: skills/aideui-skill/references/blocks/calendar-month.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、Button、FullCalendar、Modal、SurfaceCard、cn。
+依赖：core ^0.14.0；组件：Avatar、Button、FullCalendar、Modal、SurfaceCard、cn。
 
 ## 最小可用示例
 
@@ -2962,7 +2962,7 @@ Source: skills/aideui-skill/references/blocks/card-carousel.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：CreditCard、PageDot。
+依赖：core ^0.14.0；组件：CreditCard、PageDot。
 
 ## 最小可用示例
 
@@ -2995,7 +2995,7 @@ Source: skills/aideui-skill/references/blocks/cards-management.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、CreditCard、Panel、PlusIcon、ProgressBar、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Button、CreditCard、Panel、PlusIcon、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -3026,7 +3026,7 @@ Source: skills/aideui-skill/references/blocks/categories-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、CellImageText、CellMuted、CellText、ConfirmationDialog、DataTable、IconButton、Modal、PlusIcon、TextArea、TextField、cn。
+依赖：core ^0.14.0；组件：Button、CellImageText、CellMuted、CellText、ConfirmationDialog、DataTable、IconButton、Modal、PlusIcon、TextArea、TextField、cn。
 
 ## 最小可用示例
 
@@ -3057,7 +3057,7 @@ Source: skills/aideui-skill/references/blocks/client-directory.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Avatar、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3088,7 +3088,7 @@ Source: skills/aideui-skill/references/blocks/composition-card.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：DonutChart、Panel。
+依赖：core ^0.14.0；组件：DonutChart、Panel。
 
 ## 最小可用示例
 
@@ -3401,7 +3401,7 @@ Source: skills/aideui-skill/references/blocks/crm-summary.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Panel、DescriptionItem、LineChartStatCard、SurfaceCard。
+依赖：core ^0.14.0；组件：Panel、DescriptionItem、LineChartStatCard、SurfaceCard。
 
 ## 最小可用示例
 
@@ -3463,7 +3463,7 @@ Source: skills/aideui-skill/references/blocks/customer-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、IconButton、Panel、ReviewItem、SmoothLineChart、StatCard、StatusBadge、TabBar、cn。
+依赖：core ^0.14.0；组件：Button、IconButton、Panel、ReviewItem、SmoothLineChart、StatCard、StatusBadge、TabBar、cn。
 
 ## 最小可用示例
 
@@ -3494,7 +3494,7 @@ Source: skills/aideui-skill/references/blocks/customers-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、Button、CellImageText、CellMuted、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、TextField、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Avatar、Button、CellImageText、CellMuted、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、TextField、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3527,7 +3527,7 @@ Source: skills/aideui-skill/references/blocks/deals-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、CellImageText、CellText、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Button、CellImageText、CellText、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3560,7 +3560,7 @@ Source: skills/aideui-skill/references/blocks/dialog-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、ConfirmationDialog、DataTable、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、TextField、Toolbar、ToolbarSearchInput。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、ConfirmationDialog、DataTable、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、TextField、Toolbar、ToolbarSearchInput。
 
 ## 最小可用示例
 
@@ -3589,7 +3589,7 @@ Source: skills/aideui-skill/references/blocks/file-manager.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、ButtonGroup、CellActions、Checkbox、ConfirmationDialog、FileTypeIcon、Panel、PlusIcon、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Button、ButtonGroup、CellActions、Checkbox、ConfirmationDialog、FileTypeIcon、Panel、PlusIcon、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3621,7 +3621,7 @@ Source: skills/aideui-skill/references/blocks/finance-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：ChartMetricRow、CreditCard、GroupedBarChart、Panel、WalletGoalCard、cn。
+依赖：core ^0.14.0；组件：ChartMetricRow、CreditCard、GroupedBarChart、Panel、WalletGoalCard、cn。
 
 ## 最小可用示例
 
@@ -3655,7 +3655,7 @@ Source: skills/aideui-skill/references/blocks/finance-workspace.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Panel、DescriptionItem、SurfaceCard、ToolbarKebabButton。
+依赖：core ^0.14.0；组件：Panel、DescriptionItem、SurfaceCard、ToolbarKebabButton。
 
 ## 最小可用示例
 
@@ -3748,7 +3748,7 @@ Source: skills/aideui-skill/references/blocks/goal-progress-list.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、KebabMenu、PageDot、Panel、WalletGoalCard。
+依赖：core ^0.14.0；组件：Button、KebabMenu、PageDot、Panel、WalletGoalCard。
 
 ## 最小可用示例
 
@@ -4075,7 +4075,7 @@ Source: skills/aideui-skill/references/blocks/integrations-directory.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Panel、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Button、Panel、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4105,7 +4105,7 @@ Source: skills/aideui-skill/references/blocks/invoice-document.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、HistoryItem、Label、Panel、ProgressBar、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Button、HistoryItem、Label、Panel、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -4137,7 +4137,7 @@ Source: skills/aideui-skill/references/blocks/invoice-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、IconButton、PageTitleToolbar、PlusIcon、SelectOption、TextArea、TextField。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、IconButton、PageTitleToolbar、PlusIcon、SelectOption、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -4169,7 +4169,7 @@ Source: skills/aideui-skill/references/blocks/invoices-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4201,7 +4201,7 @@ Source: skills/aideui-skill/references/blocks/kanban-board.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、Breadcrumbs、Button、IconButton、KebabMenu、PageTitleToolbar、PlusIcon、ProgressBar、TextField。
+依赖：core ^0.14.0；组件：Avatar、Breadcrumbs、Button、IconButton、KebabMenu、PageTitleToolbar、PlusIcon、ProgressBar、TextField。
 
 ## 最小可用示例
 
@@ -4232,7 +4232,7 @@ Source: skills/aideui-skill/references/blocks/kpi-metrics.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：BarChartStatCard、LineChartStatCard、Panel、StatCard、cn。
+依赖：core ^0.14.0；组件：BarChartStatCard、LineChartStatCard、Panel、StatCard、cn。
 
 ## 最小可用示例
 
@@ -4273,7 +4273,7 @@ Source: skills/aideui-skill/references/blocks/layout-icon-rail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、PlusIcon、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
+依赖：core ^0.14.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、PlusIcon、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
 
 ## 最小可用示例
 
@@ -4302,7 +4302,7 @@ Source: skills/aideui-skill/references/blocks/layout-immersive.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：AppLayout、ChatBubble、ChatInputBar。
+依赖：core ^0.14.0；组件：AppLayout、ChatBubble、ChatInputBar。
 
 ## 最小可用示例
 
@@ -4331,7 +4331,7 @@ Source: skills/aideui-skill/references/blocks/layout-settings.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：AppLayout、Avatar、Breadcrumbs、Button、PageTitleToolbar、SelectOption、TextArea、TextField、Toggle。
+依赖：core ^0.14.0；组件：AppLayout、Avatar、Breadcrumbs、Button、PageTitleToolbar、SelectOption、TextArea、TextField、Toggle。
 
 ## 最小可用示例
 
@@ -4360,7 +4360,7 @@ Source: skills/aideui-skill/references/blocks/layout-sidebar-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：AppLayout、ProgressBar、StatusBadge、SurfaceCard。
+依赖：core ^0.14.0；组件：AppLayout、ProgressBar、StatusBadge、SurfaceCard。
 
 ## 最小可用示例
 
@@ -4389,7 +4389,7 @@ Source: skills/aideui-skill/references/blocks/layout-topbar-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、StatCard、StatusBadge。
+依赖：core ^0.14.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、StatCard、StatusBadge。
 
 ## 最小可用示例
 
@@ -4418,7 +4418,7 @@ Source: skills/aideui-skill/references/blocks/lead-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Modal、Panel、PlusIcon、SelectOption、StatusBadge、TabBar、TextArea、cn。
+依赖：core ^0.14.0；组件：Button、Modal、Panel、PlusIcon、SelectOption、StatusBadge、TabBar、TextArea、cn。
 
 ## 最小可用示例
 
@@ -4448,7 +4448,7 @@ Source: skills/aideui-skill/references/blocks/leads-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、AvatarGroup、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、SmoothLineChart、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Avatar、AvatarGroup、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、SmoothLineChart、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4481,7 +4481,7 @@ Source: skills/aideui-skill/references/blocks/login-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、ButtonGroup、Checkbox、OtpInput、TextField、cn。
+依赖：core ^0.14.0；组件：Button、ButtonGroup、Checkbox、OtpInput、TextField、cn。
 
 ## 最小可用示例
 
@@ -4515,7 +4515,7 @@ Source: skills/aideui-skill/references/blocks/member-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：DataTable、Panel、SmoothLineChart、StatusBadge、TabBar、cn。
+依赖：core ^0.14.0；组件：DataTable、Panel、SmoothLineChart、StatusBadge、TabBar、cn。
 
 ## 最小可用示例
 
@@ -4544,7 +4544,7 @@ Source: skills/aideui-skill/references/blocks/message-channels.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、CheckboxWithLabel、ConfirmationDialog、Grid、KebabMenu、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextField、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、CheckboxWithLabel、ConfirmationDialog、Grid、KebabMenu、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextField、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
 
 ## 最小可用示例
 
@@ -4575,7 +4575,7 @@ Source: skills/aideui-skill/references/blocks/onboarding-flow.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Checkbox、ProgressBar、SelectOption、TextField、Toggle、cn。
+依赖：core ^0.14.0；组件：Button、Checkbox、ProgressBar、SelectOption、TextField、Toggle、cn。
 
 ## 最小可用示例
 
@@ -4605,7 +4605,7 @@ Source: skills/aideui-skill/references/blocks/order-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、HistoryItem、InfoRow、Label、Modal、Panel、SelectOption、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Button、HistoryItem、InfoRow、Label、Modal、Panel、SelectOption、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -4636,7 +4636,7 @@ Source: skills/aideui-skill/references/blocks/order-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、PageTitleToolbar、RadioWithLabel、SelectOption、Stepper、TextArea、TextField。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、PageTitleToolbar、RadioWithLabel、SelectOption、Stepper、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -4666,7 +4666,7 @@ Source: skills/aideui-skill/references/blocks/orders-table-section.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、Button、DataTable、IconButton、Modal、Pagination、Panel、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown、cn。
+依赖：core ^0.14.0；组件：Avatar、Button、DataTable、IconButton、Modal、Pagination、Panel、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown、cn。
 
 ## 最小可用示例
 
@@ -4700,7 +4700,7 @@ Source: skills/aideui-skill/references/blocks/overview-dashboard.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：BarChartStatCard、Button、ChartHeader、ChartMetricRow、DonutChart、GroupedBarChart、LineChartStatCard、Panel、cn。
+依赖：core ^0.14.0；组件：BarChartStatCard、Button、ChartHeader、ChartMetricRow、DonutChart、GroupedBarChart、LineChartStatCard、Panel、cn。
 
 ## 最小可用示例
 
@@ -4735,7 +4735,7 @@ Source: skills/aideui-skill/references/blocks/password-recovery.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、OtpInput、TextField、cn。
+依赖：core ^0.14.0；组件：Button、OtpInput、TextField、cn。
 
 ## 最小可用示例
 
@@ -4768,7 +4768,7 @@ Source: skills/aideui-skill/references/blocks/product-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Panel、StatusBadge、TabBar、cn。
+依赖：core ^0.14.0；组件：Button、Panel、StatusBadge、TabBar、cn。
 
 ## 最小可用示例
 
@@ -4798,7 +4798,7 @@ Source: skills/aideui-skill/references/blocks/product-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、MediaUpload、PageTitleToolbar、RadioWithLabel、SelectOption、TextArea、TextField。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、MediaUpload、PageTitleToolbar、RadioWithLabel、SelectOption、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -4828,7 +4828,7 @@ Source: skills/aideui-skill/references/blocks/products-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、ButtonGroup、CellImageText、CellMuted、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Button、ButtonGroup、CellImageText、CellMuted、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4862,7 +4862,7 @@ Source: skills/aideui-skill/references/blocks/project-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、AvatarGroup、Panel、ProgressBar、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Avatar、AvatarGroup、Panel、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -4898,7 +4898,7 @@ Source: skills/aideui-skill/references/blocks/project-portfolio.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、Breadcrumbs、Button、ButtonGroup、CardIconChip、CellMuted、CellProgressBar、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、DonutChart、Grid、GridItem、IconButton、KebabMenu、PageTitleToolbar、ProgressBar、StatusBadge、SurfaceCard、Toolbar、ToolbarPillTabs、ToolbarSearchInput、ToolbarSelectDropdown、cardThemes。
+依赖：core ^0.14.0；组件：Avatar、Breadcrumbs、Button、ButtonGroup、CardIconChip、CellMuted、CellProgressBar、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、DonutChart、Grid、GridItem、IconButton、KebabMenu、PageTitleToolbar、ProgressBar、StatusBadge、SurfaceCard、Toolbar、ToolbarPillTabs、ToolbarSearchInput、ToolbarSelectDropdown、cardThemes。
 
 ## 最小可用示例
 
@@ -4928,7 +4928,7 @@ Source: skills/aideui-skill/references/blocks/prompt-evals.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、ButtonGroup、DataTable、Panel、SmoothLineChart、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Button、ButtonGroup、DataTable、Panel、SmoothLineChart、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -4958,7 +4958,7 @@ Source: skills/aideui-skill/references/blocks/provider-settings-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、PageTitleToolbar、StatusBadge、TabBar、TextField、Toggle。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、PageTitleToolbar、StatusBadge、TabBar、TextField、Toggle。
 
 ## 最小可用示例
 
@@ -4987,7 +4987,7 @@ Source: skills/aideui-skill/references/blocks/ranking-list.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：ChartListItem、ListGroup、cn。
+依赖：core ^0.14.0；组件：ChartListItem、ListGroup、cn。
 
 ## 最小可用示例
 
@@ -5029,7 +5029,7 @@ Source: skills/aideui-skill/references/blocks/recent-records.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：DataTable、Panel。
+依赖：core ^0.14.0；组件：DataTable、Panel。
 
 ## 最小可用示例
 
@@ -5344,7 +5344,7 @@ Source: skills/aideui-skill/references/blocks/region-distribution.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：MapCard。
+依赖：core ^0.14.0；组件：MapCard。
 
 ## 最小可用示例
 
@@ -5380,7 +5380,7 @@ Source: skills/aideui-skill/references/blocks/register-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Checkbox、TextField、cn。
+依赖：core ^0.14.0；组件：Button、Checkbox、TextField、cn。
 
 ## 最小可用示例
 
@@ -5414,7 +5414,7 @@ Source: skills/aideui-skill/references/blocks/runtime-list.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、DataTable、PageTitleToolbar、StatusBadge、TextField。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、DataTable、PageTitleToolbar、StatusBadge、TextField。
 
 ## 最小可用示例
 
@@ -5444,7 +5444,7 @@ Source: skills/aideui-skill/references/blocks/savings-goals-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、DataTable、Modal、PlusIcon、ProgressBar、TextField、cn。
+依赖：core ^0.14.0；组件：Button、DataTable、Modal、PlusIcon、ProgressBar、TextField、cn。
 
 ## 最小可用示例
 
@@ -5474,7 +5474,7 @@ Source: skills/aideui-skill/references/blocks/sellers-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、CellImageText、CellRating、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Button、CellImageText、CellRating、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -5507,7 +5507,7 @@ Source: skills/aideui-skill/references/blocks/settings-billing.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、ButtonGroup、CreditCard、Panel、ProgressBar、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Button、ButtonGroup、CreditCard、Panel、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -5539,7 +5539,7 @@ Source: skills/aideui-skill/references/blocks/settings-members.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、ButtonGroup、CellImageText、DataTable、Modal、Panel、PlusIcon、ProgressBar、SelectOption、TabBar、TextField、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：Button、ButtonGroup、CellImageText、DataTable、Modal、Panel、PlusIcon、ProgressBar、SelectOption、TabBar、TextField、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -5570,7 +5570,7 @@ Source: skills/aideui-skill/references/blocks/settings-notifications.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、SelectOption、Toggle、cn。
+依赖：core ^0.14.0；组件：Button、SelectOption、Toggle、cn。
 
 ## 最小可用示例
 
@@ -5600,7 +5600,7 @@ Source: skills/aideui-skill/references/blocks/settings-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、SelectOption、TextArea、TextField、cn。
+依赖：core ^0.14.0；组件：Button、SelectOption、TextArea、TextField、cn。
 
 ## 最小可用示例
 
@@ -5631,7 +5631,7 @@ Source: skills/aideui-skill/references/blocks/settings-roles.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Checkbox、Panel、PlusIcon、StatusBadge、cn。
+依赖：core ^0.14.0；组件：Button、Checkbox、Panel、PlusIcon、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -5662,7 +5662,7 @@ Source: skills/aideui-skill/references/blocks/settings-security.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、Modal、StatusBadge、TextField、Toggle、cn。
+依赖：core ^0.14.0；组件：Button、Modal、StatusBadge、TextField、Toggle、cn。
 
 ## 最小可用示例
 
@@ -5692,7 +5692,7 @@ Source: skills/aideui-skill/references/blocks/task-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Avatar、AvatarGroup、Button、Checkbox、IconButton、Panel、PlusIcon、ProgressBar、StatusBadge、TextField、cn。
+依赖：core ^0.14.0；组件：Avatar、AvatarGroup、Button、Checkbox、IconButton、Panel、PlusIcon、ProgressBar、StatusBadge、TextField、cn。
 
 ## 最小可用示例
 
@@ -5722,7 +5722,7 @@ Source: skills/aideui-skill/references/blocks/task-run-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、ConfirmationDialog、Modal、PageTitleToolbar、StatusBadge。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、ConfirmationDialog、Modal、PageTitleToolbar、StatusBadge。
 
 ## 最小可用示例
 
@@ -5751,7 +5751,7 @@ Source: skills/aideui-skill/references/blocks/transactions-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：ButtonGroup、CellTextSubtitle、DataTable、DonutChart、IconButton、Modal、Panel、ProgressBar、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.14.0；组件：ButtonGroup、CellTextSubtitle、DataTable、DonutChart、IconButton、Modal、Panel、ProgressBar、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -5782,7 +5782,7 @@ Source: skills/aideui-skill/references/blocks/trend-chart.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：ChartHeader、ChartMetricRow、GroupedBarChart、SmoothLineChart、Panel、cn。
+依赖：core ^0.14.0；组件：ChartHeader、ChartMetricRow、GroupedBarChart、SmoothLineChart、Panel、cn。
 
 ## 最小可用示例
 
@@ -6099,7 +6099,7 @@ Source: skills/aideui-skill/references/blocks/wealth-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Button、CreditCard、LineChartStatCard、Panel、PlusIcon、ProgressBar、cn。
+依赖：core ^0.14.0；组件：Button、CreditCard、LineChartStatCard、Panel、PlusIcon、ProgressBar、cn。
 
 ## 最小可用示例
 
@@ -6131,7 +6131,7 @@ Source: skills/aideui-skill/references/blocks/workflow-builder.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.13.0；组件：Breadcrumbs、Button、CellText、StatusBadge、TabBar。
+依赖：core ^0.14.0；组件：Breadcrumbs、Button、CellText、StatusBadge、TabBar。
 
 ## 最小可用示例
 
@@ -8271,7 +8271,7 @@ Source: skills/aideui-skill/references/templates/auth.md
 
 主仓没有独立的 src/app/templates/auth/ 套件；crm-template 等业务模板内的 register/forgot-password/reset-password 是演示，不能当作真实认证实现。不要引用不存在的 templates/auth/sign-in、sign-up 等路径。
 
-认证接入应只读核对 forge-starter 当前真实路由，再按其 session/权限约定实施。使用 TextField、Checkbox、Button、StyledLink；明确校验、等待、错误与成功跳转。真实会话、权限与安全接入需单独验收，外观不等于后端安全能力。
+认证接入应只读核对 AideUI Starter 当前真实路由，再按其 session/权限约定实施。使用 TextField、Checkbox、Button、StyledLink；明确校验、等待、错误与成功跳转。真实会话、权限与安全接入需单独验收，外观不等于后端安全能力。
 
 ---
 
@@ -8316,6 +8316,8 @@ Source: skills/aideui-skill/references/tokens.md
 Snapshot of `@aideui/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
 
 Tailwind usage: `bg-fg-violet-500` / `text-fg-grey-700` / `border-fg-grey-200`. CSS: `var(--fg-violet)` / `var(--accent)`.
+
+`fg` is the library's token prefix (`--fg-*`, `bg-fg-*`). It dates from the Forge UI name and is kept as-is for compatibility.
 
 ## Primitive palette (`--fg-*`)
 

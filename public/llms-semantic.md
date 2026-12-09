@@ -1,12 +1,12 @@
 # AideUI Kit
 
-Package: @aideui/core@0.13.0
+Package: @aideui/core@0.14.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 6f3c843f8b1dd6888935e188f433ac8144794d519e17185ecac41b7f8cb58e66
+Source fingerprint: f78e7b7fb4dde9397709f1db8de3870f2505b3c56d784d2f44e87b1189ba35cb
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In forge-starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
 ---
 
@@ -14,7 +14,7 @@ Source: skills/aideui-skill/SKILL.md
 
 ---
 name: aideui-skill
-description: 使用 AideUI / forge-ui 设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
+description: 使用 AideUI（原 Forge UI）设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
 ---
 
 # AideUI 页面设计与实施
@@ -29,11 +29,11 @@ description: 使用 AideUI / forge-ui 设计与实现看板、后台、管理系
 
 ## 先读项目
 
-动手前运行 `node <skill目录>/scripts/project-info.mjs <项目根目录>`：它报告已装的 core 版本与本 skill 描述的版本是否一致、Next/React/Tailwind 版本、是否 forge-starter、项目里已有的页面组件和 AGENTS.md / DESIGN.md / MCP 配置。版本不一致时以项目 node_modules 里的类型为准；已有页面组件优先复用。
+动手前运行 `node <skill目录>/scripts/project-info.mjs <项目根目录>`：它报告已装的 core 版本与本 skill 描述的版本是否一致、Next/React/Tailwind 版本、是否 AideUI Starter、项目里已有的页面组件和 AGENTS.md / DESIGN.md / MCP 配置。版本不一致时以项目 node_modules 里的类型为准；已有页面组件优先复用。
 
 ## 先确定范围
 
-只交付用户授权的页面或系统；单页请求不自动扩成工作台、多模块或治理系统。先说明用户、对象、任务、页面角色、数据来源及完成标准。在 forge-starter 内先走该仓的 quick-start / new-module / new-page / audit skills：主 skill 提供通用规范，starter 负责路由、权限、数据库与工程约定。
+只交付用户授权的页面或系统；单页请求不自动扩成工作台、多模块或治理系统。先说明用户、对象、任务、页面角色、数据来源及完成标准。在 AideUI Starter 内先走该仓的 quick-start / new-module / new-page / audit skills：主 skill 提供通用规范，starter 负责路由、权限、数据库与工程约定。
 
 ## Screen → Blocks → Components
 
@@ -47,7 +47,7 @@ description: 使用 AideUI / forge-ui 设计与实现看板、后台、管理系
 
 - 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 的实际路径为准。
 - 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
-- 认证页使用 forge-starter 的实际路由，见 [认证模板](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
+- 认证页使用 AideUI Starter 的实际路由，见 [认证模板](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
 - 运行 `node skills/aideui-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
 - 脚本优先本地 `AIDEUI_REPO_DIR` 或当前 checkout，再只读回退 aideui/aideui 的 main。离线缺源应报错，不能编造模板。
 
@@ -804,6 +804,8 @@ Source: skills/aideui-skill/references/tokens.md
 Snapshot of `@aideui/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
 
 Tailwind usage: `bg-fg-violet-500` / `text-fg-grey-700` / `border-fg-grey-200`. CSS: `var(--fg-violet)` / `var(--accent)`.
+
+`fg` is the library's token prefix (`--fg-*`, `bg-fg-*`). It dates from the Forge UI name and is kept as-is for compatibility.
 
 ## Primitive palette (`--fg-*`)
 

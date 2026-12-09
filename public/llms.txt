@@ -1,6 +1,6 @@
 # AideUI
 
-> AideUI 是面向中文后台的 React 组件库 @aideui/core@0.13.0（Next.js、React 19、Tailwind v4）。包含组件、70 个可复制的页面组件（blocks）、多页业务模板和 Next.js 起点仓库，以及给编码助手用的 Skill、MCP 服务器和 DESIGN.md。
+> AideUI 是面向中文后台的 React 组件库 @aideui/core@0.14.0（Next.js、React 19、Tailwind v4）。包含组件、70 个可复制的页面组件（blocks）、多页业务模板和 Next.js 起点仓库，以及给编码助手用的 Skill、MCP 服务器和 DESIGN.md。
 
 使用要点：
 - 先找最接近的模板页面（Screen）或页面组件（Block），再查组件 API：Screen → Blocks → Components。
@@ -145,7 +145,7 @@
 - [杂项](https://aideui.com/templates/micellaneous-template): 日历、聊天、文件和表格操作放在同一套侧栏里的示例。
 - [电商后台](https://aideui.com/templates/ecommerce/products): 商品、订单、客户、分类和卖家的列表、详情和表单。
 - [仪表盘](https://aideui.com/templates/dashboards): 10 个已填数据的控制台，覆盖项目、分析、客户、电商和财务。
-- [AideUI Starter](https://github.com/aideui/starter): 可直接上线的 Next.js 后台脚手架：登录、角色权限、从 OpenAPI 生成模块、AideUI Agent 和编码…
+- [AideUI Starter](https://github.com/aideui/starter): 可直接上线的 Next.js 后台脚手架：登录、角色权限、从 OpenAPI 生成模块、AideUI Agent 和编…
 
 ## Optional
 
