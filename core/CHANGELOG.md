@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1
+
+- `AppLayout` 默认 logo 换成 AideUI 新标（开关 A）。暗色模式改用单独的暗色版（白色笔画、蓝色开关），不再整体 `invert`，开关颜色在两种模式下保持一致。
+
 ## 0.14.0
 
 - 改名：Forge UI 更名为 AideUI。npm 包从 `@forge-ui-official/core` 改为 `@aideui/core`，`@forge-ui-official/agent` 改为 `@aideui/agent`（0.8.0）；官网改为 https://aideui.com，仓库改为 https://github.com/aideui/aideui。升级时把依赖和 import 里的包名换掉即可，组件 API 不变。
