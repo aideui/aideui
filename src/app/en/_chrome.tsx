@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { asset } from "@/lib/asset";
 import { LanguageSwitch } from "../_components/language-switch";
 import { ThemeToggle } from "../_components/theme-toggle";
 import { IcpFiling } from "../_components/icp-filing";
+import { AideUILogoMark } from "../_components/aideui-logo-mark";
 
 const nav = [
   { href: "/en/frontend-design-skill", label: "Frontend skill" },
@@ -15,8 +15,7 @@ export function EnglishHeader() {
     <header className="sticky top-0 z-40 border-b border-fg-grey-200 bg-fg-grey-50/80 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5 sm:px-8">
         <Link href="/en" className="flex shrink-0 items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/images/aideui-logo-v2.svg")} alt="AideUI" className="site-logo size-7" />
+          <AideUILogoMark className="size-7 text-fg-black" />
           <span className="font-display text-lg font-bold tracking-fg text-fg-black">AideUI</span>
         </Link>
         <nav aria-label="Main" className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap text-sm font-semibold tracking-fg">

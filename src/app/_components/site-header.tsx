@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@aideui/core";
-import { asset } from "@/lib/asset";
 import { SiteSearch } from "./site-search";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageSwitch } from "./language-switch";
+import { AideUILogoMark } from "./aideui-logo-mark";
 
 const tabs = [
   { href: "/docs", label: "文档" },
@@ -31,8 +31,7 @@ export function SiteHeader({ tone = "default" }: { tone?: "default" | "blend" })
         {/* Logo column: aligns with sidebar (w-64 px-4 + item px-3) */}
         <div className="flex w-auto shrink-0 items-center px-3 sm:px-4 lg:w-64">
           <Link href="/" className="flex items-center gap-2 sm:px-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/aideui-logo-v2.svg")} alt="AideUI" className="site-logo size-7" />
+            <AideUILogoMark className="size-7 text-fg-black" />
             <span className="hidden font-display text-lg font-bold tracking-fg text-fg-black sm:inline">
               AideUI
             </span>
