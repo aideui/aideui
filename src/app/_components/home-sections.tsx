@@ -1,8 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRightLinear } from "@aideui/core/icons";
-import { asset } from "@/lib/asset";
 import { IcpFiling } from "./icp-filing";
 import { HomeAgentCompare } from "./home-agent-compare";
 import { HomeAgentKit } from "./home-agent-kit";
@@ -11,6 +9,7 @@ import { HomeCopyPrompt } from "./home-copy-prompt";
 import { HomePageTabs, HomeToolTabs } from "./home-section-tabs";
 import { changelogHref } from "../docs/_changelog";
 import { coreVersion } from "../docs/_versions";
+import { AideUILogoMark } from "./aideui-logo-mark";
 
 function SectionHeading({ eyebrow, title, muted, children }: { eyebrow: string; title: string; muted: string; children?: ReactNode }) {
   return (
@@ -90,7 +89,7 @@ export function HomeSections() {
         <div className="home-footer-top">
           <div className="home-footer-brand">
             <Link href="/" className="home-footer-logo">
-              <img src={asset("/images/aideui-logo-v2.svg")} alt="" className="size-7" />
+              <AideUILogoMark className="size-7" />
               <span>AideUI</span>
             </Link>
             <p>中文后台的 React 组件库，从组件到整页，一套规范到底。</p>
