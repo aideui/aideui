@@ -27,12 +27,12 @@ import {
   cn,
   type AgentFlowKind,
   type PlanStep,
-} from "@forge-ui-official/core";
-import { AltArrowRightLinear, CheckCircleLinear, DangerTriangleLinear, InfoCircleLinear } from "@forge-ui-official/core/icons";
+} from "@aideui/core";
+import { AltArrowRightLinear, CheckCircleLinear, DangerTriangleLinear, InfoCircleLinear } from "@aideui/core/icons";
 import type { UiSpec } from "./schema";
 
 /**
- * Components the model writes into its answer, drawn with the same Forge components the pages use:
+ * Components the model writes into its answer, drawn with the same AideUI components the pages use:
  * Panel, StatCard, the charts, ListGroup, HistoryGrouped, DescriptionItem, AgentFlowchart and the
  * form fields. Cards, tables and metrics live in render.tsx.
  */
@@ -169,7 +169,7 @@ export function Images({ items }: UiSpec<"show_images">) {
 
 /* ── Data ── */
 
-// The latest value of a single series leads the chart, as on Forge's chart cards.
+// The latest value of a single series leads the chart, as on AideUI's chart cards.
 function Headline({ label, value, previous }: { label: string; value: number; previous?: number }) {
   const change = previous ? ((value - previous) / previous) * 100 : undefined;
   return (
@@ -181,7 +181,7 @@ function Headline({ label, value, previous }: { label: string; value: number; pr
   );
 }
 
-// As in Forge's spending case: the ring and its rows point at each other on hover.
+// As in AideUI's spending case: the ring and its rows point at each other on hover.
 function Donut({ title, points, total }: { title?: string; points: { label: string; value: number }[]; total: number }) {
   const [active, setActive] = useState<number>();
   const shown = active === undefined ? total : points[active].value;

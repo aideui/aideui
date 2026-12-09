@@ -12,7 +12,7 @@ import { ClockCircleLinear, PenNewSquareLinear, PlusLinear, StarsLinear } from "
 
 export const AGENT_PANEL_WIDTH = 400;
 
-/** The Forge Agent entry: white pill with a blue–cyan–green gradient outline. */
+/** The AideUI Agent entry: white pill with a blue–cyan–green gradient outline. */
 export const AGENT_ENTRY_CLASS = "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border-[1.5px] border-transparent px-4 text-sm font-medium tracking-fg text-fg-black transition [background:linear-gradient(var(--background),var(--background))_padding-box,linear-gradient(120deg,var(--fg-blue-500),var(--fg-cyan-500),var(--fg-green-500))_border-box]";
 
 // On wide screens the open panel takes its width from the page instead of covering it, so what
@@ -59,8 +59,8 @@ export type AgentPanelProps = {
 };
 
 /**
- * The Forge Agent panel without a runtime: launcher, side panel, header, conversation and composer.
- * ForgeAgent drives it with the chat runtime; an app with its own runtime (e.g. an app-side agent harness)
+ * The AideUI Agent panel without a runtime: launcher, side panel, header, conversation and composer.
+ * AideAgent drives it with the chat runtime; an app with its own runtime (e.g. an app-side agent harness)
  * renders its turns inside it.
  */
 export function AgentPanel({ title, open, onOpenChange, launcher = true, launcherLabel, empty, followKey, children, onNewChat, sessions, currentSessionId, onSelectSession, onRenameSession, onDeleteSession, onPinSession, notice, composer }: AgentPanelProps) {

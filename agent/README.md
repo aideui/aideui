@@ -1,23 +1,25 @@
-# @forge-ui-official/agent
+# @aideui/agent
 
-把一个 AI 助手嵌进你的 React 应用：它能回答产品问题、调用你的接口、用 Forge 组件（卡片、表格、图表、步骤）回答，还能在页面上替用户点、填、选。模型和数据都在你自己的服务器上，可以接通义千问、DeepSeek 等任何 OpenAI 兼容接口。
+把一个 AI 助手嵌进你的 React 应用：它能回答产品问题、调用你的接口、用 AideUI 组件（卡片、表格、图表、步骤）回答，还能在页面上替用户点、填、选。模型和数据都在你自己的服务器上，可以接通义千问、DeepSeek 等任何 OpenAI 兼容接口。
 
-线上示例：[forgeui.org](https://www.forgeui.org) 右下角的「Forge Agent」。
+线上示例：[aideui.com](https://aideui.com) 右下角的「AideUI Agent」。
+
+> 从 0.8.0 起包名由 `@forge-ui-official/agent` 改为 `@aideui/agent`，组件 `ForgeAgent` 改名 `AideAgent`（旧名仍可用，已标记 deprecated）。
 
 ## 快速开始
 
-需要一个已经接好 [@forge-ui-official/core](https://www.forgeui.org/docs/quick-start)（0.8.3 及以上）的 Next.js 15+ 项目（React 19、Tailwind v4）。
+需要一个已经接好 [@aideui/core](https://aideui.com/docs/quick-start)（0.14.0 及以上）的 Next.js 15+ 项目（React 19、Tailwind v4）。
 
 ### 1. 安装
 
 ```bash
-pnpm add @forge-ui-official/agent zod
+pnpm add @aideui/agent zod
 ```
 
 在全局样式文件里让 Tailwind 也扫描 agent 包（和 core 那行放在一起，路径同样按样式文件的位置）：
 
 ```css
-@source "../node_modules/@forge-ui-official/agent/dist";
+@source "../node_modules/@aideui/agent/dist";
 ```
 
 ### 2. 服务端接口
@@ -25,7 +27,7 @@ pnpm add @forge-ui-official/agent zod
 `app/api/agent/route.ts`：
 
 ```ts
-import { createAgentHandler, createOpenAICompatible } from "@forge-ui-official/agent/server";
+import { createAgentHandler, createOpenAICompatible } from "@aideui/agent/server";
 
 const provider = createOpenAICompatible({
   name: "my-agent",
@@ -53,10 +55,10 @@ AGENT_API_KEY=sk-...
 ```tsx
 "use client";
 
-import { ForgeAgent } from "@forge-ui-official/agent";
+import { AideAgent } from "@aideui/agent";
 
 export function Assistant() {
-  return <ForgeAgent endpoint="/api/agent" title="问助手" suggestions={["这个页面能做什么？"]} storageKey="my-agent" operate />;
+  return <AideAgent endpoint="/api/agent" title="问助手" suggestions={["这个页面能做什么？"]} storageKey="my-agent" operate />;
 }
 ```
 
@@ -69,7 +71,7 @@ export function Assistant() {
 **浏览器工具**在用户的浏览器里、用用户当前的登录态执行，适合改筛选、打开记录、调用已有的前端接口：
 
 ```tsx
-import { ForgeAgent, defineTool } from "@forge-ui-official/agent";
+import { AideAgent, defineTool } from "@aideui/agent";
 import { z } from "zod";
 
 const tools = [
@@ -93,13 +95,13 @@ const tools = [
   }),
 ];
 
-<ForgeAgent endpoint="/api/agent" tools={tools} />;
+<AideAgent endpoint="/api/agent" tools={tools} />;
 ```
 
 **服务端工具**用服务端的凭据执行，适合查数据库、调内部服务：
 
 ```ts
-import { createAgentHandler, tool } from "@forge-ui-official/agent/server";
+import { createAgentHandler, tool } from "@aideui/agent/server";
 import { z } from "zod";
 
 export const POST = createAgentHandler({
@@ -144,11 +146,11 @@ core 里所有带值的表单组件都会把当前值和可选项报给助手：
 - 写得不明确的值会被拒绝而不是猜：「工程」同时对应「总部 / 工程」和「分部 / 工程」、开关传了「maybe」、一个时间框里写了两个时间。「1.2万」按 12000，范围是 0～1 的字段里「50%」按 0.5。
 - 文件上传和验证码输入不接入：文件要用户自己选，验证码属于敏感字段。颜色和图标选择器是一排带名字的按钮，助手直接点。
 - 每一项都会读回核对：页面拒绝或改写了这个值，就如实报失败；校验没通过会带上提示文字。有失败的那次不会被记成可重放的操作。
-- 在 `onChange` 里调 `isAgentChange()`（从 `@forge-ui-official/core` 引入）可以分辨这次改动是不是助手做的，用来留痕。它只用来区分是谁改的，不是权限：真正写入数据仍要走服务端校验和确认。
+- 在 `onChange` 里调 `isAgentChange()`（从 `@aideui/core` 引入）可以分辨这次改动是不是助手做的，用来留痕。它只用来区分是谁改的，不是权限：真正写入数据仍要走服务端校验和确认。
 - 自己写的组件也能接入：
 
 ```tsx
-import { useAgentControl } from "@forge-ui-official/core";
+import { useAgentControl } from "@aideui/core";
 
 const ref = useRef<HTMLDivElement>(null);
 useAgentControl(ref, { kind: "select", value, options, disabled, set: next => onChange(String(next)) });
@@ -182,7 +184,7 @@ core 的 `DataTable`、`FullWidthTable` 会把列、当前页的行、选中、�
 
 ```tsx
 const router = useRouter();
-<ForgeAgent endpoint="/api/agent" operate={{ navigate: path => router.push(path) }} />;
+<AideAgent endpoint="/api/agent" operate={{ navigate: path => router.push(path) }} />;
 ```
 
 ## 知识：不用向量库，也不必每次都带
@@ -233,12 +235,12 @@ const playbooks = [
   },
 ];
 
-<ForgeAgent endpoint="/api/agent" operate playbooks={playbooks} version={BUILD_ID} />;
+<AideAgent endpoint="/api/agent" operate playbooks={playbooks} version={BUILD_ID} />;
 ```
 
 `group` 是元素所在分组的标题，名称重复时用来区分。页面改版后换一个 `version`，旧记录作废；`remember={false}` 关闭自动记录。
 
-## ForgeAgent 参数
+## AideAgent 参数
 
 | 参数 | 说明 |
 |---|---|

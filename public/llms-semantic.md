@@ -1,82 +1,82 @@
-# Forge UI Kit
+# AideUI Kit
 
-Package: @forge-ui-official/core@0.13.0
-Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 6f3c843f8b1dd6888935e188f433ac8144794d519e17185ecac41b7f8cb58e66
+Package: @aideui/core@0.14.0
+Source: this repository; aideui-skill + generated core exports + real page routes
+Source fingerprint: f78e7b7fb4dde9397709f1db8de3870f2505b3c56d784d2f44e87b1189ba35cb
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://www.forgeui.org/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @forge-ui-official/core/icons. Missing capabilities: FORGE-GAP, ask before adding public primitives. In forge-starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
 ---
 
-Source: skills/forge-skill/SKILL.md
+Source: skills/aideui-skill/SKILL.md
 
 ---
-name: forge-skill
-description: 使用 Forge / forge-ui 设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
+name: aideui-skill
+description: 使用 AideUI（原 Forge UI）设计与实现看板、后台、管理系统及 starter 页面；按 Screen、Blocks、Components 复用模板和组件，核对 API、内容布局、交互与验收边界。
 ---
 
-# Forge 页面设计与实施
+# AideUI 页面设计与实施
 
 ## 唯一入口与阅读顺序
 
-可选检索入口：[MCP 接入](https://www.forgeui.org/docs/mcp)、[使用指南](https://www.forgeui.org/guides) 与 [llms.txt](https://www.forgeui.org/llms.txt)。MCP 地址为 `https://www.forgeui.org/api/mcp`；只读数据辅助选型，不替代本 skill 规范正文。
+可选检索入口：[MCP 接入](https://aideui.com/docs/mcp)、[使用指南](https://aideui.com/guides) 与 [llms.txt](https://aideui.com/llms.txt)。MCP 地址为 `https://aideui.com/api/mcp`；只读数据辅助选型，不替代本 skill 规范正文。
 
-唯一通用入口是本文件 `forge-skill/SKILL.md`，不同时拼读全局安装版与项目同步版。优先级：用户指定的版本/checkout > starter 已校验的 `docs/forge-skill/upstream/SKILL.md` > 全局安装的 forge-skill。项目内没有同步副本时才用全局版；版本不符应先同步并核对 manifest，不能静默混用。
+唯一通用入口是本文件 `aideui-skill/SKILL.md`，不同时拼读全局安装版与项目同步版。优先级：用户指定的版本/checkout > starter 已校验的 `docs/aideui-skill/upstream/SKILL.md` > 全局安装的 aideui-skill。项目内没有同步副本时才用全局版；版本不符应先同步并核对 manifest，不能静默混用。
 
-在 starter 内先读该仓 AGENTS.md 与本任务对应的 quick-start / new-module / new-page，然后读项目 `docs/forge-skill/upstream/SKILL.md`；依次读 Screens → 主对照 Screen 源码 → Blocks 配方及单项 Props → 所用 Components 契约 → audit-checklist。全局 skill 在 starter 中仅负责找到并转入这一入口；starter 的路由、RBAC、数据与工程规则仍以 starter 专用 skill 为准。
+在 starter 内先读该仓 AGENTS.md 与本任务对应的 quick-start / new-module / new-page，然后读项目 `docs/aideui-skill/upstream/SKILL.md`；依次读 Screens → 主对照 Screen 源码 → Blocks 配方及单项 Props → 所用 Components 契约 → audit-checklist。全局 skill 在 starter 中仅负责找到并转入这一入口；starter 的路由、RBAC、数据与工程规则仍以 starter 专用 skill 为准。
 
 ## 先读项目
 
-动手前运行 `node <skill目录>/scripts/project-info.mjs <项目根目录>`：它报告已装的 core 版本与本 skill 描述的版本是否一致、Next/React/Tailwind 版本、是否 forge-starter、项目里已有的页面组件和 AGENTS.md / DESIGN.md / MCP 配置。版本不一致时以项目 node_modules 里的类型为准；已有页面组件优先复用。
+动手前运行 `node <skill目录>/scripts/project-info.mjs <项目根目录>`：它报告已装的 core 版本与本 skill 描述的版本是否一致、Next/React/Tailwind 版本、是否 AideUI Starter、项目里已有的页面组件和 AGENTS.md / DESIGN.md / MCP 配置。版本不一致时以项目 node_modules 里的类型为准；已有页面组件优先复用。
 
 ## 先确定范围
 
-只交付用户授权的页面或系统；单页请求不自动扩成工作台、多模块或治理系统。先说明用户、对象、任务、页面角色、数据来源及完成标准。在 forge-starter 内先走该仓的 quick-start / new-module / new-page / audit skills：主 skill 提供通用规范，starter 负责路由、权限、数据库与工程约定。
+只交付用户授权的页面或系统；单页请求不自动扩成工作台、多模块或治理系统。先说明用户、对象、任务、页面角色、数据来源及完成标准。在 AideUI Starter 内先走该仓的 quick-start / new-module / new-page / audit skills：主 skill 提供通用规范，starter 负责路由、权限、数据库与工程约定。
 
 ## Screen → Blocks → Components
 
-1. **Screen**：先选同角色、同业务密度的真实模板，记录源码路径与版本。看板必须从 [10 个 Screen](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md) 起步，不从四张指标卡自由拼页。
-2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md) 列出 70 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
-3. **Components**：使用安装版本真实导出与 Props；查看 [生成 API](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/components/button.md) 和 [组件选型](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-recommended-standard.md)。不要猜测组件、图标、密度或交互参数。
+1. **Screen**：先选同角色、同业务密度的真实模板，记录源码路径与版本。看板必须从 [10 个 Screen](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 起步，不从四张指标卡自由拼页。
+2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 列出 70 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
+3. **Components**：使用安装版本真实导出与 Props；查看 [生成 API](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/components/button.md) 和 [组件选型](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-recommended-standard.md)。不要猜测组件、图标、密度或交互参数。
 
-缺失能力记录 **FORGE-GAP**：业务用途、已查组件与版本、缺口、影响、候选方案。标记并询问用户，不自行手搓公共原语或改 core。
+缺失能力记录 **AIDEUI-GAP**：业务用途、已查组件与版本、缺口、影响、候选方案。标记并询问用户，不自行手搓公共原语或改 core。
 
 ## 模板和源码
 
-- 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md) 的实际路径为准。
-- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
-- 认证页使用 forge-starter 的实际路由，见 [认证模板](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
-- 运行 `node skills/forge-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
-- 脚本优先本地 `FORGE_REPO_DIR` 或当前 checkout，再只读回退 forge-ui/forge 的 main。离线缺源应报错，不能编造模板。
+- 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 的实际路径为准。
+- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
+- 认证页使用 AideUI Starter 的实际路由，见 [认证模板](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
+- 运行 `node skills/aideui-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
+- 脚本优先本地 `AIDEUI_REPO_DIR` 或当前 checkout，再只读回退 aideui/aideui 的 main。离线缺源应报错，不能编造模板。
 
 ## 采用规则
 
-- [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md) 定布局与看板几何，对应结构线稿见 [线稿图集](https://www.forgeui.org/docs/design-atlas)；[Grid](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/layout-grid.md) 定 API 和固定/比例列边界；[多维图方法](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-design-dimensional.md) 可随包使用，不依赖本机其他 skill。
-- 组件来自 `@forge-ui-official/core`，图标来自 `@forge-ui-official/core/icons`。AppLayout 标识使用 `appName`；不要使用已弃用 teamName 或不存在的 FormField。
-- 默认 accent/focus 为 blue，purple/black 仅为可选主题。7 个色族加 grey/white；token `fg-violet` 对应组件颜色 `"purple"`，见 [Tokens](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/tokens.md)。
-- 状态默认 soft StatusBadge，分类/角色普通文字；一张表通常最多一个状态胶囊列，见 [状态表达](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md)。
-- 核对 [内容契约](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-content-contracts.md)、[弹层焦点](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/overlay-focus.md)、[动效](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/motion.md)。技术检查不等于浏览器和面向使用者的 验收。
+- [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md) 定布局与看板几何，对应结构线稿见 [线稿图集](https://aideui.com/docs/design-atlas)；[Grid](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/layout-grid.md) 定 API 和固定/比例列边界；[多维图方法](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-design-dimensional.md) 可随包使用，不依赖本机其他 skill。
+- 组件来自 `@aideui/core`，图标来自 `@aideui/core/icons`。AppLayout 标识使用 `appName`；不要使用已弃用 teamName 或不存在的 FormField。
+- 默认 accent/focus 为 blue，purple/black 仅为可选主题。7 个色族加 grey/white；token `fg-violet` 对应组件颜色 `"purple"`，见 [Tokens](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/tokens.md)。
+- 状态默认 soft StatusBadge，分类/角色普通文字；一张表通常最多一个状态胶囊列，见 [状态表达](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md)。
+- 核对 [内容契约](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-content-contracts.md)、[弹层焦点](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/overlay-focus.md)、[动效](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/motion.md)。技术检查不等于浏览器和面向使用者的 验收。
 
 ## 交付前
 
-先跑页面检查：MCP 的 `check_code`，或在项目根目录运行 `curl -fsSL https://www.forgeui.org/forge-check.mjs -o forge-check.mjs && node forge-check.mjs src`；错误全部修完，警告逐条确认。再按 [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md) 逐条记录通过、违规、不适用或未验证及证据。跑项目已有 typecheck、lint、测试和文档自检；需要数据库、浏览器、读屏器或实机而未执行的检查明确列出原因。不得把构建通过当视觉/真实操作验收。
+先跑页面检查：MCP 的 `check_code`，或在项目根目录运行 `curl -fsSL https://aideui.com/aideui-check.mjs -o aideui-check.mjs && node aideui-check.mjs src`；错误全部修完，警告逐条确认。再按 [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md) 逐条记录通过、违规、不适用或未验证及证据。跑项目已有 typecheck、lint、测试和文档自检；需要数据库、浏览器、读屏器或实机而未执行的检查明确列出原因。不得把构建通过当视觉/真实操作验收。
 
-接入专项：[Forge Agent 宿主契约](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/ask-ai-host-contract.md)、[交互接入边界](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/interaction-adoption.md)。
+接入专项：[AideUI Agent 宿主契约](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/ask-ai-host-contract.md)、[交互接入边界](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/interaction-adoption.md)。
 
 ---
 
-Source: skills/forge-skill/references/audit-checklist.md
+Source: skills/aideui-skill/references/audit-checklist.md
 
-# Forge 统一审计清单
+# AideUI 统一审计清单
 
 ## Screen 元素保真
 
 - SF1：记录主对照 Screen 的源码版本、1440/375 截图与业务替换字段。逐项核对主题主卡、迷你图、图标/首字母头像、地图/旗帜、周期切换、指标行、tooltip、页头操作插槽，不得无理由省略。
 - SF2：每项写通过/违规/不适用/未验证与证据。使用 plain 或自定义 children/items 必须逐项说明省略原因，例如没有历史序列、没有导出权限、地区不对应国家。不得为了截图伪造趋势、国家或可点击但无作用的操作。
 - SF3：机械门禁运行 `pnpm blocks:check` 与 `pnpm test:interactions`：registry 与源码一致、默认迷你图/主题/图标/地图/图例、周期切换真实数据、受控选择、tooltip、插槽兼容。结构检查不替代主 Screen 并排截图和真实 hover/click。
-- SF4：修改共享 Block 后按基线全量重放模板截图并像素比对；画廊允许变化，模板不允许。表格另核 `flex` 预算、minWidth、valueKind 与表头同向，见 [DataTable 选型](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-selection/data-table.md)。
+- SF4：修改共享 Block 后按基线全量重放模板截图并像素比对；画廊允许变化，模板不允许。表格另核 `flex` 预算、minWidth、valueKind 与表头同向，见 [DataTable 选型](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-selection/data-table.md)。
 
 编号底本：forge-starter/docs/audit-checklist.md；归属按 D.md 逐编号 G / G+S / S 审核。本清单只收通用规则及混合规则的通用部分，保留原编号，不重排。宿主路由、权限、存储、toast、数据库工程约定仍由宿主文档管理。
 
@@ -98,7 +98,7 @@ Source: skills/forge-skill/references/audit-checklist.md
 ## M
 
 - **M1**（通用部分；starter 适配留宿主）：导航只放真实模块入口；新增/编辑/详情不充当占位模块，逐一验证可达。
-- **M2**（通用）：图标从 @forge-ui-official/core/icons 导入，核对真实导出，沿用模板变体与尺寸，不凭名称猜合法性。
+- **M2**（通用）：图标从 @aideui/core/icons 导入，核对真实导出，沿用模板变体与尺寸，不凭名称猜合法性。
 - **M4**（通用）：禁止 href="#"、不存在路由和空处理器；真实点击需要解决对应任务。
 - **M5**（通用）：分组、命名和顺序符合业务动线；个人资料/安全设置按宿主信息架构归位。
 
@@ -128,7 +128,7 @@ Source: skills/forge-skill/references/audit-checklist.md
 - **L5**（通用）：看板从 Screen 起步，记录轨道、列宽、gap、页面组件高与密度；同视口/侧栏并排截图，不仅核对排列。
 - **L6**（通用）：密度符合业务与模板；只用真实存在的 density/size API，不虚构 prop。
 - **L7**（通用）：列宽按内容预算，身份可辨、数字对齐、尾操作 HUG，明确剩宽归属；宽表局部横滚，不强塞最后一列掩盖空白。
-- **L8**（通用）：按角色/模板判定卡壳；ecommerce-2 的 DataTable 在卡内是有效例子，不执行“表绝不能套卡”；公共标题 Panel 未提供时用 FORGE-GAP。
+- **L8**（通用）：按角色/模板判定卡壳；ecommerce-2 的 DataTable 在卡内是有效例子，不执行“表绝不能套卡”；公共标题 Panel 未提供时用 AIDEUI-GAP。
 - **L9**（通用）：比例列用 Grid/GridItem；固定280/336px业务侧栏允许静态 CSS Grid/Flex，不强改8:4。
 - **L10**（通用部分；starter 适配留宿主）：页脚、固定工具与滚动区域不覆盖内容；具体 gutter/scroll 实现由宿主负责。
 
@@ -191,13 +191,13 @@ Source: skills/forge-skill/references/audit-checklist.md
 - **T3**：模板圆角24px与 Token20px现状并存，不未经授权改全局 Token；有意偏差单独列出。
 - **T4**：内容组件核到子层，例如表格单元格、详情阅读组件、弹层关闭/焦点；仅 import 相同不算一致。
 - **T6**：Panel 变体与密度须由公开 API 设置，不恢复私有 density 覆盖；registry 每项可独立复制，blocks:check 通过；缺少截图必须标未验收。
-- **T5**：未核实的尺寸、触摸/读屏/软键盘、缺少后台的动作明确列未验证；公共缺口用 FORGE-GAP，等待用户决定。
+- **T5**：未核实的尺寸、触摸/读屏/软键盘、缺少后台的动作明确列未验证；公共缺口用 AIDEUI-GAP，等待用户决定。
 
-尺寸来源见 [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md)，专项见 [内容](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-content-contracts.md)、[焦点](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/overlay-focus.md)、[动效](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/motion.md)。
+尺寸来源见 [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md)，专项见 [内容](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-content-contracts.md)、[焦点](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/overlay-focus.md)、[动效](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/motion.md)。
 
 ---
 
-Source: skills/forge-skill/references/blocks.md
+Source: skills/aideui-skill/references/blocks.md
 
 # 页面组件（Blocks，复制到项目）
 
@@ -213,7 +213,7 @@ RegionDistribution 始终保留世界地图；地区传 name/salesLabel/value，
 
 CompositionCard 默认紫色起始配色与图例，segments 含 label/value，可覆盖颜色；plain 省略图例。DashboardHeader 保留 action/dateSelection/primaryAction 插槽，onExport 自动使用带下载图标的真实回调按钮；无授权或未接入操作时不显示假按钮，需在审计中注明原因。示例操作仅为接入边界，不声明导出已经实现。
 
-最小配方见各单项生成文档与 `/r/index.json` 的 meta.example；结构化入口优先，其他 Screen 已验收的 children/items 插槽保持原输出。[表格列宽与数字对齐](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/component-selection/data-table.md) 适用于 RecentRecords。
+最小配方见各单项生成文档与 `/r/index.json` 的 meta.example；结构化入口优先，其他 Screen 已验收的 children/items 插槽保持原输出。[表格列宽与数字对齐](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-selection/data-table.md) 适用于 RecentRecords。
 
 70 个页面组件分为 11 类，已实现为仓内源码与 registry-item；不是 core 包导出，也不意味着已发布或通过截图验收。画廊 `/blocks` 可按分类筛选；每个 `/blocks/<name>` 提供同源 iframe 预览、1280px 桌面 / 390px 移动视口切换、完整代码、安装、用法、Props 与相关模板。预览路由 `/blocks/<name>/preview` 使用站点内的 AppLayout 外壳，按 registry.json 的 shell.menu / shell.active / shell.title 选择业务菜单、高亮项与顶栏标题；shell 为 none 时不显示后台外壳（认证类页面）；shell 为 frame 时页面组件自带整页外壳（页面结构类布局），预览不再另套；shell.with 指定窄卡页面并排展示的相关页面组件，shell.below 指定在下方接着展示的相关页面组件。菜单定义集中在站点 _shell.tsx，不进入安装源码。预览路由禁止索引，不进入 sitemap 与站内搜索；缩略图进入视口附近后才挂载。
 
@@ -331,11 +331,11 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 
 宿主提供 currentCounts/previousCounts（各 30 项）、maximum（至少 1）及起止日期。dateSelection 可放真实 Datepicker，primaryAction 放导出等主操作；不要用 disabled 假按钮代替可用操作。
 
-- 画廊：`/blocks`（74 项共用完整预览数据）；详情：`/blocks/<name>`；公共 API 对照：`/cases/dashboard-kit`。来源为[完整 Screens](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/screens.md)。
-- 源码只依赖 React、`@forge-ui-official/core` 及其公开 icons 子路径；配色只使用 fg-* Token（白色/透明基础色除外），不依赖站点私有组件。
+- 画廊：`/blocks`（74 项共用完整预览数据）；详情：`/blocks/<name>`；公共 API 对照：`/cases/dashboard-kit`。来源为[完整 Screens](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md)。
+- 源码只依赖 React、`@aideui/core` 及其公开 icons 子路径；配色只使用 fg-* Token（白色/透明基础色除外），不依赖站点私有组件。
 - 生成：`corepack pnpm blocks:generate`；校验：`corepack pnpm blocks:check`。`public/r/index.json` 为目录，`public/r/<name>.json` 内嵌完整源码，安装目标为 `@components/blocks/<name>.tsx`（遵循用户 components.json 别名）。
 - 依赖 core `^0.6.0`。本次只修改版本，不发布 npm 或网站；公网安装须等待发布授权。可先在本仓使用 workspace core、本地访问 registry。
-- 本地示例：`npx shadcn@latest add http://localhost:3000/r/kpi-metrics.json`。宿主须已有 React 19、Tailwind 4、core 样式及 Token，复制后的文件由用户维护。沿用[安装说明](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/SKILL.md)配置，不附带后台、数据请求、鉴权或持久化。
+- 本地示例：`npx shadcn@latest add http://localhost:3000/r/kpi-metrics.json`。宿主须已有 React 19、Tailwind 4、core 样式及 Token，复制后的文件由用户维护。沿用[安装说明](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/SKILL.md)配置，不附带后台、数据请求、鉴权或持久化。
 - API 以各目录 TSX 类型为准。插槽不会额外套内容容器；接入时保留 Screen 的轨道、className、图域高与 compact 密度。图片、文案、业务回调由宿主提供，未绑定回调不代表业务已实现。
 
 ## 公共组件决策
@@ -354,7 +354,7 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 
 ---
 
-Source: skills/forge-skill/references/component-content-contracts.md
+Source: skills/aideui-skill/references/component-content-contracts.md
 
 # 组件内容与布局契约
 
@@ -365,9 +365,9 @@ Source: skills/forge-skill/references/component-content-contracts.md
 - DescriptionItem/ListItemLeadSlot 的参考预算：默认根字号16px时图片44px、circle icon lg48px（可覆盖）、slot gap8px、label-content gap4px、文字行高20px、尾操作 HUG 不收缩且 gap8px。来源为对应组件源码与已采纳契约，消费项目字体/覆盖需另测。
 - 高度 HUG 内容，不把176px/320px等样本当全站最小宽。信息不足时重排或局部滚动，不能靠 overflow-hidden 隐藏操作。
 - 表格身份列、数字对齐、剩余宽度归属明确；不要把剩余宽强塞最后一列掩盖空隙。图表区分标题、单位、图例和绘图区。
-- 复杂图形标外包络/keep-out、安全区域；数量/内容支持域未知记 FORGE-GAP。Calendar、分页等输入边界、路由与数据归一仍由宿主负责，不把异常现状当规范。
+- 复杂图形标外包络/keep-out、安全区域；数量/内容支持域未知记 AIDEUI-GAP。Calendar、分页等输入边界、路由与数据归一仍由宿主负责，不把异常现状当规范。
 
-本轮未做浏览器内容极限/字体/读屏器验证；按 [审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md) 分开记录源码与实测。
+本轮未做浏览器内容极限/字体/读屏器验证；按 [审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md) 分开记录源码与实测。
 
 ## Dialog / DataTable 解剖方法
 
@@ -383,7 +383,7 @@ Source: skills/forge-skill/references/component-content-contracts.md
 
 ---
 
-Source: skills/forge-skill/references/motion.md
+Source: skills/aideui-skill/references/motion.md
 
 # 动效采用规则
 
@@ -397,13 +397,13 @@ reduced-motion、快速重复操作、退出期间重开和焦点归属必须实
 
 ---
 
-Source: skills/forge-skill/references/overlay-focus.md
+Source: skills/aideui-skill/references/overlay-focus.md
 
 # 弹层、焦点与 Tooltip 契约
 
 提炼自已采纳 batch1-rules-addendum 与 tooltip-group-timing-contract；适用性仍需核对安装版本与宿主组合。
 
-- Modal、Drawer、ConfirmationDialog 和所有菜单、浮层都基于 Base UI，弹层挂到 body 并按打开顺序叠放；弹窗里的菜单不用特殊处理。不要把 Forge 弹层放进宿主自己的原生 `<dialog>.showModal()` 里，原生模态会让外面的弹层不可操作。
+- Modal、Drawer、ConfirmationDialog 和所有菜单、浮层都基于 Base UI，弹层挂到 body 并按打开顺序叠放；弹窗里的菜单不用特殊处理。不要把 AideUI 弹层放进宿主自己的原生 `<dialog>.showModal()` 里，原生模态会让外面的弹层不可操作。
 - Escape 先关闭最上层活动子层，再由宿主处理父层；不能靠 stopPropagation 掩盖多层关闭。
 - 选择或 Escape 后返回仍存在的 trigger；外点尊重新焦点。选择后开启子 Modal/导航则由新目标接管，不强抢旧 trigger。受控 open 由宿主确认回写，拒绝关闭后仍可再次操作。
 - 标题可换行，关闭控件不收缩；正常 body 单滚，头尾超预算时整层单滚；宽代码和表格只在所属区域横滚，不藏关闭按钮。菜单外边预算8px、通知/个人/团队/应用面板16px是采用契约，需按当前实现核对。
@@ -411,15 +411,15 @@ Source: skills/forge-skill/references/overlay-focus.md
 - TooltipGroup 仅提供上下文，不生成布局盒/ARIA group；以最近 provider 为作用域，不自动合并。冷 hover 默认200ms（单项 delay 可覆盖），最后实际可见项关闭后 warmWindow 默认500ms；focus 即时开启。仅实际移除更新 warmUntil；计时参数变化会重建，不保证保留内部时序。
 - 分组共享时序/位置，不保证互斥：两个受控 open=true 可同时存在，宿主负责仲裁。位置过渡声明180ms，不等于实机精确时长保证，也不提供 group motion prop。
 
-触摸、读屏器、软键盘、跨浏览器及极端尺寸本轮未验证。验收见 [清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)。
+触摸、读屏器、软键盘、跨浏览器及极端尺寸本轮未验证。验收见 [清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)。
 
 ---
 
-Source: skills/forge-skill/references/page-recommended-standard.md
+Source: skills/aideui-skill/references/page-recommended-standard.md
 
 # 后台页面推荐标准
 
-结构线稿见[线稿图集](https://www.forgeui.org/docs/design-atlas)：列表、表单、设置、详情四张页面图与本文推荐值一致。
+结构线稿见[线稿图集](https://aideui.com/docs/design-atlas)：列表、表单、设置、详情四张页面图与本文推荐值一致。
 
 状态：2026-11-02 规范推荐稿，供新页面设计、评审与实施选型使用。本文定义**推荐行为与设计起点**，不证明当前 Core、模板或业务页面已经实现；不回填组件实测值，不关闭历史 pending，也不扩大第一批代码改造范围。用户确认范围、页面实现、技术检查与真实页面验收须分别记录。
 
@@ -525,7 +525,7 @@ Source: skills/forge-skill/references/page-recommended-standard.md
 
 存在未保存更改时，应用内离开提供“继续编辑”（默认，保留输入）或“放弃更改”（明确放弃后离开）。不默认自动保存，不承诺关闭浏览器后恢复；刷新/关闭页面只能依平台能力提示。只有业务实际支持持久化草稿时才提供“保存草稿”，保存失败继续保留输入。此处是推荐行为，未实现弹窗或后端。
 
-状态表达采用[状态规则](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md)。设置分类宽200与504堆叠条件只是独立审查试排建议，未纳入R1或本版推荐值；分类宽与收起点按业务内容预算确定。
+状态表达采用[状态规则](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md)。设置分类宽200与504堆叠条件只是独立审查试排建议，未纳入R1或本版推荐值；分类宽与收起点按业务内容预算确定。
 
 ## 看板：Screen 优先与分层几何
 
@@ -576,12 +576,12 @@ Source: skills/forge-skill/references/page-recommended-standard.md
 - 外壳：AppLayout；面板：Panel（dashboard/template），SurfaceCard 保持原 API。
 - 密度：StatCard、ProgressStatCard、LineChartStatCard、BarChartStatCard、WheelChartStatCard、BalanceCard、ImageStatCard、HighlightCard、ListGroup 使用 density="compact"；不再依赖模板 !important。默认密度不变。
 - 图表：ChartHeader、ChartMetricRow、GroupedBarChart、DivergingBarChart；目标：WalletGoalCard。
-- 17 类可复制 Block 的实现名、目录和支持边界见 [Blocks](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md)，不要从 core import Block。
+- 17 类可复制 Block 的实现名、目录和支持边界见 [Blocks](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md)，不要从 core import Block。
 - 以上为实现状态；前后像素一致须独立验收，当前环境未完成截图，不将尺寸公式当实测。
 
 ---
 
-Source: skills/forge-skill/references/screens.md
+Source: skills/aideui-skill/references/screens.md
 
 # 全部模板 Screen 目录
 
@@ -589,16 +589,16 @@ Source: skills/forge-skill/references/screens.md
 
 ## 如何本地预览模板
 
-在用户授权的 Forge 主仓 checkout 中运行（不要在 starter 目录运行模板服务）：
+在用户授权的 AideUI 主仓 checkout 中运行（不要在 starter 目录运行模板服务）：
 
 ```sh
 export PATH=~/.nvm/versions/node/v22.23.2/bin:$PATH
 corepack pnpm dev --hostname 127.0.0.1 --port 3219
 ```
 
-如依赖未安装，先 `corepack pnpm install --frozen-lockfile`。打开 `http://127.0.0.1:3219/templates/dashboards/ecommerce-3`；analytics 为 `/templates/dashboards/analytics`，项目成员页为 `/templates/project-template/members`。路由分组 `(dashboards)` 不进入 URL。完整路由可运行 `node skills/forge-skill/scripts/list.mjs templates`。
+如依赖未安装，先 `corepack pnpm install --frozen-lockfile`。打开 `http://127.0.0.1:3219/templates/dashboards/ecommerce-3`；analytics 为 `/templates/dashboards/analytics`，项目成员页为 `/templates/project-template/members`。路由分组 `(dashboards)` 不进入 URL。完整路由可运行 `node skills/aideui-skill/scripts/list.mjs templates`。
 
-生产预览可先 `corepack pnpm build`，再 `corepack pnpm start --hostname 127.0.0.1 --port 3219`，只在本地监听，不发布。starter 的业务页与 Forge 模板是两个服务：对照时保持同视口、侧栏状态与字号，复用已有 Chrome，不启动系统 Chrome 新 profile。端口被占用时核对服务归属，不能杀其他任务；结束只停止自己创建的服务。没有可运行的源码/服务或浏览器权限时，报告未验证，静态源码不能冒充视觉验收。
+生产预览可先 `corepack pnpm build`，再 `corepack pnpm start --hostname 127.0.0.1 --port 3219`，只在本地监听，不发布。starter 的业务页与 AideUI 模板是两个服务：对照时保持同视口、侧栏状态与字号，复用已有 Chrome，不启动系统 Chrome 新 profile。端口被占用时核对服务归属，不能杀其他任务；结束只停止自己创建的服务。没有可运行的源码/服务或浏览器权限时，报告未验证，静态源码不能冒充视觉验收。
 
 | Screen | 适用场景 | 源码 |
 |---|---|---|
@@ -613,11 +613,11 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | project-1 | 项目进展与协作概览 | src/app/templates/(dashboards)/dashboards/project-1/page.tsx |
 | project-2 | 项目任务与资源概览 | src/app/templates/(dashboards)/dashboards/project-2/page.tsx |
 
-具体布局与尺寸见 [页面规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/page-recommended-standard.md)；页面组件抽取状态见 [Blocks](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md)。
+具体布局与尺寸见 [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md)；页面组件抽取状态见 [Blocks](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md)。
 
 ## 实现分层
 
-十个页面已直接使用 AppLayout；卡壳用 Panel，页面组件从 blocks/ 复制。原 dashboard-density、DashboardShell、Figma 前缀图表与私有 WalletGoalCard 已删除；公共图表与密度 API 见 [Blocks](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/blocks.md)。
+十个页面已直接使用 AppLayout；卡壳用 Panel，页面组件从 blocks/ 复制。原 dashboard-density、DashboardShell、Figma 前缀图表与私有 WalletGoalCard 已删除；公共图表与密度 API 见 [Blocks](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md)。
 
 这是源码迁移状态，不是截图验收结论：须逐页比较 1440 与 375 两档、同字体/侧栏/固定数据的前后截图，记录不同尺寸或有意差异，不能用 build 代替。
 
@@ -783,7 +783,7 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 
 ---
 
-Source: skills/forge-skill/references/status-presentation.md
+Source: skills/aideui-skill/references/status-presentation.md
 
 # 状态表达
 
@@ -793,17 +793,19 @@ Source: skills/forge-skill/references/status-presentation.md
 
 不要用 solid 状态徽章、彩虹分类或自制圆角 pill 替代默认规范；特殊视觉需求先说明依据并获得确认。徽章不是可点击按钮，状态改变需要实际动作、权限和反馈。历史截图里的胶囊只记录现状，不自动成为推荐。
 
-完整验收见 [V6、C5、H7](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)。
+完整验收见 [V6、C5、H7](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)。
 
 ---
 
-Source: skills/forge-skill/references/tokens.md
+Source: skills/aideui-skill/references/tokens.md
 
-# Forge Design Tokens — quick reference
+# AideUI Design Tokens — quick reference
 
-Snapshot of `@forge-ui-official/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
+Snapshot of `@aideui/core/styles.css`. When picking a color, pick a semantic alias first (`accent`, `text-muted`, `border`); reach for raw primitives (`fg-violet-500`) only when none fit.
 
 Tailwind usage: `bg-fg-violet-500` / `text-fg-grey-700` / `border-fg-grey-200`. CSS: `var(--fg-violet)` / `var(--accent)`.
+
+`fg` is the library's token prefix (`--fg-*`, `bg-fg-*`). It dates from the Forge UI name and is kept as-is for compatibility.
 
 ## Primitive palette (`--fg-*`)
 
@@ -970,7 +972,7 @@ Set `data-theme="dark"` on `<html>` (or on any container; a nested `data-theme="
 - `bg-fg-black` fills (dark buttons, tooltips, black cards) stay dark in dark mode via `--fg-black-fill`, so white text on them is fine. `text-fg-black` flips to the light ink.
 - Colored text (`text-fg-blue`, `text-fg-green`…) switches to a lighter shade automatically; `bg-fg-*-50/100/200` tints become dark tints; 700–900 text steps become light.
 - In CSS, never hard-code `#fff` / `white` as a background; use `var(--background)`. Mixing a tint: `color-mix(in srgb, var(--fg-blue) 8%, var(--background))`.
-- Brand themes from forgeui.org/docs/theme include the matching dark scale.
+- Brand themes from aideui.com/docs/theme include the matching dark scale.
 
 ## Shape + elevation
 

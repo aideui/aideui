@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AgentParts } from "@forge-ui-official/core";
-import type { AgentToolPart } from "@forge-ui-official/core";
-import { CheckCircleBold } from "@forge-ui-official/core/icons";
+import { AgentParts } from "@aideui/core";
+import type { AgentToolPart } from "@aideui/core";
+import { CheckCircleBold } from "@aideui/core/icons";
 
 const snapshot = [
   ["select", "优先级", "中", "低 / 中 / 高"],

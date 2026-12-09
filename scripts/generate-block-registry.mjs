@@ -48,7 +48,7 @@ const program = ts.createProgram(catalog.map(item => path.join(root, `blocks/${i
 const checker = program.getTypeChecker();
 function portableType(type) {
   return type.replace(/import\("([^"]+)"\)/g, (match, module) => {
-    if (module.startsWith(path.join(root, "core") + path.sep)) return 'import("@forge-ui-official/core")';
+    if (module.startsWith(path.join(root, "core") + path.sep)) return 'import("@aideui/core")';
     if (module.includes("/node_modules/@types/react/")) return 'import("react")';
     if (path.isAbsolute(module)) throw new Error(`Non-portable Props type: ${module}`);
     return match;
@@ -74,23 +74,23 @@ const items = catalog.map(({ name, title, description, component, category, scre
       type: portableType(checker.typeToString(checker.getTypeOfSymbolAtLocation(property, parameter), parameter, ts.TypeFormatFlags.NoTruncation)),
     })) };
   });
-  const coreComponents = sourceFile.statements.filter(ts.isImportDeclaration).filter(statement => statement.moduleSpecifier.text === "@forge-ui-official/core").flatMap(statement => statement.importClause?.namedBindings?.elements?.filter(element => !element.isTypeOnly).map(element => element.name.text) ?? []);
+  const coreComponents = sourceFile.statements.filter(ts.isImportDeclaration).filter(statement => statement.moduleSpecifier.text === "@aideui/core").flatMap(statement => statement.importClause?.namedBindings?.elements?.filter(element => !element.isTypeOnly).map(element => element.name.text) ?? []);
   const example = `import { ${component} } from "@/components/blocks/${name}";\n\nexport default function Example() {\n  return (${examples[name]});\n}\n`;
   const item = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name, type: "registry:block", title, description,
-    dependencies: [`@forge-ui-official/core@^${core.version}`],
+    dependencies: [`@aideui/core@^${core.version}`],
     meta: { category, screens: relatedScreens(name, screens), example, props, core: { version: `^${core.version}`, components: coreComponents } },
     files: [{ path: source, type: "registry:component", target: `@components/blocks/${name}.tsx`, content }],
   };
   outputs.set(`public/r/${name}.json`, JSON.stringify(item, null, 2) + "\n");
   const tables = props.map(entry => `## ${entry.component} Props\n\n| Prop | 必填 | Type |\n|---|---|---|\n${entry.properties.map(property => `| ${property.name} | ${property.required ? "是" : "否"} | \`${property.type.replaceAll("|", "\\|").replaceAll("\n", " ")}\` |`).join("\n")}`).join("\n\n");
-  outputs.set(`skills/forge-skill/references/blocks/${name}.md`, `# ${title}\n\n分类：${category}。${description}\n\n由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。\n\n依赖：core ^${core.version}；组件：${coreComponents.join("、") || "无"}。\n\n## 最小可用示例\n\n\`\`\`tsx\n${example}\`\`\`\n\n${tables}\n`);
+  outputs.set(`skills/aideui-skill/references/blocks/${name}.md`, `# ${title}\n\n分类：${category}。${description}\n\n由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。\n\n依赖：core ^${core.version}；组件：${coreComponents.join("、") || "无"}。\n\n## 最小可用示例\n\n\`\`\`tsx\n${example}\`\`\`\n\n${tables}\n`);
   return item;
 });
 outputs.set("public/r/index.json", JSON.stringify({
   $schema: "https://ui.shadcn.com/schema/registry.json",
-  name: "forge-dashboard-blocks", homepage: "https://www.forgeui.org/blocks", items,
+  name: "aideui-dashboard-blocks", homepage: "https://aideui.com/blocks", items,
 }, null, 2) + "\n");
 /** Plain-data TS modules (nav and agent registries), loaded without the site build. */
 async function loadTsData(file) {
@@ -103,19 +103,19 @@ const { AGENT_ENTRIES } = await loadTsData("src/app/agent/_kit/_agent-meta.ts");
 const kitItems = kitNavGroups.flatMap(group => group.items);
 const onSurface = (surface, slug) => kitItems.some(item => item.slug === slug && (item.surfaces ?? ["components", "cases"]).includes(surface));
 const searchFile = "src/app/_components/search-index.json";
-// Blocks and Forge Agent entries are regenerated; component and case entries survive only while their page is still in the nav.
+// Blocks and AideUI Agent entries are regenerated; component and case entries survive only while their page is still in the nav.
 const search = JSON.parse(fs.readFileSync(path.join(root, searchFile), "utf8")).filter(entry => {
   if (/^\/(?:blocks|agent)(?:[/?#]|$)/.test(entry.id)) return false;
   const page = /^\/(components|cases)\/([^/?#]+)/.exec(entry.id);
   return !page || onSurface(page[1], page[2]);
 });
-search.push({ id: "/agent", label: "Forge Agent", group: "Forge Agent", hint: `${AGENT_ENTRIES.length} 个智能体组件`, keywords: ["agent", "智能体", "AI", "对话", "Forge Agent"] });
+search.push({ id: "/agent", label: "AideUI Agent", group: "AideUI Agent", hint: `${AGENT_ENTRIES.length} 个智能体组件`, keywords: ["agent", "智能体", "AI", "对话", "AideUI Agent"] });
 search.push(
-  { id: "/agent/api", label: "Forge Agent API", group: "Forge Agent", hint: "全部组件属性", keywords: ["api", "props", ...AGENT_ENTRIES.flatMap(entry => entry.apis)] },
-  { id: "/agent/scenarios", label: "Forge Agent 场景", group: "Forge Agent", hint: "整页组合示例", keywords: ["scenarios", "场景", "案例"] },
-  { id: "/agent/motion", label: "Forge Agent 动效", group: "Forge Agent", hint: "流式输出与渐进展示", keywords: ["motion", "动效", "streaming", "流式"] },
+  { id: "/agent/api", label: "AideUI Agent API", group: "AideUI Agent", hint: "全部组件属性", keywords: ["api", "props", ...AGENT_ENTRIES.flatMap(entry => entry.apis)] },
+  { id: "/agent/scenarios", label: "AideUI Agent 场景", group: "AideUI Agent", hint: "整页组合示例", keywords: ["scenarios", "场景", "案例"] },
+  { id: "/agent/motion", label: "AideUI Agent 动效", group: "AideUI Agent", hint: "流式输出与渐进展示", keywords: ["motion", "动效", "streaming", "流式"] },
 );
-search.push(...AGENT_ENTRIES.map(({ slug, title, group, summary, apis }) => ({ id: `/agent/${slug}`, label: title, group: "Forge Agent", hint: group, keywords: [slug, group, summary, ...apis] })));
+search.push(...AGENT_ENTRIES.map(({ slug, title, group, summary, apis }) => ({ id: `/agent/${slug}`, label: title, group: "AideUI Agent", hint: group, keywords: [slug, group, summary, ...apis] })));
 search.push({ id: "/blocks", label: "页面组件", group: "页面组件", hint: `${catalog.length} 个页面组件`, keywords: ["blocks", "页面组件库", ...categories] });
 search.push(...catalog.map(({ name, title, description, category, component }) => ({ id: `/blocks/${name}`, label: title, group: "页面组件", hint: category, keywords: [name, component, category, description] })));
 outputs.set(searchFile, JSON.stringify(search) + "\n");

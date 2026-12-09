@@ -1,12 +1,12 @@
-# Forge UI Kit
+# AideUI Kit
 
-Package: @forge-ui-official/core@0.13.0
-Source: this repository; forge-skill + generated core exports + real page routes
-Source fingerprint: 6f3c843f8b1dd6888935e188f433ac8144794d519e17185ecac41b7f8cb58e66
+Package: @aideui/core@0.14.0
+Source: this repository; aideui-skill + generated core exports + real page routes
+Source fingerprint: f78e7b7fb4dde9397709f1db8de3870f2505b3c56d784d2f44e87b1189ba35cb
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://www.forgeui.org/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @forge-ui-official/core/icons. Missing capabilities: FORGE-GAP, ask before adding public primitives. In forge-starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
 ## Public exports (760, values and types distinguished)
 
@@ -773,11 +773,11 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 
 ---
 
-Source: skills/forge-skill/references/components/accent-utils.md
+Source: skills/aideui-skill/references/components/accent-utils.md
 
 # accent-utils
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accent-utils.ts`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accent-utils.ts`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AccentColor (type)
@@ -819,11 +819,11 @@ export interface AccentConfig {
 
 ---
 
-Source: skills/forge-skill/references/components/accordion.md
+Source: skills/aideui-skill/references/components/accordion.md
 
 # accordion
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accordion.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accordion.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Accordion (value)
@@ -858,11 +858,11 @@ export interface AccordionProps {
 
 ---
 
-Source: skills/forge-skill/references/components/activity-card.md
+Source: skills/aideui-skill/references/components/activity-card.md
 
 # activity-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/activity-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/activity-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ActivityCard (value)
@@ -890,11 +890,11 @@ Source: skills/forge-skill/references/components/activity-card.md
 
 ---
 
-Source: skills/forge-skill/references/components/add-member.md
+Source: skills/aideui-skill/references/components/add-member.md
 
 # add-member
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/add-member.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/add-member.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AddMember (value)
@@ -906,7 +906,7 @@ Source: skills/forge-skill/references/components/add-member.md
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `members` | 是 | `AddMemberItem[]` |  |
-| `accent` | 否 | `AccentColor \| undefined` | Optional Forge theme; omitted preserves the original panel colors. |
+| `accent` | 否 | `AccentColor \| undefined` | Optional AideUI theme; omitted preserves the original panel colors. |
 | `selectedIds` | 否 | `string[] \| undefined` |  |
 | `defaultSelectedIds` | 否 | `string[] \| undefined` |  |
 | `onSelectionChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
@@ -942,7 +942,7 @@ export type AddMemberLabels = {
 ```ts
 export type AddMemberProps = {
   members: AddMemberItem[];
-  /** Optional Forge theme; omitted preserves the original panel colors. */
+  /** Optional AideUI theme; omitted preserves the original panel colors. */
   accent?: AccentColor;
   selectedIds?: string[];
   defaultSelectedIds?: string[];
@@ -964,11 +964,11 @@ export type AddMemberProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/agent-code-block.md
+Source: skills/aideui-skill/references/components/agent-code-block.md
 
 # agent-code-block
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-code-block.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-code-block.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentCodeBlock (value)
@@ -1036,11 +1036,11 @@ export type AgentCodePiece = {
 
 ---
 
-Source: skills/forge-skill/references/components/agent-control.md
+Source: skills/aideui-skill/references/components/agent-control.md
 
 # agent-control
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/agent-control.ts`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/agent-control.ts`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentControl (type)
@@ -1237,11 +1237,11 @@ export type AgentTableControl = {
 
 ---
 
-Source: skills/forge-skill/references/components/agent-conversation.md
+Source: skills/aideui-skill/references/components/agent-conversation.md
 
 # agent-conversation
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-conversation.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-conversation.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentMessage (value)
@@ -1440,11 +1440,11 @@ export type PromptSuggestionsProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/agent-diff-table.md
+Source: skills/aideui-skill/references/components/agent-diff-table.md
 
 # agent-diff-table
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-diff-table.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-diff-table.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentDiffChange (type)
@@ -1494,11 +1494,11 @@ export type AgentDiffRow = {
 
 ---
 
-Source: skills/forge-skill/references/components/agent-flowchart.md
+Source: skills/aideui-skill/references/components/agent-flowchart.md
 
 # agent-flowchart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-flowchart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-flowchart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentFlowchart (value)
@@ -1551,11 +1551,11 @@ export type AgentFlowNode = {
 
 ---
 
-Source: skills/forge-skill/references/components/agent-governance.md
+Source: skills/aideui-skill/references/components/agent-governance.md
 
 # agent-governance
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-governance.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-governance.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentCheckpoints (value)
@@ -1712,11 +1712,11 @@ export type LedgerField = { label: string; before?: string; after: string };
 
 ---
 
-Source: skills/forge-skill/references/components/agent-observe.md
+Source: skills/aideui-skill/references/components/agent-observe.md
 
 # agent-observe
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-observe.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-observe.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentLanes (value)
@@ -1940,11 +1940,11 @@ export type TreeAgentStatus = "running" | "waiting" | "done" | "failed" | "idle"
 
 ---
 
-Source: skills/forge-skill/references/components/agent-ops.md
+Source: skills/aideui-skill/references/components/agent-ops.md
 
 # agent-ops
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-ops.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-ops.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentInbox (value)
@@ -2084,11 +2084,11 @@ export type RunningNowProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/agent-panel.md
+Source: skills/aideui-skill/references/components/agent-panel.md
 
 # agent-panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-panel.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-panel.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AGENT_PANEL_WIDTH (value)
@@ -2161,18 +2161,18 @@ export type AgentSession = ConversationItem;
 
 ## 选型
 
-- 页面右侧的智能体面板（入口按钮、历史、新对话、消息区、输入框）→ `AgentPanel`；接模型运行时直接用 agent 包的 `ForgeAgent`
+- 页面右侧的智能体面板（入口按钮、历史、新对话、消息区、输入框）→ `AgentPanel`；接模型运行时直接用 agent 包的 `AideAgent`
 
 不要用：
 - 旧的抽屉式助手 → `AskAi` 只为兼容保留
 
 ---
 
-Source: skills/forge-skill/references/components/agent-parts.md
+Source: skills/aideui-skill/references/components/agent-parts.md
 
 # agent-parts
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-parts.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-parts.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentMessagePart (type)
@@ -2267,11 +2267,11 @@ export type AgentToolState = "input-streaming" | "input-available" | "approval-r
 
 ---
 
-Source: skills/forge-skill/references/components/agent-run.md
+Source: skills/aideui-skill/references/components/agent-run.md
 
 # agent-run
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-run.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-run.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentPlan (value)
@@ -2412,18 +2412,18 @@ export type TrailSubstep = { id: string; title: string; status: AgentStepStatus;
 
 - 执行前给用户改计划 → `AgentPlan`
 - 执行中看步骤、子步骤和等待确认 → `AgentTrail`
-- Forge Agent 运行时的步骤 → `RunProgress`
+- AideUI Agent 运行时的步骤 → `RunProgress`
 
 不要用：
 - 单次工具调用 → `ToolCall`
 
 ---
 
-Source: skills/forge-skill/references/components/agent-task-rows.md
+Source: skills/aideui-skill/references/components/agent-task-rows.md
 
 # agent-task-rows
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-task-rows.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-task-rows.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentTask (type)
@@ -2480,11 +2480,11 @@ export type AgentTaskStatus = "running" | "failed" | "completed";
 
 ---
 
-Source: skills/forge-skill/references/components/agent-welcome.md
+Source: skills/aideui-skill/references/components/agent-welcome.md
 
 # agent-welcome
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-welcome.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-welcome.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentWelcome (value)
@@ -2525,11 +2525,11 @@ export type AgentWelcomeProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/app-layout.md
+Source: skills/aideui-skill/references/components/app-layout.md
 
 # app-layout
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/app-layout.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/app-layout.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AppLayout (value)
@@ -2570,7 +2570,7 @@ Source: skills/forge-skill/references/components/app-layout.md
 | `defaultLanguage` | 否 | `LanguageCode \| undefined` |  |
 | `onLanguageChange` | 否 | `((language: AppLayoutLanguage) => void) \| undefined` |  |
 | `pageHeaderVariant` | 否 | `AppLayoutPageHeaderVariant \| undefined` |  |
-| `askAi` | 否 | `AskAiProps \| undefined` | Optional Forge Agent entry for every header variant. |
+| `askAi` | 否 | `AskAiProps \| undefined` | Optional AideUI Agent entry for every header variant. |
 | `onBack` | 否 | `(() => void) \| undefined` |  |
 | `primaryAction` | 否 | `{ label: string; onClick?: () => void; } \| undefined` |  |
 | `secondaryAction` | 否 | `{ label: string; onClick?: () => void; } \| undefined` |  |
@@ -2584,8 +2584,8 @@ Source: skills/forge-skill/references/components/app-layout.md
 | `showFavorite` | 否 | `boolean \| undefined` | 是否在 page header 显示收藏操作（默认：home variant 不显示，detail variant 显示） |
 | `hideHeader` | 否 | `boolean \| undefined` | 完全隐藏 page header 区（标题 / 按钮 / 边框）。chat / 沉浸式页面用 |
 | `sidebarSlot` | 否 | `ReactNode` | 完全自定义 sidebar 主体，优先于 menuSections 和旧的两个菜单分组。 |
-| `sidebarWidth` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. |
-| `collapsedSidebarWidth` | 否 | `string \| undefined` | Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. |
+| `sidebarWidth` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. |
+| `collapsedSidebarWidth` | 否 | `string \| undefined` | Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. |
 | `defaultSidebarCollapsed` | 否 | `boolean \| undefined` | 桌面端侧栏初始收起为窄条，用户仍可通过菜单按钮展开 |
 | `hideSidebarWidgets` | 否 | `boolean \| undefined` | 隐藏 sidebar 底部那一排 widget icon（语言、日历、通知、消息），profile 卡保留 |
 | `teamLabels` | 否 | `TeamSwitcherLabels \| undefined` | 自定义 team switcher 下拉里 invite / settings / createNew 按钮的文案 |
@@ -2713,7 +2713,7 @@ export interface AppLayoutProps {
   defaultLanguage?: AppLayoutLanguage;
   onLanguageChange?: (language: AppLayoutLanguage) => void;
   pageHeaderVariant?: AppLayoutPageHeaderVariant;
-  /** Optional Forge Agent entry for every header variant. */
+  /** Optional AideUI Agent entry for every header variant. */
   askAi?: AskAiProps;
   onBack?: () => void;
   primaryAction?: { label: string; onClick?: () => void };
@@ -2733,9 +2733,9 @@ export interface AppLayoutProps {
   hideHeader?: boolean;
   /** 完全自定义 sidebar 主体，优先于 menuSections 和旧的两个菜单分组。 */
   sidebarSlot?: ReactNode;
-  /** Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. */
   sidebarWidth?: string;
-  /** Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. */
+  /** Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. */
   collapsedSidebarWidth?: string;
   /** 桌面端侧栏初始收起为窄条，用户仍可通过菜单按钮展开 */
   defaultSidebarCollapsed?: boolean;
@@ -2762,11 +2762,11 @@ export interface AppLayoutProps {
 
 ---
 
-Source: skills/forge-skill/references/components/approval.md
+Source: skills/aideui-skill/references/components/approval.md
 
 # approval
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Approval (value)
@@ -2905,7 +2905,7 @@ export type ConfirmField = ApprovalField;
 ## 选型
 
 - 写操作、付款、删除前请用户确认（风险、前后对比、允许范围、拒绝原因）→ `Approval`
-- Forge Agent 运行时的提案确认 → `ConfirmCard`
+- AideUI Agent 运行时的提案确认 → `ConfirmCard`
 
 不要用：
 - 只读查询 → 不需要确认
@@ -2913,11 +2913,11 @@ export type ConfirmField = ApprovalField;
 
 ---
 
-Source: skills/forge-skill/references/components/approval-card.md
+Source: skills/aideui-skill/references/components/approval-card.md
 
 # approval-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ApprovalCard (value)
@@ -2962,11 +2962,11 @@ export type ApprovalQuestion = {
 
 ---
 
-Source: skills/forge-skill/references/components/ask-ai.md
+Source: skills/aideui-skill/references/components/ask-ai.md
 
 # ask-ai
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/ask-ai.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/ask-ai.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AskAi (value)
@@ -3031,11 +3031,11 @@ export interface AskAiProps {
 
 ---
 
-Source: skills/forge-skill/references/components/ask-ai-types.md
+Source: skills/aideui-skill/references/components/ask-ai-types.md
 
 # ask-ai-types
 
-自动生成；请勿编辑 API 部分。来源：`core/src/internal/ask-ai-types.ts`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/ask-ai-types.ts`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AskAiLink (type)
@@ -3086,11 +3086,11 @@ export interface AskAiSessionItem {
 
 ---
 
-Source: skills/forge-skill/references/components/autocomplete.md
+Source: skills/aideui-skill/references/components/autocomplete.md
 
 # autocomplete
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/autocomplete.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/autocomplete.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Autocomplete (value)
@@ -3184,11 +3184,11 @@ export type AutocompleteState = FloatingFieldState;
 
 ---
 
-Source: skills/forge-skill/references/components/avatar.md
+Source: skills/aideui-skill/references/components/avatar.md
 
 # avatar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/avatar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/avatar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Avatar (value)
@@ -3237,11 +3237,11 @@ export type AvatarSize = keyof typeof avatarSizes;
 
 ---
 
-Source: skills/forge-skill/references/components/badge.md
+Source: skills/aideui-skill/references/components/badge.md
 
 # badge
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/badge.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/badge.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ArtisticIcon (value)
@@ -3357,15 +3357,15 @@ export type NotificationBadgeColor = keyof typeof notificationColors;
 | 表格状态列 | 默认 soft StatusBadge，通常最多一个状态胶囊列 |
 | 明确要求的营销强调 | Label 的真实变体，先确认视觉需求，不替代业务状态规则 |
 
-完整规范见 [状态表达](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md)。
+完整规范见 [状态表达](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md)。
 
 ---
 
-Source: skills/forge-skill/references/components/balance-card.md
+Source: skills/aideui-skill/references/components/balance-card.md
 
 # balance-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/balance-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/balance-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BalanceCard (value)
@@ -3409,11 +3409,11 @@ export type BalanceCardProps = Parameters<typeof BalanceCard>[0];
 
 ---
 
-Source: skills/forge-skill/references/components/bar-chart.md
+Source: skills/aideui-skill/references/components/bar-chart.md
 
 # bar-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarChart (value)
@@ -3446,11 +3446,11 @@ Source: skills/forge-skill/references/components/bar-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/bar-chart-stat-card.md
+Source: skills/aideui-skill/references/components/bar-chart-stat-card.md
 
 # bar-chart-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/bar-chart-stat-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/bar-chart-stat-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarChartStatCard (value)
@@ -3499,11 +3499,11 @@ export type BarColor = "purple" | "blue" | "green" | "red" | "orange" | "yellow"
 
 ---
 
-Source: skills/forge-skill/references/components/bar-horizontal-chart.md
+Source: skills/aideui-skill/references/components/bar-horizontal-chart.md
 
 # bar-horizontal-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-horizontal-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-horizontal-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarHorizontalChart (value)
@@ -3532,11 +3532,11 @@ Source: skills/forge-skill/references/components/bar-horizontal-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/bar-upside-down-chart.md
+Source: skills/aideui-skill/references/components/bar-upside-down-chart.md
 
 # bar-upside-down-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-upside-down-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-upside-down-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarUpsideDownChart (value)
@@ -3562,11 +3562,11 @@ Source: skills/forge-skill/references/components/bar-upside-down-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/breadcrumbs.md
+Source: skills/aideui-skill/references/components/breadcrumbs.md
 
 # breadcrumbs
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/breadcrumbs.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/breadcrumbs.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BreadcrumbColor (type)
@@ -3605,11 +3605,11 @@ export interface BreadcrumbItem {
 
 ---
 
-Source: skills/forge-skill/references/components/bubble-chart.md
+Source: skills/aideui-skill/references/components/bubble-chart.md
 
 # bubble-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bubble-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bubble-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BubbleChart (value)
@@ -3626,11 +3626,11 @@ Source: skills/forge-skill/references/components/bubble-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/button.md
+Source: skills/aideui-skill/references/components/button.md
 
 # button
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Button (value)
@@ -4004,11 +4004,11 @@ export type ButtonVariant = "primary" | "secondary" | "tertiary" | "hold" | "uns
 
 ---
 
-Source: skills/forge-skill/references/components/button-group.md
+Source: skills/aideui-skill/references/components/button-group.md
 
 # button-group
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button-group.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button-group.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ButtonGroup (value)
@@ -4057,11 +4057,11 @@ export type ButtonGroupShape = "rounded" | "pill";
 
 ---
 
-Source: skills/forge-skill/references/components/calendar-card.md
+Source: skills/aideui-skill/references/components/calendar-card.md
 
 # calendar-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarCard (value)
@@ -4112,11 +4112,11 @@ export type CalendarCardProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/calendar-day-cell.md
+Source: skills/aideui-skill/references/components/calendar-day-cell.md
 
 # calendar-day-cell
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-day-cell.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-day-cell.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarDayCell (value)
@@ -4143,11 +4143,11 @@ Source: skills/forge-skill/references/components/calendar-day-cell.md
 
 ---
 
-Source: skills/forge-skill/references/components/calendar-week-row.md
+Source: skills/aideui-skill/references/components/calendar-week-row.md
 
 # calendar-week-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-week-row.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-week-row.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarWeekRow (value)
@@ -4168,11 +4168,11 @@ Source: skills/forge-skill/references/components/calendar-week-row.md
 
 ---
 
-Source: skills/forge-skill/references/components/card-utils.md
+Source: skills/aideui-skill/references/components/card-utils.md
 
 # card-utils
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/card-utils.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/card-utils.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ALL_CARD_THEMES (value)
@@ -4466,7 +4466,7 @@ export type TrendDirection = "up" | "down";
 **业务代码里不用**。这些是**扩卡片家族**（比如做一个新业务卡）时的 building block：
 
 ```tsx
-import { StatCardShell, CardIconChip, CardTrend, cardThemes } from "@forge-ui-official/core";
+import { StatCardShell, CardIconChip, CardTrend, cardThemes } from "@aideui/core";
 
 export function MyCustomCard({ theme = "blue" }) {
   const t = cardThemes[theme];
@@ -4484,11 +4484,11 @@ export function MyCustomCard({ theme = "blue" }) {
 
 ---
 
-Source: skills/forge-skill/references/components/cascader.md
+Source: skills/aideui-skill/references/components/cascader.md
 
 # cascader
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/cascader.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/cascader.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Cascader (value)
@@ -4558,11 +4558,11 @@ export interface CascaderProps {
 
 ---
 
-Source: skills/forge-skill/references/components/chart-card.md
+Source: skills/aideui-skill/references/components/chart-card.md
 
 # chart-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartCard (value)
@@ -4586,11 +4586,11 @@ Source: skills/forge-skill/references/components/chart-card.md
 
 ---
 
-Source: skills/forge-skill/references/components/chart-legend-item.md
+Source: skills/aideui-skill/references/components/chart-legend-item.md
 
 # chart-legend-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-legend-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-legend-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartLegendItem (value)
@@ -4609,11 +4609,11 @@ Source: skills/forge-skill/references/components/chart-legend-item.md
 
 ---
 
-Source: skills/forge-skill/references/components/chart-list-item.md
+Source: skills/aideui-skill/references/components/chart-list-item.md
 
 # chart-list-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-list-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-list-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartListItem (value)
@@ -4624,7 +4624,7 @@ Source: skills/forge-skill/references/components/chart-list-item.md
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `icon` | 否 | `IconComponent \| undefined` | Forge icon component reference (e.g. `WalletLinear`). Accent drives its color + bg. |
+| `icon` | 否 | `IconComponent \| undefined` | AideUI icon component reference (e.g. `WalletLinear`). Accent drives its color + bg. |
 | `accent` | 否 | `AccentColor \| undefined` |  |
 | `title` | 是 | `string` |  |
 | `subtitle` | 否 | `string \| undefined` |  |
@@ -4634,11 +4634,11 @@ Source: skills/forge-skill/references/components/chart-list-item.md
 
 ---
 
-Source: skills/forge-skill/references/components/chart-stat-footer.md
+Source: skills/aideui-skill/references/components/chart-stat-footer.md
 
 # chart-stat-footer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-stat-footer.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-stat-footer.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartStatFooter (value)
@@ -4654,11 +4654,11 @@ Source: skills/forge-skill/references/components/chart-stat-footer.md
 
 ---
 
-Source: skills/forge-skill/references/components/chart-tooltip.md
+Source: skills/aideui-skill/references/components/chart-tooltip.md
 
 # chart-tooltip
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-tooltip.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-tooltip.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartTooltip (value)
@@ -4674,11 +4674,11 @@ Source: skills/forge-skill/references/components/chart-tooltip.md
 
 ---
 
-Source: skills/forge-skill/references/components/chart-value-row.md
+Source: skills/aideui-skill/references/components/chart-value-row.md
 
 # chart-value-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-value-row.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-value-row.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartValueRow (value)
@@ -4697,11 +4697,11 @@ Source: skills/forge-skill/references/components/chart-value-row.md
 
 ---
 
-Source: skills/forge-skill/references/components/chat-bubble.md
+Source: skills/aideui-skill/references/components/chat-bubble.md
 
 # chat-bubble
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-bubble.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-bubble.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChatBubble (value)
@@ -4743,11 +4743,11 @@ Source: skills/forge-skill/references/components/chat-bubble.md
 
 ---
 
-Source: skills/forge-skill/references/components/chat-input-bar.md
+Source: skills/aideui-skill/references/components/chat-input-bar.md
 
 # chat-input-bar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-input-bar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-input-bar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChatInputBar (value)
@@ -4883,11 +4883,11 @@ export type ComposerSource = {
 
 ---
 
-Source: skills/forge-skill/references/components/chat-interactions.md
+Source: skills/aideui-skill/references/components/chat-interactions.md
 
 # chat-interactions
 
-自动生成；请勿编辑 API 部分。来源：`core/src/internal/chat-interactions.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/chat-interactions.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChatReaction (type)
@@ -4904,11 +4904,11 @@ export type ChatReactionOption = Pick<ChatReaction, "id" | "label" | "content">;
 
 ---
 
-Source: skills/forge-skill/references/components/checkbox.md
+Source: skills/aideui-skill/references/components/checkbox.md
 
 # checkbox
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checkbox.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checkbox.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Checkbox (value)
@@ -5528,11 +5528,11 @@ export type CheckboxColor = keyof typeof checkboxColors;
 
 ---
 
-Source: skills/forge-skill/references/components/checklist.md
+Source: skills/aideui-skill/references/components/checklist.md
 
 # checklist
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checklist.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checklist.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Checklist (value)
@@ -5595,11 +5595,11 @@ export type ChecklistTask = {
 
 ---
 
-Source: skills/forge-skill/references/components/choice-groups.md
+Source: skills/aideui-skill/references/components/choice-groups.md
 
 # choice-groups
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/choice-groups.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/choice-groups.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckboxGroup (value)
@@ -5749,11 +5749,11 @@ export type ToggleGroupProps = ToggleGroupBase & (
 
 ---
 
-Source: skills/forge-skill/references/components/cited-answer.md
+Source: skills/aideui-skill/references/components/cited-answer.md
 
 # cited-answer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cited-answer.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cited-answer.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Citation (value)
@@ -5842,11 +5842,11 @@ export type CitedAnswerProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/collapsible.md
+Source: skills/aideui-skill/references/components/collapsible.md
 
 # collapsible
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/collapsible.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/collapsible.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Collapsible (value)
@@ -5884,11 +5884,11 @@ export interface CollapsibleProps {
 
 ---
 
-Source: skills/forge-skill/references/components/combobox.md
+Source: skills/aideui-skill/references/components/combobox.md
 
 # combobox
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/combobox.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/combobox.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Combobox (value)
@@ -5956,11 +5956,11 @@ export type ComboboxState = FloatingFieldState;
 
 ---
 
-Source: skills/forge-skill/references/components/command-search.md
+Source: skills/aideui-skill/references/components/command-search.md
 
 # command-search
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/command-search.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/command-search.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CommandSearch (value)
@@ -6002,11 +6002,11 @@ export type CommandSearchItem = {
 
 ---
 
-Source: skills/forge-skill/references/components/comment-item.md
+Source: skills/aideui-skill/references/components/comment-item.md
 
 # comment-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/comment-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/comment-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CommentData (type)
@@ -6058,11 +6058,11 @@ export type CommentReply = {
 
 ---
 
-Source: skills/forge-skill/references/components/composer.md
+Source: skills/aideui-skill/references/components/composer.md
 
 # composer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Composer (value)
@@ -6239,11 +6239,11 @@ export type ComposerProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/composer-parts.md
+Source: skills/aideui-skill/references/components/composer-parts.md
 
 # composer-parts
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer-parts.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer-parts.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AttachmentItem (type)
@@ -6400,11 +6400,11 @@ export type RunStatus = "running" | "stopping" | "stopped" | "failed" | "done";
 
 ---
 
-Source: skills/forge-skill/references/components/composer-types.md
+Source: skills/aideui-skill/references/components/composer-types.md
 
 # composer-types
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/composer-types.ts`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/composer-types.ts`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ComposerModel (type)
@@ -6433,11 +6433,11 @@ export type ComposerVoiceState = "idle" | "recording" | "processing";
 
 ---
 
-Source: skills/forge-skill/references/components/confirmation-dialog.md
+Source: skills/aideui-skill/references/components/confirmation-dialog.md
 
 # confirmation-dialog
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/confirmation-dialog.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/confirmation-dialog.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ConfirmationDialog (value)
@@ -6485,11 +6485,11 @@ export type ConfirmationDialogLayout = "spread" | "right";
 
 ---
 
-Source: skills/forge-skill/references/components/contact-item.md
+Source: skills/aideui-skill/references/components/contact-item.md
 
 # contact-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/contact-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/contact-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ContactItem (value)
@@ -6520,11 +6520,11 @@ Source: skills/forge-skill/references/components/contact-item.md
 
 ---
 
-Source: skills/forge-skill/references/components/context-cards.md
+Source: skills/aideui-skill/references/components/context-cards.md
 
 # context-cards
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/context-cards.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/context-cards.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ContextCards (value)
@@ -6557,11 +6557,11 @@ export type ContextChunk = {
 
 ---
 
-Source: skills/forge-skill/references/components/conversation-list.md
+Source: skills/aideui-skill/references/components/conversation-list.md
 
 # conversation-list
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/conversation-list.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/conversation-list.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ConversationItem (type)
@@ -6633,11 +6633,11 @@ export type ConversationListProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/credit-card.md
+Source: skills/aideui-skill/references/components/credit-card.md
 
 # credit-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/credit-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/credit-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CreditCard (value)
@@ -6667,11 +6667,11 @@ Source: skills/forge-skill/references/components/credit-card.md
 
 ---
 
-Source: skills/forge-skill/references/components/currency-converter.md
+Source: skills/aideui-skill/references/components/currency-converter.md
 
 # currency-converter
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/currency-converter.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/currency-converter.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CurrencyConverter (value)
@@ -6715,11 +6715,11 @@ export type CurrencyConverterColor = "purple" | "blue" | "dark";
 
 ---
 
-Source: skills/forge-skill/references/components/dashboard-charts.md
+Source: skills/aideui-skill/references/components/dashboard-charts.md
 
 # dashboard-charts
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashboard-charts.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashboard-charts.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartHeader (value)
@@ -6847,15 +6847,15 @@ export type GroupedBarTooltipItem = {
 
 ChartHeader 为可控/非可控页签标题；ChartMetricRow 为指标与趋势；GroupedBarChart 为多系列分组柱；DivergingBarChart 为上下柱。均保留模板样式，非交互图形编辑器。数据、颜色、轴与趋势文案由调用方提供；示例见 /cases/dashboard-kit。
 
-导入自 `@forge-ui-official/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
+导入自 `@aideui/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
 
 ---
 
-Source: skills/forge-skill/references/components/dashed-half-donut-chart.md
+Source: skills/aideui-skill/references/components/dashed-half-donut-chart.md
 
 # dashed-half-donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashed-half-donut-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashed-half-donut-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DashedHalfDonutChart (value)
@@ -6876,11 +6876,11 @@ Source: skills/forge-skill/references/components/dashed-half-donut-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/data-display.md
+Source: skills/aideui-skill/references/components/data-display.md
 
 # data-display
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-display.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-display.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CopyButton (value)
@@ -7053,11 +7053,11 @@ export type TimelineTone = "default" | "accent" | "success" | "warning" | "error
 
 ---
 
-Source: skills/forge-skill/references/components/data-table.md
+Source: skills/aideui-skill/references/components/data-table.md
 
 # data-table
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-table.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-table.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CellActionKey (type)
@@ -7577,11 +7577,11 @@ export type TableCellVariant = "header" | "body";
 
 ---
 
-Source: skills/forge-skill/references/components/date-time-picker.md
+Source: skills/aideui-skill/references/components/date-time-picker.md
 
 # date-time-picker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/date-time-picker.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/date-time-picker.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DateTimePicker (value)
@@ -7642,11 +7642,11 @@ export interface DateTimePickerProps {
 
 ---
 
-Source: skills/forge-skill/references/components/datepicker.md
+Source: skills/aideui-skill/references/components/datepicker.md
 
 # datepicker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/datepicker.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/datepicker.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Datepicker (value)
@@ -7703,11 +7703,11 @@ export type DatepickerState = "idle" | "focus" | "filled" | "disabled" | "error"
 
 ---
 
-Source: skills/forge-skill/references/components/debit-card.md
+Source: skills/aideui-skill/references/components/debit-card.md
 
 # debit-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/debit-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/debit-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DebitCard (value)
@@ -7736,11 +7736,11 @@ Source: skills/forge-skill/references/components/debit-card.md
 
 ---
 
-Source: skills/forge-skill/references/components/donut-chart.md
+Source: skills/aideui-skill/references/components/donut-chart.md
 
 # donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/donut-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/donut-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DonutChart (value)
@@ -7768,11 +7768,11 @@ Source: skills/forge-skill/references/components/donut-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/drawer.md
+Source: skills/aideui-skill/references/components/drawer.md
 
 # drawer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/drawer.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/drawer.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Drawer (value)
@@ -7807,11 +7807,11 @@ export interface DrawerProps extends ModalProps { side?: "left" | "right"; trans
 
 ---
 
-Source: skills/forge-skill/references/components/dropdown-menu.md
+Source: skills/aideui-skill/references/components/dropdown-menu.md
 
 # dropdown-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-menu.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-menu.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ContextMenu (value)
@@ -7965,11 +7965,11 @@ export type DropdownMenuSubmenuEntry = EntryBase & {
 
 ---
 
-Source: skills/forge-skill/references/components/dropdown-panel.md
+Source: skills/aideui-skill/references/components/dropdown-panel.md
 
 # dropdown-panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-panel.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-panel.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DropdownDivider (value)
@@ -8000,11 +8000,11 @@ Source: skills/forge-skill/references/components/dropdown-panel.md
 
 ---
 
-Source: skills/forge-skill/references/components/event-card.md
+Source: skills/aideui-skill/references/components/event-card.md
 
 # event-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## EventCard (value)
@@ -8035,11 +8035,11 @@ export type EventCardColor = AccentColor | "red" | "yellow" | "green" | "cyan" |
 
 ---
 
-Source: skills/forge-skill/references/components/event-tag.md
+Source: skills/aideui-skill/references/components/event-tag.md
 
 # event-tag
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-tag.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-tag.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## EventTag (value)
@@ -8082,11 +8082,11 @@ export type EventTagVariant = "solid" | "outline";
 
 ---
 
-Source: skills/forge-skill/references/components/feedback.md
+Source: skills/aideui-skill/references/components/feedback.md
 
 # feedback
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/feedback.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/feedback.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Alert (value)
@@ -8262,11 +8262,11 @@ export type SpinnerSize = "sm" | "md" | "lg";
 
 ---
 
-Source: skills/forge-skill/references/components/file-input.md
+Source: skills/aideui-skill/references/components/file-input.md
 
 # file-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-input.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-input.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FileInput (value)
@@ -8593,11 +8593,11 @@ export type FileInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type" 
 
 ---
 
-Source: skills/forge-skill/references/components/file-upload.md
+Source: skills/aideui-skill/references/components/file-upload.md
 
 # file-upload
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-upload.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-upload.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FileCard (value)
@@ -8674,11 +8674,11 @@ export type FileUploadColor = AccentColor;
 
 ---
 
-Source: skills/forge-skill/references/components/filter-group.md
+Source: skills/aideui-skill/references/components/filter-group.md
 
 # filter-group
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-group.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-group.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FilterGroup (value)
@@ -8758,11 +8758,11 @@ export type FilterGroupRadioOption = {
 
 ---
 
-Source: skills/forge-skill/references/components/filter-panel.md
+Source: skills/aideui-skill/references/components/filter-panel.md
 
 # filter-panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-panel.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-panel.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FilterPanel (value)
@@ -8790,11 +8790,11 @@ Source: skills/forge-skill/references/components/filter-panel.md
 
 ---
 
-Source: skills/forge-skill/references/components/filter-trigger.md
+Source: skills/aideui-skill/references/components/filter-trigger.md
 
 # filter-trigger
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-trigger.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-trigger.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FilterTrigger (value)
@@ -8818,11 +8818,11 @@ Source: skills/forge-skill/references/components/filter-trigger.md
 
 ---
 
-Source: skills/forge-skill/references/components/folder.md
+Source: skills/aideui-skill/references/components/folder.md
 
 # folder
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Folder (value)
@@ -8899,11 +8899,11 @@ export type FolderProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/folder-float.md
+Source: skills/aideui-skill/references/components/folder-float.md
 
 # folder-float
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder-float.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder-float.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FolderFloat (value)
@@ -8936,11 +8936,11 @@ export type FolderFloatProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/form.md
+Source: skills/aideui-skill/references/components/form.md
 
 # form
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/form.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/form.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Fieldset (value)
@@ -9046,11 +9046,11 @@ export type FormValues = Record<string, unknown>;
 
 ---
 
-Source: skills/forge-skill/references/components/full-calendar.md
+Source: skills/aideui-skill/references/components/full-calendar.md
 
 # full-calendar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/full-calendar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/full-calendar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarEvent (type)
@@ -9092,11 +9092,11 @@ export interface CalendarEvent {
 
 ---
 
-Source: skills/forge-skill/references/components/grid.md
+Source: skills/aideui-skill/references/components/grid.md
 
 # grid
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/grid.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/grid.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Grid (value)
@@ -9740,11 +9740,11 @@ export type GridSpan = GridColumns | "full";
 
 ---
 
-Source: skills/forge-skill/references/components/half-donut-chart.md
+Source: skills/aideui-skill/references/components/half-donut-chart.md
 
 # half-donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/half-donut-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/half-donut-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HalfDonutChart (value)
@@ -9765,11 +9765,11 @@ Source: skills/forge-skill/references/components/half-donut-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/highlight-card.md
+Source: skills/aideui-skill/references/components/highlight-card.md
 
 # highlight-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/highlight-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/highlight-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HighlightCard (value)
@@ -9807,11 +9807,11 @@ export type HighlightCardProps = Parameters<typeof HighlightCard>[0];
 
 ---
 
-Source: skills/forge-skill/references/components/history-grouped.md
+Source: skills/aideui-skill/references/components/history-grouped.md
 
 # history-grouped
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-grouped.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-grouped.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HistoryGrouped (value)
@@ -9839,11 +9839,11 @@ Source: skills/forge-skill/references/components/history-grouped.md
 
 ---
 
-Source: skills/forge-skill/references/components/history-item.md
+Source: skills/aideui-skill/references/components/history-item.md
 
 # history-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HistoryItem (value)
@@ -9911,11 +9911,11 @@ export type HistoryItemVariant = "regular" | "badge" | "profile";
 
 ---
 
-Source: skills/forge-skill/references/components/icon-button.md
+Source: skills/aideui-skill/references/components/icon-button.md
 
 # icon-button
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-button.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-button.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## IconButton (value)
@@ -10265,11 +10265,11 @@ export type IconButtonVariant = "primary" | "secondary" | "tertiary" | "ghost";
 
 ---
 
-Source: skills/forge-skill/references/components/icon-selector.md
+Source: skills/aideui-skill/references/components/icon-selector.md
 
 # icon-selector
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/icon-selector.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/icon-selector.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ColorPicker (value)
@@ -10325,11 +10325,11 @@ export type IconSelectorColor = FormAccentColor;
 
 ---
 
-Source: skills/forge-skill/references/components/icon-trigger.md
+Source: skills/aideui-skill/references/components/icon-trigger.md
 
 # icon-trigger
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-trigger.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-trigger.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## IconTrigger (value)
@@ -10382,11 +10382,11 @@ export type IconTriggerSurface = "default" | "onColoredBg";
 
 ---
 
-Source: skills/forge-skill/references/components/image-grid.md
+Source: skills/aideui-skill/references/components/image-grid.md
 
 # image-grid
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-grid.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-grid.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ImageGrid (value)
@@ -10400,7 +10400,7 @@ Source: skills/forge-skill/references/components/image-grid.md
 | `images` | 是 | `string[]` |  |
 | `size` | 否 | `ImageGridSize \| undefined` |  |
 | `overflowCount` | 否 | `number \| undefined` |  |
-| `overflowClassName` | 否 | `string \| undefined` | Customize the +N overflow chip background & text color. Default: Forge blue. |
+| `overflowClassName` | 否 | `string \| undefined` | Customize the +N overflow chip background & text color. Default: AideUI blue. |
 | `className` | 否 | `string \| undefined` |  |
 
 ## ImageGridSize (type)
@@ -10415,11 +10415,11 @@ export type ImageGridSize = "sm" | "md" | "lg";
 
 ---
 
-Source: skills/forge-skill/references/components/image-stat-card.md
+Source: skills/aideui-skill/references/components/image-stat-card.md
 
 # image-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-stat-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-stat-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ImageStatCard (value)
@@ -10465,11 +10465,11 @@ export type ImageStatCardProps = Parameters<typeof ImageStatCard>[0];
 
 ---
 
-Source: skills/forge-skill/references/components/info-row.md
+Source: skills/aideui-skill/references/components/info-row.md
 
 # info-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/info-row.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/info-row.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## InfoRow (value)
@@ -10496,11 +10496,11 @@ export interface InfoRowProps {
 
 ---
 
-Source: skills/forge-skill/references/components/inline-diff.md
+Source: skills/aideui-skill/references/components/inline-diff.md
 
 # inline-diff
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/inline-diff.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/inline-diff.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## InlineDiff (value)
@@ -10611,11 +10611,11 @@ export type InlineDiffSegment =
 
 ---
 
-Source: skills/forge-skill/references/components/insight-cards.md
+Source: skills/aideui-skill/references/components/insight-cards.md
 
 # insight-cards
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/insight-cards.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/insight-cards.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## InsightCard (type)
@@ -10674,11 +10674,11 @@ export type InsightTone = "violet" | "green" | "yellow" | "blue";
 
 ---
 
-Source: skills/forge-skill/references/components/kebab-menu.md
+Source: skills/aideui-skill/references/components/kebab-menu.md
 
 # kebab-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/kebab-menu.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/kebab-menu.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## KebabMenu (value)
@@ -10721,11 +10721,11 @@ export type KebabMenuItem = {
 
 ---
 
-Source: skills/forge-skill/references/components/line-chart-stat-card.md
+Source: skills/aideui-skill/references/components/line-chart-stat-card.md
 
 # line-chart-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/line-chart-stat-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/line-chart-stat-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## LineChartColor (type)
@@ -10781,11 +10781,11 @@ export type LineChartStatCardProps = Parameters<typeof LineChartStatCard>[0];
 
 ---
 
-Source: skills/forge-skill/references/components/link.md
+Source: skills/aideui-skill/references/components/link.md
 
 # link
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/link.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/link.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## LinkColor (type)
@@ -10820,11 +10820,11 @@ export type LinkColor = keyof typeof linkColors;
 
 ---
 
-Source: skills/forge-skill/references/components/liquid-tabs.md
+Source: skills/aideui-skill/references/components/liquid-tabs.md
 
 # liquid-tabs
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/liquid-tabs.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/liquid-tabs.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## LiquidTabs (value)
@@ -10885,11 +10885,11 @@ export type LiquidTabsTab = { id: string; label: string; items: LiquidTabsItem[]
 
 ---
 
-Source: skills/forge-skill/references/components/list-group.md
+Source: skills/aideui-skill/references/components/list-group.md
 
 # list-group
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-group.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-group.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ListGroup (value)
@@ -10938,11 +10938,11 @@ export type ListGroupTab = { value: string; label: string };
 
 ---
 
-Source: skills/forge-skill/references/components/list-item.md
+Source: skills/aideui-skill/references/components/list-item.md
 
 # list-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DescriptionItem (value)
@@ -11039,11 +11039,11 @@ export type ListItemLead =
 
 ---
 
-Source: skills/forge-skill/references/components/map-card.md
+Source: skills/aideui-skill/references/components/map-card.md
 
 # map-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/map-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/map-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MapCard (value)
@@ -11104,11 +11104,11 @@ export type MapVariant = "sm" | "md" | "lg";
 
 ---
 
-Source: skills/forge-skill/references/components/media-upload.md
+Source: skills/aideui-skill/references/components/media-upload.md
 
 # media-upload
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/media-upload.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/media-upload.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MediaItem (type)
@@ -11162,11 +11162,11 @@ export type MediaUploadColor = FormAccentColor;
 
 ---
 
-Source: skills/forge-skill/references/components/menu-item.md
+Source: skills/aideui-skill/references/components/menu-item.md
 
 # menu-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menu-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menu-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MenuItem (value)
@@ -11240,11 +11240,11 @@ export type MenuItemSurface = "default" | "onColoredBg";
 
 ---
 
-Source: skills/forge-skill/references/components/menubar.md
+Source: skills/aideui-skill/references/components/menubar.md
 
 # menubar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menubar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menubar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Menubar (value)
@@ -11285,11 +11285,11 @@ export interface MenubarProps {
 
 ---
 
-Source: skills/forge-skill/references/components/meter-chart.md
+Source: skills/aideui-skill/references/components/meter-chart.md
 
 # meter-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/meter-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/meter-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MeterChart (value)
@@ -11310,11 +11310,11 @@ Source: skills/forge-skill/references/components/meter-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/modal.md
+Source: skills/aideui-skill/references/components/modal.md
 
 # modal
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/modal.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/modal.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Modal (value)
@@ -11359,11 +11359,11 @@ export interface ModalProps {
 
 ---
 
-Source: skills/forge-skill/references/components/motion.md
+Source: skills/aideui-skill/references/components/motion.md
 
 # motion
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/motion.ts`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/motion.ts`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MotionPreference (type)
@@ -11374,11 +11374,11 @@ export type MotionPreference = "auto" | "none";
 
 ---
 
-Source: skills/forge-skill/references/components/multilayer-donut-chart.md
+Source: skills/aideui-skill/references/components/multilayer-donut-chart.md
 
 # multilayer-donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/multilayer-donut-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/multilayer-donut-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MultilayerDonutChart (value)
@@ -11402,11 +11402,11 @@ Source: skills/forge-skill/references/components/multilayer-donut-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/navigation-menu.md
+Source: skills/aideui-skill/references/components/navigation-menu.md
 
 # navigation-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/navigation-menu.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/navigation-menu.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## NavigationMenu (value)
@@ -11455,11 +11455,11 @@ export interface NavigationMenuProps {
 
 ---
 
-Source: skills/forge-skill/references/components/notification-item.md
+Source: skills/aideui-skill/references/components/notification-item.md
 
 # notification-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/notification-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/notification-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## NotificationItem (value)
@@ -11495,11 +11495,11 @@ export type NotificationItemColor = AccentColor;
 
 ---
 
-Source: skills/forge-skill/references/components/number-field.md
+Source: skills/aideui-skill/references/components/number-field.md
 
 # number-field
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/number-field.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/number-field.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## NumberField (value)
@@ -11579,11 +11579,11 @@ export type NumberFieldState = FloatingFieldState;
 
 ---
 
-Source: skills/forge-skill/references/components/otp-input.md
+Source: skills/aideui-skill/references/components/otp-input.md
 
 # otp-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/otp-input.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/otp-input.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## OtpInput (value)
@@ -11644,11 +11644,11 @@ export type OtpInputProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/page-dot.md
+Source: skills/aideui-skill/references/components/page-dot.md
 
 # page-dot
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-dot.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-dot.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PageDot (value)
@@ -11678,11 +11678,11 @@ export type PageDotColor = keyof typeof activeColors;
 
 ---
 
-Source: skills/forge-skill/references/components/page-header.md
+Source: skills/aideui-skill/references/components/page-header.md
 
 # page-header
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-header.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-header.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PageHeader (value)
@@ -11863,11 +11863,11 @@ export type PageHeaderVariant = "search" | "title";
 
 ---
 
-Source: skills/forge-skill/references/components/pagination.md
+Source: skills/aideui-skill/references/components/pagination.md
 
 # pagination
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/pagination.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/pagination.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Pagination (value)
@@ -11899,11 +11899,11 @@ export type PaginationColor = PageDotColor;
 
 ---
 
-Source: skills/forge-skill/references/components/panel.md
+Source: skills/aideui-skill/references/components/panel.md
 
 # panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/panel.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/panel.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Panel (value)
@@ -12220,15 +12220,15 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 
 模板风格标题容器用 Panel；dashboard 为圆角24px、边框、padding16，template 兼容原共享容器。SurfaceCard 原有分区内容容器不变，不做全局替换。title/subtitle/action/footer 为插槽；无插槽时只渲染 children。
 
-导入自 `@forge-ui-official/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
+导入自 `@aideui/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
 
 ---
 
-Source: skills/forge-skill/references/components/period-picker.md
+Source: skills/aideui-skill/references/components/period-picker.md
 
 # period-picker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/period-picker.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/period-picker.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PeriodGranularity (type)
@@ -12292,11 +12292,11 @@ export interface PeriodPickerProps {
 
 ---
 
-Source: skills/forge-skill/references/components/pie-chart.md
+Source: skills/aideui-skill/references/components/pie-chart.md
 
 # pie-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/pie-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/pie-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PieChart (value)
@@ -12314,11 +12314,11 @@ Source: skills/forge-skill/references/components/pie-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/plain-icons.md
+Source: skills/aideui-skill/references/components/plain-icons.md
 
 # plain-icons
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/plain-icons.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/plain-icons.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckIcon (value)
@@ -12353,11 +12353,11 @@ Source: skills/forge-skill/references/components/plain-icons.md
 
 ---
 
-Source: skills/forge-skill/references/components/popconfirm.md
+Source: skills/aideui-skill/references/components/popconfirm.md
 
 # popconfirm
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popconfirm.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popconfirm.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Popconfirm (value)
@@ -12409,11 +12409,11 @@ export interface PopconfirmProps {
 
 ---
 
-Source: skills/forge-skill/references/components/popover.md
+Source: skills/aideui-skill/references/components/popover.md
 
 # popover
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popover.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popover.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Popover (value)
@@ -12479,11 +12479,11 @@ export type PopoverSide = "top" | "bottom" | "left" | "right";
 
 ---
 
-Source: skills/forge-skill/references/components/preview-card.md
+Source: skills/aideui-skill/references/components/preview-card.md
 
 # preview-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/preview-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/preview-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PreviewCard (value)
@@ -12543,11 +12543,11 @@ export type PreviewCardSide = "top" | "bottom" | "left" | "right";
 
 ---
 
-Source: skills/forge-skill/references/components/product-row.md
+Source: skills/aideui-skill/references/components/product-row.md
 
 # product-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/product-row.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/product-row.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProductRow (value)
@@ -12570,11 +12570,11 @@ Source: skills/forge-skill/references/components/product-row.md
 
 ---
 
-Source: skills/forge-skill/references/components/profile-card.md
+Source: skills/aideui-skill/references/components/profile-card.md
 
 # profile-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/profile-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/profile-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProfileCard (value)
@@ -12615,11 +12615,11 @@ export type ProfileCardSurface = "default" | "onColoredBg";
 
 ---
 
-Source: skills/forge-skill/references/components/progress-bar.md
+Source: skills/aideui-skill/references/components/progress-bar.md
 
 # progress-bar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-bar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-bar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProgressBar (value)
@@ -12678,11 +12678,11 @@ export type ProgressSize = keyof typeof progressSizes;
 
 ---
 
-Source: skills/forge-skill/references/components/progress-card.md
+Source: skills/aideui-skill/references/components/progress-card.md
 
 # progress-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProgressCard (value)
@@ -12712,11 +12712,11 @@ Source: skills/forge-skill/references/components/progress-card.md
 
 ---
 
-Source: skills/forge-skill/references/components/progress-stat-card.md
+Source: skills/aideui-skill/references/components/progress-stat-card.md
 
 # progress-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-stat-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-stat-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProgressStatCard (value)
@@ -12761,11 +12761,11 @@ export type ProgressStatCardProps = Parameters<typeof ProgressStatCard>[0];
 
 ---
 
-Source: skills/forge-skill/references/components/project-card.md
+Source: skills/aideui-skill/references/components/project-card.md
 
 # project-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/project-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/project-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProjectCard (value)
@@ -12805,11 +12805,11 @@ export type ProjectCardColor =
 
 ---
 
-Source: skills/forge-skill/references/components/question.md
+Source: skills/aideui-skill/references/components/question.md
 
 # question
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/question.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/question.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChoiceAnswer (type)
@@ -12952,7 +12952,7 @@ export type QuestionProps = {
 ## 选型
 
 - 缺信息、要用户在明确选项里挑 → `Question`（单题点选即提交，多题逐题、可跳过）
-- Forge Agent 运行时的候选选择 → `ChoiceCard`
+- AideUI Agent 运行时的候选选择 → `ChoiceCard`
 
 不要用：
 - 开放问题 → 直接用文字问
@@ -12960,11 +12960,11 @@ export type QuestionProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/rating-stars.md
+Source: skills/aideui-skill/references/components/rating-stars.md
 
 # rating-stars
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/rating-stars.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/rating-stars.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## RatingStars (value)
@@ -12999,11 +12999,11 @@ export type RatingStarsSize = "sm" | "md" | "lg";
 
 ---
 
-Source: skills/forge-skill/references/components/recommendation-card.md
+Source: skills/aideui-skill/references/components/recommendation-card.md
 
 # recommendation-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/recommendation-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/recommendation-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## RecommendationCard (value)
@@ -13054,11 +13054,11 @@ export type RecommendationOption = {
 
 ---
 
-Source: skills/forge-skill/references/components/review-item.md
+Source: skills/aideui-skill/references/components/review-item.md
 
 # review-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/review-item.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/review-item.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ReviewItem (value)
@@ -13088,11 +13088,11 @@ Source: skills/forge-skill/references/components/review-item.md
 
 ---
 
-Source: skills/forge-skill/references/components/scroll-area.md
+Source: skills/aideui-skill/references/components/scroll-area.md
 
 # scroll-area
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/scroll-area.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/scroll-area.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ScrollArea (value)
@@ -13138,11 +13138,11 @@ export interface ScrollAreaProps {
 
 ---
 
-Source: skills/forge-skill/references/components/select-option.md
+Source: skills/aideui-skill/references/components/select-option.md
 
 # select-option
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/select-option.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/select-option.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SelectOption (value)
@@ -13222,11 +13222,11 @@ export type SelectOptionType = "general" | "single" | "multiple" | "image";
 
 ---
 
-Source: skills/forge-skill/references/components/selection-control.md
+Source: skills/aideui-skill/references/components/selection-control.md
 
 # selection-control
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/selection-control.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/selection-control.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckboxWithLabel (value)
@@ -13334,11 +13334,11 @@ export type ToggleProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/sidebar-menu.md
+Source: skills/aideui-skill/references/components/sidebar-menu.md
 
 # sidebar-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/sidebar-menu.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/sidebar-menu.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SidebarMenu (value)
@@ -13360,8 +13360,8 @@ Source: skills/forge-skill/references/components/sidebar-menu.md
 | `accent` | 否 | `AccentColor \| undefined` |  |
 | `mode` | 否 | `SidebarMenuMode \| undefined` |  |
 | `bgMode` | 否 | `SidebarMenuBgMode \| undefined` |  |
-| `width` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density. |
-| `railWidth` | 否 | `string \| undefined` | Minimized sidebar rail width. Accepts any CSS length; default keeps the Forge starter density. |
+| `width` | 否 | `string \| undefined` | Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density. |
+| `railWidth` | 否 | `string \| undefined` | Minimized sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density. |
 | `onMenuCollapse` | 否 | `(() => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -13409,11 +13409,11 @@ export type SidebarMenuMode = "full" | "minimized";
 
 ---
 
-Source: skills/forge-skill/references/components/sidebar-popovers.md
+Source: skills/aideui-skill/references/components/sidebar-popovers.md
 
 # sidebar-popovers
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/sidebar-popovers.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/sidebar-popovers.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AppSwitcherDropdown (value)
@@ -13460,11 +13460,11 @@ export type TeamSwitcherLabels = {
 
 ---
 
-Source: skills/forge-skill/references/components/slider.md
+Source: skills/aideui-skill/references/components/slider.md
 
 # slider
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/slider.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/slider.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Slider (value)
@@ -13519,11 +13519,11 @@ export type SliderValue = number | [number, number];
 
 ---
 
-Source: skills/forge-skill/references/components/small-calendar.md
+Source: skills/aideui-skill/references/components/small-calendar.md
 
 # small-calendar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-calendar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-calendar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SmallCalendar (value)
@@ -13561,11 +13561,11 @@ export interface SmallCalendarEvent {
 
 ---
 
-Source: skills/forge-skill/references/components/small-daily-calendar.md
+Source: skills/aideui-skill/references/components/small-daily-calendar.md
 
 # small-daily-calendar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-daily-calendar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-daily-calendar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DailyEvent (type)
@@ -13607,11 +13607,11 @@ export interface DailyEvent {
 
 ---
 
-Source: skills/forge-skill/references/components/smooth-line-chart.md
+Source: skills/aideui-skill/references/components/smooth-line-chart.md
 
 # smooth-line-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/smooth-line-chart.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/smooth-line-chart.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SmoothLineChart (value)
@@ -13643,11 +13643,11 @@ Source: skills/forge-skill/references/components/smooth-line-chart.md
 
 ---
 
-Source: skills/forge-skill/references/components/splitter.md
+Source: skills/aideui-skill/references/components/splitter.md
 
 # splitter
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/splitter.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/splitter.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Splitter (value)
@@ -13698,11 +13698,11 @@ export interface SplitterProps {
 
 ---
 
-Source: skills/forge-skill/references/components/stat-card.md
+Source: skills/aideui-skill/references/components/stat-card.md
 
 # stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stat-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stat-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## StatCard (value)
@@ -13752,11 +13752,11 @@ export type StatCardProps = Parameters<typeof StatCard>[0];
 
 ---
 
-Source: skills/forge-skill/references/components/stepper.md
+Source: skills/aideui-skill/references/components/stepper.md
 
 # stepper
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stepper.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stepper.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Stepper (value)
@@ -13797,11 +13797,11 @@ export type StepperItem = { id: string; label: string; description?: string; ico
 
 ---
 
-Source: skills/forge-skill/references/components/streaming-answer.md
+Source: skills/aideui-skill/references/components/streaming-answer.md
 
 # streaming-answer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/streaming-answer.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/streaming-answer.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## StreamingAnswer (value)
@@ -13883,11 +13883,11 @@ export type StreamingSource = {
 
 ---
 
-Source: skills/forge-skill/references/components/style-guide.md
+Source: skills/aideui-skill/references/components/style-guide.md
 
 # style-guide
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/style-guide.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/style-guide.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ColorScaleStop (type)
@@ -13972,11 +13972,11 @@ export type ColorSwatchSize = "sm" | "md" | "lg";
 
 ---
 
-Source: skills/forge-skill/references/components/surface-card.md
+Source: skills/aideui-skill/references/components/surface-card.md
 
 # surface-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SurfaceCard (value)
@@ -14283,15 +14283,15 @@ export type SurfaceCardPadding = "none" | "sm" | "md" | "lg";
 
 ## 选型
 
-当前已导出的 SurfaceCard 提供中性内容容器；API 以本页生成部分为准。它不自动证明计划中的模板风格标题 Panel 已完成。先对照 Screen；需要新增公共契约时用 FORGE-GAP 请求决定。
+当前已导出的 SurfaceCard 提供中性内容容器；API 以本页生成部分为准。它不自动证明计划中的模板风格标题 Panel 已完成。先对照 Screen；需要新增公共契约时用 AIDEUI-GAP 请求决定。
 
 ---
 
-Source: skills/forge-skill/references/components/tab-bar.md
+Source: skills/aideui-skill/references/components/tab-bar.md
 
 # tab-bar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tab-bar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tab-bar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TabBar (value)
@@ -14346,11 +14346,11 @@ export interface TabItem {
 
 ---
 
-Source: skills/forge-skill/references/components/table-columns.md
+Source: skills/aideui-skill/references/components/table-columns.md
 
 # table-columns
 
-自动生成；请勿编辑 API 部分。来源：`core/src/internal/table-columns.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/table-columns.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ColumnDef (type)
@@ -14400,11 +14400,11 @@ export type TableValueKind = "number" | "identifier";
 
 ---
 
-Source: skills/forge-skill/references/components/tabs-content.md
+Source: skills/aideui-skill/references/components/tabs-content.md
 
 # tabs-content
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tabs-content.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tabs-content.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TabsContent (value)
@@ -14453,11 +14453,11 @@ export interface TabsContentProps {
 
 ---
 
-Source: skills/forge-skill/references/components/tag-input.md
+Source: skills/aideui-skill/references/components/tag-input.md
 
 # tag-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tag-input.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tag-input.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TagInput (value)
@@ -14511,11 +14511,11 @@ export interface TagInputProps {
 
 ---
 
-Source: skills/forge-skill/references/components/task-card.md
+Source: skills/aideui-skill/references/components/task-card.md
 
 # task-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/task-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/task-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TaskCard (value)
@@ -14558,11 +14558,11 @@ export type TaskCardColor =
 
 ---
 
-Source: skills/forge-skill/references/components/text-area.md
+Source: skills/aideui-skill/references/components/text-area.md
 
 # text-area
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-area.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-area.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TextArea (value)
@@ -14912,11 +14912,11 @@ export type TextAreaState = FieldState;
 
 ---
 
-Source: skills/forge-skill/references/components/text-field.md
+Source: skills/aideui-skill/references/components/text-field.md
 
 # text-field
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TextField (value)
@@ -15296,11 +15296,11 @@ export type TextFieldState = FieldState;
 
 ---
 
-Source: skills/forge-skill/references/components/text-field-select.md
+Source: skills/aideui-skill/references/components/text-field-select.md
 
 # text-field-select
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field-select.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field-select.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TextFieldSelectSuffix (value)
@@ -15319,11 +15319,11 @@ Source: skills/forge-skill/references/components/text-field-select.md
 
 ---
 
-Source: skills/forge-skill/references/components/thinking.md
+Source: skills/aideui-skill/references/components/thinking.md
 
 # thinking
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Reasoning (value)
@@ -15445,11 +15445,11 @@ export type ThinkingIndicatorProps = {
 
 ---
 
-Source: skills/forge-skill/references/components/thinking-trace.md
+Source: skills/aideui-skill/references/components/thinking-trace.md
 
 # thinking-trace
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking-trace.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking-trace.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ThinkingRow (type)
@@ -15502,11 +15502,11 @@ export type ThinkingVariant = "steps" | "reasoning" | "search" | "coding";
 
 ---
 
-Source: skills/forge-skill/references/components/time-picker.md
+Source: skills/aideui-skill/references/components/time-picker.md
 
 # time-picker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/time-picker.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/time-picker.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TimePicker (value)
@@ -15563,11 +15563,11 @@ export interface TimePickerProps {
 
 ---
 
-Source: skills/forge-skill/references/components/toast.md
+Source: skills/aideui-skill/references/components/toast.md
 
 # toast
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toast.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toast.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ToastApi (type)
@@ -15603,11 +15603,11 @@ export interface ToastOptions { title: string; description?: string; /** Millise
 
 ---
 
-Source: skills/forge-skill/references/components/tool-call.md
+Source: skills/aideui-skill/references/components/tool-call.md
 
 # tool-call
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-call.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-call.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ToolCall (value)
@@ -15735,11 +15735,11 @@ export type ToolCallStatus = "pending" | "running" | "awaiting-approval" | "succ
 
 ---
 
-Source: skills/forge-skill/references/components/tool-chips.md
+Source: skills/aideui-skill/references/components/tool-chips.md
 
 # tool-chips
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-chips.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-chips.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ToolChipDetail (type)
@@ -15812,11 +15812,11 @@ export type ToolDiffChip = {
 
 ---
 
-Source: skills/forge-skill/references/components/toolbar.md
+Source: skills/aideui-skill/references/components/toolbar.md
 
 # toolbar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toolbar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toolbar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PageTitleToolbar (value)
@@ -15829,7 +15829,7 @@ Source: skills/forge-skill/references/components/toolbar.md
 |---|---|---|---|
 | `variant` | 否 | `"overview" \| "collection" \| "detail" \| "action" \| undefined` |  |
 | `subtitle` | 否 | `string \| undefined` |  |
-| `askAi` | 否 | `AskAiProps \| undefined` | Optional Forge Agent entry, with the same configuration as PageHeader. |
+| `askAi` | 否 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
 | `title` | 是 | `string` |  |
 
 ## PageTitleToolbarAction (type)
@@ -16078,11 +16078,11 @@ export type ToolbarSelectionOptions = {
 
 ---
 
-Source: skills/forge-skill/references/components/tooltip.md
+Source: skills/aideui-skill/references/components/tooltip.md
 
 # tooltip
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tooltip.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tooltip.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Tooltip (value)
@@ -16454,11 +16454,11 @@ export type TooltipSize = "sm" | "lg";
 
 ---
 
-Source: skills/forge-skill/references/components/topbar.md
+Source: skills/aideui-skill/references/components/topbar.md
 
 # topbar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/topbar.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/topbar.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TopBar (value)
@@ -16487,11 +16487,11 @@ export type TopBarColor = keyof typeof topbarColors;
 
 ---
 
-Source: skills/forge-skill/references/components/transfer.md
+Source: skills/aideui-skill/references/components/transfer.md
 
 # transfer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/transfer.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/transfer.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Transfer (value)
@@ -16544,11 +16544,11 @@ export interface TransferProps {
 
 ---
 
-Source: skills/forge-skill/references/components/tree.md
+Source: skills/aideui-skill/references/components/tree.md
 
 # tree
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tree.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tree.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Tree (value)
@@ -16613,11 +16613,11 @@ export interface TreeProps {
 
 ---
 
-Source: skills/forge-skill/references/components/tree-select.md
+Source: skills/aideui-skill/references/components/tree-select.md
 
 # tree-select
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tree-select.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tree-select.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TreeSelect (value)
@@ -16660,11 +16660,11 @@ export type TreeSelectProps = TreeSelectBase & (
 
 ---
 
-Source: skills/forge-skill/references/components/user-card.md
+Source: skills/aideui-skill/references/components/user-card.md
 
 # user-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/user-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/user-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## UserCard (value)
@@ -16695,11 +16695,11 @@ Source: skills/forge-skill/references/components/user-card.md
 
 ---
 
-Source: skills/forge-skill/references/components/utils.md
+Source: skills/aideui-skill/references/components/utils.md
 
 # utils
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/utils.ts`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/utils.ts`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## cn (value)
@@ -16754,11 +16754,11 @@ Source: skills/forge-skill/references/components/utils.md
 
 ---
 
-Source: skills/forge-skill/references/components/wallet-goal-card.md
+Source: skills/aideui-skill/references/components/wallet-goal-card.md
 
 # wallet-goal-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wallet-goal-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wallet-goal-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## WalletGoalCard (value)
@@ -16809,15 +16809,15 @@ export interface WalletGoalCardProps {
 
 目标金额、日期、进度与可选操作用 WalletGoalCard；列表组合用可复制 GoalProgressList，财务特定储蓄外观用 WalletProgressPanel。onEdit/onTopUp/onWithdraw 由业务方实现；不附带资金操作后台。
 
-导入自 `@forge-ui-official/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
+导入自 `@aideui/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
 
 ---
 
-Source: skills/forge-skill/references/components/wheel-chart-stat-card.md
+Source: skills/aideui-skill/references/components/wheel-chart-stat-card.md
 
 # wheel-chart-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wheel-chart-stat-card.tsx`；core **0.13.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wheel-chart-stat-card.tsx`；core **0.14.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## WheelChartStatCard (value)

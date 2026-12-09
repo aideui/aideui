@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Forge Core consumer fixture",
+  title: "AideUI Core consumer fixture",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

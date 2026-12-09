@@ -609,6 +609,9 @@ html:has(.home-page)::-webkit-scrollbar-thumb { background: var(--fg-grey-300); 
   font-size:13px;
   color:var(--fg-grey-700);
 }
+.home-footer-legal { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
+.home-footer-icp { font-size:12px; color:var(--fg-grey-700); transition:color .15s; }
+.home-footer-icp:hover { color:var(--fg-black); }
 .home-footer-icon {
   display:grid;
   place-items:center;
@@ -665,7 +668,7 @@ html:has(.home-page)::-webkit-scrollbar-thumb { background: var(--fg-grey-300); 
 .home-terminal b { color:var(--fg-blue-300); font-weight:600; }
 .home-terminal-muted { color:var(--fg-grey-500); }
 
-/* Hero title: hand-drawn underline under "日常", and "出色" painted in the Forge palette. */
+/* Hero title: hand-drawn underline under "日常", and "出色" painted in the AideUI palette. */
 .home-title-scribble {
   position:relative;
   display:inline-block;
@@ -703,7 +706,7 @@ html:has(.home-page)::-webkit-scrollbar-thumb { background: var(--fg-grey-300); 
   .home-title-colorful { animation:none; }
 }
 
-/* Hero: Forge Agent operating the project dashboard */
+/* Hero: AideUI Agent operating the project dashboard */
 .home-demo { display:grid; grid-template-columns:minmax(0,1fr) 400px; height:720px; overflow:hidden; background:var(--background); }
 .home-hero-stage:has(.home-demo) { padding:0; overflow:hidden; }
 .home-demo-board { position:relative; min-width:0; padding:24px; overflow-y:auto; scrollbar-width:none; background:var(--fg-grey-50, #fafafa); }
@@ -717,7 +720,7 @@ html:has(.home-page)::-webkit-scrollbar-thumb { background: var(--fg-grey-300); 
 .home-demo-agent { display:flex; flex-direction:column; min-width:0; min-height:0; border-left:1px solid var(--fg-grey-200); background:var(--background); }
 @media(max-width:1100px) { .home-demo { grid-template-columns:1fr; height:auto; } .home-demo-board { height:600px; } .home-demo-agent { height:560px; border-left:0; border-top:1px solid var(--fg-grey-200); } }
 
-/* Forge Agent section: the same task, before and after */
+/* AideUI Agent section: the same task, before and after */
 .home-bento { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .home-bento-tile { display:flex; flex-direction:column; padding:8px 8px 24px; border:1px solid var(--fg-grey-200); border-radius:24px; background:var(--background); }
 .home-bento-visual { display:flex; align-items:center; justify-content:center; height:240px; margin-bottom:20px; padding:24px; border-radius:18px; background:var(--fg-grey-100); }

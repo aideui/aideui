@@ -4,7 +4,7 @@ import { blocks } from "../../_catalog";
 import { BlockShell } from "../../_shell";
 
 export const dynamicParams = false;
-export const metadata: Metadata = { title: "页面组件预览 · Forge UI", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "页面组件预览 · AideUI", robots: { index: false, follow: false } };
 
 export function generateStaticParams() {
   return blocks.map(({ name }) => ({ name }));

@@ -10,7 +10,7 @@ const ACCENT = "var(--fg-blue-500, #2563eb)";
 
 const GLOW = "59 130 246";
 const TRAVEL = "cubic-bezier(.16,1,.3,1)";
-// Same pointer as the Forge Design browser extension: rounded arrow, tip at the top left.
+// Same pointer as the AideUI Design browser extension: rounded arrow, tip at the top left.
 const POINTER = `<svg viewBox="150 40 680 880" width="23" height="30" style="display:block;overflow:visible;filter:drop-shadow(0 0 6px rgb(${GLOW} / .9)) drop-shadow(0 0 15px rgb(${GLOW} / .48))"><path d="M174.08 113.39264l7.43424 646.56896c0.38912 33.95072 28.11392 61.1584 61.9264 60.76416a61.07136 61.07136 0 0 0 39.38816-15.01696l156.65152-136.36096 159.73376 277.82656c16.90624 29.39904 54.3488 39.4752 83.63008 22.49728l67.11296-38.912c29.2864-16.9728 39.31648-54.57408 22.41024-83.97312l-159.73376-277.82656 196.06016-68.096c31.95392-11.10016 48.896-46.11072 37.84704-78.19776a61.42464 61.42464 0 0 0-26.59328-32.75776L266.56256 59.83232c-29.06624-17.34144-66.63168-7.7312-83.89632 21.45792A61.71648 61.71648 0 0 0 174.08 113.39264z" fill="#111" stroke="#fff" stroke-width="72" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 
 type Layer = { root: HTMLDivElement; frame: HTMLDivElement; cursor: HTMLDivElement; pulse: HTMLDivElement; ring: HTMLDivElement; bar: HTMLDivElement; barText: HTMLSpanElement };

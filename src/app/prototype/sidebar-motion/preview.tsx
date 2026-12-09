@@ -6,7 +6,7 @@ import {
   Button,
   type AppLayoutAccentColor,
   type AppLayoutMode,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import { menuSections } from "./menu";
 
 const accents: { value: AppLayoutAccentColor; label: string }[] = [
@@ -26,7 +26,7 @@ export function SidebarMotionPreview({ children }: { children: ReactNode }) {
       mode={mode}
       accent={accent}
       motion={motion}
-      logoText="Forge"
+      logoText="AideUI"
       appName="应用布局预览"
       appSubtitle="本地体验"
       profilePosition="sidebar"

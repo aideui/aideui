@@ -33,8 +33,8 @@ import {
   type QuestionAnswer,
   type RunStatus,
   type TrailStep,
-} from "@forge-ui-official/core";
-import { RefreshLinear } from "@forge-ui-official/core/icons";
+} from "@aideui/core";
+import { RefreshLinear } from "@aideui/core/icons";
 import { AGENT_QUICK_ACTIONS, POLISH_SEGMENTS } from "../_kit/_kit-demos";
 
 /** Advances `stage` on a timer until `stop`; user actions can also move it. */
@@ -324,7 +324,7 @@ export function HeroRun() {
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-fg-grey-200 bg-background">
       <div className="flex items-center justify-between gap-3 border-b border-fg-grey-100 px-4 py-2.5">
-        <span className="flex items-baseline gap-2 text-sm font-semibold text-fg-black">Forge Agent<span className="text-xs font-normal text-fg-grey-500">示例运行</span></span>
+        <span className="flex items-baseline gap-2 text-sm font-semibold text-fg-black">AideUI Agent<span className="text-xs font-normal text-fg-grey-500">示例运行</span></span>
         <Button size="sm" variant="tertiary" color="grey" iconLeft={<RefreshLinear size={14} />} onClick={() => { setDecision("pending"); replay(); }}>重放</Button>
       </div>
       <div className="flex min-h-[520px] flex-col gap-4 p-4">

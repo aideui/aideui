@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
-import { ForgeAgent, defineTool, type Playbook } from "@forge-ui-official/agent";
+import { AideAgent, defineTool, type Playbook } from "@aideui/agent";
 import { SCALE_STEPS, normalizeHex, previewVariables } from "@/lib/theme.mjs";
 import { THEME_STORAGE_KEY } from "@/lib/theme-boot";
 
@@ -103,11 +103,11 @@ export function SiteAgent() {
   ];
 
   return (
-    <ForgeAgent
+    <AideAgent
       endpoint="/api/agent"
-      title="Forge Agent"
+      title="AideUI Agent"
       greeting="想做什么页面、查哪个组件，都可以问我。"
-      suggestions={["做订单列表页用哪些组件？", "StatusBadge 怎么设置颜色？", "带我把主色换成绿色、圆角改圆润", "怎么让 Claude Code 按 Forge 写页面？"]}
+      suggestions={["做订单列表页用哪些组件？", "StatusBadge 怎么设置颜色？", "带我把主色换成绿色、圆角改圆润", "怎么让 Claude Code 按 AideUI 写页面？"]}
       storageKey="forge-agent:site"
       context={() => ({
         path: window.location.pathname,

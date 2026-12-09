@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { Grid, GridItem, ButtonGroup, Checkbox, type GridColumns, type GridGap } from "@forge-ui-official/core";
+import { Grid, GridItem, ButtonGroup, Checkbox, type GridColumns, type GridGap } from "@aideui/core";
 import { PageHeading, Section } from "../../components/_shared";
 import { CodeBlock } from "../../components/_api-table";
 
@@ -58,7 +58,7 @@ export default function GridCases({ embedded = false }: { embedded?: boolean } =
   return <>
     {!embedded && <PageHeading title="布局栅格" hint="通过响应式分栏安排主内容和辅助区域。" />}
 
-    <Section title="模板中的比例布局" description="将 Forge 模板的分栏映射到 12 列。色块保留比例关系，点击来源可查看完整页面。">
+    <Section title="模板中的比例布局" description="将 AideUI 模板的分栏映射到 12 列。色块保留比例关系，点击来源可查看完整页面。">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <span className="text-sm text-fg-grey-700">12 columns / 16 px gutter</span>
         <label className="flex cursor-pointer items-center gap-2 text-sm text-fg-grey-700"><Checkbox checked={guides} onChange={setGuides} aria-label="显示列参考线" />显示列参考线</label>

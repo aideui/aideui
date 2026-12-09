@@ -13,7 +13,7 @@ test("the reference scale is the light primitives, not the generated dark palett
   assert.equal(blue[900], "#16236B");
 });
 
-test("the Forge blue reproduces its own scale exactly", () => {
+test("the AideUI blue reproduces its own scale exactly", () => {
   assert.deepEqual(generateScale("#3553FF", blue), blue);
 });
 

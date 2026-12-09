@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
 #
-# Install the forge-skill skill into Claude Code / Cursor / Codex.
+# Install the aideui-skill skill into Claude Code / Cursor / Codex.
 #
-#   curl -fsSL https://www.forgeui.org/install-skill.sh | bash
+#   curl -fsSL https://aideui.com/install-skill.sh | bash
 #
 # Overrides (environment variables):
-#   FORGE_AGENT         codex | claude | cursor (default: claude)
-#   FORGE_SKILLS_DIR    where to install (highest priority)
+#   AIDEUI_AGENT        codex | claude | cursor (default: claude)
+#   AIDEUI_SKILLS_DIR   where to install (highest priority)
 #   CODEX_SKILLS_DIR    Codex target dir, usually ~/.codex/skills
 #   CLAUDE_SKILLS_DIR   Claude/Cursor target dir, usually ~/.claude/skills
-#   FORGE_BRANCH        git branch to pull from (default: main)
-#   FORGE_REPO          source repo (default: forge-ui/forge)
+#   AIDEUI_BRANCH       git branch to pull from (default: main)
+#   AIDEUI_REPO         source repo (default: aideui/aideui)
+#   (the former FORGE_* names are still read as a fallback)
 #
 
 set -euo pipefail
 
-REPO="${FORGE_REPO:-forge-ui/forge}"
-BRANCH="${FORGE_BRANCH:-main}"
-SKILL_NAME="forge-skill"
+REPO="${AIDEUI_REPO:-${FORGE_REPO:-aideui/aideui}}"
+BRANCH="${AIDEUI_BRANCH:-${FORGE_BRANCH:-main}}"
+SKILL_NAME="aideui-skill"
 SKILL_SUBDIR="skills/${SKILL_NAME}"
-AGENT="${FORGE_AGENT:-claude}"
+AGENT="${AIDEUI_AGENT:-${FORGE_AGENT:-claude}}"
 
 err() { printf "%s\n" "$*" >&2; }
 
@@ -31,12 +32,12 @@ case "$AGENT" in
     DEFAULT_SKILLS_DIR="$HOME/.claude/skills"
     ;;
   *)
-    err "Unknown FORGE_AGENT: ${AGENT}. Use codex, claude, or cursor."
+    err "Unknown AIDEUI_AGENT: ${AGENT}. Use codex, claude, or cursor."
     exit 1
     ;;
 esac
 
-SKILLS_DIR="${FORGE_SKILLS_DIR:-${CODEX_SKILLS_DIR:-${CLAUDE_SKILLS_DIR:-$DEFAULT_SKILLS_DIR}}}"
+SKILLS_DIR="${AIDEUI_SKILLS_DIR:-${FORGE_SKILLS_DIR:-${CODEX_SKILLS_DIR:-${CLAUDE_SKILLS_DIR:-$DEFAULT_SKILLS_DIR}}}}"
 DEST="${SKILLS_DIR}/${SKILL_NAME}"
 
 bold() { printf "\033[1m%s\033[0m\n" "$*"; }
@@ -84,15 +85,17 @@ for skill in "$SKILL_NAME" dimensional-drawing dimensional-drawing-motion; do
   rm -rf "${SKILLS_DIR:?}/$skill"
   cp -R "$TMP/repo/skills/$skill" "$SKILLS_DIR/$skill"
 done
-if [[ -d "$SKILLS_DIR/forge-react" ]]; then
-  rm -rf "$SKILLS_DIR/forge-react"
-fi
+for legacy in forge-skill forge-react; do
+  if [[ -d "$SKILLS_DIR/$legacy" ]]; then
+    rm -rf "${SKILLS_DIR:?}/$legacy"
+  fi
+done
 
 ok "Installed to ${DEST}"
 echo
-echo "Alternative: npx skills add https://github.com/${REPO} --skill forge-skill"
+echo "Alternative: npx skills add https://github.com/${REPO} --skill aideui-skill"
 echo "Next steps:"
-echo "Optional read-only MCP: https://www.forgeui.org/api/mcp (setup: https://www.forgeui.org/docs/mcp)"
+echo "Optional read-only MCP: https://aideui.com/api/mcp (setup: https://aideui.com/docs/mcp)"
 echo "  1. Restart Claude Code / Cursor / Codex so the agent picks up the skill."
-echo "  2. Try: 'Use the forge-skill skill to build a dashboard page.'"
+echo "  2. Try: 'Use the aideui-skill skill to build a dashboard page.'"
 echo "  3. Re-run this installer any time to update to the latest version."

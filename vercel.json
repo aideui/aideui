@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "(?:www\\.)?forgeui\\.org" }],
+      "destination": "https://aideui.com/:path*",
+      "permanent": true
+    }
+  ]
+}

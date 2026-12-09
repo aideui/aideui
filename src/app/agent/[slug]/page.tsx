@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const entry = agentEntry((await params).slug);
   if (!entry) return {};
   return {
-    title: { absolute: `${entry.title} · Forge Agent · Forge UI` },
+    title: { absolute: `${entry.title} · AideUI Agent · AideUI` },
     description: entry.summary,
     alternates: { canonical: `/agent/${entry.slug}` },
   };
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 // The selection note from the skill: when to use it, and what to use instead.
 function readNote(name?: string) {
   if (!name) return undefined;
-  const file = path.join(process.cwd(), "skills/forge-skill/references/component-selection", `${name}.md`);
+  const file = path.join(process.cwd(), "skills/aideui-skill/references/component-selection", `${name}.md`);
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : undefined;
 }
 

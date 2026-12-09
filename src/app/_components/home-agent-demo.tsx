@@ -13,9 +13,9 @@ import {
   SmoothLineChart,
   StatusBadge,
   WheelChartStatCard,
-} from "@forge-ui-official/core";
-import type { AgentMessagePart, AgentToolPart } from "@forge-ui-official/core";
-import { ArrowRightDownLinear, ArrowRightUpLinear, FolderBoldDuotone, PenNewSquareLinear, PlusLinear, StarsLinear, UserBoldDuotone, UsersGroupTwoRoundedBoldDuotone } from "@forge-ui-official/core/icons";
+} from "@aideui/core";
+import type { AgentMessagePart, AgentToolPart } from "@aideui/core";
+import { ArrowRightDownLinear, ArrowRightUpLinear, FolderBoldDuotone, PenNewSquareLinear, PlusLinear, StarsLinear, UserBoldDuotone, UsersGroupTwoRoundedBoldDuotone } from "@aideui/core/icons";
 import { KpiMetrics } from "@/blocks/kpi-metrics/kpi-metrics";
 import { RankingList } from "@/blocks/ranking-list/ranking-list";
 import { TrendChart } from "@/blocks/trend-chart/trend-chart";
@@ -221,9 +221,9 @@ export function HomeAgentDemo() {
         <Dashboard board={board} focus={focus} />
       </div>
 
-      <aside className="home-demo-agent" aria-label="Forge Agent">
+      <aside className="home-demo-agent" aria-label="AideUI Agent">
         <header className="flex h-12 shrink-0 items-center justify-between border-b border-fg-grey-200 pl-4 pr-2">
-          <span className="flex items-center gap-1.5 text-sm font-medium tracking-fg text-fg-black"><StarsLinear size={16} color="var(--accent)" />Forge Agent</span>
+          <span className="flex items-center gap-1.5 text-sm font-medium tracking-fg text-fg-black"><StarsLinear size={16} color="var(--accent)" />AideUI Agent</span>
           <div className="flex items-center">
             <IconButton variant="ghost" shape="square" size="sm" aria-label="新对话" title="新对话" onClick={restart}><PenNewSquareLinear size={16} /></IconButton>
             <IconButton variant="ghost" shape="square" size="sm" aria-label="关闭" title="关闭" tabIndex={-1}><PlusLinear size={18} className="rotate-45" /></IconButton>

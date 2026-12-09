@@ -1,8 +1,8 @@
-// The Forge Agent components, one entry per documented demo. Plain data, so server pages can read it;
+// The AideUI Agent components, one entry per documented demo. Plain data, so server pages can read it;
 // the demos and code live in _agent-entries.tsx under the same slug.
 
 export const AGENT_GROUPS = [
-  { title: "对话与输入", description: "消息、输入框和面板：Forge Agent 的外壳。空对话时输入框上方是快捷卡片，有了消息自然收起。" },
+  { title: "对话与输入", description: "消息、输入框和面板：AideUI Agent 的外壳。空对话时输入框上方是快捷卡片，有了消息自然收起。" },
   { title: "思考与工具", description: "思考、等待和工具调用。Reasoning、ToolCall 由宿主驱动状态和计时；ThinkingTrace、ToolChips 自带播放，适合演示和静态页面。" },
   { title: "提问与确认", description: "缺信息先问，改数据先确认，答完、确认完都留下结果。" },
   { title: "回答与引用", description: "正文流式出现，结论能回到出处，结构化结果用对应的卡片。" },
@@ -23,7 +23,7 @@ export type AgentEntryMeta = {
   summary: string;
   /** Components whose API tables belong to this entry. */
   apis: string[];
-  /** Selection note in skills/forge-skill/references/component-selection. */
+  /** Selection note in skills/aideui-skill/references/component-selection. */
   note?: string;
   /** Shares a row with its neighbour on /agent/api. */
   half?: boolean;
@@ -45,7 +45,7 @@ export const AGENT_ENTRIES: AgentEntryMeta[] = [
 
   { slug: "question", id: "question", title: "Question", group: "提问与确认", summary: "一次问几件事：数字键选择、回车继续，可多选、可补充文字。", apis: ["Question"], note: "question", half: true },
   { slug: "approval", id: "approval", title: "Approval", group: "提问与确认", summary: "风险等级、改动明细、“仅这次 / 本次对话都允许”，拒绝时可以说明原因，倒计时在指针悬停时暂停。", apis: ["Approval"], note: "approval", half: true },
-  { slug: "choice-card", id: "choicecard", title: "ChoiceCard / ConfirmCard", group: "提问与确认", summary: "Forge Agent 运行时（服务端会话、候选校验、签名确认、保存回执）用的两张卡，是 Question 和 Approval 的简写。", apis: ["ChoiceCard", "ConfirmCard"], note: "question" },
+  { slug: "choice-card", id: "choicecard", title: "ChoiceCard / ConfirmCard", group: "提问与确认", summary: "AideUI Agent 运行时（服务端会话、候选校验、签名确认、保存回执）用的两张卡，是 Question 和 Approval 的简写。", apis: ["ChoiceCard", "ConfirmCard"], note: "question" },
   { slug: "tool-approval", id: "toolapproval", title: "AgentParts 工具确认", group: "提问与确认", summary: "会改数据的工具先让用户允许或拒绝，再继续执行。", apis: [], note: "agent-parts" },
   { slug: "recommendation-card", id: "recommendationcard", title: "RecommendationCard", group: "提问与确认", summary: "主建议下面列出可以替换的备选方案。", apis: ["RecommendationCard"], note: "recommendation-card" },
 

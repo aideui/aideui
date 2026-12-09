@@ -2,7 +2,7 @@
 
 ## Streamdown
 
-Forge uses `streamdown` 2.6.0 as a runtime dependency for the optional Markdown mode of `StreamingAnswer`.
+AideUI uses `streamdown` 2.6.0 as a runtime dependency for the optional Markdown mode of `StreamingAnswer`.
 
 Source: https://github.com/vercel/streamdown/tree/main/packages/streamdown
 
@@ -22,13 +22,13 @@ limitations under the License.
 
 ## Solar Icons
 
-Forge uses `@solar-icons/react` 2.3.2. React implementation: https://github.com/saoudi-h/solar-icons
+AideUI uses `@solar-icons/react` 2.3.2. React implementation: https://github.com/saoudi-h/solar-icons
 
 Original Solar icon artwork by **480 Design**, licensed under **CC BY 4.0**.
 Source: https://www.figma.com/community/file/1166831539721848736
 License: https://creativecommons.org/licenses/by/4.0/
 
-Forge adapts component names and default sizing; the icon paths are provided by the upstream package. Retain the Solar artwork attribution when distributing or using these icons.
+AideUI adapts component names and default sizing; the icon paths are provided by the upstream package. Retain the Solar artwork attribution when distributing or using these icons.
 
 ### React implementation license
 
@@ -63,7 +63,7 @@ When using the icons, please attribute the original authors in a visible way acc
 
 ## Pin UI Components
 
-The artwork, layouts and motion choreography in ChatInputBar, OtpInput, CalendarCard, LiquidTabs and AddMember are adapted from Pin UI by Rachit Thakur (@Rachit315) and contributors. Forge replaces demonstration data and callbacks with reusable APIs, uses its own theme tokens and Solar control icons, and adds keyboard and reduced-motion handling.
+The artwork, layouts and motion choreography in ChatInputBar, OtpInput, CalendarCard, LiquidTabs and AddMember are adapted from Pin UI by Rachit Thakur (@Rachit315) and contributors. AideUI replaces demonstration data and callbacks with reusable APIs, uses its own theme tokens and Solar control icons, and adds keyboard and reduced-motion handling.
 
 Sources:
 - https://www.pinui.xyz/r/prompt-composer.json

@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { ChatDotsLinear, ArrowRightUpLinear, HamburgerMenuLinear } from "@forge-ui-official/core/icons";
-import { cn } from "@forge-ui-official/core";
+import { ChatDotsLinear, ArrowRightUpLinear, HamburgerMenuLinear } from "@aideui/core/icons";
+import { cn } from "@aideui/core";
 
 export interface TocItem {
   id: string;
@@ -47,7 +47,7 @@ export function DocsToc({ items }: { items: TocItem[] }) {
 
         <div className="flex flex-col gap-2">
           <a
-            href="https://github.com/forge-ui/forge/issues/new"
+            href="https://github.com/aideui/aideui/issues/new"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 text-fg-grey-700 transition-colors hover:text-fg-black"

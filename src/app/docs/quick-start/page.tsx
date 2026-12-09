@@ -14,10 +14,10 @@ const toc = [
 ];
 
 const GLOBALS_CSS = `@import "tailwindcss";
-@import "@forge-ui-official/core/styles.css";
+@import "@aideui/core/styles.css";
 
 /* app/globals.css 用这一行；src/app/globals.css 改成 ../../node_modules */
-@source "../node_modules/@forge-ui-official/core/dist";`;
+@source "../node_modules/@aideui/core/dist";`;
 
 const FONTS = `// app/layout.tsx
 import "@fontsource-variable/inter";
@@ -29,7 +29,7 @@ import "@fontsource-variable/plus-jakarta-sans";
   --font-plus-jakarta-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
 }`;
 
-const USE = `import { Button } from "@forge-ui-official/core";
+const USE = `import { Button } from "@aideui/core";
 
 export default function Page() {
   return <Button>开始使用</Button>;
@@ -52,11 +52,11 @@ export default function QuickStartPage() {
           { label: "快速开始" },
         ]}
         title="快速开始"
-        description="五分钟把 Forge 接进一个 Next.js 项目：装组件库、接样式、渲染第一个按钮。"
+        description="五分钟把 AideUI 接进一个 Next.js 项目：装组件库、接样式、渲染第一个按钮。"
       />
 
         <p className="leading-7 text-fg-black/85">
-          Forge 是一个 npm 包加一份样式文件。装好之后，在页面里直接引入组件就能用，不需要额外的 Provider 或配置文件。下面的步骤按顺序做一遍，最后页面上会出现一颗蓝色按钮。
+          AideUI 是一个 npm 包加一份样式文件。装好之后，在页面里直接引入组件就能用，不需要额外的 Provider 或配置文件。下面的步骤按顺序做一遍，最后页面上会出现一颗蓝色按钮。
         </p>
 
         <Callout title="开始前需要">
@@ -68,11 +68,11 @@ export default function QuickStartPage() {
 
         <Steps>
           <Step id="install" title="安装组件库">
-            <Code label="终端">{`pnpm add @forge-ui-official/core@${coreVersion}`}</Code>
+            <Code label="终端">{`pnpm add @aideui/core@${coreVersion}`}</Code>
             <p className="leading-7 text-fg-black/85">当前版本是 {coreVersion}。用 npm 或 yarn 也可以，把 <code>pnpm add</code> 换成对应的命令。</p>
           </Step>
           <Step id="styles" title="接入样式">
-            <p className="leading-7 text-fg-black/85">在全局样式文件顶部引入 Tailwind 和 Forge 的样式。<code>@source</code> 让 Tailwind 扫描组件里用到的类名，路径要和样式文件的位置对应。</p>
+            <p className="leading-7 text-fg-black/85">在全局样式文件顶部引入 Tailwind 和 AideUI 的样式。<code>@source</code> 让 Tailwind 扫描组件里用到的类名，路径要和样式文件的位置对应。</p>
             <Code label="app/globals.css">{GLOBALS_CSS}</Code>
           </Step>
           <Step id="fonts" title="加载字体">
@@ -85,8 +85,8 @@ export default function QuickStartPage() {
             <p className="leading-7 text-fg-black/85">运行 <code>pnpm dev</code>，打开 <code>http://localhost:3000</code>，页面上应出现一颗蓝色实心按钮，文字是「开始使用」。</p>
           </Step>
           <Step id="agents" title="给编码助手装 Skill（可选）">
-            <p className="leading-7 text-fg-black/85">让 Claude Code、Codex 和 Cursor 按 Forge 的规范写页面：选对组件、用对颜色，写完自己检查。</p>
-            <Code label="终端">{"curl -fsSL https://www.forgeui.org/setup.sh | bash"}</Code>
+            <p className="leading-7 text-fg-black/85">让 Claude Code、Codex 和 Cursor 按 AideUI 的规范写页面：选对组件、用对颜色，写完自己检查。</p>
+            <Code label="终端">{"curl -fsSL https://aideui.com/setup.sh | bash"}</Code>
           </Step>
         </Steps>
 

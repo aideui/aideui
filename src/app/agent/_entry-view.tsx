@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { StarsLinear } from "@forge-ui-official/core/icons";
+import { StarsLinear } from "@aideui/core/icons";
 import { PageHeading, Section } from "../components/_shared";
 import { AgentApi } from "./_kit/_agent-api";
 import { AgentPreview } from "./_kit/_agent-entries";
@@ -46,7 +46,7 @@ export function AgentEntryView({ slug, note }: { slug: string; note?: string }) 
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-3">
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full border-[1.5px] border-transparent px-3 py-1 text-xs font-semibold text-fg-black [background:linear-gradient(var(--background),var(--background))_padding-box,linear-gradient(120deg,var(--fg-blue-500),var(--fg-cyan-500),var(--fg-green-500))_border-box]">
-          <StarsLinear size={14} color="var(--fg-blue-500)" />Forge Agent · {entry.group}
+          <StarsLinear size={14} color="var(--fg-blue-500)" />AideUI Agent · {entry.group}
         </span>
         <PageHeading title={entry.title} hint={entry.summary} />
       </div>

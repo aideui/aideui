@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const tag = await findTag(params);
   if (!tag) notFound();
-  return pageMetadata(`/articles/tags/${tag.slug}`, { title: `标签：${tag.name}`, description: `Forge UI 文章中标记为「${tag.name}」的 ${tag.count} 篇文章。`, noindex: true });
+  return pageMetadata(`/articles/tags/${tag.slug}`, { title: `标签：${tag.name}`, description: `AideUI 文章中标记为「${tag.name}」的 ${tag.count} 篇文章。`, noindex: true });
 }
 
 export default async function TagPage({ params }: Props) {

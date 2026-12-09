@@ -1,6 +1,6 @@
 import { DocArticle, DocHeader, DocSection } from "../_shared";
 import { CodeBlock } from "../ui-for-agents/_code-block";
-import { ruleList } from "../../../../public/forge-check.mjs";
+import { ruleList } from "../../../../public/aideui-check.mjs";
 
 
 const toc = [
@@ -10,9 +10,9 @@ const toc = [
   { id: "boundary", title: "能力边界" },
 ];
 
-const cli = `curl -fsSL https://www.forgeui.org/forge-check.mjs -o forge-check.mjs
-node forge-check.mjs src            # 检查 src 下所有 .tsx / .jsx
-node forge-check.mjs src --json     # 输出 JSON，方便 CI 和编码助手读取`;
+const cli = `curl -fsSL https://aideui.com/aideui-check.mjs -o aideui-check.mjs
+node aideui-check.mjs src            # 检查 src 下所有 .tsx / .jsx
+node aideui-check.mjs src --json     # 输出 JSON，方便 CI 和编码助手读取`;
 
 const mcp = `check_code({ code: "<页面源码>", filename: "app/orders/page.tsx" })`;
 
@@ -27,7 +27,7 @@ export default function CheckPage() {
       <DocSection {...toc[0]}>
         <p>命令行版本是一个没有依赖的脚本，Node 18 以上即可运行；有错误时退出码为 1，可以直接放进 CI。</p>
         <CodeBlock code={cli} lang="bash" />
-        <p>接入了 <a href="/docs/mcp" className="text-fg-blue hover:underline">Forge MCP</a> 的编码助手可以直接调用：</p>
+        <p>接入了 <a href="/docs/mcp" className="text-fg-blue hover:underline">AideUI MCP</a> 的编码助手可以直接调用：</p>
         <CodeBlock code={mcp} />
       </DocSection>
       <DocSection {...toc[1]}>

@@ -41,7 +41,7 @@ function installDom() {
 const panel = () => document.querySelector<HTMLElement>('[data-forge-agent="panel"]');
 const buttonIn = (scope: ParentNode, label: string) => [...scope.querySelectorAll("button")].find((item) => item.textContent === label)!;
 
-test("The header entry opens the Forge Agent panel, retries failures and keeps the conversation", async () => {
+test("The header entry opens the AideUI Agent panel, retries failures and keeps the conversation", async () => {
   const dom = installDom();
   const root = createRoot(document.querySelector("#root")!);
   const requests: AskAiRequest[] = [];
@@ -51,10 +51,10 @@ test("The header entry opens the Forge Agent panel, retries failures and keeps t
     onSend: async (_message, request) => { requests.push(request); if (fail) throw new Error("offline"); return "先创建项目"; },
   })));
   const trigger = document.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!;
-  assert.equal(trigger.getAttribute("aria-label"), "Forge Agent");
+  assert.equal(trigger.getAttribute("aria-label"), "AideUI Agent");
   assert.equal(panel(), null);
   await act(async () => trigger.click());
-  assert.equal(panel()?.getAttribute("aria-label"), "Forge Agent");
+  assert.equal(panel()?.getAttribute("aria-label"), "AideUI Agent");
   await act(async () => buttonIn(panel()!, "下一步？").click());
   assert.equal("context" in requests[0], false);
   assert.equal(requests[0].messages.length, 1);
@@ -79,7 +79,7 @@ test("Sending blocks duplicates, shows thinking, stops on request and aborts on 
     suggestions: ["总结"],
     onSend: (_message, value) => { requests.push(value); return new Promise<string>(() => {}); },
   })));
-  await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Forge Agent"]')!.click());
+  await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="AideUI Agent"]')!.click());
   const suggestion = buttonIn(panel()!, "总结");
   await act(async () => { suggestion.click(); suggestion.click(); });
   assert.equal(requests.length, 1);
@@ -97,14 +97,14 @@ test("Both PageHeader variants and the toolbar keep the same entry", async () =>
   const dom = installDom();
   const root = createRoot(document.querySelector("#root")!);
   await act(async () => root.render(createElement(PageHeader, { title: "Legacy" })));
-  assert.equal(document.querySelector('[aria-label="Forge Agent"]'), null);
+  assert.equal(document.querySelector('[aria-label="AideUI Agent"]'), null);
   const askAi = { onSend: () => "回复" };
   await act(async () => root.render(createElement("div", null,
     createElement(PageHeader, { variant: "title", askAi }),
     createElement(PageHeader, { variant: "search", showMobileMenuButton: true, askAi }),
     createElement(PageTitleToolbar, { variant: "overview", title: "总览", breadcrumbItems: [], askAi }),
   )));
-  const triggers = document.querySelectorAll<HTMLButtonElement>('[aria-label="Forge Agent"]');
+  const triggers = document.querySelectorAll<HTMLButtonElement>('[aria-label="AideUI Agent"]');
   assert.equal(triggers.length, 3);
   for (const trigger of triggers) assert.ok(trigger.querySelector("svg"));
   await act(async () => root.unmount());
@@ -123,7 +123,7 @@ test("Structured replies render at most two safe links", async () => {
       title: "Projects",
       askAi: { suggestions: ["提问"], onSend: async () => ({ text: "对象回复", links: links ? [...links] : undefined }) },
     })));
-    await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Forge Agent"]')!.click());
+    await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="AideUI Agent"]')!.click());
     await act(async () => buttonIn(panel()!, "提问").click());
     const log = panel()!.querySelector('[role="log"]')!;
     assert.ok(log.textContent?.includes("对象回复"));
@@ -138,7 +138,7 @@ test("The panel copies an ancestor data-accent unless a color is given", async (
   const root = createRoot(document.querySelector("#root")!);
   try {
     await act(async () => root.render(createElement("div", { "data-accent": "blue" }, createElement(AskAi, { onSend: () => "回复" }))));
-    await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Forge Agent"]')!.click());
+    await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="AideUI Agent"]')!.click());
     assert.equal(panel()!.closest("[data-accent]")?.getAttribute("data-accent"), "blue");
     await act(async () => root.render(createElement("div", { "data-accent": "blue" }, createElement(AskAi, { color: "black", onSend: () => "回复" }))));
     assert.equal(panel()!.parentElement?.getAttribute("data-accent"), "black");
@@ -160,7 +160,7 @@ test("History lists the given sessions and switches the transcript", async () =>
     onNewSession: () => created++,
     onSend: () => "回复",
   })));
-  await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Forge Agent"]')!.click());
+  await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="AideUI Agent"]')!.click());
   await act(async () => panel()!.querySelector<HTMLButtonElement>('[aria-label="历史对话"]')!.click());
   // The history list is a popover, so it renders outside the panel.
   const history = document.querySelector('nav[aria-label="历史对话"]')!;
@@ -182,7 +182,7 @@ test("Custom messages and composer replace the built-in conversation", async () 
     messages: createElement("p", { "data-custom-messages": "" }, "自己的对话"),
     composer: createElement("form", { "data-custom-composer": "" }),
   })));
-  await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Forge Agent"]')!.click());
+  await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="AideUI Agent"]')!.click());
   assert.ok(panel()!.querySelector("[data-custom-messages]"));
   assert.ok(panel()!.querySelector("[data-custom-composer]"));
   assert.equal(panel()!.querySelector("textarea"), null);

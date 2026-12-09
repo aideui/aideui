@@ -1,6 +1,6 @@
 # Ask AI 布局调整：待 core 发布
 
-本次只修改 Forge core 及独立审阅页。用户明确要求：由 core 项目会话审查并发布 npm，之后再集成 Starter。不得据此自动发布、提交、推送或升级 Starter。
+本次只修改 AideUI core 及独立审阅页。用户明确要求：由 core 项目会话审查并发布 npm，之后再集成 Starter。不得据此自动发布、提交、推送或升级 Starter。
 
 ## 改动与接入契约
 
@@ -42,7 +42,7 @@ Starter 后续接入：在 `AskAiProvider` 稳定宿主中预留并排空间，�
 - `src/app/dev/ask-ai-panel/page.tsx`
 - 本说明
 
-Forge 工作区已有大量其他未提交改动，不属于本次变更。Starter 的接入代码已经撤回，依赖版本未变。
+AideUI 工作区已有大量其他未提交改动，不属于本次变更。Starter 的接入代码已经撤回，依赖版本未变。
 
 ## 由外到内设计审查
 

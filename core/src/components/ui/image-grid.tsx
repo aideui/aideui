@@ -23,7 +23,7 @@ export function ImageGrid({
   images: string[];
   size?: ImageGridSize;
   overflowCount?: number;
-  /** Customize the +N overflow chip background & text color. Default: Forge blue. */
+  /** Customize the +N overflow chip background & text color. Default: AideUI blue. */
   overflowClassName?: string;
   className?: string;
 }) {

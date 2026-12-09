@@ -3,7 +3,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { z } from "zod";
 import data from "./data.json" with { type: "json" };
 import { closest, normalize, rank } from "./search.mjs";
-import { checkCode, ruleList } from "../../../public/forge-check.mjs";
+import { checkCode, ruleList } from "../../../public/aideui-check.mjs";
 
 const groups = { components: data.components, blocks: data.blocks, screens: data.screens, guides: data.guides, rules: data.rules };
 const aliases = { icons: "icons", status: "status-presentation", layout: "layout-grid", "page-standards": "page-recommended-standard" };
@@ -51,7 +51,7 @@ function componentResult(item, level) {
   const example = item.examples[0];
   return {
     name: item.name, ...(item.label ? { label: item.label } : {}), kind: item.kind, import: item.import, signature: clip(item.signature, 600), props, defaults: item.defaults,
-    cases: item.cases.map(route => "https://www.forgeui.org" + route), related: item.related.slice(0, 12), coreVersion: item.coreVersion, source: item.source,
+    cases: item.cases.map(route => "https://aideui.com" + route), related: item.related.slice(0, 12), coreVersion: item.coreVersion, source: item.source,
     omitted: { sourceCodeChars: item.sourceCode.length, exampleChars: example?.code.length ?? 0, documentationChars: item.documentation.length, hint: "需要源码、完整示例和模块文档时用 detail=\"full\"。示例来自：" + (example?.source ?? "无") },
   };
 }
@@ -59,7 +59,7 @@ function componentResult(item, level) {
 function blockResult(item, level) {
   if (level === "full") return item;
   const files = item.registry.files.map(file => ({ path: file.path, lines: file.content.split("\n").length, exports: [...file.content.matchAll(/export (?:function|const) (\w+)/g)].map(match => match[1]) }));
-  return { slug: item.slug, title: item.title, category: item.category, description: item.description, component: item.component, install: item.install, dependencies: item.registry.dependencies, files, screens: item.registry.meta?.screens ?? [], preview: "https://www.forgeui.org/blocks/" + item.slug, coreVersion: data.coreVersion, omitted: { hint: "需要完整源码时用 detail=\"full\"，或直接运行 install 命令。" } };
+  return { slug: item.slug, title: item.title, category: item.category, description: item.description, component: item.component, install: item.install, dependencies: item.registry.dependencies, files, screens: item.registry.meta?.screens ?? [], preview: "https://aideui.com/blocks/" + item.slug, coreVersion: data.coreVersion, omitted: { hint: "需要完整源码时用 detail=\"full\"，或直接运行 install 命令。" } };
 }
 
 function screenResult(item, level) {
@@ -86,13 +86,13 @@ function recommend({ need }) {
   const blocks = pick("blocks", 4);
   const used = new Map();
   for (const screen of screens) for (const name of data.screens.find(item => item.slug === screen.slug)?.components ?? []) used.set(name, (used.get(name) ?? 0) + 1);
-  for (const block of blocks) for (const file of data.blocks.find(item => item.slug === block.slug)?.registry.files ?? []) for (const match of file.content.matchAll(/import \{([^}]+)\} from "@forge-ui-official\/core"/g)) for (const name of match[1].split(",").map(part => part.trim()).filter(part => part && !part.startsWith("type "))) used.set(name, (used.get(name) ?? 0) + 1);
+  for (const block of blocks) for (const file of data.blocks.find(item => item.slug === block.slug)?.registry.files ?? []) for (const match of file.content.matchAll(/import \{([^}]+)\} from "@aideui\/core"/g)) for (const name of match[1].split(",").map(part => part.trim()).filter(part => part && !part.startsWith("type "))) used.set(name, (used.get(name) ?? 0) + 1);
   const components = [...used].sort((left, right) => right[1] - left[1]).map(([name]) => data.components.find(item => item.name === name)).filter(item => item?.kind === "value" && /^[A-Z]/.test(item.name)).slice(0, 10).map(summary);
   return {
     need, role, coreVersion: data.coreVersion,
     screens, blocks, components: components.length ? components : pick("components", 8),
     rules: roleRules[role].map(slug => ({ slug, title: data.rules.find(rule => rule.slug === slug)?.title })),
-    next: ["先 get_screen 或 get_block 看最接近的现成页面，能复用就不重写。", "再用 get_component 查组件参数，组件一律从 @forge-ui-official/core 引入。", "颜色用 get_tokens 查语义 token，不写 hex。", "写完后调用 check_code 检查，再按 audit-checklist 人工核对视觉和交互。"],
+    next: ["先 get_screen 或 get_block 看最接近的现成页面，能复用就不重写。", "再用 get_component 查组件参数，组件一律从 @aideui/core 引入。", "颜色用 get_tokens 查语义 token，不写 hex。", "写完后调用 check_code 检查，再按 audit-checklist 人工核对视觉和交互。"],
   };
 }
 
@@ -129,7 +129,7 @@ const descriptions = {
   list_screens: "分页列出模板页面。",
   get_screen: "查询模板页面的路由、预览地址、用到的页面组件和组件。默认精简；detail=\"full\" 返回源码。",
   get_tokens: "查询设计 token。query 可用中文（主色、正文、边框、危险）或 token 名；layer 默认 semantic，可选 primitive、dark（<html data-theme=\"dark\"> 下的取值）、all。",
-  check_code: "检查一段页面代码是否违反 Forge 规范：写死的 hex 颜色、裸 px、引入其他 UI 库、手写按钮/表格/表单控件/弹窗、紫色默认主题、solid 状态、灰色标题、href=\"#\"、空事件处理。返回行号、审计编号和改法。写完页面后调用，全部错误修完再交付。",
+  check_code: "检查一段页面代码是否违反 AideUI 规范：写死的 hex 颜色、裸 px、引入其他 UI 库、手写按钮/表格/表单控件/弹窗、紫色默认主题、solid 状态、灰色标题、href=\"#\"、空事件处理。返回行号、审计编号和改法。写完页面后调用，全部错误修完再交付。",
   get_rules: "读取规范全文；topic 支持 tokens、icons、status、layout、page-standards、audit-checklist、blocks、screens，也支持 reference 相对路径。",
   list_guides: "列出使用指南。",
   get_guide: "读取一篇使用指南全文。",
@@ -147,16 +147,16 @@ function inputSchema(name) {
 }
 
 export function createServer() {
-  const server = new McpServer({ name: "forge", version: data.coreVersion });
+  const server = new McpServer({ name: "aideui", version: data.coreVersion });
   for (const name of toolNames) {
     server.registerTool(name, { description: descriptions[name], inputSchema: inputSchema(name), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, async args => {
       try { const result = executeTool(name, args); return { structuredContent: { result }, content: [{ type: "text", text: JSON.stringify(result) }] }; }
       catch (error) { return { isError: true, content: [{ type: "text", text: error.message }] }; }
     });
   }
-  server.registerResource("forge-rules", "forge://rules", { description: "Forge 唯一规范目录", mimeType: "application/json" }, async uri => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(data.rules.map(summary)) }] }));
-  server.registerPrompt("forge-dashboard", { description: "按 Forge 规范规划运营看板", argsSchema: { goal: z.string().min(1).max(500) } }, async ({ goal }) => ({ messages: [{ role: "user", content: { type: "text", text: "目标：" + goal + "。先 get_rules 读取 page-standards、status、audit-checklist，再 list_screens 选择主模板，检索 Blocks 与组件 API。按 Screen → Blocks → Components 输出配方，缺失能力标记 FORGE-GAP 并询问。区分技术检查与浏览器验收。" } }] }));
-  server.registerPrompt("forge-page", { description: "按 Forge 规范实现任意后台页面", argsSchema: { need: z.string().min(1).max(500) } }, async ({ need }) => ({ messages: [{ role: "user", content: { type: "text", text: "需求：" + need + "。先调用 recommend 拿到页面角色和最接近的模板页面、页面组件；能复用就复制，不重写。再用 get_component 查参数、get_tokens 查颜色。组件从 @forge-ui-official/core 引入，图标从 @forge-ui-official/core/icons 引入，不写 hex。写完调用 check_code 修完所有错误，再按 audit-checklist 自查。" } }] }));
+  server.registerResource("aideui-rules", "aideui://rules", { description: "AideUI 唯一规范目录", mimeType: "application/json" }, async uri => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(data.rules.map(summary)) }] }));
+  server.registerPrompt("aideui-dashboard", { description: "按 AideUI 规范规划运营看板", argsSchema: { goal: z.string().min(1).max(500) } }, async ({ goal }) => ({ messages: [{ role: "user", content: { type: "text", text: "目标：" + goal + "。先 get_rules 读取 page-standards、status、audit-checklist，再 list_screens 选择主模板，检索 Blocks 与组件 API。按 Screen → Blocks → Components 输出配方，缺失能力标记 AIDEUI-GAP 并询问。区分技术检查与浏览器验收。" } }] }));
+  server.registerPrompt("aideui-page", { description: "按 AideUI 规范实现任意后台页面", argsSchema: { need: z.string().min(1).max(500) } }, async ({ need }) => ({ messages: [{ role: "user", content: { type: "text", text: "需求：" + need + "。先调用 recommend 拿到页面角色和最接近的模板页面、页面组件；能复用就复制，不重写。再用 get_component 查参数、get_tokens 查颜色。组件从 @aideui/core 引入，图标从 @aideui/core/icons 引入，不写 hex。写完调用 check_code 修完所有错误，再按 audit-checklist 自查。" } }] }));
   return server;
 }
 

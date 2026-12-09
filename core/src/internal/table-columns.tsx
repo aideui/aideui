@@ -80,7 +80,7 @@ export function useWarnWhenNumericCellMissesColumn(align: TableColumnAlign) {
   if (!column || column.align === align || warnedCellAlignKeys.has(column.columnKey)) return;
   warnedCellAlignKeys.add(column.columnKey);
   console.warn(
-    `[ForgeUI] 列 "${column.columnKey}" 对齐为 ${column.align}，其中的数字单元格为 ${align}。金额、数量、单价、百分比请设 valueKind: "number"，让列头与内容一起右对齐。数字列要左对齐时，列上同时写 align: "left" 与 alignOverrideReason，单元格再传 align="left"。`,
+    `[AideUI] 列 "${column.columnKey}" 对齐为 ${column.align}，其中的数字单元格为 ${align}。金额、数量、单价、百分比请设 valueKind: "number"，让列头与内容一起右对齐。数字列要左对齐时，列上同时写 align: "left" 与 alignOverrideReason，单元格再传 align="left"。`,
   );
 }
 
@@ -93,7 +93,7 @@ export function resolveTableColumnAlign<T>(
       if (!column.alignOverrideReason?.trim() && !warnedNumberAlignKeys.has(column.key)) {
         warnedNumberAlignKeys.add(column.key);
         console.warn(
-          `[ForgeUI] 数字列 "${column.key}" 设置了 align="left"，但没有 alignOverrideReason。金额、数量、单价、百分比默认右对齐；左对齐必须显式写出原因。`,
+          `[AideUI] 数字列 "${column.key}" 设置了 align="left"，但没有 alignOverrideReason。金额、数量、单价、百分比默认右对齐；左对齐必须显式写出原因。`,
         );
       }
       return "left";

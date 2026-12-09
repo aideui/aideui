@@ -18,7 +18,7 @@ const categoryOverrides: Record<string, string> = {
 export function officialCategory(item: FusionCatalogItem) {
   return categoryOverrides[item.id] ?? item.family;
 }
-// Agent interactions live with Forge Agent's scenarios; the rest on their family's case page.
+// Agent interactions live with AideUI Agent's scenarios; the rest on their family's case page.
 export function officialRoute(item: FusionCatalogItem) {
   const category = officialCategory(item);
   return category === "agent" ? "/agent/scenarios" : `/cases/${category}`;

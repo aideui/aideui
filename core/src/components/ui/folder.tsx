@@ -35,7 +35,7 @@ export type FolderProps = {
 };
 
 /** Folder interaction inspired by https://reactbits.dev/components/folder.
- * Original Forge implementation; no upstream source is included.
+ * Original AideUI implementation; no upstream source is included.
  */
 export function Folder({ label, items = [], color = "blue", size = "md", open, defaultOpen = false, onOpenChange, onItemClick, disabled = false, className = "", mode = "flap", variant = "solid", layout = "spread", paperColor = "var(--color-fg-white)", tabPosition = "right", openOn = "click", frost = .25, tilt = .5, speed = 1, bounce = .4, peek = true, intro = false, draggable = false, zoomOnClick = false, theme = "light" }: FolderProps) {
   const [internal, setInternal] = useState(defaultOpen);

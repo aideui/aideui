@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // The generative UI catalog. The model can only answer with these shapes; each is validated
-// before anything renders, and the client draws them with Forge components.
+// before anything renders, and the client draws them with AideUI components.
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const tone = z.enum(["info", "success", "warning", "danger"]);

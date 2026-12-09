@@ -40,7 +40,7 @@ function setGeometry(button: HTMLButtonElement, width: number, scale = 1) {
   button.getBoundingClientRect = () => ({ width: width * scale, height: 20 * scale, left: 0, top: 0, right: width * scale, bottom: 20 * scale, x: 0, y: 0, toJSON() {} });
 }
 
-test("Toggle preserves the Forge sizes, colors and no extra icon; dragging is opt-in", () => {
+test("Toggle preserves the AideUI sizes, colors and no extra icon; dragging is opt-in", () => {
   const markup = renderToString(<Toggle checked color="blue" motion="none" />);
   assert.match(markup, /w-9/);
   assert.match(markup, /w-3 h-3/);

@@ -3,7 +3,7 @@ name: dimensional-drawing-motion
 description: >
   Optional companion to dimensional-drawing. Turn a finished page or layout
   sheet into a short monochrome film. Use only when someone explicitly asks to
-  animate a spec sheet. Not part of Forge Starter page delivery. Upstream MIT:
+  animate a spec sheet. Not part of AideUI Starter page delivery. Upstream MIT:
   enesozturk/dimensional-drawing.
 ---
 
@@ -11,7 +11,7 @@ description: >
 
 Animate a sheet made with the `dimensional-drawing` skill. The film reads like a pen drawing the sheet while a camera moves over it. Same rules as the drawing: monochrome, slots not content, variable codes, unbranded.
 
-## Forge Starter
+## AideUI Starter
 
 可选，且只在有人明确要求成片时使用。页面交付停在静态尺寸图。`adapters/headless` 的 `npm install` 会下载 Playwright Chromium，本仓库不默认执行，也不拿它验收业务页。许可证与来源见同级 `dimensional-drawing/SOURCE.md` 和本目录 `LICENSE`。
 

@@ -9,7 +9,7 @@
 - `[data-ask-ai-fs-messages]` 只承载自然高度内容，不再承担滚动。按主区域可用宽度分档：小于 54rem 时正文上限 40rem（640px），达到 54rem 时上限 48rem（768px）；正文左右 gutter 各 24px。此宽度取代第一轮的 1040px，按用户后续要求对齐 Chrome 中的 ChatGPT 实测结果。输入区左右 gutter 至少各 16px。
 - `[data-ask-ai-fs-composer-region]` 是滚动宿主上方的绝对定位浮动层，不再作为 flex 底部白色区域占位。主滚动宿主贯穿全高；仅输入框附近有局部渐隐。ResizeObserver 测量整个 composer region 的实际高度，将正文末尾 padding 和宿主 scroll-padding 设置为该高度加 20px，避免最后一条回复被遮挡。底部距离为 `max(1rem, env(safe-area-inset-bottom))`，桌面默认 16px。
 - composer slot 保留自身输入框内部 padding，但不要再添加外部底部 padding/margin、fixed/sticky 定位或 safe-area 留白。
-- 默认全屏输入框从一行开始，随内容增长，最多 192px；Shift+Enter 换行，Enter 发送，输入法 composing 时不发送。注入的 Forge ChatInputBar 在全屏会话中自动使用紧凑单行布局并随内容增高；抽屉和独立使用时保留原布局。其他自定义 composer 的输入高度与键盘行为仍由消费组件自己负责。
+- 默认全屏输入框从一行开始，随内容增长，最多 192px；Shift+Enter 换行，Enter 发送，输入法 composing 时不发送。注入的 AideUI ChatInputBar 在全屏会话中自动使用紧凑单行布局并随内容增高；抽屉和独立使用时保留原布局。其他自定义 composer 的输入高度与键盘行为仍由消费组件自己负责。
 - 桌面会话栏默认展开；小于 768px 时默认收起，展开后覆盖左侧而不挤窄正文。
 
 自动跟随由 core 管理：初次进入与 `currentSessionId` 变化时定位最新；距底部 48px 内继续跟随。用户上滚后暂停跟随，显示“回到最新”。正文 ResizeObserver 处理消费组件内部流式更新、展开卡片、异步内容尺寸变化；滚动宿主 ResizeObserver 处理 composer 增高与视口变化。禁止消费方同时执行另一个自动 scrollIntoView/scrollTop 循环。
@@ -53,7 +53,7 @@ const [fullscreen, setFullscreen] = useState(false);
 
 ## 本地验证
 
-复用已运行 Chrome，通过本地 `/dev/ask-ai-fullscreen` 验收页实际点击、滚轮和键盘操作。验收页使用 core 源码 alias 与已有 Forge 组件，可切换旧 slot 包装作为反例、切换默认输入框、增长当前回复、追加回复和切换会话。
+复用已运行 Chrome，通过本地 `/dev/ask-ai-fullscreen` 验收页实际点击、滚轮和键盘操作。验收页使用 core 源码 alias 与已有 AideUI 组件，可切换旧 slot 包装作为反例、切换默认输入框、增长当前回复、追加回复和切换会话。
 
 | 检查 | 结果 |
 | --- | --- |
@@ -79,22 +79,22 @@ safe-area 公式已实现；本次 Chrome 不支持 `Emulation.setSafeAreaInsets
 
 2026-10-10 使用用户已运行的 Chrome 实测 ChatGPT；只读取布局与已有会话，没有发送测试消息。本轮只修改宽度及 gutter，不改变滚动、输入高度、底部距离或会话行为。
 
-| 场景 | ChatGPT 实测 | Forge 当前 |
+| 场景 | ChatGPT 实测 | AideUI 当前 |
 | --- | --- | --- |
 | 1440px / 1920px 宽屏 | 正文与输入框 768px 上限 | 正文与输入框 768px 上限 |
 | 主区域空间收窄 | 使用 640px 档位 | 主区域小于 54rem 使用 640px 档位 |
-| 1024px，Forge 会话栏展开 | 不同应用侧栏宽度有差异，以主区域可用空间分档 | 正文与输入框 640px |
+| 1024px，AideUI 会话栏展开 | 不同应用侧栏宽度有差异，以主区域可用空间分档 | 正文与输入框 640px |
 | 1024px，收起侧栏 | 正文可达 768px | 正文与输入框 768px |
 | 390px 窄屏 | 正文约 331px（原生细滚动条宽度影响）；输入框 358px，左右各 16px | 正文约 331px（原生细滚动条宽度影响）；输入框 358px，左右各 16px |
 
-宽度档位通过 main pane 的 CSS container query 实现，而不是只判断整个视口宽度，避免侧栏展开后正文仍硬套宽屏值。54rem 为 Forge 对上述实测行为采用的适配阈值，并非宣称照搬 ChatGPT 的内部断点。
+宽度档位通过 main pane 的 CSS container query 实现，而不是只判断整个视口宽度，避免侧栏展开后正文仍硬套宽屏值。54rem 为 AideUI 对上述实测行为采用的适配阈值，并非宣称照搬 ChatGPT 的内部断点。
 
 最新截图：`artifacts/ask-ai-fullscreen/chatgpt-aligned-wide.jpg`、`chatgpt-aligned-narrow.jpg`；第一轮修改前后截图保留用于追溯。没有复制 ChatGPT 的个人历史记录或会话内容到交付材料。
 
 
 ## 后续：浮动底部输入区
 
-按用户截图进一步调整：主区域滚动占据整个高度，输入框悬浮其上，透明外层不再形成通栏白色底座。输入框附近使用局部渐变与阴影。默认 composer 与通过 slot 注入的 Forge ChatInputBar 在全屏会话中均以约 52px 的紧凑高度开始；ChatInputBar 的多行增高上限 192px。通过内部 React context 限定作用域，不改变 ChatInputBar 的公开 API，也不改变抽屉与独立场景。
+按用户截图进一步调整：主区域滚动占据整个高度，输入框悬浮其上，透明外层不再形成通栏白色底座。输入框附近使用局部渐变与阴影。默认 composer 与通过 slot 注入的 AideUI ChatInputBar 在全屏会话中均以约 52px 的紧凑高度开始；ChatInputBar 的多行增高上限 192px。通过内部 React context 限定作用域，不改变 ChatInputBar 的公开 API，也不改变抽屉与独立场景。
 
 正文末尾安全占位由 core 根据 composer 实测高度维护（包括 safe-area/底部间距，再加 20px 消息间距）。消费方不要再自行添加输入框占位 spacer 或复制这段 padding；仍需移除消息容器的独立纵向滚动及 composer 外部底部 padding。
 

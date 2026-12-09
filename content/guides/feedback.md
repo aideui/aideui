@@ -11,7 +11,7 @@ StatusBadge soft、ToastProvider/useToast；现有空态与加载组件。Blocks
 ## 示例代码
 
 ```tsx
-import { StatusBadge } from "@forge-ui-official/core";
+import { StatusBadge } from "@aideui/core";
 
 export function PendingStatus() {
   return <StatusBadge variant="soft" color="yellow" label="待处理" />;
@@ -24,4 +24,4 @@ export function PendingStatus() {
 
 ## 规范依据
 
-[对应规范](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/status-presentation.md) · [统一审计清单](https://github.com/forge-ui/forge/blob/main/skills/forge-skill/references/audit-checklist.md)
+[对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)

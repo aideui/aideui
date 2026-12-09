@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Forge Design Token System
+   AideUI Design Token System
    Layer 1: Primitive tokens (raw Figma values)
    Layer 2: Semantic tokens (role-based aliases)
    ========================================================================== */
@@ -14,7 +14,7 @@
   /*
    * Typography conformance contract.
    * Consumers must read these values from the installed Core stylesheet instead
-   * of duplicating Forge metrics in their own validators.
+   * of duplicating AideUI metrics in their own validators.
    */
   --forge-typography-contract-version: 1;
   --forge-font-sans-family: "Manrope Variable";
@@ -579,7 +579,7 @@ body {
   }
 }
 
-/* Forge layout grid. Every instance defines its own variables so nested grids
+/* AideUI layout grid. Every instance defines its own variables so nested grids
    do not inherit a parent's responsive configuration. Values are pixel gaps. */
 @layer components {
   .forge-grid { display: grid; min-width: 0; }
@@ -718,7 +718,7 @@ body {
 }
 .forge-toast .forge-motion-collapse[data-state="closed"] { transition-duration: var(--forge-motion-exit-duration); }
 
-/* StreamingAnswer owns its Markdown styles; consumers only scan Forge dist. */
+/* StreamingAnswer owns its Markdown styles; consumers only scan AideUI dist. */
 @keyframes sd-forge-answer-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sd-forge-answer-blur { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
 .forge-answer-segment { animation: var(--forge-answer-animation) var(--forge-answer-duration) linear both; }
@@ -1046,7 +1046,7 @@ body {
 .forge-member__nav button[aria-disabled="true"]{ opacity: 0.4; cursor: default;}
 .forge-member__nav svg{ width: 19px; height: 19px;}
 
-/* Forge integration: inherited themes, responsive geometry and native controls. */
+/* AideUI integration: inherited themes, responsive geometry and native controls. */
 .forge-otp { width:100%; container-type:inline-size; --forge-otp-egg-w:min(54px,calc((100cqw - 14px - (var(--forge-otp-count) + 1) * 7px) / var(--forge-otp-count))); --forge-otp-egg-h:calc(var(--forge-otp-egg-w) * 68 / 54); }
 .forge-otp__digit { position:absolute; }
 .forge-otp[data-disabled] { opacity:.5; }
@@ -1087,7 +1087,7 @@ body {
 .forge-source-chip--skill{color:var(--fg-yellow-700);background:color-mix(in srgb,var(--fg-yellow) 15%,var(--background));}
 .forge-source-chip--tool{color:var(--fg-blue);background:color-mix(in srgb,var(--fg-blue) 15%,var(--background));}
 
-/* Theme variants follow the same Forge primitives in both brightness modes. */
+/* Theme variants follow the same AideUI primitives in both brightness modes. */
 [data-accent="purple"]{--accent:var(--fg-violet);--accent-foreground:var(--fg-white);--accent-soft:color-mix(in srgb,var(--accent) 12%,var(--background));--accent-soft-foreground:var(--accent);--focus:var(--accent)}
 [data-accent="blue"]{--accent:var(--fg-blue);--accent-foreground:var(--fg-white);--accent-soft:color-mix(in srgb,var(--accent) 12%,var(--background));--accent-soft-foreground:var(--accent);--focus:var(--accent)}
 [data-accent="black"]{--accent:var(--foreground);--accent-foreground:var(--background);--accent-soft:var(--muted);--accent-soft-foreground:var(--foreground);--focus:var(--accent)}

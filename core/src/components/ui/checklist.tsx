@@ -5,7 +5,7 @@ import type { MotionPreference } from "../../lib/motion";
 import { useReducedMotion } from "../../internal/motion";
 
 /**
- * Complete-to-bottom checklist. Forge rewrite: Checkbox geometry,
+ * Complete-to-bottom checklist. AideUI rewrite: Checkbox geometry,
  * fg-* tokens, CSS + Web Animations. No Motion dependency.
  */
 

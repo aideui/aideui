@@ -8,7 +8,7 @@ import { Reasoning } from "./thinking";
 import { ToolCall, ToolCallGroup, type ToolCallStatus } from "./tool-call";
 
 /**
- * Structural copy of the AI SDK (v5–v7) UIMessage part shapes, so Forge renders `useChat` messages
+ * Structural copy of the AI SDK (v5–v7) UIMessage part shapes, so AideUI renders `useChat` messages
  * without depending on the `ai` package. Unknown part types are ignored.
  */
 export type AgentToolState = "input-streaming" | "input-available" | "approval-requested" | "approval-responded" | "output-available" | "output-error" | "output-denied";

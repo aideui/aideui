@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { cn } from "@forge-ui-official/core";
-import { ArrowRightUpLinear } from "@forge-ui-official/core/icons";
+import { cn } from "@aideui/core";
+import { ArrowRightUpLinear } from "@aideui/core/icons";
 import { AGENT_ENTRIES, AGENT_GROUPS } from "./_kit/_agent-meta";
 
 type NavItem = { href: string; label: string; external?: boolean };
@@ -46,7 +46,7 @@ export function AgentNav() {
   }, [pathname]);
   return (
     <aside ref={aside} className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto lg:block">
-      <nav aria-label="Forge Agent" className="flex flex-col gap-6 px-4 py-8">
+      <nav aria-label="AideUI Agent" className="flex flex-col gap-6 px-4 py-8">
         {agentNavGroups.map(group => (
           <div key={group.title} className="flex flex-col gap-0.5">
             <p className="mb-1.5 px-3 text-xs font-semibold tracking-fg text-fg-grey-500">{group.title}</p>

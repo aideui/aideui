@@ -50,7 +50,7 @@ const expected = {
   "--forge-tracking-wide-factor": "0.025",
 };
 
-test("published Forge styles expose a complete versioned typography contract", () => {
+test("published AideUI styles expose a complete versioned typography contract", () => {
   for (const [name, value] of Object.entries(expected)) {
     assert.match(
       tokens,

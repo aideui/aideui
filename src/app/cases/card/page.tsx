@@ -29,14 +29,14 @@ import {
   type FinancialVariant,
   type EventCardColor,
   type ProfileCardState,
-} from "@forge-ui-official/core";
+} from "@aideui/core";
 import {
   WalletBoldDuotone,
   ChartBoldDuotone,
   CartLargeBoldDuotone,
   UsersGroupRoundedBoldDuotone,
   ShareLinear,
-} from "@forge-ui-official/core/icons";
+} from "@aideui/core/icons";
 import { PageHeading, Section, SubSection, Labeled } from "../_shared";
 
 const themes: CardTheme[] = [...ALL_CARD_THEMES];
@@ -649,7 +649,7 @@ export default function CardCasePage() {
             </SurfaceCard>
           </Labeled>
           <Labeled label="光照倾斜">
-            <SurfaceCard effect="tilt" title="产品动态" subtitle="今天 · Forge 团队" className="w-72">
+            <SurfaceCard effect="tilt" title="产品动态" subtitle="今天 · AideUI 团队" className="w-72">
               <p className="text-sm text-fg-grey-700">把指针移到卡片上，查看光照跟随。</p>
             </SurfaceCard>
           </Labeled>

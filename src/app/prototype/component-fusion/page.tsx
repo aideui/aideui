@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FusionGallery } from "./_gallery";
 
 export const metadata: Metadata = {
-  title: "组件交互总览 · Forge",
+  title: "组件交互总览 · AideUI",
   robots: { index: false, follow: false },
 };
 

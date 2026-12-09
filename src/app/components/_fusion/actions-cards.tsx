@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Avatar, Button, IconButton, SurfaceCard } from "@forge-ui-official/core";
-import { ArrowRightLinear, BookmarkLinear, CheckCircleLinear, UserPlusLinear } from "@forge-ui-official/core/icons";
+import { Avatar, Button, IconButton, SurfaceCard } from "@aideui/core";
+import { ArrowRightLinear, BookmarkLinear, CheckCircleLinear, UserPlusLinear } from "@aideui/core/icons";
 import type { FusionExampleProps } from "./types";
 import { ActionHint, ActionStage } from "./actions-shared";
 
@@ -18,7 +18,7 @@ export function EditorialExample(settings: FusionExampleProps) {
 export function SpotlightExample(settings: FusionExampleProps) {
   const [read, setRead] = useState(false);
   const en = settings.locale === "en";
-  return <ActionStage settings={settings}><SurfaceCard style={{ "--forge-surface-accent": "var(--fusion-accent)" } as React.CSSProperties} effect="tilt" motion={settings.motion} title={en ? "Product update" : "产品动态"} subtitle={en ? "Today · Forge team" : "今天 · Forge 团队"} className="w-full"><div className="fusion-news-cover" aria-hidden><div /><div /><div /></div><h3 className={`mt-5 text-lg font-semibold ${read ? "text-fg-grey-700" : "text-fg-black"}`}>{en ? "Less friction, more focus" : "少一点阻碍，多一点专注"}</h3><p className="my-3 text-sm leading-6 text-fg-grey-700">{en ? "Small details add up. Discover smoother navigation and more useful feedback in the latest release." : "细节改变体验。看看新版本如何让导航更顺畅，让每一次操作都有清晰反馈。"}</p><Button color={settings.color} motion={settings.motion} size="sm" variant={read ? "secondary" : "primary"} iconLeft={read ? <CheckCircleLinear size={18} /> : undefined} onClick={() => setRead(value => !value)}>{read ? (en ? "Marked as read" : "已标记为已读") : (en ? "Mark as read" : "标记已读")}</Button></SurfaceCard></ActionStage>;
+  return <ActionStage settings={settings}><SurfaceCard style={{ "--forge-surface-accent": "var(--fusion-accent)" } as React.CSSProperties} effect="tilt" motion={settings.motion} title={en ? "Product update" : "产品动态"} subtitle={en ? "Today · AideUI team" : "今天 · AideUI 团队"} className="w-full"><div className="fusion-news-cover" aria-hidden><div /><div /><div /></div><h3 className={`mt-5 text-lg font-semibold ${read ? "text-fg-grey-700" : "text-fg-black"}`}>{en ? "Less friction, more focus" : "少一点阻碍，多一点专注"}</h3><p className="my-3 text-sm leading-6 text-fg-grey-700">{en ? "Small details add up. Discover smoother navigation and more useful feedback in the latest release." : "细节改变体验。看看新版本如何让导航更顺畅，让每一次操作都有清晰反馈。"}</p><Button color={settings.color} motion={settings.motion} size="sm" variant={read ? "secondary" : "primary"} iconLeft={read ? <CheckCircleLinear size={18} /> : undefined} onClick={() => setRead(value => !value)}>{read ? (en ? "Marked as read" : "已标记为已读") : (en ? "Mark as read" : "标记已读")}</Button></SurfaceCard></ActionStage>;
 }
 
 export function FollowExample(settings: FusionExampleProps) {

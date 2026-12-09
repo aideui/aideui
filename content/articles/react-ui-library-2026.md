@@ -1,6 +1,6 @@
 ---
 title: 2026 年 React 组件库怎么选：shadcn/ui、Ant Design、MUI、HeroUI 对比
-description: 按样式方案、后台组件完整度、AI 编码助手友好度和团队技术栈，对比 shadcn/ui、Ant Design 6、MUI 9、HeroUI 3、Mantine、TDesign、Arco Design 和 Forge，给出不同场景下的选择建议。
+description: 按样式方案、后台组件完整度、AI 编码助手友好度和团队技术栈，对比 shadcn/ui、Ant Design 6、MUI 9、HeroUI 3、Mantine、TDesign、Arco Design 和 AideUI，给出不同场景下的选择建议。
 date: 2026-11-12
 keywords: React 组件库, shadcn/ui, Ant Design, MUI, HeroUI, 后台管理系统, Tailwind CSS
 tags: 组件库选型, 后台页面
@@ -32,7 +32,7 @@ tags: 组件库选型, 后台页面
 | Mantine | 9.8 | CSS Modules | 组件和 hooks 齐全、不想用 Tailwind |
 | TDesign React | 1.18 | Less / CSS 变量 | 腾讯系、多端统一 |
 | Arco Design | 2.66 | Less | 字节系中后台 |
-| Forge | core 0.8 | Tailwind v4，npm 包 + shadcn 区块 | Tailwind 后台，且大量页面由 AI 编写 |
+| AideUI | core 0.8 | Tailwind v4，npm 包 + shadcn 区块 | Tailwind 后台，且大量页面由 AI 编写 |
 
 下面分开说。
 
@@ -82,23 +82,23 @@ Arco Design 是字节跳动的设计体系，中后台组件完整，有配套�
 2. 有没有告诉 AI“什么场景用什么组件”的规则，也就是 Agent Skill 这类说明，而不只是 API 列表。
 3. 有没有能自动跑的检查，让 AI 写完自己发现问题。
 
-## Forge：给 Tailwind 后台和编码助手准备的
+## AideUI：给 Tailwind 后台和编码助手准备的
 
-Forge 是我们做的开源组件库，定位很窄：用 Tailwind CSS v4 做后台管理系统，并且让编码助手按同一套规范写页面。它包含：
+AideUI 是我们做的开源组件库，定位很窄：用 Tailwind CSS v4 做后台管理系统，并且让编码助手按同一套规范写页面。它包含：
 
 - 组件：500 多个 React 组件和辅助方法，覆盖数据表格、表单、筛选、图表、日历、看板、审批和 AI 对话，支持深色模式和主题生成。
 - 页面区块：70 个后台页面区块，用 shadcn CLI 一条命令复制进项目，源码归你。
 - 后台模板：CRM、电商、财务、项目管理、任务看板、AI 工作台等完整模板。
 - 给编码助手的工具：[前端设计 Skill](/docs/ui-for-agents)、MCP 服务和页面检查脚本。在 20 个后台任务的评测里，加上 Skill 和 MCP 后 Claude Code 的通过率从 90% 提到 100%。
 
-![Forge 的页面组件目录：70 个后台整页区块，用 shadcn CLI 一条命令复制进项目](/images/articles/blocks-gallery.png)
+![AideUI 的页面组件目录：70 个后台整页区块，用 shadcn CLI 一条命令复制进项目](/images/articles/blocks-gallery.png)
 
 它的局限也要说清楚：项目还年轻，社区规模远小于上面几个库；完整文档目前是中文；组件风格偏向后台，不适合做营销页。
 
 ## 怎么选
 
 ```cards 按场景挑
-Tailwind + 后台 + AI 写页面 | Forge，或 shadcn/ui 加自己整理的页面规范 | 看重“第二十页和第一页一样”
+Tailwind + 后台 + AI 写页面 | AideUI，或 shadcn/ui 加自己整理的页面规范 | 看重“第二十页和第一页一样”
 Tailwind + 要完全掌控源码 | shadcn/ui 或 HeroUI | 主要做应用界面而不是后台
 不用 Tailwind 的中后台 | Ant Design 6，配合 ProComponents | 团队熟悉 Ant 生态
 Material 风格或高级数据网格 | MUI 9 加 MUI X | 高级网格是商业授权

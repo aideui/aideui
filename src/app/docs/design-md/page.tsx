@@ -14,7 +14,7 @@ const toc = [
 
 const designSource = fs.readFileSync(path.join(process.cwd(), "public/DESIGN.md"), "utf-8");
 
-const usageCmd = `curl -fsSL https://www.forgeui.org/DESIGN.md > DESIGN.md`;
+const usageCmd = `curl -fsSL https://aideui.com/DESIGN.md > DESIGN.md`;
 
 export default function DesignMdPage() {
   return (
@@ -22,7 +22,7 @@ export default function DesignMdPage() {
       <DocHeader
         breadcrumbs={[{ label: "文档", href: "/docs" }, { label: "DESIGN.md" }]}
         title="DESIGN.md"
-        description="Forge 的视觉规则：颜色、字色层级、字体、圆角、状态和布局。按 google-labs-code/design.md 规范编写，开头是 YAML token，后面是说明和该做、不该做的事。"
+        description="AideUI 的视觉规则：颜色、字色层级、字体、圆角、状态和布局。按 google-labs-code/design.md 规范编写，开头是 YAML token，后面是说明和该做、不该做的事。"
       />
       <DocSection {...toc[0]}>
         <PromptBlock content={designSource} />
@@ -36,7 +36,7 @@ export default function DesignMdPage() {
         <ul className="ml-5 list-disc space-y-1.5">
           <li>DESIGN.md 只管“长什么样”：token、层级、形状和交互底线。</li>
           <li>
-            <Link href="/docs/agents-md" className="text-fg-blue hover:underline">AGENTS.md</Link> 管“怎么用 Forge”：引入方式、组件清单和工作流。
+            <Link href="/docs/agents-md" className="text-fg-blue hover:underline">AGENTS.md</Link> 管“怎么用 AideUI”：引入方式、组件清单和工作流。
           </li>
           <li>
             <Link href="/docs/ui-for-agents" className="text-fg-blue hover:underline">Skill</Link> 和 <Link href="/docs/mcp" className="text-fg-blue hover:underline">MCP</Link> 按需提供组件参数、页面组件和模板源码，适合组件多的项目。

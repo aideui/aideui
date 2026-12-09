@@ -2,7 +2,7 @@
 
 这里保留旧审计、迁移流水和研究快照，不定义当前规则，也不证明当前版本通过浏览器或生产验收。原日期、结论、证据路径保留；未随仓库提交的证据明确标为未核实。
 
-当前入口：[forge-skill](../../skills/forge-skill/SKILL.md)、[统一审计清单](../../skills/forge-skill/references/audit-checklist.md)、[生成 API](../for-agents/components.md)。Ask AI 和交互接入稳定规则已分别迁入 skill，参数以源码生成参考为准。
+当前入口：[aideui-skill](../../skills/aideui-skill/SKILL.md)、[统一审计清单](../../skills/aideui-skill/references/audit-checklist.md)、[生成 API](../for-agents/components.md)。Ask AI 和交互接入稳定规则已分别迁入 skill，参数以源码生成参考为准。
 
 本次仅移动当前 worktree 的已跟踪文件；原工作区独有的 dimensional-spec 图册、历史日志、作图工具及缓存未改动，不代表已完成归档或删除。93 个兄弟仓链接改为不可点击的历史来源说明，未复制或伪造缺失证据。
 

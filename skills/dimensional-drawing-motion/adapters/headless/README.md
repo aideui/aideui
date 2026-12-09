@@ -9,7 +9,7 @@ Playwright opens `player.html`, calls the scene's `render(t)` for every frame, s
 
 ## Run
 
-Forge Starter 不默认执行下面的安装。只有明确要求成片时才跑，并且不要把系统 Google Chrome 指给 `CHROMIUM_PATH`。本仓库路径是 `.agents/skills/dimensional-drawing-motion/adapters/headless`（下面的 `cd` 是上游仓库根目录下的路径）。
+AideUI Starter 不默认执行下面的安装。只有明确要求成片时才跑，并且不要把系统 Google Chrome 指给 `CHROMIUM_PATH`。本仓库路径是 `.agents/skills/dimensional-drawing-motion/adapters/headless`（下面的 `cd` 是上游仓库根目录下的路径）。
 
 ```bash
 cd skills/dimensional-drawing-motion/adapters/headless

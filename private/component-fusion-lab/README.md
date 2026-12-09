@@ -2,7 +2,7 @@
 
 这些文件仅用于 `/prototype/component-fusion` 的交互原型展示，不属于 core 的公开组件或 npm 包。已在 core 融合的项目由页面优先展示真实组件。
 
-快照来自同级 `forge-interaction-lab` 中已经完成 Forge 字体、Solar 图标、蓝紫黑主题和中英文调整的版本。保留 122 项（116 个 HTML 原型、F01–F06 六个 React 演示），排除审计清单中的 186；待评估项目的展示位置由外层目录控制。
+快照来自同级 `forge-interaction-lab` 中已经完成 AideUI 字体、Solar 图标、蓝紫黑主题和中英文调整的版本。保留 122 项（116 个 HTML 原型、F01–F06 六个 React 演示），排除审计清单中的 186；待评估项目的展示位置由外层目录控制。
 
 `public/prototype/component-fusion/` 是可独立运行的构建结果，不依赖实验室的 4317 服务。HTML 共享脚本和样式按内容去重；字体以数据形式载入以兼容隔离 iframe。iframe 仅允许脚本，不获得父页面的同源访问权。所有消息必须匹配对应 iframe 的来源窗口和原型编号。
 

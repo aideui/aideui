@@ -2,13 +2,13 @@
 
 ## Solar Icons
 
-Forge uses `@solar-icons/react` 2.3.2. React implementation: https://github.com/saoudi-h/solar-icons
+AideUI uses `@solar-icons/react` 2.3.2. React implementation: https://github.com/saoudi-h/solar-icons
 
 Original Solar icon artwork by **480 Design**, licensed under **CC BY 4.0**.
 Source: https://www.figma.com/community/file/1166831539721848736
 License: https://creativecommons.org/licenses/by/4.0/
 
-Forge adapts component names and default sizing; the icon paths are provided by the upstream package. Retain the Solar artwork attribution when distributing or using these icons.
+AideUI adapts component names and default sizing; the icon paths are provided by the upstream package. Retain the Solar artwork attribution when distributing or using these icons.
 
 ### React implementation license
 

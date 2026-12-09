@@ -1,6 +1,6 @@
 ---
 title: 用 React 和 AI SDK 做 AI 对话界面：消息、流式回答、工具调用与确认
-description: 给后台加一个 AI 助手，界面要处理的不只是一问一答：流式回答、思考过程、工具调用、需要用户确认的操作、生成的文件。本文用 AI SDK 7 和 Forge 的对话组件，一步步搭出一个能用的 AI 对话界面。
+description: 给后台加一个 AI 助手，界面要处理的不只是一问一答：流式回答、思考过程、工具调用、需要用户确认的操作、生成的文件。本文用 AI SDK 7 和 AideUI 的对话组件，一步步搭出一个能用的 AI 对话界面。
 date: 2026-11-12
 keywords: React AI 对话组件, AI 聊天界面, AI SDK, useChat, AgentParts, 工具调用确认, Ant Design X, TDesign Chat
 tags: AI 对话, 生成式 UI
@@ -8,7 +8,7 @@ tags: AI 对话, 生成式 UI
 
 给后台加一个 AI 助手，第一版通常是一个输入框加一列气泡。真正上线时会发现要处理的东西多得多：回答是一个字一个字流出来的，模型会先“想一想”，会去调接口查数据，有些操作要用户点头才能做，最后还可能生成一份文件。
 
-这篇文章用 AI SDK 7 管模型和流式，用 Forge 的对话组件管界面，从一个能问答的对话框开始，逐步加上这些能力。
+这篇文章用 AI SDK 7 管模型和流式，用 AideUI 的对话组件管界面，从一个能问答的对话框开始，逐步加上这些能力。
 
 ![做完的样子：消息、复制和反馈、推荐提问、输入栏](/images/articles/ai-chat-conversation.png)
 
@@ -41,12 +41,12 @@ export async function POST(request: Request) {
 }
 ```
 
-前端用 `useChat` 拿到消息，交给 Forge 的组件：
+前端用 `useChat` 拿到消息，交给 AideUI 的组件：
 
 ```tsx
 "use client";
 import { useChat } from "@ai-sdk/react";
-import { AgentMessage, AgentParts, ChatInputBar, Conversation } from "@forge-ui-official/core";
+import { AgentMessage, AgentParts, ChatInputBar, Conversation } from "@aideui/core";
 
 export function Chat() {
   const { messages, sendMessage, status, stop } = useChat();
@@ -157,10 +157,10 @@ const { messages, status, addToolApprovalResponse } = useChat();
 Ant Design X | Ant Design 生态的 AI 组件。项目已经在用 Ant Design，选它最顺。 | 样式体系是 Ant Design
 TDesign Chat | 腾讯 TDesign 的对话组件，React、Vue、小程序都有。 | 适合多端统一
 Vercel AI Elements | AI SDK 团队基于 shadcn/ui 做的组件，源码复制进项目。 | 适合 shadcn 项目
-Forge | Tailwind + Next.js，对话放进后台；审批、对比表、任务进度和表格、表单是同一套设计。 | 适合后台里的 AI 助手
+AideUI | Tailwind + Next.js，对话放进后台；审批、对比表、任务进度和表格、表单是同一套设计。 | 适合后台里的 AI 助手
 ```
 
-想看所有组件的参数和可操作的例子，打开 [Forge Agent 组件文档](/agent)；想看这些组件拼成一个完整的工作台，打开[智能体工作台模板](/templates/agent)。
+想看所有组件的参数和可操作的例子，打开 [AideUI Agent 组件文档](/agent)；想看这些组件拼成一个完整的工作台，打开[智能体工作台模板](/templates/agent)。
 
 ## 相关阅读
 

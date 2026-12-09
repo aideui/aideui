@@ -14,10 +14,10 @@ const parts = [
 ];
 
 const setup = `# components
-npm install @forge-ui-official/core
+npm install @aideui/core
 
 # skill + MCP for Claude Code, Codex and Cursor
-curl -fsSL https://www.forgeui.org/setup.sh | bash`;
+curl -fsSL https://aideui.com/setup.sh | bash`;
 
 export default function EnglishHome() {
   return (
@@ -27,15 +27,15 @@ export default function EnglishHome() {
           The React admin UI kit your AI coding agent can follow
         </h1>
         <p className="max-w-2xl text-lg leading-8 text-fg-grey-900">
-          Forge gives you production-ready components, page blocks and admin templates — and teaches Claude Code, Codex and Cursor to use them, so the twentieth page looks like the first.
+          AideUI gives you production-ready components, page blocks and admin templates — and teaches Claude Code, Codex and Cursor to use them, so the twentieth page looks like the first.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link href="/en/frontend-design-skill" className="rounded-full bg-fg-black px-5 py-3 text-sm font-semibold text-white">Set up your agent</Link>
           <Link href="/en/admin-templates" className="rounded-full border border-fg-grey-200 bg-background px-5 py-3 text-sm font-semibold text-fg-black">Admin templates</Link>
-          <a href="https://github.com/forge-ui/forge" target="_blank" rel="noreferrer" className="rounded-full border border-fg-grey-200 bg-background px-5 py-3 text-sm font-semibold text-fg-black">GitHub</a>
+          <a href="https://github.com/aideui/aideui" target="_blank" rel="noreferrer" className="rounded-full border border-fg-grey-200 bg-background px-5 py-3 text-sm font-semibold text-fg-black">GitHub</a>
         </div>
         <div className="relative mt-4 aspect-[2880/1800] w-full overflow-hidden rounded-card border border-fg-grey-200 bg-background">
-          <Image src={asset("/images/readme/dashboard.png")} alt="Forge admin dashboard built with Forge components" fill priority sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover object-top" unoptimized />
+          <Image src={asset("/images/readme/dashboard.png")} alt="AideUI admin dashboard built with AideUI components" fill priority sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover object-top" unoptimized />
         </div>
       </section>
 
@@ -51,18 +51,18 @@ export default function EnglishHome() {
 
       <Block title="Built for AI-assisted development">
         <p>
-          AI agents write admin pages that work but drift: a different table on every page, hand-picked hex colors, dialogs that ignore Escape. Forge ships the rules with the components. In a 20-task evaluation with Claude Code, adding the Forge skill and MCP raised the pass rate from 90% to 100% and cut code-check warnings from 0.7 per page to zero, at the cost of about 50 seconds per task.{" "}
-          <a href="https://github.com/forge-ui/forge/tree/main/evals" target="_blank" rel="noreferrer" className="text-fg-blue underline underline-offset-4">The tasks and results are public.</a>
+          AI agents write admin pages that work but drift: a different table on every page, hand-picked hex colors, dialogs that ignore Escape. AideUI ships the rules with the components. In a 20-task evaluation with Claude Code, adding the AideUI skill and MCP raised the pass rate from 90% to 100% and cut code-check warnings from 0.7 per page to zero, at the cost of about 50 seconds per task.{" "}
+          <a href="https://github.com/aideui/aideui/tree/main/evals" target="_blank" rel="noreferrer" className="text-fg-blue underline underline-offset-4">The tasks and results are public.</a>
         </p>
         <p>
-          Forge also publishes <Link href="/llms.txt" className="text-fg-blue underline underline-offset-4">llms.txt</Link>, a DESIGN.md and markdown versions of the docs, components and blocks, so assistants without skills can read it too.
+          AideUI also publishes <Link href="/llms.txt" className="text-fg-blue underline underline-offset-4">llms.txt</Link>, a DESIGN.md and markdown versions of the docs, components and blocks, so assistants without skills can read it too.
         </p>
       </Block>
 
       <Block title="Quick start">
         <Code>{setup}</Code>
         <p>
-          Forge targets Next.js 16, React 19 and Tailwind CSS v4 and is MIT licensed. Components default to Chinese labels and take <code className="rounded bg-fg-grey-100 px-1.5 py-0.5 font-mono text-sm">locale=&quot;en&quot;</code> for English. The full documentation is in Chinese for now; the pages in this English section cover setup, templates and the AI components.
+          AideUI targets Next.js 16, React 19 and Tailwind CSS v4 and is MIT licensed. Components default to Chinese labels and take <code className="rounded bg-fg-grey-100 px-1.5 py-0.5 font-mono text-sm">locale=&quot;en&quot;</code> for English. The full documentation is in Chinese for now; the pages in this English section cover setup, templates and the AI components.
         </p>
       </Block>
     </div>

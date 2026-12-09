@@ -1,6 +1,6 @@
 ---
 title: 生成式 UI 是什么，React 里怎么实现
-description: 生成式 UI 让大模型的回答不只是文字，而是可以操作的界面。本文讲清三种实现方式：Markdown、工具调用加预制组件、模型生成界面描述（A2UI、json-render），并用 AI SDK 7 和 Forge 演示最常用的工具调用方案。
+description: 生成式 UI 让大模型的回答不只是文字，而是可以操作的界面。本文讲清三种实现方式：Markdown、工具调用加预制组件、模型生成界面描述（A2UI、json-render），并用 AI SDK 7 和 AideUI 演示最常用的工具调用方案。
 date: 2026-11-12
 keywords: 生成式 UI, Generative UI, AI SDK, useChat, React AI 组件, A2UI, json-render, 工具调用
 tags: 生成式 UI, AI 对话
@@ -88,9 +88,9 @@ export async function POST(request: Request) {
 })}
 ```
 
-### 用 Forge 少写一些
+### 用 AideUI 少写一些
 
-真实的回复里，文字、思考过程、多次工具调用、来源和文件会混在一起，每种都要写一遍渲染逻辑。Forge 的 `AgentParts` 把这些都处理好了，你只需要说明哪些工具要换成自己的组件：
+真实的回复里，文字、思考过程、多次工具调用、来源和文件会混在一起，每种都要写一遍渲染逻辑。AideUI 的 `AgentParts` 把这些都处理好了，你只需要说明哪些工具要换成自己的组件：
 
 ```tsx
 <AgentParts
@@ -141,6 +141,6 @@ export async function POST(request: Request) {
 
 ## 相关阅读
 
-- [Forge Agent 组件：AgentParts、消息、输入栏](/agent)
+- [AideUI Agent 组件：AgentParts、消息、输入栏](/agent)
 - [2026 年 React 组件库怎么选](/articles/react-ui-library-2026)
 - [智能体工作台模板](/templates/agent)

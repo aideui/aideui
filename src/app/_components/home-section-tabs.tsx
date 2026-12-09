@@ -34,10 +34,10 @@ export function HomePageTabs() {
 }
 
 const tools = [
-  { title: "Skill", body: "组件清单和页面规范。", command: "curl -fsSL https://www.forgeui.org/install-skill.sh | bash", href: "/docs/ui-for-agents" },
-  { title: "MCP", body: "查组件参数和整页源码。", command: "claude mcp add --transport http forge https://www.forgeui.org/api/mcp", href: "/docs/mcp" },
-  { title: "AGENTS.md", body: "放项目根目录，不装插件也能用。", command: "curl -fsSL https://www.forgeui.org/agents-md > AGENTS.md", href: "/docs/agents-md" },
-  { title: "DESIGN.md", body: "一页纸的视觉规则。", command: "curl -fsSL https://www.forgeui.org/DESIGN.md > DESIGN.md", href: "/docs/design-md" },
+  { title: "Skill", body: "组件清单和页面规范。", command: "curl -fsSL https://aideui.com/install-skill.sh | bash", href: "/docs/ui-for-agents" },
+  { title: "MCP", body: "查组件参数和整页源码。", command: "claude mcp add --transport http aideui https://aideui.com/api/mcp", href: "/docs/mcp" },
+  { title: "AGENTS.md", body: "放项目根目录，不装插件也能用。", command: "curl -fsSL https://aideui.com/agents-md > AGENTS.md", href: "/docs/agents-md" },
+  { title: "DESIGN.md", body: "一页纸的视觉规则。", command: "curl -fsSL https://aideui.com/DESIGN.md > DESIGN.md", href: "/docs/design-md" },
 ];
 
 export function HomeToolTabs() {

@@ -10,9 +10,9 @@ export const categoryItems = categories.map(category => ({
 }));
 
 export function installationCommand(name: string) {
-  return `npx shadcn@latest add https://www.forgeui.org/r/${name}.json`;
+  return `npx shadcn@latest add https://aideui.com/r/${name}.json`;
 }
 
 export function formatPropType(type: string) {
-  return type.replace(/import\(["'](?:@forge-ui-official\/core|react)["']\)\./g, "");
+  return type.replace(/import\(["'](?:@aideui\/core|react)["']\)\./g, "");
 }

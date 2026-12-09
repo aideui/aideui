@@ -1,4 +1,4 @@
-/* Blog typography in the style of nextra-theme-blog: @tailwindcss/typography with Forge tokens, so dark mode follows. */
+/* Blog typography in the style of nextra-theme-blog: @tailwindcss/typography with AideUI tokens, so dark mode follows. */
 .article-title { font-family: var(--font-plus-jakarta-sans); font-size: clamp(2rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; color: var(--color-fg-black); }
 
 .article-prose {

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Button, SelectOption, StyledLink, TextField } from "@forge-ui-official/core";
-import { CheckCircleLinear, DownloadLinear, MagniferLinear, RestartCircleLinear } from "@forge-ui-official/core/icons";
+import { Button, SelectOption, StyledLink, TextField } from "@aideui/core";
+import { CheckCircleLinear, DownloadLinear, MagniferLinear, RestartCircleLinear } from "@aideui/core/icons";
 import { FusionExample } from "../../components/_fusion/example";
 import { officialHref } from "../../components/_fusion/registry";
 import { LabPreview } from "./_lab-preview";
@@ -158,7 +158,7 @@ export function FusionGallery() {
   return <main className="min-h-screen bg-fg-grey-50 px-4 py-8 text-fg-black sm:px-8">
     <div className="mx-auto flex max-w-7xl flex-col gap-8">
       <header className="flex flex-col gap-5">
-        <StyledLink href="/components" color="blue">{zh ? "Forge 组件库" : "Forge components"}</StyledLink>
+        <StyledLink href="/components" color="blue">{zh ? "AideUI 组件库" : "AideUI components"}</StyledLink>
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="flex max-w-3xl flex-col gap-3">
             <h1 className="text-3xl font-semibold leading-10 tracking-fg">{zh ? "组件交互总览" : "Component interaction gallery"}</h1>
@@ -204,7 +204,7 @@ export function FusionGallery() {
         </div>
       </section>)}
       {!filtered.length && <div className="flex flex-col items-center gap-4 rounded-2xl border border-fg-grey-200 bg-background p-12 text-center"><MagniferLinear size={28} /><h2 className="text-lg font-semibold">{zh ? "没有匹配的交互" : "No matching interactions"}</h2><Button size="sm" color={color} onClick={() => { setQuery(""); setFamily("all"); setFilter("all"); }}>{zh ? "查看全部" : "View all"}</Button></div>}
-      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-fg-grey-200 pt-5 text-xs leading-5 text-fg-grey-500"><span>{zh ? "Forge · 本地交互评审" : "Forge · Local interaction review"}</span><a href="#" className="text-fg-blue">{zh ? "回到顶部" : "Back to top"}</a></footer>
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-fg-grey-200 pt-5 text-xs leading-5 text-fg-grey-500"><span>{zh ? "AideUI · 本地交互评审" : "AideUI · Local interaction review"}</span><a href="#" className="text-fg-blue">{zh ? "回到顶部" : "Back to top"}</a></footer>
     </div>
   </main>;
 }

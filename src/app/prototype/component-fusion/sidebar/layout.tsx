@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { EmbeddedSidebarPreview } from "../_sidebar-preview";
 
 export const metadata: Metadata = {
-  title: "侧栏交互预览 · Forge",
+  title: "侧栏交互预览 · AideUI",
   robots: { index: false, follow: false },
 };
 

@@ -17,8 +17,8 @@ import {
   InsightCards,
   AgentFlowchart,
   useToast,
-} from "@forge-ui-official/core";
-import { StarBoldDuotone } from "@forge-ui-official/core/icons";
+} from "@aideui/core";
+import { StarBoldDuotone } from "@aideui/core/icons";
 import { useDemoStream } from "@/app/_demos/use-demo-stream";
 import { ANSWERS, type Turn } from "./_data";
 
@@ -98,7 +98,7 @@ export function AgentTurn({
       </div>}
       <div className="flex items-center gap-2 text-sm font-medium text-fg-black">
         <StarBoldDuotone size={22} color="var(--fg-black)" />
-        Forge 助手
+        AideUI 助手
       </div>
       <details className="agent-process" open={running}>
         <summary>

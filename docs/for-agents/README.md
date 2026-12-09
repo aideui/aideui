@@ -1,6 +1,6 @@
-# Forge for Agents
+# AideUI for Agents
 
-**写 Forge UI 业务页时先读这里**，再进 skill / cases。
+**写 AideUI 业务页时先读这里**，再进 skill / cases。
 
 | 文件 | 用途 |
 |------|------|
@@ -14,8 +14,8 @@
 1. 定页面角色（列表 / 表单 / 详情 / 看板）
 2. routes.md 场景速查 → 打开 case 源码
 3. components.md 确认组件是否在 Kit 内
-4. import from @forge-ui-official/core
-5. 没有 → FORGE-GAP
+4. import from @aideui/core
+5. 没有 → AIDEUI-GAP
 ```
 
 ## 与其它文档的关系

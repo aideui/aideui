@@ -42,9 +42,9 @@ test("TextField floating label retains a real label and a selected removable tag
   const dom = new JSDOM(renderToString(<TextField label="Work email" labelPlacement="floating" id="email" value="" onChange={() => {}} />));
   assert.equal(dom.window.document.querySelector('label')?.htmlFor, "email");
   assert.equal(dom.window.document.querySelector('input')?.getAttribute("placeholder"), " ");
-  const tags = new JSDOM(renderToString(<TextField tags={[{ value: "forge", label: "Forge" }]} activeTag="forge" locale="en" onRemoveTag={() => {}} />));
+  const tags = new JSDOM(renderToString(<TextField tags={[{ value: "forge", label: "AideUI" }]} activeTag="forge" locale="en" onRemoveTag={() => {}} />));
   assert.ok(tags.window.document.querySelector('[data-tag-selected="true"]'));
-  assert.ok(tags.window.document.querySelector('[aria-label="Remove Forge"] .solar-close-circle-linear'));
+  assert.ok(tags.window.document.querySelector('[aria-label="Remove AideUI"] .solar-close-circle-linear'));
   dom.window.close(); tags.window.close();
 });
 

@@ -28,7 +28,7 @@ export type AgentHandlerOptions = {
   /** Model steps per request, tool calls included. */
   maxSteps?: number;
   /**
-   * Let the model answer with Forge components (cards, tables, charts, forms…) written into its text.
+   * Let the model answer with AideUI components (cards, tables, charts, forms…) written into its text.
    * true enables the whole catalog, a list only those components (fewer prompt tokens), false plain text.
    */
   ui?: boolean | readonly UiToolName[];
@@ -76,7 +76,7 @@ const OPERATE_RULES = `页面操作规则（浏览器提供了 read_page 等工�
 // What the panel shows when the model call fails: the provider's status and message (never the
 // request, which carries the key), so a wrong key or model name is visible without server logs.
 function describeError(error: unknown) {
-  console.error("[forge-agent]", error);
+  console.error("[aideui-agent]", error);
   if (APICallError.isInstance(error)) {
     const status = error.statusCode ? `模型接口返回 ${error.statusCode}` : "模型接口调用失败";
     const detail = (error.responseBody ?? error.message).replace(/\s+/g, " ").slice(0, 200);
@@ -92,7 +92,7 @@ function contextBlock(context: AgentContext | undefined) {
 }
 
 /**
- * A Web `Request → Response` handler for the Forge Agent endpoint (Next.js route handlers, Hono, Workers…).
+ * A Web `Request → Response` handler for the AideUI Agent endpoint (Next.js route handlers, Hono, Workers…).
  * Browser tools arrive as a manifest and are forwarded back to the browser to run; server tools run here.
  */
 export function createAgentHandler({ model, instructions, tools = {}, maxSteps = 8, ui = true, pageInstructions, topics = [], answers = [] }: AgentHandlerOptions) {

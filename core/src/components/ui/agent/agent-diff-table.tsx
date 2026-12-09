@@ -2,7 +2,7 @@
 
 /**
  * Interaction pattern adapted from Beautiful UI (MIT, Shane Levine).
- * Forge rewrite: fg-* tokens. Not a replacement for DataTable.
+ * AideUI rewrite: fg-* tokens. Not a replacement for DataTable.
  */
 
 import { useState } from "react";

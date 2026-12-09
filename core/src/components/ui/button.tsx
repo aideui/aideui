@@ -10,7 +10,7 @@ import { ActionStatus, useActionEffect, type ActionResult } from "../../internal
 import { GlassLens } from "../../internal/glass-lens";
 
 // ============================================================
-// Button — Forge UI Kit text button
+// Button — AideUI Kit text button
 // variant: primary (solid), secondary (light bg), tertiary (outline)
 // color: purple, dark, blue, red, green, yellow, grey, black
 // size: lg, md, sm

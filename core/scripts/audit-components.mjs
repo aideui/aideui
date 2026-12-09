@@ -202,7 +202,7 @@ function auditFile(file, { showcaseScope }) {
     const auditHit = {
       ...hit,
       match: `${hit.aliasPath} = ${JSON.stringify(hit.value)}`,
-      text: "Orange compatibility alias resolves to a Forge red token.",
+      text: "Orange compatibility alias resolves to a AideUI red token.",
     };
     if (showcaseScope) {
       pushWarning({
@@ -271,11 +271,11 @@ function printItems(label, items) {
   }
 }
 
-printItems("Forge component audit errors", errors);
-printItems("Forge component audit warnings", warnings);
-printItems("Forge showcase audit warnings (opt-in review scope)", showcaseWarnings);
+printItems("AideUI component audit errors", errors);
+printItems("AideUI component audit warnings", warnings);
+printItems("AideUI showcase audit warnings (opt-in review scope)", showcaseWarnings);
 
-let summary = `\nForge component audit: ${errors.length} error(s), ${warnings.length} warning(s) across ${coreFiles.length} files. Approved semantic aliases: ${approvedSemanticAliasCount}.`;
+let summary = `\nAideUI component audit: ${errors.length} error(s), ${warnings.length} warning(s) across ${coreFiles.length} files. Approved semantic aliases: ${approvedSemanticAliasCount}.`;
 if (includeShowcase) {
   summary += ` Showcase scope: ${showcaseWarnings.length} review warning(s) across ${showcaseFileCount} files.`;
 }

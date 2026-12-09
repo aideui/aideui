@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Button, IconButton, ListItem, ProgressBar, Stepper, SurfaceCard, ToastProvider, Tooltip, TooltipGroup, useToast } from "@forge-ui-official/core";
-import { ArrowRightLinear, BellLinear, CheckCircleLinear, CloseCircleLinear, CompassLinear, CopyLinear, DeliveryLinear, FolderLinear, LetterLinear, LinkLinear, RefreshLinear, SettingsBold } from "@forge-ui-official/core/icons";
+import { Button, IconButton, ListItem, ProgressBar, Stepper, SurfaceCard, ToastProvider, Tooltip, TooltipGroup, useToast } from "@aideui/core";
+import { ArrowRightLinear, BellLinear, CheckCircleLinear, CloseCircleLinear, CompassLinear, CopyLinear, DeliveryLinear, FolderLinear, LetterLinear, LinkLinear, RefreshLinear, SettingsBold } from "@aideui/core/icons";
 import type { FusionExampleProps } from "./types";
 import { ActionHint, ActionStage, useActionTimers } from "./actions-shared";
 
@@ -43,7 +43,7 @@ function SwipeDemo(settings: FusionExampleProps) {
       focusAfterUpdate.current = remaining.find(i => i > index) ?? remaining.at(-1) ?? "empty";
     }
     setDeleted(value => value.includes(index) ? value : [...value, index]); api.toast({ title: en ? "Message deleted" : "邮件已删除", description: subjects[index], duration: 6000, action: { label: en ? "Undo" : "撤销", onClick: () => { focusAfterUpdate.current = index; setDeleted(value => value.filter(item => item !== index)); } } }); };
-  return <ActionStage settings={settings}><SurfaceCard title={en ? "Inbox" : "收件箱"} padding="none" className="w-full"><div ref={list} tabIndex={-1} aria-label={en ? "Inbox messages" : "收件箱邮件"} className="fusion-swipe-list">{subjects.map((title, index) => !deleted.includes(index) && <div key={index} data-mail-id={index}><ListItem title={title} subtitle={en ? "Forge team · Today" : "Forge 团队 · 今天"} lead={{ kind: "icon", icon: <LetterLinear size={20} />, color: settings.color }} onSwipeAction={() => remove(index)} swipeActionLabel={en ? "Delete message" : "删除邮件"} motion={settings.motion} /></div>)}{deleted.length === subjects.length && <p className="p-5 text-sm text-fg-grey-700">{en ? "Inbox is empty" : "收件箱已清空"}</p>}</div></SurfaceCard><ActionHint>{en ? "Swipe left, or Tab to the delete action" : "向左滑动，或按 Tab 聚焦删除操作"}</ActionHint></ActionStage>;
+  return <ActionStage settings={settings}><SurfaceCard title={en ? "Inbox" : "收件箱"} padding="none" className="w-full"><div ref={list} tabIndex={-1} aria-label={en ? "Inbox messages" : "收件箱邮件"} className="fusion-swipe-list">{subjects.map((title, index) => !deleted.includes(index) && <div key={index} data-mail-id={index}><ListItem title={title} subtitle={en ? "AideUI team · Today" : "AideUI 团队 · 今天"} lead={{ kind: "icon", icon: <LetterLinear size={20} />, color: settings.color }} onSwipeAction={() => remove(index)} swipeActionLabel={en ? "Delete message" : "删除邮件"} motion={settings.motion} /></div>)}{deleted.length === subjects.length && <p className="p-5 text-sm text-fg-grey-700">{en ? "Inbox is empty" : "收件箱已清空"}</p>}</div></SurfaceCard><ActionHint>{en ? "Swipe left, or Tab to the delete action" : "向左滑动，或按 Tab 聚焦删除操作"}</ActionHint></ActionStage>;
 }
 export function SwipeExample(settings: FusionExampleProps) { return <ToastProvider motion={settings.motion} locale={settings.locale}><SwipeDemo {...settings} /></ToastProvider>; }
 

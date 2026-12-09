@@ -13,7 +13,7 @@ import { accentColors, type AccentColor } from "./accent-utils";
 // Chat-specific color tokens (play button, waveform, file subtitle)
 const chatColors: Record<AccentColor, {
   playBtnBg: string;
-  playIcon: string;            // explicit Forge icon color
+  playIcon: string;            // explicit AideUI icon color
   waveMain: string;            // received primary bars (12)
   waveLightReceived: string;   // received secondary bars (9)
   waveLightSent: string;       // sent secondary bars (9)

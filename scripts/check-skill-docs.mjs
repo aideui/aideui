@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const skill = path.join(root, "skills/forge-skill");
+const skill = path.join(root, "skills/aideui-skill");
 const errors = [];
 function files(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(path.join(directory, entry.name)) : [path.join(directory, entry.name)]);
@@ -24,7 +24,7 @@ for (const name of ["Button", "DataTable", "AppLayout", "StatusBadge", "Grid", "
   if (!inventory.components.some(item => item.name === name)) errors.push("Missing public export: " + name);
 }
 const entry = fs.readFileSync(path.join(skill, "SKILL.md"), "utf8");
-for (const required of ["name: forge-skill", "Screen → Blocks → Components", "FORGE-GAP", "audit-checklist.md"]) if (!entry.includes(required)) errors.push("Missing skill contract: " + required);
+for (const required of ["name: aideui-skill", "Screen → Blocks → Components", "AIDEUI-GAP", "audit-checklist.md"]) if (!entry.includes(required)) errors.push("Missing skill contract: " + required);
 const screens = fs.readFileSync(path.join(skill, "references/screens.md"), "utf8");
 const sources = [...screens.matchAll(/src\/app\/templates\/\(dashboards\)\/dashboards\/[\w-]+\/page\.tsx/g)].map(match => match[0]);
 if (sources.length !== 10 || new Set(sources).size !== 10) errors.push("Expected 10 distinct dashboard sources");

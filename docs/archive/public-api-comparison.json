@@ -15097,7 +15097,7 @@
             "type": "IconComponent | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Forge icon component reference (e.g. `WalletLinear`). Accent drives its color + bg.",
+            "comment": "AideUI icon component reference (e.g. `WalletLinear`). Accent drives its color + bg.",
             "file": "core/src/components/ui/charts/chart-list-item.tsx"
           },
           {
@@ -16110,7 +16110,7 @@
             "name": "logoText",
             "type": "string | undefined",
             "optional": true,
-            "defaultValue": "\"Forge\"",
+            "defaultValue": "\"AideUI\"",
             "comment": "",
             "file": "core/src/components/ui/sidebar-menu.tsx"
           },
@@ -16191,7 +16191,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/ui/sidebar-menu.tsx"
           },
           {
@@ -16199,7 +16199,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Minimized sidebar rail width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Minimized sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/ui/sidebar-menu.tsx"
           },
           {
@@ -28840,7 +28840,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": "\"bg-fg-blue-50 text-fg-blue\"",
-            "comment": "Customize the +N overflow chip background & text color. Default: Forge blue.",
+            "comment": "Customize the +N overflow chip background & text color. Default: AideUI blue.",
             "file": "core/src/components/ui/image-grid.tsx"
           },
           {
@@ -30428,7 +30428,7 @@
             "name": "logoText",
             "type": "string | undefined",
             "optional": true,
-            "defaultValue": "\"Forge\"",
+            "defaultValue": "\"AideUI\"",
             "comment": "",
             "file": "core/src/components/layouts/app-layout.tsx"
           },
@@ -30733,7 +30733,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": "\"16rem\"",
-            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/layouts/app-layout.tsx"
           },
           {
@@ -30741,7 +30741,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": "\"5rem\"",
-            "comment": "Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/layouts/app-layout.tsx"
           },
           {
@@ -30793,7 +30793,7 @@
             "name": "label",
             "type": "string | undefined",
             "optional": true,
-            "defaultValue": "\"Forge Agent\"",
+            "defaultValue": "\"AideUI Agent\"",
             "comment": "Entry button text and panel title.",
             "file": "core/src/components/ui/ask-ai.tsx"
           },
@@ -35882,7 +35882,7 @@
             "type": "AccentColor | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Optional Forge theme; omitted preserves the original panel colors.",
+            "comment": "Optional AideUI theme; omitted preserves the original panel colors.",
             "file": "core/src/components/ui/add-member.tsx"
           },
           {
@@ -53357,7 +53357,7 @@
         ]
       },
       "AddMemberProps": {
-        "type": "{\n  members: AddMemberItem[];\n  /** Optional Forge theme; omitted preserves the original panel colors. */\n  accent?: AccentColor;\n  selectedIds?: string[];\n  defaultSelectedIds?: string[];\n  onSelectionChange?: (ids: string[]) => void;\n  /** Resolving confirms success. Reject to retain the selection for retry. */\n  onAdd?: (ids: string[]) => void | Promise<void>;\n  clearOnAdd?: boolean;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  rows?: number;\n  search?: boolean;\n  disabled?: boolean;\n  labels?: Partial<AddMemberLabels>;\n  motion?: MotionPreference;\n  className?: string;\n}",
+        "type": "{\n  members: AddMemberItem[];\n  /** Optional AideUI theme; omitted preserves the original panel colors. */\n  accent?: AccentColor;\n  selectedIds?: string[];\n  defaultSelectedIds?: string[];\n  onSelectionChange?: (ids: string[]) => void;\n  /** Resolving confirms success. Reject to retain the selection for retry. */\n  onAdd?: (ids: string[]) => void | Promise<void>;\n  clearOnAdd?: boolean;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  rows?: number;\n  search?: boolean;\n  disabled?: boolean;\n  labels?: Partial<AddMemberLabels>;\n  motion?: MotionPreference;\n  className?: string;\n}",
         "fields": [
           {
             "name": "members",
@@ -70450,7 +70450,7 @@
             "type": "IconComponent | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Forge icon component reference (e.g. `WalletLinear`). Accent drives its color + bg.",
+            "comment": "AideUI icon component reference (e.g. `WalletLinear`). Accent drives its color + bg.",
             "file": "core/src/components/ui/charts/chart-list-item.tsx"
           },
           {
@@ -71463,7 +71463,7 @@
             "name": "logoText",
             "type": "string | undefined",
             "optional": true,
-            "defaultValue": "\"Forge\"",
+            "defaultValue": "\"AideUI\"",
             "comment": "",
             "file": "core/src/components/ui/sidebar-menu.tsx"
           },
@@ -71544,7 +71544,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/ui/sidebar-menu.tsx"
           },
           {
@@ -71552,7 +71552,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Minimized sidebar rail width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Minimized sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/ui/sidebar-menu.tsx"
           },
           {
@@ -84193,7 +84193,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": "\"bg-fg-blue-50 text-fg-blue\"",
-            "comment": "Customize the +N overflow chip background & text color. Default: Forge blue.",
+            "comment": "Customize the +N overflow chip background & text color. Default: AideUI blue.",
             "file": "core/src/components/ui/image-grid.tsx"
           },
           {
@@ -85781,7 +85781,7 @@
             "name": "logoText",
             "type": "string | undefined",
             "optional": true,
-            "defaultValue": "\"Forge\"",
+            "defaultValue": "\"AideUI\"",
             "comment": "",
             "file": "core/src/components/layouts/app-layout.tsx"
           },
@@ -86086,7 +86086,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": "\"16rem\"",
-            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Expanded sidebar width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/layouts/app-layout.tsx"
           },
           {
@@ -86094,7 +86094,7 @@
             "type": "string | undefined",
             "optional": true,
             "defaultValue": "\"5rem\"",
-            "comment": "Collapsed sidebar rail width. Accepts any CSS length; default keeps the Forge starter density.",
+            "comment": "Collapsed sidebar rail width. Accepts any CSS length; default keeps the AideUI starter density.",
             "file": "core/src/components/layouts/app-layout.tsx"
           },
           {
@@ -86146,7 +86146,7 @@
             "name": "label",
             "type": "string | undefined",
             "optional": true,
-            "defaultValue": "\"Forge Agent\"",
+            "defaultValue": "\"AideUI Agent\"",
             "comment": "Entry button text and panel title.",
             "file": "core/src/components/ui/ask-ai.tsx"
           },
@@ -91235,7 +91235,7 @@
             "type": "AccentColor | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "Optional Forge theme; omitted preserves the original panel colors.",
+            "comment": "Optional AideUI theme; omitted preserves the original panel colors.",
             "file": "core/src/components/ui/add-member.tsx"
           },
           {
@@ -108710,7 +108710,7 @@
         ]
       },
       "AddMemberProps": {
-        "type": "{\n  members: AddMemberItem[];\n  /** Optional Forge theme; omitted preserves the original panel colors. */\n  accent?: AccentColor;\n  selectedIds?: string[];\n  defaultSelectedIds?: string[];\n  onSelectionChange?: (ids: string[]) => void;\n  /** Resolving confirms success. Reject to retain the selection for retry. */\n  onAdd?: (ids: string[]) => void | Promise<void>;\n  clearOnAdd?: boolean;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  rows?: number;\n  search?: boolean;\n  disabled?: boolean;\n  labels?: Partial<AddMemberLabels>;\n  motion?: MotionPreference;\n  className?: string;\n}",
+        "type": "{\n  members: AddMemberItem[];\n  /** Optional AideUI theme; omitted preserves the original panel colors. */\n  accent?: AccentColor;\n  selectedIds?: string[];\n  defaultSelectedIds?: string[];\n  onSelectionChange?: (ids: string[]) => void;\n  /** Resolving confirms success. Reject to retain the selection for retry. */\n  onAdd?: (ids: string[]) => void | Promise<void>;\n  clearOnAdd?: boolean;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  rows?: number;\n  search?: boolean;\n  disabled?: boolean;\n  labels?: Partial<AddMemberLabels>;\n  motion?: MotionPreference;\n  className?: string;\n}",
         "fields": [
           {
             "name": "members",

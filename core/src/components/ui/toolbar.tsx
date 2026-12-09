@@ -465,7 +465,7 @@ export interface PageTitleToolbarMenuAction {
 }
 
 interface PageTitleToolbarPresetBase {
-  /** Optional Forge Agent entry, with the same configuration as PageHeader. */
+  /** Optional AideUI Agent entry, with the same configuration as PageHeader. */
   askAi?: AskAiProps;
   title: string;
   breadcrumbItems: BreadcrumbItem[];
@@ -515,7 +515,7 @@ export type PageTitleToolbarPresetProps =
   | PageTitleToolbarActionProps;
 
 interface PageTitleToolbarLegacyProps {
-  /** Optional Forge Agent entry, with the same configuration as PageHeader. */
+  /** Optional AideUI Agent entry, with the same configuration as PageHeader. */
   askAi?: AskAiProps;
   /** @deprecated Use a fixed `variant` with `breadcrumbItems` and typed actions. */
   variant?: never;

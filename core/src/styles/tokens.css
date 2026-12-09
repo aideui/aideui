@@ -1,5 +1,5 @@
 /* ---
-   Forge Design Token System
+   AideUI Design Token System
    Layer 1: Primitive tokens (raw Figma values)
    Layer 2: Semantic tokens (role-based aliases)
    --- */
@@ -14,7 +14,7 @@
   /*
    * Typography conformance contract.
    * Consumers must read these values from the installed Core stylesheet instead
-   * of duplicating Forge metrics in their own validators.
+   * of duplicating AideUI metrics in their own validators.
    */
   --forge-typography-contract-version: 2;
   --forge-font-sans-family: "Inter Variable";
@@ -182,7 +182,7 @@
   --surface-foreground: var(--fg-black);
   --overlay: rgba(0, 10, 25, 0.40);
 
-  /* Primary (accent) — Forge blue. Purple stays available via data-accent="purple". */
+  /* Primary (accent) — AideUI blue. Purple stays available via data-accent="purple". */
   --accent: var(--fg-blue);
   --accent-foreground: var(--fg-white);
   --accent-soft: var(--fg-blue-100);
@@ -801,7 +801,7 @@ body {
   }
 }
 
-/* Forge layout grid. Every instance defines its own variables so nested grids
+/* AideUI layout grid. Every instance defines its own variables so nested grids
    do not inherit a parent's responsive configuration. Values are pixel gaps. */
 @layer components {
   .forge-grid { display: grid; min-width: 0; }
@@ -961,7 +961,7 @@ body {
   .forge-drawer[data-swiping] { transition: none; }
 }
 
-/* StreamingAnswer owns its Markdown styles; consumers only scan Forge dist. */
+/* StreamingAnswer owns its Markdown styles; consumers only scan AideUI dist. */
 @keyframes sd-forge-answer-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sd-forge-answer-blur { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
 .forge-answer-segment { animation: var(--forge-answer-animation) var(--forge-answer-duration) linear both; }
@@ -1300,7 +1300,7 @@ body {
 .forge-member__nav button[aria-disabled="true"]{ opacity: 0.4; cursor: default;}
 .forge-member__nav svg{ width: 19px; height: 19px;}
 
-/* Forge integration: inherited themes, responsive geometry and native controls. */
+/* AideUI integration: inherited themes, responsive geometry and native controls. */
 .forge-otp { width:100%; container-type:inline-size; --forge-otp-egg-w:min(54px,calc((100cqw - 14px - (var(--forge-otp-count) + 1) * 7px) / var(--forge-otp-count))); --forge-otp-egg-h:calc(var(--forge-otp-egg-w) * 68 / 54); }
 .forge-otp__digit { position:absolute; }
 .forge-otp[data-disabled] { opacity:.5; }
@@ -1410,7 +1410,7 @@ body {
 
 /* Component fusion enhancements */
 
-/* Existing Forge primitives: optional effects, no decorative scene backgrounds. */
+/* Existing AideUI primitives: optional effects, no decorative scene backgrounds. */
 .forge-button[data-effect],.forge-styled-link[data-effect]{position:relative;isolation:isolate;transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .25s,background-color .25s}
 .forge-button[data-effect="magnetic"],.forge-styled-link[data-effect="magnetic"]{translate:var(--forge-magnet-x,0px) var(--forge-magnet-y,0px)}
 .forge-button[data-effect="magnetic"] .forge-action-icon{transition:transform .35s}
@@ -1543,16 +1543,16 @@ body {
 /* Decorative reaction feedback stays separate from the Solar glyph. */
 .forge-button:is([data-effect="burst"],[data-effect="bookmark"]){position:relative;isolation:isolate}
 .forge-action-particles{position:absolute;inset:0;pointer-events:none}
-.forge-action-particles i{position:absolute;inset:50% auto auto 50%;width:3px;height:3px;border-radius:50%;background:currentColor;animation:forge-skillion-particle .6s both}
+.forge-action-particles i{position:absolute;inset:50% auto auto 50%;width:3px;height:3px;border-radius:50%;background:currentColor;animation:aideui-skillion-particle .6s both}
 .forge-button[data-effect="bookmark"] .forge-action-icon{position:relative;isolation:isolate}
 .forge-button[data-effect="bookmark"][data-active] .forge-action-icon:before{content:"";position:absolute;inset:-5px -2px;background:currentColor;opacity:.18;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);animation:forge-bookmark-drop .4s;z-index:-1}
-@keyframes forge-skillion-particle{from{transform:translateY(-2px) scale(0);opacity:1}70%{opacity:.7}to{transform:translateY(-22px) scale(.4);opacity:0}}
+@keyframes aideui-skillion-particle{from{transform:translateY(-2px) scale(0);opacity:1}70%{opacity:.7}to{transform:translateY(-22px) scale(.4);opacity:0}}
 [data-motion="none"] .forge-action-particles{display:none}
 @media(prefers-reduced-motion:reduce){.forge-action-particles{display:none}}
 
 .forge-member__feedback{position:relative}
 .forge-member__celebrate{position:absolute;left:50%;top:50%;pointer-events:none}
-.forge-member__celebrate i{position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;animation:forge-skillion-particle .7s both}
+.forge-member__celebrate i{position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;animation:aideui-skillion-particle .7s both}
 
 /* A descendant pseudo-element is not covered by the descendant * selector. */
 :is(.forge-button,.forge-styled-link,.forge-surface-card)[data-motion="none"] *::before,

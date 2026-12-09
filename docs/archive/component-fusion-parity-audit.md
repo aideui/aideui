@@ -6,7 +6,7 @@
 
 当前不能标记为“全部与原版一致”。以下为源码对照审计：核对原版 HTML/CSS/JS 与迁移示例、引用的 core 能力。渲染测试只证明可渲染，不证明动画一致。未完成所有条目的并排录屏和逐帧比对，因此“需动态核验”不是通过结论。
 
-Forge 的主题色、字体字号、Solar 图标、中文默认及语言切换属于已要求的设计适配，不要求复制原版品牌外观；缺失状态、触发方式变化、动画时间线丢失则属于迁移差异。侧栏 040 按用户已验收结果保留。
+AideUI 的主题色、字体字号、Solar 图标、中文默认及语言切换属于已要求的设计适配，不要求复制原版品牌外观；缺失状态、触发方式变化、动画时间线丢失则属于迁移差异。侧栏 040 按用户已验收结果保留。
 
 源码审计分类：明确差异 49 项；需动态核验 43 项；用户已验收 1 项；新增组合 6 项。
 
@@ -14,8 +14,8 @@ Forge 的主题色、字体字号、Solar 图标、中文默认及语言切换�
 
 1. 先补丢失的状态链与触发行为：010、023、025、033、062、063、074、075、081。
 2. 再补核心效果：002 分层磁吸、004 下载收圆、007 图标形变、012 丝带、027 顶栏展开、057 轮播、059 参与者反馈。
-3. 对其他明确差异逐项决定保留 Forge 结构还是补齐原版反馈；不能把原版名称下的简化版本当成完整迁移。
-4. 对“需动态核验”项，录制原版与 Forge 的静止、触发、中间态、完成、反向/中断、快速重复操作；另查减少动态效果与键盘操作。
+3. 对其他明确差异逐项决定保留 AideUI 结构还是补齐原版反馈；不能把原版名称下的简化版本当成完整迁移。
+4. 对“需动态核验”项，录制原版与 AideUI 的静止、触发、中间态、完成、反向/中断、快速重复操作；另查减少动态效果与键盘操作。
 
 ## 逐项清单
 
@@ -23,7 +23,7 @@ Forge 的主题色、字体字号、Solar 图标、中文默认及语言切换�
 | --- | --- | --- | --- |
 | 001 液态玻璃按钮 | 明确差异 | 玻璃分层与收缩已补强；仍缺原版外层浮动和磁吸跟随，完成后的自动复位不同。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/001.html`；本仓未包含，未核实）；[actions.tsx](../../src/app/components/_fusion/actions.tsx)、[actions-buttons.tsx](../../src/app/components/_fusion/actions-buttons.tsx) |
 | 002 磁吸箭头按钮 | 明确差异 | 磁吸位移与箭头移动存在；缺文字、背景圆形的独立分层跟随。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/002.html`；本仓未包含，未核实）；[actions.tsx](../../src/app/components/_fusion/actions.tsx) |
-| 003 长按删除 | 需动态核验 | 长按确认与删除退场保留；退场方式采用 Forge 方案，不是原版纸张揉皱效果。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/003.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
+| 003 长按删除 | 需动态核验 | 长按确认与删除退场保留；退场方式采用 AideUI 方案，不是原版纸张揉皱效果。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/003.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
 | 004 下载进度按钮 | 明确差异 | 进度更新存在；缺箭头落下、按钮收圆、完成勾再展开的完整时间线。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/004.html`；本仓未包含，未核实）；[actions.tsx](../../src/app/components/_fusion/actions.tsx)、[actions-buttons.tsx](../../src/app/components/_fusion/actions-buttons.tsx) |
 | 005 纸飞机发送 | 需动态核验 | 纸飞机发送动画存在；原版弧线路径、中心完成反馈和新飞机复位需要补齐对照。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/005.html`；本仓未包含，未核实）；[actions.tsx](../../src/app/components/_fusion/actions.tsx)、[actions-buttons.tsx](../../src/app/components/_fusion/actions-buttons.tsx) |
 | 006 墨水涟漪按钮 | 明确差异 | 涟漪存在；铃铛摇动与计数逐位滚动未还原。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/006.html`；本仓未包含，未核实）；[actions.tsx](../../src/app/components/_fusion/actions.tsx)、[actions-buttons.tsx](../../src/app/components/_fusion/actions-buttons.tsx) |
@@ -47,18 +47,18 @@ Forge 的主题色、字体字号、Solar 图标、中文默认及语言切换�
 | 027 顶栏搜索展开 | 明确差异 | 展开为独立搜索面板；原版顶栏横向伸展的结构未还原。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/027.html`；本仓未包含，未核实）；[forms-navigation-menus.tsx](../../src/app/components/_fusion/forms-navigation-menus.tsx)、[forms-navigation.tsx](../../src/app/components/_fusion/forms-navigation.tsx) |
 | 028 自动伸展评论框 | 明确差异 | 自动增高和字数限制保留；环形字数计数改成纯文字，无超限红色状态。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/028.html`；本仓未包含，未核实）；[forms-navigation-forms.tsx](../../src/app/components/_fusion/forms-navigation-forms.tsx) |
 | 029 标签输入 | 明确差异 | 回车添加、退格删除保留；缺候选建议飞入。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/029.html`；本仓未包含，未核实）；[forms-navigation-forms.tsx](../../src/app/components/_fusion/forms-navigation-forms.tsx) |
-| 030 日期区间日历 | 需动态核验 | 区间日期选择使用 Forge Datepicker；悬停范围及跨月切换需浏览器单独对照。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/030.html`；本仓未包含，未核实）；[forms-navigation-forms.tsx](../../src/app/components/_fusion/forms-navigation-forms.tsx) |
+| 030 日期区间日历 | 需动态核验 | 区间日期选择使用 AideUI Datepicker；悬停范围及跨月切换需浏览器单独对照。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/030.html`；本仓未包含，未核实）；[forms-navigation-forms.tsx](../../src/app/components/_fusion/forms-navigation-forms.tsx) |
 | 031 自定义选择器 | 需动态核验 | 选择与键盘操作保留；移动高亮的轨迹及快速切换需录屏核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/031.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
 | 032 拖拽上传 | 需动态核验 | 拖拽、本地读取和文件状态保留；本地读取不能覆盖原版慢上传、失败重试的全部演示节奏。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/032.html`；本仓未包含，未核实）；[forms-navigation-forms.tsx](../../src/app/components/_fusion/forms-navigation-forms.tsx) |
 | 033 标题内联编辑 | 明确差异 | 只点击编辑图标进入编辑；原版标题整体可编辑及保存闪动未保留。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/033.html`；本仓未包含，未核实）；[forms-navigation-forms.tsx](../../src/app/components/_fusion/forms-navigation-forms.tsx) |
 | 036 密码强度 | 需动态核验 | 密码显示和强度反馈存在；四段强度及规则逐项过渡被简化。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/036.html`；本仓未包含，未核实）；[forms-navigation-forms.tsx](../../src/app/components/_fusion/forms-navigation-forms.tsx) |
 | 037 账号切换 | 明确差异 | 使用向下展开的账号菜单；原版底部账号入口向上展开与悬停错峰不同。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/037.html`；本仓未包含，未核实）；[forms-navigation-menus.tsx](../../src/app/components/_fusion/forms-navigation-menus.tsx)、[forms-navigation.tsx](../../src/app/components/_fusion/forms-navigation.tsx) |
 | 039 滑动选中标签 | 需动态核验 | 移动选中层存在；伸缩速度与快速反向切换仍需逐帧核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/039.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
-| 040 AppLayout 侧栏动效 | 用户已验收 | 侧栏已由用户验收；保持当前 Forge 选中样式、图标和伸缩方案。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/040.html`；本仓未包含，未核实）；[example.tsx](../../src/app/components/_fusion/example.tsx) |
+| 040 AppLayout 侧栏动效 | 用户已验收 | 侧栏已由用户验收；保持当前 AideUI 选中样式、图标和伸缩方案。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/040.html`；本仓未包含，未核实）；[example.tsx](../../src/app/components/_fusion/example.tsx) |
 | 041 底部导航凹槽 | 需动态核验 | 凹槽导航存在；凹槽跟随与图标升降的同步性需录屏核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/041.html`；本仓未包含，未核实）；[forms-navigation-menus.tsx](../../src/app/components/_fusion/forms-navigation-menus.tsx)、[forms-navigation.tsx](../../src/app/components/_fusion/forms-navigation.tsx) |
 | 042 分步向导 | 需动态核验 | 步骤校验与前后切换保留；进度与内容切换方向需浏览器连续操作核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/042.html`；本仓未包含，未核实）；[forms-navigation-menus.tsx](../../src/app/components/_fusion/forms-navigation-menus.tsx)、[forms-navigation.tsx](../../src/app/components/_fusion/forms-navigation.tsx) |
 | 043 分页伸缩 | 明确差异 | 分页移动指示层存在；结果改为列表示例，原版大号数字画面不再使用。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/043.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
-| 044 问答折叠 | 需动态核验 | 手风琴高度和内容过渡存在；图标使用 Forge 规范，展开节奏待逐帧核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/044.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
+| 044 问答折叠 | 需动态核验 | 手风琴高度和内容过渡存在；图标使用 AideUI 规范，展开节奏待逐帧核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/044.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
 | 045 菜单由按钮展开 | 需动态核验 | 圆形揭露面板存在；入口图标未随展开变成关闭形态。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/045.html`；本仓未包含，未核实）；[forms-navigation-menus.tsx](../../src/app/components/_fusion/forms-navigation-menus.tsx)、[forms-navigation.tsx](../../src/app/components/_fusion/forms-navigation.tsx) |
 | 046 命令面板 | 需动态核验 | 筛选及键盘选项保留；应对照面板开启、收起和高亮迁移，不能凭 SSR 判定一致。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/046.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
 | 047 时间区间切换 | 明确差异 | 时间范围和图表数据切换保留；汇总数字整体更新，缺逐位计数。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/047.html`；本仓未包含，未核实）；[forms-navigation-menus.tsx](../../src/app/components/_fusion/forms-navigation-menus.tsx)、[forms-navigation.tsx](../../src/app/components/_fusion/forms-navigation.tsx) |
@@ -98,7 +98,7 @@ Forge 的主题色、字体字号、Solar 图标、中文默认及语言切换�
 | 097 重排环图 | 明确差异 | 排除分类后的比例重排保留；中心金额直接更新而非数字滚动。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/097.html`；本仓未包含，未核实）；[agent-charts-plots.tsx](../../src/app/components/_fusion/agent-charts-plots.tsx) |
 | 098 实时数字滚动 | 明确差异 | 逐位 AnimatedNumber 已接入；示例拆为独立数字卡，原版指标切换和自动实时更新不同。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/098.html`；本仓未包含，未核实）；[_migration-previews.tsx](../../src/app/components/_migration-previews.tsx) |
 | 099 活动环 | 明确差异 | 三环、超目标与日期选择保留；数值直接更新，完成闪光需进一步核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/099.html`；本仓未包含，未核实）；[agent-charts-plots.tsx](../../src/app/components/_fusion/agent-charts-plots.tsx) |
-| 108 时区交集 | 需动态核验 | 日期、时区及工作时间交集保留；城市和本地化按 Forge 调整，滑块移动节奏待核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/108.html`；本仓未包含，未核实）；[compositions.tsx](../../src/app/components/_fusion/compositions.tsx) |
+| 108 时区交集 | 需动态核验 | 日期、时区及工作时间交集保留；城市和本地化按 AideUI 调整，滑块移动节奏待核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/108.html`；本仓未包含，未核实）；[compositions.tsx](../../src/app/components/_fusion/compositions.tsx) |
 | 110 日程冲突修复 | 需动态核验 | 冲突定位、移动和撤销保留；移动卡片的路径和重排节奏需录屏核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/110.html`；本仓未包含，未核实）；[compositions.tsx](../../src/app/components/_fusion/compositions.tsx) |
 | 126 Markdown 编辑与预览 | 明确差异 | 编辑和 Markdown 预览保留；原版翻页结构改为面板切换。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/126.html`；本仓未包含，未核实）；[compositions.tsx](../../src/app/components/_fusion/compositions.tsx) |
 | 127 变更片段审核 | 需动态核验 | 逐块接受、拒绝及结果保留；差异块消失与周边收缩节奏需核验。 | 原版（历史外部证据：`../../forge-interaction-lab/public/components/127.html`；本仓未包含，未核实）；[compositions.tsx](../../src/app/components/_fusion/compositions.tsx) |

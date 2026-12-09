@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0
+
+- 改名：Forge UI 更名为 AideUI。npm 包从 `@forge-ui-official/core` 改为 `@aideui/core`，`@forge-ui-official/agent` 改为 `@aideui/agent`（0.8.0）；官网改为 https://aideui.com，仓库改为 https://github.com/aideui/aideui。升级时把依赖和 import 里的包名换掉即可，组件 API 不变。
+- 名字里带 Forge 的导出换成 Aide 前缀：`ForgeIconProps` → `AideIconProps`，agent 的 `ForgeAgent` → `AideAgent`、`ForgeAgentProps` → `AideAgentProps`。旧名继续导出并标为 `@deprecated`，下一个大版本移除。
+- 颜色 token 前缀 `fg`（`--fg-*`、`bg-fg-*` 等）不变。
+- `Splitter` 新增 `collapsible`、`collapsed`、`defaultCollapsed`、`onCollapsedChange`：拖动分隔条时到最小宽度先停住，拖过最小宽度的一半就收起，不松手拖回最小宽度会重新展开，松手时保留当前状态；焦点在分隔条上时按 Enter 收起或展开，也可以受控传 `collapsed` 由外部按钮切换。
+
 ## 0.13.0
 
 - agent bridge 补齐所有带值的表单组件：`Combobox`、`TreeSelect`、`Cascader`、`ToggleGroup`、`Transfer`、`Checkbox`、`NumberField`、`Slider`（含范围）、`RatingStars`、`Datepicker`（含范围）、`DateTimePicker`、`TimePicker`、`PeriodPicker`、`TagInput`。日期类报格式和可选范围，数字类报范围和步长；助手设的值和用户在界面上能选的一致，灰掉的日期、不在步长上的时间会被拒绝。
