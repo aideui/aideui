@@ -35,7 +35,7 @@ import {
   type TeamSwitcherLabels,
 } from "./sidebar-popovers";
 import { ShellMenuContext } from "../../internal/shell-menu-context";
-import { forgeLogoDataUrl } from "../../assets/_inlined";
+import { forgeLogoDarkDataUrl, forgeLogoDataUrl } from "../../assets/_inlined";
 import { accentTokens, findActiveSidebarMenuItem, modeConfig, SidebarMenuItemRow } from "../../internal/app-layout-sidebar";
 import { languageLabels } from "../../internal/sidebar-popover-data";
 
@@ -530,7 +530,7 @@ export function AppLayout({
             inert={sidebarCollapsed ? true : undefined}
             className="min-w-0 flex-1 flex items-center gap-2 overflow-hidden"
           >
-            {logo ?? <img src={forgeLogoDataUrl} alt="AideUI" className={cn("w-8 h-8 shrink-0", mode === "dark" && "invert")} />}
+            {logo ?? <img src={mode === "dark" ? forgeLogoDarkDataUrl : forgeLogoDataUrl} alt="AideUI" className="w-8 h-8 shrink-0" />}
             <span aria-hidden={sidebarCollapsed || undefined} className={cn("forge-sidebar-logo min-w-0 truncate whitespace-nowrap text-2xl font-semibold leading-8 tracking-fg", config.logoText)}>{logoText}</span>
           </div>
           <button

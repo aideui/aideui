@@ -5,7 +5,7 @@
   "title": "构成占比卡",
   "description": "用圆环图展示收入、渠道或费用的构成与占比。",
   "dependencies": [
-    "@aideui/core@^0.14.0"
+    "@aideui/core@^0.14.1"
   ],
   "meta": {
     "category": "图表与指标",
@@ -1462,7 +1462,7 @@
       }
     ],
     "core": {
-      "version": "^0.14.0",
+      "version": "^0.14.1",
       "components": [
         "DonutChart",
         "Panel"
