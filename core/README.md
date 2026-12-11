@@ -386,4 +386,18 @@ pnpm typecheck
 - `pnpm core:check` 完成源码和测试的类型检查、lint、交互回归、alias gate 和组件审计。默认审计保持 `0 error / 0 warning`。
 - `pnpm core:build`、`pnpm core:check-package`、`pnpm core:check-consumer` 通过。`check-package` 覆盖导出快照、关键拆分入口、文件集合和 raw / gzip 体积。`check-consumer` 从真实 tarball 安装到临时的 Next.js 15 和 16 项目，并验证深入口、SSR、Tailwind `@source` 和生产构建。
 - 发布后再用 AideUI Starter 安装刚发布的 npm 包，执行 `pnpm install`、`pnpm typecheck`、`pnpm build`。
-- 不把 npm token 写进仓库或全局 npmrc。短期可以手动用临时 npmrc 发布。长期优先用 npm trusted publishing。
+
+`@aideui/core` 和 `@aideui/agent` 都通过 GitHub Actions 的 `publish` workflow（`.github/workflows/publish.yml`）用 npm trusted publishing（OIDC）发布，不使用 npm token，自动附带 provenance。
+
+1. 在 PR 里递增 `core/package.json` 或 `agent/package.json` 的版本号，合并到 `main`。
+2. 在 GitHub Actions 里手动运行 `publish`，`package` 选 `core` 或 `agent`。先保持 `dry_run` 勾选跑一遍，确认检查和 `npm publish --dry-run` 都通过。
+3. 取消 `dry_run` 再运行一次，正式发布到 npm。
+
+命令行等价写法：
+
+```bash
+gh workflow run publish.yml -f package=core -f dry_run=true
+gh workflow run publish.yml -f package=core -f dry_run=false
+```
+
+workflow 会先确认该版本还没发布过，再跑上面的检查（agent 跑 build、typecheck、test），用 `pnpm pack` 打包后执行 `npm publish`。npm 上两个包的 Trusted Publisher 都指向 `aideui/aideui` 仓库的 `publish.yml`；改 workflow 文件名或仓库要同步改 npm 设置。本地 token 发布只作应急备用，npm 2027 年 1 月起不再支持绕过 2FA 的 token 发布。
