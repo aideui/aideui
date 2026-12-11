@@ -26,7 +26,7 @@ export function DocHeader({
         <h1 className="min-w-0 break-words font-display text-[32px] font-semibold leading-tight tracking-[-0.01em] text-fg-black">
           {title}
         </h1>
-        <CopyPageMenu title={title} />
+        <CopyPageMenu />
       </div>
       {description && (
         <p className="max-w-2xl text-lg leading-8 text-fg-grey-700">

@@ -107,7 +107,7 @@ export function PageHeading({ title, hint }: { title: string; hint?: string }) {
           <h1 className="min-w-0 break-words font-display text-4xl font-bold tracking-fg text-fg-black">
             {componentLabel(title)}
           </h1>
-          <CopyPageMenu title={componentLabel(title)} />
+          <CopyPageMenu />
         </div>
         {hint && (
           <p className="max-w-2xl text-sm font-normal leading-6 text-fg-grey-900">

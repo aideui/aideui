@@ -46,7 +46,43 @@ const componentLabels = item => {
 };
 const components = source.inventory.components.map(item => ({ ...item, ...componentDetails(item), slug: item.name, import: "import { " + (item.kind === "type" ? "type " : "") + item.name + " } from \"" + source.core.name + "\";", coreVersion: source.core.version, documentation: read("skills/aideui-skill/references/components/" + path.basename(item.module) + ".md"), related: source.inventory.components.filter(other => other.module === item.module && other.name !== item.name).map(other => other.name) }));
 for (const component of components) Object.assign(component, componentLabels(component));
-const knownScreenTitles = Object.fromEntries(blocks.flatMap(block => block.registry.meta?.screens ?? []).map(screen => [screen.href, screen.title]));
+// Per-family usage for the copy-prompt task briefs: core components in ApiBlock order, then in order of first use inside the page's code-snippet constants.
+const pageSnippets = file => {
+  const ast = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const constants = new Map();
+  for (const statement of ast.statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const declaration of statement.declarationList.declarations) {
+      const init = declaration.initializer;
+      if (!ts.isIdentifier(declaration.name) || !init) continue;
+      if (ts.isNoSubstitutionTemplateLiteral(init) || ts.isStringLiteral(init)) constants.set(declaration.name.text, init.text);
+      else if (ts.isTemplateExpression(init) && init.templateSpans.every(span => ts.isIdentifier(span.expression) && constants.has(span.expression.text))) constants.set(declaration.name.text, init.head.text + init.templateSpans.map(span => constants.get(span.expression.text) + span.literal.text).join(""));
+    }
+  }
+  return { text: ast.text, snippets: [...constants.values()].filter(text => /^\s*<[A-Z]/.test(text)).map(text => text.trim()) };
+};
+const valueNames = new Set(components.filter(item => item.kind === "value").map(item => item.name));
+const familyUsage = slug => {
+  const file = "src/app/components/" + slug + "/page.tsx";
+  if (!fs.existsSync(path.join(root, file))) return { source: null, components: [], examples: [] };
+  const { text, snippets } = pageSnippets(file);
+  const order = [];
+  const add = name => { if (valueNames.has(name) && !order.includes(name)) order.push(name); };
+  for (const match of text.matchAll(/<ApiBlock\b[^>]*\btitle="([A-Z]\w*)"/g)) add(match[1]);
+  for (const snippet of snippets) for (const match of snippet.matchAll(/<([A-Z]\w*)[\s/>]/g)) add(match[1]);
+  const examples = order.map(name => {
+    const opens = new RegExp("<" + name + "[\\s/>]");
+    const code = snippets.find(snippet => snippet.startsWith("<" + name) && opens.test(snippet.slice(0, name.length + 2))) ?? snippets.find(snippet => opens.test(snippet));
+    return code ? { component: name, code } : null;
+  }).filter(Boolean);
+  return { source: file, components: order, examples };
+};
+const familyFallback = slug => components.filter(item => item.kind === "value" && /^[A-Z]/.test(item.name) && (item.cases.includes("/cases/" + slug) || item.docs.includes(slug))).sort((left, right) => Number(right.oneShotDefault) - Number(left.oneShotDefault) || right.props.length - left.props.length).map(item => item.name);
+const kitFamilies = Object.entries(families).map(([slug, label]) => {
+  const usage = familyUsage(slug);
+  return { slug, label, source: usage.source, components: usage.components.length ? usage.components : familyFallback(slug), examples: usage.examples };
+});
+const knownScreenTitles =Object.fromEntries(blocks.flatMap(block => block.registry.meta?.screens ?? []).map(screen => [screen.href, screen.title]));
 const screenTitle = content => content.match(/(?:pageTitle|current)=\{?"([^"]{2,40})"/)?.[1] ?? content.match(/<PageTitleToolbar[^>]*?\stitle="([^"]{2,40})"/)?.[1] ?? content.match(/<h1[^>]*>\s*([^<{]{2,40})</)?.[1]?.trim();
 const screens = source.templates.map(item => {
   const content = read(item.file);
@@ -57,9 +93,9 @@ const tokenBlock = (css, selector) => css.slice(css.indexOf(selector)).split("\n
 const tokensCss = read("core/src/styles/tokens.css");
 const tokens = [["primitive", ":root {"], ["semantic", ":root,\n[data-theme=\"light\"] {"], ["dark", "[data-theme=\"dark\"] {"]].flatMap(([layer, selector]) => [...tokenBlock(tokensCss, selector).matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)].filter(match => !match[1].startsWith("--forge-")).map(match => ({ name: match[1], value: match[2].trim(), layer, ...(match[1].startsWith("--fg-") ? { tailwind: match[1].slice(2) } : {}) })));
 if (!tokens.some(token => token.name === "--accent")) throw new Error("Semantic tokens not found in tokens.css");
-const data = { coreVersion: source.core.version, components, blocks, screens, rules, guides, tokens };
+const data = { coreVersion: source.core.version, corePeers: source.core.peerDependencies, components, families: kitFamilies, blocks, screens, rules, guides, tokens };
 const target = path.join(root, "src/lib/mcp/data.json");
 const output = JSON.stringify(data, null, 2) + "\n";
 fs.mkdirSync(path.dirname(target), { recursive: true });
 fs.writeFileSync(target, output);
-console.log("MCP data and guide imports verified: " + components.length + " exports, " + blocks.length + " blocks, " + screens.length + " screens, " + guides.length + " guides, " + tokens.length + " tokens");
+console.log("MCP data and guide imports verified: " + components.length + " exports, " + blocks.length + " blocks, " + screens.length + " screens, " + guides.length + " guides, " + kitFamilies.length + " families, " + tokens.length + " tokens");
