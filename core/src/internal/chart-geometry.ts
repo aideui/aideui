@@ -24,3 +24,35 @@ export function stackedBounds(series: number[][]) {
   return series.map(values => { const lower = values.map((_, index) => totals[index] ?? 0); const upper = values.map((value, index) => totals[index] = lower[index] + Math.max(0, Number.isFinite(value) ? value : 0)); return { lower, upper }; });
 }
 export function ringFractions(values: number[]) { const valid = values.map(value => Math.max(0, Number.isFinite(value) ? value : 0)); const total = valid.reduce((sum, value) => sum + value, 0); let start = 0; return valid.map(value => { const fraction = total ? value / total : 0; const result = { start, fraction }; start += fraction; return result; }); }
+export type BarSegment = { start: number; end: number };
+/** Positive values stack upward from zero and negative values downward, each with its own running total. */
+export function divergingStack(series: number[][]): BarSegment[][] {
+  const positive: number[] = [], negative: number[] = [];
+  return series.map(values => values.map((value, index) => {
+    const reading = Number.isFinite(value) ? value : 0;
+    if (reading >= 0) { const start = positive[index] ?? 0; positive[index] = start + reading; return { start, end: start + reading }; }
+    const end = negative[index] ?? 0; negative[index] = end + reading; return { start: end + reading, end };
+  }));
+}
+export function stackTotals(series: number[][]) {
+  const totals: number[] = [];
+  series.forEach(values => values.forEach((value, index) => { totals[index] = (totals[index] ?? 0) + (Number.isFinite(value) ? value : 0); }));
+  return Array.from(totals, total => total ?? 0);
+}
+/** Always contains zero so bars grow from a shared baseline; stacked layouts measure the stacks, not the readings. */
+export function barDomain(series: number[][], layout: "grouped" | "stacked"): [number, number] {
+  const values = layout === "stacked" ? divergingStack(series).flat().flatMap(segment => [segment.start, segment.end]) : series.flat();
+  const min = Math.min(0, minOf(values, 0)), max = Math.max(0, maxOf(values, 0));
+  return min === max ? [0, 1] : [min, max];
+}
+function niceStep(rough: number) {
+  const magnitude = 10 ** Math.floor(Math.log10(rough)), normalized = rough / magnitude;
+  return (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 2.5 ? 2.5 : normalized <= 5 ? 5 : 10) * magnitude;
+}
+/** Round tick values covering the domain; the first and last tick become the drawn domain. */
+export function niceTicks([min, max]: [number, number], count = 5): number[] {
+  if (!(Number.isFinite(min) && Number.isFinite(max)) || max <= min) return [0, 1];
+  const step = niceStep((max - min) / Math.max(1, count - 1));
+  const first = Math.floor(min / step), last = Math.ceil(max / step);
+  return Array.from({ length: last - first + 1 }, (_, index) => Number(((first + index) * step).toPrecision(12)));
+}

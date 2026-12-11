@@ -885,6 +885,7 @@ body {
   --forge-motion-enter-duration: 180ms;
   --forge-motion-exit-duration: 120ms;
   --forge-motion-layout-duration: 200ms;
+  --forge-motion-chart-duration: 320ms;
 }
 .forge-motion-surface { transform-origin: top center; }
 .forge-tabs-content { transform: none; }
@@ -918,6 +919,7 @@ body {
   .forge-motion-collapse[data-motion="auto"] { transition: height var(--forge-motion-layout-duration) var(--forge-motion-feedback-ease); }
   .forge-chevron[data-motion="auto"] { transition: rotate var(--forge-motion-layout-duration) var(--forge-motion-feedback-ease); }
   [data-motion="auto"] > .forge-moving-indicator { transition: translate var(--forge-motion-layout-duration) var(--forge-motion-feedback-ease), width var(--forge-motion-layout-duration) var(--forge-motion-feedback-ease), height var(--forge-motion-layout-duration) var(--forge-motion-feedback-ease); }
+  .forge-bar-segment[data-motion="auto"] { transition-property: height, bottom, translate, width, margin, opacity, border-radius; transition-duration: var(--forge-motion-chart-duration); transition-timing-function: var(--forge-motion-feedback-ease); }
   .forge-toggle[data-motion="auto"] { transition: background-color var(--forge-motion-layout-duration) ease; }
   .forge-toggle[data-motion="auto"] .forge-toggle-thumb { transition: translate var(--forge-motion-layout-duration) var(--forge-motion-feedback-ease), background-color var(--forge-motion-layout-duration) ease; }
   .forge-check-visual[data-motion="auto"] .forge-check-fill { transition: scale var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease); }
