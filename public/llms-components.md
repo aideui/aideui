@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.14.1
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: e4f2347c958d21083a4edd2b922fbf9a01a2d3c08cfc4ed0dd206f8574d1b81e
+Source fingerprint: 216d8b541547e26545a582271084f771fc96123e5af4a21461601bbeec13a37b
 
 ## Adopted rules / 采用规则
 
