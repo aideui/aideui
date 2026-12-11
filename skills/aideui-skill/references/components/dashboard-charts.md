@@ -86,22 +86,38 @@ export type DivergingBarChartProps = Parameters<typeof DivergingBarChart>[0];
 ## GroupedBarChart (value)
 
 ```ts
-({ data, series, activeIndex, tooltipItems, yAxisLabels, heightClass, }: { data: GroupedBarPoint[]; series: ChartMetricSeries[]; activeIndex?: number; tooltipItems?: GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; }) => JSX.Element
+({ data, series, activeIndex, tooltipItems, yAxisLabels, heightClass, layout, showLegend, hiddenSeries, defaultHiddenSeries, onHiddenSeriesChange, showTooltip, formatValue, totalLabel, emptyLabel, motion, }: { data: GroupedBarPoint[]; series: ChartMetricSeries[]; activeIndex?: number; tooltipItems?: GroupedBarTooltipItem[]; yAxisLabels?: string[] | "auto"; heightClass?: string; layout?: GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `data` | 是 | `GroupedBarPoint[]` |  |
 | `series` | 是 | `ChartMetricSeries[]` |  |
-| `activeIndex` | 否 | `number \| undefined` |  |
-| `tooltipItems` | 否 | `GroupedBarTooltipItem[] \| undefined` |  |
-| `yAxisLabels` | 否 | `string[] \| undefined` |  |
+| `activeIndex` | 否 | `number \| undefined` | Highlighted category. While `showTooltip` is on, the hovered or focused category takes over. |
+| `tooltipItems` | 否 | `GroupedBarTooltipItem[] \| undefined` | Static tooltip pinned above the chart. Prefer `showTooltip` for values that follow the pointer. |
+| `yAxisLabels` | 否 | `string[] \| "auto" \| undefined` | Axis labels from top to bottom. `"auto"` derives round ticks from the visible series and formats them with `formatValue`. |
 | `heightClass` | 否 | `string \| undefined` |  |
+| `layout` | 否 | `GroupedBarLayout \| undefined` | `grouped` (default) places series side by side; `stacked` piles positive values up and negative values down from zero. |
+| `showLegend` | 否 | `boolean \| undefined` | Renders the series as toggle buttons above the chart. |
+| `hiddenSeries` | 否 | `string[] \| undefined` | Controlled hidden series, matched by `series[].label`. |
+| `defaultHiddenSeries` | 否 | `string[] \| undefined` | Series hidden on first render when `hiddenSeries` is not controlled. |
+| `onHiddenSeriesChange` | 否 | `((hiddenSeries: string[]) => void) \| undefined` | Receives the next hidden labels. The legend never hides the last visible series. |
+| `showTooltip` | 否 | `boolean \| undefined` | Shows every visible series value for the hovered or focused category, plus the total when stacked. |
+| `formatValue` | 否 | `((value: number) => string) \| undefined` | Formats tooltip values and `"auto"` axis ticks. |
+| `totalLabel` | 否 | `string \| undefined` | Tooltip label for the stacked total. |
+| `emptyLabel` | 否 | `string \| undefined` | Shown when a controlled `hiddenSeries` hides every series. |
+| `motion` | 否 | `MotionPreference \| undefined` | `auto` animates layout and visibility changes unless the system prefers reduced motion; `none` switches instantly. |
 
 ## GroupedBarChartProps (type)
 
 ```ts
 export type GroupedBarChartProps = Parameters<typeof GroupedBarChart>[0];
+```
+
+## GroupedBarLayout (type)
+
+```ts
+export type GroupedBarLayout = "grouped" | "stacked";
 ```
 
 ## GroupedBarPoint (type)
@@ -126,6 +142,6 @@ export type GroupedBarTooltipItem = {
 
 ## 选型建议
 
-ChartHeader 为可控/非可控页签标题；ChartMetricRow 为指标与趋势；GroupedBarChart 为多系列分组柱；DivergingBarChart 为上下柱。均保留模板样式，非交互图形编辑器。数据、颜色、轴与趋势文案由调用方提供；示例见 /cases/dashboard-kit。
+ChartHeader 为可控/非可控页签标题；ChartMetricRow 为指标与趋势；GroupedBarChart 为多系列柱，`layout` 切换分组/堆叠（堆叠时正值向上、负值向下分开堆），`showLegend` 配 `hiddenSeries`/`onHiddenSeriesChange`（或 `defaultHiddenSeries`）点击图例显隐系列且至少保留一个，`yAxisLabels="auto"` 按可见系列重算刻度，`showTooltip` 悬停/聚焦显示各系列值与堆叠合计；DivergingBarChart 为上下柱。均保留模板样式，非交互图形编辑器。数据、颜色、轴与趋势文案由调用方提供；示例见 /cases/dashboard-kit。
 
 导入自 `@aideui/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
