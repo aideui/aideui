@@ -1,0 +1,110 @@
+name: publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish
+        type: choice
+        options: [core, agent]
+        required: true
+      dry_run:
+        description: Run every check and npm publish --dry-run without uploading
+        type: boolean
+        default: true
+
+concurrency:
+  group: publish-${{ inputs.package }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PACKAGE_DIR: ${{ inputs.package }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      NPM_REGISTRY: https://registry.npmjs.org/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # gen-component-docs records the last core/src commit; shallow clones change it
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      # Trusted publishing (OIDC) needs npm >= 11.5.1; Node 22 ships npm 10
+      - run: npm install -g npm@11
+      - run: pnpm install --frozen-lockfile
+
+      - name: Resolve package
+        id: package
+        run: |
+          name=$(node -p "require('./$PACKAGE_DIR/package.json').name")
+          version=$(node -p "require('./$PACKAGE_DIR/package.json').version")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "$name@$version" version --registry "$NPM_REGISTRY" 2>/dev/null | grep -q .; then
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "::warning::$name@$version is already on npm; a real publish would fail until the version is bumped"
+            else
+              echo "::error::$name@$version is already on npm; bump the version first"
+              exit 1
+            fi
+          fi
+          echo "Publishing $name@$version (dry run: $DRY_RUN)"
+
+      - name: Check core
+        if: inputs.package == 'core'
+        run: |
+          pnpm core:build
+          pnpm core:check
+          pnpm core:check-package
+          pnpm core:check-consumer
+          pnpm typecheck
+
+      - name: Check agent
+        if: inputs.package == 'agent'
+        run: |
+          pnpm core:build
+          pnpm --filter @aideui/agent build
+          pnpm --filter @aideui/agent typecheck
+          pnpm --filter @aideui/agent test
+
+      # A dry run of an already published version fails npm's version check, so give it a throwaway prerelease
+      - name: Use a dry-run version
+        if: inputs.dry_run
+        working-directory: ${{ inputs.package }}
+        run: npm version "${{ steps.package.outputs.version }}-dryrun.${GITHUB_RUN_ID}" --no-git-tag-version
+
+      # pnpm pack rewrites workspace: ranges; npm publish then uploads the tarball over OIDC
+      - name: Pack
+        id: pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack"
+          pnpm --filter "${{ steps.package.outputs.name }}" pack --pack-destination "$RUNNER_TEMP/pack"
+          tarball=$(ls "$RUNNER_TEMP"/pack/*.tgz)
+          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+        run: |
+          args=("$TARBALL" --access public --provenance --registry "$NPM_REGISTRY")
+          if [ "$DRY_RUN" != "true" ]; then
+            npm publish "${args[@]}"
+            exit 0
+          fi
+          set -o pipefail
+          # npm still performs the OIDC token exchange on --dry-run, which proves the trusted publisher matches
+          npm publish "${args[@]}" --dry-run --tag dry-run --loglevel verbose 2>&1 | tee "$RUNNER_TEMP/publish.log"
+          if ! grep -q "Successfully retrieved and set token" "$RUNNER_TEMP/publish.log"; then
+            echo "::error::OIDC token exchange failed; check the Trusted Publisher settings on npmjs.com"
+            exit 1
+          fi
