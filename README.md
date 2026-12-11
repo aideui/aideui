@@ -35,7 +35,7 @@
 | 平台 | 仓库 |
 | --- | --- |
 | GitHub（权威） | https://github.com/aideui/aideui |
-| Gitee | https://gitee.com/forgeui/forge |
+| Gitee | https://gitee.com/aideui/aideui |
 | AtomGit | https://atomgit.com/bitlink/forge |
 
 官方开发与 Issue / Release 以 GitHub 为准；Gitee、AtomGit 为国内镜像。
