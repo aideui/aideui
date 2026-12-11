@@ -1,8 +1,13 @@
+"use client";
+
+import type { ReactNode } from "react";
 import { cn } from "../../lib/utils";
+import { DropdownMenu, type DropdownMenuEntry } from "./dropdown-menu";
 
 // ============================================================
 // Breadcrumbs
 // color: purple, blue, black
+// maxItems folds the middle of a long path into a "…" menu.
 // ============================================================
 
 const breadcrumbColors = {
@@ -10,6 +15,8 @@ const breadcrumbColors = {
   blue: "text-fg-blue",
   black: "text-fg-black",
 } as const;
+
+const crumbAccent = { purple: "purple", blue: "blue", black: "black" } as const;
 
 export type BreadcrumbColor = keyof typeof breadcrumbColors;
 
@@ -19,65 +26,115 @@ export interface BreadcrumbItem {
   onClick?: () => void;
 }
 
+export type BreadcrumbSegment =
+  | { type: "item"; item: BreadcrumbItem; index: number }
+  | { type: "collapsed"; items: BreadcrumbItem[] };
+
+/**
+ * Splits items into what Breadcrumbs renders. Collapses only when the path is longer than
+ * `maxItems` and folding would hide at least one item; the current page is always kept.
+ */
+export function getBreadcrumbSegments(
+  items: BreadcrumbItem[],
+  { maxItems, itemsBeforeCollapse = 1, itemsAfterCollapse = 1 }: { maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number } = {},
+): BreadcrumbSegment[] {
+  const all = items.map((item, index) => ({ type: "item" as const, item, index }));
+  if (maxItems === undefined || items.length <= maxItems) return all;
+  const before = Math.max(0, Math.floor(itemsBeforeCollapse));
+  const after = Math.max(1, Math.floor(itemsAfterCollapse));
+  if (before + after >= items.length) return all;
+  return [
+    ...all.slice(0, before),
+    { type: "collapsed", items: items.slice(before, items.length - after) },
+    ...all.slice(items.length - after),
+  ];
+}
+
+function Separator() {
+  return (
+    <span className="justify-start text-fg-grey-200 text-sm font-medium leading-5 tracking-fg">
+      /
+    </span>
+  );
+}
+
+function Crumb({ item, isLast, color }: { item: BreadcrumbItem; isLast: boolean; color: BreadcrumbColor }) {
+  const linkClass = cn("justify-start text-sm font-medium leading-5 tracking-fg", breadcrumbColors[color]);
+  if (isLast) {
+    return (
+      <span aria-current="page" className="justify-start text-fg-grey-700 text-sm font-medium leading-5 tracking-fg">
+        {item.label}
+      </span>
+    );
+  }
+  if (item.href) return <a href={item.href} onClick={item.onClick} className={cn(linkClass, "cursor-pointer")}>{item.label}</a>;
+  if (item.onClick) return <button type="button" onClick={item.onClick} className={cn(linkClass, "cursor-pointer")}>{item.label}</button>;
+  return <span className={linkClass}>{item.label}</span>;
+}
+
 export function Breadcrumbs({
   items,
   color = "blue",
   className,
   ariaLabel = "面包屑导航",
+  maxItems,
+  itemsBeforeCollapse = 1,
+  itemsAfterCollapse = 1,
+  expandLabel = "显示更多路径",
 }: {
   items: BreadcrumbItem[];
   color?: BreadcrumbColor;
   className?: string;
   ariaLabel?: string;
+  /** Collapse the middle of the path into a "…" menu once there are more items than this. */
+  maxItems?: number;
+  /** Items kept before the "…" when collapsed. */
+  itemsBeforeCollapse?: number;
+  /** Items kept after the "…" when collapsed; at least 1 so the current page stays visible. */
+  itemsAfterCollapse?: number;
+  /** Accessible name of the "…" button. */
+  expandLabel?: string;
 }) {
+  const segments = getBreadcrumbSegments(items, { maxItems, itemsBeforeCollapse, itemsAfterCollapse });
+
   return (
     <nav aria-label={ariaLabel} className={cn("inline-flex justify-start items-center gap-2", className)}>
-      {items.map((item, index) => {
-        const isLast = index === items.length - 1;
-
+      {segments.map((segment, position) => {
+        let content: ReactNode;
+        let key: string | number;
+        if (segment.type === "collapsed") {
+          key = "collapsed";
+          const entries: DropdownMenuEntry[] = segment.items.map((item, index) => ({
+            key: `${index}-${item.label}`,
+            label: item.label,
+            href: item.href,
+            onSelect: item.onClick,
+            disabled: !item.href && !item.onClick,
+          }));
+          content = (
+            <DropdownMenu
+              items={entries}
+              accent={crumbAccent[color]}
+              className="min-w-44"
+              trigger={
+                <button
+                  type="button"
+                  aria-label={expandLabel}
+                  className="forge-breadcrumb-more inline-flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-md px-1 text-sm font-medium leading-5 tracking-fg text-fg-grey-700 hover:bg-fg-grey-100 data-popup-open:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-violet focus-visible:outline-offset-1"
+                >
+                  …
+                </button>
+              }
+            />
+          );
+        } else {
+          key = segment.index;
+          content = <Crumb item={segment.item} isLast={segment.index === items.length - 1} color={color} />;
+        }
         return (
-          <span key={index} className="inline-flex justify-start items-center gap-2">
-            {index > 0 && (
-              <span className="justify-start text-fg-grey-200 text-sm font-medium leading-5 tracking-fg">
-                /
-              </span>
-            )}
-            {isLast ? (
-              <span aria-current="page" className="justify-start text-fg-grey-700 text-sm font-medium leading-5 tracking-fg">
-                {item.label}
-              </span>
-            ) : item.href ? (
-              <a
-                href={item.href}
-                onClick={item.onClick}
-                className={cn(
-                  "justify-start text-sm font-medium leading-5 tracking-fg cursor-pointer",
-                  breadcrumbColors[color],
-                )}
-              >
-                {item.label}
-              </a>
-            ) : item.onClick ? (
-              <button
-                type="button"
-                onClick={item.onClick}
-                className={cn(
-                  "justify-start text-sm font-medium leading-5 tracking-fg cursor-pointer",
-                  breadcrumbColors[color],
-                )}
-              >
-                {item.label}
-              </button>
-            ) : (
-              <span
-                className={cn(
-                  "justify-start text-sm font-medium leading-5 tracking-fg",
-                  breadcrumbColors[color],
-                )}
-              >
-                {item.label}
-              </span>
-            )}
+          <span key={key} className="inline-flex justify-start items-center gap-2">
+            {position > 0 && <Separator />}
+            {content}
           </span>
         );
       })}

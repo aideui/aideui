@@ -320,6 +320,9 @@ export type { TabBarColor, TabBarSurface, TabItem } from "./tab-bar";
 export { ButtonGroup } from "./button-group";
 export type { ButtonGroupColor, ButtonGroupShape, ButtonGroupItem } from "./button-group";
 
+export { SplitButton } from "./split-button";
+export type { SplitButtonProps, SplitButtonVariant, SplitButtonEntry } from "./split-button";
+
 export { TopBar } from "./topbar";
 export type { TopBarColor } from "./topbar";
 
