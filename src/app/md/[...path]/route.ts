@@ -81,8 +81,21 @@ turndown.addRule("numberedCode", {
 });
 turndown.remove((node) => node.nodeType === 1 && (node as HTMLElement).hasAttribute("data-md-skip"));
 
-async function docsMarkdown(request: Request, path: string) {
-  const response = await fetch(new URL(`/${path}`, request.url), { headers: { accept: "text/html" } });
+// Behind the production reverse proxy request.url carries the public host, which the server cannot reach from
+// inside. Next exports the port it listens on as PORT, so fetch the HTML page over loopback and never derive the
+// target from the request.
+const SELF_ORIGIN = `http://127.0.0.1:${process.env.PORT ?? "3000"}`;
+const DOCS_PATH = /^docs(?:\/[a-z0-9-]+){0,2}$/;
+
+async function docsMarkdown(path: string) {
+  if (!DOCS_PATH.test(path)) return null;
+  const url = `${SELF_ORIGIN}/${path}`;
+  let response: Response;
+  try {
+    response = await fetch(url, { headers: { accept: "text/html" }, redirect: "manual", signal: AbortSignal.timeout(10_000) });
+  } catch (error) {
+    throw new Error(`Markdown twin could not load ${url}`, { cause: error });
+  }
   if (!response.ok) return null;
   const html = await response.text();
   const article = html.match(/<article[^>]*>([\s\S]*?)<\/article>/)?.[1];
@@ -90,7 +103,7 @@ async function docsMarkdown(request: Request, path: string) {
   return turndown.turndown(article).replace(/\n{3,}/g, "\n\n").trim() + `\n\n---\n\n来源：${SITE}/${path}\n`;
 }
 
-async function render(request: Request, segments: string[]) {
+async function render(segments: string[]) {
   const [section, slug, ...rest] = segments;
   if (rest.length) return null;
   if (section === "blocks") {
@@ -103,13 +116,13 @@ async function render(request: Request, segments: string[]) {
     if (!slug) return guidesIndex();
     return data.guides.find((guide) => guide.slug === slug)?.content ?? null;
   }
-  if (section === "docs") return docsMarkdown(request, segments.join("/"));
+  if (section === "docs") return docsMarkdown(segments.join("/"));
   return null;
 }
 
 export async function GET(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
-  const markdown = await render(request, path);
+  const markdown = await render(path);
   if (!markdown) return new Response("Not found\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
   return new Response(markdown, {
     headers: {
