@@ -2,12 +2,12 @@
   "package": "@aideui/core",
   "version": "0.14.1",
   "source": "core/src/index.ts",
-  "revision": "57d21b0cb2ca8fe8aa31a02871d72042b2d80f59",
+  "revision": "44b8a76a6fda35ece61bdf4afdf8e791f510e56e",
   "dirty": false,
-  "exportFingerprint": "16c74040161f5eb62d0f1f8308e5665d648db270",
-  "generatedAt": "2026-12-10T21:22:53+08:00",
+  "exportFingerprint": "ea0621dd2465d3c6a8b1076f816719c6c114d1bd",
+  "generatedAt": "2026-12-11T04:52:10-08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
-  "componentCount": 760,
+  "componentCount": 764,
   "oneShotDefaultCount": 24,
   "components": [
     {
@@ -3744,7 +3744,7 @@
       "module": "breadcrumbs",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "({ items, color, className, ariaLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; }) => JSX.Element",
+      "signature": "({ items, color, className, ariaLabel, maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; expandLabel?: string; }) => JSX.Element",
       "props": [
         {
           "name": "items",
@@ -3769,6 +3769,30 @@
           "optional": true,
           "type": "string | undefined",
           "description": ""
+        },
+        {
+          "name": "maxItems",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Collapse the middle of the path into a \"…\" menu once there are more items than this."
+        },
+        {
+          "name": "itemsBeforeCollapse",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Items kept before the \"…\" when collapsed."
+        },
+        {
+          "name": "itemsAfterCollapse",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Items kept after the \"…\" when collapsed; at least 1 so the current page stays visible."
+        },
+        {
+          "name": "expandLabel",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Accessible name of the \"…\" button."
         }
       ]
     },
@@ -33303,6 +33327,182 @@
       "kind": "type",
       "source": "core/src/components/ui/feedback.tsx",
       "module": "feedback",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "SplitButton",
+      "kind": "value",
+      "source": "core/src/components/ui/split-button.tsx",
+      "module": "split-button",
+      "group": "ui",
+      "oneShotDefault": false,
+      "signature": "({ children, items, onClick, color, variant, size, iconLeft, loading, loadingLabel, disabled, menuDisabled, menuLabel, menuSide, menuAlign, open, defaultOpen, onOpenChange, accent, type, locale, motion, className, menuClassName, }: SplitButtonProps) => JSX.Element",
+      "props": [
+        {
+          "name": "children",
+          "optional": false,
+          "type": "ReactNode",
+          "description": "Main button label."
+        },
+        {
+          "name": "items",
+          "optional": false,
+          "type": "DropdownMenuEntry[]",
+          "description": "Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu."
+        },
+        {
+          "name": "onClick",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "color",
+          "optional": true,
+          "type": "\"purple\" | \"blue\" | \"green\" | \"yellow\" | \"black\" | \"red\" | \"dark\" | \"grey\" | \"blue-dark\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "optional": true,
+          "type": "SplitButtonVariant | undefined",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "type": "\"lg\" | \"md\" | \"sm\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "iconLeft",
+          "optional": true,
+          "type": "ReactNode",
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "Main button only. The menu stays usable while the main action runs."
+        },
+        {
+          "name": "loadingLabel",
+          "optional": true,
+          "type": "ReactNode",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "Main button only."
+        },
+        {
+          "name": "menuDisabled",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "Menu trigger only."
+        },
+        {
+          "name": "menuLabel",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Accessible name of the menu trigger."
+        },
+        {
+          "name": "menuSide",
+          "optional": true,
+          "type": "DropdownMenuSide | undefined",
+          "description": ""
+        },
+        {
+          "name": "menuAlign",
+          "optional": true,
+          "type": "DropdownMenuAlign | undefined",
+          "description": ""
+        },
+        {
+          "name": "open",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "optional": true,
+          "type": "((open: boolean) => void) | undefined",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "optional": true,
+          "type": "AccentColor | undefined",
+          "description": ""
+        },
+        {
+          "name": "type",
+          "optional": true,
+          "type": "\"submit\" | \"reset\" | \"button\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "optional": true,
+          "type": "\"zh\" | \"en\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "motion",
+          "optional": true,
+          "type": "MotionPreference | undefined",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "menuClassName",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "SplitButtonEntry",
+      "kind": "type",
+      "source": "core/src/components/ui/split-button.tsx",
+      "module": "split-button",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "SplitButtonProps",
+      "kind": "type",
+      "source": "core/src/components/ui/split-button.tsx",
+      "module": "split-button",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "SplitButtonVariant",
+      "kind": "type",
+      "source": "core/src/components/ui/split-button.tsx",
+      "module": "split-button",
       "group": "ui",
       "oneShotDefault": false,
       "props": []

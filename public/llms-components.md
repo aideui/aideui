@@ -2,13 +2,13 @@
 
 Package: @aideui/core@0.14.1
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 216d8b541547e26545a582271084f771fc96123e5af4a21461601bbeec13a37b
+Source fingerprint: 126f4c91b8f0d0aca55fe50d4f8a1c6a244492e844969d5f5de5c624be69915d
 
 ## Adopted rules / 采用规则
 
 Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
-## Public exports (760, values and types distinguished)
+## Public exports (764, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -639,6 +639,10 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - SmoothLineChart [value] — core/src/components/ui/charts/smooth-line-chart.tsx
 - Spinner [value] — core/src/components/ui/feedback.tsx
 - SpinnerSize [type] — core/src/components/ui/feedback.tsx
+- SplitButton [value] — core/src/components/ui/split-button.tsx
+- SplitButtonEntry [type] — core/src/components/ui/split-button.tsx
+- SplitButtonProps [type] — core/src/components/ui/split-button.tsx
+- SplitButtonVariant [type] — core/src/components/ui/split-button.tsx
 - Splitter [value] — core/src/components/ui/splitter.tsx
 - SplitterProps [type] — core/src/components/ui/splitter.tsx
 - StatCard [value] — core/src/components/ui/stat-card.tsx
@@ -3588,7 +3592,7 @@ export interface BreadcrumbItem {
 ## Breadcrumbs (value)
 
 ```ts
-({ items, color, className, ariaLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; }) => JSX.Element
+({ items, color, className, ariaLabel, maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; expandLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3597,11 +3601,15 @@ export interface BreadcrumbItem {
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `maxItems` | 否 | `number \| undefined` | Collapse the middle of the path into a "…" menu once there are more items than this. |
+| `itemsBeforeCollapse` | 否 | `number \| undefined` | Items kept before the "…" when collapsed. |
+| `itemsAfterCollapse` | 否 | `number \| undefined` | Items kept after the "…" when collapsed; at least 1 so the current page stays visible. |
+| `expandLabel` | 否 | `string \| undefined` | Accessible name of the "…" button. |
 
 ## 选型
 
 - 详情页顶部标识路径 — 配合 `<DocHeader>` 或 `<PageHeader>`
-- 三级以上路径推荐自动中间截断（业务自己处理）
+- 路径很长时传 `maxItems`，中间项折叠成「…」下拉菜单；`itemsBeforeCollapse` / `itemsAfterCollapse` 控制首尾各保留几项（默认各 1）。不传 `maxItems` 时全部显示
 
 ---
 
@@ -13640,6 +13648,102 @@ Source: skills/aideui-skill/references/components/smooth-line-chart.md
 | `xAxisLabels` | 否 | `string[] \| undefined` |  |
 | `yDomain` | 否 | `[number, number] \| undefined` | Optional [min, max] for y-axis. Default: auto from data. |
 | `height` | 否 | `string \| undefined` |  |
+
+---
+
+Source: skills/aideui-skill/references/components/split-button.md
+
+# split-button
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/split-button.tsx`；core **0.14.1**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## SplitButton (value)
+
+```ts
+({ children, items, onClick, color, variant, size, iconLeft, loading, loadingLabel, disabled, menuDisabled, menuLabel, menuSide, menuAlign, open, defaultOpen, onOpenChange, accent, type, locale, motion, className, menuClassName, }: SplitButtonProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `children` | 是 | `ReactNode` | Main button label. |
+| `items` | 是 | `DropdownMenuEntry[]` | Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu. |
+| `onClick` | 否 | `MouseEventHandler<HTMLButtonElement> \| undefined` |  |
+| `color` | 否 | `"purple" \| "blue" \| "green" \| "yellow" \| "black" \| "red" \| "dark" \| "grey" \| "blue-dark" \| undefined` |  |
+| `variant` | 否 | `SplitButtonVariant \| undefined` |  |
+| `size` | 否 | `"lg" \| "md" \| "sm" \| undefined` |  |
+| `iconLeft` | 否 | `ReactNode` |  |
+| `loading` | 否 | `boolean \| undefined` | Main button only. The menu stays usable while the main action runs. |
+| `loadingLabel` | 否 | `ReactNode` |  |
+| `disabled` | 否 | `boolean \| undefined` | Main button only. |
+| `menuDisabled` | 否 | `boolean \| undefined` | Menu trigger only. |
+| `menuLabel` | 否 | `string \| undefined` | Accessible name of the menu trigger. |
+| `menuSide` | 否 | `DropdownMenuSide \| undefined` |  |
+| `menuAlign` | 否 | `DropdownMenuAlign \| undefined` |  |
+| `open` | 否 | `boolean \| undefined` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `accent` | 否 | `AccentColor \| undefined` |  |
+| `type` | 否 | `"submit" \| "reset" \| "button" \| undefined` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `menuClassName` | 否 | `string \| undefined` |  |
+
+## SplitButtonEntry (type)
+
+```ts
+export type SplitButtonEntry = DropdownMenuEntry;
+```
+
+## SplitButtonProps (type)
+
+```ts
+export type SplitButtonProps = {
+  /** Main button label. */
+  children: ReactNode;
+  /** Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu. */
+  items: SplitButtonEntry[];
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  color?: ButtonColor;
+  variant?: SplitButtonVariant;
+  size?: ButtonSize;
+  iconLeft?: ReactNode;
+  /** Main button only. The menu stays usable while the main action runs. */
+  loading?: boolean;
+  loadingLabel?: ReactNode;
+  /** Main button only. */
+  disabled?: boolean;
+  /** Menu trigger only. */
+  menuDisabled?: boolean;
+  /** Accessible name of the menu trigger. */
+  menuLabel?: string;
+  menuSide?: DropdownMenuSide;
+  menuAlign?: DropdownMenuAlign;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  accent?: DropdownMenuAccent;
+  type?: "button" | "submit" | "reset";
+  locale?: "zh" | "en";
+  motion?: MotionPreference;
+  className?: string;
+  menuClassName?: string;
+};
+```
+
+## SplitButtonVariant (type)
+
+```ts
+export type SplitButtonVariant = "primary" | "secondary" | "tertiary";
+```
+
+## 选型
+
+- **SplitButton vs Button + DropdownMenu**：有一个最常用的默认操作、另有几项同类变体（保存 / 另存为 / 保存并发布）时用 SplitButton；几项操作没有主次时用一颗 Button 当 DropdownMenu 的触发器。
+- **SplitButton vs KebabMenu**：KebabMenu 收纳行内次要操作，没有主操作；SplitButton 的主按钮直接执行。
+- 主按钮 `loading` / `disabled` 只影响主按钮，菜单用 `menuDisabled` 单独控制。
+- 菜单项沿用 DropdownMenu 的 `DropdownMenuEntry`：图标、描述、禁用、危险项、分隔线。
 
 ---
 

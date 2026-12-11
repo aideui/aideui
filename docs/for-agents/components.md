@@ -1,6 +1,6 @@
 # AideUI 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.14.1，共 760 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.14.1，共 764 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/aideui-skill/SKILL.md)
 
@@ -635,6 +635,10 @@
 | SmoothLineChart | value | [源码](../../core/src/components/ui/charts/smooth-line-chart.tsx) | [smooth-line-chart](../../skills/aideui-skill/references/components/smooth-line-chart.md) |
 | Spinner | value | [源码](../../core/src/components/ui/feedback.tsx) | [feedback](../../skills/aideui-skill/references/components/feedback.md) |
 | SpinnerSize | type | [源码](../../core/src/components/ui/feedback.tsx) | [feedback](../../skills/aideui-skill/references/components/feedback.md) |
+| SplitButton | value | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
+| SplitButtonEntry | type | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
+| SplitButtonProps | type | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
+| SplitButtonVariant | type | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
 | Splitter | value | [源码](../../core/src/components/ui/splitter.tsx) | [splitter](../../skills/aideui-skill/references/components/splitter.md) |
 | SplitterProps | type | [源码](../../core/src/components/ui/splitter.tsx) | [splitter](../../skills/aideui-skill/references/components/splitter.md) |
 | StatCard | value | [源码](../../core/src/components/ui/stat-card.tsx) | [stat-card](../../skills/aideui-skill/references/components/stat-card.md) |

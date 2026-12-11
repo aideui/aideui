@@ -22,7 +22,7 @@ export interface BreadcrumbItem {
 ## Breadcrumbs (value)
 
 ```ts
-({ items, color, className, ariaLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; }) => JSX.Element
+({ items, color, className, ariaLabel, maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; expandLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -31,8 +31,12 @@ export interface BreadcrumbItem {
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `maxItems` | 否 | `number \| undefined` | Collapse the middle of the path into a "…" menu once there are more items than this. |
+| `itemsBeforeCollapse` | 否 | `number \| undefined` | Items kept before the "…" when collapsed. |
+| `itemsAfterCollapse` | 否 | `number \| undefined` | Items kept after the "…" when collapsed; at least 1 so the current page stays visible. |
+| `expandLabel` | 否 | `string \| undefined` | Accessible name of the "…" button. |
 
 ## 选型
 
 - 详情页顶部标识路径 — 配合 `<DocHeader>` 或 `<PageHeader>`
-- 三级以上路径推荐自动中间截断（业务自己处理）
+- 路径很长时传 `maxItems`，中间项折叠成「…」下拉菜单；`itemsBeforeCollapse` / `itemsAfterCollapse` 控制首尾各保留几项（默认各 1）。不传 `maxItems` 时全部显示

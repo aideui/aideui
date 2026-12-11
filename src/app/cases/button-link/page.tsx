@@ -10,10 +10,12 @@ import {
   PlainLinear,
   PlayBoldDuotone,
   BookmarkLinear,
+  CopyLinear,
 } from "@aideui/core/icons";
 import {
   Button,
   IconButton,
+  SplitButton,
   StyledLink,
   type ButtonColor,
   type ButtonVariant,
@@ -25,6 +27,7 @@ import {
   type IconButtonShape,
   type IconButtonEffect,
   type LinkColor,
+  type SplitButtonVariant,
 } from "@aideui/core";
 import { PageHeading, Section, SubSection, Labeled } from "../_shared";
 
@@ -53,6 +56,15 @@ const plus = <AddCircleLinear size={16} color="currentColor" />;
 const close = <CloseCircleLinear size={16} color="currentColor" />;
 const pen = <PenLinear size={18} color="currentColor" />;
 const heart = <HeartLinear size={18} color="currentColor" />;
+
+const splitVariants: SplitButtonVariant[] = ["primary", "secondary", "tertiary"];
+const splitItems = [
+  { label: "另存为", icon: <CopyLinear size={18} />, description: "保存为新的草稿" },
+  { label: "保存并发布", icon: <PlainLinear size={18} /> },
+  { label: "定时发布", disabled: true },
+  { type: "divider" as const },
+  { label: "丢弃更改", danger: true },
+];
 
 const effectLabel: Record<ButtonEffect, string> = {
   glass: "玻璃效果",
@@ -165,6 +177,36 @@ export default function ButtonLinkCasePage() {
           </Labeled>
           <Labeled label="右图标">
             <Button color="blue" variant="primary" size="lg" iconRight={arrowRight} disabled>下一步</Button>
+          </Labeled>
+        </SubSection>
+      </Section>
+
+      <Section title="拆分按钮" description="主按钮和右侧菜单箭头连成一体，中间的分隔线在每种样式下都清楚。点箭头打开更多操作。">
+        {(["blue", "purple", "black", "red"] as const).map((color) => (
+          <SubSection key={color} title={color}>
+            {splitVariants.map((variant) => (
+              <Labeled key={variant} label={variant}>
+                <SplitButton color={color} variant={variant} items={splitItems}>保存</SplitButton>
+              </Labeled>
+            ))}
+          </SubSection>
+        ))}
+        <SubSection title="尺寸">
+          {buttonSizes.map((size) => (
+            <Labeled key={size} label={size}>
+              <SplitButton size={size} items={splitItems}>保存</SplitButton>
+            </Labeled>
+          ))}
+        </SubSection>
+        <SubSection title="状态">
+          <Labeled label="主按钮处理中">
+            <SplitButton loading items={splitItems}>保存</SplitButton>
+          </Labeled>
+          <Labeled label="主按钮禁用">
+            <SplitButton disabled items={splitItems}>发布</SplitButton>
+          </Labeled>
+          <Labeled label="菜单禁用">
+            <SplitButton menuDisabled items={splitItems}>提交</SplitButton>
           </Labeled>
         </SubSection>
       </Section>

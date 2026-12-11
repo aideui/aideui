@@ -30,7 +30,7 @@
 ## 组件
 
 - [设计规范](https://aideui.com/components/style-guide.md): ColorSwatch、ColorSection、TypefaceBlock、TypographyWeightSample、TypographySizeRow
-- [按钮与链接](https://aideui.com/components/button-link.md): Button、IconButton、StyledLink、ButtonGroup
+- [按钮与链接](https://aideui.com/components/button-link.md): Button、IconButton、StyledLink、ButtonGroup、SplitButton
 - [表单与输入](https://aideui.com/components/input-field.md): TextField、TextArea、SelectOption、Combobox、Autocomplete
 - [筛选](https://aideui.com/components/filter.md): FilterGroup、FilterTrigger、FilterPanel
 - [数据表格](https://aideui.com/components/table.md): DataTable、CellActions、StatusBadge、CellTextSubtitle、CellText
