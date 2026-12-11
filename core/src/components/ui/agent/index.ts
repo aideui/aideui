@@ -78,7 +78,7 @@ export { ContextUsage, TraceWaterfall, AgentTree, AgentLanes } from "./agent-obs
 export type { ContextSegmentKind, ContextSegment, ContextUsageProps, TraceSpan, TraceWaterfallProps, TreeAgentStatus, TreeAgent, AgentTreeProps, LaneBlock, AgentLanesProps } from "./agent-observe";
 
 export { Composer, ComposerHeader, ComposerInput, ComposerToolbar, ComposerAction, ComposerModelMenu, ComposerSend } from "./composer";
-export type { ComposerProps, ComposerInputProps, ComposerActionProps, ComposerModelMenuProps } from "./composer";
+export type { ComposerProps, ComposerInputProps, ComposerActionProps, ComposerModelMenuProps, ComposerFileSource, ComposerFileRejection } from "./composer";
 
 export { ConversationList } from "./conversation-list";
 export type { ConversationItem, ConversationListProps } from "./conversation-list";

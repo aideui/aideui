@@ -646,6 +646,8 @@ export type {
   ComposerInputProps,
   ComposerActionProps,
   ComposerModelMenuProps,
+  ComposerFileSource,
+  ComposerFileRejection,
   ConversationItem,
   ConversationListProps,
   QuestionLabels,
