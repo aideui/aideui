@@ -81,12 +81,14 @@ function HistoryCase() {
   const [failNext, setFailNext] = useState(true);
   const [error, setError] = useState("");
   const send = (text: string) => {
+    // Which send fails is decided when it is sent, so a quick second send can still go through.
+    const fails = failNext;
+    if (fails) setFailNext(false);
     setError("");
     return new Promise<void>((resolve, reject) => {
       setTimeout(() => {
-        if (failNext) {
-          setFailNext(false);
-          setError("网络断开，消息已放回输入框");
+        if (fails) {
+          setError(`「${text}」发送失败：网络断开`);
           reject(new Error("offline"));
           return;
         }
