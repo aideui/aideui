@@ -639,7 +639,7 @@
 | Spinner | value | [源码](../../core/src/components/ui/feedback.tsx) | [feedback](../../skills/aideui-skill/references/components/feedback.md) |
 | SpinnerSize | type | [源码](../../core/src/components/ui/feedback.tsx) | [feedback](../../skills/aideui-skill/references/components/feedback.md) |
 | SplitButton | value | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
-| SplitButtonEntry | type | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
+| SplitButtonEntry | type | [源码](../../core/src/components/ui/dropdown-menu.tsx) | [dropdown-menu](../../skills/aideui-skill/references/components/dropdown-menu.md) |
 | SplitButtonProps | type | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
 | SplitButtonVariant | type | [源码](../../core/src/components/ui/split-button.tsx) | [split-button](../../skills/aideui-skill/references/components/split-button.md) |
 | Splitter | value | [源码](../../core/src/components/ui/splitter.tsx) | [splitter](../../skills/aideui-skill/references/components/splitter.md) |

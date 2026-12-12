@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.15.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: ef429de3c00f0c0e5f4722880beebe1bf32bbd184323dc6d74928634ca5d2b94
+Source fingerprint: 6c90bc9474470ea677da9c5b8ec621c6f9692730292a4f32cbced40f53dffca6
 
 ## Adopted rules / 采用规则
 
@@ -643,7 +643,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - Spinner [value] — core/src/components/ui/feedback.tsx
 - SpinnerSize [type] — core/src/components/ui/feedback.tsx
 - SplitButton [value] — core/src/components/ui/split-button.tsx
-- SplitButtonEntry [type] — core/src/components/ui/split-button.tsx
+- SplitButtonEntry [type] — core/src/components/ui/dropdown-menu.tsx
 - SplitButtonProps [type] — core/src/components/ui/split-button.tsx
 - SplitButtonVariant [type] — core/src/components/ui/split-button.tsx
 - Splitter [value] — core/src/components/ui/splitter.tsx
@@ -8049,6 +8049,17 @@ export type DropdownMenuSubmenuEntry = EntryBase & {
 };
 ```
 
+## SplitButtonEntry (type)
+
+```ts
+export type DropdownMenuEntry =
+  | DropdownMenuActionEntry
+  | DropdownMenuCheckboxEntry
+  | DropdownMenuSubmenuEntry
+  | DropdownMenuGroupEntry
+  | DropdownMenuDividerEntry;
+```
+
 ---
 
 Source: skills/aideui-skill/references/components/dropdown-panel.md
@@ -14050,12 +14061,6 @@ Source: skills/aideui-skill/references/components/split-button.md
 | `onTransitionStart` | 否 | `TransitionEventHandler<HTMLButtonElement> \| undefined` |  |
 | `onTransitionStartCapture` | 否 | `TransitionEventHandler<HTMLButtonElement> \| undefined` |  |
 
-## SplitButtonEntry (type)
-
-```ts
-export type SplitButtonEntry = DropdownMenuEntry;
-```
-
 ## SplitButtonProps (type)
 
 ```ts
@@ -14063,7 +14068,7 @@ export type SplitButtonProps = {
   /** Main button label. */
   children: ReactNode;
   /** Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu. */
-  items: SplitButtonEntry[];
+  items: DropdownMenuEntry[];
   onClick?: MouseEventHandler<HTMLButtonElement>;
   color?: ButtonColor;
   variant?: SplitButtonVariant;

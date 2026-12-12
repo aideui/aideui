@@ -151,3 +151,14 @@ export type DropdownMenuSubmenuEntry = EntryBase & {
   items: DropdownMenuEntry[];
 };
 ```
+
+## SplitButtonEntry (type)
+
+```ts
+export type DropdownMenuEntry =
+  | DropdownMenuActionEntry
+  | DropdownMenuCheckboxEntry
+  | DropdownMenuSubmenuEntry
+  | DropdownMenuGroupEntry
+  | DropdownMenuDividerEntry;
+```
