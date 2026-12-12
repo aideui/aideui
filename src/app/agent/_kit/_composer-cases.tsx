@@ -19,22 +19,37 @@ function AttachmentsCase() {
   const [notice, setNotice] = useState("");
   const [sent, setSent] = useState<string[]>([]);
   const nextId = useRef(0);
+  // Object URLs are made and revoked in event handlers, never inside state updaters, which may run twice.
   const previews = useRef(new Set<string>());
-  useEffect(() => () => previews.current.forEach(url => URL.revokeObjectURL(url)), []);
+  useEffect(() => {
+    const urls = previews.current;
+    return () => { urls.forEach(url => URL.revokeObjectURL(url)); urls.clear(); };
+  }, []);
+  const release = (items: Attached[]) => items.forEach(item => {
+    if (!item.previewUrl) return;
+    URL.revokeObjectURL(item.previewUrl);
+    previews.current.delete(item.previewUrl);
+  });
 
   const add = (picked: File[], source: string) => {
-    setNotice(`${{ drop: "拖入", paste: "粘贴", picker: "选择" }[source] ?? source}了 ${picked.length} 个文件`);
-    setFiles(current => [...current, ...picked.map(file => {
+    const items = picked.map(file => {
       const previewUrl = file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined;
       if (previewUrl) previews.current.add(previewUrl);
       return { id: String(nextId.current++), name: file.name, size: file.size, previewUrl, file };
-    })]);
+    });
+    setNotice(`${{ drop: "拖入", paste: "粘贴", picker: "选择" }[source] ?? source}了 ${picked.length} 个文件`);
+    setFiles(current => [...current, ...items]);
   };
-  const remove = (id: string) => setFiles(current => current.filter(item => {
-    if (item.id !== id) return true;
-    if (item.previewUrl) { URL.revokeObjectURL(item.previewUrl); previews.current.delete(item.previewUrl); }
-    return false;
-  }));
+  const remove = (id: string) => {
+    release(files.filter(item => item.id === id));
+    setFiles(current => current.filter(item => item.id !== id));
+  };
+  const send = (text: string) => {
+    setSent(current => [...current, files.length ? `${text || "（只发附件）"}（附件 ${files.length} 个）` : text]);
+    release(files);
+    setFiles([]);
+    setNotice("");
+  };
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-3">
@@ -45,7 +60,8 @@ function AttachmentsCase() {
         maxFileSize={MAX_SIZE}
         onFiles={add}
         onFilesRejected={rejections => setNotice(rejections.map(({ file, reason }) => `${file.name}：${REASONS[reason]}`).join("；"))}
-        onSend={text => { setSent(current => [...current, files.length ? `${text}（附件 ${files.length} 个）` : text]); setFiles([]); setNotice(""); }}
+        hasAttachments={files.length > 0}
+        onSend={send}
       >
         {files.length > 0 && <ComposerHeader><AttachmentList items={files} onRemove={remove} /></ComposerHeader>}
         <ComposerInput />
@@ -95,10 +111,10 @@ function HistoryCase() {
 export function ComposerCases() {
   return (
     <div className="flex flex-col gap-8">
-      <Section title="拖拽、粘贴附件" description="把文件拖到输入框上松开、在输入框里粘贴截图，或点回形针选择；组件只收集文件交给 onFiles，上传和列表由宿主管。accept、maxFiles、maxFileSize 挡下的文件走 onFilesRejected，带原因。">
+      <Section title="拖拽、粘贴附件" description="把文件拖到输入框上松开、在输入框里粘贴截图，或点回形针选择；组件只收集文件交给 onFiles，上传和列表由宿主管。accept、maxFiles、maxFileSize 挡下的文件走 onFilesRejected，带原因。有附件时传 hasAttachments，正文为空也能发送。">
         <AttachmentsCase />
       </Section>
-      <Section title="历史与发送失败" description="传 history 后，光标在首行按 ↑、末行按 ↓ 翻看发过的消息，翻到底回到正在写的草稿；输入法组字时不翻。onSend 返回的 Promise 失败时，刚发的内容放回输入框。">
+      <Section title="历史与发送失败" description="传 history 后，光标在首行按 ↑、末行按 ↓ 翻看发过的消息，翻到底回到正在写的草稿；输入法组字时不翻。onSend 返回的 Promise 失败时，刚发的内容放回输入框；之后又发了新消息或改过内容就不放回，restoreOnError={false} 可关闭。">
         <HistoryCase />
       </Section>
     </div>

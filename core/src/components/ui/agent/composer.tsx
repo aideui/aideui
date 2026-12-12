@@ -26,8 +26,8 @@ type ComposerContextValue = {
   editValue: (value: string) => void;
   /** Steps through history; false when there is nothing to step to. */
   recallHistory: (direction: -1 | 1) => boolean;
-  /** Files the field received from a paste; false when the composer takes no files. */
-  takeFiles: (files: File[], source: ComposerFileSource) => boolean;
+  /** Checks files against the limits and hands on the rest; returns how many were taken. */
+  takeFiles: (files: File[], source: ComposerFileSource) => number;
   openFilePicker?: () => void;
   send: () => void;
   canSend: boolean;
@@ -56,8 +56,9 @@ function useComposer(part: string) {
 export type ComposerProps = {
   children: ReactNode;
   /**
-   * Called with the trimmed text and the quick action picked for it, if any. Return a promise to have the
-   * text and quick action put back when it rejects, unless something new has been typed by then.
+   * Called with the trimmed text and the quick action picked for it, if any. The text is empty only for an
+   * attachment-only send (see hasAttachments). Return a promise to have the message put back when it rejects
+   * (see restoreOnError).
    */
   onSend: ((text: string, quickAction?: ChatInputBarQuickAction) => void) | ((text: string, quickAction?: ChatInputBarQuickAction) => Promise<unknown>);
   /** Controlled draft; omit to let the composer keep it. */
@@ -74,6 +75,14 @@ export type ComposerProps = {
   hasMessages?: boolean;
   /** Keep the draft after sending, e.g. until the host confirms. */
   keepOnSend?: boolean;
+  /**
+   * When onSend returns a promise that rejects, put the text and quick action back, but only for the latest
+   * send and only if nothing was edited since. The composer then handles the rejection, so show the error from
+   * onSend. Defaults to true; false leaves the rejection untouched.
+   */
+  restoreOnError?: boolean;
+  /** The host has attachments ready, so send is allowed with an empty text, as in ChatInputBar. */
+  hasAttachments?: boolean;
   /**
    * Files dropped on the composer, pasted into the field or picked through a `pickFiles` action. Turns those
    * three on; the host uploads them and shows them in ComposerHeader.
@@ -100,13 +109,16 @@ export type ComposerProps = {
  * ComposerSend and lay them out yourself. Same surface, quick-action fan and send button as
  * ChatInputBar, which stays the ready-made version.
  */
-export function Composer({ children, onSend, value: controlled, onValueChange, status = "idle", onStop, disabled = false, placeholder, quickActions = [], hasMessages = false, keepOnSend = false, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale = "zh", className }: ComposerProps) {
+export function Composer({ children, onSend, value: controlled, onValueChange, status = "idle", onStop, disabled = false, placeholder, quickActions = [], hasMessages = false, keepOnSend = false, restoreOnError = true, hasAttachments = false, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale = "zh", className }: ComposerProps) {
   const [draft, setDraft] = useState("");
   const value = controlled ?? draft;
   const setValue = (next: string) => { if (controlled === undefined) setDraft(next); onValueChange?.(next); };
   // A failed send resolves later, so it reads the draft and setters as they are then.
   const latest = useRef({ value, setValue });
   useLayoutEffect(() => { latest.current = { value, setValue }; });
+  // A failed send only comes back if it is still the latest send and nothing was edited after it.
+  const sends = useRef(0);
+  const edits = useRef(0);
   // Where ↑/↓ stand in history, and the draft to come back to past the newest entry.
   const [recall, setRecall] = useState<{ index: number; draft: string } | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -119,13 +131,15 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
   const selectedQuick = quickActions.find(action => action.id === selectedId);
   const input = useRef<HTMLTextAreaElement | null>(null);
   const focusInput = () => input.current?.focus();
-  const canSend = !disabled && status === "idle" && value.trim().length > 0;
+  const canSend = !disabled && status === "idle" && (value.trim().length > 0 || hasAttachments);
   const setQuickOpen = (open: boolean) => setQuick({ hasMessages, open });
   const quickOpen = quick.open && !disabled;
   const takesFiles = Boolean(onFiles) && !disabled;
+  // Losing onFiles or turning disabled mid-drag would otherwise leave the drop target up for the next drag.
+  if (!takesFiles && dragging) setDragging(false);
 
   const takeFiles = (files: File[], source: ComposerFileSource) => {
-    if (!onFiles || disabled || !files.length) return false;
+    if (!onFiles || disabled || !files.length) return 0;
     const rejected: ComposerFileRejection[] = [];
     const taken: File[] = [];
     for (const file of files) {
@@ -136,23 +150,20 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
     }
     if (rejected.length) onFilesRejected?.(rejected, source);
     if (taken.length) onFiles(taken, source);
-    return true;
+    return taken.length;
   };
 
+  // If the host shortens or replaces history mid-walk, ↑ starts again from its newest entry and ↓ returns to the draft.
   const recallHistory = (direction: -1 | 1) => {
-    if (!history?.length) return false;
-    if (direction === -1) {
-      const index = recall ? recall.index - 1 : history.length - 1;
-      if (index < 0) return false;
-      setRecall({ index, draft: recall?.draft ?? value });
-      setValue(history[index]);
-      return true;
-    }
-    if (!recall) return false;
-    const index = recall.index + 1;
-    if (index >= history.length) { setRecall(null); setValue(recall.draft); return true; }
-    setRecall({ ...recall, index });
-    setValue(history[index]);
+    const entries = history ?? [];
+    const from = recall && recall.index < entries.length ? recall.index : entries.length;
+    const index = direction === -1 ? from - 1 : recall ? recall.index + 1 : entries.length;
+    if (direction === -1 && index < 0) return false;
+    if (direction === 1 && !recall) return false;
+    edits.current += 1;
+    if (index >= entries.length) { setRecall(null); setValue(recall?.draft ?? value); return true; }
+    setRecall({ index, draft: recall?.draft ?? value });
+    setValue(entries[index]);
     return true;
   };
 
@@ -160,7 +171,7 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
     onDragEnter: (event: DragEvent<HTMLDivElement>) => {
       if (!hasFiles(event)) return;
       event.preventDefault();
-      dragDepth.current += 1;
+      dragDepth.current = dragging ? dragDepth.current + 1 : 1;
       setDragging(true);
     },
     onDragOver: (event: DragEvent<HTMLDivElement>) => {
@@ -185,7 +196,7 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
   const context: ComposerContextValue = {
     value,
     setValue,
-    editValue: next => { setRecall(null); setValue(next); },
+    editValue: next => { edits.current += 1; setRecall(null); setValue(next); },
     recallHistory,
     takeFiles,
     openFilePicker: takesFiles ? () => picker.current?.click() : undefined,
@@ -198,24 +209,26 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
     quickOpen,
     setQuickOpen,
     selectedQuick,
-    clearQuick: () => { setSelectedId(undefined); setQuickOpen(true); focusInput(); },
+    clearQuick: () => { edits.current += 1; setSelectedId(undefined); setQuickOpen(true); focusInput(); },
     bindInput: element => { input.current = element; },
     focusInput,
     locale,
     send: () => {
       if (!canSend) return;
+      const sentText = value;
       const sentQuickId = selectedQuick?.id;
       const result = onSend(value.trim(), selectedQuick);
+      const after = keepOnSend ? sentText : "";
       if (!keepOnSend) setValue("");
       setSelectedId(undefined);
       setQuickOpen(false);
       setRecall(null);
-      if (!isPromise(result)) return;
-      const sentText = value;
-      // The host still sees the rejection on its own promise; this only puts the message back.
+      const sendNumber = ++sends.current;
+      const edited = edits.current;
+      if (!restoreOnError || !isPromise(result)) return;
       result.then(undefined, () => {
         const current = latest.current;
-        if (current.value.trim() && current.value !== sentText) return;
+        if (sendNumber !== sends.current || edited !== edits.current || current.value !== after) return;
         current.setValue(sentText);
         if (sentQuickId) setSelectedId(sentQuickId);
       });
@@ -238,7 +251,7 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
             selectedId={selectedId}
             disabled={disabled}
             label={pick(locale, "快捷操作", "Quick actions")}
-            onChoose={action => { setSelectedId(action.id); setQuickOpen(false); action.onClick?.(); focusInput(); }}
+            onChoose={action => { edits.current += 1; setSelectedId(action.id); setQuickOpen(false); action.onClick?.(); focusInput(); }}
             onClose={() => { setQuickOpen(false); focusInput(); }}
           />
         )}
@@ -337,7 +350,8 @@ export function ComposerInput({ rows = 2, maxRows = 8, sendOnEnter = true, label
   };
   const onPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
     const files = [...event.clipboardData.files];
-    if (files.length && composer.takeFiles(files, "paste")) event.preventDefault();
+    // Keep the browser's paste when nothing was taken, so text copied with rejected files still lands.
+    if (files.length && composer.takeFiles(files, "paste") > 0) event.preventDefault();
   };
   return (
     <div className="flex min-w-0 items-start gap-2">

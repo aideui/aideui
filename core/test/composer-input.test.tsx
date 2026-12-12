@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { act } from "react";
-import { Composer, ComposerAction, ComposerInput, type ComposerFileRejection, type ComposerFileSource, type ComposerProps } from "../src/components/ui/agent/composer";
+import { Composer, ComposerAction, ComposerInput, ComposerSend, type ComposerFileRejection, type ComposerFileSource, type ComposerProps } from "../src/components/ui/agent/composer";
 import { flush, setup } from "./helpers/dom";
 const protocol = "node:";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -12,8 +12,9 @@ const surface = () => document.querySelector(".forge-composer-surface")!;
 
 async function render(props: Partial<ComposerProps>, children = <ComposerInput />) {
   const env = setup();
-  await act(async () => env.root.render(<Composer onSend={() => undefined} {...props}>{children}</Composer>));
-  return env;
+  const rerender = async (next: Partial<ComposerProps>) => act(async () => env.root.render(<Composer onSend={() => undefined} {...next}>{children}</Composer>));
+  await rerender(props);
+  return { ...env, rerender };
 }
 
 async function dispatch(target: Element, type: string, data: Record<string, unknown>) {
@@ -203,6 +204,126 @@ test("Composer arrows do nothing special without history", async () => {
     await typeText("草稿");
     assert.equal((await key("ArrowUp")).defaultPrevented, false);
     assert.equal(field().value, "草稿");
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("Composer keeps text from a mixed paste when every file is rejected", async () => {
+  const taken: string[] = [];
+  const rejected: string[] = [];
+  const env = await render({ accept: ".pdf", onFiles: files => taken.push(...files.map(item => item.name)), onFilesRejected: rejections => rejected.push(...rejections.map(item => item.reason)) });
+  try {
+    assert.equal((await paste([file("shot.png", "image/png")], "表格里的一行")).defaultPrevented, false, "the text still pastes");
+    assert.deepEqual(taken, []);
+    assert.deepEqual(rejected, ["type"]);
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("Composer restores only the latest unedited send", async () => {
+  const pending: ((reason: Error) => void)[] = [];
+  const done: (() => void)[] = [];
+  const env = await render({ onSend: () => new Promise<void>((resolve, reject) => { done.push(resolve); pending.push(reject); }) });
+  try {
+    await typeText("A");
+    await key("Enter");
+    await typeText("B");
+    await key("Enter");
+    await act(async () => done[1]());
+    await act(async () => pending[0](new Error("A failed")));
+    await flush();
+    assert.equal(field().value, "", "an older send does not come back after a newer one");
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("Composer does not restore over a quick action picked after sending", async () => {
+  let reject: (reason: Error) => void = () => undefined;
+  const sent: (string | undefined)[] = [];
+  const quick = [{ id: "report", label: "生成报表", kind: "docs" as const }, { id: "note", label: "写笔记", kind: "note" as const }];
+  const env = await render({ quickActions: quick, onSend: (_, action) => { sent.push(action?.id); return new Promise<void>((__, fail) => { reject = fail; }); } }, <><ComposerInput /><ComposerAction label="打开快捷卡片" toggleQuickActions /></>);
+  const card = (label: string) => [...document.querySelectorAll<HTMLElement>("button")].find(button => button.textContent?.trim() === label)!;
+  try {
+    await act(async () => card("生成报表").click());
+    await typeText("C");
+    await key("Enter");
+    await act(async () => document.querySelector<HTMLElement>('[aria-label="打开快捷卡片"]')!.click());
+    await act(async () => card("写笔记").click());
+    await act(async () => reject(new Error("C failed")));
+    await flush();
+    assert.equal(field().value, "", "text stays empty");
+    await typeText("D");
+    await key("Enter");
+    assert.deepEqual(sent, ["report", "note"], "the quick action picked after sending is kept");
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("Composer restoreOnError={false} leaves a failed send alone", async () => {
+  let reject: (reason: Error) => void = () => undefined;
+  const env = await render({ restoreOnError: false, onSend: () => new Promise<void>((_, fail) => { reject = fail; }).catch(() => undefined) });
+  try {
+    await typeText("A");
+    await key("Enter");
+    await act(async () => reject(new Error("offline")));
+    await flush();
+    assert.equal(field().value, "");
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("Composer hasAttachments allows sending with an empty text", async () => {
+  const sent: string[] = [];
+  const env = await render({ hasAttachments: true, onSend: text => { sent.push(text); } }, <><ComposerInput /><ComposerSend /></>);
+  try {
+    const send = document.querySelector<HTMLButtonElement>('[aria-label="发送消息"]')!;
+    assert.equal(send.disabled, false);
+    await act(async () => send.click());
+    assert.deepEqual(sent, [""]);
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("Composer history survives the host replacing or clearing it mid-walk", async () => {
+  const env = await render({ history: ["a", "b", "c"] });
+  try {
+    await typeText("草稿");
+    await key("ArrowUp");
+    await key("ArrowUp");
+    assert.equal(field().value, "b");
+    await env.rerender({ history: ["x"] });
+    await key("ArrowUp");
+    assert.equal(field().value, "x", "a shorter history restarts from its newest entry");
+    await env.rerender({ history: [] });
+    assert.equal((await key("ArrowUp")).defaultPrevented, false);
+    assert.equal(field().value, "x");
+    await key("ArrowDown");
+    assert.equal(field().value, "草稿", "↓ still returns to the draft");
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("Composer drops the drag state when it stops taking files", async () => {
+  const props = { onFiles: () => undefined };
+  const env = await render(props);
+  try {
+    const files = [file("a.pdf", "application/pdf")];
+    await drag(surface(), "dragenter", files);
+    assert.ok(document.querySelector(".forge-composer-drop"));
+    await env.rerender({ ...props, disabled: true });
+    assert.equal(document.querySelector(".forge-composer-drop"), null);
+    await env.rerender(props);
+    assert.equal(document.querySelector(".forge-composer-drop"), null, "re-enabling does not bring back a stale target");
+    await drag(surface(), "dragenter", files);
+    await drag(surface(), "dragleave", files);
+    assert.equal(document.querySelector(".forge-composer-drop"), null, "a fresh drag counts from zero");
   } finally {
     await env.cleanup();
   }
