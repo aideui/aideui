@@ -3121,7 +3121,7 @@
               {
                 "name": "chart",
                 "required": false,
-                "type": "{ data: import(\"@aideui/core\").GroupedBarPoint[]; series: import(\"@aideui/core\").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import(\"@aideui/core\").GroupedBarTooltipItem[]; yAxisLabels?: string[] | \"auto\"; heightClass?: string; layout?: import(\"@aideui/core\").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; motion?: import(\"@aideui/core\").MotionPreference; } | undefined"
+                "type": "{ data: import(\"@aideui/core\").GroupedBarPoint[]; series: import(\"@aideui/core\").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import(\"@aideui/core\").GroupedBarTooltipItem[]; yAxisLabels?: string[] | \"auto\"; heightClass?: string; layout?: import(\"@aideui/core\").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: \"zh\" | \"en\"; motion?: import(\"@aideui/core\").MotionPreference; } | undefined"
               },
               {
                 "name": "periods",
@@ -6912,7 +6912,7 @@
               {
                 "name": "trend",
                 "required": false,
-                "type": "{ data: import(\"@aideui/core\").GroupedBarPoint[]; series: import(\"@aideui/core\").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import(\"@aideui/core\").GroupedBarTooltipItem[]; yAxisLabels?: string[] | \"auto\"; heightClass?: string; layout?: import(\"@aideui/core\").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; motion?: import(\"@aideui/core\").MotionPreference; } | undefined"
+                "type": "{ data: import(\"@aideui/core\").GroupedBarPoint[]; series: import(\"@aideui/core\").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import(\"@aideui/core\").GroupedBarTooltipItem[]; yAxisLabels?: string[] | \"auto\"; heightClass?: string; layout?: import(\"@aideui/core\").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: \"zh\" | \"en\"; motion?: import(\"@aideui/core\").MotionPreference; } | undefined"
               },
               {
                 "name": "composition",
@@ -7191,7 +7191,7 @@
               {
                 "name": "trend",
                 "required": false,
-                "type": "{ data: import(\"@aideui/core\").GroupedBarPoint[]; series: import(\"@aideui/core\").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import(\"@aideui/core\").GroupedBarTooltipItem[]; yAxisLabels?: string[] | \"auto\"; heightClass?: string; layout?: import(\"@aideui/core\").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; motion?: import(\"@aideui/core\").MotionPreference; } | undefined"
+                "type": "{ data: import(\"@aideui/core\").GroupedBarPoint[]; series: import(\"@aideui/core\").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import(\"@aideui/core\").GroupedBarTooltipItem[]; yAxisLabels?: string[] | \"auto\"; heightClass?: string; layout?: import(\"@aideui/core\").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: \"zh\" | \"en\"; motion?: import(\"@aideui/core\").MotionPreference; } | undefined"
               },
               {
                 "name": "goals",
