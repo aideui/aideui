@@ -13,14 +13,15 @@ import { DropdownMenu, type DropdownMenuAccent, type DropdownMenuAlign, type Dro
 // ============================================================
 
 export type SplitButtonVariant = "primary" | "secondary" | "tertiary";
-export type SplitButtonEntry = DropdownMenuEntry;
+// Re-exported rather than aliased so its printed type does not depend on where the package is installed.
+export type { DropdownMenuEntry as SplitButtonEntry } from "./dropdown-menu";
 
 /** Other native button attributes (aria-label, name, value, form, id, title, data-*) go to the main button. */
 export type SplitButtonProps = {
   /** Main button label. */
   children: ReactNode;
   /** Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu. */
-  items: SplitButtonEntry[];
+  items: DropdownMenuEntry[];
   onClick?: MouseEventHandler<HTMLButtonElement>;
   color?: ButtonColor;
   variant?: SplitButtonVariant;
