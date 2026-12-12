@@ -1,6 +1,6 @@
 # 主分支与迁移版本 API 对照
 
-基准 main：cac9f216a5ee76d98da48860990f4dfacf00979c。当前 HEAD：79163991831f9ee242a3ad973c2200f01bfd26ab，包含本地未提交源码。
+基准 main：cac9f216a5ee76d98da48860990f4dfacf00979c。当前 HEAD：61258b9d2ed48abed534a502d1a0cb422fddf6b0，包含本地未提交源码。
 
 通过 TypeScript 编译器解析 core 根入口的公开组件与实际参数类型，包含继承属性。以下是静态接口核对，不代表行为、示例或浏览器验收通过。类型文字变化需人工判断是否为破坏性修改。
 
@@ -204,9 +204,10 @@
 | Stepper | 9 | 9 | — | — | — |
 | TabBar | 9 | 9 | — | — | — |
 | ButtonGroup | 8 | 8 | — | — | — |
+| SplitButton | 0 | 305 | children, items, onClick, color, variant, size, iconLeft, loading, loadingLabel, disabled, menuDisabled, menuLabel, menuSide, menuAlign, open, defaultOpen, onOpenChange, accent, type, locale, motion, className, menuClassName, value, form, formAction, formEncType, formMethod, formNoValidate, formTarget, name, defaultChecked, defaultValue, suppressContentEditableWarning, suppressHydrationWarning, accessKey, autoCapitalize, autoFocus, contentEditable, contextMenu, dir, draggable, enterKeyHint, hidden, id, lang, nonce, slot, spellCheck, style, tabIndex, title, translate, radioGroup, role, about, content, datatype, inlist, prefix, property, rel, resource, rev, typeof, vocab, autoCorrect, autoSave, itemProp, itemScope, itemType, itemID, itemRef, results, security, unselectable, popover, popoverTargetAction, popoverTarget, inert, inputMode, is, exportparts, part, aria-activedescendant, aria-atomic, aria-autocomplete, aria-braillelabel, aria-brailleroledescription, aria-busy, aria-checked, aria-colcount, aria-colindex, aria-colindextext, aria-colspan, aria-controls, aria-current, aria-describedby, aria-description, aria-details, aria-disabled, aria-dropeffect, aria-errormessage, aria-expanded, aria-flowto, aria-grabbed, aria-haspopup, aria-hidden, aria-invalid, aria-keyshortcuts, aria-label, aria-labelledby, aria-level, aria-live, aria-modal, aria-multiline, aria-multiselectable, aria-orientation, aria-owns, aria-placeholder, aria-posinset, aria-pressed, aria-readonly, aria-relevant, aria-required, aria-roledescription, aria-rowcount, aria-rowindex, aria-rowindextext, aria-rowspan, aria-selected, aria-setsize, aria-sort, aria-valuemax, aria-valuemin, aria-valuenow, aria-valuetext, dangerouslySetInnerHTML, onCopy, onCopyCapture, onCut, onCutCapture, onPaste, onPasteCapture, onCompositionEnd, onCompositionEndCapture, onCompositionStart, onCompositionStartCapture, onCompositionUpdate, onCompositionUpdateCapture, onFocus, onFocusCapture, onBlur, onBlurCapture, onChange, onChangeCapture, onBeforeInput, onBeforeInputCapture, onInput, onInputCapture, onReset, onResetCapture, onSubmit, onSubmitCapture, onInvalid, onInvalidCapture, onLoad, onLoadCapture, onError, onErrorCapture, onKeyDown, onKeyDownCapture, onKeyPress, onKeyPressCapture, onKeyUp, onKeyUpCapture, onAbort, onAbortCapture, onCanPlay, onCanPlayCapture, onCanPlayThrough, onCanPlayThroughCapture, onDurationChange, onDurationChangeCapture, onEmptied, onEmptiedCapture, onEncrypted, onEncryptedCapture, onEnded, onEndedCapture, onLoadedData, onLoadedDataCapture, onLoadedMetadata, onLoadedMetadataCapture, onLoadStart, onLoadStartCapture, onPause, onPauseCapture, onPlay, onPlayCapture, onPlaying, onPlayingCapture, onProgress, onProgressCapture, onRateChange, onRateChangeCapture, onSeeked, onSeekedCapture, onSeeking, onSeekingCapture, onStalled, onStalledCapture, onSuspend, onSuspendCapture, onTimeUpdate, onTimeUpdateCapture, onVolumeChange, onVolumeChangeCapture, onWaiting, onWaitingCapture, onAuxClick, onAuxClickCapture, onClickCapture, onContextMenu, onContextMenuCapture, onDoubleClick, onDoubleClickCapture, onDrag, onDragCapture, onDragEnd, onDragEndCapture, onDragEnter, onDragEnterCapture, onDragExit, onDragExitCapture, onDragLeave, onDragLeaveCapture, onDragOver, onDragOverCapture, onDragStart, onDragStartCapture, onDrop, onDropCapture, onMouseDown, onMouseDownCapture, onMouseEnter, onMouseLeave, onMouseMove, onMouseMoveCapture, onMouseOut, onMouseOutCapture, onMouseOver, onMouseOverCapture, onMouseUp, onMouseUpCapture, onSelect, onSelectCapture, onTouchCancel, onTouchCancelCapture, onTouchEnd, onTouchEndCapture, onTouchMove, onTouchMoveCapture, onTouchStart, onTouchStartCapture, onPointerDown, onPointerDownCapture, onPointerMove, onPointerMoveCapture, onPointerUp, onPointerUpCapture, onPointerCancel, onPointerCancelCapture, onPointerEnter, onPointerLeave, onPointerOver, onPointerOverCapture, onPointerOut, onPointerOutCapture, onGotPointerCapture, onGotPointerCaptureCapture, onLostPointerCapture, onLostPointerCaptureCapture, onScroll, onScrollCapture, onScrollEnd, onScrollEndCapture, onWheel, onWheelCapture, onAnimationStart, onAnimationStartCapture, onAnimationEnd, onAnimationEndCapture, onAnimationIteration, onAnimationIterationCapture, onToggle, onBeforeToggle, onTransitionCancel, onTransitionCancelCapture, onTransitionEnd, onTransitionEndCapture, onTransitionRun, onTransitionRunCapture, onTransitionStart, onTransitionStartCapture | — | — |
 | TopBar | 3 | 3 | — | — | — |
 | PageHeader | 56 | 56 | — | — | — |
-| Breadcrumbs | 4 | 4 | — | — | — |
+| Breadcrumbs | 4 | 8 | maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel | — | — |
 | Toolbar | 6 | 6 | — | — | — |
 | ToolbarSearchInput | 7 | 7 | — | — | — |
 | ToolbarSelectDropdown | 8 | 8 | — | — | — |
@@ -326,7 +327,7 @@
 | WalletGoalCard | 14 | 14 | — | — | — |
 | ChartHeader | 7 | 7 | — | — | — |
 | ChartMetricRow | 1 | 1 | — | — | — |
-| GroupedBarChart | 6 | 6 | — | — | — |
+| GroupedBarChart | 6 | 17 | layout, showLegend, hiddenSeries, defaultHiddenSeries, onHiddenSeriesChange, showTooltip, formatValue, totalLabel, emptyLabel, locale, motion | — | yAxisLabels |
 | DivergingBarChart | 9 | 9 | — | — | — |
 | InfoRow | 3 | 3 | — | — | — |
 | Alert | 10 | 10 | — | — | — |
@@ -352,7 +353,7 @@
 
 删除：无。
 
-新增：ComposerFileRejection, ComposerFileSource。
+新增：ComposerFileRejection, ComposerFileSource, GroupedBarLayout, SplitButton, SplitButtonEntry, SplitButtonProps, SplitButtonVariant。
 
 ## 智能体与聊天参数明细
 

@@ -1,6 +1,6 @@
 # AideUI 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.14.1，共 765 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.14.1，共 767 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/aideui-skill/SKILL.md)
 
@@ -270,6 +270,8 @@
 | ComposerAction | value | [源码](../../core/src/components/ui/agent/composer.tsx) | [composer](../../skills/aideui-skill/references/components/composer.md) |
 | ComposerActionProps | type | [源码](../../core/src/components/ui/agent/composer.tsx) | [composer](../../skills/aideui-skill/references/components/composer.md) |
 | ComposerCommand | type | [源码](../../core/src/components/ui/chat-input-bar.tsx) | [chat-input-bar](../../skills/aideui-skill/references/components/chat-input-bar.md) |
+| ComposerFileRejection | type | [源码](../../core/src/components/ui/agent/composer.tsx) | [composer](../../skills/aideui-skill/references/components/composer.md) |
+| ComposerFileSource | type | [源码](../../core/src/components/ui/agent/composer.tsx) | [composer](../../skills/aideui-skill/references/components/composer.md) |
 | ComposerHeader | value | [源码](../../core/src/components/ui/agent/composer.tsx) | [composer](../../skills/aideui-skill/references/components/composer.md) |
 | ComposerInput | value | [源码](../../core/src/components/ui/agent/composer.tsx) | [composer](../../skills/aideui-skill/references/components/composer.md) |
 | ComposerInputProps | type | [源码](../../core/src/components/ui/agent/composer.tsx) | [composer](../../skills/aideui-skill/references/components/composer.md) |

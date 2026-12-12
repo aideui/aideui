@@ -1,6 +1,6 @@
 {
   "mainCommit": "cac9f216a5ee76d98da48860990f4dfacf00979c",
-  "currentCommit": "79163991831f9ee242a3ad973c2200f01bfd26ab",
+  "currentCommit": "61258b9d2ed48abed534a502d1a0cb422fddf6b0",
   "main": {
     "exports": [
       "AGENT_PANEL_WIDTH",
@@ -62924,6 +62924,7 @@
       "GridSpan",
       "GroupedBarChart",
       "GroupedBarChartProps",
+      "GroupedBarLayout",
       "GroupedBarPoint",
       "GroupedBarTooltipItem",
       "HalfDonutChart",
@@ -63152,6 +63153,10 @@
       "SmoothLineChart",
       "Spinner",
       "SpinnerSize",
+      "SplitButton",
+      "SplitButtonEntry",
+      "SplitButtonProps",
+      "SplitButtonVariant",
       "Splitter",
       "SplitterProps",
       "StatCard",
@@ -92850,6 +92855,2451 @@
           }
         ]
       },
+      "SplitButton": {
+        "file": "core/src/components/ui/split-button.tsx",
+        "props": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "optional": false,
+            "defaultValue": null,
+            "comment": "Main button label.",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "items",
+            "type": "DropdownMenuEntry[]",
+            "optional": false,
+            "defaultValue": null,
+            "comment": "Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu.",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "onClick",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "color",
+            "type": "\"purple\" | \"blue\" | \"green\" | \"yellow\" | \"black\" | \"red\" | \"dark\" | \"grey\" | \"blue-dark\" | undefined",
+            "optional": true,
+            "defaultValue": "\"blue\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "variant",
+            "type": "SplitButtonVariant | undefined",
+            "optional": true,
+            "defaultValue": "\"primary\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "size",
+            "type": "\"lg\" | \"md\" | \"sm\" | undefined",
+            "optional": true,
+            "defaultValue": "\"lg\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "iconLeft",
+            "type": "ReactNode",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "loading",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": "false",
+            "comment": "Main button only. The menu stays usable while the main action runs.",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "loadingLabel",
+            "type": "ReactNode",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": "false",
+            "comment": "Main button only.",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "menuDisabled",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": "false",
+            "comment": "Menu trigger only.",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "menuLabel",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Accessible name of the menu trigger.",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "menuSide",
+            "type": "DropdownMenuSide | undefined",
+            "optional": true,
+            "defaultValue": "\"bottom\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "menuAlign",
+            "type": "DropdownMenuAlign | undefined",
+            "optional": true,
+            "defaultValue": "\"end\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "open",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "onOpenChange",
+            "type": "((open: boolean) => void) | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "accent",
+            "type": "AccentColor | undefined",
+            "optional": true,
+            "defaultValue": "\"blue\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "type",
+            "type": "\"submit\" | \"reset\" | \"button\" | undefined",
+            "optional": true,
+            "defaultValue": "\"button\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "locale",
+            "type": "\"zh\" | \"en\" | undefined",
+            "optional": true,
+            "defaultValue": "\"zh\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "motion",
+            "type": "MotionPreference | undefined",
+            "optional": true,
+            "defaultValue": "\"auto\"",
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "className",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Class for the outer group.",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "menuClassName",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "core/src/components/ui/split-button.tsx"
+          },
+          {
+            "name": "value",
+            "type": "string | number | readonly string[] | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "form",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "formAction",
+            "type": "string | ((formData: FormData) => void | Promise<void>) | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "formEncType",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "formMethod",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "formNoValidate",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "formTarget",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "name",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "defaultChecked",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "defaultValue",
+            "type": "string | number | readonly string[] | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "suppressContentEditableWarning",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "suppressHydrationWarning",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "accessKey",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "autoCapitalize",
+            "type": "\"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | (string & {}) | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "autoFocus",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "contentEditable",
+            "type": "Booleanish | \"inherit\" | \"plaintext-only\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "contextMenu",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "dir",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "draggable",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "enterKeyHint",
+            "type": "\"search\" | \"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"send\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "hidden",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "id",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "lang",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "nonce",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "slot",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "spellCheck",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "style",
+            "type": "CSSProperties | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "tabIndex",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "title",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "translate",
+            "type": "\"yes\" | \"no\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "radioGroup",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "role",
+            "type": "AriaRole | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "about",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "content",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "datatype",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "inlist",
+            "type": "any",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "prefix",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "property",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "rel",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "resource",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "rev",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "typeof",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "vocab",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "autoCorrect",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "autoSave",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "itemProp",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "itemScope",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "itemType",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "itemID",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "itemRef",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "results",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "security",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "unselectable",
+            "type": "\"off\" | \"on\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "popover",
+            "type": "\"\" | \"auto\" | \"manual\" | \"hint\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "popoverTargetAction",
+            "type": "\"toggle\" | \"show\" | \"hide\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "popoverTarget",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "inert",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "inputMode",
+            "type": "\"none\" | \"search\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Hints at the type of data that might be entered by the user while editing the element or its contents",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "is",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Specify that a standard HTML element should behave like a defined custom built-in element",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "exportparts",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "part",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-activedescendant",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-atomic",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-autocomplete",
+            "type": "\"none\" | \"list\" | \"inline\" | \"both\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-braillelabel",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a string value that labels the current element, which is intended to be converted into Braille.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-brailleroledescription",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a human-readable, author-localized abbreviated description for the role of an element, which is intended to be converted into Braille.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-busy",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-checked",
+            "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates the current \"checked\" state of checkboxes, radio buttons, and other widgets.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-colcount",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the total number of columns in a table, grid, or treegrid.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-colindex",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-colindextext",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a human readable text alternative of aria-colindex.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-colspan",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-controls",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-current",
+            "type": "boolean | \"date\" | \"step\" | \"true\" | \"false\" | \"page\" | \"location\" | \"time\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates the element that represents the current item within a container or set of related elements.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-describedby",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies the element (or elements) that describes the object.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-description",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a string value that describes or annotates the current element.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-details",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies the element that provides a detailed, extended description for the object.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-disabled",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-dropeffect",
+            "type": "\"none\" | \"link\" | \"copy\" | \"execute\" | \"move\" | \"popup\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates what functions can be performed when a dragged object is released on the drop target.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-errormessage",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies the element that provides an error message for the object.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-expanded",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-flowto",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies the next element (or elements) in an alternate reading order of content which, at the user's discretion,\nallows assistive technology to override the general default of reading in document source order.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-grabbed",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates an element's \"grabbed\" state in a drag-and-drop operation.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-haspopup",
+            "type": "boolean | \"true\" | \"false\" | \"dialog\" | \"grid\" | \"listbox\" | \"menu\" | \"tree\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-hidden",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates whether the element is exposed to an accessibility API.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-invalid",
+            "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates the entered value does not conform to the format expected by the application.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-keyshortcuts",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-label",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a string value that labels the current element.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-labelledby",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies the element (or elements) that labels the current element.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-level",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the hierarchical level of an element within a structure.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-live",
+            "type": "\"off\" | \"assertive\" | \"polite\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-modal",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates whether an element is modal when displayed.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-multiline",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates whether a text box accepts multiple lines of input or only a single line.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-multiselectable",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates that the user may select more than one item from the current selectable descendants.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-orientation",
+            "type": "\"horizontal\" | \"vertical\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-owns",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship\nbetween DOM elements where the DOM hierarchy cannot be used to represent the relationship.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-placeholder",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value.\nA hint could be a sample value or a brief description of the expected format.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-posinset",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines an element's number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-pressed",
+            "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates the current \"pressed\" state of toggle buttons.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-readonly",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates that the element is not editable, but is otherwise operable.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-relevant",
+            "type": "\"text\" | \"additions\" | \"additions removals\" | \"additions text\" | \"all\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-required",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates that user input is required on the element before a form may be submitted.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-roledescription",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a human-readable, author-localized description for the role of an element.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-rowcount",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the total number of rows in a table, grid, or treegrid.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-rowindex",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines an element's row index or position with respect to the total number of rows within a table, grid, or treegrid.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-rowindextext",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines a human readable text alternative of aria-rowindex.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-rowspan",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-selected",
+            "type": "Booleanish | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates the current \"selected\" state of various widgets.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-setsize",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-sort",
+            "type": "\"none\" | \"ascending\" | \"descending\" | \"other\" | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Indicates if items in a table or grid are sorted in ascending or descending order.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-valuemax",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the maximum allowed value for a range widget.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-valuemin",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the minimum allowed value for a range widget.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-valuenow",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the current value for a range widget.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "aria-valuetext",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Defines the human readable text alternative of aria-valuenow for a range widget.",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "dangerouslySetInnerHTML",
+            "type": "{ __html: string | TrustedHTML; } | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCopy",
+            "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCopyCapture",
+            "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCut",
+            "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCutCapture",
+            "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPaste",
+            "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPasteCapture",
+            "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCompositionEnd",
+            "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCompositionEndCapture",
+            "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCompositionStart",
+            "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCompositionStartCapture",
+            "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCompositionUpdate",
+            "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCompositionUpdateCapture",
+            "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onFocus",
+            "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onFocusCapture",
+            "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onBlur",
+            "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onBlurCapture",
+            "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onChange",
+            "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onChangeCapture",
+            "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onBeforeInput",
+            "type": "InputEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onBeforeInputCapture",
+            "type": "InputEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onInput",
+            "type": "InputEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onInputCapture",
+            "type": "InputEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onReset",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onResetCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSubmit",
+            "type": "SubmitEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSubmitCapture",
+            "type": "SubmitEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onInvalid",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onInvalidCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoad",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoadCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onError",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onErrorCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onKeyDown",
+            "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onKeyDownCapture",
+            "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onKeyPress",
+            "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onKeyPressCapture",
+            "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onKeyUp",
+            "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onKeyUpCapture",
+            "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAbort",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAbortCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCanPlay",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCanPlayCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCanPlayThrough",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onCanPlayThroughCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDurationChange",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDurationChangeCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onEmptied",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onEmptiedCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onEncrypted",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onEncryptedCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onEnded",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onEndedCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoadedData",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoadedDataCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoadedMetadata",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoadedMetadataCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoadStart",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLoadStartCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPause",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPauseCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPlay",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPlayCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPlaying",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPlayingCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onProgress",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onProgressCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onRateChange",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onRateChangeCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSeeked",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSeekedCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSeeking",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSeekingCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onStalled",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onStalledCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSuspend",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSuspendCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTimeUpdate",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTimeUpdateCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onVolumeChange",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onVolumeChangeCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onWaiting",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onWaitingCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAuxClick",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAuxClickCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onClickCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onContextMenu",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onContextMenuCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDoubleClick",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDoubleClickCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDrag",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragEnd",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragEndCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragEnter",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragEnterCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragExit",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragExitCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragLeave",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragLeaveCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragOver",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragOverCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragStart",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDragStartCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDrop",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onDropCapture",
+            "type": "DragEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseDown",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseDownCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseEnter",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseLeave",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseMove",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseMoveCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseOut",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseOutCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseOver",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseOverCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseUp",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onMouseUpCapture",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSelect",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onSelectCapture",
+            "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchCancel",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchCancelCapture",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchEnd",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchEndCapture",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchMove",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchMoveCapture",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchStart",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTouchStartCapture",
+            "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerDown",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerDownCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerMove",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerMoveCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerUp",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerUpCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerCancel",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerCancelCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerEnter",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerLeave",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerOver",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerOverCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerOut",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onPointerOutCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onGotPointerCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onGotPointerCaptureCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLostPointerCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onLostPointerCaptureCapture",
+            "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onScroll",
+            "type": "UIEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onScrollCapture",
+            "type": "UIEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onScrollEnd",
+            "type": "UIEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onScrollEndCapture",
+            "type": "UIEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onWheel",
+            "type": "WheelEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onWheelCapture",
+            "type": "WheelEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAnimationStart",
+            "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAnimationStartCapture",
+            "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAnimationEnd",
+            "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAnimationEndCapture",
+            "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAnimationIteration",
+            "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onAnimationIterationCapture",
+            "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onToggle",
+            "type": "ToggleEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onBeforeToggle",
+            "type": "ToggleEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionCancel",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionCancelCapture",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionEnd",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionEndCapture",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionRun",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionRunCapture",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionStart",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          },
+          {
+            "name": "onTransitionStartCapture",
+            "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "",
+            "file": "node_modules/.pnpm/@types+react@19.2.14/node_modules/@types/react/index.d.ts"
+          }
+        ]
+      },
       "TopBar": {
         "file": "core/src/components/ui/topbar.tsx",
         "props": [
@@ -93365,6 +95815,38 @@
             "optional": true,
             "defaultValue": "\"面包屑导航\"",
             "comment": "",
+            "file": "core/src/components/ui/breadcrumbs.tsx"
+          },
+          {
+            "name": "maxItems",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Folding threshold, not a cap on visible crumbs: once there are more items than this, the middle\nfolds into a \"…\" menu and itemsBeforeCollapse + \"…\" + itemsAfterCollapse are shown.",
+            "file": "core/src/components/ui/breadcrumbs.tsx"
+          },
+          {
+            "name": "itemsBeforeCollapse",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Items kept before the \"…\" when collapsed. Default 1; invalid values fall back to 1, negatives to 0.",
+            "file": "core/src/components/ui/breadcrumbs.tsx"
+          },
+          {
+            "name": "itemsAfterCollapse",
+            "type": "number | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Items kept after the \"…\" when collapsed. Default 1 and at least 1, so the current page stays visible.",
+            "file": "core/src/components/ui/breadcrumbs.tsx"
+          },
+          {
+            "name": "expandLabel",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": "\"显示更多路径\"",
+            "comment": "Accessible name of the \"…\" button.",
             "file": "core/src/components/ui/breadcrumbs.tsx"
           }
         ]
@@ -106908,7 +109390,7 @@
             "type": "number | undefined",
             "optional": true,
             "defaultValue": "6",
-            "comment": "",
+            "comment": "Highlighted category. While `showTooltip` is on, the hovered or focused category takes over.",
             "file": "core/src/components/ui/charts/dashboard-charts.tsx"
           },
           {
@@ -106916,15 +109398,15 @@
             "type": "GroupedBarTooltipItem[] | undefined",
             "optional": true,
             "defaultValue": null,
-            "comment": "",
+            "comment": "Static tooltip pinned above the chart. Prefer `showTooltip` for values that follow the pointer.",
             "file": "core/src/components/ui/charts/dashboard-charts.tsx"
           },
           {
             "name": "yAxisLabels",
-            "type": "string[] | undefined",
+            "type": "\"auto\" | string[] | undefined",
             "optional": true,
             "defaultValue": "defaultYAxis",
-            "comment": "",
+            "comment": "Axis labels from top to bottom. `\"auto\"` derives round ticks from the visible series, formats them with `formatValue` and draws bars from a zero baseline.",
             "file": "core/src/components/ui/charts/dashboard-charts.tsx"
           },
           {
@@ -106933,6 +109415,94 @@
             "optional": true,
             "defaultValue": "\"h-56\"",
             "comment": "",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "layout",
+            "type": "GroupedBarLayout | undefined",
+            "optional": true,
+            "defaultValue": "\"grouped\"",
+            "comment": "`grouped` (default) places series side by side; `stacked` piles positive values up and negative values down from zero.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "showLegend",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": "false",
+            "comment": "Renders the series as toggle buttons above the chart.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "hiddenSeries",
+            "type": "string[] | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Controlled hidden series, matched by `series[].id` (falls back to `label`).",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "defaultHiddenSeries",
+            "type": "string[] | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Series hidden on first render when `hiddenSeries` is not controlled.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "onHiddenSeriesChange",
+            "type": "((hiddenSeries: string[]) => void) | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Receives the next hidden series ids. The legend never hides the last visible series.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "showTooltip",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": "false",
+            "comment": "Shows every visible series value for the hovered or focused category, plus the total when stacked.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "formatValue",
+            "type": "((value: number) => string) | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Formats tooltip values and `\"auto\"` axis ticks. Default: locale number format.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "totalLabel",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Tooltip label for the stacked total. Default follows `locale`.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "emptyLabel",
+            "type": "string | undefined",
+            "optional": true,
+            "defaultValue": null,
+            "comment": "Shown when a controlled `hiddenSeries` hides every series. Default follows `locale`.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "locale",
+            "type": "\"zh\" | \"en\" | undefined",
+            "optional": true,
+            "defaultValue": "\"zh\"",
+            "comment": "Language of the built-in legend, tooltip and empty-state text.",
+            "file": "core/src/components/ui/charts/dashboard-charts.tsx"
+          },
+          {
+            "name": "motion",
+            "type": "MotionPreference | undefined",
+            "optional": true,
+            "defaultValue": "\"auto\"",
+            "comment": "`auto` animates layout and visibility changes unless the system prefers reduced motion; `none` switches instantly.",
             "file": "core/src/components/ui/charts/dashboard-charts.tsx"
           }
         ]
@@ -116494,6 +119064,145 @@
           }
         ]
       },
+      "SplitButtonProps": {
+        "type": "{\n  /** Main button label. */\n  children: ReactNode;\n  /** Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu. */\n  items: SplitButtonEntry[];\n  onClick?: MouseEventHandler<HTMLButtonElement>;\n  color?: ButtonColor;\n  variant?: SplitButtonVariant;\n  size?: ButtonSize;\n  iconLeft?: ReactNode;\n  /** Main button only. The menu stays usable while the main action runs. */\n  loading?: boolean;\n  loadingLabel?: ReactNode;\n  /** Main button only. */\n  disabled?: boolean;\n  /** Menu trigger only. */\n  menuDisabled?: boolean;\n  /** Accessible name of the menu trigger. */\n  menuLabel?: string;\n  menuSide?: DropdownMenuSide;\n  menuAlign?: DropdownMenuAlign;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  accent?: DropdownMenuAccent;\n  type?: \"button\" | \"submit\" | \"reset\";\n  locale?: \"zh\" | \"en\";\n  motion?: MotionPreference;\n  /** Class for the outer group. */\n  className?: string;\n  menuClassName?: string;\n} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"color\" | \"type\" | \"disabled\" | \"onClick\" | \"className\">",
+        "fields": [
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "optional": false
+          },
+          {
+            "name": "items",
+            "type": "DropdownMenuEntry[]",
+            "optional": false
+          },
+          {
+            "name": "onClick",
+            "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+            "optional": true
+          },
+          {
+            "name": "color",
+            "type": "\"purple\" | \"blue\" | \"green\" | \"yellow\" | \"black\" | \"red\" | \"dark\" | \"grey\" | \"blue-dark\" | undefined",
+            "optional": true
+          },
+          {
+            "name": "variant",
+            "type": "SplitButtonVariant | undefined",
+            "optional": true
+          },
+          {
+            "name": "size",
+            "type": "\"lg\" | \"md\" | \"sm\" | undefined",
+            "optional": true
+          },
+          {
+            "name": "iconLeft",
+            "type": "ReactNode",
+            "optional": true
+          },
+          {
+            "name": "loading",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "loadingLabel",
+            "type": "ReactNode",
+            "optional": true
+          },
+          {
+            "name": "disabled",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "menuDisabled",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "menuLabel",
+            "type": "string | undefined",
+            "optional": true
+          },
+          {
+            "name": "menuSide",
+            "type": "DropdownMenuSide | undefined",
+            "optional": true
+          },
+          {
+            "name": "menuAlign",
+            "type": "DropdownMenuAlign | undefined",
+            "optional": true
+          },
+          {
+            "name": "open",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "defaultOpen",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "onOpenChange",
+            "type": "((open: boolean) => void) | undefined",
+            "optional": true
+          },
+          {
+            "name": "accent",
+            "type": "import(\"/Users/hesong/Documents/gihub_space/aideui/.claude/worktrees/agent-a75bfc8f3a9cd9597/core/src/index\").AccentColor | undefined",
+            "optional": true
+          },
+          {
+            "name": "type",
+            "type": "\"submit\" | \"reset\" | \"button\" | undefined",
+            "optional": true
+          },
+          {
+            "name": "locale",
+            "type": "\"zh\" | \"en\" | undefined",
+            "optional": true
+          },
+          {
+            "name": "motion",
+            "type": "MotionPreference | undefined",
+            "optional": true
+          },
+          {
+            "name": "className",
+            "type": "string | undefined",
+            "optional": true
+          },
+          {
+            "name": "menuClassName",
+            "type": "string | undefined",
+            "optional": true
+          }
+        ]
+      },
+      "SplitButtonVariant": {
+        "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+        "fields": []
+      },
+      "SplitButtonEntry": {
+        "type": "DropdownMenuEntry",
+        "fields": [
+          {
+            "name": "key",
+            "type": "string | undefined",
+            "optional": true
+          },
+          {
+            "name": "type",
+            "type": "\"checkbox\" | \"group\" | \"submenu\" | \"item\" | \"divider\" | undefined",
+            "optional": true
+          }
+        ]
+      },
       "TopBarColor": {
         "type": "keyof typeof topbarColors",
         "fields": []
@@ -124030,12 +126739,67 @@
           },
           {
             "name": "yAxisLabels",
-            "type": "string[] | undefined",
+            "type": "\"auto\" | string[] | undefined",
             "optional": true
           },
           {
             "name": "heightClass",
             "type": "string | undefined",
+            "optional": true
+          },
+          {
+            "name": "layout",
+            "type": "GroupedBarLayout | undefined",
+            "optional": true
+          },
+          {
+            "name": "showLegend",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "hiddenSeries",
+            "type": "string[] | undefined",
+            "optional": true
+          },
+          {
+            "name": "defaultHiddenSeries",
+            "type": "string[] | undefined",
+            "optional": true
+          },
+          {
+            "name": "onHiddenSeriesChange",
+            "type": "((hiddenSeries: string[]) => void) | undefined",
+            "optional": true
+          },
+          {
+            "name": "showTooltip",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "formatValue",
+            "type": "((value: number) => string) | undefined",
+            "optional": true
+          },
+          {
+            "name": "totalLabel",
+            "type": "string | undefined",
+            "optional": true
+          },
+          {
+            "name": "emptyLabel",
+            "type": "string | undefined",
+            "optional": true
+          },
+          {
+            "name": "locale",
+            "type": "\"zh\" | \"en\" | undefined",
+            "optional": true
+          },
+          {
+            "name": "motion",
+            "type": "MotionPreference | undefined",
             "optional": true
           }
         ]
@@ -124110,8 +126874,13 @@
         ]
       },
       "ChartMetricSeries": {
-        "type": "{\n  label: string;\n  colorClass: string;\n  value?: string;\n  trend?: ChartTrend;\n  trendValue?: string;\n}",
+        "type": "{\n  /** Stable identity for legend toggles and `hiddenSeries`. Defaults to `label`; set it when labels repeat. */\n  id?: string;\n  label: string;\n  colorClass: string;\n  value?: string;\n  trend?: ChartTrend;\n  trendValue?: string;\n}",
         "fields": [
+          {
+            "name": "id",
+            "type": "string | undefined",
+            "optional": true
+          },
           {
             "name": "label",
             "type": "string",
@@ -124163,6 +126932,10 @@
             "optional": true
           }
         ]
+      },
+      "GroupedBarLayout": {
+        "type": "\"grouped\" | \"stacked\"",
+        "fields": []
       },
       "InfoRowProps": {
         "type": "InfoRowProps",
@@ -126382,6 +129155,321 @@
       "changed": []
     },
     {
+      "name": "SplitButton",
+      "file": "core/src/components/ui/split-button.tsx",
+      "mainCount": 0,
+      "currentCount": 305,
+      "added": [
+        "children",
+        "items",
+        "onClick",
+        "color",
+        "variant",
+        "size",
+        "iconLeft",
+        "loading",
+        "loadingLabel",
+        "disabled",
+        "menuDisabled",
+        "menuLabel",
+        "menuSide",
+        "menuAlign",
+        "open",
+        "defaultOpen",
+        "onOpenChange",
+        "accent",
+        "type",
+        "locale",
+        "motion",
+        "className",
+        "menuClassName",
+        "value",
+        "form",
+        "formAction",
+        "formEncType",
+        "formMethod",
+        "formNoValidate",
+        "formTarget",
+        "name",
+        "defaultChecked",
+        "defaultValue",
+        "suppressContentEditableWarning",
+        "suppressHydrationWarning",
+        "accessKey",
+        "autoCapitalize",
+        "autoFocus",
+        "contentEditable",
+        "contextMenu",
+        "dir",
+        "draggable",
+        "enterKeyHint",
+        "hidden",
+        "id",
+        "lang",
+        "nonce",
+        "slot",
+        "spellCheck",
+        "style",
+        "tabIndex",
+        "title",
+        "translate",
+        "radioGroup",
+        "role",
+        "about",
+        "content",
+        "datatype",
+        "inlist",
+        "prefix",
+        "property",
+        "rel",
+        "resource",
+        "rev",
+        "typeof",
+        "vocab",
+        "autoCorrect",
+        "autoSave",
+        "itemProp",
+        "itemScope",
+        "itemType",
+        "itemID",
+        "itemRef",
+        "results",
+        "security",
+        "unselectable",
+        "popover",
+        "popoverTargetAction",
+        "popoverTarget",
+        "inert",
+        "inputMode",
+        "is",
+        "exportparts",
+        "part",
+        "aria-activedescendant",
+        "aria-atomic",
+        "aria-autocomplete",
+        "aria-braillelabel",
+        "aria-brailleroledescription",
+        "aria-busy",
+        "aria-checked",
+        "aria-colcount",
+        "aria-colindex",
+        "aria-colindextext",
+        "aria-colspan",
+        "aria-controls",
+        "aria-current",
+        "aria-describedby",
+        "aria-description",
+        "aria-details",
+        "aria-disabled",
+        "aria-dropeffect",
+        "aria-errormessage",
+        "aria-expanded",
+        "aria-flowto",
+        "aria-grabbed",
+        "aria-haspopup",
+        "aria-hidden",
+        "aria-invalid",
+        "aria-keyshortcuts",
+        "aria-label",
+        "aria-labelledby",
+        "aria-level",
+        "aria-live",
+        "aria-modal",
+        "aria-multiline",
+        "aria-multiselectable",
+        "aria-orientation",
+        "aria-owns",
+        "aria-placeholder",
+        "aria-posinset",
+        "aria-pressed",
+        "aria-readonly",
+        "aria-relevant",
+        "aria-required",
+        "aria-roledescription",
+        "aria-rowcount",
+        "aria-rowindex",
+        "aria-rowindextext",
+        "aria-rowspan",
+        "aria-selected",
+        "aria-setsize",
+        "aria-sort",
+        "aria-valuemax",
+        "aria-valuemin",
+        "aria-valuenow",
+        "aria-valuetext",
+        "dangerouslySetInnerHTML",
+        "onCopy",
+        "onCopyCapture",
+        "onCut",
+        "onCutCapture",
+        "onPaste",
+        "onPasteCapture",
+        "onCompositionEnd",
+        "onCompositionEndCapture",
+        "onCompositionStart",
+        "onCompositionStartCapture",
+        "onCompositionUpdate",
+        "onCompositionUpdateCapture",
+        "onFocus",
+        "onFocusCapture",
+        "onBlur",
+        "onBlurCapture",
+        "onChange",
+        "onChangeCapture",
+        "onBeforeInput",
+        "onBeforeInputCapture",
+        "onInput",
+        "onInputCapture",
+        "onReset",
+        "onResetCapture",
+        "onSubmit",
+        "onSubmitCapture",
+        "onInvalid",
+        "onInvalidCapture",
+        "onLoad",
+        "onLoadCapture",
+        "onError",
+        "onErrorCapture",
+        "onKeyDown",
+        "onKeyDownCapture",
+        "onKeyPress",
+        "onKeyPressCapture",
+        "onKeyUp",
+        "onKeyUpCapture",
+        "onAbort",
+        "onAbortCapture",
+        "onCanPlay",
+        "onCanPlayCapture",
+        "onCanPlayThrough",
+        "onCanPlayThroughCapture",
+        "onDurationChange",
+        "onDurationChangeCapture",
+        "onEmptied",
+        "onEmptiedCapture",
+        "onEncrypted",
+        "onEncryptedCapture",
+        "onEnded",
+        "onEndedCapture",
+        "onLoadedData",
+        "onLoadedDataCapture",
+        "onLoadedMetadata",
+        "onLoadedMetadataCapture",
+        "onLoadStart",
+        "onLoadStartCapture",
+        "onPause",
+        "onPauseCapture",
+        "onPlay",
+        "onPlayCapture",
+        "onPlaying",
+        "onPlayingCapture",
+        "onProgress",
+        "onProgressCapture",
+        "onRateChange",
+        "onRateChangeCapture",
+        "onSeeked",
+        "onSeekedCapture",
+        "onSeeking",
+        "onSeekingCapture",
+        "onStalled",
+        "onStalledCapture",
+        "onSuspend",
+        "onSuspendCapture",
+        "onTimeUpdate",
+        "onTimeUpdateCapture",
+        "onVolumeChange",
+        "onVolumeChangeCapture",
+        "onWaiting",
+        "onWaitingCapture",
+        "onAuxClick",
+        "onAuxClickCapture",
+        "onClickCapture",
+        "onContextMenu",
+        "onContextMenuCapture",
+        "onDoubleClick",
+        "onDoubleClickCapture",
+        "onDrag",
+        "onDragCapture",
+        "onDragEnd",
+        "onDragEndCapture",
+        "onDragEnter",
+        "onDragEnterCapture",
+        "onDragExit",
+        "onDragExitCapture",
+        "onDragLeave",
+        "onDragLeaveCapture",
+        "onDragOver",
+        "onDragOverCapture",
+        "onDragStart",
+        "onDragStartCapture",
+        "onDrop",
+        "onDropCapture",
+        "onMouseDown",
+        "onMouseDownCapture",
+        "onMouseEnter",
+        "onMouseLeave",
+        "onMouseMove",
+        "onMouseMoveCapture",
+        "onMouseOut",
+        "onMouseOutCapture",
+        "onMouseOver",
+        "onMouseOverCapture",
+        "onMouseUp",
+        "onMouseUpCapture",
+        "onSelect",
+        "onSelectCapture",
+        "onTouchCancel",
+        "onTouchCancelCapture",
+        "onTouchEnd",
+        "onTouchEndCapture",
+        "onTouchMove",
+        "onTouchMoveCapture",
+        "onTouchStart",
+        "onTouchStartCapture",
+        "onPointerDown",
+        "onPointerDownCapture",
+        "onPointerMove",
+        "onPointerMoveCapture",
+        "onPointerUp",
+        "onPointerUpCapture",
+        "onPointerCancel",
+        "onPointerCancelCapture",
+        "onPointerEnter",
+        "onPointerLeave",
+        "onPointerOver",
+        "onPointerOverCapture",
+        "onPointerOut",
+        "onPointerOutCapture",
+        "onGotPointerCapture",
+        "onGotPointerCaptureCapture",
+        "onLostPointerCapture",
+        "onLostPointerCaptureCapture",
+        "onScroll",
+        "onScrollCapture",
+        "onScrollEnd",
+        "onScrollEndCapture",
+        "onWheel",
+        "onWheelCapture",
+        "onAnimationStart",
+        "onAnimationStartCapture",
+        "onAnimationEnd",
+        "onAnimationEndCapture",
+        "onAnimationIteration",
+        "onAnimationIterationCapture",
+        "onToggle",
+        "onBeforeToggle",
+        "onTransitionCancel",
+        "onTransitionCancelCapture",
+        "onTransitionEnd",
+        "onTransitionEndCapture",
+        "onTransitionRun",
+        "onTransitionRunCapture",
+        "onTransitionStart",
+        "onTransitionStartCapture"
+      ],
+      "removed": [],
+      "changed": []
+    },
+    {
       "name": "TopBar",
       "file": "core/src/components/ui/topbar.tsx",
       "mainCount": 3,
@@ -126403,8 +129491,13 @@
       "name": "Breadcrumbs",
       "file": "core/src/components/ui/breadcrumbs.tsx",
       "mainCount": 4,
-      "currentCount": 4,
-      "added": [],
+      "currentCount": 8,
+      "added": [
+        "maxItems",
+        "itemsBeforeCollapse",
+        "itemsAfterCollapse",
+        "expandLabel"
+      ],
       "removed": [],
       "changed": []
     },
@@ -127497,10 +130590,24 @@
       "name": "GroupedBarChart",
       "file": "core/src/components/ui/charts/dashboard-charts.tsx",
       "mainCount": 6,
-      "currentCount": 6,
-      "added": [],
+      "currentCount": 17,
+      "added": [
+        "layout",
+        "showLegend",
+        "hiddenSeries",
+        "defaultHiddenSeries",
+        "onHiddenSeriesChange",
+        "showTooltip",
+        "formatValue",
+        "totalLabel",
+        "emptyLabel",
+        "locale",
+        "motion"
+      ],
       "removed": [],
-      "changed": []
+      "changed": [
+        "yAxisLabels"
+      ]
     },
     {
       "name": "DivergingBarChart",
@@ -127686,6 +130793,11 @@
   "removedExports": [],
   "addedExports": [
     "ComposerFileRejection",
-    "ComposerFileSource"
+    "ComposerFileSource",
+    "GroupedBarLayout",
+    "SplitButton",
+    "SplitButtonEntry",
+    "SplitButtonProps",
+    "SplitButtonVariant"
   ]
 }
