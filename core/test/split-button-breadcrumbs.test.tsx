@@ -182,6 +182,12 @@ test("Breadcrumbs folded menu: plain-text item disabled, href item is a link, Es
     await press(document.querySelector<HTMLElement>('[role="menu"]')!, "Escape");
     assert.equal(more.getAttribute("aria-expanded"), "false");
     assert.equal(document.activeElement, more);
+
+    await press(more, "ArrowDown");
+    const link = menuItems()[1];
+    link.addEventListener("click", event => event.preventDefault());
+    await click(link);
+    assert.equal(more.getAttribute("aria-expanded"), "false");
   } finally { await env.cleanup(); }
 });
 
