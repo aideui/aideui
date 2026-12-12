@@ -10,6 +10,23 @@ const file = (name: string, type: string, size = 3) => new window.File(["x".repe
 const field = () => document.querySelector("textarea")!;
 const surface = () => document.querySelector(".forge-composer-surface")!;
 
+// A failed send is put back but not swallowed: its error still surfaces as an unhandled rejection.
+// node:test fails a test on any unhandled rejection, so its listeners step aside while these are collected.
+function watchUnhandled() {
+  const messages: string[] = [];
+  const runner = process.listeners("unhandledRejection");
+  const listener = (reason: unknown) => { messages.push(reason instanceof Error ? reason.message : String(reason)); };
+  process.removeAllListeners("unhandledRejection");
+  process.on("unhandledRejection", listener);
+  return {
+    messages,
+    stop: () => {
+      process.off("unhandledRejection", listener);
+      for (const handler of runner) process.on("unhandledRejection", handler);
+    },
+  };
+}
+
 async function render(props: Partial<ComposerProps>, children = <ComposerInput />) {
   const env = setup();
   const rerender = async (next: Partial<ComposerProps>) => act(async () => env.root.render(<Composer onSend={() => undefined} {...next}>{children}</Composer>));
@@ -136,6 +153,7 @@ test("Composer puts the message back when an async send rejects", async () => {
       return new Promise<void>((_, fail) => { reject = fail; });
     },
   });
+  const surfaced = watchUnhandled();
   try {
     await typeText("  导出报表 ");
     await key("Enter");
@@ -150,7 +168,9 @@ test("Composer puts the message back when an async send rejects", async () => {
     await act(async () => reject(new Error("offline")));
     await flush();
     assert.equal(field().value, "新的一条", "a newer draft is not overwritten");
+    assert.deepEqual(surfaced.messages, ["offline", "offline"], "both errors still surface after the restore check");
   } finally {
+    surfaced.stop();
     await env.cleanup();
   }
 });
@@ -226,6 +246,7 @@ test("Composer restores only the latest unedited send", async () => {
   const pending: ((reason: Error) => void)[] = [];
   const done: (() => void)[] = [];
   const env = await render({ onSend: () => new Promise<void>((resolve, reject) => { done.push(resolve); pending.push(reject); }) });
+  const surfaced = watchUnhandled();
   try {
     await typeText("A");
     await key("Enter");
@@ -235,7 +256,9 @@ test("Composer restores only the latest unedited send", async () => {
     await act(async () => pending[0](new Error("A failed")));
     await flush();
     assert.equal(field().value, "", "an older send does not come back after a newer one");
+    assert.deepEqual(surfaced.messages, ["A failed"]);
   } finally {
+    surfaced.stop();
     await env.cleanup();
   }
 });
@@ -246,6 +269,7 @@ test("Composer does not restore over a quick action picked after sending", async
   const quick = [{ id: "report", label: "生成报表", kind: "docs" as const }, { id: "note", label: "写笔记", kind: "note" as const }];
   const env = await render({ quickActions: quick, onSend: (_, action) => { sent.push(action?.id); return new Promise<void>((__, fail) => { reject = fail; }); } }, <><ComposerInput /><ComposerAction label="打开快捷卡片" toggleQuickActions /></>);
   const card = (label: string) => [...document.querySelectorAll<HTMLElement>("button")].find(button => button.textContent?.trim() === label)!;
+  const surfaced = watchUnhandled();
   try {
     await act(async () => card("生成报表").click());
     await typeText("C");
@@ -258,7 +282,9 @@ test("Composer does not restore over a quick action picked after sending", async
     await typeText("D");
     await key("Enter");
     assert.deepEqual(sent, ["report", "note"], "the quick action picked after sending is kept");
+    assert.deepEqual(surfaced.messages, ["C failed"]);
   } finally {
+    surfaced.stop();
     await env.cleanup();
   }
 });

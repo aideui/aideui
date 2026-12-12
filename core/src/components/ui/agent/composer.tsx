@@ -77,8 +77,9 @@ export type ComposerProps = {
   keepOnSend?: boolean;
   /**
    * When onSend returns a promise that rejects, put the text and quick action back, but only for the latest
-   * send and only if nothing was edited since. The composer then handles the rejection, so show the error from
-   * onSend. Defaults to true; false leaves the rejection untouched.
+   * send and only if nothing was edited since. The composer only puts the draft back: the error is rethrown and
+   * still surfaces as an unhandled rejection, so the host should show it. Defaults to true; false leaves the
+   * promise untouched.
    */
   restoreOnError?: boolean;
   /** The host has attachments ready, so send is allowed with an empty text, as in ChatInputBar. */
@@ -226,11 +227,14 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
       const sendNumber = ++sends.current;
       const edited = edits.current;
       if (!restoreOnError || !isPromise(result)) return;
-      result.then(undefined, () => {
+      result.then(undefined, (error: unknown) => {
         const current = latest.current;
-        if (sendNumber !== sends.current || edited !== edits.current || current.value !== after) return;
-        current.setValue(sentText);
-        if (sentQuickId) setSelectedId(sentQuickId);
+        if (sendNumber === sends.current && edited === edits.current && current.value === after) {
+          current.setValue(sentText);
+          if (sentQuickId) setSelectedId(sentQuickId);
+        }
+        // Restoring the draft is not handling the error: let it surface as before.
+        throw error;
       });
     },
   };
