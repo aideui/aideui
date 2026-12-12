@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.0
+
+- 新增 `SplitButton`：主按钮直接执行默认操作，右侧箭头展开更多操作（`items`）。支持 `variant`、`size`、`color`、`loading`、`menuDisabled`，两段都能用键盘聚焦。
+- `Breadcrumbs` 新增折叠：路径超过 `maxItems` 时，中间几层收成「…」，点开或用键盘回车打开下拉菜单，直接跳到被折叠的层级。`itemsBeforeCollapse`、`itemsAfterCollapse` 控制两端保留几项，当前页始终可见；`expandLabel` 设「…」按钮的无障碍名称。
+- `GroupedBarChart` 新增 `layout="stacked"` 堆叠模式（正值向上、负值向下叠）；`showLegend` 把系列渲染成可点击的图例，用来显示或隐藏系列，最后一个可见系列不能隐藏；`hiddenSeries`、`defaultHiddenSeries`、`onHiddenSeriesChange` 支持受控和不受控；`showTooltip` 跟随悬停或聚焦显示该类目各系列的值，堆叠时附合计；`yAxisLabels="auto"` 按可见系列自动算刻度；`series[].id` 作为系列标识，`label` 重复时设置。不传新参数时，图表和之前完全一致。
+- `Composer` 支持附件：文件可以拖进输入框，也可以粘贴截图，还可以用 `ComposerAction pickFiles` 打开文件选择，收到的文件交给 `onFiles`。`accept`、`maxFiles`、`maxFileSize` 限制文件，被拒的文件和原因交给 `onFilesRejected`；`dropLabel` 设拖入时的提示文案。粘贴里混有文字时，文字照常输入。
+- `Composer` 新增 `history`：光标在首行按 ↑、末行按 ↓，翻看发过的消息，翻到底回到正在写的草稿。
+- `Composer` 新增 `restoreOnError`：`onSend` 返回的 Promise 失败时，刚发的内容放回输入框（发送后又输入了新内容则不覆盖），错误照常抛出。`hasAttachments` 为 true 时允许只发附件、不填文字。
+
 ## 0.14.1
 
 - `AppLayout` 默认 logo 换成 AideUI 新标（开关 A）。暗色模式改用单独的暗色版（白色笔画、蓝色开关），不再整体 `invert`，开关颜色在两种模式下保持一致。
