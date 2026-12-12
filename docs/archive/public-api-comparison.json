@@ -1,6 +1,6 @@
 {
   "mainCommit": "cac9f216a5ee76d98da48860990f4dfacf00979c",
-  "currentCommit": "2fdd12f7c88f5bfa3715e24bb1698677188d8401",
+  "currentCommit": "c36216418d380b512f6aed9b5f042b4a2e872737",
   "main": {
     "exports": [
       "AGENT_PANEL_WIDTH",
@@ -100223,7 +100223,7 @@
             "type": "((text: string, quickAction?: ChatInputBarQuickAction) => void) | ((text: string, quickAction?: ChatInputBarQuickAction) => Promise<unknown>)",
             "optional": false,
             "defaultValue": null,
-            "comment": "Called with the trimmed text and the quick action picked for it, if any. Return a promise to have the\ntext and quick action put back when it rejects, unless something new has been typed by then.",
+            "comment": "Called with the trimmed text and the quick action picked for it, if any. The text is empty only for an\nattachment-only send (see hasAttachments). Return a promise to have the message put back when it rejects\n(see restoreOnError).",
             "file": "core/src/components/ui/agent/composer.tsx"
           },
           {
@@ -100296,6 +100296,22 @@
             "optional": true,
             "defaultValue": "false",
             "comment": "Keep the draft after sending, e.g. until the host confirms.",
+            "file": "core/src/components/ui/agent/composer.tsx"
+          },
+          {
+            "name": "restoreOnError",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": "true",
+            "comment": "When onSend returns a promise that rejects, put the text and quick action back, but only for the latest\nsend and only if nothing was edited since. The composer then handles the rejection, so show the error from\nonSend. Defaults to true; false leaves the rejection untouched.",
+            "file": "core/src/components/ui/agent/composer.tsx"
+          },
+          {
+            "name": "hasAttachments",
+            "type": "boolean | undefined",
+            "optional": true,
+            "defaultValue": "false",
+            "comment": "The host has attachments ready, so send is allowed with an empty text, as in ChatInputBar.",
             "file": "core/src/components/ui/agent/composer.tsx"
           },
           {
@@ -121522,7 +121538,7 @@
         ]
       },
       "ComposerProps": {
-        "type": "{\n  children: ReactNode;\n  /**\n   * Called with the trimmed text and the quick action picked for it, if any. Return a promise to have the\n   * text and quick action put back when it rejects, unless something new has been typed by then.\n   */\n  onSend: ((text: string, quickAction?: ChatInputBarQuickAction) => void) | ((text: string, quickAction?: ChatInputBarQuickAction) => Promise<unknown>);\n  /** Controlled draft; omit to let the composer keep it. */\n  value?: string;\n  onValueChange?: (value: string) => void;\n  /** \"running\" turns send into stop. */\n  status?: ComposerStatus;\n  onStop?: () => void;\n  disabled?: boolean;\n  placeholder?: string;\n  /** Cards that fan out above the input on an empty conversation, as in ChatInputBar. */\n  quickActions?: ChatInputBarQuickAction[];\n  /** Folds the quick-action cards once the conversation has messages. */\n  hasMessages?: boolean;\n  /** Keep the draft after sending, e.g. until the host confirms. */\n  keepOnSend?: boolean;\n  /**\n   * Files dropped on the composer, pasted into the field or picked through a `pickFiles` action. Turns those\n   * three on; the host uploads them and shows them in ComposerHeader.\n   */\n  onFiles?: (files: File[], source: ComposerFileSource) => void;\n  /** Accepted files, in the input accept syntax: \".pdf,image/*\". */\n  accept?: string;\n  /** Most files taken from one drop, paste or pick; pass the room left, e.g. `5 - files.length`. */\n  maxFiles?: number;\n  /** Largest file in bytes. */\n  maxFileSize?: number;\n  /** Files left out by accept, maxFileSize or maxFiles. */\n  onFilesRejected?: (rejections: ComposerFileRejection[], source: ComposerFileSource) => void;\n  /** Shown over the composer while files are dragged over it. */\n  dropLabel?: string;\n  /** Earlier messages, oldest first. ↑ on the first line and ↓ on the last walk through them; off when omitted. */\n  history?: string[];\n  locale?: AgentLocale;\n  className?: string;\n}",
+        "type": "{\n  children: ReactNode;\n  /**\n   * Called with the trimmed text and the quick action picked for it, if any. The text is empty only for an\n   * attachment-only send (see hasAttachments). Return a promise to have the message put back when it rejects\n   * (see restoreOnError).\n   */\n  onSend: ((text: string, quickAction?: ChatInputBarQuickAction) => void) | ((text: string, quickAction?: ChatInputBarQuickAction) => Promise<unknown>);\n  /** Controlled draft; omit to let the composer keep it. */\n  value?: string;\n  onValueChange?: (value: string) => void;\n  /** \"running\" turns send into stop. */\n  status?: ComposerStatus;\n  onStop?: () => void;\n  disabled?: boolean;\n  placeholder?: string;\n  /** Cards that fan out above the input on an empty conversation, as in ChatInputBar. */\n  quickActions?: ChatInputBarQuickAction[];\n  /** Folds the quick-action cards once the conversation has messages. */\n  hasMessages?: boolean;\n  /** Keep the draft after sending, e.g. until the host confirms. */\n  keepOnSend?: boolean;\n  /**\n   * When onSend returns a promise that rejects, put the text and quick action back, but only for the latest\n   * send and only if nothing was edited since. The composer then handles the rejection, so show the error from\n   * onSend. Defaults to true; false leaves the rejection untouched.\n   */\n  restoreOnError?: boolean;\n  /** The host has attachments ready, so send is allowed with an empty text, as in ChatInputBar. */\n  hasAttachments?: boolean;\n  /**\n   * Files dropped on the composer, pasted into the field or picked through a `pickFiles` action. Turns those\n   * three on; the host uploads them and shows them in ComposerHeader.\n   */\n  onFiles?: (files: File[], source: ComposerFileSource) => void;\n  /** Accepted files, in the input accept syntax: \".pdf,image/*\". */\n  accept?: string;\n  /** Most files taken from one drop, paste or pick; pass the room left, e.g. `5 - files.length`. */\n  maxFiles?: number;\n  /** Largest file in bytes. */\n  maxFileSize?: number;\n  /** Files left out by accept, maxFileSize or maxFiles. */\n  onFilesRejected?: (rejections: ComposerFileRejection[], source: ComposerFileSource) => void;\n  /** Shown over the composer while files are dragged over it. */\n  dropLabel?: string;\n  /** Earlier messages, oldest first. ↑ on the first line and ↓ on the last walk through them; off when omitted. */\n  history?: string[];\n  locale?: AgentLocale;\n  className?: string;\n}",
         "fields": [
           {
             "name": "children",
@@ -121576,6 +121592,16 @@
           },
           {
             "name": "keepOnSend",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "restoreOnError",
+            "type": "boolean | undefined",
+            "optional": true
+          },
+          {
+            "name": "hasAttachments",
             "type": "boolean | undefined",
             "optional": true
           },
@@ -127232,8 +127258,10 @@
       "name": "Composer",
       "file": "core/src/components/ui/agent/composer.tsx",
       "mainCount": 13,
-      "currentCount": 20,
+      "currentCount": 22,
       "added": [
+        "restoreOnError",
+        "hasAttachments",
         "onFiles",
         "accept",
         "maxFiles",

@@ -6568,6 +6568,18 @@
         "defaultValue": "false"
       },
       {
+        "name": "restoreOnError",
+        "type": "boolean | undefined",
+        "optional": true,
+        "defaultValue": "true"
+      },
+      {
+        "name": "hasAttachments",
+        "type": "boolean | undefined",
+        "optional": true,
+        "defaultValue": "false"
+      },
+      {
         "name": "onFiles",
         "type": "((files: File[], source: ComposerFileSource) => void) | undefined",
         "optional": true,

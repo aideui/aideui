@@ -1,6 +1,6 @@
 # 主分支与迁移版本 API 对照
 
-基准 main：cac9f216a5ee76d98da48860990f4dfacf00979c。当前 HEAD：2fdd12f7c88f5bfa3715e24bb1698677188d8401，包含本地未提交源码。
+基准 main：cac9f216a5ee76d98da48860990f4dfacf00979c。当前 HEAD：c36216418d380b512f6aed9b5f042b4a2e872737，包含本地未提交源码。
 
 通过 TypeScript 编译器解析 core 根入口的公开组件与实际参数类型，包含继承属性。以下是静态接口核对，不代表行为、示例或浏览器验收通过。类型文字变化需人工判断是否为破坏性修改。
 
@@ -60,7 +60,7 @@
 | TraceWaterfall | 9 | 9 | — | — | — |
 | AgentTree | 6 | 6 | — | — | — |
 | AgentLanes | 8 | 8 | — | — | — |
-| Composer | 13 | 20 | onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history | — | onSend |
+| Composer | 13 | 22 | restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history | — | onSend |
 | ComposerHeader | 2 | 2 | — | — | — |
 | ComposerInput | 5 | 5 | — | — | — |
 | ComposerToolbar | 2 | 2 | — | — | — |
@@ -301,7 +301,7 @@
 | TraceWaterfall | 9 | 9 | — | — | — |
 | AgentTree | 6 | 6 | — | — | — |
 | AgentLanes | 8 | 8 | — | — | — |
-| Composer | 13 | 20 | onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history | — | onSend |
+| Composer | 13 | 22 | restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history | — | onSend |
 | ComposerHeader | 2 | 2 | — | — | — |
 | ComposerInput | 5 | 5 | — | — | — |
 | ComposerToolbar | 2 | 2 | — | — | — |
@@ -1335,6 +1335,8 @@
 | quickActions | `ChatInputBarQuickAction[] \| undefined` | 否 | [] |
 | hasMessages | `boolean \| undefined` | 否 | false |
 | keepOnSend | `boolean \| undefined` | 否 | false |
+| restoreOnError | `boolean \| undefined` | 否 | true |
+| hasAttachments | `boolean \| undefined` | 否 | false |
 | onFiles | `((files: File[], source: ComposerFileSource) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | accept | `string \| undefined` | 否 | 未在参数解构处设置 |
 | maxFiles | `number \| undefined` | 否 | 未在参数解构处设置 |
