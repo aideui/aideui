@@ -1,6 +1,6 @@
 # AideUI 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.14.1，共 764 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.14.1，共 765 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/aideui-skill/SKILL.md)
 
@@ -402,6 +402,7 @@
 | GridSpan | type | [源码](../../core/src/components/layouts/grid.tsx) | [grid](../../skills/aideui-skill/references/components/grid.md) |
 | GroupedBarChart | value | [源码](../../core/src/components/ui/charts/dashboard-charts.tsx) | [dashboard-charts](../../skills/aideui-skill/references/components/dashboard-charts.md) |
 | GroupedBarChartProps | type | [源码](../../core/src/components/ui/charts/dashboard-charts.tsx) | [dashboard-charts](../../skills/aideui-skill/references/components/dashboard-charts.md) |
+| GroupedBarLayout | type | [源码](../../core/src/components/ui/charts/dashboard-charts.tsx) | [dashboard-charts](../../skills/aideui-skill/references/components/dashboard-charts.md) |
 | GroupedBarPoint | type | [源码](../../core/src/components/ui/charts/dashboard-charts.tsx) | [dashboard-charts](../../skills/aideui-skill/references/components/dashboard-charts.md) |
 | GroupedBarTooltipItem | type | [源码](../../core/src/components/ui/charts/dashboard-charts.tsx) | [dashboard-charts](../../skills/aideui-skill/references/components/dashboard-charts.md) |
 | HalfDonutChart | value | [源码](../../core/src/components/ui/charts/half-donut-chart.tsx) | [half-donut-chart](../../skills/aideui-skill/references/components/half-donut-chart.md) |

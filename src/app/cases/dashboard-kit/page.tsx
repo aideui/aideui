@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Panel, SurfaceCard, Button, FileInput, InfoRow, Modal, StatCard, ProgressStatCard, LineChartStatCard, BarChartStatCard, WheelChartStatCard, BalanceCard, ImageStatCard, HighlightCard, ListGroup, WalletGoalCard, ChartHeader, ChartMetricRow, GroupedBarChart, DivergingBarChart, type CardDensity } from "@aideui/core";
+import { Panel, SurfaceCard, Button, FileInput, InfoRow, Modal, StatCard, ProgressStatCard, LineChartStatCard, BarChartStatCard, WheelChartStatCard, BalanceCard, ImageStatCard, HighlightCard, ListGroup, WalletGoalCard, ChartHeader, ChartMetricRow, GroupedBarChart, DivergingBarChart, type CardDensity, type GroupedBarLayout } from "@aideui/core";
 import { PageHeading, Section } from "../_shared";
 
 export default function DashboardKitCases() {
   const [density, setDensity] = useState<CardDensity>("default");
   const [notice, setNotice] = useState("");
   const [templateModalOpen, setTemplateModalOpen] = useState(false);
+  const [barLayout, setBarLayout] = useState<GroupedBarLayout>("grouped");
+  const [hiddenSeries, setHiddenSeries] = useState<string[]>([]);
   return <>
     <PageHeading title="看板组件" hint="模板风格面板、密度与图表组合；切换密度对比默认和紧凑尺寸。" />
     <Section title="保留模板外形" description="custom Panel 保留已验收卡壳；unstyled Button 只提供原生按钮语义，不增加颜色、尺寸或文字包装。">
@@ -47,6 +49,32 @@ export default function DashboardKitCases() {
       <ChartMetricRow series={[{ label: "收入", colorClass: "bg-fg-blue", value: "¥35,500", trend: "up", trendValue: "8%" }]} />
       <GroupedBarChart data={[{ label: "周一", values: [40, 20] }, { label: "周二", values: [60, 30] }]} series={[{ label: "收入", colorClass: "bg-fg-blue" }, { label: "支出", colorClass: "bg-fg-red" }]} yAxisLabels={["60", "30", "0"]} />
       <DivergingBarChart data={[{ label: "周一", upperValue: 60, lowerValue: 30 }, { label: "周二", upperValue: 40, lowerValue: 20 }]} upperLabel="收入" lowerLabel="支出" />
+    </Section>
+    <Section title="分组与堆叠" description="layout 切换分组/堆叠，柱子平滑过渡；点击图例显隐系列，y 轴与合计按可见系列重算；负值从零线往下堆。悬停或 Tab 聚焦某一天查看各系列值。">
+      <div className="flex w-full max-w-2xl flex-col gap-4">
+        <ChartHeader title="每日经营" subtitle="单位：元" tabs={["分组", "堆叠"]} activeTab={barLayout === "grouped" ? "分组" : "堆叠"} onTabChange={tab => setBarLayout(tab === "分组" ? "grouped" : "stacked")} />
+        <GroupedBarChart
+          layout={barLayout}
+          data={[
+            { label: "周一", values: [420, 260, -80] },
+            { label: "周二", values: [560, 310, -40] },
+            { label: "周三", values: [380, 290, -120] },
+            { label: "周四", values: [640, 350, -60] },
+            { label: "周五", values: [720, 410, -150] },
+            { label: "周六", values: [510, 220, -30] },
+          ]}
+          series={[{ label: "线上", colorClass: "bg-fg-blue" }, { label: "门店", colorClass: "bg-fg-violet" }, { label: "退款", colorClass: "bg-fg-red" }]}
+          showLegend
+          hiddenSeries={hiddenSeries}
+          onHiddenSeriesChange={setHiddenSeries}
+          showTooltip
+          activeIndex={-1}
+          yAxisLabels="auto"
+          formatValue={value => `${value < 0 ? "-" : ""}¥${Math.abs(value).toLocaleString("zh-CN")}`}
+          heightClass="h-64"
+        />
+        <p role="status" className="text-xs text-fg-grey-700">{hiddenSeries.length ? `已隐藏：${hiddenSeries.join("、")}` : "全部系列可见"}</p>
+      </div>
     </Section>
   </>;
 }

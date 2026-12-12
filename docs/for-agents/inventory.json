@@ -2,12 +2,12 @@
   "package": "@aideui/core",
   "version": "0.14.1",
   "source": "core/src/index.ts",
-  "revision": "80d38967339d0b3dbf511891ec85d8030e439002",
+  "revision": "327a8457bc0e6d2831279d3f7ae4f08784410f77",
   "dirty": false,
-  "exportFingerprint": "5245e73c1ee975f5e765d165249875d0a27cc1e2",
-  "generatedAt": "2026-12-12T01:57:00-08:00",
+  "exportFingerprint": "c25b943ff8d610417859bf9b43b10c83d69e50f2",
+  "generatedAt": "2026-12-12T02:00:50-08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
-  "componentCount": 764,
+  "componentCount": 765,
   "oneShotDefaultCount": 24,
   "components": [
     {
@@ -22225,7 +22225,7 @@
       "module": "charts/dashboard-charts",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "({ data, series, activeIndex, tooltipItems, yAxisLabels, heightClass, }: { data: GroupedBarPoint[]; series: ChartMetricSeries[]; activeIndex?: number; tooltipItems?: GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; }) => JSX.Element",
+      "signature": "({ data, series, activeIndex, tooltipItems, yAxisLabels, heightClass, layout, showLegend, hiddenSeries, defaultHiddenSeries, onHiddenSeriesChange, showTooltip, formatValue, totalLabel, emptyLabel, locale, motion, }: { data: GroupedBarPoint[]; series: ChartMetricSeries[]; activeIndex?: number; tooltipItems?: GroupedBarTooltipItem[]; yAxisLabels?: string[] | \"auto\"; heightClass?: string; layout?: GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: \"zh\" | \"en\"; motion?: MotionPreference; }) => JSX.Element",
       "props": [
         {
           "name": "data",
@@ -22243,30 +22243,105 @@
           "name": "activeIndex",
           "optional": true,
           "type": "number | undefined",
-          "description": ""
+          "description": "Highlighted category. While `showTooltip` is on, the hovered or focused category takes over."
         },
         {
           "name": "tooltipItems",
           "optional": true,
           "type": "GroupedBarTooltipItem[] | undefined",
-          "description": ""
+          "description": "Static tooltip pinned above the chart. Prefer `showTooltip` for values that follow the pointer."
         },
         {
           "name": "yAxisLabels",
           "optional": true,
-          "type": "string[] | undefined",
-          "description": ""
+          "type": "string[] | \"auto\" | undefined",
+          "description": "Axis labels from top to bottom. `\"auto\"` derives round ticks from the visible series, formats them with `formatValue` and draws bars from a zero baseline."
         },
         {
           "name": "heightClass",
           "optional": true,
           "type": "string | undefined",
           "description": ""
+        },
+        {
+          "name": "layout",
+          "optional": true,
+          "type": "GroupedBarLayout | undefined",
+          "description": "`grouped` (default) places series side by side; `stacked` piles positive values up and negative values down from zero."
+        },
+        {
+          "name": "showLegend",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "Renders the series as toggle buttons above the chart."
+        },
+        {
+          "name": "hiddenSeries",
+          "optional": true,
+          "type": "string[] | undefined",
+          "description": "Controlled hidden series, matched by `series[].id` (falls back to `label`)."
+        },
+        {
+          "name": "defaultHiddenSeries",
+          "optional": true,
+          "type": "string[] | undefined",
+          "description": "Series hidden on first render when `hiddenSeries` is not controlled."
+        },
+        {
+          "name": "onHiddenSeriesChange",
+          "optional": true,
+          "type": "((hiddenSeries: string[]) => void) | undefined",
+          "description": "Receives the next hidden series ids. The legend never hides the last visible series."
+        },
+        {
+          "name": "showTooltip",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "Shows every visible series value for the hovered or focused category, plus the total when stacked."
+        },
+        {
+          "name": "formatValue",
+          "optional": true,
+          "type": "((value: number) => string) | undefined",
+          "description": "Formats tooltip values and `\"auto\"` axis ticks. Default: locale number format."
+        },
+        {
+          "name": "totalLabel",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Tooltip label for the stacked total. Default follows `locale`."
+        },
+        {
+          "name": "emptyLabel",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Shown when a controlled `hiddenSeries` hides every series. Default follows `locale`."
+        },
+        {
+          "name": "locale",
+          "optional": true,
+          "type": "\"zh\" | \"en\" | undefined",
+          "description": "Language of the built-in legend, tooltip and empty-state text."
+        },
+        {
+          "name": "motion",
+          "optional": true,
+          "type": "MotionPreference | undefined",
+          "description": "`auto` animates layout and visibility changes unless the system prefers reduced motion; `none` switches instantly."
         }
       ]
     },
     {
       "name": "GroupedBarChartProps",
+      "kind": "type",
+      "source": "core/src/components/ui/charts/dashboard-charts.tsx",
+      "module": "charts/dashboard-charts",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "GroupedBarLayout",
       "kind": "type",
       "source": "core/src/components/ui/charts/dashboard-charts.tsx",
       "module": "charts/dashboard-charts",

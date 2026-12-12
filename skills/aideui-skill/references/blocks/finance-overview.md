@@ -24,6 +24,6 @@ export default function Example() {
 | description | 否 | `string \| undefined` |
 | periodLabel | 否 | `string \| undefined` |
 | accounts | 否 | `FinanceAccount[] \| undefined` |
-| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
+| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[] \| "auto"; heightClass?: string; layout?: import("@aideui/core").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: "zh" \| "en"; motion?: import("@aideui/core").MotionPreference; } \| undefined` |
 | goals | 否 | `(WalletGoalCardProps & { id: string; })[] \| undefined` |
 | className | 否 | `string \| undefined` |
