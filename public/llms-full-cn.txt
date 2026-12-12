@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.15.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: ef429de3c00f0c0e5f4722880beebe1bf32bbd184323dc6d74928634ca5d2b94
+Source fingerprint: 6c90bc9474470ea677da9c5b8ec621c6f9692730292a4f32cbced40f53dffca6
 
 中文入口：采用正文与英文入口完全同源，保留 API 原名。
 
@@ -925,7 +925,7 @@ export function ModuleOverview() {
 - Spinner [value] — core/src/components/ui/feedback.tsx
 - SpinnerSize [type] — core/src/components/ui/feedback.tsx
 - SplitButton [value] — core/src/components/ui/split-button.tsx
-- SplitButtonEntry [type] — core/src/components/ui/split-button.tsx
+- SplitButtonEntry [type] — core/src/components/ui/dropdown-menu.tsx
 - SplitButtonProps [type] — core/src/components/ui/split-button.tsx
 - SplitButtonVariant [type] — core/src/components/ui/split-button.tsx
 - Splitter [value] — core/src/components/ui/splitter.tsx

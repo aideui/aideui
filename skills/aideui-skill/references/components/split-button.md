@@ -317,12 +317,6 @@
 | `onTransitionStart` | 否 | `TransitionEventHandler<HTMLButtonElement> \| undefined` |  |
 | `onTransitionStartCapture` | 否 | `TransitionEventHandler<HTMLButtonElement> \| undefined` |  |
 
-## SplitButtonEntry (type)
-
-```ts
-export type SplitButtonEntry = DropdownMenuEntry;
-```
-
 ## SplitButtonProps (type)
 
 ```ts
@@ -330,7 +324,7 @@ export type SplitButtonProps = {
   /** Main button label. */
   children: ReactNode;
   /** Menu entries: icon, description, disabled, danger, dividers and groups like DropdownMenu. */
-  items: SplitButtonEntry[];
+  items: DropdownMenuEntry[];
   onClick?: MouseEventHandler<HTMLButtonElement>;
   color?: ButtonColor;
   variant?: SplitButtonVariant;
