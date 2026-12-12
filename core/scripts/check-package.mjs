@@ -29,12 +29,13 @@ const [pack] = JSON.parse(
 // and the admin kit (Alert, Tree, Cascader, TimePicker, TagInput, Transfer, Splitter…),
 // DataTable admin features, DateTimePicker, PeriodPicker and TreeSelect;
 // 0.13.0 for the agent bridge in every value-bearing form component;
-// 0.14.0 for the Splitter drag-collapse and the AideUI rename.
+// 0.14.0 for the Splitter drag-collapse and the AideUI rename;
+// 0.15.0 for SplitButton, Breadcrumbs collapse, stacked GroupedBarChart and Composer attachments and history.
 const limits = {
-  packed: 1_160_000,
-  unpacked: 4_600_000,
+  packed: 1_190_000,
+  unpacked: 4_720_000,
   entries: 680,
-  sourceMaps: 2_520_000,
+  sourceMaps: 2_580_000,
   normalJsRaw: 41_000,
   normalJsGzip: 20_000,
   inlinedRaw: 90_000,
@@ -42,7 +43,7 @@ const limits = {
   mapDataRaw: 205_000,
   mapDataGzip: 75_000,
   // Includes optional core effects, with all website-only scenes kept outside npm.
-  stylesRaw: 112_000,
+  stylesRaw: 114_000,
 };
 
 const expectedExports = {
