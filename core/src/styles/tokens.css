@@ -686,10 +686,9 @@ body {
 /* SplitButton: the two halves read as one control, so neither half shrinks on press. */
 .forge-split-button .forge-button:enabled:active { scale: 1; }
 .forge-split-button .forge-button:focus-visible { position: relative; z-index: 1; outline-offset: 2px; }
-.forge-split-button-chevron { transition: rotate var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease); }
 .forge-split-button-trigger[data-popup-open] .forge-split-button-chevron { rotate: 180deg; }
-@media (prefers-reduced-motion: reduce) {
-  .forge-split-button-chevron { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .forge-split-button-trigger[data-motion="auto"] .forge-split-button-chevron { transition: rotate var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease); }
 }
 
 /* Agent family motion — used by ThinkingTrace / StreamingAnswer / ToolChips. */

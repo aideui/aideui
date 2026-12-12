@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEventHandler, ReactNode } from "react";
+import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from "react";
 import { AltArrowDownLinear } from "../../icons";
 import type { MotionPreference } from "../../lib/motion";
 import { cn } from "../../lib/utils";
@@ -15,6 +15,7 @@ import { DropdownMenu, type DropdownMenuAccent, type DropdownMenuAlign, type Dro
 export type SplitButtonVariant = "primary" | "secondary" | "tertiary";
 export type SplitButtonEntry = DropdownMenuEntry;
 
+/** Other native button attributes (aria-label, name, value, form, id, title, data-*) go to the main button. */
 export type SplitButtonProps = {
   /** Main button label. */
   children: ReactNode;
@@ -43,9 +44,10 @@ export type SplitButtonProps = {
   type?: "button" | "submit" | "reset";
   locale?: "zh" | "en";
   motion?: MotionPreference;
+  /** Class for the outer group. */
   className?: string;
   menuClassName?: string;
-};
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "color" | "type" | "disabled" | "onClick" | "className">;
 
 const triggerPadding: Record<ButtonSize, string> = { lg: "px-3.5!", md: "px-3!", sm: "px-2.5!" };
 const chevronSize: Record<ButtonSize, number> = { lg: 16, md: 16, sm: 14 };
@@ -74,11 +76,13 @@ export function SplitButton({
   motion = "auto",
   className,
   menuClassName,
+  ...mainButtonProps
 }: SplitButtonProps) {
   const outlined = variant === "tertiary";
   return (
     <div role="group" data-variant={variant} className={cn("forge-split-button inline-flex items-stretch", className)}>
       <Button
+        {...mainButtonProps}
         type={type}
         color={color}
         variant={variant}

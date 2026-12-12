@@ -30,18 +30,24 @@ export type BreadcrumbSegment =
   | { type: "item"; item: BreadcrumbItem; index: number }
   | { type: "collapsed"; items: BreadcrumbItem[] };
 
+const wholeCount = (value: number | undefined, fallback: number, min: number) =>
+  typeof value === "number" && Number.isFinite(value) ? Math.max(min, Math.floor(value)) : fallback;
+
 /**
- * Splits items into what Breadcrumbs renders. Collapses only when the path is longer than
- * `maxItems` and folding would hide at least one item; the current page is always kept.
+ * Splits items into what Breadcrumbs renders, with MUI semantics: `maxItems` is the threshold
+ * that triggers folding, not a cap on visible crumbs. Once the path is longer than `maxItems`,
+ * it shows `itemsBeforeCollapse` items, a "…" holding the middle, then `itemsAfterCollapse` items.
+ * Invalid numbers (NaN, Infinity, negatives, fractions) are normalized, folding happens only when
+ * it hides at least one item, and the current page (last item) always stays visible.
  */
 export function getBreadcrumbSegments(
   items: BreadcrumbItem[],
-  { maxItems, itemsBeforeCollapse = 1, itemsAfterCollapse = 1 }: { maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number } = {},
+  { maxItems, itemsBeforeCollapse, itemsAfterCollapse }: { maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number } = {},
 ): BreadcrumbSegment[] {
   const all = items.map((item, index) => ({ type: "item" as const, item, index }));
-  if (maxItems === undefined || items.length <= maxItems) return all;
-  const before = Math.max(0, Math.floor(itemsBeforeCollapse));
-  const after = Math.max(1, Math.floor(itemsAfterCollapse));
+  if (typeof maxItems !== "number" || !Number.isFinite(maxItems) || items.length <= Math.max(1, Math.floor(maxItems))) return all;
+  const before = wholeCount(itemsBeforeCollapse, 1, 0);
+  const after = wholeCount(itemsAfterCollapse, 1, 1);
   if (before + after >= items.length) return all;
   return [
     ...all.slice(0, before),
@@ -52,7 +58,7 @@ export function getBreadcrumbSegments(
 
 function Separator() {
   return (
-    <span className="justify-start text-fg-grey-200 text-sm font-medium leading-5 tracking-fg">
+    <span aria-hidden className="justify-start text-fg-grey-200 text-sm font-medium leading-5 tracking-fg">
       /
     </span>
   );
@@ -78,19 +84,22 @@ export function Breadcrumbs({
   className,
   ariaLabel = "面包屑导航",
   maxItems,
-  itemsBeforeCollapse = 1,
-  itemsAfterCollapse = 1,
+  itemsBeforeCollapse,
+  itemsAfterCollapse,
   expandLabel = "显示更多路径",
 }: {
   items: BreadcrumbItem[];
   color?: BreadcrumbColor;
   className?: string;
   ariaLabel?: string;
-  /** Collapse the middle of the path into a "…" menu once there are more items than this. */
+  /**
+   * Folding threshold, not a cap on visible crumbs: once there are more items than this, the middle
+   * folds into a "…" menu and itemsBeforeCollapse + "…" + itemsAfterCollapse are shown.
+   */
   maxItems?: number;
-  /** Items kept before the "…" when collapsed. */
+  /** Items kept before the "…" when collapsed. Default 1; invalid values fall back to 1, negatives to 0. */
   itemsBeforeCollapse?: number;
-  /** Items kept after the "…" when collapsed; at least 1 so the current page stays visible. */
+  /** Items kept after the "…" when collapsed. Default 1 and at least 1, so the current page stays visible. */
   itemsAfterCollapse?: number;
   /** Accessible name of the "…" button. */
   expandLabel?: string;
