@@ -2,13 +2,13 @@
 
 Package: @aideui/core@0.14.1
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: e73412209c65f1e89dc1c26a96ef2f555cb0b5e9f8dd50c69bd75c9f741f7d4e
+Source fingerprint: abf38a84df418ead3667cbeef119b567f4a7def56699b428d8fb3af4b8fc45f0
 
 ## Adopted rules / 采用规则
 
 Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
-## Public exports (764, values and types distinguished)
+## Public exports (765, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -406,6 +406,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - GridSpan [type] — core/src/components/layouts/grid.tsx
 - GroupedBarChart [value] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarChartProps [type] — core/src/components/ui/charts/dashboard-charts.tsx
+- GroupedBarLayout [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarPoint [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarTooltipItem [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - HalfDonutChart [value] — core/src/components/ui/charts/half-donut-chart.tsx
@@ -6772,6 +6773,8 @@ export type ChartMetricRowProps = Parameters<typeof ChartMetricRow>[0];
 
 ```ts
 export type ChartMetricSeries = {
+  /** Stable identity for legend toggles and `hiddenSeries`. Defaults to `label`; set it when labels repeat. */
+  id?: string;
   label: string;
   colorClass: string;
   value?: string;
@@ -6813,22 +6816,39 @@ export type DivergingBarChartProps = Parameters<typeof DivergingBarChart>[0];
 ## GroupedBarChart (value)
 
 ```ts
-({ data, series, activeIndex, tooltipItems, yAxisLabels, heightClass, }: { data: GroupedBarPoint[]; series: ChartMetricSeries[]; activeIndex?: number; tooltipItems?: GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; }) => JSX.Element
+({ data, series, activeIndex, tooltipItems, yAxisLabels, heightClass, layout, showLegend, hiddenSeries, defaultHiddenSeries, onHiddenSeriesChange, showTooltip, formatValue, totalLabel, emptyLabel, locale, motion, }: { data: GroupedBarPoint[]; series: ChartMetricSeries[]; activeIndex?: number; tooltipItems?: GroupedBarTooltipItem[]; yAxisLabels?: string[] | "auto"; heightClass?: string; layout?: GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `data` | 是 | `GroupedBarPoint[]` |  |
 | `series` | 是 | `ChartMetricSeries[]` |  |
-| `activeIndex` | 否 | `number \| undefined` |  |
-| `tooltipItems` | 否 | `GroupedBarTooltipItem[] \| undefined` |  |
-| `yAxisLabels` | 否 | `string[] \| undefined` |  |
+| `activeIndex` | 否 | `number \| undefined` | Highlighted category. While `showTooltip` is on, the hovered or focused category takes over. |
+| `tooltipItems` | 否 | `GroupedBarTooltipItem[] \| undefined` | Static tooltip pinned above the chart. Prefer `showTooltip` for values that follow the pointer. |
+| `yAxisLabels` | 否 | `string[] \| "auto" \| undefined` | Axis labels from top to bottom. `"auto"` derives round ticks from the visible series, formats them with `formatValue` and draws bars from a zero baseline. |
 | `heightClass` | 否 | `string \| undefined` |  |
+| `layout` | 否 | `GroupedBarLayout \| undefined` | `grouped` (default) places series side by side; `stacked` piles positive values up and negative values down from zero. |
+| `showLegend` | 否 | `boolean \| undefined` | Renders the series as toggle buttons above the chart. |
+| `hiddenSeries` | 否 | `string[] \| undefined` | Controlled hidden series, matched by `series[].id` (falls back to `label`). |
+| `defaultHiddenSeries` | 否 | `string[] \| undefined` | Series hidden on first render when `hiddenSeries` is not controlled. |
+| `onHiddenSeriesChange` | 否 | `((hiddenSeries: string[]) => void) \| undefined` | Receives the next hidden series ids. The legend never hides the last visible series. |
+| `showTooltip` | 否 | `boolean \| undefined` | Shows every visible series value for the hovered or focused category, plus the total when stacked. |
+| `formatValue` | 否 | `((value: number) => string) \| undefined` | Formats tooltip values and `"auto"` axis ticks. Default: locale number format. |
+| `totalLabel` | 否 | `string \| undefined` | Tooltip label for the stacked total. Default follows `locale`. |
+| `emptyLabel` | 否 | `string \| undefined` | Shown when a controlled `hiddenSeries` hides every series. Default follows `locale`. |
+| `locale` | 否 | `"zh" \| "en" \| undefined` | Language of the built-in legend, tooltip and empty-state text. |
+| `motion` | 否 | `MotionPreference \| undefined` | `auto` animates layout and visibility changes unless the system prefers reduced motion; `none` switches instantly. |
 
 ## GroupedBarChartProps (type)
 
 ```ts
 export type GroupedBarChartProps = Parameters<typeof GroupedBarChart>[0];
+```
+
+## GroupedBarLayout (type)
+
+```ts
+export type GroupedBarLayout = "grouped" | "stacked";
 ```
 
 ## GroupedBarPoint (type)
@@ -6853,7 +6873,7 @@ export type GroupedBarTooltipItem = {
 
 ## 选型建议
 
-ChartHeader 为可控/非可控页签标题；ChartMetricRow 为指标与趋势；GroupedBarChart 为多系列分组柱；DivergingBarChart 为上下柱。均保留模板样式，非交互图形编辑器。数据、颜色、轴与趋势文案由调用方提供；示例见 /cases/dashboard-kit。
+ChartHeader 为可控/非可控页签标题；ChartMetricRow 为指标与趋势；GroupedBarChart 为多系列柱，`layout` 切换分组/堆叠（堆叠时正值向上、负值向下分开堆），`showLegend` 配 `hiddenSeries`/`onHiddenSeriesChange`（或 `defaultHiddenSeries`）点击图例显隐系列且至少保留一个，系列按 `series[].id` 识别（缺省用 `label`，重名时须传 `id`），`yAxisLabels="auto"` 按可见系列重算刻度并从零基线画柱（不传新参数时保持原外观），`locale` 切换内置文案，`showTooltip` 悬停/聚焦显示各系列值与堆叠合计；DivergingBarChart 为上下柱。均保留模板样式，非交互图形编辑器。数据、颜色、轴与趋势文案由调用方提供；示例见 /cases/dashboard-kit。
 
 导入自 `@aideui/core`；交互示例 `/cases/dashboard-kit`，Blocks 画廊 `/blocks`。源码实现不等于截图验收或 npm 已发布。
 

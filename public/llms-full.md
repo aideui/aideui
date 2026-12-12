@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.14.1
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: e73412209c65f1e89dc1c26a96ef2f555cb0b5e9f8dd50c69bd75c9f741f7d4e
+Source fingerprint: abf38a84df418ead3667cbeef119b567f4a7def56699b428d8fb3af4b8fc45f0
 
 ## Adopted rules / 采用规则
 
@@ -288,7 +288,7 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
-## Public exports (764, values and types distinguished)
+## Public exports (765, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -686,6 +686,7 @@ export function ModuleOverview() {
 - GridSpan [type] — core/src/components/layouts/grid.tsx
 - GroupedBarChart [value] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarChartProps [type] — core/src/components/ui/charts/dashboard-charts.tsx
+- GroupedBarLayout [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarPoint [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarTooltipItem [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - HalfDonutChart [value] — core/src/components/ui/charts/half-donut-chart.tsx
@@ -3645,7 +3646,7 @@ export default function Example() {
 | description | 否 | `string \| undefined` |
 | periodLabel | 否 | `string \| undefined` |
 | accounts | 否 | `FinanceAccount[] \| undefined` |
-| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
+| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[] \| "auto"; heightClass?: string; layout?: import("@aideui/core").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: "zh" \| "en"; motion?: import("@aideui/core").MotionPreference; } \| undefined` |
 | goals | 否 | `(WalletGoalCardProps & { id: string; })[] \| undefined` |
 | className | 否 | `string \| undefined` |
 
@@ -4724,7 +4725,7 @@ export default function Example() {
 | description | 否 | `string \| undefined` |
 | periodLabel | 否 | `string \| undefined` |
 | metrics | 否 | `OverviewMetric[] \| undefined` |
-| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
+| trend | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[] \| "auto"; heightClass?: string; layout?: import("@aideui/core").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: "zh" \| "en"; motion?: import("@aideui/core").MotionPreference; } \| undefined` |
 | composition | 否 | `DonutChartProps \| undefined` |
 | onExport | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |
@@ -6086,7 +6087,7 @@ export default function Example() {
 | asChild | 否 | `boolean \| undefined` |
 | gap | 否 | `"none" \| "sm" \| "md" \| undefined` |
 | children | 否 | `import("react").ReactNode` |
-| chart | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[]; heightClass?: string; } \| undefined` |
+| chart | 否 | `{ data: import("@aideui/core").GroupedBarPoint[]; series: import("@aideui/core").ChartMetricSeries[]; activeIndex?: number; tooltipItems?: import("@aideui/core").GroupedBarTooltipItem[]; yAxisLabels?: string[] \| "auto"; heightClass?: string; layout?: import("@aideui/core").GroupedBarLayout; showLegend?: boolean; hiddenSeries?: string[]; defaultHiddenSeries?: string[]; onHiddenSeriesChange?: (hiddenSeries: string[]) => void; showTooltip?: boolean; formatValue?: (value: number) => string; totalLabel?: string; emptyLabel?: string; locale?: "zh" \| "en"; motion?: import("@aideui/core").MotionPreference; } \| undefined` |
 | periods | 否 | `TrendPeriod[] \| undefined` |
 | variant | 否 | `"plain" \| "template" \| undefined` |
 | activePeriod | 否 | `string \| undefined` |
