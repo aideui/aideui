@@ -75,9 +75,9 @@ const HEADER_PROPS: ApiTableRow[] = [
 const BREADCRUMB_PROPS: ApiTableRow[] = [
   { attr: "items", type: "{ label, href?, onClick? }[]", defaultValue: "—", description: "面包屑链路。最后一项自动渲染为灰色当前页。" },
   { attr: "color", type: "'purple' | 'blue' | 'black'", defaultValue: "'blue'", description: "非末项链接颜色。" },
-  { attr: "maxItems", type: "number", defaultValue: "—", description: "路径超过这个数量时，中间项折叠成「…」按钮，点开是下拉菜单。不传则全部显示。" },
-  { attr: "itemsBeforeCollapse", type: "number", defaultValue: "1", description: "折叠时「…」前面保留的项数。" },
-  { attr: "itemsAfterCollapse", type: "number", defaultValue: "1", description: "折叠时「…」后面保留的项数，至少 1，当前页始终可见。" },
+  { attr: "maxItems", type: "number", defaultValue: "—", description: "折叠阈值，不是最多显示几项：路径项数超过它时，显示首部 itemsBeforeCollapse 项 +「…」+ 尾部 itemsAfterCollapse 项，「…」点开是被折叠项的下拉菜单。折叠藏不掉任何项时照常全部显示；不传则全部显示。" },
+  { attr: "itemsBeforeCollapse", type: "number", defaultValue: "1", description: "折叠时「…」前面保留的项数。非法值（NaN、Infinity）按 1，负数按 0，小数向下取整。" },
+  { attr: "itemsAfterCollapse", type: "number", defaultValue: "1", description: "折叠时「…」后面保留的项数。至少 1，非法值按 1，小数向下取整，当前页始终可见。" },
   { attr: "expandLabel", type: "string", defaultValue: "'显示更多路径'", description: "「…」按钮的无障碍名称。" },
   { attr: "ariaLabel", type: "string", defaultValue: "'面包屑导航'", description: "nav 的无障碍名称。" },
   { attr: "className", type: "string", defaultValue: "—", description: "额外 className。" },

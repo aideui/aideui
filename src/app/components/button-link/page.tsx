@@ -348,6 +348,7 @@ const SPLITBUTTON_PROPS: ApiTableRow[] = [
   { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "默认文案语言。" },
   { attr: "motion", type: "'auto' | 'none'", defaultValue: "'auto'", description: "跟随系统减少动态效果设置，或关闭动效。" },
   { attr: "className / menuClassName", type: "string", defaultValue: "—", description: "整组按钮外层 / 菜单浮层的额外 className。" },
+  { attr: "...props", type: "ButtonHTMLAttributes<HTMLButtonElement>", defaultValue: "—", description: "其余原生属性（aria-label、name、value、form、id、title 等）透传到主按钮。主按钮只放图标时用 aria-label 给它起名字。" },
 ];
 
 export default function ButtonLinkCasePage() {

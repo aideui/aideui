@@ -4,3 +4,4 @@
 - **SplitButton vs KebabMenu**：KebabMenu 收纳行内次要操作，没有主操作；SplitButton 的主按钮直接执行。
 - 主按钮 `loading` / `disabled` 只影响主按钮，菜单用 `menuDisabled` 单独控制。
 - 菜单项沿用 DropdownMenu 的 `DropdownMenuEntry`：图标、描述、禁用、危险项、分隔线。
+- 其余原生属性（`aria-label`、`name`、`value`、`form` 等）透传到主按钮；主按钮只放图标时必须传 `aria-label`。
