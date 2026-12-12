@@ -2,12 +2,12 @@
   "package": "@aideui/core",
   "version": "0.14.1",
   "source": "core/src/index.ts",
-  "revision": "327a8457bc0e6d2831279d3f7ae4f08784410f77",
+  "revision": "c5257e92646784e41fecc79dd51c406ee0a7b7f2",
   "dirty": false,
-  "exportFingerprint": "c25b943ff8d610417859bf9b43b10c83d69e50f2",
-  "generatedAt": "2026-12-12T02:00:50-08:00",
+  "exportFingerprint": "ab8b72f6338d581a8705411b2c674c2d0e6d1394",
+  "generatedAt": "2026-12-12T02:06:29-08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
-  "componentCount": 765,
+  "componentCount": 767,
   "oneShotDefaultCount": 24,
   "components": [
     {
@@ -12780,7 +12780,7 @@
       "module": "agent/composer",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "({ children, onSend, value: controlled, onValueChange, status, onStop, disabled, placeholder, quickActions, hasMessages, keepOnSend, locale, className }: ComposerProps) => JSX.Element",
+      "signature": "({ children, onSend, value: controlled, onValueChange, status, onStop, disabled, placeholder, quickActions, hasMessages, keepOnSend, restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale, className }: ComposerProps) => JSX.Element",
       "props": [
         {
           "name": "children",
@@ -12791,8 +12791,8 @@
         {
           "name": "onSend",
           "optional": false,
-          "type": "(text: string, quickAction?: ChatInputBarQuickAction) => void",
-          "description": "Called with the trimmed text and the quick action picked for it, if any."
+          "type": "((text: string, quickAction?: ChatInputBarQuickAction) => void) | ((text: string, quickAction?: ChatInputBarQuickAction) => Promise<unknown>)",
+          "description": "Called with the trimmed text and the quick action picked for it, if any. The text is empty only for an\nattachment-only send (see hasAttachments). Return a promise to have the message put back when it rejects\n(see restoreOnError)."
         },
         {
           "name": "value",
@@ -12849,6 +12849,60 @@
           "description": "Keep the draft after sending, e.g. until the host confirms."
         },
         {
+          "name": "restoreOnError",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "When onSend returns a promise that rejects, put the text and quick action back, but only for the latest\nsend and only if nothing was edited since. The composer only puts the draft back: the error is rethrown and\nstill surfaces as an unhandled rejection, so the host should show it. Defaults to true; false leaves the\npromise untouched."
+        },
+        {
+          "name": "hasAttachments",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "The host has attachments ready, so send is allowed with an empty text, as in ChatInputBar."
+        },
+        {
+          "name": "onFiles",
+          "optional": true,
+          "type": "((files: File[], source: ComposerFileSource) => void) | undefined",
+          "description": "Files dropped on the composer, pasted into the field or picked through a `pickFiles` action. Turns those\nthree on; the host uploads them and shows them in ComposerHeader."
+        },
+        {
+          "name": "accept",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Accepted files, in the input accept syntax: \".pdf,image/*\"."
+        },
+        {
+          "name": "maxFiles",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Most files taken from one drop, paste or pick; pass the room left, e.g. `5 - files.length`."
+        },
+        {
+          "name": "maxFileSize",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Largest file in bytes."
+        },
+        {
+          "name": "onFilesRejected",
+          "optional": true,
+          "type": "((rejections: ComposerFileRejection[], source: ComposerFileSource) => void) | undefined",
+          "description": "Files left out by accept, maxFileSize or maxFiles."
+        },
+        {
+          "name": "dropLabel",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Shown over the composer while files are dragged over it."
+        },
+        {
+          "name": "history",
+          "optional": true,
+          "type": "string[] | undefined",
+          "description": "Earlier messages, oldest first. ↑ on the first line and ↓ on the last walk through them; off when omitted."
+        },
+        {
           "name": "locale",
           "optional": true,
           "type": "AgentLocale | undefined",
@@ -12869,7 +12923,7 @@
       "module": "agent/composer",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "({ label, icon, onClick, toggleQuickActions, active, showLabel }: ComposerActionProps) => JSX.Element",
+      "signature": "({ label, icon, onClick, toggleQuickActions, pickFiles, active, showLabel }: ComposerActionProps) => JSX.Element",
       "props": [
         {
           "name": "label",
@@ -12894,6 +12948,12 @@
           "optional": true,
           "type": "boolean | undefined",
           "description": "Toggles the quick-action cards instead of calling onClick."
+        },
+        {
+          "name": "pickFiles",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": "Opens the file picker; picked files go to Composer onFiles."
         },
         {
           "name": "active",
@@ -12923,6 +12983,24 @@
       "kind": "type",
       "source": "core/src/components/ui/chat-input-bar.tsx",
       "module": "chat-input-bar",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "ComposerFileRejection",
+      "kind": "type",
+      "source": "core/src/components/ui/agent/composer.tsx",
+      "module": "agent/composer",
+      "group": "ui",
+      "oneShotDefault": false,
+      "props": []
+    },
+    {
+      "name": "ComposerFileSource",
+      "kind": "type",
+      "source": "core/src/components/ui/agent/composer.tsx",
+      "module": "agent/composer",
       "group": "ui",
       "oneShotDefault": false,
       "props": []

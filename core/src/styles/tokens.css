@@ -1050,6 +1050,8 @@ body {
 .forge-composer-plus { transition:transform 420ms cubic-bezier(.2,.85,.25,1.16); }
 .forge-composer-plus[aria-expanded=true] { transform:rotate(90deg); }
 @media (prefers-reduced-motion:reduce) { .forge-composer-plus,.forge-quick-fan,.forge-composer-shell[data-has-quick] > .forge-composer-surface { transition:none; } }
+/* File drop target: fades in, appears at once under reduced motion. */
+@media (prefers-reduced-motion:no-preference) { .forge-composer-drop { animation:forge-tabs-content-in var(--forge-motion-enter-duration) var(--forge-motion-feedback-ease) both; } }
 
 .forge-composer-shell:not([data-multiline]) .forge-quick-placeholder { line-height:20px; left:0; }
 .forge-quick-chip { max-width:100%; }

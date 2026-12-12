@@ -1,6 +1,6 @@
 # 主分支与迁移版本 API 对照
 
-基准 main：ef628df5e8c19ca954b96c44a5b34699669b2eb2。当前 HEAD：3722c13c4e765c369b6a7bf9d9944faaa81590b6，包含本地未提交源码。
+基准 main：cac9f216a5ee76d98da48860990f4dfacf00979c。当前 HEAD：61258b9d2ed48abed534a502d1a0cb422fddf6b0，包含本地未提交源码。
 
 通过 TypeScript 编译器解析 core 根入口的公开组件与实际参数类型，包含继承属性。以下是静态接口核对，不代表行为、示例或浏览器验收通过。类型文字变化需人工判断是否为破坏性修改。
 
@@ -60,11 +60,11 @@
 | TraceWaterfall | 9 | 9 | — | — | — |
 | AgentTree | 6 | 6 | — | — | — |
 | AgentLanes | 8 | 8 | — | — | — |
-| Composer | 13 | 13 | — | — | — |
+| Composer | 13 | 22 | restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history | — | onSend |
 | ComposerHeader | 2 | 2 | — | — | — |
 | ComposerInput | 5 | 5 | — | — | — |
 | ComposerToolbar | 2 | 2 | — | — | — |
-| ComposerAction | 6 | 6 | — | — | — |
+| ComposerAction | 6 | 7 | pickFiles | — | — |
 | ComposerModelMenu | 4 | 4 | — | — | — |
 | ComposerSend | 3 | 3 | — | — | — |
 | ConversationList | 12 | 12 | — | — | — |
@@ -85,7 +85,7 @@
 | IconButton | 297 | 297 | — | — | — |
 | StyledLink | 9 | 9 | — | — | — |
 | ProgressBar | 14 | 14 | — | — | — |
-| Checkbox | 289 | 289 | — | — | — |
+| Checkbox | 292 | 292 | — | — | — |
 | Checklist | 8 | 8 | — | — | — |
 | ChecklistItem | 10 | 10 | — | — | — |
 | Avatar | 6 | 6 | — | — | — |
@@ -123,7 +123,7 @@
 | SmallCalendar | 7 | 7 | — | — | — |
 | SmallDailyCalendar | 7 | 7 | — | — | — |
 | FullCalendar | 12 | 12 | — | — | — |
-| MeterChart | 6 | 6 | — | — | — |
+| MeterChart | 7 | 7 | — | — | — |
 | HalfDonutChart | 7 | 7 | — | — | — |
 | DashedHalfDonutChart | 7 | 7 | — | — | — |
 | DonutChart | 14 | 14 | — | — | — |
@@ -146,6 +146,8 @@
 | MapCard | 9 | 9 | — | — | — |
 | MenuItem | 15 | 15 | — | — | — |
 | DropdownPanel | 5 | 5 | — | — | — |
+| DropdownMenu | 11 | 11 | — | — | — |
+| ContextMenu | 9 | 9 | — | — | — |
 | IconTrigger | 15 | 15 | — | — | — |
 | ProfileCard | 8 | 8 | — | — | — |
 | NotificationItem | 10 | 10 | — | — | — |
@@ -153,23 +155,46 @@
 | SidebarMenu | 16 | 16 | — | — | — |
 | TextField | 323 | 323 | — | — | — |
 | TextArea | 301 | 301 | — | — | — |
-| SelectOption | 15 | 15 | — | — | — |
+| SelectOption | 16 | 16 | — | — | — |
 | MediaUpload | 8 | 8 | — | — | — |
 | ProfileImgUpload | 6 | 6 | — | — | — |
 | FileUpload | 9 | 9 | — | — | — |
 | FileCard | 6 | 6 | — | — | — |
 | FileTypeIcon | 3 | 3 | — | — | — |
-| Datepicker | 18 | 18 | — | — | — |
-| Toggle | 10 | 10 | — | — | — |
+| Datepicker | 19 | 19 | — | — | — |
+| Toggle | 12 | 12 | — | — | — |
 | RadioButton | 5 | 5 | — | — | — |
 | RadioWithLabel | 9 | 9 | — | — | — |
-| CheckboxControl | 289 | 289 | — | — | — |
-| CheckboxWithLabel | 11 | 11 | — | — | — |
+| CheckboxControl | 292 | 292 | — | — | — |
+| CheckboxWithLabel | 13 | 13 | — | — | — |
 | IconSelector | 8 | 8 | — | — | — |
 | IconPicker | 6 | 6 | — | — | — |
 | ColorPicker | 4 | 4 | — | — | — |
 | TextFieldSelectSuffix | 5 | 5 | — | — | — |
+| Combobox | 18 | 18 | — | — | — |
+| Autocomplete | 19 | 19 | — | — | — |
+| NumberField | 19 | 19 | — | — | — |
+| Slider | 17 | 17 | — | — | — |
+| Form | 5 | 5 | — | — | — |
+| FormField | 8 | 8 | — | — | — |
+| Fieldset | 4 | 4 | — | — | — |
+| RadioGroup | 11 | 11 | — | — | — |
+| CheckboxGroup | 12 | 12 | — | — | — |
+| ToggleGroup | 9 | 9 | — | — | — |
+| Cascader | 18 | 18 | — | — | — |
+| TimePicker | 17 | 17 | — | — | — |
+| TagInput | 15 | 15 | — | — | — |
+| Transfer | 10 | 10 | — | — | — |
+| DateTimePicker | 19 | 19 | — | — | — |
+| PeriodPicker | 18 | 18 | — | — | — |
+| TreeSelect | 19 | 19 | — | — | — |
 | ConfirmationDialog | 13 | 13 | — | — | — |
+| Popover | 14 | 14 | — | — | — |
+| PreviewCard | 11 | 11 | — | — | — |
+| Collapsible | 8 | 8 | — | — | — |
+| Menubar | 5 | 5 | — | — | — |
+| NavigationMenu | 4 | 4 | — | — | — |
+| ScrollArea | 7 | 7 | — | — | — |
 | Tooltip | 8 | 8 | — | — | — |
 | TooltipBubble | 3 | 3 | — | — | — |
 | TooltipAnchor | 290 | 290 | — | — | — |
@@ -179,9 +204,10 @@
 | Stepper | 9 | 9 | — | — | — |
 | TabBar | 9 | 9 | — | — | — |
 | ButtonGroup | 8 | 8 | — | — | — |
+| SplitButton | 0 | 305 | children, items, onClick, color, variant, size, iconLeft, loading, loadingLabel, disabled, menuDisabled, menuLabel, menuSide, menuAlign, open, defaultOpen, onOpenChange, accent, type, locale, motion, className, menuClassName, value, form, formAction, formEncType, formMethod, formNoValidate, formTarget, name, defaultChecked, defaultValue, suppressContentEditableWarning, suppressHydrationWarning, accessKey, autoCapitalize, autoFocus, contentEditable, contextMenu, dir, draggable, enterKeyHint, hidden, id, lang, nonce, slot, spellCheck, style, tabIndex, title, translate, radioGroup, role, about, content, datatype, inlist, prefix, property, rel, resource, rev, typeof, vocab, autoCorrect, autoSave, itemProp, itemScope, itemType, itemID, itemRef, results, security, unselectable, popover, popoverTargetAction, popoverTarget, inert, inputMode, is, exportparts, part, aria-activedescendant, aria-atomic, aria-autocomplete, aria-braillelabel, aria-brailleroledescription, aria-busy, aria-checked, aria-colcount, aria-colindex, aria-colindextext, aria-colspan, aria-controls, aria-current, aria-describedby, aria-description, aria-details, aria-disabled, aria-dropeffect, aria-errormessage, aria-expanded, aria-flowto, aria-grabbed, aria-haspopup, aria-hidden, aria-invalid, aria-keyshortcuts, aria-label, aria-labelledby, aria-level, aria-live, aria-modal, aria-multiline, aria-multiselectable, aria-orientation, aria-owns, aria-placeholder, aria-posinset, aria-pressed, aria-readonly, aria-relevant, aria-required, aria-roledescription, aria-rowcount, aria-rowindex, aria-rowindextext, aria-rowspan, aria-selected, aria-setsize, aria-sort, aria-valuemax, aria-valuemin, aria-valuenow, aria-valuetext, dangerouslySetInnerHTML, onCopy, onCopyCapture, onCut, onCutCapture, onPaste, onPasteCapture, onCompositionEnd, onCompositionEndCapture, onCompositionStart, onCompositionStartCapture, onCompositionUpdate, onCompositionUpdateCapture, onFocus, onFocusCapture, onBlur, onBlurCapture, onChange, onChangeCapture, onBeforeInput, onBeforeInputCapture, onInput, onInputCapture, onReset, onResetCapture, onSubmit, onSubmitCapture, onInvalid, onInvalidCapture, onLoad, onLoadCapture, onError, onErrorCapture, onKeyDown, onKeyDownCapture, onKeyPress, onKeyPressCapture, onKeyUp, onKeyUpCapture, onAbort, onAbortCapture, onCanPlay, onCanPlayCapture, onCanPlayThrough, onCanPlayThroughCapture, onDurationChange, onDurationChangeCapture, onEmptied, onEmptiedCapture, onEncrypted, onEncryptedCapture, onEnded, onEndedCapture, onLoadedData, onLoadedDataCapture, onLoadedMetadata, onLoadedMetadataCapture, onLoadStart, onLoadStartCapture, onPause, onPauseCapture, onPlay, onPlayCapture, onPlaying, onPlayingCapture, onProgress, onProgressCapture, onRateChange, onRateChangeCapture, onSeeked, onSeekedCapture, onSeeking, onSeekingCapture, onStalled, onStalledCapture, onSuspend, onSuspendCapture, onTimeUpdate, onTimeUpdateCapture, onVolumeChange, onVolumeChangeCapture, onWaiting, onWaitingCapture, onAuxClick, onAuxClickCapture, onClickCapture, onContextMenu, onContextMenuCapture, onDoubleClick, onDoubleClickCapture, onDrag, onDragCapture, onDragEnd, onDragEndCapture, onDragEnter, onDragEnterCapture, onDragExit, onDragExitCapture, onDragLeave, onDragLeaveCapture, onDragOver, onDragOverCapture, onDragStart, onDragStartCapture, onDrop, onDropCapture, onMouseDown, onMouseDownCapture, onMouseEnter, onMouseLeave, onMouseMove, onMouseMoveCapture, onMouseOut, onMouseOutCapture, onMouseOver, onMouseOverCapture, onMouseUp, onMouseUpCapture, onSelect, onSelectCapture, onTouchCancel, onTouchCancelCapture, onTouchEnd, onTouchEndCapture, onTouchMove, onTouchMoveCapture, onTouchStart, onTouchStartCapture, onPointerDown, onPointerDownCapture, onPointerMove, onPointerMoveCapture, onPointerUp, onPointerUpCapture, onPointerCancel, onPointerCancelCapture, onPointerEnter, onPointerLeave, onPointerOver, onPointerOverCapture, onPointerOut, onPointerOutCapture, onGotPointerCapture, onGotPointerCaptureCapture, onLostPointerCapture, onLostPointerCaptureCapture, onScroll, onScrollCapture, onScrollEnd, onScrollEndCapture, onWheel, onWheelCapture, onAnimationStart, onAnimationStartCapture, onAnimationEnd, onAnimationEndCapture, onAnimationIteration, onAnimationIterationCapture, onToggle, onBeforeToggle, onTransitionCancel, onTransitionCancelCapture, onTransitionEnd, onTransitionEndCapture, onTransitionRun, onTransitionRunCapture, onTransitionStart, onTransitionStartCapture | — | — |
 | TopBar | 3 | 3 | — | — | — |
 | PageHeader | 56 | 56 | — | — | — |
-| Breadcrumbs | 4 | 4 | — | — | — |
+| Breadcrumbs | 4 | 8 | maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel | — | — |
 | Toolbar | 6 | 6 | — | — | — |
 | ToolbarSearchInput | 7 | 7 | — | — | — |
 | ToolbarSelectDropdown | 8 | 8 | — | — | — |
@@ -198,8 +224,8 @@
 | ImageGrid | 5 | 5 | — | — | — |
 | ProductRow | 5 | 5 | — | — | — |
 | TableCell | 10 | 10 | — | — | — |
-| DataTable | 28 | 28 | — | — | — |
-| FullWidthTable | 33 | 33 | — | — | — |
+| DataTable | 44 | 44 | — | — | — |
+| FullWidthTable | 49 | 49 | — | — | — |
 | StatusBadge | 3 | 3 | — | — | — |
 | ProgressBadge | 2 | 2 | — | — | — |
 | CellText | 1 | 1 | — | — | — |
@@ -276,11 +302,11 @@
 | TraceWaterfall | 9 | 9 | — | — | — |
 | AgentTree | 6 | 6 | — | — | — |
 | AgentLanes | 8 | 8 | — | — | — |
-| Composer | 13 | 13 | — | — | — |
+| Composer | 13 | 22 | restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history | — | onSend |
 | ComposerHeader | 2 | 2 | — | — | — |
 | ComposerInput | 5 | 5 | — | — | — |
 | ComposerToolbar | 2 | 2 | — | — | — |
-| ComposerAction | 6 | 6 | — | — | — |
+| ComposerAction | 6 | 7 | pickFiles | — | — |
 | ComposerModelMenu | 4 | 4 | — | — | — |
 | ComposerSend | 3 | 3 | — | — | — |
 | ConversationList | 12 | 12 | — | — | — |
@@ -301,9 +327,24 @@
 | WalletGoalCard | 14 | 14 | — | — | — |
 | ChartHeader | 7 | 7 | — | — | — |
 | ChartMetricRow | 1 | 1 | — | — | — |
-| GroupedBarChart | 6 | 6 | — | — | — |
+| GroupedBarChart | 6 | 17 | layout, showLegend, hiddenSeries, defaultHiddenSeries, onHiddenSeriesChange, showTooltip, formatValue, totalLabel, emptyLabel, locale, motion | — | yAxisLabels |
 | DivergingBarChart | 9 | 9 | — | — | — |
 | InfoRow | 3 | 3 | — | — | — |
+| Alert | 10 | 10 | — | — | — |
+| Spinner | 3 | 3 | — | — | — |
+| LoadingOverlay | 4 | 4 | — | — | — |
+| Skeleton | 5 | 5 | — | — | — |
+| EmptyState | 6 | 6 | — | — | — |
+| Result | 6 | 6 | — | — | — |
+| Descriptions | 7 | 7 | — | — | — |
+| Timeline | 3 | 3 | — | — | — |
+| Tag | 7 | 7 | — | — | — |
+| Kbd | 3 | 3 | — | — | — |
+| Separator | 3 | 3 | — | — | — |
+| CopyButton | 6 | 6 | — | — | — |
+| Popconfirm | 14 | 14 | — | — | — |
+| Tree | 13 | 13 | — | — | — |
+| Splitter | 13 | 13 | — | — | — |
 | Grid | 285 | 285 | — | — | — |
 | GridItem | 282 | 282 | — | — | — |
 | AppSwitcherDropdown | 6 | 6 | — | — | — |
@@ -312,7 +353,7 @@
 
 删除：无。
 
-新增：无。
+新增：ComposerFileRejection, ComposerFileSource, GroupedBarLayout, SplitButton, SplitButtonEntry, SplitButtonProps, SplitButtonVariant。
 
 ## 智能体与聊天参数明细
 
@@ -1285,7 +1326,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | children | `ReactNode` | 是 | 未在参数解构处设置 |
-| onSend | `(text: string, quickAction?: ChatInputBarQuickAction) => void` | 是 | 未在参数解构处设置 |
+| onSend | `((text: string, quickAction?: ChatInputBarQuickAction) => void) \| ((text: string, quickAction?: ChatInputBarQuickAction) => Promise<unknown>)` | 是 | 未在参数解构处设置 |
 | value | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onValueChange | `((value: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | status | `ComposerStatus \| undefined` | 否 | "idle" |
@@ -1295,6 +1336,15 @@
 | quickActions | `ChatInputBarQuickAction[] \| undefined` | 否 | [] |
 | hasMessages | `boolean \| undefined` | 否 | false |
 | keepOnSend | `boolean \| undefined` | 否 | false |
+| restoreOnError | `boolean \| undefined` | 否 | true |
+| hasAttachments | `boolean \| undefined` | 否 | false |
+| onFiles | `((files: File[], source: ComposerFileSource) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| accept | `string \| undefined` | 否 | 未在参数解构处设置 |
+| maxFiles | `number \| undefined` | 否 | 未在参数解构处设置 |
+| maxFileSize | `number \| undefined` | 否 | 未在参数解构处设置 |
+| onFilesRejected | `((rejections: ComposerFileRejection[], source: ComposerFileSource) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| dropLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| history | `string[] \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1338,6 +1388,7 @@
 | icon | `ReactNode` | 否 | 未在参数解构处设置 |
 | onClick | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | toggleQuickActions | `boolean \| undefined` | 否 | false |
+| pickFiles | `boolean \| undefined` | 否 | false |
 | active | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | showLabel | `boolean \| undefined` | 否 | false |
 

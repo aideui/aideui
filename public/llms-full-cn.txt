@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.14.1
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: abf38a84df418ead3667cbeef119b567f4a7def56699b428d8fb3af4b8fc45f0
+Source fingerprint: 0c3c4112691aa772296b4ed55fcde47da41b9b2e32e1db97cf67a3e5cabb7eb5
 
 中文入口：采用正文与英文入口完全同源，保留 API 原名。
 
@@ -290,7 +290,7 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
-## Public exports (765, values and types distinguished)
+## Public exports (767, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -556,6 +556,8 @@ export function ModuleOverview() {
 - ComposerAction [value] — core/src/components/ui/agent/composer.tsx
 - ComposerActionProps [type] — core/src/components/ui/agent/composer.tsx
 - ComposerCommand [type] — core/src/components/ui/chat-input-bar.tsx
+- ComposerFileRejection [type] — core/src/components/ui/agent/composer.tsx
+- ComposerFileSource [type] — core/src/components/ui/agent/composer.tsx
 - ComposerHeader [value] — core/src/components/ui/agent/composer.tsx
 - ComposerInput [value] — core/src/components/ui/agent/composer.tsx
 - ComposerInputProps [type] — core/src/components/ui/agent/composer.tsx

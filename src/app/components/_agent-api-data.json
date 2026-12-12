@@ -176,6 +176,11 @@
         "definition": "",
         "fields": [
           {
+            "name": "label",
+            "type": "string",
+            "optional": false
+          },
+          {
             "name": "id",
             "type": "string",
             "optional": false
@@ -183,11 +188,6 @@
           {
             "name": "content",
             "type": "ReactNode",
-            "optional": false
-          },
-          {
-            "name": "label",
-            "type": "string",
             "optional": false
           }
         ]
@@ -6509,7 +6509,7 @@
       },
       {
         "name": "onSend",
-        "type": "(text: string, quickAction?: ChatInputBarQuickAction) => void",
+        "type": "((text: string, quickAction?: ChatInputBarQuickAction) => void) | ((text: string, quickAction?: ChatInputBarQuickAction) => Promise<unknown>)",
         "optional": false,
         "defaultValue": null
       },
@@ -6568,6 +6568,60 @@
         "defaultValue": "false"
       },
       {
+        "name": "restoreOnError",
+        "type": "boolean | undefined",
+        "optional": true,
+        "defaultValue": "true"
+      },
+      {
+        "name": "hasAttachments",
+        "type": "boolean | undefined",
+        "optional": true,
+        "defaultValue": "false"
+      },
+      {
+        "name": "onFiles",
+        "type": "((files: File[], source: ComposerFileSource) => void) | undefined",
+        "optional": true,
+        "defaultValue": null
+      },
+      {
+        "name": "accept",
+        "type": "string | undefined",
+        "optional": true,
+        "defaultValue": null
+      },
+      {
+        "name": "maxFiles",
+        "type": "number | undefined",
+        "optional": true,
+        "defaultValue": null
+      },
+      {
+        "name": "maxFileSize",
+        "type": "number | undefined",
+        "optional": true,
+        "defaultValue": null
+      },
+      {
+        "name": "onFilesRejected",
+        "type": "((rejections: ComposerFileRejection[], source: ComposerFileSource) => void) | undefined",
+        "optional": true,
+        "defaultValue": null
+      },
+      {
+        "name": "dropLabel",
+        "type": "string | undefined",
+        "optional": true,
+        "defaultValue": null
+      },
+      {
+        "name": "history",
+        "type": "string[] | undefined",
+        "optional": true,
+        "defaultValue": null
+      },
+      {
         "name": "locale",
         "type": "AgentLocale | undefined",
         "optional": true,
@@ -6621,6 +6675,27 @@
         "name": "ComposerStatus",
         "definition": "\"idle\" | \"running\" | \"stopping\"",
         "fields": []
+      },
+      {
+        "name": "ComposerFileSource",
+        "definition": "\"drop\" | \"paste\" | \"picker\"",
+        "fields": []
+      },
+      {
+        "name": "ComposerFileRejection",
+        "definition": "",
+        "fields": [
+          {
+            "name": "file",
+            "type": "File",
+            "optional": false
+          },
+          {
+            "name": "reason",
+            "type": "\"type\" | \"size\" | \"count\"",
+            "optional": false
+          }
+        ]
       }
     ]
   },
@@ -6715,6 +6790,12 @@
       },
       {
         "name": "toggleQuickActions",
+        "type": "boolean | undefined",
+        "optional": true,
+        "defaultValue": "false"
+      },
+      {
+        "name": "pickFiles",
         "type": "boolean | undefined",
         "optional": true,
         "defaultValue": "false"
