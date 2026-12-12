@@ -51,6 +51,15 @@ const CRUMB_ITEMS = [
   { label: "当前页面" },
 ];
 
+const LONG_CRUMB_ITEMS = [
+  { label: "首页", href: "#" },
+  { label: "组织", href: "#" },
+  { label: "研发中心", href: "#" },
+  { label: "项目", href: "#" },
+  { label: "AideUI", href: "#" },
+  { label: "设置" },
+];
+
 function SemanticSwatches<T extends string>({
   label,
   value,
@@ -175,6 +184,18 @@ export default function PageHeaderCasePage() {
           onChange={setCrumbColor}
         />
         <Breadcrumbs color={crumbColor} items={CRUMB_ITEMS} />
+      </Section>
+
+      <Section title="Breadcrumbs 折叠" description="路径太长时只留首尾，中间项收进「…」。点开或用键盘回车打开下拉菜单，直接跳到被折叠的层级。">
+        <SubSection title="maxItems=4，首 1 尾 1">
+          <Breadcrumbs color={crumbColor} maxItems={4} items={LONG_CRUMB_ITEMS} />
+        </SubSection>
+        <SubSection title="maxItems=4，首 1 尾 2">
+          <Breadcrumbs color={crumbColor} maxItems={4} itemsAfterCollapse={2} items={LONG_CRUMB_ITEMS} />
+        </SubSection>
+        <SubSection title="不传 maxItems">
+          <Breadcrumbs color={crumbColor} items={LONG_CRUMB_ITEMS} />
+        </SubSection>
       </Section>
 
       <Section title="TopBar" description="进度条只切换主色，宽度保持当前进度。">

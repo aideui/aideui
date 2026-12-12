@@ -41,6 +41,20 @@ const CODE_BREADCRUMB_USAGE = `<Breadcrumbs
   ]}
 />`;
 
+const CODE_BREADCRUMB_COLLAPSE = `<Breadcrumbs
+  maxItems={4}
+  itemsBeforeCollapse={1}
+  itemsAfterCollapse={2}
+  items={[
+    { label: "首页", href: "/" },
+    { label: "组织", href: "/org" },
+    { label: "研发中心", href: "/org/rd" },
+    { label: "项目", href: "/projects" },
+    { label: "AideUI", href: "/projects/aideui" },
+    { label: "设置" },
+  ]}
+/>`;
+
 const HEADER_PROPS: ApiTableRow[] = [
   { attr: "askAi", type: "AskAiProps", defaultValue: "—", description: "两种 Header / AppLayout 共用的 AideUI Agent 入口，点开是右侧 AgentPanel。必填 onSend；可选 suggestions、sessions 与 messages / composer 槽位。未配置时隐藏。" },
   { attr: "variant", type: "'search' | 'title'", defaultValue: "'title'", description: "两种布局：search（全局 header 带搜索 + 通知 + profile）与 title（页面标题 + 返回 + actions）。" },
@@ -61,7 +75,21 @@ const HEADER_PROPS: ApiTableRow[] = [
 const BREADCRUMB_PROPS: ApiTableRow[] = [
   { attr: "items", type: "{ label, href?, onClick? }[]", defaultValue: "—", description: "面包屑链路。最后一项自动渲染为灰色当前页。" },
   { attr: "color", type: "'purple' | 'blue' | 'black'", defaultValue: "'blue'", description: "非末项链接颜色。" },
+  { attr: "maxItems", type: "number", defaultValue: "—", description: "折叠阈值，不是最多显示几项：路径项数超过它时，显示首部 itemsBeforeCollapse 项 +「…」+ 尾部 itemsAfterCollapse 项，「…」点开是被折叠项的下拉菜单。折叠藏不掉任何项时照常全部显示；不传则全部显示。" },
+  { attr: "itemsBeforeCollapse", type: "number", defaultValue: "1", description: "折叠时「…」前面保留的项数。非法值（NaN、Infinity）按 1，负数按 0，小数向下取整。" },
+  { attr: "itemsAfterCollapse", type: "number", defaultValue: "1", description: "折叠时「…」后面保留的项数。至少 1，非法值按 1，小数向下取整，当前页始终可见。" },
+  { attr: "expandLabel", type: "string", defaultValue: "'显示更多路径'", description: "「…」按钮的无障碍名称。" },
+  { attr: "ariaLabel", type: "string", defaultValue: "'面包屑导航'", description: "nav 的无障碍名称。" },
   { attr: "className", type: "string", defaultValue: "—", description: "额外 className。" },
+];
+
+const longBreadcrumbItems = [
+  { label: "首页", href: "#" },
+  { label: "组织", href: "#" },
+  { label: "研发中心", href: "#" },
+  { label: "项目", href: "#" },
+  { label: "AideUI", href: "#" },
+  { label: "设置" },
 ];
 
 const breadcrumbItems = [
@@ -110,6 +138,9 @@ export default function PageHeaderCasePage() {
         <ExampleGrid>
           <DocExample id="breadcrumbs" title="Breadcrumbs" summary="最后一项是当前页，前面的项可以返回。" code={CODE_BREADCRUMB_USAGE}>
             <Breadcrumbs items={breadcrumbItems} />
+          </DocExample>
+          <DocExample id="breadcrumbs-collapse" title="Breadcrumbs 折叠" summary="路径超过 maxItems 时，中间项收进「…」，点开下拉菜单可直达。" code={CODE_BREADCRUMB_COLLAPSE}>
+            <Breadcrumbs maxItems={4} itemsBeforeCollapse={1} itemsAfterCollapse={2} items={longBreadcrumbItems} />
           </DocExample>
         </ExampleGrid>
 

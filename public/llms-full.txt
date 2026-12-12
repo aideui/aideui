@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.14.1
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 216d8b541547e26545a582271084f771fc96123e5af4a21461601bbeec13a37b
+Source fingerprint: e73412209c65f1e89dc1c26a96ef2f555cb0b5e9f8dd50c69bd75c9f741f7d4e
 
 ## Adopted rules / 采用规则
 
@@ -288,7 +288,7 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
-## Public exports (760, values and types distinguished)
+## Public exports (764, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -919,6 +919,10 @@ export function ModuleOverview() {
 - SmoothLineChart [value] — core/src/components/ui/charts/smooth-line-chart.tsx
 - Spinner [value] — core/src/components/ui/feedback.tsx
 - SpinnerSize [type] — core/src/components/ui/feedback.tsx
+- SplitButton [value] — core/src/components/ui/split-button.tsx
+- SplitButtonEntry [type] — core/src/components/ui/split-button.tsx
+- SplitButtonProps [type] — core/src/components/ui/split-button.tsx
+- SplitButtonVariant [type] — core/src/components/ui/split-button.tsx
 - Splitter [value] — core/src/components/ui/splitter.tsx
 - SplitterProps [type] — core/src/components/ui/splitter.tsx
 - StatCard [value] — core/src/components/ui/stat-card.tsx

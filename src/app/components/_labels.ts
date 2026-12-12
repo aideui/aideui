@@ -26,6 +26,7 @@ const labels: Record<string, string> = {
   "IconButton": "图标按钮（IconButton）",
   "StyledLink": "文字链接（StyledLink）",
   "ButtonGroup": "分段切换（ButtonGroup）",
+  "SplitButton": "拆分按钮（SplitButton）",
   "EventTag": "事件标签（EventTag）",
   "CalendarDayCell": "日期单元格（CalendarDayCell）",
   "EventCard": "事件卡片（EventCard）",
