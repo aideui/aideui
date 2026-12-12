@@ -133,3 +133,65 @@ test("the value tooltip follows focus and lists visible values with the stacked 
     assert.equal(columns[1].querySelector('[aria-hidden="true"]'), null);
   } finally { await environment.close(); }
 });
+
+test("without the new modes a negative reading keeps the original 8% bar and plain markup", () => {
+  const markup = renderToStaticMarkup(<GroupedBarChart data={[{ label: "周一", values: [-10, 20] }]} series={series.slice(0, 2)} />);
+  const document = parse(<GroupedBarChart data={[{ label: "周一", values: [-10, 20] }]} series={series.slice(0, 2)} />);
+  assert.deepEqual(Array.from(document.querySelectorAll("span[style]")).map((bar) => bar.getAttribute("style")), ["height:8%", "height:100%"]);
+  assert.doesNotMatch(markup, /forge-bar-segment|data-motion|bottom:/);
+});
+
+test("the auto axis draws from a zero baseline without a minimum bar height", () => {
+  const document = parse(<GroupedBarChart data={[{ label: "周一", values: [0, 100] }]} series={series.slice(0, 2)} yAxisLabels="auto" />);
+  assert.deepEqual(Array.from(document.querySelectorAll<HTMLElement>(".forge-bar-segment")).map((bar) => bar.style.height), ["0%", "100%"]);
+});
+
+test("series ids keep repeated labels independent", async () => {
+  const environment = await setup();
+  try {
+    const twins: ChartMetricSeries[] = [{ id: "online", label: "收入", colorClass: "bg-fg-blue" }, { id: "store", label: "收入", colorClass: "bg-fg-violet" }, { label: "支出", colorClass: "bg-fg-red" }];
+    const changes: string[][] = [];
+    await environment.render(<GroupedBarChart data={data} series={twins} showLegend onHiddenSeriesChange={(next) => changes.push(next)} />);
+    await act(async () => legendButtons()[0].click());
+    assert.deepEqual(legendButtons().map((button) => button.getAttribute("aria-pressed")), ["false", "true", "true"]);
+    assert.deepEqual(changes, [["online"]]);
+    const unnamed = parse(<GroupedBarChart data={[{ label: "周一", values: [1, 2] }]} series={[series[0], series[0]]} showLegend hiddenSeries={["收入#1"]} />);
+    assert.deepEqual(Array.from(unnamed.querySelectorAll("button")).map((button) => button.getAttribute("aria-pressed")), ["true", "false"]);
+  } finally { await environment.close(); }
+});
+
+test("extreme values always produce a finite two-ended domain", () => {
+  for (const domain of [[0, 1e-323], [-1e308, 1e308], [0, Number.MAX_VALUE], [-5e-324, 5e-324]] as [number, number][]) {
+    const ticks = niceTicks(domain);
+    assert.ok(ticks.length >= 2 && ticks.every(Number.isFinite), `${domain}: ${ticks}`);
+    assert.ok(ticks[0] <= domain[0] && ticks[ticks.length - 1] >= domain[1] && ticks[0] < ticks[ticks.length - 1], `${domain}: ${ticks}`);
+  }
+  const overflow = divergingStack([[1e308, -1e308], [1e308, -1e308]]);
+  assert.ok(overflow.flat().every((segment) => Number.isFinite(segment.start) && Number.isFinite(segment.end)));
+  assert.ok(stackTotals([[1e308], [1e308]]).every(Number.isFinite));
+  assert.ok(barDomain([[1e308], [1e308]], "stacked").every(Number.isFinite));
+  for (const layout of ["grouped", "stacked"] as const) {
+    const markup = renderToStaticMarkup(<GroupedBarChart data={[{ label: "极值", values: [1e308, 1e308, -1e308] }, { label: "微小", values: [1e-323, 0, 0] }]} series={series} layout={layout} yAxisLabels="auto" />);
+    assert.doesNotMatch(markup, /NaN|Infinity/);
+  }
+});
+
+test("keyboard focus keeps its tooltip after the pointer passes another category", async () => {
+  const environment = await setup();
+  try {
+    await environment.render(<GroupedBarChart data={data} series={series} showTooltip />);
+    const columns = Array.from(document.querySelectorAll<HTMLElement>('[tabindex="0"]'));
+    await act(async () => columns[0].focus());
+    await act(async () => columns[1].dispatchEvent(new window.MouseEvent("pointerover", { bubbles: true, relatedTarget: document.body })));
+    assert.ok(columns[1].querySelector('[aria-hidden="true"]'));
+    await act(async () => columns[1].dispatchEvent(new window.MouseEvent("pointerout", { bubbles: true, relatedTarget: document.body })));
+    assert.equal(document.activeElement, columns[0]);
+    assert.ok(columns[0].querySelector('[aria-hidden="true"]'));
+  } finally { await environment.close(); }
+});
+
+test("built-in text follows the locale", () => {
+  const document = parse(<GroupedBarChart data={data} series={series} showLegend hiddenSeries={["收入", "支出", "退款"]} locale="en" />);
+  assert.equal(document.querySelector('[role="group"]')?.getAttribute("aria-label"), "Series visibility");
+  assert.match(document.body.textContent!, /All series are hidden/);
+});

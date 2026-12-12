@@ -20,7 +20,7 @@ test("charts size a large series without overflowing the call stack", () => {
 test("a non-finite reading does not collapse the other bars of a grouped chart", () => {
   const html = renderToString(<GroupedBarChart data={[{ label: "有限", values: [20] }, { label: "缺失", values: [NaN, Infinity, -5] }]} series={[]} />);
   assert.doesNotMatch(html, /height:(?:NaN|Infinity)%/);
-  assert.match(html, /height:80%;bottom:20%/);
+  assert.match(html, /height:100%/);
 });
 
 test("an empty pagination offers no page buttons", () => {
