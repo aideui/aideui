@@ -18,24 +18,28 @@ function pageUrl() {
   return SITE + window.location.pathname;
 }
 
-function setupPrompt(title: string) {
-  return [
-    "在当前项目里用 AideUI（@aideui/core）实现界面。",
-    `1. 先读 ${SITE}/llms.txt 和这一页：${pageUrl()}（${title}）。`,
-    `2. 运行 curl -fsSL ${SITE}/setup.sh | bash 安装 AideUI Skill 和只读 MCP 服务（${SITE}/api/mcp）。`,
-    "3. 写页面前先用 MCP 的 recommend 找最接近的模板和页面组件，写完用 check_code 检查。",
-    "4. 组件一律从 @aideui/core 引入，颜色、字号、间距走 AideUI token，不要手写已有的基础组件。",
-  ].join("\n");
+async function taskPrompt() {
+  const response = await fetch("/prompts" + window.location.pathname.replace(/\/$/, ""));
+  if (!response.ok) throw new Error("prompt " + response.status);
+  return response.text();
 }
 
 function askPrompt() {
   return `阅读 ${pageUrl()}.md ，它是 AideUI 文档的 Markdown 版本。我接下来会问这一页的问题，请按页面内容回答。`;
 }
 
-export function CopyPageMenu({ title }: { title: string }) {
+export function CopyPageMenu() {
   const [status, setStatus] = useState<Status>(null);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  // Fetched once on mount so the click copies text that is already here: writeText-only browsers lose the user gesture while waiting on the network.
+  const prompt = useRef<{ text?: string; pending?: Promise<string> }>({});
+
+  useEffect(() => {
+    const pending = taskPrompt();
+    prompt.current = { pending };
+    pending.then((text) => { prompt.current.text = text; }, () => { prompt.current = {}; });
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -87,7 +91,7 @@ export function CopyPageMenu({ title }: { title: string }) {
 
   return (
     <div ref={root} className="relative flex shrink-0 items-center gap-2" aria-live="polite">
-      <button type="button" onClick={() => copy("prompt", () => setupPrompt(title))} className={`${pill} rounded-full`}>
+      <button type="button" onClick={() => copy("prompt", () => prompt.current.text ?? prompt.current.pending ?? taskPrompt())} className={`${pill} rounded-full`}>
         <StarsLinear size={14} color="currentColor" />
         {label("prompt", "复制提示词")}
       </button>
