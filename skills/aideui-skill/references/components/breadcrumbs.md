@@ -31,12 +31,12 @@ export interface BreadcrumbItem {
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
-| `maxItems` | 否 | `number \| undefined` | Collapse the middle of the path into a "…" menu once there are more items than this. |
-| `itemsBeforeCollapse` | 否 | `number \| undefined` | Items kept before the "…" when collapsed. |
-| `itemsAfterCollapse` | 否 | `number \| undefined` | Items kept after the "…" when collapsed; at least 1 so the current page stays visible. |
+| `maxItems` | 否 | `number \| undefined` | Folding threshold, not a cap on visible crumbs: once there are more items than this, the middle folds into a "…" menu and itemsBeforeCollapse + "…" + itemsAfterCollapse are shown. |
+| `itemsBeforeCollapse` | 否 | `number \| undefined` | Items kept before the "…" when collapsed. Default 1; invalid values fall back to 1, negatives to 0. |
+| `itemsAfterCollapse` | 否 | `number \| undefined` | Items kept after the "…" when collapsed. Default 1 and at least 1, so the current page stays visible. |
 | `expandLabel` | 否 | `string \| undefined` | Accessible name of the "…" button. |
 
 ## 选型
 
 - 详情页顶部标识路径 — 配合 `<DocHeader>` 或 `<PageHeader>`
-- 路径很长时传 `maxItems`，中间项折叠成「…」下拉菜单；`itemsBeforeCollapse` / `itemsAfterCollapse` 控制首尾各保留几项（默认各 1）。不传 `maxItems` 时全部显示
+- 路径很长时传 `maxItems`：它是折叠阈值，不是最多显示几项（同 MUI）。项数超过它时显示首 `itemsBeforeCollapse` 项 +「…」+ 尾 `itemsAfterCollapse` 项（默认各 1），「…」是被折叠项的下拉菜单；当前页始终可见。不传 `maxItems` 时全部显示

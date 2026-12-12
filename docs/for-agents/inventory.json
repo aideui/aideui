@@ -2,10 +2,10 @@
   "package": "@aideui/core",
   "version": "0.14.1",
   "source": "core/src/index.ts",
-  "revision": "44b8a76a6fda35ece61bdf4afdf8e791f510e56e",
+  "revision": "80d38967339d0b3dbf511891ec85d8030e439002",
   "dirty": false,
-  "exportFingerprint": "ea0621dd2465d3c6a8b1076f816719c6c114d1bd",
-  "generatedAt": "2026-12-11T04:52:10-08:00",
+  "exportFingerprint": "5245e73c1ee975f5e765d165249875d0a27cc1e2",
+  "generatedAt": "2026-12-12T01:57:00-08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
   "componentCount": 764,
   "oneShotDefaultCount": 24,
@@ -3774,19 +3774,19 @@
           "name": "maxItems",
           "optional": true,
           "type": "number | undefined",
-          "description": "Collapse the middle of the path into a \"…\" menu once there are more items than this."
+          "description": "Folding threshold, not a cap on visible crumbs: once there are more items than this, the middle\nfolds into a \"…\" menu and itemsBeforeCollapse + \"…\" + itemsAfterCollapse are shown."
         },
         {
           "name": "itemsBeforeCollapse",
           "optional": true,
           "type": "number | undefined",
-          "description": "Items kept before the \"…\" when collapsed."
+          "description": "Items kept before the \"…\" when collapsed. Default 1; invalid values fall back to 1, negatives to 0."
         },
         {
           "name": "itemsAfterCollapse",
           "optional": true,
           "type": "number | undefined",
-          "description": "Items kept after the \"…\" when collapsed; at least 1 so the current page stays visible."
+          "description": "Items kept after the \"…\" when collapsed. Default 1 and at least 1, so the current page stays visible."
         },
         {
           "name": "expandLabel",
@@ -33338,7 +33338,7 @@
       "module": "split-button",
       "group": "ui",
       "oneShotDefault": false,
-      "signature": "({ children, items, onClick, color, variant, size, iconLeft, loading, loadingLabel, disabled, menuDisabled, menuLabel, menuSide, menuAlign, open, defaultOpen, onOpenChange, accent, type, locale, motion, className, menuClassName, }: SplitButtonProps) => JSX.Element",
+      "signature": "({ children, items, onClick, color, variant, size, iconLeft, loading, loadingLabel, disabled, menuDisabled, menuLabel, menuSide, menuAlign, open, defaultOpen, onOpenChange, accent, type, locale, motion, className, menuClassName, ...mainButtonProps }: SplitButtonProps) => JSX.Element",
       "props": [
         {
           "name": "children",
@@ -33470,12 +33470,1704 @@
           "name": "className",
           "optional": true,
           "type": "string | undefined",
-          "description": ""
+          "description": "Class for the outer group."
         },
         {
           "name": "menuClassName",
           "optional": true,
           "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "form",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "formAction",
+          "optional": true,
+          "type": "string | ((formData: FormData) => void | Promise<void>) | undefined",
+          "description": ""
+        },
+        {
+          "name": "formEncType",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "formMethod",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "formNoValidate",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "formTarget",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "name",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "optional": true,
+          "type": "string | number | readonly string[] | undefined",
+          "description": ""
+        },
+        {
+          "name": "defaultChecked",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "optional": true,
+          "type": "string | number | readonly string[] | undefined",
+          "description": ""
+        },
+        {
+          "name": "suppressContentEditableWarning",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "suppressHydrationWarning",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "accessKey",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "autoCapitalize",
+          "optional": true,
+          "type": "\"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | (string & {}) | undefined",
+          "description": ""
+        },
+        {
+          "name": "autoFocus",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "contentEditable",
+          "optional": true,
+          "type": "Booleanish | \"inherit\" | \"plaintext-only\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "contextMenu",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "dir",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "draggable",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": ""
+        },
+        {
+          "name": "enterKeyHint",
+          "optional": true,
+          "type": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "hidden",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "id",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "lang",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "nonce",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "slot",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "spellCheck",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": ""
+        },
+        {
+          "name": "style",
+          "optional": true,
+          "type": "CSSProperties | undefined",
+          "description": ""
+        },
+        {
+          "name": "tabIndex",
+          "optional": true,
+          "type": "number | undefined",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "translate",
+          "optional": true,
+          "type": "\"yes\" | \"no\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "radioGroup",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "role",
+          "optional": true,
+          "type": "AriaRole | undefined",
+          "description": ""
+        },
+        {
+          "name": "about",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "content",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "datatype",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "inlist",
+          "optional": true,
+          "type": "any",
+          "description": ""
+        },
+        {
+          "name": "prefix",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "property",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "rel",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "resource",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "rev",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "typeof",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "vocab",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "autoCorrect",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "autoSave",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "itemProp",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "itemScope",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "itemType",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "itemID",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "itemRef",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "results",
+          "optional": true,
+          "type": "number | undefined",
+          "description": ""
+        },
+        {
+          "name": "security",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "unselectable",
+          "optional": true,
+          "type": "\"off\" | \"on\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "popover",
+          "optional": true,
+          "type": "\"\" | \"auto\" | \"manual\" | \"hint\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "popoverTargetAction",
+          "optional": true,
+          "type": "\"toggle\" | \"show\" | \"hide\" | undefined",
+          "description": ""
+        },
+        {
+          "name": "popoverTarget",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "inert",
+          "optional": true,
+          "type": "boolean | undefined",
+          "description": ""
+        },
+        {
+          "name": "inputMode",
+          "optional": true,
+          "type": "\"none\" | \"search\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | undefined",
+          "description": "Hints at the type of data that might be entered by the user while editing the element or its contents"
+        },
+        {
+          "name": "is",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Specify that a standard HTML element should behave like a defined custom built-in element"
+        },
+        {
+          "name": "exportparts",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "part",
+          "optional": true,
+          "type": "string | undefined",
+          "description": ""
+        },
+        {
+          "name": "aria-activedescendant",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application."
+        },
+        {
+          "name": "aria-atomic",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute."
+        },
+        {
+          "name": "aria-autocomplete",
+          "optional": true,
+          "type": "\"none\" | \"list\" | \"inline\" | \"both\" | undefined",
+          "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made."
+        },
+        {
+          "name": "aria-braillelabel",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a string value that labels the current element, which is intended to be converted into Braille."
+        },
+        {
+          "name": "aria-brailleroledescription",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a human-readable, author-localized abbreviated description for the role of an element, which is intended to be converted into Braille."
+        },
+        {
+          "name": "aria-busy",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": ""
+        },
+        {
+          "name": "aria-checked",
+          "optional": true,
+          "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+          "description": "Indicates the current \"checked\" state of checkboxes, radio buttons, and other widgets."
+        },
+        {
+          "name": "aria-colcount",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the total number of columns in a table, grid, or treegrid."
+        },
+        {
+          "name": "aria-colindex",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid."
+        },
+        {
+          "name": "aria-colindextext",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a human readable text alternative of aria-colindex."
+        },
+        {
+          "name": "aria-colspan",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid."
+        },
+        {
+          "name": "aria-controls",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element."
+        },
+        {
+          "name": "aria-current",
+          "optional": true,
+          "type": "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\" | undefined",
+          "description": "Indicates the element that represents the current item within a container or set of related elements."
+        },
+        {
+          "name": "aria-describedby",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies the element (or elements) that describes the object."
+        },
+        {
+          "name": "aria-description",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a string value that describes or annotates the current element."
+        },
+        {
+          "name": "aria-details",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies the element that provides a detailed, extended description for the object."
+        },
+        {
+          "name": "aria-disabled",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable."
+        },
+        {
+          "name": "aria-dropeffect",
+          "optional": true,
+          "type": "\"none\" | \"link\" | \"copy\" | \"execute\" | \"move\" | \"popup\" | undefined",
+          "description": "Indicates what functions can be performed when a dragged object is released on the drop target."
+        },
+        {
+          "name": "aria-errormessage",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies the element that provides an error message for the object."
+        },
+        {
+          "name": "aria-expanded",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed."
+        },
+        {
+          "name": "aria-flowto",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies the next element (or elements) in an alternate reading order of content which, at the user's discretion,\nallows assistive technology to override the general default of reading in document source order."
+        },
+        {
+          "name": "aria-grabbed",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates an element's \"grabbed\" state in a drag-and-drop operation."
+        },
+        {
+          "name": "aria-haspopup",
+          "optional": true,
+          "type": "boolean | \"true\" | \"false\" | \"dialog\" | \"grid\" | \"listbox\" | \"menu\" | \"tree\" | undefined",
+          "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element."
+        },
+        {
+          "name": "aria-hidden",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates whether the element is exposed to an accessibility API."
+        },
+        {
+          "name": "aria-invalid",
+          "optional": true,
+          "type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | undefined",
+          "description": "Indicates the entered value does not conform to the format expected by the application."
+        },
+        {
+          "name": "aria-keyshortcuts",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element."
+        },
+        {
+          "name": "aria-label",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "aria-labelledby",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies the element (or elements) that labels the current element."
+        },
+        {
+          "name": "aria-level",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the hierarchical level of an element within a structure."
+        },
+        {
+          "name": "aria-live",
+          "optional": true,
+          "type": "\"off\" | \"assertive\" | \"polite\" | undefined",
+          "description": "Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region."
+        },
+        {
+          "name": "aria-modal",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates whether an element is modal when displayed."
+        },
+        {
+          "name": "aria-multiline",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates whether a text box accepts multiple lines of input or only a single line."
+        },
+        {
+          "name": "aria-multiselectable",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates that the user may select more than one item from the current selectable descendants."
+        },
+        {
+          "name": "aria-orientation",
+          "optional": true,
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "description": "Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous."
+        },
+        {
+          "name": "aria-owns",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship\nbetween DOM elements where the DOM hierarchy cannot be used to represent the relationship."
+        },
+        {
+          "name": "aria-placeholder",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value.\nA hint could be a sample value or a brief description of the expected format."
+        },
+        {
+          "name": "aria-posinset",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines an element's number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM."
+        },
+        {
+          "name": "aria-pressed",
+          "optional": true,
+          "type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+          "description": "Indicates the current \"pressed\" state of toggle buttons."
+        },
+        {
+          "name": "aria-readonly",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates that the element is not editable, but is otherwise operable."
+        },
+        {
+          "name": "aria-relevant",
+          "optional": true,
+          "type": "\"text\" | \"additions\" | \"additions removals\" | \"additions text\" | \"all\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\" | undefined",
+          "description": "Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified."
+        },
+        {
+          "name": "aria-required",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates that user input is required on the element before a form may be submitted."
+        },
+        {
+          "name": "aria-roledescription",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a human-readable, author-localized description for the role of an element."
+        },
+        {
+          "name": "aria-rowcount",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the total number of rows in a table, grid, or treegrid."
+        },
+        {
+          "name": "aria-rowindex",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines an element's row index or position with respect to the total number of rows within a table, grid, or treegrid."
+        },
+        {
+          "name": "aria-rowindextext",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines a human readable text alternative of aria-rowindex."
+        },
+        {
+          "name": "aria-rowspan",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid."
+        },
+        {
+          "name": "aria-selected",
+          "optional": true,
+          "type": "Booleanish | undefined",
+          "description": "Indicates the current \"selected\" state of various widgets."
+        },
+        {
+          "name": "aria-setsize",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM."
+        },
+        {
+          "name": "aria-sort",
+          "optional": true,
+          "type": "\"none\" | \"ascending\" | \"descending\" | \"other\" | undefined",
+          "description": "Indicates if items in a table or grid are sorted in ascending or descending order."
+        },
+        {
+          "name": "aria-valuemax",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the maximum allowed value for a range widget."
+        },
+        {
+          "name": "aria-valuemin",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the minimum allowed value for a range widget."
+        },
+        {
+          "name": "aria-valuenow",
+          "optional": true,
+          "type": "number | undefined",
+          "description": "Defines the current value for a range widget."
+        },
+        {
+          "name": "aria-valuetext",
+          "optional": true,
+          "type": "string | undefined",
+          "description": "Defines the human readable text alternative of aria-valuenow for a range widget."
+        },
+        {
+          "name": "dangerouslySetInnerHTML",
+          "optional": true,
+          "type": "{ __html: string | TrustedHTML; } | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCopy",
+          "optional": true,
+          "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCopyCapture",
+          "optional": true,
+          "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCut",
+          "optional": true,
+          "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCutCapture",
+          "optional": true,
+          "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPaste",
+          "optional": true,
+          "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPasteCapture",
+          "optional": true,
+          "type": "ClipboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCompositionEnd",
+          "optional": true,
+          "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCompositionEndCapture",
+          "optional": true,
+          "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCompositionStart",
+          "optional": true,
+          "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCompositionStartCapture",
+          "optional": true,
+          "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCompositionUpdate",
+          "optional": true,
+          "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCompositionUpdateCapture",
+          "optional": true,
+          "type": "CompositionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onFocus",
+          "optional": true,
+          "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onFocusCapture",
+          "optional": true,
+          "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "optional": true,
+          "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onBlurCapture",
+          "optional": true,
+          "type": "FocusEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "optional": true,
+          "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onChangeCapture",
+          "optional": true,
+          "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onBeforeInput",
+          "optional": true,
+          "type": "InputEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onBeforeInputCapture",
+          "optional": true,
+          "type": "InputEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onInput",
+          "optional": true,
+          "type": "InputEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onInputCapture",
+          "optional": true,
+          "type": "InputEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onReset",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onResetCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSubmit",
+          "optional": true,
+          "type": "SubmitEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSubmitCapture",
+          "optional": true,
+          "type": "SubmitEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onInvalid",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onInvalidCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoad",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoadCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onError",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onErrorCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "optional": true,
+          "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onKeyDownCapture",
+          "optional": true,
+          "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onKeyPress",
+          "optional": true,
+          "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onKeyPressCapture",
+          "optional": true,
+          "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onKeyUp",
+          "optional": true,
+          "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onKeyUpCapture",
+          "optional": true,
+          "type": "KeyboardEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAbort",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAbortCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCanPlay",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCanPlayCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCanPlayThrough",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onCanPlayThroughCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDurationChange",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDurationChangeCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onEmptied",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onEmptiedCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onEncrypted",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onEncryptedCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onEnded",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onEndedCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoadedData",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoadedDataCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoadedMetadata",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoadedMetadataCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoadStart",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLoadStartCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPause",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPauseCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPlay",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPlayCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPlaying",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPlayingCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onProgress",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onProgressCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onRateChange",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onRateChangeCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSeeked",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSeekedCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSeeking",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSeekingCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onStalled",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onStalledCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSuspend",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSuspendCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTimeUpdate",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTimeUpdateCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onVolumeChange",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onVolumeChangeCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onWaiting",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onWaitingCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAuxClick",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAuxClickCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onClickCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onContextMenu",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onContextMenuCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDoubleClick",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDoubleClickCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDrag",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragEnd",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragEndCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragEnter",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragEnterCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragExit",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragExitCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragLeave",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragLeaveCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragOver",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragOverCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragStart",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDragStartCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDrop",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onDropCapture",
+          "optional": true,
+          "type": "DragEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseDown",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseDownCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseEnter",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseLeave",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseMove",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseMoveCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseOut",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseOutCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseOver",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseOverCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseUp",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onMouseUpCapture",
+          "optional": true,
+          "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onSelectCapture",
+          "optional": true,
+          "type": "ReactEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchCancel",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchCancelCapture",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchEnd",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchEndCapture",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchMove",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchMoveCapture",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchStart",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTouchStartCapture",
+          "optional": true,
+          "type": "TouchEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerDown",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerDownCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerMove",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerMoveCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerUp",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerUpCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerCancel",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerCancelCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerEnter",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerLeave",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerOver",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerOverCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerOut",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onPointerOutCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onGotPointerCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onGotPointerCaptureCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLostPointerCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onLostPointerCaptureCapture",
+          "optional": true,
+          "type": "PointerEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onScroll",
+          "optional": true,
+          "type": "UIEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onScrollCapture",
+          "optional": true,
+          "type": "UIEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onScrollEnd",
+          "optional": true,
+          "type": "UIEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onScrollEndCapture",
+          "optional": true,
+          "type": "UIEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onWheel",
+          "optional": true,
+          "type": "WheelEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onWheelCapture",
+          "optional": true,
+          "type": "WheelEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAnimationStart",
+          "optional": true,
+          "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAnimationStartCapture",
+          "optional": true,
+          "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAnimationEnd",
+          "optional": true,
+          "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAnimationEndCapture",
+          "optional": true,
+          "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAnimationIteration",
+          "optional": true,
+          "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onAnimationIterationCapture",
+          "optional": true,
+          "type": "AnimationEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onToggle",
+          "optional": true,
+          "type": "ToggleEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onBeforeToggle",
+          "optional": true,
+          "type": "ToggleEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionCancel",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionCancelCapture",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionEnd",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionEndCapture",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionRun",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionRunCapture",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionStart",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
+          "description": ""
+        },
+        {
+          "name": "onTransitionStartCapture",
+          "optional": true,
+          "type": "TransitionEventHandler<HTMLButtonElement> | undefined",
           "description": ""
         }
       ]
