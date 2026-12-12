@@ -1,8 +1,8 @@
 # AideUI Kit
 
-Package: @aideui/core@0.14.1
+Package: @aideui/core@0.15.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 12f7538d0bfc556fa5521202abfec1f32f6a8c3b64e5a2e04e36de793bd235d0
+Source fingerprint: ef429de3c00f0c0e5f4722880beebe1bf32bbd184323dc6d74928634ca5d2b94
 
 ## Adopted rules / 采用规则
 
