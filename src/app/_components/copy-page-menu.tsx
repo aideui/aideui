@@ -32,6 +32,14 @@ export function CopyPageMenu() {
   const [status, setStatus] = useState<Status>(null);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  // Fetched once on mount so the click copies text that is already here: writeText-only browsers lose the user gesture while waiting on the network.
+  const prompt = useRef<{ text?: string; pending?: Promise<string> }>({});
+
+  useEffect(() => {
+    const pending = taskPrompt();
+    prompt.current = { pending };
+    pending.then((text) => { prompt.current.text = text; }, () => { prompt.current = {}; });
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -83,7 +91,7 @@ export function CopyPageMenu() {
 
   return (
     <div ref={root} className="relative flex shrink-0 items-center gap-2" aria-live="polite">
-      <button type="button" onClick={() => copy("prompt", taskPrompt)} className={`${pill} rounded-full`}>
+      <button type="button" onClick={() => copy("prompt", () => prompt.current.text ?? prompt.current.pending ?? taskPrompt())} className={`${pill} rounded-full`}>
         <StarsLinear size={14} color="currentColor" />
         {label("prompt", "复制提示词")}
       </button>

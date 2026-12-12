@@ -1,4 +1,4 @@
-import { taskPromptFor } from "@/lib/ai-task-prompt";
+import { taskPromptFor } from "@/lib/ai-task-prompt.mjs";
 
 export const runtime = "nodejs";
 
