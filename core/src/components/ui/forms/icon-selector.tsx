@@ -1,5 +1,7 @@
 "use client";
 
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
+
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { type ReactNode, useState, useRef, useId } from "react";
 import { cn } from "../../../lib/utils";
@@ -50,6 +52,7 @@ export function ColorPicker({
   onChange?: (index: number) => void;
   className?: string;
 }) {
+  const disabled = useInheritedDisabled();
   return (
     <div className={cn("flex items-center gap-2 flex-wrap", className)}>
       {colors.map((color, i) => {
@@ -59,6 +62,7 @@ export function ColorPicker({
             key={i}
             type="button"
             aria-label={`颜色 ${i + 1}`}
+            disabled={disabled}
             aria-pressed={isSelected}
             onClick={() => onChange?.(i)}
             className={cn(
@@ -97,6 +101,7 @@ export function IconPicker({
   color?: IconSelectorColor;
   className?: string;
 }) {
+  const disabled = useInheritedDisabled();
   const accent = formAccents[color];
 
   return (
@@ -108,6 +113,7 @@ export function IconPicker({
             key={index}
             type="button"
             aria-label={labels?.[index] ?? `图标 ${index + 1}`}
+            disabled={disabled}
             aria-pressed={isSelected}
             onClick={() => onChange?.(index)}
             className={cn(
@@ -154,13 +160,15 @@ export function IconSelector({
   const anchorRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const labelId = useId();
+  const disabled = useInheritedDisabled();
+  if (disabled && open) setOpen(false);
   const accent = formAccents[color];
 
-  const hasSelection = selectedIndex !== undefined && selectedIndex >= 0;
+  const hasSelection = selectedIndex !== undefined && selectedIndex >= 0 && selectedIndex < icons.length;
   const filteredIndexes = filterIconIndexes(labels, search, icons.length);
 
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={setOpen} modal={false}>
+    <PopoverPrimitive.Root open={open && !disabled} onOpenChange={setOpen} modal={false}>
     <div className={cn("inline-flex flex-col items-start gap-1", className)}>
       {label && (
         <div className="self-stretch flex items-start gap-2">
@@ -185,7 +193,7 @@ export function IconSelector({
         </div>
 
         {/* Select / Close button */}
-        <PopoverPrimitive.Trigger className={cn("flex items-start gap-1 cursor-pointer", accent.text)}>
+        <PopoverPrimitive.Trigger disabled={disabled} className={cn("flex items-start gap-1 cursor-pointer", accent.text)}>
           <AddCircleLinear size={20} />
           <span className="text-sm font-medium leading-5 tracking-fg">
             {open ? "关闭" : "选择"}
@@ -230,6 +238,7 @@ export function IconSelector({
                     key={index}
                     type="button"
                     aria-label={labels?.[index] ?? `图标 ${index + 1}`}
+                    disabled={disabled}
                     aria-pressed={isSelected}
                     onClick={() => {
                       onChange?.(index);

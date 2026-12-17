@@ -63,8 +63,10 @@ export interface ProductDetailProps {
 
 export function ProductDetail({ product = defaultProductDetail, onEdit, className }: ProductDetailProps) {
   const [tab, setTab] = useState(0);
-  const [image, setImage] = useState(0);
-  const [variant, setVariant] = useState(0);
+  const [imageSrc, setImageSrc] = useState<string>();
+  const [variantName, setVariantName] = useState<string>();
+  const image = product.images.find(item => item.src === imageSrc) ?? product.images[0];
+  const variant = product.variants.find(item => item.label === variantName) ?? product.variants[0];
   const facts = [{ label: "销量", value: product.sold.toLocaleString("zh-CN") }, { label: "评分", value: `${product.rating}/5`, star: true }, { label: "库存", value: String(product.stock) }, { label: "咨询", value: String(product.inquiries) }];
 
   return <div className={cn("flex min-w-0 flex-col gap-4", className)}>
@@ -74,16 +76,16 @@ export function ProductDetail({ product = defaultProductDetail, onEdit, classNam
     </div>
     {tab === 0 && <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
       <Panel variant="template">
-        <img src={product.images[image].src} alt={product.images[image].alt} className="aspect-square w-full rounded-2xl bg-fg-grey-100 object-cover" />
-        <div className="grid grid-cols-4 gap-3" role="listbox" aria-label="商品图片">
-          {product.images.map((item, index) => <Button variant="unstyled" key={item.src} type="button" role="option" aria-selected={index === image} aria-label={item.alt} onClick={() => setImage(index)} className={cn("overflow-hidden rounded-xl border-2 transition-colors", index === image ? "border-fg-blue" : "border-transparent")}><img src={item.src} alt="" className="aspect-square w-full bg-fg-grey-100 object-cover" /></Button>)}
-        </div>
+        {image ? <img src={image.src} alt={image.alt} className="aspect-square w-full rounded-2xl bg-fg-grey-100 object-cover" /> : <p className="text-sm text-fg-grey-700">暂无商品图片</p>}
+        {image && <div className="grid grid-cols-4 gap-3" role="listbox" aria-label="商品图片">
+          {product.images.map(item => <Button variant="unstyled" key={item.src} type="button" role="option" aria-selected={item === image} aria-label={item.alt} onClick={() => setImageSrc(item.src)} className={cn("overflow-hidden rounded-xl border-2 transition-colors", item === image ? "border-fg-blue" : "border-transparent")}><img src={item.src} alt="" className="aspect-square w-full bg-fg-grey-100 object-cover" /></Button>)}
+        </div>}
       </Panel>
       <Panel variant="template">
         <div className="flex items-start justify-between gap-3"><h2 className="text-2xl font-semibold text-fg-black">{product.name}</h2><StatusBadge {...product.status} variant="soft" /></div>
         <dl className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">{facts.map(fact => <div key={fact.label} className="flex items-center gap-1.5"><dt className="text-fg-grey-700">{fact.label}</dt><dd className="flex items-center gap-1 font-medium text-fg-black">{fact.star && <StarBold size={14} className="text-fg-yellow-500" />}{fact.value}</dd></div>)}</dl>
         <p className="border-b border-fg-grey-200 pb-5 text-3xl font-semibold tabular-nums text-fg-black">¥{product.price.toLocaleString("zh-CN", { minimumFractionDigits: 2 })}</p>
-        <div className="flex flex-col gap-3"><p className="text-base font-medium text-fg-black">颜色</p><div className="flex flex-wrap gap-2" role="radiogroup" aria-label="颜色">{product.variants.map((item, index) => <Button variant="unstyled" key={item.label} type="button" role="radio" aria-checked={index === variant} onClick={() => setVariant(index)} className={cn("flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors", index === variant ? "border-fg-blue text-fg-black" : "border-fg-grey-200 text-fg-grey-700")}><span className={cn("size-4 rounded-full", item.swatch)} />{item.label}</Button>)}</div></div>
+        {variant && <div className="flex flex-col gap-3"><p className="text-base font-medium text-fg-black">颜色</p><div className="flex flex-wrap gap-2" role="radiogroup" aria-label="颜色">{product.variants.map(item => <Button variant="unstyled" key={item.label} type="button" role="radio" aria-checked={item === variant} onClick={() => setVariantName(item.label)} className={cn("flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors", item === variant ? "border-fg-blue text-fg-black" : "border-fg-grey-200 text-fg-grey-700")}><span className={cn("size-4 rounded-full", item.swatch)} />{item.label}</Button>)}</div></div>}
         <div className="flex flex-col gap-2"><p className="text-base font-medium text-fg-black">商品描述</p><p className="text-sm leading-6 text-fg-grey-700">{product.description}</p></div>
         <div className="flex flex-col gap-2"><p className="text-base font-medium text-fg-black">规格参数</p><p className="text-sm text-fg-grey-700">{product.specs}</p></div>
         <div className="flex flex-wrap justify-between gap-2 border-t border-fg-grey-200 pt-4 text-sm"><span className="text-fg-grey-700">SKU：<span className="text-fg-black">#{product.sku}</span></span><span className="text-fg-grey-700">上架日期：<span className="text-fg-black">{product.createdAt}</span></span></div>

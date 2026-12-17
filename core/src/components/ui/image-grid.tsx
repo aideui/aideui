@@ -39,7 +39,7 @@ export function ImageGrid({
           className={`${s.box} rounded-lg object-cover`}
         />
       ))}
-      {overflowCount && overflowCount > 0 && (
+      {overflowCount !== undefined && Number.isFinite(overflowCount) && overflowCount > 0 && (
         <div
           className={`${s.box} rounded-lg inline-flex items-center justify-center shrink-0 ${overflowClassName}`}
         >

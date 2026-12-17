@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { OnboardingFlow } from "@/components/blocks/onboarding-flow";
 
 export default function Example() {

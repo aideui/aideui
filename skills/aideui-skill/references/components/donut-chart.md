@@ -6,13 +6,14 @@
 ## DonutChart (value)
 
 ```ts
-({ segments, interactive, activeIndex, onActiveIndexChange, onSegmentToggle, motion, ariaLabel, accent, centerValue, trend, trendDirection, subtitle, size, trackColor, }: DonutChartProps) => JSX.Element
+({ segments, mode, interactive, activeIndex, onActiveIndexChange, onSegmentToggle, motion, ariaLabel, accent, centerValue, trend, trendDirection, subtitle, size, trackColor, }: DonutChartProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `segments` | 是 | `DonutSegment[]` |  |
-| `interactive` | 否 | `boolean \| undefined` | Individually focusable segments normalized to the included total. |
+| `mode` | 否 | `"progress" \| "composition" \| undefined` | How values map onto the ring. `progress` reads each value as a percent of 100 and leaves the rest as track (totals above 100 are normalized to a full ring). `composition` divides by the sum of enabled values so they always fill the ring. Defaults to `progress` for a single segment and `composition` for several. Static and interactive rendering share the same ratios. |
+| `interactive` | 否 | `boolean \| undefined` | Renders individually focusable segments. Ratios still follow `mode`; this does not change the denominator. |
 | `activeIndex` | 否 | `number \| undefined` |  |
 | `onActiveIndexChange` | 否 | `((index: number \| undefined) => void) \| undefined` |  |
 | `onSegmentToggle` | 否 | `((index: number) => void) \| undefined` |  |

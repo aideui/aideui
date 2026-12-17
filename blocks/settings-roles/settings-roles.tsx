@@ -36,14 +36,16 @@ export interface SettingsRolesProps {
   tree?: PermissionNode[];
   roles?: WorkspaceRole[];
   onSave?: (role: WorkspaceRole) => void;
+  onCreate?: () => void;
   className?: string;
 }
 
-export function SettingsRoles({ tree = defaultPermissionTree, roles = defaultWorkspaceRoles, onSave, className }: SettingsRolesProps) {
+export function SettingsRoles({ tree = defaultPermissionTree, roles = defaultWorkspaceRoles, onCreate, onSave, className }: SettingsRolesProps) {
   const [items, setItems] = useState(roles);
-  const [activeId, setActiveId] = useState(roles[1]?.id ?? roles[0].id);
+  const [activeId, setActiveId] = useState(roles[1]?.id ?? roles[0]?.id);
   const [draft, setDraft] = useState<Set<string>>(new Set(roles.find(role => role.id === activeId)?.permissions));
   const active = items.find(role => role.id === activeId) ?? items[0];
+  if (!active) return <p role="status" className={className}>暂无角色</p>;
   const dirty = active.permissions.length !== draft.size || active.permissions.some(id => !draft.has(id));
 
   function select(role: WorkspaceRole) {
@@ -66,7 +68,7 @@ export function SettingsRoles({ tree = defaultPermissionTree, roles = defaultWor
   }
 
   return <div className={cn("grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[280px_minmax(0,1fr)]", className)}>
-    <Panel variant="template" title="角色" action={<Button size="sm" variant="tertiary" iconLeft={<PlusIcon size={16} />}>新建</Button>}>
+    <Panel variant="template" title="角色" action={<Button disabled={!onCreate} onClick={onCreate} size="sm" variant="tertiary" iconLeft={<PlusIcon size={16} />}>新建</Button>}>
       <ul className="flex flex-col gap-2">{items.map(role => <li key={role.id}><Button variant="unstyled" type="button" aria-current={role.id === active.id ? "true" : undefined} className={cn("flex w-full flex-col items-start gap-1 rounded-xl border px-4 py-3 text-left transition-colors", role.id === active.id ? "border-fg-blue bg-fg-blue-50/50" : "border-fg-grey-200 hover:bg-fg-grey-50")} onClick={() => select(role)}>
         <span className="flex w-full items-center justify-between gap-2"><span className="text-sm font-medium text-fg-black">{role.name}</span>{role.system && <StatusBadge label="系统" color="grey" variant="soft" />}</span>
         <span className="text-xs text-fg-grey-700">{role.members} 名成员 · {role.permissions.length} 项权限</span>

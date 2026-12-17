@@ -51,7 +51,7 @@ function SamplePage() {
       <div className="flex max-w-3xl flex-col gap-5">
         {active === "profile" ? <>
           <SettingCard title="基本资料" description="这些信息会显示在团队成员列表和评论里。" footer={<><span className="text-xs text-fg-grey-500">{saved === "profile" ? "已保存" : "修改后记得保存"}</span><Button color="blue" size="sm" onClick={save("profile")}>保存</Button></>}>
-            <div className="flex items-center gap-4"><Avatar src="/images/team/edward-allen.png" initials="张" alt="张宁" size="lg" /><div className="flex gap-2"><Button color="blue" variant="secondary" size="sm">更换头像</Button><Button color="grey" variant="tertiary" size="sm">移除</Button></div></div>
+            <div className="flex items-center gap-4"><Avatar src="/images/team/edward-allen.png" initials="张" alt="张宁" size="lg" /><div className="flex gap-2"><Button disabled color="blue" variant="secondary" size="sm">更换头像</Button><Button disabled color="grey" variant="tertiary" size="sm">移除</Button></div></div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <TextField color="blue" label="姓名" value={name} onChange={setName} />
               <TextField color="blue" label="职位" value={title} onChange={setTitle} />

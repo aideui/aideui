@@ -9,9 +9,8 @@ import {
   WalletBoldDuotone,
   WidgetBoldDuotone,
 } from "@aideui/core/icons";
-import { AppLayout, PageTitleToolbar } from "@aideui/core";
-import type { AppLayoutMenuItem, PageTitleToolbarPresetProps } from "@aideui/core";
-import { ProtaskLogoMark } from "../_shared/protask-logo";
+import type { AppLayoutMenuItem } from "@aideui/core";
+import { ProtaskPageHeader, ProtaskShell, type ProtaskPageHeaderProps } from "../_shared/protask-chrome";
 import { mainProfile, teamMeta } from "./_data";
 
 const menuItems: AppLayoutMenuItem[] = [
@@ -25,42 +24,27 @@ const menuItems: AppLayoutMenuItem[] = [
 
 export function FinanceTemplateShell({ children }: { children: ReactNode }) {
   return (
-    <AppLayout
+    <ProtaskShell
       mode="dark"
-      accent="blue"
-      logo={<ProtaskLogoMark tone="white" />}
-      profilePosition="topbar"
       menuItems={menuItems}
       profile={mainProfile}
       teamName={teamMeta.teamName}
       teamAvatar={teamMeta.teamAvatar}
       teamMemberCount={teamMeta.teamMemberCount}
-      teamSubtitle="24 Members"
-      menuSectionLabel="MAIN MENU"
       notifications={99}
       messages={99}
       searchPlaceholder="Search..."
-      logoText="Protask"
     >
       {children}
-    </AppLayout>
+    </ProtaskShell>
   );
 }
 
-type WithoutFinanceChromeDefaults<T> = T extends unknown
-  ? Omit<T, "breadcrumbItems" | "color">
-  : never;
-
-type FinancePageHeaderProps = WithoutFinanceChromeDefaults<PageTitleToolbarPresetProps> & {
-  current: string;
-};
-
-export function FinancePageHeader({ current, ...props }: FinancePageHeaderProps) {
+export function FinancePageHeader(props: ProtaskPageHeaderProps) {
   return (
-    <PageTitleToolbar
+    <ProtaskPageHeader
       {...props}
-      color={"blue" as const}
-      breadcrumbItems={[{ label: "Overview", href: "/templates/finance-template/wealth" }, { label: current }]}
+      parents={[{ label: "Overview", href: "/templates/finance-template/wealth" }]}
     />
   );
 }

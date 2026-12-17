@@ -154,14 +154,16 @@ export function SidebarMenu({
           className
         )}
       >
-        <button
-          type="button"
-          onClick={onMenuCollapse}
-          aria-label="展开"
-          className={cn("p-3 rounded-full", iconColor)}
-        >
-          <HamburgerMenuLinear size={20} />
-        </button>
+        {onMenuCollapse && (
+          <button
+            type="button"
+            onClick={onMenuCollapse}
+            aria-label="展开"
+            className={cn("p-3 rounded-full", iconColor)}
+          >
+            <HamburgerMenuLinear size={20} />
+          </button>
+        )}
 
         <div className="flex-1 flex flex-col items-center gap-2">
           {railMain.map((item, i) => (
@@ -248,14 +250,16 @@ export function SidebarMenu({
             {logoText}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={onMenuCollapse}
-          aria-label="收起"
-          className={cn("w-5 h-5 transition-colors", iconColor)}
-        >
-          <HamburgerMenuLinear size={20} />
-        </button>
+        {onMenuCollapse && (
+          <button
+            type="button"
+            onClick={onMenuCollapse}
+            aria-label="收起"
+            className={cn("w-5 h-5 transition-colors", iconColor)}
+          >
+            <HamburgerMenuLinear size={20} />
+          </button>
+        )}
       </div>
 
       {teamName && (

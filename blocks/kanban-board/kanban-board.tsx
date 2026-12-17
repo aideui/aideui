@@ -156,7 +156,7 @@ function QuickAdd({ onAdd }: { onAdd: (title: string, description: string) => vo
   </form>;
 }
 
-function TaskDialog({ item, project, lanes, onClose, onChange, onStep }: { item: WorkItem; project: string; lanes: BoardLane[]; onClose: () => void; onChange: (next: WorkItem) => void; onStep: (offset: number) => void }) {
+function TaskDialog({ item, project, lanes, onClose, onChange, onStep, onTaskAction }: { onTaskAction?: KanbanBoardProps["onTaskAction"]; item: WorkItem; project: string; lanes: BoardLane[]; onClose: () => void; onChange: (next: WorkItem) => void; onStep: (offset: number) => void }) {
   const [comment, setComment] = useState("");
   const [subtask, setSubtask] = useState("");
   const done = item.status === "done";
@@ -168,7 +168,7 @@ function TaskDialog({ item, project, lanes, onClose, onChange, onStep }: { item:
         <span className="min-w-0 flex-1 truncate text-xs text-fg-grey-600">工作台 / 工作区 / {project} / {item.title}</span>
         <IconButton variant="ghost" size="sm" aria-label="上一个任务" onClick={() => onStep(-1)}><span className="block rotate-90"><AltArrowLeftLinear size={16} /></span></IconButton>
         <IconButton variant="ghost" size="sm" aria-label="下一个任务" onClick={() => onStep(1)}><span className="block -rotate-90"><AltArrowLeftLinear size={16} /></span></IconButton>
-        <IconButton variant="ghost" size="sm" aria-label="更多"><MenuDotsLinear size={16} /></IconButton>
+        <IconButton variant="ghost" size="sm" aria-label="更多" disabled={!onTaskAction} onClick={() => onTaskAction?.("more", item)}><MenuDotsLinear size={16} /></IconButton>
         <IconButton variant="ghost" size="sm" aria-label="关闭" onClick={onClose}><CloseSquareLinear size={18} /></IconButton>
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[1fr_240px] lg:overflow-hidden">
@@ -213,7 +213,7 @@ function TaskDialog({ item, project, lanes, onClose, onChange, onStep }: { item:
           <SidebarSection title="执行日志" action={item.assignee?.agent ? <button type="button" className="text-xs text-fg-blue-600" onClick={() => onChange({ ...item, status: "in_progress", working: true, activity: [...item.activity, { who: item.assignee!.name, avatar: item.assignee!.avatar, text: "开始工作", at: "刚刚" }] })}>运行</button> : undefined}>
             <p className="text-xs leading-5 text-fg-grey-500">{item.assignee?.agent ? (item.working ? `${item.assignee.name}正在处理，完成后会把结果写回动态。` : "分配给智能体的任务可以直接运行。") : "分配给智能体后可以运行。"}</p>
           </SidebarSection>
-          <SidebarSection title="唤醒" action={<button type="button" className="inline-flex items-center gap-1 text-xs text-fg-blue-600"><PlusIcon size={12} />新建</button>}>
+          <SidebarSection title="唤醒" action={<button type="button" disabled={!onTaskAction} onClick={() => onTaskAction?.("wake", item)} className="inline-flex items-center gap-1 text-xs text-fg-blue-600"><PlusIcon size={12} />新建</button>}>
             <p className="text-xs leading-5 text-fg-grey-500">条件满足时，让智能体继续处理这个任务。</p>
           </SidebarSection>
           <SidebarSection title="详情">
@@ -254,10 +254,12 @@ export interface KanbanBoardProps {
   project?: BoardProject;
   lanes?: BoardLane[];
   items?: WorkItem[];
+  onProjectAction?: (action: "edit" | "archive" | "delete" | "resource", project: BoardProject) => void;
+  onTaskAction?: (action: "more" | "wake", item: WorkItem) => void;
   className?: string;
 }
 
-export function KanbanBoard({ project = defaultBoardProject, lanes: initialLanes = defaultBoardLanes, items: initialItems = defaultWorkItems, className = "" }: KanbanBoardProps) {
+export function KanbanBoard({ project = defaultBoardProject, lanes: initialLanes = defaultBoardLanes, items: initialItems = defaultWorkItems, onProjectAction, onTaskAction, className = "" }: KanbanBoardProps) {
   const [lanes, setLanes] = useState(initialLanes);
   const [items, setItems] = useState(initialItems);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -448,7 +450,7 @@ export function KanbanBoard({ project = defaultBoardProject, lanes: initialLanes
       title={project.title}
       breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "工作台", href: "#overview" }, { label: "工作区", href: "#projects" }, { label: "项目", href: "#projects" }, { label: project.title }]} />}
       askAi={{ placeholder: "问问这个项目…", suggestions: ["哪些任务卡住了？", "这周还要完成什么？"], onSend: () => "「旧链接 301 跳转表」执行失败，原因是旧站 sitemap 无法访问；「价格页文案审校」在等你审核。本周到期的还有首页首屏改版（11 月 10 日）。" }}
-      actions={<KebabMenu accent="blue" items={[{ label: "编辑项目" }, { label: "归档项目" }, { label: "删除项目", danger: true }]} />}
+      actions={onProjectAction && <KebabMenu accent="blue" items={[{ label: "编辑项目", onSelect: () => onProjectAction("edit", project) }, { label: "归档项目", onSelect: () => onProjectAction("archive", project) }, { label: "删除项目", danger: true, onSelect: () => onProjectAction("delete", project) }]} />}
       className="flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0"
     />
     <div className="grid min-w-0 grid-cols-1 overflow-hidden rounded-3xl border border-fg-grey-200 bg-background xl:grid-cols-[minmax(0,1fr)_280px]">
@@ -498,13 +500,13 @@ export function KanbanBoard({ project = defaultBoardProject, lanes: initialLanes
               <button type="button" aria-label={`移除 ${resource.name}`} onClick={() => setResources(current => current.filter(entry => entry.name !== resource.name))} className="text-fg-grey-400 hover:text-fg-red"><CloseCircleLinear size={16} /></button>
             </li>)}
           </ul>
-          <button type="button" className="flex items-center gap-1.5 px-1 py-1.5 text-sm text-fg-grey-500 hover:text-fg-grey-800"><PlusIcon size={14} />添加资源</button>
+          <button type="button" disabled={!onProjectAction} onClick={() => onProjectAction?.("resource", project)} className="flex items-center gap-1.5 px-1 py-1.5 text-sm text-fg-grey-500 hover:text-fg-grey-800"><PlusIcon size={14} />添加资源</button>
         </SidebarSection>
       </aside>
     </div>
     {preview && dragged ? <div ref={previewNode} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] will-change-transform [filter:drop-shadow(0_10px_16px_rgba(0,0,0,0.12))] [&_article]:outline [&_article]:outline-1 [&_article]:outline-fg-grey-300" style={{ width: preview.width, transformOrigin: `${preview.originX}px ${preview.originY}px`, transform: `translate3d(${preview.startX - preview.originX}px, ${preview.startY - preview.originY}px, 0)` }}>
       <TaskCard item={dragged} lanes={lanes} onOpen={() => undefined} onToggle={() => undefined} onMove={() => undefined} onDelete={() => undefined} onSubtask={() => undefined} /> {/* forge-check-disable-line 拖拽跟随预览：aria-hidden、不可交互 */}
     </div> : null}
-    {opened ? <TaskDialog item={opened} project={project.title} lanes={lanes} onClose={() => setOpenId(null)} onChange={update} onStep={offset => { const index = order.indexOf(opened.id); setOpenId(order[(index + offset + order.length) % order.length]); }} /> : null}
+    {opened ? <TaskDialog item={opened} onTaskAction={onTaskAction} project={project.title} lanes={lanes} onClose={() => setOpenId(null)} onChange={update} onStep={offset => { const index = order.indexOf(opened.id); setOpenId(order[(index + offset + order.length) % order.length]); }} /> : null}
   </div>;
 }

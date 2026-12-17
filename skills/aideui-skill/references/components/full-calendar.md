@@ -8,9 +8,14 @@
 ```ts
 export interface CalendarEvent {
   day: number;
+  /** Full year. Defaults to the calendar's source year (`year` prop or the initial year). */
+  year?: number;
+  /** Zero-based month, same as FullCalendar `month`. Defaults to the source month. */
+  month?: number;
   label: string;
   color: EventTagColor;
   avatar?: string;
+  /** Local hour 0–23. Omit for an all-day event. */
   hour?: number;
 }
 ```

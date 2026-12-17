@@ -1,12 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type Key, type ReactNode } from "react";
 import { asset } from "@/lib/asset";
 import {
   DataTable,
   FullWidthTable,
   TableCell,
-  Label,
+  useLocalPage,
   StatusBadge,
   ProgressBadge,
   CellText,
@@ -22,12 +22,9 @@ import {
   CellFile,
   CellActions,
   CellLink,
-  Button,
   Avatar,
   AvatarGroup,
   CircleIcon,
-  ToolbarDatepicker,
-  ToolbarFilterButton,
 } from "@aideui/core";
 import type {
   ColumnDef,
@@ -35,7 +32,7 @@ import type {
   ProgressBadgeColor,
   AvatarInitialColor,
 } from "@aideui/core";
-import { AddCircleLinear, CheckCircleLinear, CardBold } from "@aideui/core/icons";
+import { CheckCircleLinear, CardBold } from "@aideui/core/icons";
 import { TableKitExamples } from "../_table-kit-examples";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
@@ -118,7 +115,7 @@ const orderColumns: ColumnDef<OrderRow>[] = [
     flex: true,
     render: (row) => <CellImageText src={row.image} title={row.product} subtitle={row.productSubtitle || undefined} />,
   },
-  { key: "date", header: "日期", valueKind: "identifier", sortable: true, width: "w-32", render: (row) => <CellMuted>{row.date}</CellMuted> },
+  { key: "date", header: "日期", valueKind: "identifier", width: "w-32", render: (row) => <CellMuted>{row.date}</CellMuted> },
   {
     key: "customer",
     header: "客户",
@@ -142,7 +139,6 @@ const orderColumns: ColumnDef<OrderRow>[] = [
     width: "w-40",
     render: (row) => <CellNumber value={row.amount} badge={row.trend} badgeColor={row.trendColor} />,
   },
-  { key: "actions", header: "", width: "w-16", render: () => <CellKebabMenu /> },
 ];
 
 const CODE_IMPORT = `import {
@@ -261,38 +257,85 @@ const CODE_ACTION = `// 图标组（mail/phone/chat/eye/pen/trash + kebab）
 
 const CODE_RATING = `<CellRating score="5.0" />`;
 
-const CODE_DATATABLE_USAGE = `const [selectedRowKeys, setSelectedRowKeys] = useState<Set<Key>>(new Set());
+const orderExampleCode = (wide: boolean) => `"use client";
 
-<DataTable<OrderRow>
-  title="近期订单"
-  subtitle="最近 30 天"
-  color="blue"
-  columns={orderColumns}
-  rows={orderRows}
-  showCheckbox
-  getRowKey={(row) => row.invoice}
-  selectedRowKeys={selectedRowKeys}
-  onSelectedRowKeysChange={setSelectedRowKeys}
-  showPagination
-  currentPage={1}
-  totalPages={16}
-  paginationLabel="Showing 1-3 from 156"
-/>`;
+import { useState, type Key } from "react";
+import { ${wide ? "FullWidthTable" : "DataTable"}, useLocalPage } from "@aideui/core";
 
-const CODE_FULLWIDTH_USAGE = `<FullWidthTable<OrderRow>
-  title="近期订单"
-  color="black"
-  showCheckbox
-  getRowKey={(row) => row.invoice}
-  selectedRowKeys={new Set(["#302011"])}
-  showRowCount
-  currentRowCount={10}
-  totalRows={156}
-  rowCountOptions={[10, 25, 50]}
-  showPagination
-  columns={orderColumns}
-  rows={orderRows}
-/>`;
+const orders = ["#302012", "#302011", "#302002"].map(invoice => ({ invoice }));
+
+export default function Orders() {
+  const [keys, setKeys] = useState<Set<Key>>(new Set());
+  ${wide ? "const [size, setSize] = useState(2);" : "const size = 2;"}
+  const page = useLocalPage(orders, size);
+  return (
+    <${wide ? "FullWidthTable" : "DataTable"}
+      title="近期订单"
+      columns={[{ key: "invoice", header: "订单号", render: row => row.invoice }]}
+      rows={page.rows}
+      getRowKey={row => row.invoice}
+      showCheckbox
+      selectedRowKeys={keys}
+      onSelectedRowKeysChange={setKeys}${wide ? `
+      showRowCount
+      currentRowCount={size}
+      rowCountOptions={[2, 3]}
+      onRowCountChange={setSize}
+      totalRows={orders.length}` : ""}
+      showPagination
+      currentPage={page.currentPage}
+      totalPages={page.totalPages}
+      onPageChange={page.onPageChange}
+      paginationLabel={page.firstRow + "–" + page.lastRow + " / " + orders.length}
+    />
+  );
+}`;
+
+const CODE_DATATABLE_USAGE = orderExampleCode(false);
+const CODE_FULLWIDTH_USAGE = orderExampleCode(true);
+
+function OrderTableDemo({ wide = false }: { wide?: boolean }) {
+  const [selected, setSelected] = useState<Set<Key>>(new Set());
+  const [size, setSize] = useState(2);
+  const [sort, setSort] = useState<{ key: string; direction: "asc" | "desc" }>();
+  const data = orderRows.slice();
+  if (sort) {
+    const read = (row: OrderRow) => sort.key === "amount" ? Number(row.amount.slice(1))
+      : sort.key === "product" ? row.product : row.invoice;
+    data.sort((a, b) => {
+      const x = read(a), y = read(b);
+      const delta = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "zh-CN");
+      return sort.direction === "asc" ? delta : -delta;
+    });
+  }
+  const page = useLocalPage(data, size);
+  const Table = wide ? FullWidthTable : DataTable;
+  return (
+    <Table<OrderRow>
+      title="近期订单"
+      subtitle={`共 ${data.length} 笔，已选 ${selected.size} 笔`}
+      color={wide ? "black" : "blue"}
+      showCheckbox
+      getRowKey={row => row.invoice}
+      selectedRowKeys={selected}
+      onSelectedRowKeysChange={setSelected}
+      columns={orderColumns}
+      rows={page.rows}
+      sortColumnKey={sort?.key}
+      sortDirection={sort?.direction}
+      onSort={key => {
+        setSort({ key, direction: sort?.key === key && sort.direction === "asc" ? "desc" : "asc" });
+        page.onPageChange(1);
+      }}
+      {...(wide && { showRowCount: true, currentRowCount: size, rowCountOptions: [2, 3], onRowCountChange: setSize, totalRows: data.length })}
+      showPagination
+      currentPage={page.currentPage}
+      totalPages={page.totalPages}
+      onPageChange={page.onPageChange}
+      paginationLabel={`${page.firstRow}–${page.lastRow} / ${data.length}`}
+    />
+  );
+}
 
 const HEADER_CELL_PROPS: ApiTableRow[] = [
   { attr: "variant", type: "'header' | 'body'", defaultValue: "'body'", description: "表头还是表体单元格。" },
@@ -396,15 +439,41 @@ const DATATABLE_PROPS: ApiTableRow[] = [
   { attr: "checkboxColor", type: "CheckboxColor", defaultValue: "'black'", description: "勾选框颜色，默认跟随克制表体，不另开一套强调色。" },
   { attr: "selectedRowKeys", type: "ReadonlySet<Key>", defaultValue: "—", description: "推荐：按稳定业务 key 控制选中状态，排序、过滤和分页后仍对应同一记录。" },
   { attr: "onSelectedRowKeysChange", type: "(keys: Set<Key>) => void", defaultValue: "—", description: "key 模式选择回调；始终返回新 Set，不修改传入集合。" },
-  { attr: "selectedRows", type: "Set<number>", defaultValue: "—", description: "兼容旧版的索引集合；新代码优先使用 selectedRowKeys。" },
-  { attr: "getRowKey", type: "(row, index) => Key", defaultValue: "index", description: "返回稳定业务 key，同时用于 React 行节点与 key 模式选择。" },
+  { attr: "selectedRows", type: "Set<number>", defaultValue: "—", description: "已弃用（@deprecated）：按行索引的选中集合，排序或过滤后会指向别的记录；新代码改用 selectedRowKeys。" },
+  { attr: "onSelectRow", type: "(index: number, checked: boolean) => void", defaultValue: "—", description: "索引模式下单行勾选回调，与已弃用的 selectedRows 配套；新代码改用 onSelectedRowKeysChange。" },
+  { attr: "onSelectAll", type: "(checked: boolean) => void", defaultValue: "—", description: "索引模式下表头全选回调，与已弃用的 selectedRows 配套；新代码改用 onSelectedRowKeysChange。" },
+  { attr: "onSort", type: "(columnKey: string) => void", defaultValue: "—", description: "点击可排序列头时回调，参数为列 key；排序本身由调用方完成。" },
+  { attr: "sortColumnKey", type: "string", defaultValue: "—", description: "受控排序列 key，同时驱动 aria-sort。" },
+  { attr: "sortDirection", type: "'asc' | 'desc'", defaultValue: "—", description: "受控排序方向，驱动 aria-sort 与箭头方向。" },
+  { attr: "getRowKey", type: "(row: Row, index: number) => Key", defaultValue: "index", description: "返回稳定业务 key，同时用于 React 行节点与 key 模式选择。" },
   { attr: "emptyState", type: "ReactNode", defaultValue: "'暂无数据'", description: "rows 为空时的跨列表格内容。" },
-  { attr: "sortColumnKey / sortDirection", type: "string / 'asc' | 'desc'", defaultValue: "—", description: "受控排序状态，同时驱动 aria-sort 与箭头方向。" },
   { attr: "headerActions", type: "ReactNode", defaultValue: "—", description: "表头右侧操作区，常放 Datepicker + Button。" },
+  { attr: "footerLeft", type: "ReactNode", defaultValue: "—", description: "表格底部左侧插槽。" },
+  { attr: "footerRight", type: "ReactNode", defaultValue: "—", description: "表格底部右侧插槽。" },
   { attr: "showPagination", type: "boolean", defaultValue: "false", description: "底部是否显示翻页。" },
-  { attr: "currentPage / totalPages", type: "number", defaultValue: "—", description: "当前页与总页数。" },
+  { attr: "currentPage", type: "number", defaultValue: "1", description: "当前页。" },
+  { attr: "totalPages", type: "number", defaultValue: "1", description: "总页数。" },
+  { attr: "onPageChange", type: "(page: number) => void", defaultValue: "—", description: "点击页码或上/下一页时回调，参数为目标页。" },
   { attr: "paginationLabel", type: "string", defaultValue: "—", description: "左下角范围说明文字。" },
   { attr: "tableMinWidth", type: "CSSProperties['minWidth']", defaultValue: "按列数估算", description: "表格内容最小宽度；不传时按列角色估算，超出只在组件内部横向滚动。" },
+  { attr: "loading", type: "boolean", defaultValue: "false", description: "rows 为空时显示骨架行，否则在现有行上叠加 spinner。" },
+  { attr: "maxHeight", type: "number | string", defaultValue: "—", description: "表体固定高度（如 480 或 \"60vh\"），行滚动时表头保持不动。" },
+  { attr: "expandable", type: "{ render: (row: Row, rowIndex: number) => ReactNode; rowExpandable?: ((row: Row) => boolean) | undefined }", defaultValue: "—", description: "行下方的展开内容，由 chevron 列切换；rowExpandable 决定哪些行可展开。" },
+  { attr: "getRowChildren", type: "(row: Row) => Row[] | undefined", defaultValue: "—", description: "树形表格：返回子行，首列显示展开开关与缩进。" },
+  { attr: "expandedRowKeys", type: "ReadonlySet<Key>", defaultValue: "—", description: "受控展开行，作用于 expandable 与树形行；省略时为非受控。" },
+  { attr: "defaultExpandedRowKeys", type: "Iterable<Key>", defaultValue: "—", description: "非受控模式下的初始展开行。" },
+  { attr: "onExpandedRowKeysChange", type: "(keys: Set<Key>) => void", defaultValue: "—", description: "展开状态变化回调，返回新 Set。" },
+  { attr: "columnSettings", type: "boolean", defaultValue: "false", description: "表头增加列设置菜单。" },
+  { attr: "hiddenColumnKeys", type: "ReadonlySet<string>", defaultValue: "—", description: "受控隐藏列 key。" },
+  { attr: "onHiddenColumnKeysChange", type: "(keys: Set<string>) => void", defaultValue: "—", description: "隐藏列变化回调，返回新 Set。" },
+  { attr: "bulkActions", type: "(selectedKeys: Set<Key>) => ReactNode", defaultValue: "—", description: "有选中行时，在表格上方的操作条里渲染批量操作。" },
+  { attr: "virtualized", type: "{ rowHeight: number; overscan?: number }", defaultValue: "—", description: "只渲染可见行；需配合 maxHeight，与 expandable、树形行同用时被忽略。" },
+  { attr: "pageSize", type: "number", defaultValue: "—", description: "页脚每页行数当前值。" },
+  { attr: "pageSizeOptions", type: "number[]", defaultValue: "—", description: "每页行数可选项。" },
+  { attr: "onPageSizeChange", type: "(size: number) => void", defaultValue: "—", description: "切换每页行数回调。" },
+  { attr: "showQuickJumper", type: "boolean", defaultValue: "false", description: "在分页旁增加“跳转到页”输入框。" },
+  { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "内置文案与 aria-label 语言；英文页面传 \"en\"。" },
+  { attr: "className", type: "string", defaultValue: "—", description: "额外 className。" },
 ];
 
 const FULLWIDTH_PROPS: ApiTableRow[] = [
@@ -412,9 +481,11 @@ const FULLWIDTH_PROPS: ApiTableRow[] = [
   { attr: "showRowCount", type: "boolean", defaultValue: "false", description: "是否显示每页数量选择器。" },
   { attr: "currentRowCount", type: "number", defaultValue: "10", description: "每页行数当前值。" },
   { attr: "rowCountOptions", type: "number[]", defaultValue: "[10, 25, 50]", description: "每页行数选项。" },
+  { attr: "onRowCountChange", type: "(count: number) => void", defaultValue: "—", description: "表头选择每页行数时回调。更新页长并重置页码。" },
   { attr: "totalRows", type: "number", defaultValue: "—", description: "精确总记录数；未提供时摘要只显示当前范围，不再猜测总数。" },
   { attr: "showCheckbox / selectedRowKeys", type: "同 DataTable", defaultValue: "—", description: "勾选逻辑；推荐使用稳定 key 模式。" },
   { attr: "showPagination / currentPage / totalPages", type: "同 DataTable", defaultValue: "—", description: "翻页控制。" },
+  { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "内置文案与 aria-label 语言，同 DataTable；英文页面传 \"en\"。" },
 ];
 
 function CellPreviewRow({ children }: { children: ReactNode }) {
@@ -466,32 +537,12 @@ export default function TableCasePage() {
           <DocExample
             id="datatable"
             title="DataTable"
-            summary="蓝色订单表，带行选择、表头按钮和底部分页。"
+            summary="勾选订单后排序、翻页，选中状态跟随订单号。下方代码保留选择和分页的最小实现。"
             code={CODE_DATATABLE_USAGE}
             minHeight={480}
           >
             <div className="w-full overflow-x-auto">
-              <DataTable<OrderRow>
-                title="近期订单"
-                subtitle="最近 30 天"
-                badge={<Label color="blue" size="sm" variant="solid">156</Label>}
-                color="blue"
-                showCheckbox
-                checkboxColor="blue"
-                getRowKey={(row) => row.invoice}
-                selectedRowKeys={new Set(["#302012", "#302002"])}
-                headerActions={
-                  <Button color="blue" size="md" iconLeft={<AddCircleLinear size={20} color="white" />}>
-                    新增订单
-                  </Button>
-                }
-                columns={orderColumns}
-                rows={orderRows}
-                showPagination
-                currentPage={1}
-                totalPages={16}
-                paginationLabel="Showing 1-3 from 156"
-              />
+              <OrderTableDemo />
             </div>
           </DocExample>
         </SubSection>
@@ -649,39 +700,12 @@ export default function TableCasePage() {
         <DocExample
           id="fullwidthtable"
           title="FullWidthTable"
-          summary="宽表在分页旁提供每页行数切换。"
+          summary="在表头切换每页行数，页码随之重置。示例代码聚焦行数切换、选择和分页。"
           code={CODE_FULLWIDTH_USAGE}
           minHeight={520}
         >
           <div className="w-full overflow-x-auto">
-            <FullWidthTable<OrderRow>
-              title="近期订单"
-              subtitle="示例文本"
-              badge={<Label color="green" size="sm" variant="outline">徽章</Label>}
-              color="black"
-              showCheckbox
-              checkboxColor="purple"
-              getRowKey={(row) => row.invoice}
-              selectedRowKeys={new Set(["#302011"])}
-              headerActions={
-                <div className="flex items-center gap-3">
-                  <ToolbarDatepicker label="选择日期" />
-                  <ToolbarFilterButton label="筛选条件" />
-                  <Button color="black" size="md" iconLeft={<AddCircleLinear size={20} color="white" />}>
-                    Button
-                  </Button>
-                </div>
-              }
-              showRowCount
-              currentRowCount={10}
-              rowCountOptions={[10, 25, 50]}
-              showPagination
-              currentPage={1}
-              totalPages={32}
-              totalRows={156}
-              columns={orderColumns}
-              rows={orderRows}
-            />
+            <OrderTableDemo wide />
           </div>
         </DocExample>
       </Section>

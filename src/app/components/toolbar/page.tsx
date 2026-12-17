@@ -16,6 +16,7 @@ import {
 } from "@aideui/core";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
+import { branchApiRows } from "../_branch-api-rows";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
 import { ToolbarInteractiveDemo } from "./_interactive-demo";
 
@@ -98,17 +99,21 @@ const CODE_PTT_USAGE = `<PageTitleToolbar
   primaryAction={{ label: "新增客户", icon }}
 />`;
 
-const PTT_PROPS: ApiTableRow[] = [
-  { attr: "variant", type: "'overview' | 'collection' | 'detail' | 'action'", defaultValue: "—", description: "固定页面头部结构；业务页必须选择一个预设。" },
-  { attr: "title", type: "string", defaultValue: "—", description: "页面大标题。" },
-  { attr: "subtitle", type: "string", defaultValue: "—", description: "副标题文本。" },
-  { attr: "breadcrumbItems", type: "BreadcrumbItem[]", defaultValue: "—", description: "结构化面包屑；组件内部固定渲染 Breadcrumbs。" },
-  { attr: "color", type: "'purple' | 'blue' | 'black'", defaultValue: "'blue'", description: "面包屑和主操作的主题色。" },
-  { attr: "dateAction", type: "{ label?; onClick?; enablePopover? }", defaultValue: "—", description: "overview / collection 的固定日期操作位。" },
-  { attr: "menuAction", type: "{ ariaLabel?; onClick? }", defaultValue: "—", description: "detail 的固定更多操作位。" },
-  { attr: "secondaryAction", type: "PageTitleToolbarAction", defaultValue: "—", description: "固定次操作位；action 变体必填。" },
-  { attr: "primaryAction", type: "PageTitleToolbarAction", defaultValue: "—", description: "固定主操作位；action 变体必填。" },
-];
+const PTT_PROPS = branchApiRows("PageTitleToolbar", {
+  variant: "新页面请选择预设。省略 variant 的兼容模式已弃用，请改用预设和 breadcrumbItems。",
+  title: "页面大标题。",
+  subtitle: "标题下方的说明文字。",
+  breadcrumbItems: "面包屑路径，按层级从左到右排列。",
+  color: "面包屑和主操作的主题色。",
+  dateAction: "日期选择操作。",
+  menuAction: "更多操作菜单。",
+  secondaryAction: "次操作按钮。",
+  primaryAction: "主操作按钮。",
+  askAi: "配置 AI 助手入口。",
+  breadcrumbs: "自定义面包屑内容。",
+  actions: "自定义右侧操作区。",
+  className: "根元素附加样式。",
+}, { color: "'blue'" });
 
 const CODE_CONTROLS_USAGE = `<ToolbarSearchInput />
 <ToolbarSelectDropdown placeholder="请选择…" />
@@ -149,6 +154,7 @@ const SHOWSELECT_PROPS: ApiTableRow[] = [
   { attr: "options", type: "{ label, value }[]", defaultValue: "—", description: "可选项；左侧自带 'Show' 标签。" },
   { attr: "onChange", type: "(value: string) => void", defaultValue: "—", description: "切换回调。" },
   { attr: "onClick", type: "() => void", defaultValue: "—", description: "外接 click handler。" },
+  { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "“Show”标签与 aria-label 语言；英文页面传 \"en\"。" },
 ];
 
 const KEBABBUTTON_PROPS: ApiTableRow[] = [

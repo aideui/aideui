@@ -65,6 +65,7 @@ export function RecommendationCard({
         <div className="flex justify-end">
           <button
             type="button"
+            disabled={!onAccept}
             onClick={onAccept}
             className="inline-flex items-center justify-center rounded-full bg-accent px-3 py-2.5 text-xs font-medium leading-4 tracking-fg text-accent-foreground"
           >
@@ -81,6 +82,7 @@ export function RecommendationCard({
             <button
               key={option.id}
               type="button"
+              disabled={!onSelectAlternative}
               onClick={() => onSelectAlternative?.(option.id)}
               className={cn(
                 "flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-left hover:bg-fg-grey-100",

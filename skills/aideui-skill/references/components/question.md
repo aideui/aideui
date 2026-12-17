@@ -9,6 +9,26 @@
 export type ChoiceAnswer = { optionId: string } | { optionIds: string[] } | { text: string };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1（optionId）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `optionId` | 必填 | `string` |  |
+
+### `分支 2（optionIds）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `optionIds` | 必填 | `string[]` |  |
+
+### `分支 3（text）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `text` | 必填 | `string` |  |
+
 ## ChoiceCard (value)
 
 ```ts

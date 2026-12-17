@@ -35,7 +35,7 @@ function SamplePage() {
     { key: "last", header: "最近联系", render: row => <span className="text-fg-grey-600">{row.lastContact}</span> },
   ];
   return <div className="flex flex-col gap-5">
-    <PageTitleToolbar title="客户" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "客户关系", href: "#overview" }, { label: "客户" }]} />} actions={<Button color="blue" iconLeft={<PlusIcon size={16} />}>新建客户</Button>} />
+    <PageTitleToolbar title="客户" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "客户关系", href: "#overview" }, { label: "客户" }]} />} actions={<Button disabled color="blue" iconLeft={<PlusIcon size={16} />}>新建客户</Button>} />
     <Toolbar left={<div className="flex flex-wrap items-center gap-3"><ToolbarSearchInput ariaLabel="搜索客户" placeholder="搜索客户名称" value={query} onChange={setQuery} /><ToolbarSelectDropdown value={level} options={[{ value: "all", label: "全部等级" }, { value: "A", label: "A 类" }, { value: "B", label: "B 类" }, { value: "C", label: "C 类" }]} onChange={setLevel} /></div>} />
     <DataTable columns={columns} rows={rows} getRowKey={row => row.id} tableMinWidth={720} />
   </div>;

@@ -330,7 +330,10 @@ test("mobile order and recent-record lists preserve every row and every key busi
       assert.match(row.textContent, /已支付|处理中|已退款/, name);
       const badge = row.querySelector("div.rounded-full.outline");
       assert.ok(badge, name);
-      assert.match(badge.className, /bg-fg-(blue|green|yellow|grey)-50/, name);
+      const color = { paid: "green", processing: "blue", refunded: "grey" }[order.status];
+      for (const part of ["bg", "fg", "border"]) {
+        assert.ok(badge.className.includes(`--status-${color}-${part}`), `${name} ${order.id} ${part}`);
+      }
       assert.doesNotMatch(badge.textContent, /^$/, name);
       if (name === "orders-table-section") assert.ok(row.querySelector(`button[aria-label="查看订单 ${order.id}"]`));
     });
@@ -469,6 +472,16 @@ test("shell config and static preview routes cover every entry without indexing 
     if (typeof entry.shell === "object") assert.ok(gallery.shellMenus[entry.shell.menu].items.some(item => item.key === entry.shell.active));
     const element = await gallery.PreviewPage({ params: Promise.resolve({ name: entry.name }) });
     const html = renderToStaticMarkup(React.createElement(gallery.AppRouterContext.Provider, { value: { push() {}, replace() {}, prefetch() {}, refresh() {}, back() {}, forward() {} } }, React.createElement(gallery.PathnameContext.Provider, { value: "/blocks/" + entry.name + "/preview" }, element)));
+    if (["agent-catalog", "ai-assistant-home", "layout-immersive"].includes(entry.name)) {
+      const doc = new JSDOM(html).window.document;
+      if (entry.name === "layout-immersive") {
+        assert.ok(doc.querySelector("h1")?.textContent.trim(), "active conversation needs a heading");
+      } else {
+        const searches = [...doc.querySelectorAll('input[placeholder^="搜索"]')].filter(el => !el.closest("header,aside"));
+        assert.ok(searches.length, entry.name);
+        for (const field of searches) assert.ok(field.getAttribute("aria-label")?.trim(), field.placeholder);
+      }
+    }
     if (entry.shell === "none") {
       assert.doesNotMatch(html, /forge-app-sidebar/);
     } else if (entry.shell === "frame") {

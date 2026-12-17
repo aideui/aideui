@@ -44,6 +44,12 @@ export function InlineDiff({ segments, title, onApply, onDecisionsChange, applyL
   const accepted = changes.filter(change => decisions[change.id] === "accepted").length;
 
   const onKeyDown = (event: KeyboardEvent, id: string) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing || event.repeat) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      event.currentTarget.nextElementSibling?.querySelector("button")?.focus();
+      return;
+    }
     const key = event.key.toLowerCase();
     if (key === "a" || key === "y") { event.preventDefault(); set(id, "accepted"); }
     else if (key === "r" || key === "n") { event.preventDefault(); set(id, "rejected"); }
@@ -73,9 +79,10 @@ export function InlineDiff({ segments, title, onApply, onDecisionsChange, applyL
                 role="button"
                 tabIndex={0}
                 aria-label={pick(locale, `修改：${segment.before || "（新增）"} 改为 ${segment.after || "（删除）"}，${decision === "accepted" ? "已接受" : decision === "rejected" ? "已拒绝" : "待处理"}`, `Change ${segment.before} to ${segment.after}, ${decision}`)}
+                onClick={event => event.currentTarget.nextElementSibling?.querySelector("button")?.focus()}
                 onKeyDown={event => onKeyDown(event, segment.id)}
                 title={segment.reason}
-                className={cn("cursor-default rounded-[4px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent", decision === "pending" && "bg-fg-yellow-50")}
+                className={cn("cursor-pointer rounded-[4px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent", decision === "pending" && "bg-fg-yellow-50")}
               >
                 {decision !== "accepted" && segment.before && <span className={cn(decision === "pending" ? "bg-fg-red-50 text-fg-red line-through decoration-fg-red/60" : "")}>{segment.before}</span>}
                 {decision !== "rejected" && segment.after && <span className={cn(decision === "pending" ? "bg-fg-green-50 text-fg-green-600 underline decoration-fg-green-300 underline-offset-4" : "text-fg-black")}>{segment.after}</span>}

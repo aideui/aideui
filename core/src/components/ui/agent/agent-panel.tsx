@@ -1,6 +1,6 @@
 "use client";
 
-import { isValidElement, useEffect, useState, type ComponentProps, type ReactNode } from "react";
+import { isValidElement, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { AnchoredPanel } from "../../../internal/anchored-panel";
 import { AskAiCompactComposerContext } from "../../../internal/ask-ai-composer-context";
 import { cn } from "../../../lib/utils";
@@ -10,24 +10,12 @@ import { Conversation } from "./agent-conversation";
 import { ConversationList, type ConversationItem } from "./conversation-list";
 import { ClockCircleLinear, PenNewSquareLinear, PlusLinear, StarsLinear } from "../../../icons";
 
-export const AGENT_PANEL_WIDTH = 400;
+import { ASK_AI_ENTRY_CLASS, PANEL_WIDTH, usePanelInset } from "../../../internal/agent-panel-shell";
+
+export const AGENT_PANEL_WIDTH = PANEL_WIDTH;
 
 /** The AideUI Agent entry: white pill with a blue–cyan–green gradient outline. */
-export const AGENT_ENTRY_CLASS = "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border-[1.5px] border-transparent px-4 text-sm font-medium tracking-fg text-fg-black transition [background:linear-gradient(var(--background),var(--background))_padding-box,linear-gradient(120deg,var(--fg-blue-500),var(--fg-cyan-500),var(--fg-green-500))_border-box]";
-
-// On wide screens the open panel takes its width from the page instead of covering it, so what
-// the agent operates stays in view. Sticky headers follow; fixed full-width bars do not.
-function insetPage(open: boolean) {
-  const root = document.documentElement;
-  if (open && matchMedia("(min-width: 1024px)").matches) {
-    root.style.marginRight = `${AGENT_PANEL_WIDTH}px`;
-    // Lets the app tighten its layout while the panel is open, e.g. hide a secondary column.
-    root.setAttribute("data-forge-agent-open", "");
-  } else {
-    root.style.removeProperty("margin-right");
-    root.removeAttribute("data-forge-agent-open");
-  }
-}
+export const AGENT_ENTRY_CLASS = ASK_AI_ENTRY_CLASS;
 
 /** An earlier conversation in the history list; `updatedAt` groups it by day. */
 export type AgentSession = ConversationItem;
@@ -66,9 +54,23 @@ export type AgentPanelProps = {
 export function AgentPanel({ title, open, onOpenChange, launcher = true, launcherLabel, empty, followKey, children, onNewChat, sessions, currentSessionId, onSelectSession, onRenameSession, onDeleteSession, onPinSession, notice, composer }: AgentPanelProps) {
   const [historyOpen, setHistoryOpen] = useState(false);
 
-  useEffect(() => {
-    insetPage(open);
-    return () => insetPage(false);
+  const panel = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const previousOpen = useRef(false);
+  const previousFocus = useRef<HTMLElement | null>(null);
+  usePanelInset(open);
+  useLayoutEffect(() => {
+    if (open && !previousOpen.current) {
+      const active = document.activeElement;
+      if (!panel.current?.contains(active)) {
+        previousFocus.current = active instanceof HTMLElement ? active : null;
+        panel.current?.focus({ preventScroll: true });
+      }
+    } else if (!open && previousOpen.current && document.activeElement === document.body) {
+      // Leave focus alone when the user moved elsewhere in the non-modal workspace.
+      (trigger.current ?? previousFocus.current)?.focus({ preventScroll: true });
+    }
+    previousOpen.current = open;
   }, [open]);
 
   if (!open) {
@@ -76,8 +78,10 @@ export function AgentPanel({ title, open, onOpenChange, launcher = true, launche
     return (
       <button
         type="button"
+        ref={trigger}
+        aria-haspopup="dialog"
         data-forge-agent="launcher"
-        onClick={() => onOpenChange(true)}
+        onClick={() => { setHistoryOpen(false); onOpenChange(true); }}
         className={cn("fixed bottom-5 right-5 z-50", AGENT_ENTRY_CLASS, "shadow-[0_8px_24px_-6px_color-mix(in_srgb,var(--fg-blue-500)_45%,transparent)] hover:scale-[1.03] hover:shadow-[0_10px_28px_-6px_var(--fg-cyan-500)]")}
       >
         <StarsLinear size={20} color="var(--fg-blue-500)" />
@@ -87,7 +91,14 @@ export function AgentPanel({ title, open, onOpenChange, launcher = true, launche
   }
 
   return (
-    <aside aria-label={title} data-forge-agent="panel" className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[400px] flex-col border-l border-fg-grey-200 bg-background shadow-2xl lg:shadow-none">
+    <aside ref={panel} tabIndex={-1}
+      onKeyDown={event => {
+        if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing || historyOpen ||
+            !event.currentTarget.contains(event.target as Node)) return;
+        event.preventDefault();
+        onOpenChange(false);
+      }}
+      role="dialog" aria-label={title} data-forge-agent="panel" className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[400px] flex-col border-l border-fg-grey-200 bg-background shadow-2xl lg:shadow-none">
       <header className="flex h-12 shrink-0 items-center justify-between border-b border-fg-grey-200 pl-4 pr-2">
         <span className="flex items-center gap-1.5 text-sm font-medium tracking-fg text-fg-black"><StarsLinear size={16} color="var(--accent)" />{title}</span>
         <div className="flex items-center">

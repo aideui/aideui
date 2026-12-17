@@ -1,117 +1,71 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import {
-  AddCircleLinear,
-  CheckCircleBoldDuotone,
-  CloudDownloadLinear,
-  UserBoldDuotone,
-  WalletMoneyBoldDuotone,
-} from "@aideui/core/icons";
-import {
-  Avatar,
-  AvatarGroup,
-  CellActions,
-  CellImageText,
-  CellText,
-  DataTable,
-  DonutChart,
-  SmoothLineChart,
-  StatusBadge,
-  Toolbar,
-  ToolbarActions,
-  ToolbarDatepicker,
-  ToolbarSearchInput,
-  ToolbarShowSelect,
-} from "@aideui/core";
+import { CheckCircleBoldDuotone, UserBoldDuotone, WalletMoneyBoldDuotone } from "@aideui/core/icons";
+import { Avatar, AvatarGroup, CellImageText, CellText, DonutChart, StatusBadge } from "@aideui/core";
 import type { ColumnDef } from "@aideui/core";
-import {
-  ProtaskDeleteDialog,
-  ProtaskEditDialog,
-  ProtaskFilterDialog,
-  ProtaskFilterTrigger,
-  ProtaskSaveChangesDialog,
-} from "../../_shared/protask-actions";
 import { CrmMetricCard } from "@/blocks/crm-summary/crm-summary";
-import { CrmPageHeader, CrmTemplateShell, customerStatusColor } from "../_chrome";
-import { customers, type Customer } from "../_data";
+import { customerStatusColor } from "../_chrome";
+import { CUSTOMER_STATUSES, type Customer } from "../_data";
+import { useCrmCollection } from "../_records";
+import { CrmRecordList, formatAmount, parseAmount, percentOf } from "../_record-list";
+
+const columns: ColumnDef<Customer>[] = [
+  {
+    key: "profile",
+    header: "Profile",
+    sortable: true,
+    flex: true,
+    render: (row) => <CellImageText src={row.avatar} title={row.name} subtitle={row.email} rounded="full" />,
+  },
+  { key: "phone", header: "Phone", width: "w-[150px]", render: (row) => <CellText>{row.phone}</CellText> },
+  { key: "orders", header: "Company", sortable: true, width: "w-[210px]", render: (row) => <CellImageText src={row.companyLogo} title={row.company} subtitle={row.location} /> },
+  { key: "spent", header: "Spent", valueKind: "number", sortable: true, width: "w-[140px]", render: (row) => <CellText>{row.spent}</CellText> },
+  { key: "status", header: "Status", sortable: true, width: "w-[130px]", render: (row) => <StatusBadge label={row.status} color={customerStatusColor[row.status]} /> },
+];
+
+const sortBy: Record<string, (row: Customer) => string | number> = {
+  profile: (row) => row.name,
+  orders: (row) => row.company,
+  spent: (row) => parseAmount(row.spent),
+  status: (row) => row.status,
+};
 
 export default function CrmCustomersPage() {
-  return (
-    <Suspense fallback={null}>
-      <CrmCustomersContent />
-    </Suspense>
-  );
-}
-
-function CrmCustomersContent() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [deleteTarget, setDeleteTarget] = useState<Customer | null>(null);
-  const [editTarget, setEditTarget] = useState<Customer | null>(null);
-  const dialog = searchParams.get("dialog");
-  const queryTarget = customers[0];
-  const closeDialog = () => {
-    setDeleteTarget(null);
-    setEditTarget(null);
-    if (dialog) router.replace("/templates/crm-template/customers");
-  };
-  const openSaveConfirmation = () => {
-    setEditTarget(null);
-    router.push("/templates/crm-template/customers?dialog=edit-customer-confirmation");
-  };
-  const columns: ColumnDef<Customer>[] = [
-    {
-      key: "profile",
-      header: "Profile",
-      sortable: true,
-      flex: true,
-      render: (row) => <CellImageText src={row.avatar} title={row.name} subtitle={row.email} rounded="full" />,
-    },
-    { key: "phone", header: "Phone", width: "w-[150px]", render: (row) => <CellText>{row.phone}</CellText> },
-    { key: "orders", header: "Orders", sortable: true, width: "w-[210px]", render: (row) => <CellImageText src={row.companyLogo} title={row.company} subtitle={row.location} /> },
-    { key: "spent", header: "Spent", sortable: true, width: "w-[140px]", render: (row) => <CellText>{row.spent}</CellText> },
-    { key: "status", header: "Status", sortable: true, width: "w-[130px]", render: (row) => <StatusBadge label={row.status} color={customerStatusColor[row.status]} /> },
-    {
-      key: "actions",
-      header: "",
-      width: "w-[100px]",
-      render: (row) => (
-        <CellActions
-          actions={["eye", "pen", "trash"]}
-          onAction={(action) => {
-            if (action === "eye") router.push(`/templates/crm-template/customers/${row.id}`);
-            if (action === "pen") setEditTarget(row);
-            if (action === "trash") setDeleteTarget(row);
-          }}
-        />
-      ),
-    },
-  ];
+  const { rows, remove } = useCrmCollection("customers");
+  const total = rows.length;
+  const paid = rows.filter((row) => row.status === "Paid");
+  const revenue = rows.reduce((sum, row) => sum + parseAmount(row.spent), 0);
+  const paidRevenue = paid.reduce((sum, row) => sum + parseAmount(row.spent), 0);
+  const overdue = rows.filter((row) => row.status === "Overdue").length;
+  const paidRate = percentOf(paid.length, total);
 
   return (
-    <CrmTemplateShell>
-      <div className="flex flex-col gap-5">
-        <CrmPageHeader
-          variant="collection"
-          title="Customer"
-          current="Customer"
-          secondaryAction={{ label: "Export", icon: <CloudDownloadLinear size={18} /> }}
-          primaryAction={{ label: "Add New", icon: <AddCircleLinear size={18} />, onClick: () => router.push("/templates/crm-template/customers/new") }}
-        />
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+    <CrmRecordList<Customer>
+      kind="customers"
+      title="Customer"
+      noun={["customer", "customers"]}
+      rows={rows}
+      remove={remove}
+      columns={columns}
+      statuses={CUSTOMER_STATUSES}
+      label={(row) => row.name}
+      compact={(row) => ({ title: row.name, subtitle: row.company, value: row.spent, meta: row.email })}
+      searchText={(row) => [row.name, row.email, row.phone, row.company, row.location]}
+      sortBy={sortBy}
+      tableMinWidth={900}
+      summary={
+        <>
           <CrmMetricCard
             title="Customer"
-            value="14,213"
-            date="2 Jul - Today"
-            trend="10%"
-            note="+150 today"
+            value={total.toLocaleString("en-US")}
+            date="All records"
+            trend={String(paid.length)}
+            note="paid accounts"
             icon={<UserBoldDuotone size={20} />}
             iconClassName="bg-fg-blue-100 text-fg-blue"
             footer={
               <AvatarGroup>
-                {customers.slice(0, 3).map((customer) => (
+                {rows.slice(0, 3).map((customer) => (
                   <Avatar key={customer.id} src={customer.avatar} alt={customer.name} size="md" />
                 ))}
               </AvatarGroup>
@@ -119,75 +73,35 @@ function CrmCustomersContent() {
           />
           <CrmMetricCard
             title="Total Revenue"
-            value="$41,235"
-            date="2 Jul - Today"
-            trend="2%"
-            note="+$150 today"
+            value={formatAmount(revenue)}
+            date="Lifetime spend"
+            trend={`${percentOf(paidRevenue, revenue)}%`}
+            note="already paid"
             icon={<WalletMoneyBoldDuotone size={20} />}
             iconClassName="bg-fg-green-100 text-fg-green-500"
             footer={
-              <SmoothLineChart
-                series={[{ data: [72, 70, 54, 45, 58, 60, 66, 69, 63, 70, 66, 71, 76], color: "var(--fg-green-500)", fillArea: true }]}
-                height="h-16"
-                yDomain={[40, 82]}
-              />
+              <div className="w-20">
+                <DonutChart segments={[{ value: percentOf(paidRevenue, revenue), color: "var(--fg-green-500)" }]} trackColor="var(--fg-grey-200)" size="sm" />
+              </div>
             }
           />
           <CrmMetricCard
-            title="Succes Rate"
-            value="45.6%"
-            date="2 Jul - Today"
-            trend="2%"
+            title="Success Rate"
+            value={`${paidRate}%`}
+            date="Paid / all customers"
+            trend={String(overdue)}
             trendDirection="down"
-            note="-5% today"
+            note="overdue"
             icon={<CheckCircleBoldDuotone size={20} />}
             iconClassName="bg-fg-red-100 text-fg-red"
             footer={
               <div className="w-20">
-                <DonutChart
-                  segments={[{ value: 36, color: "var(--fg-red)" }]}
-                  trackColor="var(--fg-grey-200)"
-                  size="sm"
-                />
+                <DonutChart segments={[{ value: paidRate, color: "var(--fg-red)" }]} trackColor="var(--fg-grey-200)" size="sm" />
               </div>
             }
           />
-        </div>
-        <div className="h-px w-full bg-fg-grey-200" />
-        <Toolbar
-          className="flex-col gap-4 lg:flex-row lg:items-center"
-          left={<ToolbarSearchInput placeholder="Search. . ." />}
-          right={<ToolbarActions><ToolbarDatepicker label="Select Dates" /><ProtaskFilterTrigger color="blue" count={0} /><ToolbarShowSelect value="10" /></ToolbarActions>}
-        />
-        <DataTable<Customer> columns={columns} rows={customers} showCheckbox showPagination currentPage={1} totalPages={6} paginationLabel="Showing 1-10 from 100" />
-        <ProtaskDeleteDialog
-          open={!!deleteTarget || dialog === "delete" || dialog === "delete-customer"}
-          title="Delete Customer?"
-          description="Do you want to delete this customer? This action can't be undone"
-          onClose={closeDialog}
-        />
-        <ProtaskEditDialog
-          open={!!editTarget || dialog === "edit" || dialog === "edit-customer"}
-          title="Edit Customer"
-          description="Update customer contact and account fields."
-          fields={[
-            { label: "Name", value: (editTarget ?? queryTarget).name },
-            { label: "Email", value: (editTarget ?? queryTarget).email },
-            { label: "Phone", value: (editTarget ?? queryTarget).phone },
-            { label: "Status", value: (editTarget ?? queryTarget).status },
-          ]}
-          onClose={closeDialog}
-          onConfirm={openSaveConfirmation}
-        />
-        <ProtaskSaveChangesDialog
-          open={dialog === "edit-confirmation" || dialog === "edit-customer-confirmation"}
-          onClose={closeDialog}
-        />
-        <ProtaskFilterDialog
-          open={dialog === "customer-filter" || dialog === "filter"}
-          onClose={closeDialog}
-        />
-      </div>
-    </CrmTemplateShell>
+        </>
+      }
+    />
   );
 }

@@ -7,6 +7,13 @@
 
 题目在 [`tasks.json`](tasks.json)，每题写一个 `app/<id>/page.tsx`。
 
+## 离线检索回归
+
+先运行 `pnpm docs:mcp`，再运行 `node evals/retrieval.mjs`。加 `--json` 可得到每次查询的前三项和每道需求未命中的组件组。该命令只读取本地索引，无需调用模型。
+
+- [30 条中英文查询](retrieval-cases.json)在本轮调整前固定，分别计算首位、前三位和带角色标注的推荐结果。命中以目标 slug 完全相同为准，目标有多个时取其中任意一个。这组查询已公开，后续用作回归检查。
+- [20 道页面需求](tasks.json)同时检查预期角色和推荐列表对组件组的覆盖。每组至少命中一个组件才算覆盖这道题。该指标只评价检索，页面生成还需单独运行和评分。
+
 ## 打分
 
 每题六项，全部通过算合格：
@@ -14,11 +21,13 @@
 | 项 | 判定 |
 |---|---|
 | page | 生成了 `app/<id>/page.tsx` |
-| compiles | 该题目录内没有 TypeScript 错误 |
-| usesCore | 从 `@aideui/core` 引入了组件 |
+| compiles | 该题目录及页面引用到的本地文件内没有 TypeScript 错误；出现无文件位置的全局错误（如配置错误）、tsc 失败但解析不到错误、或没有 tsc 都算不通过 |
+| usesCore | 页面可达 JSX 中使用了至少一个 `@aideui/core` 组件 |
 | noForeignUi | 没有引入其他 UI 或图标库 |
 | checkClean | [`forge-check`](../public/aideui-check.mjs) 没有错误 |
-| expectedComponents | 用到了题目要求的组件（每组任选其一） |
+| expectedComponents | 可达 JSX 中使用了题目要求的组件（每组任选其一） |
+
+评分器通过 TypeScript AST 检查静态引用。从 `page.tsx` 的默认导出出发，只沿被引用的声明和本地 import（相对路径、`@/` 别名、barrel 再导出）追踪，统计以 JSX 标签出现的 core 组件，支持 `{ X as Y }`、`import * as UI` 后的 `<UI.X>` 和 `const Y = X`。只有 import（含 `import type`）、注释或字符串里出现、声明了没用到的组件、页面没有引用的孤立文件都不算。静态分析无法判断条件分支是否执行，也不能完整识别作用域遮蔽。结果里 `rendered` 是可达 JSX 中出现的 core 组件，`imported` 是可达代码里引用到的 core 名字。
 
 视觉和交互不自动打分；每次发布时抽查截图。
 

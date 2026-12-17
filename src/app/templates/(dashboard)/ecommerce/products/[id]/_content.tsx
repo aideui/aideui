@@ -1,29 +1,22 @@
 "use client";
 
 import { Panel } from "@aideui/core";
-import { useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import {
-  PenNewSquareLinear,
-  MenuDotsBold,
-  MagniferLinear,
-  StarBold,
-  ArrowLeftLinear,
-} from "@aideui/core/icons";
+import { useState, type ReactNode } from "react";
+import { notFound, useParams, useRouter } from "next/navigation";
+import { isDemoProductId, productDescription, statusMap } from "../_inventory";
+import { useShopRecords } from "../../_shop-records";
+import { PenNewSquareLinear, StarBold } from "@aideui/core/icons";
 import {
   Breadcrumbs,
   Button,
-  IconButton,
   TabBar,
-  DataTable,
   StatusBadge,
   CellText,
   CellTextSubtitle,
   CellMuted,
-  CellKebabMenu,
-  CellImageText,
 } from "@aideui/core";
 import type { ColumnDef, StatusBadgeColor } from "@aideui/core";
+import { PagedDataTable } from "@/app/templates/_shared/paged-data-table";
 
 // --- Data types ---
 
@@ -80,13 +73,6 @@ const messageList: ProductMessage[] = [
   { id: "4", customer: "Sin Tae", message: "Does it come with a warranty?", date: "1 day ago" },
 ];
 
-const imageList = [
-  "https://placehold.co/312x312/e2e8f0/64748b?text=Watch+1",
-  "https://placehold.co/312x312/e2e8f0/64748b?text=Watch+2",
-  "https://placehold.co/312x312/e2e8f0/64748b?text=Watch+3",
-  "https://placehold.co/312x312/e2e8f0/64748b?text=Watch+4",
-];
-
 const orderStatusMap: Record<ProductOrderItem["status"], { label: string; color: StatusBadgeColor }> = {
   Processing: { label: "Processing", color: "yellow" },
   Shiped: { label: "Shipped", color: "green" },
@@ -104,10 +90,12 @@ const tabItems = [
 export default function ProductDetailPage() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
-  const productId = params?.id ?? "1";
+  const productId = params.id;
+  const { productList } = useShopRecords();
   const [activeTabIndex, setActiveTabIndex] = useState(0);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [orderPage, setOrderPage] = useState(1);
+  const product = productList.find(row => row.id === productId);
+  if (!product) notFound();
+  const hasDemoHistory = isDemoProductId(product.id);
 
   const tabs = tabItems.map((tab, i) => ({
     ...tab,
@@ -162,12 +150,6 @@ export default function ProductDetailPage() {
         return <StatusBadge label={meta.label} color={meta.color} />;
       },
     },
-    {
-      key: "actions",
-      header: "",
-      width: "w-[60px]",
-      render: () => <CellKebabMenu />,
-    },
   ];
 
   return (
@@ -175,12 +157,12 @@ export default function ProductDetailPage() {
       {/* Page Header */}
       <div className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
         <div className="flex flex-col gap-1">
-          <h1 className="text-display-l font-semibold text-fg-black leading-9 tracking-fg">Product Details</h1>
+          <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">Product Details</h1>
           <Breadcrumbs
             items={[
               { label: "Dashboard", href: "/templates/ecommerce" },
               { label: "Product", href: "/templates/ecommerce/products" },
-              { label: "Smartwatch E2" },
+              { label: product.name },
             ]}
           />
         </div>
@@ -195,78 +177,56 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Tabs */}
-      <TabBar tabs={tabs} onChange={setActiveTabIndex} />
+      <TabBar className="max-w-full overflow-x-auto" tabs={tabs} onChange={setActiveTabIndex} />
 
       {/* Details Tab */}
       {activeTabValue === "details" && (
-        <div className="flex items-start gap-4">
-          {/* Image Gallery */}
-          <Panel variant="custom" className="w-[360px] p-6 bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex flex-col gap-6">
-            <div className="relative">
-              <img
-                src={imageList[activeImageIndex]}
-                alt="product-preview"
-                className="w-full aspect-square rounded-3xl object-cover"
-              />
-              <Button variant="unstyled"
-                type="button"
-                className="absolute top-2 right-2 w-10 h-10 rounded-full bg-background outline outline-1 outline-fg-grey-200 flex items-center justify-center cursor-pointer"
-              >
-                <MagniferLinear size={20} className="text-fg-grey-700" />
-              </Button>
-            </div>
-            <div className="flex items-center gap-3">
-              {imageList.map((imgUrl, index) => (
-                <Button variant="unstyled"
-                  key={index}
-                  type="button"
-                  className={`w-20 h-20 rounded-2xl overflow-hidden border-2 cursor-pointer ${
-                    index === activeImageIndex ? "border-fg-blue" : "border-transparent"
-                  }`}
-                  onClick={() => setActiveImageIndex(index)}
-                >
-                  <img src={imgUrl} alt={`thumb-${index}`} className="w-full h-full object-cover" />
-                </Button>
-              ))}
-            </div>
-            <div className="flex items-center justify-center gap-1.5">
-              {imageList.map((_, index) => (
-                <span
-                  key={index}
-                  className={`h-2 rounded-full ${
-                    index === activeImageIndex ? "w-5 bg-fg-blue" : "w-2 bg-fg-grey-200"
-                  }`}
-                />
-              ))}
-            </div>
+        <div className="flex flex-col items-start gap-4 lg:flex-row">
+          <Panel variant="custom" className="w-full shrink-0 rounded-card bg-background p-6 outline outline-1 outline-offset-[-1px] outline-fg-grey-200 lg:w-[320px]">
+            <img src={product.imageUrl} alt={product.name} className="aspect-square w-full rounded-3xl object-cover" />
           </Panel>
 
           {/* Product Info */}
-          <Panel variant="custom" className="flex-1 p-6 bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex flex-col gap-6">
+          <Panel variant="custom" className="w-full min-w-0 flex-1 p-6 bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex flex-col gap-6">
             <div className="relative">
-              <h2 className="text-display-l font-semibold text-fg-black mb-4">Smartwatch E2</h2>
-              <div className="flex items-center gap-2 text-sm">
-                <span className="text-fg-grey-700">Sold:</span>
-                <span className="text-fg-black font-medium">1,316</span>
-                <span className="text-fg-grey-200">|</span>
-                <span className="text-fg-grey-700">Rating:</span>
-                <StarBold size={14} color={"var(--fg-yellow-500)"} />
-                <span className="text-fg-black font-medium">4.5/5</span>
-                <span className="text-fg-grey-200">|</span>
+              <p className="mb-1 pr-24 text-sm text-fg-grey-700">{product.category || "Unassigned"}</p>
+              <h2 className="mb-4 break-words text-display-l font-semibold text-fg-black">{product.name}</h2>
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                {hasDemoHistory && (
+                  <>
+                    <span className="text-fg-grey-700">Sold:</span>
+                    <span className="text-fg-black font-medium">1,316</span>
+                    <span className="text-fg-grey-200">|</span>
+                    <span className="text-fg-grey-700">Rating:</span>
+                    <StarBold size={14} color={"var(--fg-yellow-500)"} />
+                    <span className="text-fg-black font-medium">4.5/5</span>
+                    <span className="text-fg-grey-200">|</span>
+                  </>
+                )}
                 <span className="text-fg-grey-700">Stock:</span>
-                <span className="text-fg-black font-medium">140</span>
-                <span className="text-fg-grey-200">|</span>
-                <span className="text-fg-grey-700">Message:</span>
-                <span className="text-fg-black font-medium">25</span>
+                <span className="text-fg-black font-medium">{product.stock}</span>
+                {hasDemoHistory && (
+                  <>
+                    <span className="text-fg-grey-200">|</span>
+                    <span className="text-fg-grey-700">Message:</span>
+                    <span className="text-fg-black font-medium">25</span>
+                  </>
+                )}
               </div>
+              {hasDemoHistory && (
+                <p className="mt-2 text-xs text-fg-grey-700">
+                  Sold, rating, message count, variants and dimensions are demonstration data.
+                </p>
+              )}
               <span className="absolute top-0 right-0">
-                <StatusBadge label="Published" color="green" />
+                <StatusBadge {...statusMap[product.status]} />
               </span>
             </div>
 
-            <p className="text-display-l font-semibold text-fg-black">$400.00</p>
+            <p className="text-display-l font-semibold text-fg-black">${product.price.toFixed(2)}</p>
             <div className="h-px bg-fg-grey-200" />
 
+            {hasDemoHistory && (
             <div className="flex flex-col gap-3">
               <p className="text-base font-medium text-fg-black">Color Variant:</p>
               <div className="flex items-center gap-2">
@@ -285,34 +245,31 @@ export default function ProductDetailPage() {
                 ))}
               </div>
             </div>
+            )}
 
             <div className="flex flex-col gap-3">
               <p className="text-base font-medium text-fg-black">Description:</p>
               <p className="text-base text-fg-grey-700 leading-6">
-                Smartwatch for men women notify you incoming calls, SMS
-                notifications. when you connect the smartphone with fitness
-                tracker. Connect fitness tracker with your phone, you will never
-                miss a call and a message. The smart watches for android phones
-                will vibrate to alert you if your phone receives any
-                notifications. You can reject calls and view message directly
-                from your watch. A best gift for family and friends
+                {productDescription(product) || "No description."}
               </p>
             </div>
 
+            {hasDemoHistory && (
             <div className="flex flex-col gap-3">
               <p className="text-base font-medium text-fg-black">Weight & Dimension:</p>
               <p className="text-base text-fg-grey-700">0.25kg / 10 CM,10 CM,7 CM (H,L,W)</p>
             </div>
+            )}
 
             <div className="h-px bg-fg-grey-200" />
             <div className="flex items-center justify-between text-sm font-medium">
               <div className="flex items-center gap-1">
                 <span className="text-fg-grey-700">SKU:</span>
-                <span className="text-fg-black">#302012</span>
+                <span className="text-fg-black">#{product.sku}</span>
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-fg-grey-700">Created:</span>
-                <span className="text-fg-black">14 January 2022</span>
+                <span className="text-fg-black">{product.addedDate}</span>
               </div>
             </div>
           </Panel>
@@ -321,22 +278,31 @@ export default function ProductDetailPage() {
 
       {/* Orders Tab */}
       {activeTabValue === "orders" && (
-        <DataTable<ProductOrderItem>
-          columns={orderColumns}
-          rows={orderList}
-          showPagination
-          currentPage={orderPage}
-          totalPages={5}
-          onPageChange={setOrderPage}
-          paginationLabel={`Showing 1-${orderList.length} from 1,400`}
-        />
+        hasDemoHistory ? (
+          <div className="flex flex-col gap-3">
+            <DemoNotice>Demonstration order history. These sample orders are not linked to this product&apos;s stock or sales.</DemoNotice>
+            <PagedDataTable<ProductOrderItem>
+              getRowKey={(row) => row.id}
+              locale="en"
+              pageSize={5}
+              columns={orderColumns}
+              rows={orderList}
+            />
+          </div>
+        ) : (
+          <Panel variant="custom" className="bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 p-6">
+            <p className="text-sm text-fg-grey-700">No orders yet for this product.</p>
+          </Panel>
+        )
       )}
 
       {/* Reviews Tab */}
       {activeTabValue === "reviews" && (
         <Panel variant="custom" className="bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 p-6 flex flex-col gap-6">
           <h3 className="text-xl font-semibold text-fg-black">Customer Reviews</h3>
+          {hasDemoHistory ? (
           <div className="flex flex-col gap-4">
+            <DemoNotice>Demonstration reviews.</DemoNotice>
             {reviewList.map((review) => (
               <div key={review.id} className="p-4 rounded-xl outline outline-1 outline-fg-grey-200 flex flex-col gap-2">
                 <div className="flex items-center justify-between">
@@ -352,6 +318,9 @@ export default function ProductDetailPage() {
               </div>
             ))}
           </div>
+          ) : (
+            <p className="text-sm text-fg-grey-700">No reviews yet for this product.</p>
+          )}
         </Panel>
       )}
 
@@ -359,7 +328,9 @@ export default function ProductDetailPage() {
       {activeTabValue === "messages" && (
         <Panel variant="custom" className="bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 p-6 flex flex-col gap-6">
           <h3 className="text-xl font-semibold text-fg-black">Messages</h3>
+          {hasDemoHistory ? (
           <div className="flex flex-col gap-4">
+            <DemoNotice>Demonstration messages.</DemoNotice>
             {messageList.map((msg) => (
               <div key={msg.id} className="p-4 rounded-xl outline outline-1 outline-fg-grey-200 flex flex-col gap-2">
                 <div className="flex items-center justify-between">
@@ -370,8 +341,22 @@ export default function ProductDetailPage() {
               </div>
             ))}
           </div>
+          ) : (
+            <p className="text-sm text-fg-grey-700">No messages yet for this product.</p>
+          )}
         </Panel>
       )}
     </div>
+  );
+}
+
+function DemoNotice({ children }: { children: ReactNode }) {
+  return (
+    <p role="note" className="text-sm text-fg-grey-700">
+      <span className="mr-2 inline-flex h-6 items-center rounded-full bg-fg-grey-200 px-2.5 text-xs font-medium text-fg-black">
+        Demo data
+      </span>
+      {children}
+    </p>
   );
 }

@@ -158,7 +158,7 @@ export function BlockShell({ name }: { name: string }) {
     <AppLayout defaultSidebarCollapsed logoText="知行科技" appName="知行科技" appSubtitle={menu.label} menuSectionLabel={menu.label} menuItems={items} pageTitle={shell.title} topbarLeftMode="search" searchPlaceholder="搜索工作台" profilePosition="topbar" profile={{ name: "张宁", role: "管理员", avatar: "/images/team/edward-allen.png" }} notifications={3} messages={2} showDatePicker={false} showKebab={false}>
       <div ref={content} className="flex w-full min-w-0 flex-col gap-6">
         {shell.header === "block" ? null : <header className="flex flex-col gap-1">
-          <h1 className="text-display-l font-semibold leading-9 tracking-fg text-fg-black">{shell.title}</h1>
+          <h1 className="wrap-anywhere text-display-l font-semibold leading-9 tracking-fg text-fg-black">{shell.title}</h1>
           <Breadcrumbs items={trail} />
         </header>}
         {shell.with

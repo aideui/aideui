@@ -6,6 +6,7 @@ import { AltArrowDownLinear, CloseCircleLinear, MagniferLinear } from "../../../
 import type { MotionPreference } from "../../../lib/motion";
 import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
+import { useFormControlBridge } from "../../../internal/form-bridge";
 import { Tree, type TreeNode } from "../tree";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingIconButtonClass, type FloatingFieldShape } from "./floating-field";
@@ -69,7 +70,7 @@ function filterNodes(nodes: TreeNode[], query: string): TreeNode[] {
 
 /** Pick one or several items from a hierarchy in a dropdown: departments, categories, regions. */
 export function TreeSelect(props: TreeSelectProps) {
-  const { nodes, label, placeholder, searchable = true, defaultExpandedIds, clearable = true, disabled = false, errorMessage, name, color = "blue", shape = "rounded", motion = "auto", locale = "zh", width, className } = props;
+  const { nodes, label, placeholder, searchable = true, defaultExpandedIds, clearable = true, disabled: ownDisabled = false, errorMessage, name, color = "blue", shape = "rounded", motion = "auto", locale = "zh", width, className } = props;
   const multiple = props.multiple === true;
   const [innerSingle, setInnerSingle] = useState<string | null>(multiple ? null : (props.defaultValue as string | null | undefined) ?? null);
   const [innerMulti, setInnerMulti] = useState<string[]>(multiple ? (props.defaultValue as string[] | undefined) ?? [] : []);
@@ -82,7 +83,12 @@ export function TreeSelect(props: TreeSelectProps) {
   const triggerId = useId();
   const errorId = useId();
   const accent = formAccents[color];
-  const state = disabled ? "disabled" : errorMessage ? "error" : "idle";
+  // One hidden input per id, as before; Form reports multiple as string[] and single as string | null.
+  const form = useFormControlBridge({ name, disabled: ownDisabled, codec: multiple ? "list" : "optional", triggerId, entries: ids });
+  const disabled = form.disabled;
+  // A field disabled while open closes and stays closed when enabled again.
+  if (disabled && open) { setOpen(false); setQuery(""); }
+  const state = disabled ? "disabled" : errorMessage || form.invalid ? "error" : "idle";
 
   // Show the highest selected nodes only: a checked parent stands for its children.
   const shown = ids.filter(id => !index.get(id)?.parents.some(parent => ids.includes(parent)));
@@ -91,12 +97,12 @@ export function TreeSelect(props: TreeSelectProps) {
   const expandAll = (list: TreeNode[]): string[] => list.flatMap(node => node.children?.length ? [node.id, ...expandAll(node.children)] : []);
 
   function setSingle(next: string | null) {
-    if (multiple) return;
+    if (multiple || disabled) return;
     if (props.value === undefined) setInnerSingle(next);
     (props.onChange as ((id: string | null) => void) | undefined)?.(next);
   }
   function setMulti(next: string[]) {
-    if (!multiple) return;
+    if (!multiple || disabled) return;
     if (props.value === undefined) setInnerMulti(next);
     (props.onChange as ((ids: string[]) => void) | undefined)?.(next);
   }
@@ -131,14 +137,16 @@ export function TreeSelect(props: TreeSelectProps) {
     normalize: next => (multiple ? highest(agentChecked(next)) : agentWanted(next)[0] ?? null),
     set: next => (multiple ? setMulti(agentChecked(next)) : setSingle(agentWanted(next)[0] ?? null)),
   });
-  const removeBranch = (id: string) => {
+  // Locked values survive removing a tag or clearing, as they do for the agent.
+  const afterRemove = (id: string) => {
     const drop = new Set([id, ...[...index.entries()].filter(([, entry]) => entry.parents.includes(id)).map(([key]) => key)]);
-    setMulti(ids.filter(item => !drop.has(item) && !index.get(id)?.parents.includes(item)));
+    return ids.filter(item => locked(item) || (!drop.has(item) && !index.get(id)?.parents.includes(item)));
   };
+  const removeBranch = (id: string) => setMulti(afterRemove(id));
 
   return (
     <FieldFrame label={label} errorMessage={errorMessage} showError={state === "error"} errorId={errorId} inputId={triggerId} className={cn("max-w-full", className)}>
-      <PopoverPrimitive.Root open={open} onOpenChange={next => { setOpen(next); if (!next) setQuery(""); }} modal={false}>
+      <PopoverPrimitive.Root open={open} onOpenChange={next => { setOpen(next); if (!next) { setQuery(""); form.onLeave(); } }} modal={false}>
         <div ref={fieldRef} className={cn(floatingFieldClass({ state, shape, color }), multiple ? "min-h-12 flex-wrap py-2 pr-2" : "h-12 pr-2")} style={{ width: width ?? "100%", maxWidth: "100%" }}>
           {multiple && shown.map(id => {
             const node = index.get(id)?.node;
@@ -146,7 +154,7 @@ export function TreeSelect(props: TreeSelectProps) {
             return (
               <span key={id} className={cn("inline-flex max-w-full items-center gap-0.5 rounded-full py-1 pl-2.5 pr-1.5 text-xs font-medium leading-[18px] tracking-fg", accent.bgTint, accent.text)}>
                 <span className="truncate">{node.label}</span>
-                {!disabled && <button type="button" aria-label={`${locale === "en" ? "Remove" : "移除"} ${textOf(node)}`} onClick={() => removeBranch(id)} className="flex size-[18px] shrink-0 cursor-pointer items-center justify-center"><CloseCircleLinear size={14} /></button>}
+                {!disabled && afterRemove(id).length < ids.length && <button type="button" aria-label={`${locale === "en" ? "Remove" : "移除"} ${textOf(node)}`} onClick={() => removeBranch(id)} className="flex size-[18px] shrink-0 cursor-pointer items-center justify-center"><CloseCircleLinear size={14} /></button>}
               </span>
             );
           })}
@@ -154,19 +162,20 @@ export function TreeSelect(props: TreeSelectProps) {
             id={triggerId}
             disabled={disabled}
             aria-invalid={state === "error" || undefined}
-            aria-describedby={state === "error" ? errorId : undefined}
+            aria-labelledby={!label && form.labelledBy ? `${form.labelledBy} ${triggerId}` : undefined}
+            aria-describedby={[state === "error" && errorMessage ? errorId : undefined, form.describedBy].filter(Boolean).join(" ") || undefined}
             className="flex h-8 min-w-16 flex-1 cursor-pointer items-center text-left outline-none disabled:cursor-not-allowed"
           >
             <span className={cn("truncate text-sm leading-5 tracking-fg", !multiple && single ? (state === "error" ? "text-fg-red" : "text-fg-black") : "text-fg-grey-700")}>
               {!multiple && single ? index.get(single)?.node.label : multiple && shown.length ? "" : placeholder ?? (locale === "en" ? "Select" : "请选择")}
             </span>
           </PopoverPrimitive.Trigger>
-          {clearable && ids.length > 0 && !disabled ? (
-            <button type="button" aria-label={locale === "en" ? "Clear" : "清除"} className={floatingIconButtonClass} onClick={() => (multiple ? setMulti([]) : setSingle(null))}><CloseCircleLinear size={18} /></button>
+          {clearable && ids.some(id => !locked(id)) && !disabled ? (
+            <button type="button" aria-label={locale === "en" ? "Clear" : "清除"} className={floatingIconButtonClass} onClick={() => (multiple ? setMulti(ids.filter(locked)) : setSingle(null))}><CloseCircleLinear size={18} /></button>
           ) : (
             <span aria-hidden className="forge-chevron flex size-6 items-center justify-center text-fg-grey-700" data-motion={motion} data-expanded={open}><AltArrowDownLinear size={20} /></span>
           )}
-          {name && ids.map(id => <input key={id} type="hidden" name={name} value={id} />)}
+          {form.inputs}
         </div>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Positioner anchor={fieldRef} side="bottom" align="start" sideOffset={6} collisionPadding={8} className="z-50">

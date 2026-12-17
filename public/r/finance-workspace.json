@@ -12,7 +12,7 @@
     "screens": [
       {
         "href": "/templates/finance-template",
-        "title": "财务管理"
+        "title": "财务登录页"
       }
     ],
     "example": "import { FinanceSurface } from \"@/components/blocks/finance-workspace\";\n\nexport default function Example() {\n  return (<FinanceSurface title=\"财务摘要\">本月收入：12000 元</FinanceSurface>);\n}\n",

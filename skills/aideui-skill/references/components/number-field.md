@@ -6,7 +6,7 @@
 ## NumberField (value)
 
 ```ts
-({ value, defaultValue, onChange, min, max, step, format, label, placeholder, suffix, errorMessage, state, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
+({ value, defaultValue, onChange, min, max, step, format, label, placeholder, suffix, errorMessage, state: ownState, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |

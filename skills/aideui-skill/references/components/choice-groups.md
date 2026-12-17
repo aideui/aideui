@@ -6,7 +6,7 @@
 ## CheckboxGroup (value)
 
 ```ts
-({ options, value, defaultValue, onChange, selectAllLabel, name, disabled, color, orientation, ariaLabel, motion, className }: CheckboxGroupProps) => JSX.Element
+({ options, value, defaultValue, onChange, selectAllLabel, name, disabled: ownDisabled, color, orientation, ariaLabel, motion, className }: CheckboxGroupProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -71,7 +71,7 @@ export type ChoiceGroupOrientation = "vertical" | "horizontal";
 ## RadioGroup (value)
 
 ```ts
-({ options, value, defaultValue, onChange, name, required, disabled, color, orientation, ariaLabel, className }: RadioGroupProps) => JSX.Element
+({ options, value, defaultValue, onChange, name, required, disabled: ownDisabled, color, orientation, ariaLabel, className }: RadioGroupProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -114,17 +114,35 @@ export interface RadioGroupProps {
 (props: ToggleGroupProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `options` | 是 | `ToggleGroupOption[]` |  |
-| `size` | 否 | `"md" \| "sm" \| undefined` |  |
-| `disabled` | 否 | `boolean \| undefined` |  |
-| `ariaLabel` | 否 | `string \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
-| `multiple` | 否 | `boolean \| undefined` |  |
-| `value` | 否 | `string \| string[] \| null \| undefined` |  |
-| `defaultValue` | 否 | `string \| string[] \| undefined` |  |
-| `onChange` | 否 | `((value: string \| null) => void) \| ((value: string[]) => void) \| undefined` |  |
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## ToggleGroupOption (type)
 
@@ -147,3 +165,33 @@ export type ToggleGroupProps = ToggleGroupBase & (
   | { multiple: true; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void }
 );
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |

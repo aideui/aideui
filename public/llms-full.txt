@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.15.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 6c90bc9474470ea677da9c5b8ec621c6f9692730292a4f32cbced40f53dffca6
+Source fingerprint: 5ec21a01dc84f3cfc8c308f762c869b6282d4c84f4b2ca6323067052bdc8e066
 
 ## Adopted rules / 采用规则
 
@@ -288,7 +288,7 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
-## Public exports (767, values and types distinguished)
+## Public exports (769, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -730,6 +730,7 @@ export function ModuleOverview() {
 - InsightSeries [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightTone [type] — core/src/components/ui/agent/insight-cards.tsx
 - isAgentChange [value] — core/src/lib/agent-control.ts
+- isEmailAddress [value] — core/src/lib/field-validation.ts
 - Kbd [value] — core/src/components/ui/data-display.tsx
 - KebabMenu [value] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuAccent [type] — core/src/components/ui/kebab-menu.tsx
@@ -1050,6 +1051,7 @@ export function ModuleOverview() {
 - TypographySizeRow [value] — core/src/components/ui/style-guide.tsx
 - TypographyWeightSample [value] — core/src/components/ui/style-guide.tsx
 - useAgentControl [value] — core/src/lib/agent-control.ts
+- useLocalPage [value] — core/src/lib/use-local-page.ts
 - UserCard [value] — core/src/components/ui/user-card.tsx
 - useToast [value] — core/src/components/ui/toast.tsx
 - WalletGoalCard [value] — core/src/components/ui/wallet-goal-card.tsx
@@ -1305,15 +1307,16 @@ description: 使用 AideUI（原 Forge UI）设计与实现看板、后台、管
 ## 模板和源码
 
 - 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 的实际路径为准。
-- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
+- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 收录看板及业务页面源码，动态示例使用真实 mock ID；不把模板演示当后端能力。
 - 认证页使用 AideUI Starter 的实际路由，见 [认证模板](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
 - 运行 `node skills/aideui-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
+- 用 `node skills/aideui-skill/scripts/get-template.mjs --project crm-template` 查看独立交付清单。提取时追加 `--out-dir <空目录> --core-tarball <同一工作区打包的 tgz>`，参见[模板交付说明](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/template-project.md)。
 - 脚本优先本地 `AIDEUI_REPO_DIR` 或当前 checkout，再只读回退 aideui/aideui 的 main。离线缺源应报错，不能编造模板。
 
 ## 采用规则
 
 - [页面规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-recommended-standard.md) 定布局与看板几何，对应结构线稿见 [线稿图集](https://aideui.com/docs/design-atlas)；[Grid](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/layout-grid.md) 定 API 和固定/比例列边界；[多维图方法](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/page-design-dimensional.md) 可随包使用，不依赖本机其他 skill。
-- 组件来自 `@aideui/core`，图标来自 `@aideui/core/icons`。AppLayout 标识使用 `appName`；不要使用已弃用 teamName 或不存在的 FormField。
+- 组件来自 `@aideui/core`，图标来自 `@aideui/core/icons`。AppLayout 标识使用 `appName`，`teamName` 已弃用。表单中用 `FormField name="…"` 包裹单个支持该字段的控件，统一标签、描述和校验信息。
 - 默认 accent/focus 为 blue，purple/black 仅为可选主题。7 个色族加 grey/white；token `fg-violet` 对应组件颜色 `"purple"`，见 [Tokens](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/tokens.md)。
 - 状态默认 soft StatusBadge，分类/角色普通文字；一张表通常最多一个状态胶囊列，见 [状态表达](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/status-presentation.md)。
 - 核对 [内容契约](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-content-contracts.md)、[弹层焦点](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/overlay-focus.md)、[动效](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/motion.md)。技术检查不等于浏览器和面向使用者的 验收。
@@ -2724,7 +2727,7 @@ Source: skills/aideui-skill/references/blocks/agent-catalog.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
+依赖：core ^0.15.0；组件：useLocalPage、Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
 
 ## 最小可用示例
 
@@ -2743,6 +2746,8 @@ export default function Example() {
 | agents | 否 | `AppAgent[] \| undefined` |
 | folders | 否 | `AgentFolder[] \| undefined` |
 | templates | 否 | `AgentTemplate[] \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
+| onAction | 否 | `((action: "debug" \| "settings" \| "edit", agent: AppAgent) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -2784,7 +2789,7 @@ Source: skills/aideui-skill/references/blocks/agent-run.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、ChatInputBar、Modal、PageTitleToolbar、StatusBadge。
+依赖：core ^0.15.0；组件：Breadcrumbs、Button、ChatInputBar、ConfirmationDialog、Modal、PageTitleToolbar、StatusBadge。
 
 ## 最小可用示例
 
@@ -2801,6 +2806,8 @@ export default function Example() {
 | Prop | 必填 | Type |
 |---|---|---|
 | session | 否 | `AgentRunSession \| undefined` |
+| onBack | 否 | `(() => void) \| undefined` |
+| onDelete | 否 | `((id: string) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -2893,6 +2900,8 @@ export default function Example() {
 | tokenRank | 否 | `RankItem[] \| undefined` |
 | chatRank | 否 | `RankItem[] \| undefined` |
 | userRank | 否 | `RankItem[] \| undefined` |
+| onCreate | 否 | `((kind: "agent" \| "workflow" \| "knowledge" \| "web" \| "tool" \| "model") => void) \| undefined` |
+| onRankAction | 否 | `((action: "view" \| "export", ranking: "token" \| "chat" \| "user", items: RankItem[]) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -2924,6 +2933,9 @@ export default function Example() {
 | agents | 否 | `AutonomousAgent[] \| undefined` |
 | tasks | 否 | `AutonomousTask[] \| undefined` |
 | knowledge | 否 | `KnowledgeBase[] \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
+| onSettings | 否 | `((agent: AutonomousAgent) => void) \| undefined` |
+| onViewTasks | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -2941,6 +2953,8 @@ Source: skills/aideui-skill/references/blocks/calendar-month.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { CalendarMonth } from "@/components/blocks/calendar-month";
 
 export default function Example() {
@@ -3007,6 +3021,8 @@ Source: skills/aideui-skill/references/blocks/cards-management.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { CardsManagement } from "@/components/blocks/cards-management";
 
 export default function Example() {
@@ -3038,6 +3054,8 @@ Source: skills/aideui-skill/references/blocks/categories-table.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { CategoriesTable } from "@/components/blocks/categories-table";
 
 export default function Example() {
@@ -3069,6 +3087,8 @@ Source: skills/aideui-skill/references/blocks/client-directory.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { ClientDirectory } from "@/components/blocks/client-directory";
 
 export default function Example() {
@@ -3083,6 +3103,8 @@ export default function Example() {
 | clients | 否 | `ClientRecord[] \| undefined` |
 | onAdd | 否 | `(() => void) \| undefined` |
 | onOpen | 否 | `((client: ClientRecord) => void) \| undefined` |
+| onEmail | 否 | `((client: ClientRecord) => void) \| undefined` |
+| onCall | 否 | `((client: ClientRecord) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -3475,6 +3497,8 @@ Source: skills/aideui-skill/references/blocks/customer-profile.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { CustomerProfile } from "@/components/blocks/customer-profile";
 
 export default function Example() {
@@ -3501,11 +3525,13 @@ Source: skills/aideui-skill/references/blocks/customers-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、Button、CellImageText、CellMuted、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、TextField、ToolbarSearchInput、cn。
+依赖：core ^0.15.0；组件：useLocalPage、Avatar、Button、CellImageText、CellMuted、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、TextField、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { CustomersTable } from "@/components/blocks/customers-table";
 
 export default function Example() {
@@ -3539,6 +3565,8 @@ Source: skills/aideui-skill/references/blocks/deals-table.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { DealsTable } from "@/components/blocks/deals-table";
 
 export default function Example() {
@@ -3601,6 +3629,8 @@ Source: skills/aideui-skill/references/blocks/file-manager.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { FileManager } from "@/components/blocks/file-manager";
 
 export default function Example() {
@@ -4087,6 +4117,8 @@ Source: skills/aideui-skill/references/blocks/integrations-directory.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { IntegrationsDirectory } from "@/components/blocks/integrations-directory";
 
 export default function Example() {
@@ -4117,6 +4149,8 @@ Source: skills/aideui-skill/references/blocks/invoice-document.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { InvoiceDocument } from "@/components/blocks/invoice-document";
 
 export default function Example() {
@@ -4149,6 +4183,8 @@ Source: skills/aideui-skill/references/blocks/invoice-form.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { InvoiceForm } from "@/components/blocks/invoice-form";
 
 export default function Example() {
@@ -4181,6 +4217,8 @@ Source: skills/aideui-skill/references/blocks/invoices-table.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { InvoicesTable } from "@/components/blocks/invoices-table";
 
 export default function Example() {
@@ -4227,6 +4265,8 @@ export default function Example() {
 | project | 否 | `BoardProject \| undefined` |
 | lanes | 否 | `BoardLane[] \| undefined` |
 | items | 否 | `WorkItem[] \| undefined` |
+| onProjectAction | 否 | `((action: "edit" \| "archive" \| "delete" \| "resource", project: BoardProject) => void) \| undefined` |
+| onTaskAction | 否 | `((action: "more" \| "wake", item: WorkItem) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -4430,6 +4470,8 @@ Source: skills/aideui-skill/references/blocks/lead-detail.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { LeadDetail } from "@/components/blocks/lead-detail";
 
 export default function Example() {
@@ -4455,11 +4497,13 @@ Source: skills/aideui-skill/references/blocks/leads-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、AvatarGroup、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、SmoothLineChart、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.15.0；组件：useLocalPage、Avatar、AvatarGroup、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、SmoothLineChart、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { LeadsTable } from "@/components/blocks/leads-table";
 
 export default function Example() {
@@ -4488,11 +4532,13 @@ Source: skills/aideui-skill/references/blocks/login-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、Checkbox、OtpInput、TextField、cn。
+依赖：core ^0.15.0；组件：Button、ButtonGroup、Checkbox、OtpInput、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { LoginForm } from "@/components/blocks/login-form";
 
 export default function Example() {
@@ -4587,6 +4633,8 @@ Source: skills/aideui-skill/references/blocks/onboarding-flow.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { OnboardingFlow } from "@/components/blocks/onboarding-flow";
 
 export default function Example() {
@@ -4617,6 +4665,8 @@ Source: skills/aideui-skill/references/blocks/order-detail.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { OrderDetail } from "@/components/blocks/order-detail";
 
 export default function Example() {
@@ -4648,6 +4698,8 @@ Source: skills/aideui-skill/references/blocks/order-form.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { OrderForm } from "@/components/blocks/order-form";
 
 export default function Example() {
@@ -4661,6 +4713,7 @@ export default function Example() {
 |---|---|---|
 | products | 否 | `OrderProduct[] \| undefined` |
 | onSubmit | 否 | `((draft: OrderDraft) => void) \| undefined` |
+| onView | 否 | `((order: OrderDraft) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -4673,7 +4726,7 @@ Source: skills/aideui-skill/references/blocks/orders-table-section.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、Button、DataTable、IconButton、Modal、Pagination、Panel、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown、cn。
+依赖：core ^0.15.0；组件：useLocalPage、Avatar、Button、DataTable、IconButton、Modal、Pagination、Panel、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown、cn。
 
 ## 最小可用示例
 
@@ -4742,11 +4795,13 @@ Source: skills/aideui-skill/references/blocks/password-recovery.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、OtpInput、TextField、cn。
+依赖：core ^0.15.0；组件：Button、OtpInput、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { PasswordRecovery } from "@/components/blocks/password-recovery";
 
 export default function Example() {
@@ -4780,6 +4835,8 @@ Source: skills/aideui-skill/references/blocks/product-detail.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { ProductDetail } from "@/components/blocks/product-detail";
 
 export default function Example() {
@@ -4810,6 +4867,8 @@ Source: skills/aideui-skill/references/blocks/product-form.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { ProductForm } from "@/components/blocks/product-form";
 
 export default function Example() {
@@ -4835,11 +4894,13 @@ Source: skills/aideui-skill/references/blocks/products-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、CellImageText、CellMuted、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.15.0；组件：useLocalPage、Button、ButtonGroup、CellImageText、CellMuted、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { ProductsTable } from "@/components/blocks/products-table";
 
 export default function Example() {
@@ -4923,6 +4984,7 @@ export default function Example() {
 |---|---|---|
 | projects | 否 | `PortfolioProject[] \| undefined` |
 | stats | 否 | `PortfolioTaskStats \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -4940,6 +5002,8 @@ Source: skills/aideui-skill/references/blocks/prompt-evals.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { PromptEvals } from "@/components/blocks/prompt-evals";
 
 export default function Example() {
@@ -4965,7 +5029,7 @@ Source: skills/aideui-skill/references/blocks/provider-settings-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、PageTitleToolbar、StatusBadge、TabBar、TextField、Toggle。
+依赖：core ^0.15.0；组件：Breadcrumbs、Button、CopyButton、PageTitleToolbar、StatusBadge、TabBar、TextField、Toggle。
 
 ## 最小可用示例
 
@@ -5041,6 +5105,8 @@ Source: skills/aideui-skill/references/blocks/recent-records.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { RecentRecords } from "@/components/blocks/recent-records";
 
 export default function Example() {
@@ -5387,11 +5453,13 @@ Source: skills/aideui-skill/references/blocks/register-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Checkbox、TextField、cn。
+依赖：core ^0.15.0；组件：Button、Checkbox、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { RegisterForm } from "@/components/blocks/register-form";
 
 export default function Example() {
@@ -5439,6 +5507,7 @@ export default function Example() {
 |---|---|---|
 | runtimes | 否 | `AgentRuntime[] \| undefined` |
 | defaultRuntimeId | 否 | `string \| undefined` |
+| onRefresh | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -5456,6 +5525,8 @@ Source: skills/aideui-skill/references/blocks/savings-goals-table.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SavingsGoalsTable } from "@/components/blocks/savings-goals-table";
 
 export default function Example() {
@@ -5481,11 +5552,13 @@ Source: skills/aideui-skill/references/blocks/sellers-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、CellImageText、CellRating、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.15.0；组件：useLocalPage、Button、CellImageText、CellRating、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SellersTable } from "@/components/blocks/sellers-table";
 
 export default function Example() {
@@ -5519,6 +5592,8 @@ Source: skills/aideui-skill/references/blocks/settings-billing.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsBilling } from "@/components/blocks/settings-billing";
 
 export default function Example() {
@@ -5534,6 +5609,8 @@ export default function Example() {
 | currentPlan | 否 | `string \| undefined` |
 | usage | 否 | `{ label: string; used: number; limit: number; unit: string; }[] \| undefined` |
 | onChangePlan | 否 | `((planId: string, yearly: boolean) => void) \| undefined` |
+| onChangePayment | 否 | `(() => void) \| undefined` |
+| onDownloadInvoice | 否 | `((invoiceId: string) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -5546,11 +5623,13 @@ Source: skills/aideui-skill/references/blocks/settings-members.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、CellImageText、DataTable、Modal、Panel、PlusIcon、ProgressBar、SelectOption、TabBar、TextField、ToolbarSearchInput、cn。
+依赖：core ^0.15.0；组件：Button、ButtonGroup、CellImageText、DataTable、Modal、Panel、PlusIcon、ProgressBar、SelectOption、TabBar、TextField、ToolbarSearchInput、cn、isEmailAddress。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsMembers } from "@/components/blocks/settings-members";
 
 export default function Example() {
@@ -5582,6 +5661,8 @@ Source: skills/aideui-skill/references/blocks/settings-notifications.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsNotifications } from "@/components/blocks/settings-notifications";
 
 export default function Example() {
@@ -5607,11 +5688,13 @@ Source: skills/aideui-skill/references/blocks/settings-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、SelectOption、TextArea、TextField、cn。
+依赖：core ^0.15.0；组件：Button、SelectOption、TextArea、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsProfile } from "@/components/blocks/settings-profile";
 
 export default function Example() {
@@ -5643,6 +5726,8 @@ Source: skills/aideui-skill/references/blocks/settings-roles.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsRoles } from "@/components/blocks/settings-roles";
 
 export default function Example() {
@@ -5657,6 +5742,7 @@ export default function Example() {
 | tree | 否 | `PermissionNode[] \| undefined` |
 | roles | 否 | `WorkspaceRole[] \| undefined` |
 | onSave | 否 | `((role: WorkspaceRole) => void) \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -5704,6 +5790,8 @@ Source: skills/aideui-skill/references/blocks/task-detail.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { TaskDetail } from "@/components/blocks/task-detail";
 
 export default function Example() {
@@ -5717,6 +5805,7 @@ export default function Example() {
 |---|---|---|
 | task | 否 | `TaskDetailData \| undefined` |
 | onChecklistChange | 否 | `((items: TaskChecklistItem[]) => void) \| undefined` |
+| onAddMember | 否 | `((task: TaskDetailData) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -5746,6 +5835,8 @@ export default function Example() {
 | Prop | 必填 | Type |
 |---|---|---|
 | task | 否 | `TaskRunDetailData \| undefined` |
+| onBack | 否 | `(() => void) \| undefined` |
+| onDelete | 否 | `((id: string) => void) \| undefined` |
 | className | 否 | `string \| undefined` |
 
 ---
@@ -6111,6 +6202,8 @@ Source: skills/aideui-skill/references/blocks/wealth-overview.md
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { WealthOverview } from "@/components/blocks/wealth-overview";
 
 export default function Example() {
@@ -7484,10 +7577,10 @@ import { MagniferLinear, BellBoldDuotone } from "@aideui/core/icons";
 
 ## 查找 icon 名字
 
-如果不确定某语义的 icon 名：
+先用 MCP 的 `get_rules(topic="icons")` 查 `exports`，按原名从 `@aideui/core/icons` 导入。不要自行拼接后缀。也可以在项目中按关键词查已安装版本的声明文件。
 
 ```bash
-ls node_modules/@aideui/core/icons/dist/icons/ | grep -i <关键词>
+grep -iE '^declare const .*eye' node_modules/@aideui/core/dist/icons.d.ts
 ```
 
 常用关键词 → 文件名 映射：用"搜索 = magnifer"、"邮件 = letter"、"钱包 = wallet"、"编辑 = pen"、"删除 = trash" 等英文词 grep。
@@ -8086,7 +8179,7 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 
 ## 全部业务与工作区 Screens
 
-以下 74 个页面源码与前述 10 个看板及看板入口共同构成 85 个 Screen。看板入口 `/templates/dashboards` 的源码为 `src/app/templates/(dashboards)/dashboards/page.tsx`。路由组不进入 URL；示例路径使用各模板 mock 中存在的 ID。认证页仅演示界面，创建/编辑和协作默认使用本地数据，不代表已接入后台。
+以下按业务模块列出其余页面源码。看板入口 `/templates/dashboards` 的源码为 `src/app/templates/(dashboards)/dashboards/page.tsx`。路由组不进入 URL；示例路径使用各模板 mock 中存在的 ID。认证页仅演示界面，创建/编辑和协作默认使用本地数据，不代表已接入后台。
 
 ### ecommerce
 
@@ -8240,7 +8333,7 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 - micellaneous-template：TemplateSurface Block；日历、聊天、文件和表格操作使用 core，页面导航、样例数据与本地状态保留。
 - agent：ConversationHeader Block；AgentTurn、样例来源、流式演示与会话存储保留本地。
 - dashboard-builder：core AppLayout，画廊使用 Panel custom/asChild 保留 Next Link 根节点；8 个变体的路由元数据保留本地。
-- `_shared`：Panel / InfoRow 直接转出 core；Modal 仅保留 onClose 接口适配；Protask 身份、mock 筛选、活动/认证演示不进入 core。
+- `_shared`：Panel / InfoRow 直接转出 core；Modal 仅保留 onClose 接口适配；模板身份、mock 筛选、活动/认证演示不进入 core。
 
 以上为源码适配事实；1440/375 的前后截图、真实点击、移动端与辅助技术验收仍需逐条补齐，不以静态检查替代。
 
@@ -8269,6 +8362,53 @@ SurfaceCard 已从当前 core 主入口间接导出，Props 和类型见 [生成
 按任务选真实 Screen：ecommerce-2 的表格卡壳是有效模板现状。不要把 ChartCard 伪装非图表面板，也不要把 SurfaceCard 的现有 API 宣称为已完成所有目标 Panel 契约。新增公共 API 时记录 AIDEUI-GAP 并等待决定，本阶段不修改 core。
 
 参阅 [Blocks 计划](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 与 [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)。
+
+---
+
+Source: skills/aideui-skill/references/template-project.md
+
+# 导出可独立构建的模板项目
+
+先用 `node skills/aideui-skill/scripts/get-template.mjs crm-template/customers` 查看单页源码及其引用。导出可运行的 CRM 项目时，保留父布局、数据提供器、共用表单、样式及跨目录 Block。例如客户页的 `CrmMetricCard` 来自 `blocks/crm-summary/crm-summary.tsx`。
+
+## 选择项目
+
+在已安装开发依赖的 AideUI 源码仓库根目录执行。若使用安装在其他位置的 Skill，请设置 `AIDEUI_REPO_DIR` 指向同一份源码仓库，并使用对应脚本的实际路径。项目模式依赖本地源码、TypeScript 和 tar。执行下列命令只打印依赖清单。
+
+```sh
+node skills/aideui-skill/scripts/get-template.mjs --project crm-template
+```
+
+| 项目参数 | 推荐入口 |
+|---|---|
+| crm-template | /templates/crm-template/customers |
+| ecommerce | /templates/ecommerce/orders |
+| finance-template | /templates/finance-template/invoices |
+| project-template | /templates/project-template/overview |
+| business | /templates/business/customers |
+| micellaneous-template | /templates/micellaneous-template/files |
+| task-board | /templates/task-board/projects |
+| ai-chat | /templates/ai-chat/projects/website |
+
+## 创建空白项目
+
+示例适用于 macOS 或 Linux，使用 Node.js 22 和 pnpm。保留现有项目中的文件，另选空目录。先等 Core 构建完成，再打包同一工作区的本地版本。不要使用只有相同版本号但缺少新接口的旧包。
+
+```sh
+set -e
+work=$(mktemp -d)
+pnpm core:build
+archive=$(cd core && npm pack --silent --ignore-scripts --pack-destination "$work")
+node skills/aideui-skill/scripts/get-template.mjs --project crm-template \
+  --out-dir "$work/customer-project" --core-tarball "$work/$archive"
+(cd "$work/customer-project" && pnpm install && pnpm build)
+node scripts/test-template-delivery.mjs "$work/customer-project"
+(cd "$work/customer-project" && pnpm start)
+```
+
+打开终端提示的本地站点，并输入对应的推荐入口。项目保留原路由，根路径未配置首页。测试脚本在仓库运行，使用宿主安装的依赖、jsdom 和模拟的 Next 导航验证一条业务交互。
+
+生成的 `template-manifest.json` 列出页面、源码文件、静态资源、源码中的外部地址来源、样式入口和直接依赖版本。公共组件和图标取自随项目复制的 `aideui-core.tgz`。运行安装命令后应保留生成的锁文件。动态图片路径按资源目录复制，外链头像等资源仍依赖网络。模板沿用示例数据及原本的本地保存规则，登录、上传和 AI 对话等功能需要另接真实服务。独立 Starter 的后端和部署不随模板导出。
 
 ---
 

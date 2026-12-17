@@ -23,6 +23,16 @@ export function stackedBounds(series: number[][]) {
   const totals: number[] = [];
   return series.map(values => { const lower = values.map((_, index) => totals[index] ?? 0); const upper = values.map((value, index) => totals[index] = lower[index] + Math.max(0, Number.isFinite(value) ? value : 0)); return { lower, upper }; });
 }
+/** Disabled, zero, negative and non-finite values contribute nothing; scaling by the max keeps huge sums finite. */
+export function segmentFractions(segments: { value: number; disabled?: boolean }[], mode: "progress" | "composition" = "progress") {
+  const values = segments.map(segment => !segment.disabled && Number.isFinite(segment.value) && segment.value > 0 ? segment.value : 0);
+  const max = maxOf(values, 0);
+  const scaled = values.map(value => max ? value / max : 0);
+  const scaledTotal = scaled.reduce((sum, value) => sum + value, 0);
+  const normalize = mode === "composition" || scaledTotal * max > 100;
+  return values.map((value, index) => !value ? 0 : normalize ? scaled[index] / scaledTotal : value / 100);
+}
+
 export function ringFractions(values: number[]) { const valid = values.map(value => Math.max(0, Number.isFinite(value) ? value : 0)); const total = valid.reduce((sum, value) => sum + value, 0); let start = 0; return valid.map(value => { const fraction = total ? value / total : 0; const result = { start, fraction }; start += fraction; return result; }); }
 export type BarSegment = { start: number; end: number };
 /** Sums that would overflow saturate at ±Number.MAX_VALUE so every stack stays drawable. */

@@ -31,8 +31,8 @@ export function CalendarDayCell({
   onMoreClick?: () => void;
   className?: string;
 }) {
-  const visibleEvents = events.slice(0, maxVisible);
-  const overflowCount = events.length - maxVisible;
+  const visibleEvents = events.slice(0, Math.max(0, maxVisible));
+  const overflowCount = events.length - visibleEvents.length;
 
   return (
     <div
@@ -80,6 +80,8 @@ export function CalendarDayCell({
         ))}
         {overflowCount > 0 && (
           <button
+            type="button"
+            disabled={!onMoreClick}
             onClick={onMoreClick}
             className="flex items-center gap-1 text-xs text-fg-grey-700 font-medium text-left hover:underline cursor-pointer"
           >

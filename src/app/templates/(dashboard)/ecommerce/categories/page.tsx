@@ -11,7 +11,6 @@ import {
   Breadcrumbs,
   Button,
   IconButton,
-  DataTable,
   CellText,
   CellImageText,
   CellMuted,
@@ -20,42 +19,46 @@ import {
 } from "@aideui/core";
 import type { ColumnDef } from "@aideui/core";
 import { downloadCsv } from "../../../_shared/download-csv";
+import { ResponsiveTable } from "../../../_shared/responsive-table";
+import { useLocalList } from "../../../_shared/use-local-list";
 
-interface CategoryItem {
-  id: string;
-  name: string;
-  description: string;
-  sales: string;
-  stock: string;
-  added: string;
-  imageUrl: string;
+import { categoryKey, useShopRecords, type CategoryItem } from "../_shop-records";
+
+const monthIndex: Record<string, number> = {
+  Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
+};
+
+// "29 Dec 2022" -> 20221229, so added dates sort chronologically.
+function dayValue(text: string) {
+  const [day, month, year] = text.split(" ");
+  return Number(year) * 10000 + (monthIndex[month] ?? 0) * 100 + Number(day);
 }
 
-const initialCategoryList: CategoryItem[] = [
-  { id: "1", name: "Bag & Pouch", description: "Category description here lorem ipsum dolor sit a...", sales: "15,020", stock: "901", added: "29 Dec 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "2", name: "Watch", description: "Category description here lorem ipsum dolor sit a...", sales: "4,901", stock: "451", added: "24 Dec 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "3", name: "Audio", description: "Category description here lorem ipsum dolor sit a...", sales: "10,405", stock: "400", added: "12 Dec 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "4", name: "Smartphone", description: "Category description here lorem ipsum dolor sit a...", sales: "3,245", stock: "132", added: "21 Oct 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "5", name: "Shoes", description: "Category description here lorem ipsum dolor sit a...", sales: "11,902", stock: "1,201", added: "21 Oct 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "6", name: "PC Desktop", description: "Category description here lorem ipsum dolor sit a...", sales: "1,100", stock: "98", added: "21 Oct 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "7", name: "Toys", description: "Category description here lorem ipsum dolor sit a...", sales: "900", stock: "234", added: "19 Sep 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "8", name: "Beauty", description: "Category description here lorem ipsum dolor sit a...", sales: "1,200", stock: "2,403", added: "19 Sep 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "9", name: "Hat", description: "Category description here lorem ipsum dolor sit a...", sales: "720", stock: "720", added: "19 Sep 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-  { id: "10", name: "Camera", description: "Category description here lorem ipsum dolor sit a...", sales: "329", stock: "199", added: "10 Aug 2022", imageUrl: "https://placehold.co/36x36/e2e8f0/64748b?text=C" },
-];
+const countValue = (text: string) => Number(text.replace(/,/g, "")) || 0;
+const categoryHref = (row: CategoryItem) => `/templates/ecommerce/categories/${row.id}`;
 
 export default function CategoriesPage() {
   const router = useRouter();
-  const [currentPage, setCurrentPage] = useState(1);
-  const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
-  const [categoryList, setCategoryList] = useState<CategoryItem[]>(initialCategoryList);
+  const { categoryList, setCategoryList, setProductList } = useShopRecords();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<CategoryItem | null>(null);
+  const { table, filtered, selectedItems, size, setSize } = useLocalList(categoryList, {
+    initialSize: 5,
+    sortBy: {
+      category: (row) => row.name,
+      sales: (row) => countValue(row.sales),
+      stock: (row) => countValue(row.stock),
+      added: (row) => dayValue(row.added),
+    },
+  });
 
-  const handleDeleteCategory = useCallback((categoryId: string) => {
-    setCategoryList((prev) => prev.filter((item) => item.id !== categoryId));
-    setSelectedRows(new Set());
-  }, []);
+  // Selection is keyed by record ID, so removing one row leaves the other selected rows intact.
+  const handleDeleteCategory = useCallback((category: CategoryItem) => {
+    const key = categoryKey(category.name);
+    setCategoryList(prev => prev.filter(item => item.id !== category.id));
+    // A later category with the same name must not inherit these products.
+    setProductList(prev => prev.map(item => categoryKey(item.category) === key ? { ...item, category: "" } : item));
+  }, [setCategoryList, setProductList]);
 
   const handleOpenDeleteModal = useCallback((record: CategoryItem) => {
     setDeleteTarget(record);
@@ -77,7 +80,7 @@ export default function CategoriesPage() {
         render: (row) => (
           <div
             className="cursor-pointer"
-            onClick={() => router.push(`/templates/ecommerce/categories/${row.id}`)}
+            onClick={() => router.push(categoryHref(row))}
           >
             <CellImageText src={row.imageUrl} title={row.name} subtitle={row.description} />
           </div>
@@ -114,7 +117,8 @@ export default function CategoriesPage() {
               variant="ghost"
               shape="square"
               size="sm"
-              onClick={() => router.push(`/templates/ecommerce/categories/${row.id}`)}
+              aria-label={`Edit ${row.name}`}
+              onClick={() => router.push(`${categoryHref(row)}/edit`)}
             >
               <PenLinear size={16} />
             </IconButton>
@@ -122,6 +126,7 @@ export default function CategoriesPage() {
               variant="ghost"
               shape="square"
               size="sm"
+              aria-label={`Delete ${row.name}`}
               onClick={() => handleOpenDeleteModal(row)}
             >
               <TrashBinMinimalisticLinear size={16} />
@@ -133,7 +138,24 @@ export default function CategoriesPage() {
     [router, handleOpenDeleteModal]
   );
 
-  const totalPages = Math.max(1, Math.ceil(categoryList.length / 10));
+  const summary = useCallback(
+    (row: CategoryItem) => {
+      const href = categoryHref(row);
+      return {
+        title: row.name,
+        subtitle: row.description,
+        value: `${row.sales} sales`,
+        meta: `Stock ${row.stock} · Added ${row.added}`,
+        href,
+        ariaLabel: `Category ${row.name}`,
+        actions: [
+          { label: "Edit", onSelect: () => router.push(`${href}/edit`) },
+          { label: "Delete", danger: true, onSelect: () => handleOpenDeleteModal(row) },
+        ],
+      };
+    },
+    [router, handleOpenDeleteModal]
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -144,7 +166,7 @@ export default function CategoriesPage() {
             title={deleteTarget ? `Delete ${deleteTarget.name}?` : "Delete Category?"}
             description={
               deleteTarget
-                ? `Do you want to delete "${deleteTarget.name}"? This action can't be undone`
+                ? `Delete "${deleteTarget.name}"? Its products will remain in inventory without a category.`
                 : "Do you want to delete this category? This action can't be undone"
             }
             confirmLabel="Delete"
@@ -152,7 +174,7 @@ export default function CategoriesPage() {
             color="red"
             onConfirm={() => {
               if (deleteTarget) {
-                handleDeleteCategory(deleteTarget.id);
+                handleDeleteCategory(deleteTarget);
               }
               handleCloseDeleteModal();
             }}
@@ -164,7 +186,7 @@ export default function CategoriesPage() {
       {/* Page Header */}
       <div className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
         <div className="flex flex-col gap-1">
-          <h1 className="text-display-l font-semibold text-fg-black leading-9 tracking-fg">Categories</h1>
+          <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">Categories</h1>
           <Breadcrumbs
             items={[
               { label: "Dashboard", href: "/templates/ecommerce" },
@@ -173,8 +195,8 @@ export default function CategoriesPage() {
           />
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="tertiary" iconLeft={<DownloadMinimalisticLinear size={16} />} onClick={() => downloadCsv("categories.csv", categoryList)}>
-            Export
+          <Button disabled={!filtered.length} variant="tertiary" iconLeft={<DownloadMinimalisticLinear size={16} />} onClick={() => downloadCsv("categories.csv", filtered)}>
+            Export all
           </Button>
           <Button iconLeft={<PlusIcon size={16} />} onClick={() => router.push("/templates/ecommerce/categories/new")}>
             Add New
@@ -183,31 +205,16 @@ export default function CategoriesPage() {
       </div>
 
       {/* Data Table */}
-      <DataTable<CategoryItem>
+      <ResponsiveTable<CategoryItem>
         columns={columns}
-        rows={categoryList}
-        showCheckbox
-        selectedRows={selectedRows}
-        onSelectRow={(index, checked) => {
-          setSelectedRows((prev) => {
-            const next = new Set(prev);
-            if (checked) next.add(index);
-            else next.delete(index);
-            return next;
-          });
-        }}
-        onSelectAll={(checked) => {
-          if (checked) {
-            setSelectedRows(new Set(categoryList.map((_, i) => i)));
-          } else {
-            setSelectedRows(new Set());
-          }
-        }}
-        showPagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-        paginationLabel={`Showing 1-${categoryList.length} from ${categoryList.length}`}
+        {...table}
+        label="Categories"
+        exportName="categories"
+        selectedItems={selectedItems}
+        pageSize={size}
+        pageSizeOptions={[5, 10, 25]}
+        onPageSizeChange={setSize}
+        summary={summary}
       />
     </div>
   );

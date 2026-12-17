@@ -19,7 +19,7 @@
         "title": "业务系统"
       }
     ],
-    "example": "import { SettingsNotifications } from \"@/components/blocks/settings-notifications\";\n\nexport default function Example() {\n  return (<SettingsNotifications onSave={(rules, digest) => console.log(rules.length, digest)} />);\n}\n",
+    "example": "\"use client\";\n\nimport { SettingsNotifications } from \"@/components/blocks/settings-notifications\";\n\nexport default function Example() {\n  return (<SettingsNotifications onSave={(rules, digest) => console.log(rules.length, digest)} />);\n}\n",
     "props": [
       {
         "component": "SettingsNotifications",

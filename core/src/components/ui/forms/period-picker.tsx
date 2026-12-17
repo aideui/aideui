@@ -6,6 +6,7 @@ import { AltArrowLeftLinear, AltArrowRightLinear, CalendarLinear, CloseCircleLin
 import type { MotionPreference } from "../../../lib/motion";
 import { formatAgentDate, parseAgentDate, useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
+import { useFormControlBridge } from "../../../internal/form-bridge";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingIconButtonClass, type FloatingFieldShape } from "./floating-field";
 import { formAccents, type FormAccentColor } from "./form-utils";
@@ -62,7 +63,10 @@ export function PeriodPicker({ granularity, value, defaultValue = null, onChange
   const triggerId = useId();
   const errorId = useId();
   const accent = formAccents[color];
-  const state = disabled ? "disabled" : errorMessage ? "error" : "idle";
+  const form = useFormControlBridge({ name, disabled, codec: "text", triggerId, entries: [current ? periodKey(current, granularity) : ""] });
+  // A field disabled while open closes and stays closed when enabled again.
+  if (form.disabled && open) setOpen(false);
+  const state = form.disabled ? "disabled" : errorMessage || form.invalid ? "error" : "idle";
   const decadeStart = Math.floor(page / 10) * 10;
 
   const cells: { start: Date; label: string }[] =
@@ -78,7 +82,7 @@ export function PeriodPicker({ granularity, value, defaultValue = null, onChange
     const end = new Date(next.getTime() - 1);
     return Boolean((minDate && end < minDate) || (maxDate && start > maxDate));
   };
-  const commit = (next: Date | null) => { if (value === undefined) setInner(next); onChange?.(next); };
+  const commit = (next: Date | null) => { if (form.disabled) return; if (value === undefined) setInner(next); onChange?.(next); };
   const agentFormat = granularity === "year" ? "YYYY" : granularity === "quarter" ? "YYYY-Qn" : "YYYY-MM";
   useAgentControl(fieldRef, {
     kind: "date",
@@ -87,7 +91,7 @@ export function PeriodPicker({ granularity, value, defaultValue = null, onChange
     value: formatAgentDate(current, agentFormat),
     min: formatAgentDate(minDate, agentFormat) ?? undefined,
     max: formatAgentDate(maxDate, agentFormat) ?? undefined,
-    disabled,
+    disabled: form.disabled,
     clearable,
     set: (next) => {
       if (next === "" && clearable) return commit(null);
@@ -101,24 +105,25 @@ export function PeriodPicker({ granularity, value, defaultValue = null, onChange
 
   return (
     <FieldFrame label={label} errorMessage={errorMessage} showError={state === "error"} errorId={errorId} inputId={triggerId} className={cn("max-w-full", className)}>
-      <PopoverPrimitive.Root open={open} onOpenChange={next => { if (next) setPage((current ?? new Date()).getFullYear()); setOpen(next); }} modal={false}>
+      <PopoverPrimitive.Root open={open} onOpenChange={next => { if (next) setPage((current ?? new Date()).getFullYear()); setOpen(next); if (!next) form.onLeave(); }} modal={false}>
         <div ref={fieldRef} className={cn(floatingFieldClass({ state, shape, color }), "h-12 pr-2")} style={{ width: width ?? "100%", maxWidth: "100%" }}>
           <span aria-hidden className="flex text-fg-grey-700"><CalendarLinear size={20} /></span>
           <PopoverPrimitive.Trigger
             id={triggerId}
-            disabled={disabled}
+            disabled={form.disabled}
             aria-invalid={state === "error" || undefined}
-            aria-describedby={state === "error" ? errorId : undefined}
+            aria-labelledby={!label && form.labelledBy ? `${form.labelledBy} ${triggerId}` : undefined}
+            aria-describedby={[state === "error" && errorMessage ? errorId : undefined, form.describedBy].filter(Boolean).join(" ") || undefined}
             className="flex h-full min-w-0 flex-1 cursor-pointer items-center text-left outline-none disabled:cursor-not-allowed"
           >
             <span className={cn("truncate text-sm leading-5 tracking-fg", current ? (state === "error" ? "text-fg-red" : "text-fg-black") : "text-fg-grey-700")}>
               {current ? formatPeriod(current, granularity, locale) : placeholder ?? (locale === "en" ? "Select" : granularity === "year" ? "选择年份" : granularity === "quarter" ? "选择季度" : "选择月份")}
             </span>
           </PopoverPrimitive.Trigger>
-          {clearable && current && !disabled && (
+          {clearable && current && !form.disabled && (
             <button type="button" aria-label={locale === "en" ? "Clear" : "清除"} className={floatingIconButtonClass} onClick={() => commit(null)}><CloseCircleLinear size={18} /></button>
           )}
-          {name && <input type="hidden" name={name} value={current ? periodKey(current, granularity) : ""} />}
+          {form.inputs}
         </div>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Positioner anchor={fieldRef} side="bottom" align="start" sideOffset={6} collisionPadding={8} className="z-50">

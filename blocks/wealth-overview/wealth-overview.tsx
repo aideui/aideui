@@ -57,7 +57,7 @@ export function WealthOverview({ metrics = defaultWealthMetrics, cards = default
     <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
       <Panel variant="template" title="企业卡" subtitle={`${cards.length} 张卡片`}>
         <div className="flex flex-col gap-3">{cards.map(({ id, ...card }) => <CreditCard key={id} {...card} width="full" />)}</div>
-        <Button variant="tertiary" className="w-full" iconLeft={<PlusIcon size={16} />} onClick={onAddCard}>申请新卡</Button>
+        <Button variant="tertiary" className="w-full" iconLeft={<PlusIcon size={16} />} disabled={!onAddCard} onClick={onAddCard}>申请新卡</Button>
       </Panel>
       <Panel variant="template" title="资金目标" subtitle="按完成度排序">
         <ul className="flex flex-col divide-y divide-fg-grey-200">{[...goals].sort((left, right) => right.saved / right.target - left.saved / left.target).map(goal => {

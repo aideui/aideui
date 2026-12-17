@@ -30,7 +30,7 @@ const projects = [
 function SamplePage() {
   return <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
     {projects.map(project => <SurfaceCard key={project.name} padding="md" contentClassName="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-2"><h3 className="truncate text-base font-semibold text-fg-black">{project.name}</h3><StatusBadge label={project.status} color={project.status === "进行中" ? "blue" : "grey"} /></div>
+      <div className="flex items-center justify-between gap-2"><h3 className="min-w-0 wrap-anywhere text-base font-semibold text-fg-black">{project.name}</h3><StatusBadge label={project.status} color={project.status === "进行中" ? "blue" : "grey"} /></div>
       <ProgressBar value={project.done / project.total * 100} color="blue" size="sm" />
       <div className="flex justify-between text-xs text-fg-grey-600"><span>负责：{project.owner}</span><span>{project.done}/{project.total} 任务</span></div>
     </SurfaceCard>)}

@@ -4,12 +4,16 @@ import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
 import { Form as FormPrimitive } from "@base-ui/react/form";
 import type { ReactNode } from "react";
+import { DisabledScope, FieldBridgeProvider, FormBridgeProvider, useFieldBridge, useFormBridge } from "../../../internal/form-bridge";
 import { cn } from "../../../lib/utils";
+import { FIELD_ERROR_TEXT } from "./field-utils";
 
 // Form validation built on native constraint validation (required, pattern, min…)
 // plus optional custom/async rules. Field-aware controls: TextField, TextArea,
 // SelectOption, Combobox, NumberField, Slider, Toggle, CheckboxControl,
-// CheckboxWithLabel, RadioGroup, CheckboxGroup.
+// CheckboxWithLabel, RadioGroup, CheckboxGroup, and the pickers DateTimePicker,
+// TimePicker, PeriodPicker, Cascader and TreeSelect (submitted as their native
+// form strings; TreeSelect multiple as a string array, single as string | null).
 
 export type FormValues = Record<string, unknown>;
 export type FormValidationMode = "onSubmit" | "onBlur" | "onChange";
@@ -26,14 +30,16 @@ export interface FormProps {
 }
 
 export function Form({ children, onSubmit, errors, validationMode = "onSubmit", className }: FormProps) {
+  const bridge = useFormBridge(validationMode);
   return (
     <FormPrimitive
       errors={errors}
       validationMode={validationMode}
-      onFormSubmit={(values) => onSubmit?.(values)}
+      onSubmitCapture={bridge.beginSubmit}
+      onFormSubmit={(values) => bridge.submit(values, onSubmit)}
       className={cn("flex flex-col gap-5", className)}
     >
-      {children}
+      <FormBridgeProvider bridge={bridge}>{children}</FormBridgeProvider>
     </FormPrimitive>
   );
 }
@@ -58,21 +64,25 @@ export interface FormFieldProps {
 /** Label, description and validation message around one control. */
 export function FormField({ name, children, label, description, validate, messages, disabled, className }: FormFieldProps) {
   const custom = Object.keys(messages ?? {}).map(key => [key as ValidityKey] as const);
+  const bridge = useFieldBridge(name, validate);
   return (
-    <FieldPrimitive.Root name={name} validate={validate} disabled={disabled} className={cn("group/field flex flex-col gap-1.5", className)}>
-      {label && <FieldPrimitive.Label className="text-sm font-medium leading-5 tracking-fg text-fg-grey-700">{label}</FieldPrimitive.Label>}
-      {children}
-      {description && <FieldPrimitive.Description className="text-xs leading-4 tracking-fg text-fg-grey-700">{description}</FieldPrimitive.Description>}
-      <FieldPrimitive.Validity>
-        {(validity) => {
-          const key = custom.find(([match]) => validity.validity[match])?.[0];
-          return (
-            <FieldPrimitive.Error match={validity.validity.valid === false} className="text-xs leading-4 tracking-fg text-fg-red">
-              {key ? messages?.[key] : validity.error}
-            </FieldPrimitive.Error>
-          );
-        }}
-      </FieldPrimitive.Validity>
+    <FieldPrimitive.Root name={name} validate={bridge.validate} disabled={disabled} actionsRef={bridge.actionsRef} className={cn("group/field flex flex-col gap-1.5", className)}>
+      <FieldBridgeProvider field={bridge.field}>
+        <DisabledScope disabled={disabled}>
+          {label && <FieldPrimitive.Label className="text-sm font-medium leading-5 tracking-fg text-fg-black group-data-[disabled]/field:text-fg-grey-700">{label}</FieldPrimitive.Label>}
+          {children}
+          {description && <FieldPrimitive.Description className="text-xs leading-4 tracking-fg text-fg-grey-700">{description}</FieldPrimitive.Description>}
+          <FieldPrimitive.Validity>
+            {(validity) => {
+              const key = custom.find(([match]) => validity.validity[match])?.[0];
+              // Without children Base UI picks the message itself: `Form` errors first, then validation.
+              return key
+                ? <FieldPrimitive.Error className={FIELD_ERROR_TEXT}>{messages?.[key]}</FieldPrimitive.Error>
+                : <FieldPrimitive.Error className={FIELD_ERROR_TEXT} />;
+            }}
+          </FieldPrimitive.Validity>
+        </DisabledScope>
+      </FieldBridgeProvider>
     </FieldPrimitive.Root>
   );
 }
@@ -89,7 +99,7 @@ export function Fieldset({ legend, children, disabled, className }: FieldsetProp
   return (
     <FieldsetPrimitive.Root disabled={disabled} className={cn("flex flex-col gap-4 border-0 p-0", className)}>
       <FieldsetPrimitive.Legend className="mb-1 text-base font-semibold leading-6 tracking-fg text-fg-black">{legend}</FieldsetPrimitive.Legend>
-      {children}
+      <DisabledScope disabled={disabled}>{children}</DisabledScope>
     </FieldsetPrimitive.Root>
   );
 }

@@ -149,13 +149,13 @@ export type OrderRow = {
   date?: string;
   total: string;
   payment?: string;
-  status: "Processing" | "Canceled" | "Shiped" | "Success" | "Delivered";
+  status: "Processing" | "Canceled" | "Shipped" | "Success" | "Delivered";
 };
 
 export const orders: OrderRow[] = [
   { id: "1", invoice: "#302012", product: "Handmade Pouch", productImg: productImage("Pouch", "fef3c7"), productSubtitle: "+3 other products", customer: "John Bushmill", customerEmail: "Johnb@mail.com", date: "1 min ago", total: "$121.00", payment: "Mastercar...", status: "Processing" },
   { id: "2", invoice: "#302011", product: "Smartwatch E2", productImg: productImage("S2", "1f2937"), productSubtitle: "+1 other products", customer: "Ilham Budi A", customerEmail: "ilahmbudi@mail.com", date: "1 min ago", total: "$590.00", payment: "Visa", status: "Processing" },
-  { id: "3", invoice: "#302002", product: "Smartwatch E1", productImg: productImage("S1", "374151"), customer: "Mohammad Kar...", customerEmail: "m_karim@mail.com", date: "5 hour ago", total: "$125.00", payment: "Transfer", status: "Shiped" },
+  { id: "3", invoice: "#302002", product: "Smartwatch E1", productImg: productImage("S1", "374151"), customer: "Mohammad Kar...", customerEmail: "m_karim@mail.com", date: "5 hour ago", total: "$125.00", payment: "Transfer", status: "Shipped" },
   { id: "4", invoice: "#301901", product: "Headphone G1 Pro", productImg: productImage("H1", "0f172a"), productSubtitle: "+1 other products", customer: "Linda Blair", customerEmail: "lindablair@mail.com", date: "1 day ago", total: "$348.00", payment: "Paypall", status: "Canceled" },
   { id: "5", invoice: "#301900", product: "Iphone X", productImg: productImage("iX", "f3f4f6"), customer: "Josh Adam", customerEmail: "josh_adam@mail.c...", date: "2 day ago", total: "$607.00", payment: "Visa", status: "Delivered" },
 ];

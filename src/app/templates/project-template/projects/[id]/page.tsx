@@ -2,7 +2,7 @@
 
 import { ProjectSection } from "@/app/templates/_shared/project-section";
 import { Panel as CorePanel } from "@aideui/core";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   AddCircleLinear,
@@ -21,14 +21,14 @@ import {
   FileTypeIcon,
   ProgressBar,
   StatusBadge,
+  StyledLink,
   TabBar,
   TextField,
-  ToolbarFilterButton,
-  ToolbarShowSelect,
 } from "@aideui/core";
 import type { StatusBadgeColor } from "@aideui/core";
 import { PageTop, ProjectTemplateShell } from "../../_chrome";
-import { activityItems, fileItems, members, projects, tasks, type ProjectStatus, type Task } from "../../_data";
+import { activityItems, fileItems, members, type Priority, type Project, type ProjectStatus, type Task } from "../../_data";
+import { addTask, editProject, useProjectRecords } from "../../_records";
 import { projectPageStackClass, projectPanelClass } from "../../_density";
 import { TemplateDeleteDialog, TemplateFormModal } from "../../_modals";
 import { ProjectLogo } from "../../_logos";
@@ -41,6 +41,9 @@ const statusColors: Record<ProjectStatus, StatusBadgeColor> = {
   Completed: "green",
 };
 
+const projectStatuses: ProjectStatus[] = ["In Progress", "Draft", "Blocked", "Completed"];
+const taskPriorities: Priority[] = ["Low", "Medium", "High"];
+
 const detailTabs = [
   { label: "Overview", value: "overview" },
   { label: "Task", value: "task" },
@@ -50,10 +53,49 @@ const detailTabs = [
 
 export default function ProjectDetailPage() {
   const params = useParams<{ id: string }>();
+  const { projects, tasks } = useProjectRecords();
+  const project = projects.find((item) => item.id === params.id);
+  if (!project) return <ProjectNotFound />;
+  return <ProjectDetail key={project.id} project={project} tasks={tasks} />;
+}
+
+function ProjectNotFound() {
+  return (
+    <ProjectTemplateShell>
+      <div className={projectPageStackClass}>
+        <PageTop title="Project Not Found" parent="Overview / Project" current="Not Found" />
+        <CorePanel variant="custom" as="section" className={projectPanelClass}>
+          <h2 className="text-xl font-semibold text-fg-black">This project does not exist</h2>
+          <p className="mt-2 text-fg-grey-500">The project you are looking for was not found or may have been removed.</p>
+          <div className="mt-4"><StyledLink color="blue" href="/templates/project-template/projects">Back to Projects</StyledLink></div>
+        </CorePanel>
+      </div>
+    </ProjectTemplateShell>
+  );
+}
+
+function ProjectDetail({ project, tasks }: { project: Project; tasks: Task[] }) {
   const router = useRouter();
-  const project = useMemo(() => projects.find((item) => item.id === params.id) ?? projects[0], [params.id]);
   const [tab, setTab] = useState("overview");
+  const [taskQuery, setTaskQuery] = useState("");
+  const [attachmentQuery, setAttachmentQuery] = useState("");
+  const projectTasks = tasks.filter((task) => task.projectId === project.id);
+  const visibleTasks = filterByText(projectTasks, taskQuery, (task) => task.name);
+  const visibleAttachments = filterByText(attachmentRows, attachmentQuery, (file) => file.name);
+  const [newTaskStatus, setNewTaskStatus] = useState<Task["status"]>("Not Started");
   const [modal, setModal] = useState<"edit" | "task" | "member" | "attachment" | "date" | "delete" | null>(null);
+  const [commentDraft, setCommentDraft] = useState("");
+  const [postedComments, setPostedComments] = useState<{ id: number; text: string; postedAt: string }[]>([]);
+  const postComment = () => {
+    const text = commentDraft.trim();
+    if (!text) return;
+    setPostedComments((current) => [...current, { id: current.length + 1, text, postedAt: new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) }]);
+    setCommentDraft("");
+  };
+  const openAddTask = (status: Task["status"] = "Not Started") => {
+    setNewTaskStatus(status);
+    setModal("task");
+  };
 
   return (
     <ProjectTemplateShell>
@@ -71,12 +113,12 @@ export default function ProjectDetailPage() {
         />
 
         <section className="rounded-[24px] bg-fg-grey-50 p-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <ProjectLogo name={project.logo} size="lg" />
               <div>
                 <h2 className="text-3xl font-semibold text-fg-black">{project.name.replace("...", "orm")}</h2>
-                <div className="mt-3 flex items-center gap-3">
+                <div className="mt-3 flex flex-wrap items-center gap-3">
                   <StatusBadge label={project.status} color={statusColors[project.status]} />
                   <AvatarGroup overflowCount={project.memberOverflow}>
                     {project.members.map((src, index) => <Avatar key={index} src={src} size="sm" />)}
@@ -92,6 +134,7 @@ export default function ProjectDetailPage() {
         <TabBar
           color="blue"
           surface="page"
+          className="overflow-x-auto"
           tabs={detailTabs.map((item) => ({ label: item.label, active: tab === item.value }))}
           onChange={(index) => setTab(detailTabs[index]?.value ?? "overview")}
         />
@@ -105,7 +148,7 @@ export default function ProjectDetailPage() {
                 <Info label="Budget" value={project.budget} />
                 <Info label="Due Date" value={project.dueDate} />
               </ProjectSection>
-              <ProjectSection className={projectPanelClass} title="Teams" action={<Button variant="tertiary" onClick={() => setModal("member")}><AddCircleLinear size={18} /></Button>}>
+              <ProjectSection className={projectPanelClass} title="Teams" action={<Button variant="tertiary" aria-label="Add member" onClick={() => setModal("member")}><AddCircleLinear size={18} /></Button>}>
                 {members.slice(0, 4).map((member) => (
                   <Button variant="unstyled" key={member.id} type="button" onClick={() => router.push(`/templates/project-template/members/${member.id}`)} className="flex items-center gap-3 py-2 text-left">
                     <Avatar src={member.avatar} size="sm" />
@@ -116,7 +159,7 @@ export default function ProjectDetailPage() {
                   </Button>
                 ))}
               </ProjectSection>
-              <ProjectSection className={projectPanelClass} title="Attachment" action={<Button variant="tertiary" onClick={() => setModal("attachment")}><AddCircleLinear size={18} /></Button>}>
+              <ProjectSection className={projectPanelClass} title="Attachment" action={<Button variant="tertiary" aria-label="Add attachment" onClick={() => setModal("attachment")}><AddCircleLinear size={18} /></Button>}>
                 {fileItems.map((file, index) => <FileCard key={index} file={{ id: file.name, name: file.name, size: file.size, state: "uploaded" }} />)}
               </ProjectSection>
             </aside>
@@ -140,7 +183,17 @@ export default function ProjectDetailPage() {
                     </div>
                   </div>
                 ))}
-                <Button className="self-end">Post Comment</Button>
+                {postedComments.map((comment) => (
+                  <div key={comment.id} className="rounded-xl border border-fg-grey-200 p-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold text-fg-black">You</h4>
+                      <span className="text-sm text-fg-grey-500">{comment.postedAt}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-fg-grey-700">{comment.text}</p>
+                  </div>
+                ))}
+                <TextField placeholder="Write a comment..." value={commentDraft} onChange={setCommentDraft} />
+                <Button className="self-end" disabled={!commentDraft.trim()} onClick={postComment}>Post Comment</Button>
               </ProjectSection>
             </main>
           </div>
@@ -150,52 +203,80 @@ export default function ProjectDetailPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div className="max-w-[360px]">
-                <TextField placeholder="Search..." iconLeft={<MagnifierBoldIcon size={18} color={"var(--fg-grey-800)"} />} />
+                <TextField placeholder="Search tasks..." value={taskQuery} onChange={setTaskQuery} iconLeft={<MagnifierBoldIcon size={18} color={"var(--fg-grey-800)"} />} />
               </div>
               <div className="flex items-center gap-4">
-                <Button variant="tertiary" onClick={() => setModal("task")}><AddCircleLinear size={18} /></Button>
+                <Button variant="tertiary" aria-label="Add task" onClick={() => openAddTask()}><AddCircleLinear size={18} /></Button>
                 <Button iconLeft={<Pen2Linear size={18} />} onClick={() => setModal("edit")}>Edit</Button>
               </div>
             </div>
-            <KanbanBoard onOpenTask={(task) => router.push(`/templates/project-template/tasks/${task.id}`)} onAddTask={() => setModal("task")} />
+            <KanbanBoard tasks={visibleTasks} emptyLabel={taskQuery.trim() ? "No tasks match your search." : "No tasks in this project yet."} onOpenTask={(task) => router.push(`/templates/project-template/tasks/${task.id}`)} onAddTask={openAddTask} />
           </div>
         )}
 
         {tab === "attachment" && (
           <div className="flex flex-col gap-5">
             <div className="flex items-center justify-between">
-              <div className="max-w-[360px]"><TextField placeholder="Search..." iconLeft={<MagnifierBoldIcon size={18} color={"var(--fg-grey-800)"} />} /></div>
+              <div className="max-w-[360px]"><TextField placeholder="Search attachments..." value={attachmentQuery} onChange={setAttachmentQuery} iconLeft={<MagnifierBoldIcon size={18} color={"var(--fg-grey-800)"} />} /></div>
               <div className="flex items-center gap-4">
-                <ToolbarFilterButton label="Filters" />
-                <ToolbarShowSelect value="12" />
+                <CellMuted>{visibleAttachments.length} {visibleAttachments.length === 1 ? "file" : "files"}</CellMuted>
                 <Button iconLeft={<AddCircleLinear size={18} />} onClick={() => setModal("attachment")}>Upload</Button>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-4">
-              {attachmentRows.map((file) => <AttachmentTile key={file.name} file={file} onDelete={() => setModal("delete")} />)}
-            </div>
+            {visibleAttachments.length === 0 ? (
+              <p className="py-10 text-center text-fg-grey-500">No attachments match your search.</p>
+            ) : (
+              <div className="grid grid-cols-3 gap-4">
+                {visibleAttachments.map((file) => <AttachmentTile key={file.name} file={file} onDelete={() => setModal("delete")} />)}
+              </div>
+            )}
           </div>
         )}
 
         {tab === "teams" && (
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-            <KanbanBoard onOpenTask={(task) => router.push(`/templates/project-template/tasks/${task.id}`)} onAddTask={() => setModal("task")} compact />
+            <KanbanBoard tasks={projectTasks} emptyLabel="No tasks in this project yet." onOpenTask={(task) => router.push(`/templates/project-template/tasks/${task.id}`)} onAddTask={openAddTask} compact />
             <TeamDrawer onAddMember={() => setModal("member")} />
           </div>
         )}
       </div>
 
       <TemplateFormModal
-        title={modal === "edit" ? "Edit Project" : modal === "task" ? "Add Task" : modal === "member" ? "Add Member" : modal === "attachment" ? "Add Attachment" : "Edit Date"}
-        open={modal === "edit" || modal === "task" || modal === "member" || modal === "attachment" || modal === "date"}
+        title="Edit Project"
+        open={modal === "edit"}
         fields={[
-          { label: "Name", placeholder: "Name", value: modal === "edit" ? project.name : undefined },
-          { label: "Status", placeholder: "Selected", value: modal === "edit" ? project.status : undefined },
-          { label: "Date", placeholder: "24 Feb 2024", value: modal === "date" || modal === "edit" ? project.dueDate : undefined },
-          { label: "Budget", placeholder: "$40,000.00", value: modal === "edit" ? project.budget : undefined },
+          { label: "Name", placeholder: "Name", value: project.name },
+          { label: "Status", placeholder: "Selected", value: project.status, options: projectStatuses },
+          { label: "Date", placeholder: "24 Feb 2024", value: project.dueDate },
+          { label: "Budget", placeholder: "$40,000.00", value: project.budget },
         ]}
+        onSubmit={(values) => editProject(project.id, { name: values.Name, status: values.Status as ProjectStatus, dueDate: values.Date, budget: values.Budget })}
         onClose={() => setModal(null)}
       />
+      <TemplateFormModal
+        title="Edit Date"
+        open={modal === "date"}
+        fields={[{ label: "Date", placeholder: "24 Feb 2024", value: project.dueDate }]}
+        onSubmit={(values) => editProject(project.id, { dueDate: values.Date })}
+        onClose={() => setModal(null)}
+      />
+      <TemplateFormModal
+        title="Add Task"
+        open={modal === "task"}
+        fields={[
+          { label: "Task Name", placeholder: "Task Name" },
+          { label: "Priority", placeholder: "Selected", options: taskPriorities },
+          { label: "Due Date", placeholder: "21 Oct 2022" },
+        ]}
+        onSubmit={(values) => {
+          const error = addTask(project.id, { name: values["Task Name"], priority: values.Priority as Priority, dueDate: values["Due Date"], status: newTaskStatus });
+          if (!error) setTaskQuery("");
+          return error;
+        }}
+        onClose={() => setModal(null)}
+      />
+      <TemplateFormModal title="Add Member" open={modal === "member"} fields={[{ label: "Member", placeholder: "Select member" }]} onClose={() => setModal(null)} />
+      <TemplateFormModal title="Add Attachment" open={modal === "attachment"} fields={[{ label: "File Name", placeholder: "File name" }]} onClose={() => setModal(null)} />
       <TemplateDeleteDialog open={modal === "delete"} title="Delete Attachment?" description="Are you sure you want to delete this attachment?" onClose={() => setModal(null)} />
     </ProjectTemplateShell>
   );
@@ -216,35 +297,45 @@ function ActivityList() {
 }
 
 const boardGroups = [
-  { title: "To Do", tone: "grey", tasks: tasks.filter((_, index) => index % 4 === 0 || index === 2) },
-  { title: "In Progress", tone: "yellow", tasks: tasks.filter((_, index) => index % 4 === 1 || index === 0) },
-  { title: "Done", tone: "green", tasks: tasks.filter((task) => task.progress === 100) },
-  { title: "Blocked", tone: "red", tasks: tasks.filter((task) => task.priority === "High") },
+  { title: "To Do", status: "Not Started", tone: "grey" },
+  { title: "In Progress", status: "In Progress", tone: "yellow" },
+  { title: "Done", status: "Finished", tone: "green" },
 ] as const;
 
-function KanbanBoard({ onOpenTask, onAddTask, compact = false }: { onOpenTask: (task: Task) => void; onAddTask: () => void; compact?: boolean }) {
+function filterByText<T>(items: T[], query: string, getText: (item: T) => string) {
+  const needle = query.trim().toLowerCase();
+  return needle ? items.filter((item) => getText(item).toLowerCase().includes(needle)) : items;
+}
+
+function KanbanBoard({ tasks: boardTasks, emptyLabel, onOpenTask, onAddTask, compact = false }: { tasks: Task[]; emptyLabel: string; onOpenTask: (task: Task) => void; onAddTask: (status: Task["status"]) => void; compact?: boolean }) {
   return (
-    <div className={`grid gap-4 ${compact ? "grid-cols-2" : "grid-cols-4"}`}>
-      {boardGroups.map((group) => (
-        <section key={group.title} className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-fg-black">{group.title} ({group.tasks.length})</h3>
-            <Button variant="tertiary" onClick={onAddTask}><AddCircleLinear size={18} /></Button>
-          </div>
-          {group.tasks.map((task) => <TaskBoardCard key={`${group.title}-${task.id}`} task={task} tone={group.tone} onOpen={() => onOpenTask(task)} />)}
-        </section>
-      ))}
+    <div className="flex flex-col gap-4">
+      {boardTasks.length === 0 && <p className="py-6 text-center text-fg-grey-500">{emptyLabel}</p>}
+      <div className={`grid grid-cols-1 gap-4 ${compact ? "sm:grid-cols-2 2xl:grid-cols-3" : "sm:grid-cols-3"}`}>
+        {boardGroups.map((group) => {
+          const groupTasks = boardTasks.filter((task) => task.status === group.status);
+          return (
+            <section key={group.title} className="flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <h3 className="font-semibold text-fg-black">{group.title} ({groupTasks.length})</h3>
+                <Button variant="tertiary" aria-label={`Add task to ${group.title}`} onClick={() => onAddTask(group.status)}><AddCircleLinear size={18} /></Button>
+              </div>
+              {groupTasks.map((task) => <TaskBoardCard key={task.id} task={task} tone={group.tone} onOpen={() => onOpenTask(task)} />)}
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
-function TaskBoardCard({ task, tone, onOpen }: { task: Task; tone: "grey" | "yellow" | "green" | "red"; onOpen: () => void }) {
+function TaskBoardCard({ task, tone, onOpen }: { task: Task; tone: "grey" | "yellow" | "green"; onOpen: () => void }) {
   const progressColor = task.progress === 100 ? "green" : task.priority === "High" ? "red" : "yellow";
   return (
     <CorePanel variant="custom" as="article" className="rounded-[20px] border border-fg-grey-200 bg-background p-4">
       <div className="flex items-start justify-between">
         <StatusBadge label={task.priority} color={task.priority === "High" ? "red" : task.priority === "Medium" ? "yellow" : "green"} />
-        <CellActions actions={["pen"]} />
+        <CellActions showKebab={false} actions={["pen"]} onAction={onOpen} />
       </div>
       <Button variant="unstyled" type="button" className="mt-3 text-left" onClick={onOpen}>
         <h4 className="text-lg font-semibold text-fg-black">{task.name.replace("...", "")}</h4>
@@ -253,9 +344,9 @@ function TaskBoardCard({ task, tone, onOpen }: { task: Task; tone: "grey" | "yel
       <div className="mt-3">
         <div className="mb-2 flex items-center justify-between text-sm">
           <span className="text-fg-grey-500">Progress</span>
-          <span className={`font-semibold ${tone === "red" ? "text-fg-red" : tone === "green" ? "text-fg-green-500" : "text-fg-yellow"}`}>{task.progress === 45 ? "Blocked" : `${task.progress}%`}</span>
+          <span className={`font-semibold ${tone === "green" ? "text-fg-green-500" : tone === "grey" ? "text-fg-grey-500" : "text-fg-yellow"}`}>{task.progress}%</span>
         </div>
-        <ProgressBar value={task.progress || 8} color={progressColor} />
+        <ProgressBar value={task.progress} color={progressColor} />
       </div>
       <div className="mt-3 flex items-center justify-between">
         <AvatarGroup overflowCount={task.memberOverflow}>{task.members.slice(0, 3).map((src, index) => <Avatar key={index} src={src} size="sm" />)}</AvatarGroup>
@@ -287,7 +378,7 @@ function AttachmentTile({ file, onDelete }: { file: { name: string; size: string
           <div className="text-sm text-fg-grey-500">{file.size}</div>
         </div>
       </div>
-      <CellActions actions={["trash"]} onAction={onDelete} />
+      <CellActions showKebab={false} actions={["trash"]} onAction={onDelete} />
     </CorePanel>
   );
 }
@@ -297,7 +388,7 @@ function TeamDrawer({ onAddMember }: { onAddMember: () => void }) {
     <CorePanel variant="custom" as="aside" className={projectPanelClass}>
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-lg font-semibold text-fg-black">Members</h3>
-        <Button variant="tertiary" onClick={onAddMember}><AddCircleLinear size={18} /></Button>
+        <Button variant="tertiary" aria-label="Add member" onClick={onAddMember}><AddCircleLinear size={18} /></Button>
       </div>
       <div className="flex flex-col gap-4">
         {members.map((member) => (
@@ -309,7 +400,6 @@ function TeamDrawer({ onAddMember }: { onAddMember: () => void }) {
                 <div className="text-sm text-fg-grey-500">{member.role}</div>
               </div>
             </div>
-            <CellActions actions={["chat", "mail"]} />
           </div>
         ))}
       </div>

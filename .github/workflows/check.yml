@@ -25,4 +25,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm core:build
+      - run: pnpm core:check
+      - run: pnpm core:check-package
+      - run: pnpm core:check-consumer
+      - run: pnpm --filter @aideui/agent test
       - run: pnpm check

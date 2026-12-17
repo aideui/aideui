@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsNotifications } from "@/components/blocks/settings-notifications";
 
 export default function Example() {

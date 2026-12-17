@@ -9,12 +9,79 @@
 (props: PageTitleToolbarProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="overview"`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `variant` | 否 | `"overview" \| "collection" \| "detail" \| "action" \| undefined` |  |
-| `subtitle` | 否 | `string \| undefined` |  |
-| `askAi` | 否 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
-| `title` | 是 | `string` |  |
+| `variant` | 必填 | `"overview"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `secondaryAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="collection"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"collection"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="detail"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"detail"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 选填 | `PageTitleToolbarMenuAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="action"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"action"` |  |
+| `subtitle` | 不传 | `never` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `secondaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `primaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `省略 variant`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `variant` | 不传 | `never` |  |
+| `title` | 必填 | `string` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `breadcrumbs` | 选填 | `ReactNode` |  |
+| `actions` | 选填 | `ReactNode` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## PageTitleToolbarAction (type)
 
@@ -60,11 +127,147 @@ export type PageTitleToolbarPresetProps =
   | PageTitleToolbarActionProps;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="overview"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"overview"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `secondaryAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="collection"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"collection"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="detail"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"detail"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 选填 | `PageTitleToolbarMenuAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="action"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"action"` |  |
+| `subtitle` | 不传 | `never` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `secondaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `primaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
 ## PageTitleToolbarProps (type)
 
 ```ts
 export type PageTitleToolbarProps = PageTitleToolbarPresetProps | PageTitleToolbarLegacyProps;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="overview"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"overview"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `secondaryAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="collection"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"collection"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="detail"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"detail"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 选填 | `PageTitleToolbarMenuAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="action"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"action"` |  |
+| `subtitle` | 不传 | `never` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `secondaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `primaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `省略 variant`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `variant` | 不传 | `never` |  |
+| `title` | 必填 | `string` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `breadcrumbs` | 选填 | `ReactNode` |  |
+| `actions` | 选填 | `ReactNode` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## PageTitleToolbarVariant (type)
 
@@ -210,7 +413,7 @@ export type ToolbarProps = {
 ## ToolbarSelectDropdown (value)
 
 ```ts
-({ placeholder, value, fixedWidth, onClick, options, onChange, className, motion, }: { placeholder?: string; value?: string; fixedWidth?: boolean; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; motion?: MotionPreference; }) => JSX.Element
+({ placeholder, value, fixedWidth, onClick, options, onChange, ariaLabel, className, motion, }: { placeholder?: string; value?: string; fixedWidth?: boolean; ariaLabel?: string; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -218,6 +421,7 @@ export type ToolbarProps = {
 | `placeholder` | 否 | `string \| undefined` |  |
 | `value` | 否 | `string \| undefined` |  |
 | `fixedWidth` | 否 | `boolean \| undefined` |  |
+| `ariaLabel` | 否 | `string \| undefined` | Accessible name for the trigger when the visible text alone does not describe it. |
 | `onClick` | 否 | `(() => void) \| undefined` | External click handler. If set, takes over (no built-in dropdown). |
 | `options` | 否 | `ToolbarSelectOption[] \| undefined` | Data-driven options. When set (and `onClick` not set), clicking pops the list. |
 | `onChange` | 否 | `((value: string) => void) \| undefined` |  |
@@ -240,7 +444,7 @@ export type ToolbarSelectionOptions = {
 ## ToolbarShowSelect (value)
 
 ```ts
-({ value, onClick, options, onChange, className, }: { value?: string; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; }) => JSX.Element
+({ value, onClick, options, onChange, className, locale, }: { value?: string; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; locale?: PagingLocale; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -250,6 +454,7 @@ export type ToolbarSelectionOptions = {
 | `options` | 否 | `ToolbarSelectOption[] \| undefined` |  |
 | `onChange` | 否 | `((value: string) => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `PagingLocale \| undefined` | 标签语言，默认中文。 |
 
 ## 选型
 

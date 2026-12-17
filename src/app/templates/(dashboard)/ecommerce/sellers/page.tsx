@@ -4,11 +4,8 @@ import { FileInput } from "@aideui/core";
 import { useState, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
-  DataTable,
   CellImageText,
   CellText,
-  CellMuted,
-  StatusBadge,
   Button,
   IconButton,
   Breadcrumbs,
@@ -20,7 +17,6 @@ import {
 import type { ColumnDef } from "@aideui/core";
 import {
   LetterLinear,
-  ChatRoundLinear,
   EyeLinear,
   TrashBinMinimalisticLinear,
   DownloadMinimalisticLinear,
@@ -28,18 +24,11 @@ import {
 } from "@aideui/core/icons";
 import { PlusIcon } from "@aideui/core";
 import { Modal } from "@/app/templates/_shared";
+import { downloadCsv } from "@/app/templates/_shared/download-csv";
+import { ResponsiveTable } from "@/app/templates/_shared/responsive-table";
+import { useLocalList } from "@/app/templates/_shared/use-local-list";
 
-interface SellerItem {
-  id: string;
-  storeName: string;
-  ownerLabel: string;
-  avatarUrl: string;
-  rating: number;
-  productCount: number;
-  earning: string;
-  balance: string;
-  added: string;
-}
+import { createShopId, useShopRecords, type SellerItem } from "../_shop-records";
 
 interface AddSellerFormValue {
   ownerName: string;
@@ -49,124 +38,23 @@ interface AddSellerFormValue {
   address: string;
 }
 
-const initialSellerList: SellerItem[] = [
-  {
-    id: "1",
-    storeName: "John Store",
-    ownerLabel: "John Bushmill",
-    avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
-    rating: 4.8,
-    productCount: 124,
-    earning: "$1,200",
-    balance: "$1,200",
-    added: "$400",
-  },
-  {
-    id: "2",
-    storeName: "Laura Stuff",
-    ownerLabel: "Laura Prichet",
-    avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
-    rating: 5.0,
-    productCount: 145,
-    earning: "$2,100",
-    balance: "$2,100",
-    added: "$400",
-  },
-  {
-    id: "3",
-    storeName: "Susan William",
-    ownerLabel: "susanwil@mail.com",
-    avatarUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
-    rating: 3.9,
-    productCount: 766,
-    earning: "$700",
-    balance: "$700",
-    added: "$400",
-  },
-  {
-    id: "4",
-    storeName: "JB.co",
-    ownerLabel: "Josh Bill",
-    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face",
-    rating: 4.4,
-    productCount: 99,
-    earning: "$920",
-    balance: "$920",
-    added: "$400",
-  },
-  {
-    id: "5",
-    storeName: "Timeless",
-    ownerLabel: "Josh Adam",
-    avatarUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face",
-    rating: 4.6,
-    productCount: 451,
-    earning: "$1,750",
-    balance: "$1,750",
-    added: "$400",
-  },
-  {
-    id: "6",
-    storeName: "Jennifer Patricia",
-    ownerLabel: "jennpat@mail.com",
-    avatarUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face",
-    rating: 4.0,
-    productCount: 12,
-    earning: "$2,040",
-    balance: "$2,040",
-    added: "$400",
-  },
-  {
-    id: "7",
-    storeName: "Luv.co",
-    ownerLabel: "Rajesh Masvidal",
-    avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face",
-    rating: 4.1,
-    productCount: 46,
-    earning: "$1,223",
-    balance: "$1,223",
-    added: "$400",
-  },
-  {
-    id: "8",
-    storeName: "Sunrise",
-    ownerLabel: "Fajar Surya",
-    avatarUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face",
-    rating: 3.8,
-    productCount: 72,
-    earning: "$567",
-    balance: "$567",
-    added: "$400",
-  },
-  {
-    id: "9",
-    storeName: "Northtime",
-    ownerLabel: "Lisa Greg",
-    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face",
-    rating: 5.0,
-    productCount: 44,
-    earning: "$1,907",
-    balance: "$1,907",
-    added: "$400",
-  },
-  {
-    id: "10",
-    storeName: "LB Store",
-    ownerLabel: "Linda Blair",
-    avatarUrl: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=80&h=80&fit=crop&crop=face",
-    rating: 4.7,
-    productCount: 109,
-    earning: "$1,300",
-    balance: "$723.00",
-    added: "$400",
-  },
-];
+const moneyValue = (text: string) => Number(text.replace(/[^\d.-]/g, "")) || 0;
+const sellerHref = (row: SellerItem) => `/templates/ecommerce/sellers/${row.id}`;
 
 export default function SellersPage() {
   const router = useRouter();
-  const [page, setPage] = useState(1);
-  const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
-  const [sellerList, setSellerList] = useState<SellerItem[]>(initialSellerList);
+  const { sellerList, setSellerList } = useShopRecords();
+  const { table, filtered, selectedItems, size, setSize } = useLocalList(sellerList, {
+    initialSize: 5,
+    sortBy: {
+      storeName: (row) => row.storeName,
+      rating: (row) => row.rating,
+      productCount: (row) => row.productCount,
+      earning: (row) => moneyValue(row.earning),
+      balance: (row) => moneyValue(row.balance),
+      added: (row) => Date.parse(row.added) || 0,
+    },
+  });
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<SellerItem | null>(null);
@@ -200,11 +88,10 @@ export default function SellersPage() {
 
   const handleDeleteSeller = useCallback((sellerId: string) => {
     setSellerList((prev) => prev.filter((item) => item.id !== sellerId));
-  }, []);
+  }, [setSellerList]);
 
-  const handleCloseAddModal = useCallback(() => {
+  const resetAddModal = useCallback(() => {
     setIsAddModalOpen(false);
-    if (uploadedProfileImageUrl) URL.revokeObjectURL(uploadedProfileImageUrl);
     setUploadedProfileImageUrl("");
     setAddSellerFormValue({
       ownerName: "",
@@ -213,7 +100,12 @@ export default function SellersPage() {
       phone: "",
       address: "",
     });
-  }, [uploadedProfileImageUrl]);
+  }, []);
+
+  const handleCloseAddModal = useCallback(() => {
+    if (uploadedProfileImageUrl) URL.revokeObjectURL(uploadedProfileImageUrl);
+    resetAddModal();
+  }, [uploadedProfileImageUrl, resetAddModal]);
 
   const handleSubmitAddSeller = useCallback(() => {
     const ownerDisplay =
@@ -222,7 +114,7 @@ export default function SellersPage() {
       "—";
     const nextStoreName = addSellerFormValue.storeName.trim() || "New store";
     const newItem: SellerItem = {
-      id: String(Date.now()),
+      id: createShopId(),
       storeName: nextStoreName,
       ownerLabel: ownerDisplay,
       avatarUrl: uploadedProfileImageUrl || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face",
@@ -230,11 +122,15 @@ export default function SellersPage() {
       productCount: 0,
       earning: "$0",
       balance: "$0",
-      added: "$0",
+      added: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+      email: addSellerFormValue.email.trim(),
+      phone: addSellerFormValue.phone.trim(),
+      address: addSellerFormValue.address.trim(),
     };
     setSellerList((prev) => [newItem, ...prev]);
-    handleCloseAddModal();
-  }, [addSellerFormValue, uploadedProfileImageUrl, handleCloseAddModal]);
+    // The new row now displays the uploaded image, so its object URL must stay alive.
+    resetAddModal();
+  }, [addSellerFormValue, uploadedProfileImageUrl, resetAddModal, setSellerList]);
 
   const handleUploadProfileImage = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -313,17 +209,15 @@ export default function SellersPage() {
         width: "w-36",
         render: (row) => (
           <div className="flex items-center justify-end gap-2 h-10">
-            <IconButton variant="ghost" shape="square" size="sm">
+            <IconButton variant="ghost" shape="square" size="sm" disabled={!row.email} onClick={() => { if (row.email) window.location.href = `mailto:${encodeURIComponent(row.email)}`; }} aria-label={`Email ${row.storeName}`}>
               <LetterLinear size={16} />
-            </IconButton>
-            <IconButton variant="ghost" shape="square" size="sm">
-              <ChatRoundLinear size={16} />
             </IconButton>
             <IconButton
               variant="ghost"
               shape="square"
               size="sm"
-              onClick={() => router.push(`/templates/ecommerce/sellers/${row.id}`)}
+              aria-label={`View ${row.storeName}`}
+              onClick={() => router.push(sellerHref(row))}
             >
               <EyeLinear size={16} />
             </IconButton>
@@ -331,6 +225,7 @@ export default function SellersPage() {
               variant="ghost"
               shape="square"
               size="sm"
+              aria-label={`Delete ${row.storeName}`}
               onClick={() => handleOpenDeleteModal(row)}
             >
               <TrashBinMinimalisticLinear size={16} />
@@ -342,7 +237,24 @@ export default function SellersPage() {
     [handleOpenDeleteModal, router]
   );
 
-  const totalPages = Math.ceil(100 / 10);
+  const summary = useCallback(
+    (row: SellerItem) => {
+      const href = sellerHref(row);
+      return {
+        title: row.storeName,
+        subtitle: row.ownerLabel,
+        value: row.earning,
+        meta: `★ ${row.rating.toFixed(1)} · ${row.productCount.toLocaleString("en")} products · Balance ${row.balance}`,
+        href,
+        ariaLabel: `Seller ${row.storeName}, ${row.ownerLabel}`,
+        actions: [
+          { label: "View details", onSelect: () => router.push(href) },
+          { label: "Delete", danger: true, onSelect: () => handleOpenDeleteModal(row) },
+        ],
+      };
+    },
+    [handleOpenDeleteModal, router]
+  );
 
   return (
     <div className="space-y-6">
@@ -387,7 +299,6 @@ export default function SellersPage() {
                 />
                 <FileInput
                   ref={fileInputRef}
-
                   accept="image/*"
                   className="hidden"
                   onChange={handleUploadProfileImage}
@@ -443,14 +354,14 @@ export default function SellersPage() {
           <Button variant="tertiary" onClick={handleCloseAddModal}>
             Cancel
           </Button>
-          <Button onClick={handleSubmitAddSeller}>Submit</Button>
+          <Button disabled={!addSellerFormValue.storeName.trim()} onClick={handleSubmitAddSeller}>Submit</Button>
         </div>
       </Modal>
 
       {/* Header */}
       <div className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
         <div className="flex flex-col gap-1">
-          <h1 className="text-display-l font-semibold text-fg-black leading-9 tracking-fg">Seller</h1>
+          <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">Seller</h1>
           <Breadcrumbs
             items={[
               { label: "Dashboard", href: "/templates/ecommerce" },
@@ -461,9 +372,11 @@ export default function SellersPage() {
         <div className="flex items-center gap-3">
           <Button
             variant="tertiary"
+            disabled={!filtered.length}
             iconLeft={<DownloadMinimalisticLinear size={16} />}
+            onClick={() => downloadCsv("sellers.csv", filtered)}
           >
-            Export
+            Export all
           </Button>
           <Button
             iconLeft={<PlusIcon size={16} />}
@@ -475,31 +388,16 @@ export default function SellersPage() {
       </div>
 
       {/* Table */}
-      <DataTable
+      <ResponsiveTable<SellerItem>
         columns={columns}
-        rows={sellerList}
-        showCheckbox
-        selectedRows={selectedRows}
-        onSelectRow={(index, checked) => {
-          setSelectedRows((prev) => {
-            const next = new Set(prev);
-            if (checked) next.add(index);
-            else next.delete(index);
-            return next;
-          });
-        }}
-        onSelectAll={(checked) => {
-          if (checked) {
-            setSelectedRows(new Set(sellerList.map((_, i) => i)));
-          } else {
-            setSelectedRows(new Set());
-          }
-        }}
-        showPagination
-        currentPage={page}
-        totalPages={totalPages}
-        onPageChange={setPage}
-        paginationLabel="Showing 1-10 from 100"
+        {...table}
+        label="Sellers"
+        exportName="sellers"
+        selectedItems={selectedItems}
+        pageSize={size}
+        pageSizeOptions={[5, 10, 25]}
+        onPageSizeChange={setSize}
+        summary={summary}
       />
     </div>
   );

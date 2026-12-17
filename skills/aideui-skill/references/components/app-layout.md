@@ -97,6 +97,28 @@ export type AppLayoutMenuItem =
     });
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `icon` | 选填 | `ReactNode` |  |
+| `label` | 必填 | `string` |  |
+| `badge` | 选填 | `number \| undefined` |  |
+| `href` | 必填 | `string` |  |
+| `children` | 选填 | `AppLayoutMenuItem[] \| undefined` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `icon` | 选填 | `ReactNode` |  |
+| `label` | 必填 | `string` |  |
+| `badge` | 选填 | `number \| undefined` |  |
+| `href` | 选填 | `undefined` |  |
+| `children` | 必填 | `AppLayoutMenuItem[]` |  |
+
 ## AppLayoutMenuSection (type)
 
 ```ts

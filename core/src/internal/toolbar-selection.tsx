@@ -53,14 +53,14 @@ export function ToolbarSelection({ selection, locale, motion, className, left, r
   }, [active]);
 
   return <div ref={root} tabIndex={-1} data-forge-toolbar-selection data-motion={motion}
-    className={cn("relative w-full outline-none", className)}>
+    className={cn("relative outline-none", className)}>
     <div ref={normal} hidden={active} inert={active || undefined} aria-hidden={active || undefined}
       onFocusCapture={event => { normalFocus.current = event.target; }}
-      className={cn("w-full flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-start", active ? "hidden" : "flex")}>
+      className={active ? "hidden" : "contents"}>
       {left}{right}
     </div>
     <div ref={selected} inert={!active || undefined} aria-hidden={!active || undefined}
-      className={!active ? "pointer-events-none absolute inset-x-0 top-0" : undefined}
+      className={!active ? "pointer-events-none absolute inset-x-0 top-0" : "w-full min-w-0"}
       onFocusCapture={event => { selectionFocus.current = event.target; }}
       onBlurCapture={event => { if (event.relatedTarget instanceof HTMLElement && !event.currentTarget.contains(event.relatedTarget)) selectionFocus.current = null; }}
       onKeyDown={event => {

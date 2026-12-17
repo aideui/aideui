@@ -33,6 +33,8 @@ export function ActivityCard({
           <span className="text-sm leading-5 text-fg-grey-700">{datetime}</span>
           {onMenuClick && (
             <button
+              type="button"
+              aria-label="更多操作"
               onClick={onMenuClick}
               className="shrink-0 w-6 h-6 flex items-center justify-center rounded-md hover:bg-fg-grey-100 transition-colors"
             >

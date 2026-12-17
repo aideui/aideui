@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-import { Fragment, useRef, type CSSProperties, type Key, type ReactNode } from "react";
+import { Fragment, useContext, useRef, type CSSProperties, type Key, type ReactNode } from "react";
 import { cn } from "../../lib/utils";
 import {
   AltArrowLeftLinear,
@@ -19,7 +19,17 @@ import {
   TrashBinTrashLinear,
 } from "../../icons";
 import { Checkbox, type CheckboxColor } from "./checkbox";
-import { BulkActionBar, ColumnSettingsButton, PageSizeAndJumper, TableGrid, useHiddenColumns } from "../../internal/table-grid";
+import { BulkActionBar, ColumnSettingsButton, PageSizeAndJumper, TableActionLabels, TableGrid, tableLabels, useHiddenColumns } from "../../internal/table-grid";
+import {
+  getCenteredPageWindow,
+  getPagingSummary,
+  isPageSize,
+  normalizeCurrentPage,
+  normalizePageSizeOptions,
+  normalizeTotalPages,
+  pagingLabels,
+  type PagingLocale,
+} from "../../internal/table-state";
 import {
   numericCellLayout,
   useWarnWhenNumericCellMissesColumn,
@@ -107,6 +117,8 @@ export function TableCell({
           {sortable && (
             <button
               type="button"
+              aria-label={typeof children === "string" ? `排序 ${children}` : "排序"}
+              disabled={!onSort}
               onClick={onSort}
               className="w-4 h-4 flex items-center justify-center cursor-pointer text-fg-grey-500"
             >
@@ -131,18 +143,39 @@ const statusBadgeSolidColors = {
   grey: "bg-fg-grey-500",
 } as const;
 
-const statusBadgeSoftColors = {
-  purple: { bg: "bg-fg-violet-50", outline: "outline-fg-violet-200", text: "text-fg-violet" },
-  blue: { bg: "bg-fg-blue-50", outline: "outline-fg-blue-200", text: "text-fg-blue-500" },
-  yellow: { bg: "bg-fg-yellow-50", outline: "outline-fg-yellow-200", text: "text-fg-yellow-700" },
-  cyan: { bg: "bg-fg-cyan-50", outline: "outline-fg-cyan-200", text: "text-fg-cyan-500" },
-  green: { bg: "bg-fg-green-50", outline: "outline-fg-green-200", text: "text-fg-green-500" },
-  red: { bg: "bg-fg-red-50", outline: "outline-fg-red-200", text: "text-fg-red" },
-  grey: { bg: "bg-fg-grey-50", outline: "outline-fg-grey-200", text: "text-fg-grey-700" },
-} as const;
-
 export type StatusBadgeColor = keyof typeof statusBadgeSolidColors;
 export type StatusBadgeVariant = "soft" | "solid";
+
+const progressBadgeColors = {
+  green: "bg-[var(--status-green-bg)] text-[color:var(--status-green-fg)] outline-[color:var(--status-green-border)]",
+  red: "bg-[var(--status-red-bg)] text-fg-red outline-[color:var(--status-red-border)]",
+  grey: "bg-[var(--status-grey-bg)] text-[color:var(--status-grey-fg)] outline-[color:var(--status-grey-border)]",
+};
+
+const statusBadgeSoftColors = {
+  ...progressBadgeColors,
+  // Keep the higher-contrast ink on soft table statuses.
+  red: "bg-[var(--status-red-bg)] text-[color:var(--status-red-fg)] outline-[color:var(--status-red-border)]",
+  purple: "bg-[var(--status-purple-bg)] text-[color:var(--status-purple-fg)] outline-[color:var(--status-purple-border)]",
+  blue: "bg-[var(--status-blue-bg)] text-[color:var(--status-blue-fg)] outline-[color:var(--status-blue-border)]",
+  yellow: "bg-[var(--status-yellow-bg)] text-[color:var(--status-yellow-fg)] outline-[color:var(--status-yellow-border)]",
+  cyan: "bg-[var(--status-cyan-bg)] text-[color:var(--status-cyan-fg)] outline-[color:var(--status-cyan-border)]",
+} satisfies Record<StatusBadgeColor, string>;
+
+function SoftStatusPill({ label, className }: { label: string; className: string }) {
+  return (
+    <div
+      className={cn(
+        "inline-flex min-h-6 max-w-full items-center justify-center rounded-full px-2 py-0.5 outline outline-1 outline-offset-[-1px]",
+        className,
+      )}
+    >
+      <span className="text-center text-xs font-medium leading-4 tracking-fg [overflow-wrap:anywhere]">
+        {label}
+      </span>
+    </div>
+  );
+}
 
 export function StatusBadge({
   label,
@@ -153,47 +186,25 @@ export function StatusBadge({
   color?: StatusBadgeColor;
   variant?: StatusBadgeVariant;
 }) {
-  const soft = variant === "soft" ? statusBadgeSoftColors[color] : null;
   return (
-    <div className="h-10 flex justify-center items-center gap-2">
-      <div
-        className={cn(
-          "px-2 py-1 rounded-full inline-flex flex-col justify-center items-center gap-2",
-          soft
-            ? cn(soft.bg, "outline outline-1 outline-offset-[-1px]", soft.outline)
-            : statusBadgeSolidColors[color],
-        )}
-      >
-        <span
+    <div className="min-h-10 inline-flex max-w-full items-center align-middle">
+      {variant === "soft" ? (
+        <SoftStatusPill label={label} className={statusBadgeSoftColors[color]} />
+      ) : (
+        <div
           className={cn(
-            "text-center justify-center text-xs font-medium leading-4.5 tracking-fg",
-            soft ? soft.text : "text-white",
+            "px-2 py-1 rounded-full inline-flex flex-col justify-center items-center gap-2",
+            statusBadgeSolidColors[color],
           )}
         >
-          {label}
-        </span>
-      </div>
+          <span className="text-center justify-center text-xs font-medium leading-4.5 tracking-fg text-white">
+            {label}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
-
-const progressBadgeColors = {
-  green: {
-    bg: "bg-fg-green-50",
-    outline: "outline-fg-green-200",
-    text: "text-fg-green-500",
-  },
-  red: {
-    bg: "bg-fg-red-100",
-    outline: "outline-fg-red-200",
-    text: "text-fg-red",
-  },
-  grey: {
-    bg: "bg-fg-grey-50",
-    outline: "outline-fg-grey-200",
-    text: "text-fg-grey-700",
-  },
-} as const;
 
 export type ProgressBadgeColor = keyof typeof progressBadgeColors;
 
@@ -204,25 +215,7 @@ export function ProgressBadge({
   label: string;
   color?: ProgressBadgeColor;
 }) {
-  const c = progressBadgeColors[color];
-  return (
-    <div
-      className={cn(
-        "px-2 py-1 rounded-full outline outline-1 outline-offset-[-1px] inline-flex flex-col justify-center items-center gap-2",
-        c.bg,
-        c.outline
-      )}
-    >
-      <span
-        className={cn(
-          "text-center justify-center text-xs font-medium leading-4.5 tracking-fg",
-          c.text
-        )}
-      >
-        {label}
-      </span>
-    </div>
-  );
+  return <SoftStatusPill label={label} className={progressBadgeColors[color]} />;
 }
 
 export function CellText({ children }: { children: ReactNode }) {
@@ -329,10 +322,13 @@ export function CellKebabMenu({
 }: {
   onClick?: () => void;
 }) {
+  const labels = useContext(TableActionLabels);
   return (
     <div className="h-10 flex justify-center items-center gap-3">
       <button
         type="button"
+        aria-label={labels.more}
+        disabled={!onClick}
         onClick={onClick}
         className="w-6 h-6 p-0.5 flex justify-center items-center cursor-pointer text-fg-grey-700"
       >
@@ -539,12 +535,14 @@ export function CellActions({
   onAction?: (key: CellActionKey) => void;
   onKebab?: () => void;
 }) {
+  const labels = useContext(TableActionLabels);
   return (
     <div className="h-10 flex justify-center items-center gap-2">
       {actions.map((key) => (
         <button
           key={key}
           type="button"
+          aria-label={labels[key]}
           onClick={() => onAction?.(key)}
           className="w-6 h-6 rounded-md flex justify-center items-center cursor-pointer hover:bg-fg-grey-100"
         >
@@ -554,6 +552,7 @@ export function CellActions({
       {showKebab && (
         <button
           type="button"
+          aria-label={labels.more}
           onClick={onKebab}
           className="w-6 h-6 rounded-md flex justify-center items-center cursor-pointer hover:bg-fg-grey-100"
         >
@@ -670,66 +669,51 @@ export type DataTableProps<T> = {
   onPageSizeChange?: (size: number) => void;
   /** Adds a "go to page" field next to the pagination. */
   showQuickJumper?: boolean;
+  /** Control labels language, defaults to Chinese. Caller-provided text (headers, emptyState) is not translated. */
+  locale?: PagingLocale;
   className?: string;
 };
 
-function getPageNumbers(
-  totalPages: number,
-  currentPage: number
-): (number | "...")[] {
-  if (totalPages <= 5) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-  const pages: (number | "...")[] = [1];
-  if (currentPage > 3) pages.push("...");
-  const start = Math.max(2, currentPage - 1);
-  const end = Math.min(totalPages - 1, currentPage + 1);
-  for (let i = start; i <= end; i++) pages.push(i);
-  if (currentPage < totalPages - 2) pages.push("...");
-  pages.push(totalPages);
-  return pages;
-}
-
-export function getPaginationSummary({
-  currentPage,
-  pageSize,
-  rowCount,
-  totalRows,
-}: {
+export function getPaginationSummary(options: {
   currentPage: number;
   pageSize: number;
   rowCount: number;
   totalRows?: number;
+  locale?: PagingLocale;
 }): string {
-  if (rowCount <= 0) return totalRows === undefined ? "暂无数据" : `显示 0，共 ${totalRows} 条`;
-  const start = (Math.max(1, currentPage) - 1) * pageSize + 1;
-  const end = start + rowCount - 1;
-  return totalRows === undefined ? `显示 ${start}-${end}` : `显示 ${start}-${end}，共 ${totalRows} 条`;
+  return getPagingSummary(options);
 }
 
 function PaginationControls({
   color,
-  currentPage,
-  totalPages,
+  currentPage: rawCurrentPage,
+  totalPages: rawTotalPages,
   onPageChange,
+  locale,
 }: {
   color: DataTableColor;
   currentPage: number;
   totalPages: number;
   onPageChange?: (page: number) => void;
+  locale: PagingLocale;
 }) {
+  const text = pagingLabels(locale);
+  const totalPages = normalizeTotalPages(rawTotalPages);
+  const currentPage = normalizeCurrentPage(rawCurrentPage, totalPages);
+  const canGoPrevious = Boolean(onPageChange) && currentPage > 1;
+  const canGoNext = Boolean(onPageChange) && currentPage < totalPages;
   return (
-    <div data-agent-covered className="flex justify-start items-start gap-2">
+    <div data-agent-covered role="navigation" aria-label={text.navigation} className="flex justify-start items-start gap-2">
       <button
         type="button"
-        aria-label="上一页"
-        onClick={() => onPageChange?.(Math.max(1, currentPage - 1))}
-        disabled={currentPage <= 1}
+        aria-label={text.previousPage}
+        onClick={() => { if (canGoPrevious) onPageChange?.(currentPage - 1); }}
+        disabled={!canGoPrevious}
         className="p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
       >
         <AltArrowLeftLinear size={20} color="var(--fg-grey-500)" />
       </button>
-      {getPageNumbers(totalPages, currentPage).map((page, index) =>
+      {getCenteredPageWindow(totalPages, currentPage).map((page, index) =>
         page === "..." ? (
           <span
             key={`ellipsis-${index}`}
@@ -743,11 +727,12 @@ function PaginationControls({
           <button
             key={page}
             type="button"
-            aria-label={`第 ${page} 页`}
+            aria-label={text.page(page)}
             aria-current={page === currentPage ? "page" : undefined}
             onClick={() => onPageChange?.(page)}
+            disabled={!onPageChange}
             className={cn(
-              "w-10 h-10 p-2 rounded-full flex justify-center items-center gap-1 overflow-hidden cursor-pointer",
+              "w-10 h-10 p-2 rounded-full flex justify-center items-center gap-1 overflow-hidden cursor-pointer disabled:cursor-default",
               page === currentPage
                 ? cn(headerActiveColors[color], "text-white")
                 : "outline outline-1 outline-offset-[-1px] outline-fg-grey-200 text-fg-grey-700",
@@ -761,9 +746,9 @@ function PaginationControls({
       )}
       <button
         type="button"
-        aria-label="下一页"
-        onClick={() => onPageChange?.(Math.min(totalPages, currentPage + 1))}
-        disabled={currentPage >= totalPages}
+        aria-label={text.nextPage}
+        onClick={() => { if (canGoNext) onPageChange?.(currentPage + 1); }}
+        disabled={!canGoNext}
         className="p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
       >
         <AltArrowRightLinear size={20} color="var(--fg-grey-500)" />
@@ -791,7 +776,7 @@ export function DataTable<T>({
   sortColumnKey,
   sortDirection,
   getRowKey,
-  emptyState = "暂无数据",
+  emptyState,
   footerLeft,
   footerRight,
   showPagination = false,
@@ -816,6 +801,7 @@ export function DataTable<T>({
   pageSizeOptions,
   onPageSizeChange,
   showQuickJumper = false,
+  locale = "zh",
   className,
 }: DataTableProps<T>) {
   const [hidden, setHidden] = useHiddenColumns(hiddenColumnKeys, onHiddenColumnKeysChange);
@@ -824,7 +810,7 @@ export function DataTable<T>({
     <div
       ref={root}
       data-forge-data-table
-      data-agent-table={title || "表格"}
+      data-agent-table={title || tableLabels(locale).table}
       className={cn(
         "w-full rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex flex-col justify-start items-start overflow-hidden",
         className
@@ -851,12 +837,12 @@ export function DataTable<T>({
             </div>
           )}
           {headerActions}
-          {columnSettings && <ColumnSettingsButton columns={columns} hidden={hidden} onChange={setHidden} />}
+          {columnSettings && <ColumnSettingsButton columns={columns} hidden={hidden} onChange={setHidden} locale={locale} />}
         </div>
       )}
 
       {bulkActions && selectedRowKeys && selectedRowKeys.size > 0 && (
-        <BulkActionBar count={selectedRowKeys.size} onClear={() => onSelectedRowKeysChange?.(new Set())}>{bulkActions(new Set(selectedRowKeys))}</BulkActionBar>
+        <BulkActionBar locale={locale} count={selectedRowKeys.size} onClear={() => onSelectedRowKeysChange?.(new Set())}>{bulkActions(new Set(selectedRowKeys))}</BulkActionBar>
       )}
 
       <TableGrid
@@ -884,6 +870,7 @@ export function DataTable<T>({
         onExpandedRowKeysChange={onExpandedRowKeysChange}
         hiddenColumnKeys={hidden}
         virtualized={virtualized}
+        locale={locale}
         agent={{ root, page: showPagination ? { current: currentPage, total: totalPages, onPageChange } : undefined }}
       />
 
@@ -897,13 +884,14 @@ export function DataTable<T>({
           ) : (
             footerLeft && <div className="flex-1">{footerLeft}</div>
           )}
-          {showPagination && <PageSizeAndJumper pageSize={pageSize} pageSizeOptions={pageSizeOptions} onPageSizeChange={onPageSizeChange} showQuickJumper={showQuickJumper} totalPages={totalPages} onPageChange={onPageChange} />}
+          {showPagination && <PageSizeAndJumper pageSize={pageSize} pageSizeOptions={pageSizeOptions} onPageSizeChange={onPageSizeChange} showQuickJumper={showQuickJumper} totalPages={totalPages} onPageChange={onPageChange} locale={locale} />}
           {showPagination && (
             <PaginationControls
               color={color}
               currentPage={currentPage}
               totalPages={totalPages}
               onPageChange={onPageChange}
+              locale={locale}
             />
           )}
           {footerRight && !showPagination && (
@@ -946,18 +934,18 @@ export function FullWidthTable<T>({
   sortColumnKey,
   sortDirection,
   getRowKey,
-  emptyState = "暂无数据",
+  emptyState,
   footerLeft,
   footerRight,
   showPagination = true,
   currentPage = 1,
-  totalPages = 1,
+  totalPages: explicitTotalPages,
   onPageChange,
   paginationLabel,
   tableMinWidth,
   showRowCount = false,
   rowCountOptions = [10, 25, 50],
-  currentRowCount = 10,
+  currentRowCount,
   onRowCountChange,
   totalRows,
   loading,
@@ -976,22 +964,42 @@ export function FullWidthTable<T>({
   pageSizeOptions,
   onPageSizeChange,
   showQuickJumper = false,
+  locale = "zh",
   className,
 }: FullWidthTableProps<T>) {
   const [hidden, setHidden] = useHiddenColumns(hiddenColumnKeys, onHiddenColumnKeysChange);
   const root = useRef<HTMLDivElement>(null);
+  // At most one selector: the footer one (next to the pager) wins over the legacy header one.
+  const totalPages = explicitTotalPages ?? 1;
+  const validSizeOptions = normalizePageSizeOptions(pageSizeOptions);
+  const footerSizeSelector = Boolean(showPagination && validSizeOptions.length && onPageSizeChange);
+  // One page size for the summary and both selectors: pageSize (current API) > currentRowCount (legacy)
+  // > the footer selector's first valid option (what it has always displayed) > 10.
+  const effectivePageSize = Math.floor([pageSize, currentRowCount, footerSizeSelector ? validSizeOptions[0] : undefined]
+    .find(isPageSize) ?? 10);
+  const summaryPage = showPagination && explicitTotalPages !== undefined
+    ? normalizeCurrentPage(currentPage, explicitTotalPages)
+    : currentPage;
+  const headerSizeSelector = showRowCount && !footerSizeSelector;
+  const changePageSize = (size: number) => {
+    onPageSizeChange?.(size);
+    if (onRowCountChange && onRowCountChange !== onPageSizeChange) onRowCountChange(size);
+  };
+  const headerSizeOptions = rowCountOptions.includes(effectivePageSize)
+    ? rowCountOptions
+    : [...rowCountOptions, effectivePageSize].sort((a, b) => a - b);
   return (
     <div
       ref={root}
       data-forge-full-width-table
-      data-agent-table={title || "表格"}
+      data-agent-table={title || tableLabels(locale).table}
       className={cn(
         "w-full rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex flex-col justify-start items-start overflow-hidden",
         className
       )}
     >
       {/* Header */}
-      {(title || headerActions || columnSettings) && (
+      {(title || headerActions || columnSettings || headerSizeSelector) && (
         <div className="self-stretch p-5 bg-background flex justify-start items-center gap-4">
           <div className="flex-1 flex justify-start items-center gap-4">
             <div className="inline-flex flex-col justify-center items-start gap-2">
@@ -1009,17 +1017,19 @@ export function FullWidthTable<T>({
             {badge}
           </div>
           {headerActions}
-          {showRowCount && (
+          {headerSizeSelector && (
             <div className="flex justify-start items-center gap-2">
               <span className="justify-start text-fg-grey-700 text-sm font-medium leading-5 tracking-fg">
-                显示
+                {pagingLabels(locale).show}
               </span>
               <select
-                value={currentRowCount}
-                onChange={(e) => onRowCountChange?.(Number(e.target.value))}
+                aria-label={pagingLabels(locale).rowsPerPage}
+                value={effectivePageSize}
+                disabled={!onPageSizeChange && !onRowCountChange}
+                onChange={(e) => changePageSize(Number(e.target.value))}
                 className="w-20 px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 text-center text-fg-black text-sm font-normal leading-5 tracking-fg cursor-pointer"
               >
-                {rowCountOptions.map((n) => (
+                {headerSizeOptions.map((n) => (
                   <option key={n} value={n}>
                     {n}
                   </option>
@@ -1027,12 +1037,12 @@ export function FullWidthTable<T>({
               </select>
             </div>
           )}
-          {columnSettings && <ColumnSettingsButton columns={columns} hidden={hidden} onChange={setHidden} />}
+          {columnSettings && <ColumnSettingsButton columns={columns} hidden={hidden} onChange={setHidden} locale={locale} />}
         </div>
       )}
 
       {bulkActions && selectedRowKeys && selectedRowKeys.size > 0 && (
-        <BulkActionBar count={selectedRowKeys.size} onClear={() => onSelectedRowKeysChange?.(new Set())}>{bulkActions(new Set(selectedRowKeys))}</BulkActionBar>
+        <BulkActionBar locale={locale} count={selectedRowKeys.size} onClear={() => onSelectedRowKeysChange?.(new Set())}>{bulkActions(new Set(selectedRowKeys))}</BulkActionBar>
       )}
 
       <TableGrid
@@ -1060,6 +1070,7 @@ export function FullWidthTable<T>({
         onExpandedRowKeysChange={onExpandedRowKeysChange}
         hiddenColumnKeys={hidden}
         virtualized={virtualized}
+        locale={locale}
         agent={{ root, page: showPagination ? { current: currentPage, total: totalPages, onPageChange } : undefined }}
       />
 
@@ -1073,16 +1084,17 @@ export function FullWidthTable<T>({
           <div className="flex-1">{footerLeft}</div>
         ) : (
           <div className="flex-1 justify-start text-fg-grey-700 text-sm font-medium leading-5 tracking-fg">
-            {getPaginationSummary({ currentPage, pageSize: currentRowCount, rowCount: rows.length, totalRows })}
+            {getPagingSummary({ currentPage: summaryPage, pageSize: effectivePageSize, rowCount: rows.length, totalRows, locale })}
           </div>
         )}
-        {showPagination && <PageSizeAndJumper pageSize={pageSize} pageSizeOptions={pageSizeOptions} onPageSizeChange={onPageSizeChange} showQuickJumper={showQuickJumper} totalPages={totalPages} onPageChange={onPageChange} />}
+        {showPagination && <PageSizeAndJumper pageSize={effectivePageSize} pageSizeOptions={validSizeOptions} onPageSizeChange={footerSizeSelector ? changePageSize : undefined} showQuickJumper={showQuickJumper} totalPages={totalPages} onPageChange={onPageChange} locale={locale} />}
         {showPagination && (
           <PaginationControls
             color={color}
             currentPage={currentPage}
             totalPages={totalPages}
             onPageChange={onPageChange}
+            locale={locale}
           />
         )}
         {footerRight && !showPagination && <div>{footerRight}</div>}

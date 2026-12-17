@@ -6,7 +6,7 @@
 ## TagInput (value)
 
 ```ts
-({ value, defaultValue, onChange, label, placeholder, max, validate, separators, disabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
+({ value, defaultValue, onChange, label, placeholder, max, validate, separators, disabled: ownDisabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |

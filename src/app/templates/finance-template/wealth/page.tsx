@@ -1,17 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AddCircleLinear } from "@aideui/core/icons";
 import {
   Button,
-  CellActions,
   CellText,
   DataTable,
   ToolbarActions,
-  ToolbarDatepicker,
+  ToolbarShowSelect,
 } from "@aideui/core";
 import type { ColumnDef } from "@aideui/core";
-import { ProtaskFilterTrigger } from "../../_shared/protask-actions";
+import { useLocalList } from "../../_shared/use-local-list";
 import {
   FinanceGoalCell,
   FinanceMetricCard,
@@ -20,10 +20,26 @@ import {
   WalletProgressLine,
 } from "@/blocks/finance-workspace/finance-workspace";
 import { FinancePageHeader, FinanceTemplateShell } from "../_chrome";
+import { FinanceDateFilter, matchesMonth } from "../_date-filter";
 import { cards, wallets, type Wallet } from "../_data";
+
+const pageSizeOptions = [3, 5, 10].map((size) => ({ label: String(size), value: String(size) }));
+const dateValue = (text: string) => {
+  const time = Date.parse(text);
+  return Number.isNaN(time) ? 0 : time;
+};
 
 export default function FinanceWealthPage() {
   const router = useRouter();
+  const [month, setMonth] = useState("");
+  const { table, size, setSize, resetFilters } = useLocalList(wallets, {
+    initialSize: 5,
+    filter: (row) => matchesMonth(row.dueDate, month),
+    sortBy: {
+      name: (row) => row.name,
+      dueDate: (row) => dateValue(row.dueDate),
+    },
+  });
   const walletColumns: ColumnDef<Wallet>[] = [
     {
       key: "name",
@@ -50,12 +66,6 @@ export default function FinanceWealthPage() {
       width: "w-[150px]",
       render: (row) => <CellText>{row.dueDate}</CellText>,
     },
-    {
-      key: "actions",
-      header: "",
-      width: "w-[60px]",
-      render: () => <CellActions actions={[]} />,
-    },
   ];
 
   return (
@@ -65,7 +75,6 @@ export default function FinanceWealthPage() {
           variant="overview"
           title="Wealth"
           current="Wealth"
-          dateAction={{ label: "Select Dates", enablePopover: true }}
         />
 
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
@@ -78,7 +87,6 @@ export default function FinanceWealthPage() {
           <FinanceSurface
             title="Card"
             eyebrow="All Your Cards"
-            action={<CellActions actions={[]} />}
           >
             <div className="flex max-h-[650px] flex-col gap-4 overflow-hidden">
               {cards.map((card) => (
@@ -88,7 +96,7 @@ export default function FinanceWealthPage() {
                 color="grey"
                 variant="tertiary"
                 iconLeft={<AddCircleLinear size={16} />}
-                onClick={() => router.push("/templates/finance-template/cards")}
+                onClick={() => router.push("/templates/finance-template/cards?dialog=card-add-card")}
               >
                 Add New Card
               </Button>
@@ -100,20 +108,18 @@ export default function FinanceWealthPage() {
             subtitle="All your wallet"
             headerActions={
               <ToolbarActions>
-                <ToolbarDatepicker label="Select Dates" />
-                <ProtaskFilterTrigger color="blue" count={3} />
+                <FinanceDateFilter label="Due date" dates={wallets.map((row) => row.dueDate)} value={month} onChange={(next) => { setMonth(next); resetFilters(); }} />
+                <ToolbarShowSelect locale="en" value={String(size)} options={pageSizeOptions} onChange={(next) => setSize(Number(next))} />
                 <Button color="grey" variant="tertiary" size="sm" onClick={() => router.push("/templates/finance-template/wallets")}>
                   See More
                 </Button>
               </ToolbarActions>
             }
+            locale="en"
             columns={walletColumns}
-            rows={wallets.slice(0, 5)}
+            {...table}
+            showCheckbox={false}
             color="blue"
-            showPagination
-            currentPage={1}
-            totalPages={5}
-            paginationLabel="Showing 1-5 from 100"
           />
         </div>
       </div>

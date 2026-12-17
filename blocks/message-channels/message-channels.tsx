@@ -25,7 +25,7 @@ export interface ChannelAgentOption {
 }
 
 export const channelNames: Record<ChannelKind, string> = { wecom: "企业微信", clawbot: "微信 ClawBot", feishu: "飞书", dingtalk: "钉钉", qq: "QQ" };
-const channelLogos: Record<ChannelKind, string> = { clawbot: "wechat", wecom: "wecom", feishu: "lark", dingtalk: "dingtalk", qq: "qq" };
+const channelLogos: Record<ChannelKind, string> = { clawbot: "/images/blocks/channels/wechat.svg", wecom: "/images/blocks/channels/wecom.svg", feishu: "/images/blocks/channels/lark.svg", dingtalk: "/images/blocks/channels/dingtalk.svg", qq: "/images/blocks/channels/qq.svg" };
 const supportedChannels: ChannelKind[] = ["clawbot", "wecom", "feishu", "dingtalk", "qq"];
 
 export const defaultChannelApplications: ChannelAgentOption[] = [
@@ -148,7 +148,7 @@ export function MessageChannels({ connections = defaultConnections, applications
         {supportedChannels.map(channel => <SurfaceCard key={channel} padding="none">
           <Button color="blue" variant="tertiary" aria-label={`添加${channelNames[channel]}连接`} className="h-16 w-full rounded-xl outline-transparent [&>span]:w-full" onClick={() => setForm({ kind: channel })}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <span className="flex w-full items-center gap-3"><img src={`/images/blocks/channels/${channelLogos[channel]}.svg`} alt="" className="size-8 shrink-0 object-contain" /><span className="min-w-0 flex-1 text-left font-semibold text-fg-black">{channelNames[channel]}</span><PlusIcon size={20} /></span>
+            <span className="flex w-full items-center gap-3"><img src={channelLogos[channel]} alt="" className="size-8 shrink-0 object-contain" /><span className="min-w-0 flex-1 text-left font-semibold text-fg-black">{channelNames[channel]}</span><PlusIcon size={20} /></span>
           </Button>
         </SurfaceCard>)}
       </Grid>
@@ -175,7 +175,7 @@ export function MessageChannels({ connections = defaultConnections, applications
           <span aria-hidden="true" className="shrink-0 text-base leading-5 text-fg-grey-700">↔</span>
           <div className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/blocks/channels/${channelLogos[row.kind]}.svg`} alt="" className="size-8 object-contain" />
+            <img src={channelLogos[row.kind]} alt="" className="size-8 object-contain" />
             <span className="w-full truncate text-sm font-medium leading-5 text-fg-black">{channelNames[row.kind]}</span>
           </div>
         </button>

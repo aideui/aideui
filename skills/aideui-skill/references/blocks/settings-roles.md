@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsRoles } from "@/components/blocks/settings-roles";
 
 export default function Example() {
@@ -23,4 +25,5 @@ export default function Example() {
 | tree | 否 | `PermissionNode[] \| undefined` |
 | roles | 否 | `WorkspaceRole[] \| undefined` |
 | onSave | 否 | `((role: WorkspaceRole) => void) \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |

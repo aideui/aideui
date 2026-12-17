@@ -50,7 +50,10 @@ export function BarHorizontalChart({
   const resolvedInactiveColor = inactiveColor ?? activeColor;
   const minValue = domain?.[0] ?? 0;
   const maxValue = domain?.[1] ?? maxOf(data.map((d) => d.value), 1);
-  const percent = (value: number) => Math.max(0, Math.min(100, (value - minValue) / (maxValue - minValue || 1) * 100));
+  const percent = (value: number) => {
+    const pct = (value - minValue) / (maxValue - minValue || 1) * 100;
+    return Number.isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0;
+  };
 
   return (
     <div className="flex w-full flex-col gap-2">

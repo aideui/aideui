@@ -40,7 +40,7 @@ export function Section({
       className="flex min-w-0 w-full max-w-full scroll-mt-24 flex-col gap-5"
     >
       <div className="flex flex-col gap-1.5">
-        <h2 className="min-w-0 break-words font-display text-3xl font-semibold tracking-fg text-fg-black">
+        <h2 className="min-w-0 wrap-anywhere font-display text-3xl font-semibold tracking-fg text-fg-black">
           {componentLabel(title)}
         </h2>
         {description && (
@@ -127,7 +127,7 @@ export function PageHeading({ title, hint }: { title: string; hint?: string }) {
   return (
     <header className="flex flex-col gap-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <h1 className="min-w-0 break-words font-display text-4xl font-bold tracking-fg text-fg-black">
+        <h1 className="min-w-0 wrap-anywhere font-display text-4xl font-bold tracking-fg text-fg-black">
           {componentLabel(title)}
         </h1>
         <CopyPageMenu />
@@ -159,7 +159,7 @@ export function BareSection({
       data-case-section={componentLabel(title)}
       className={cn("flex min-w-0 w-full max-w-full scroll-mt-24 flex-col gap-6", className)}
     >
-      <h2 className="min-w-0 break-words font-display text-3xl font-semibold tracking-fg text-fg-black">
+      <h2 className="min-w-0 wrap-anywhere font-display text-3xl font-semibold tracking-fg text-fg-black">
         {componentLabel(title)}
       </h2>
       <div className="flex min-w-0 w-full max-w-full flex-col gap-6 overflow-x-auto">

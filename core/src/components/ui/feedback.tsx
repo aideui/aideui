@@ -100,7 +100,7 @@ export function Spinner({ size = "md", label, className }: { size?: SpinnerSize;
 export function LoadingOverlay({ loading, label, children, className }: { loading: boolean; label?: string; children: ReactNode; className?: string }) {
   return (
     <div className={cn("relative", className)} aria-busy={loading || undefined}>
-      {children}
+      <div className="contents" inert={loading || undefined}>{children}</div>
       {loading && (
         <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[inherit] bg-background/70 backdrop-blur-[1px]">
           <Spinner size="lg" label={label} />

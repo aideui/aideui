@@ -1,10 +1,15 @@
 "use client";
 
+import { StatusFilter } from "../_shared/status-filter";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
 import { PagedDataTable } from "../../../_shared/paged-data-table";
 import { ScheduleCard, GanttSchedule } from "@/app/templates/_shared/schedule-card";
 import { MemberList } from "@/app/templates/_shared/member-list";
 
-import { AppLayout, ChartHeader, GroupedBarChart, ChartMetricRow, Panel } from "@aideui/core";
+import { AppLayout, ChartHeader, GroupedBarChart, ChartMetricRow, Panel, ToolbarFilterButton } from "@aideui/core";
 import { KpiMetrics } from "@/blocks/kpi-metrics/kpi-metrics";
 import { TrendChart } from "@/blocks/trend-chart/trend-chart";
 import { RecentRecords } from "@/blocks/recent-records/recent-records";
@@ -20,10 +25,7 @@ import {
   StarBoldDuotone,
   TagBoldDuotone,
   CartLargeBoldDuotone,
-  CalendarMinimalisticLinear,
   AltArrowRightLinear,
-  PhoneCallingLinear,
-  LetterLinear,
 } from "@aideui/core/icons";
 import {
   Button,
@@ -31,36 +33,33 @@ import {
   ImageStatCard,
   BarChartStatCard,
   BubbleChart,
-  DataTable,
   CellImageText,
   CellMuted,
   StatusBadge,
-  KebabMenu,
   Avatar,
   AvatarGroup,
-  PlusIcon,
-  IconButton,
-  } from "@aideui/core";
+} from "@aideui/core";
 import type {
   AppLayoutMenuItem,
   ColumnDef,
   StatusBadgeColor,
 } from "@aideui/core";
 import { mainProfile, teamMeta, projects, teamMembers, groupedStatisticBarData, groupedStatisticSeries, groupedStatisticTooltip, type ProjectRow } from "../_shared";
+import { SampleDataNote } from "../_shared/sample-data-note";
 import { asset } from "@/lib/asset";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Overview", href: "/templates/dashboards/project-1" },
-  { icon: <FolderBoldDuotone size={20} />, label: "Project", href: "#project" },
-  { icon: <UserBoldDuotone size={20} />, label: "Client", href: "#client" },
-  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "#file" },
-  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Team Member", href: "#team" },
-  { icon: <BillListBoldDuotone size={20} />, label: "Invoice", href: "#invoice" },
+  { icon: <FolderBoldDuotone size={20} />, label: "Project", href: "/templates/project-template/projects" },
+  { icon: <UserBoldDuotone size={20} />, label: "Client", href: "/templates/project-template/clients" },
+  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "/templates/project-template/files" },
+  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Team Member", href: "/templates/project-template/members" },
+  { icon: <BillListBoldDuotone size={20} />, label: "Invoice", href: "/templates/project-template/invoices" },
 ];
 
 const favoriteItems: AppLayoutMenuItem[] = [
-  { icon: <StarBoldDuotone size={20} />, label: "Project Alpha", href: "#alpha" },
-  { icon: <TagBoldDuotone size={20} />, label: "Black Friday", href: "#friday" },
+  { icon: <StarBoldDuotone size={20} />, label: "Project list", href: "/templates/project-template/projects" },
+  { icon: <TagBoldDuotone size={20} />, label: "Project files", href: "/templates/project-template/files" },
 ];
 
 const projectStatusColor: Record<ProjectRow["status"], StatusBadgeColor> = {
@@ -104,12 +103,24 @@ const projectColumns: ColumnDef<ProjectRow>[] = [
   },
 ];
 
+const projectsHref = "/templates/project-template/projects";
+const statusFilterOptions: ProjectRow["status"][] = ["In Progress", "Pending", "Unfinished", "Completed"];
+const statisticTabs = ["All", ...groupedStatisticSeries.map((item) => item.label)];
+
 export default function Project1Page() {
+  const router = useRouter();
+  const [statisticTab, setStatisticTab] = useState("All");
+  const [statusFilter, setStatusFilter] = useState<ProjectRow["status"][]>([]);
+  const visibleProjects = statusFilter.length ? projects.filter((project) => statusFilter.includes(project.status)) : projects;
+  const visibleSeriesIndexes = groupedStatisticSeries
+    .map((_, index) => index)
+    .filter((index) => statisticTab === "All" || groupedStatisticSeries[index].label === statisticTab);
+  const pickVisible = <T,>(items: T[]) => visibleSeriesIndexes.map((index) => items[index]);
+
   return (
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="dark"
       accent="purple"
       profilePosition="topbar"
@@ -124,13 +135,12 @@ export default function Project1Page() {
         {/* Page header */}
         <DashboardHeader className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-fg-black">Overview</h1>
+            <h1 className="wrap-anywhere text-2xl font-semibold text-fg-black">Overview</h1>
             <p className="text-sm text-fg-grey-500">Hello John, here&apos;s what happen with your project</p>
           </div>
           <div className="flex items-center gap-3">
-            <Button variant="tertiary" iconLeft={<CalendarMinimalisticLinear size={16} />}>Select Dates</Button>
-            <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
-            <Button iconLeft={<PlusIcon size={16} />}>Add Project</Button>
+            <SampleDataNote />
+            <Button iconRight={<AltArrowRightLinear size={16} />} onClick={() => router.push(projectsHref)}>View Projects</Button>
           </div>
         </DashboardHeader>
 
@@ -145,12 +155,12 @@ export default function Project1Page() {
         {/* Statistic + All Project bubble */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <TrendChart className="lg:col-span-2">
-            <ChartHeader title="Statistic" subtitle="Income and expenses" tabs={["All", "Income", "Expenses", "Profit"]} />
-            <ChartMetricRow series={groupedStatisticSeries} />
+            <ChartHeader title="Statistic" subtitle="Income and expenses" tabs={statisticTabs} activeTab={statisticTab} onTabChange={setStatisticTab} />
+            <ChartMetricRow series={pickVisible(groupedStatisticSeries)} />
             <GroupedBarChart
-              data={groupedStatisticBarData}
-              series={groupedStatisticSeries}
-              tooltipItems={groupedStatisticTooltip}
+              data={groupedStatisticBarData.map((item) => ({ ...item, values: pickVisible(item.values) }))}
+              series={pickVisible(groupedStatisticSeries)}
+              tooltipItems={pickVisible(groupedStatisticTooltip)}
               heightClass="h-56"
             />
           </TrendChart>
@@ -161,7 +171,6 @@ export default function Project1Page() {
                 <h3 className="text-sm font-medium text-fg-black">All Project</h3>
                 <p className="text-sm text-fg-grey-500">Based on status</p>
               </div>
-              <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
             </div>
             <BubbleChart
               bubbles={[
@@ -193,7 +202,6 @@ export default function Project1Page() {
               trendSubtitle="80% Success"
               backgroundImage={asset("/images/team/edward-allen.png")}
               backgroundImageAlt="Edward Allen"
-              action={<IconButton variant="ghost" shape="square" size="sm"><AltArrowRightLinear size={16} /></IconButton>}
             />
             <BarChartStatCard
               density="compact"
@@ -215,7 +223,6 @@ export default function Project1Page() {
                 <h3 className="text-sm font-medium text-fg-black">Daily Activity</h3>
                 <p className="text-sm text-fg-grey-500">Today&apos;s activity</p>
               </div>
-              <KebabMenu items={[{ label: "View all", onSelect: () => {} }]} />
             </div>
             <GanttSchedule hours={["09:00", "10:00", "11:00", "12:00", "13:00", "14:00"]} entries={[
                 { id: "event-1", columnClassName: "col-start-2 col-span-1", event: { title: "Design Check-In", timeRange: "10:00-11:00", color: "purple", avatars: [1, 2, 3].map(index => `https://i.pravatar.cc/80?u=daily-${index}`), overflowCount: 6 } },
@@ -235,14 +242,16 @@ export default function Project1Page() {
                 <p className="text-sm text-fg-grey-500">Recent projects</p>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="tertiary" size="sm" iconLeft={<CalendarMinimalisticLinear size={14} />}>Select Dates</Button>
-                <Button variant="tertiary" size="sm">Filters</Button>
-                <Button size="sm" iconRight={<AltArrowRightLinear size={14} />}>See More</Button>
+                <ToolbarFilterButton
+                  label={statusFilter.length ? `Filters (${statusFilter.length})` : "Filters"}
+                  panel={close => <StatusFilter statuses={statusFilterOptions} value={statusFilter} onApply={setStatusFilter} close={close} />}
+                />
+                <Button size="sm" iconRight={<AltArrowRightLinear size={14} />} onClick={() => router.push(projectsHref)}>See More</Button>
               </div>
             </div>
             <PagedDataTable<ProjectRow>
               columns={projectColumns}
-              rows={projects}
+              rows={visibleProjects}
             />
           </RecentRecords>
 
@@ -250,7 +259,6 @@ export default function Project1Page() {
             density="compact"
             title="Team Member"
             subtitle="All Team Member"
-            action={<KebabMenu items={[{ label: "View all", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {teamMembers.slice(0, 8).map((m) => (
@@ -261,10 +269,6 @@ export default function Project1Page() {
                         <div className="text-sm font-medium text-fg-black">{m.name}</div>
                         <div className="text-xs text-fg-grey-500">{m.role}</div>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <IconButton variant="ghost" shape="square" size="sm"><PhoneCallingLinear size={14} /></IconButton>
-                      <IconButton variant="ghost" shape="square" size="sm"><LetterLinear size={14} /></IconButton>
                     </div>
                   </div>
                 ))}

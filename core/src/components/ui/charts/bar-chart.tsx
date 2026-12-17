@@ -58,8 +58,12 @@ export function BarChart({
   const resolvedInactiveColor = inactiveColor ?? activeColor;
   const maxValue = domain?.[1] ?? maxOf(data.map((d) => d.value), 1);
   const minValue = domain?.[0] ?? 0;
+  const entryIndex = activeIndex !== undefined && Number.isInteger(activeIndex) && activeIndex >= 0 && activeIndex < data.length ? activeIndex : data.length - 1;
   const hasLabels = showLabels && data.some(item => item.label);
-  const percent = (value: number) => Math.max(0, Math.min(100, (value - minValue) / (maxValue - minValue || 1) * 100));
+  const percent = (value: number) => {
+    const pct = (value - minValue) / (maxValue - minValue || 1) * 100;
+    return Number.isFinite(pct) ? Math.max(0, Math.min(100, pct)) : 0;
+  };
 
   return (
     <div role={interactive ? "group" : "img"} aria-label={ariaLabel} className={cn("relative inline-flex w-full items-end", height)} onPointerLeave={() => onActiveIndexChange?.(undefined)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) onActiveIndexChange?.(undefined); }}>
@@ -72,7 +76,7 @@ export function BarChart({
         return (
           <div
             key={i}
-            role={interactive ? "button" : undefined} tabIndex={interactive ? (i === (activeIndex ?? data.length - 1) ? 0 : -1) : undefined} aria-label={interactive ? `${item.label ?? i + 1}: ${item.value}` : undefined} aria-pressed={onSelect ? pinnedIndex === i : undefined}
+            role={interactive ? "button" : undefined} tabIndex={interactive ? (i === entryIndex ? 0 : -1) : undefined} aria-label={interactive ? `${item.label ?? i + 1}: ${item.value}` : undefined} aria-pressed={onSelect ? pinnedIndex === i : undefined}
             onPointerEnter={() => onActiveIndexChange?.(i)} onFocus={() => onActiveIndexChange?.(i)} onClick={() => onSelect?.(i)}
             onKeyDown={event => { const next = event.key === "ArrowRight" ? i + 1 : event.key === "ArrowLeft" ? i - 1 : event.key === "Home" ? 0 : event.key === "End" ? data.length - 1 : undefined; if (next !== undefined) { event.preventDefault(); const index = Math.max(0, Math.min(data.length - 1, next)); onActiveIndexChange?.(index); event.currentTarget.parentElement?.querySelectorAll<HTMLElement>('[role="button"]')[index]?.focus(); } else if (event.key === " " || event.key === "Enter") { event.preventDefault(); onSelect?.(i); } }}
             className={cn(

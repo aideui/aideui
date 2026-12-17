@@ -2,4 +2,4 @@
 export const projectPageStackClass = "flex flex-col gap-5";
 
 export const projectPanelClass =
-  "rounded-[20px] border border-fg-grey-200 bg-white p-4";
+  "rounded-[20px] border border-fg-grey-200 bg-background p-4";

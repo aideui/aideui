@@ -31,14 +31,14 @@ export function Panel({ title, subtitle, action, footer, children, variant = "da
       className,
     )}>
       {(title || subtitle || action) && (
-        <div className={template ? "flex items-start gap-3" : "flex items-start justify-between gap-4"}>
-          <div className={template ? "flex-1 min-w-0 flex flex-col gap-1" : "min-w-0"}>
-            {title && <h2 className={template ? "text-lg font-semibold text-fg-black leading-7 tracking-fg" : "text-sm font-medium leading-5 text-fg-black"}>{title}</h2>}
+        <div className={cn("flex flex-wrap items-start gap-y-2", template ? "gap-x-3" : "justify-between gap-x-4")}>
+          <div className={cn("flex-[1_1_10rem] min-w-0 wrap-anywhere", template && "flex flex-col gap-1")}>
+            {title && <h2 className={template ? "text-lg font-semibold text-fg-black leading-7 tracking-fg" : "text-sm font-semibold leading-5 text-fg-black"}>{title}</h2>}
             {subtitle && (template
-              ? <span className="text-sm font-medium text-fg-grey-700 leading-5 tracking-fg">{subtitle}</span>
+              ? <span className="text-sm font-normal text-fg-grey-700 leading-5 tracking-fg">{subtitle}</span>
               : <p className="text-xs leading-4 text-fg-grey-700">{subtitle}</p>)}
           </div>
-          {action}
+          {action && <div className="ml-auto shrink-0 max-w-full">{action}</div>}
         </div>
       )}
       {children}

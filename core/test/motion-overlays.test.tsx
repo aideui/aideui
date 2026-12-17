@@ -15,7 +15,6 @@ function setup(reduced = false) {
   const root = createRoot(document.getElementById("root")!);
   return { root, cleanup: async () => { await act(async () => root.unmount()); dom.window.close(); } };
 }
-const wait = (ms: number) => act(async () => { await new Promise(resolve => setTimeout(resolve, ms)); });
 test("Accordion keyboard skips disabled headers and closes content inertly", async () => {
   const env = setup();
   try {
@@ -29,20 +28,23 @@ test("Accordion keyboard skips disabled headers and closes content inertly", asy
   } finally { await env.cleanup(); }
 });
 function ToastTest() { const {toast} = useToast(); return <button onClick={()=>toast({title:'Saved',duration:80})}>Notify</button>; }
-test("Toast pauses while the pointer is over the notifications, resumes and can be manually dismissed", async () => {
+test("Toast pauses while the pointer is over the notifications, resumes and can be manually dismissed", async (t: import("node:test").TestContext) => {
  const env=setup();
+ // Under concurrent builds the real 80 ms deadline could pass before pointer entry.
+ t.mock.timers.enable({ apis: ["Date", "setTimeout"] });
+ const advance = (ms: number) => act(async () => { t.mock.timers.tick(ms); });
  try {
   await act(async()=>env.root.render(<ToastProvider motion="none"><ToastTest/></ToastProvider>));
   await act(async()=>document.querySelector('button')!.click());
   const viewport=document.querySelector('.forge-toast-list')!;
   // React derives onMouseEnter/Leave from mouseover/mouseout.
   await act(async()=>viewport.dispatchEvent(new MouseEvent('mouseover',{bubbles:true,relatedTarget:document.body})));
-  await wait(120); assert.ok(document.querySelector('[data-toast-id]'), 'hover keeps the toast');
+  await advance(120); assert.ok(document.querySelector('[data-toast-id]'), 'hover keeps the toast');
   await act(async()=>viewport.dispatchEvent(new MouseEvent('mouseout',{bubbles:true,relatedTarget:document.body})));
-  await wait(200); assert.ok(!document.querySelector('[data-toast-id]'));
+  await advance(200); assert.ok(!document.querySelector('[data-toast-id]'));
   await act(async()=>document.querySelector('button')!.click());
   await act(async()=>document.querySelector<HTMLButtonElement>('[aria-label="关闭通知：Saved"]')!.click());
-  await wait(10); assert.ok(!document.querySelector('[data-toast-id]'));
+  await advance(10); assert.ok(!document.querySelector('[data-toast-id]'));
  } finally { await env.cleanup(); }
 });
 

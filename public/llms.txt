@@ -54,7 +54,7 @@
 - [页签与切换](https://aideui.com/components/tab.md): TabBar、ToggleGroup
 - [分页与步骤](https://aideui.com/components/pagination-stepper.md): Pagination、Stepper、PageDot
 - [页面顶栏](https://aideui.com/components/page-header.md): AppLayout、PageHeader、Breadcrumbs、AskAi、ChatInputBar
-- [工具栏](https://aideui.com/components/toolbar.md): ToolbarSelectDropdown、ToolbarSearchInput、Toolbar、ToolbarShowSelect、PageTitleToolbar
+- [工具栏](https://aideui.com/components/toolbar.md): PageTitleToolbar、ToolbarSelectDropdown、ToolbarSearchInput、Toolbar、ToolbarShowSelect
 - [布局栅格](https://aideui.com/components/grid.md): Grid、GridItem、StatCard
 - [应用布局](https://aideui.com/components/menu-sections.md): AppLayout
 - [折叠面板](https://aideui.com/components/accordion.md): Collapsible
@@ -145,7 +145,8 @@
 - [杂项](https://aideui.com/templates/micellaneous-template): 日历、聊天、文件和表格操作放在同一套侧栏里的示例。
 - [电商后台](https://aideui.com/templates/ecommerce/products): 商品、订单、客户、分类和卖家的列表、详情和表单。
 - [仪表盘](https://aideui.com/templates/dashboards): 10 个已填数据的控制台，覆盖项目、分析、客户、电商和财务。
-- [AideUI Starter](https://github.com/aideui/starter): 可直接上线的 Next.js 后台脚手架：登录、角色权限、从 OpenAPI 生成模块、AideUI Agent 和编…
+- [仪表盘布局](https://aideui.com/templates/dashboard-builder): 预览 8 种后台布局，比较侧栏配色和个人菜单的位置。
+- [AideUI Starter](https://github.com/aideui/starter): Next.js 后台脚手架，包含登录、权限、模块生成器和 AI 助手。前往 GitHub 查看源码。
 
 ## Optional
 

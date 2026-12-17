@@ -40,11 +40,17 @@ function now() {
 export interface RuntimeListProps {
   runtimes?: AgentRuntime[];
   defaultRuntimeId?: string;
+  onRefresh?: () => void;
   className?: string;
 }
 
-export function RuntimeList({ runtimes = defaultRuntimes, defaultRuntimeId = "deep-agents", className = "" }: RuntimeListProps) {
+export function RuntimeList({ runtimes = defaultRuntimes, defaultRuntimeId = "deep-agents", onRefresh, className = "" }: RuntimeListProps) {
   const [items, setItems] = useState(runtimes);
+  const [source, setSource] = useState(runtimes);
+  if (source !== runtimes) {
+    setSource(runtimes);
+    setItems(runtimes);
+  }
   const [search, setSearch] = useState("");
   const [checking, setChecking] = useState<string | "all" | null>(null);
   const timer = useRef<number | null>(null);
@@ -90,7 +96,7 @@ export function RuntimeList({ runtimes = defaultRuntimes, defaultRuntimeId = "de
       breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "工作台", href: "#overview" }, { label: "智能体", href: "#apps" }, { label: "运行时" }]} />}
       askAi={{ placeholder: "问问运行时…", suggestions: ["Grok Build 为什么离线？", "OpenCode 怎么安装？"], onSend: () => "Grok Build 最近一次检测返回登录过期，在执行电脑上运行 grok login 后点「检查」即可。OpenCode 用 npm i -g opencode-ai 安装，再点「探测本机运行时」。" }}
       actions={<div className="flex flex-wrap items-center gap-2">
-        <Button color="blue" variant="secondary" disabled={busy}>刷新</Button>
+        <Button color="blue" variant="secondary" disabled={busy || !onRefresh} onClick={onRefresh}>刷新</Button>
         <Button color="blue" disabled={busy} onClick={() => check("all")}>{checking === "all" ? "探测中…" : "探测本机运行时"}</Button>
       </div>}
       className="flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0 [&>div:first-child]:sm:min-w-48 [&>div:last-child]:sm:flex-wrap"

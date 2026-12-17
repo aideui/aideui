@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState, type FormEvent } from "react";
-import { Button, OtpInput, TextField, cn } from "@aideui/core";
+import { Button, OtpInput, TextField, cn, isEmailAddress } from "@aideui/core";
 import { CheckCircleBold } from "@aideui/core/icons";
 
 function LockKeyholeBoldIcon({ size = 16 }: { size?: number }) {
@@ -31,7 +31,7 @@ export function PasswordRecovery({ image = "/images/blocks/auth-workspace.jpg", 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [touched, setTouched] = useState(false);
-  const emailError = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "请填写注册时使用的邮箱" : "";
+  const emailError = !isEmailAddress(email) ? "请填写注册时使用的邮箱" : "";
   const resetErrors = { code: code.length < 6 ? "请输入 6 位验证码" : "", password: password.length < 8 ? "新密码至少 8 位" : "", confirm: confirm !== password ? "两次输入的密码不一致" : "" };
 
   function sendCode(event: FormEvent) {
@@ -61,7 +61,7 @@ export function PasswordRecovery({ image = "/images/blocks/auth-workspace.jpg", 
     <img src={image} alt="" className="hidden h-full max-h-[560px] w-full rounded-card object-cover lg:block" />
     <div className="mx-auto flex w-full max-w-sm flex-col gap-6 py-6">
       <ol className="flex items-center gap-2" aria-label="找回进度">{(["email", "reset", "done"] as Step[]).map((item, index) => <li key={item} className={cn("h-1.5 flex-1 rounded-full", (["email", "reset", "done"] as Step[]).indexOf(step) >= index ? "bg-fg-blue" : "bg-fg-grey-200")} />)}</ol>
-      <div className="text-center">{step === "done" && <CheckCircleBold size={48} className="mx-auto mb-3 text-fg-green-500" />}<h1 className="text-2xl font-semibold text-fg-black">{copy[step].title}</h1><p className="mt-2 text-sm leading-6 text-fg-grey-700">{copy[step].subtitle}</p></div>
+      <div className="text-center">{step === "done" && <CheckCircleBold size={48} className="mx-auto mb-3 text-fg-green-500" />}<h1 className="wrap-anywhere text-2xl font-semibold text-fg-black">{copy[step].title}</h1><p className="mt-2 text-sm leading-6 text-fg-grey-700">{copy[step].subtitle}</p></div>
       {step === "email" && <form className="flex flex-col gap-4" onSubmit={sendCode} noValidate>
         <TextField label="邮箱" type="email" shape="pill" iconLeft={<LetterBoldIcon size={16} />} value={email} onChange={setEmail} placeholder="name@company.com" autoComplete="email" {...(touched && emailError ? { state: "error" as const, errorMessage: emailError } : {})} />
         <Button type="submit" className="w-full">发送验证码</Button>
@@ -73,8 +73,8 @@ export function PasswordRecovery({ image = "/images/blocks/auth-workspace.jpg", 
         <Button type="submit" className="w-full">重置密码</Button>
         <Button variant="unstyled" type="button" className="text-sm font-medium text-fg-blue" onClick={() => { setStep("email"); setCode(""); setTouched(false); }}>没收到？重新发送</Button>
       </form>}
-      {step === "done" && <Button className="w-full" onClick={onBack}>返回登录</Button>}
-      {step !== "done" && <p className="text-center text-sm text-fg-grey-700">想起密码了？<Button variant="unstyled" type="button" className="font-semibold text-fg-blue" onClick={onBack}>返回登录</Button></p>}
+      {step === "done" && <Button className="w-full" disabled={!onBack} onClick={onBack}>返回登录</Button>}
+      {step !== "done" && <p className="text-center text-sm text-fg-grey-700">想起密码了？<Button variant="unstyled" type="button" className="font-semibold text-fg-blue" disabled={!onBack} onClick={onBack}>返回登录</Button></p>}
     </div>
   </div>;
 }

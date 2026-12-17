@@ -58,6 +58,7 @@ export function BusinessShell({ title, back, primaryAction, secondaryAction, chi
       primaryAction={primaryAction}
       secondaryAction={secondaryAction}
     >
+      <p className="mb-3 text-xs text-fg-grey-700">业务演示 · 刷新后恢复示例数据，审批和提醒仅在本地模拟。</p>
       {children}
     </AppLayout>
   );

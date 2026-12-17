@@ -1,8 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useState, type FormEvent, type ReactNode } from "react";
-import { Button, SelectOption, TextArea, TextField, cn } from "@aideui/core";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Button, SelectOption, TextArea, TextField, cn, isEmailAddress } from "@aideui/core";
 import { CloudUploadLinear } from "@aideui/core/icons";
 
 export interface ProfileValue {
@@ -39,28 +39,63 @@ function Section({ title, description, children }: { title: string; description:
   </section>;
 }
 
+function isImageFile(file: File) {
+  return file.size > 0 && file.type.startsWith("image/");
+}
+
+function PhotoPreview({ photo, name }: { photo: File | string; name: string }) {
+  const image = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    if (typeof photo === "string" || !image.current) return;
+    const url = URL.createObjectURL(photo);
+    image.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
+  return <img ref={image} src={typeof photo === "string" ? photo : undefined} alt={name} className="size-20 rounded-full object-cover" />;
+}
+
 export function SettingsProfile({ value = defaultProfileValue, avatar = "/images/team/edward-allen.png", onSave, className }: SettingsProfileProps) {
   const [form, setForm] = useState(value);
   const [saved, setSaved] = useState(form);
-  const [photo, setPhoto] = useState(avatar);
-  const dirty = JSON.stringify(form) !== JSON.stringify(saved);
-  const emailInvalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
+  const [photo, setPhoto] = useState<File | string>(avatar);
+  const [savedPhoto, setSavedPhoto] = useState<File | string>(avatar);
+  const [fileError, setFileError] = useState("");
+  const dirty = JSON.stringify(form) !== JSON.stringify(saved) || photo !== savedPhoto;
+  const emailInvalid = !isEmailAddress(form.email);
   const update = (key: keyof ProfileValue) => (next: string) => setForm(current => ({ ...current, [key]: next }));
+
+  function chooseFile(next: File | undefined) {
+    if (!next || !isImageFile(next)) {
+      setFileError("请选择有效的图片");
+      return;
+    }
+    setFileError("");
+    setPhoto(next);
+  }
+
+  function revert() {
+    setForm(saved);
+    setPhoto(savedPhoto);
+    setFileError("");
+  }
 
   function submit(event: FormEvent) {
     event.preventDefault();
     if (emailInvalid || !form.name.trim()) return;
     setSaved(form);
+    setSavedPhoto(photo);
+    setFileError("");
     onSave?.(form);
   }
 
   return <form className={cn("flex w-full min-w-0 flex-col overflow-hidden rounded-card border border-fg-grey-200 bg-background", className)} onSubmit={submit} noValidate>
     <Section title="头像" description="建议使用 400×400 以上的正方形图片，会显示在评论、任务和成员列表里。">
       <div className="flex flex-wrap items-center gap-4">
-        {photo ? <img src={photo} alt={form.name} className="size-20 rounded-full object-cover" /> : <span className="flex size-20 items-center justify-center rounded-full bg-fg-grey-100 text-2xl font-semibold text-fg-grey-600">{form.name.slice(0, 1)}</span>}
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-fg-blue-300 px-4 py-2 text-sm font-medium text-fg-blue hover:bg-fg-blue-50"><CloudUploadLinear size={16} />上传新头像<input type="file" accept="image/*" className="sr-only" onChange={event => { const file = event.target.files?.[0]; if (file) setPhoto(URL.createObjectURL(file)); }} /></label>
-        <Button type="button" variant="unstyled" className="text-sm text-fg-grey-700 hover:text-fg-red" onClick={() => setPhoto("")}>移除</Button>
+        {photo ? <PhotoPreview photo={photo} name={form.name} /> : <span className="flex size-20 items-center justify-center rounded-full bg-fg-grey-100 text-2xl font-semibold text-fg-grey-600">{form.name.slice(0, 1)}</span>}
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-fg-blue-300 px-4 py-2 text-sm font-medium text-fg-blue hover:bg-fg-blue-50"><CloudUploadLinear size={16} />上传新头像<input type="file" accept="image/*" className="sr-only" onChange={event => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} /></label>
+        <Button type="button" variant="unstyled" className="text-sm text-fg-grey-700 hover:text-fg-red" disabled={!photo} onClick={() => { setPhoto(""); setFileError(""); }}>移除</Button>
       </div>
+      {fileError ? <p role="alert" className="text-sm text-fg-red">{fileError}</p> : null}
     </Section>
     <Section title="基本信息" description="同事在工作区里看到的信息。邮箱用于登录和接收通知，修改后需要重新验证。">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -79,7 +114,7 @@ export function SettingsProfile({ value = defaultProfileValue, avatar = "/images
     </Section>
     <div className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-fg-grey-200 bg-background/95 px-5 py-3 backdrop-blur sm:px-6">
       <p role="status" className="text-sm text-fg-grey-700">{dirty ? "有未保存的修改" : "所有修改已保存"}</p>
-      <div className="flex gap-3"><Button type="button" variant="tertiary" disabled={!dirty} onClick={() => setForm(saved)}>撤销</Button><Button type="submit" disabled={!dirty || emailInvalid || !form.name.trim()}>保存</Button></div>
+      <div className="flex gap-3"><Button type="button" variant="tertiary" disabled={!dirty} onClick={revert}>撤销</Button><Button type="submit" disabled={!dirty || emailInvalid || !form.name.trim()}>保存</Button></div>
     </div>
   </form>;
 }

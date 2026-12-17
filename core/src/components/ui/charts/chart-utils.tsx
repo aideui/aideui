@@ -1,3 +1,4 @@
+import { segmentFractions } from "../../../internal/chart-geometry";
 import { cn } from "../../../lib/utils";
 import { accentColors, type AccentColor } from "../accent-utils";
 
@@ -141,19 +142,12 @@ export function buildConicGradient(
   options: BuildConicOptions = {},
 ): string {
   const sweep = options.sweep ?? 100;
-  const total = segments.reduce((sum, s) => sum + s.value, 0);
+  const fractions = segmentFractions(segments);
   const stops: string[] = [];
   let cumulative = 0;
 
-  // If total > 100, normalize so segments fill the sweep proportionally.
-  // If total ≤ 100, treat each value as an absolute percent of the full circle,
-  // leaving 100 - total as track.
-  const useNormalized = total > 100;
-
-  for (const segment of segments) {
-    const pct = useNormalized
-      ? (segment.value / total) * sweep
-      : (segment.value / 100) * sweep;
+  for (const [index, segment] of segments.entries()) {
+    const pct = fractions[index] * sweep;
     stops.push(`${resolveColor(segment.color)} ${cumulative}% ${cumulative + pct}%`);
     cumulative += pct;
   }

@@ -53,6 +53,23 @@ export type MenuItemLead =
   | { kind: "image"; src: string; alt?: string };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="icon"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"icon"` |  |
+| `icon` | 必填 | `ReactNode` |  |
+
+### `kind="image"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"image"` |  |
+| `src` | 必填 | `string` |  |
+| `alt` | 选填 | `string \| undefined` |  |
+
 ## MenuItemState (type)
 
 ```ts

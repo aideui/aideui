@@ -2,6 +2,7 @@
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { useRef, useState, type ReactNode } from "react";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import type { FormAccentColor } from "./form-utils";
@@ -60,19 +61,21 @@ export function Slider<Value extends SliderValue = number>(props: SliderProps<Va
     label,
     ariaLabel,
     showValue = false,
-    disabled = false,
+    disabled: ownDisabled = false,
     color = "blue",
     width,
     name,
     locale = "zh",
     className,
   } = props;
+  const disabled = useInheritedDisabled(ownDisabled);
   const isRange = Array.isArray(props.value ?? props.defaultValue);
   const thumbs = isRange ? [0, 1] : [0];
   // Held here rather than in Base UI so the agent bridge can set it when the caller passes no value.
   const [internal, setInternal] = useState<SliderValue>(props.defaultValue ?? (isRange ? [min, max] : min));
   const current = props.value === undefined ? internal : props.value;
   const change = (next: SliderValue) => {
+    if (disabled) return;
     if (props.value === undefined) setInternal(next);
     props.onChange?.(next as Value);
   };
@@ -86,6 +89,7 @@ export function Slider<Value extends SliderValue = number>(props: SliderProps<Va
     step,
     disabled,
     set: (next) => {
+      if (disabled) return;
       const numbers = (Array.isArray(next) ? next : [next]).map(Number);
       change(isRange ? [numbers[0], numbers[1] ?? numbers[0]] : numbers[0]);
       props.onCommit?.((isRange ? [numbers[0], numbers[1] ?? numbers[0]] : numbers[0]) as Value);
@@ -97,7 +101,7 @@ export function Slider<Value extends SliderValue = number>(props: SliderProps<Va
       ref={rootRef}
       value={current}
       onValueChange={next => change(next as SliderValue)}
-      onValueCommitted={next => props.onCommit?.(next as Value)}
+      onValueCommitted={next => { if (!disabled) props.onCommit?.(next as Value); }}
       min={min}
       max={max}
       step={step}

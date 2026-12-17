@@ -38,7 +38,7 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 
 ## 全部业务与工作区 Screens
 
-以下 74 个页面源码与前述 10 个看板及看板入口共同构成 85 个 Screen。看板入口 `/templates/dashboards` 的源码为 `src/app/templates/(dashboards)/dashboards/page.tsx`。路由组不进入 URL；示例路径使用各模板 mock 中存在的 ID。认证页仅演示界面，创建/编辑和协作默认使用本地数据，不代表已接入后台。
+以下按业务模块列出其余页面源码。看板入口 `/templates/dashboards` 的源码为 `src/app/templates/(dashboards)/dashboards/page.tsx`。路由组不进入 URL；示例路径使用各模板 mock 中存在的 ID。认证页仅演示界面，创建/编辑和协作默认使用本地数据，不代表已接入后台。
 
 ### ecommerce
 
@@ -192,6 +192,6 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 - micellaneous-template：TemplateSurface Block；日历、聊天、文件和表格操作使用 core，页面导航、样例数据与本地状态保留。
 - agent：ConversationHeader Block；AgentTurn、样例来源、流式演示与会话存储保留本地。
 - dashboard-builder：core AppLayout，画廊使用 Panel custom/asChild 保留 Next Link 根节点；8 个变体的路由元数据保留本地。
-- `_shared`：Panel / InfoRow 直接转出 core；Modal 仅保留 onClose 接口适配；Protask 身份、mock 筛选、活动/认证演示不进入 core。
+- `_shared`：Panel / InfoRow 直接转出 core；Modal 仅保留 onClose 接口适配；模板身份、mock 筛选、活动/认证演示不进入 core。
 
 以上为源码适配事实；1440/375 的前后截图、真实点击、移动端与辅助技术验收仍需逐条补齐，不以静态检查替代。

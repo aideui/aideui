@@ -23,4 +23,7 @@ export default function Example() {
 | agents | 否 | `AutonomousAgent[] \| undefined` |
 | tasks | 否 | `AutonomousTask[] \| undefined` |
 | knowledge | 否 | `KnowledgeBase[] \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
+| onSettings | 否 | `((agent: AutonomousAgent) => void) \| undefined` |
+| onViewTasks | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |

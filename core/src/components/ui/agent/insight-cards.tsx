@@ -124,7 +124,8 @@ export function InsightCards({
   className?: string;
 }) {
   const [uncontrolled, setUncontrolled] = useState(0);
-  const index = controlledIndex ?? uncontrolled;
+  const requested = controlledIndex ?? uncontrolled;
+  const index = Number.isInteger(requested) && requested >= 0 && requested < cards.length ? requested : 0;
   const card = cards[index];
   if (!card) return null;
 
@@ -142,10 +143,10 @@ export function InsightCards({
       action={
         cards.length > 1 ? (
           <div className="flex items-center gap-1">
-            <button type="button" onClick={() => go(index - 1)} className="rounded-lg p-1 hover:bg-fg-grey-100" aria-label={previousInsightLabel}>
+            <button type="button" disabled={controlledIndex !== undefined && !onIndexChange} onClick={() => go(index - 1)} className="rounded-lg p-1 hover:bg-fg-grey-100" aria-label={previousInsightLabel}>
               <AltArrowLeftLinear size={14} color="var(--fg-grey-700)" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} className="rounded-lg p-1 hover:bg-fg-grey-100" aria-label={nextInsightLabel}>
+            <button type="button" disabled={controlledIndex !== undefined && !onIndexChange} onClick={() => go(index + 1)} className="rounded-lg p-1 hover:bg-fg-grey-100" aria-label={nextInsightLabel}>
               <AltArrowRightLinear size={14} color="var(--fg-grey-700)" />
             </button>
           </div>
@@ -161,6 +162,7 @@ export function InsightCards({
           <button
             type="button"
             className="inline-flex items-center gap-1 self-start rounded-full bg-accent-soft py-2.5 pl-2.5 pr-3 text-xs font-medium leading-4 tracking-fg text-accent"
+            disabled={!onAsk}
             onClick={() => onAsk?.(card.prompt!, card)}
           >
             <StarsLinear size={14} color="var(--accent)" />

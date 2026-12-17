@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { downloadCsv } from "../../_shared/download-csv";
+
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Avatar,
   AvatarGroup,
   Button,
   CellActions,
+  ConfirmationDialog,
   CellImageText,
   DataTable,
   DonutChart,
@@ -25,10 +28,13 @@ import {
 } from "@aideui/core";
 import { CheckCircleBoldDuotone, UserBoldDuotone, WalletMoneyBoldDuotone } from "@aideui/core/icons";
 import { CrmMetricCard } from "@/blocks/crm-summary/crm-summary";
+import { useLocalList } from "../../_shared/use-local-list";
 import { BASE, BusinessShell } from "../_chrome";
-import { CUSTOMERS, stageColor, wan, type Customer, type CustomerStage } from "../_data";
+import { CUSTOMERS, stageColor, wan, type CustomerStage } from "../_data";
+import { createCustomer, customerNameError, deleteCustomer, phoneError, useCustomerRecords, type CustomerRecord } from "../_records";
 
 const STAGES: Array<CustomerStage | "全部"> = ["全部", "签约", "续约中", "试用", "流失风险"];
+const EMPTY_DRAFT = { name: "", contact: "", phone: "" };
 
 export default function CustomersPage() {
   return (
@@ -41,27 +47,76 @@ export default function CustomersPage() {
 function CustomersContent() {
   const router = useRouter();
   const { toast } = useToast();
-  const [rows, setRows] = useState(CUSTOMERS);
+  const rows = useCustomerRecords();
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState<(typeof STAGES)[number]>("全部");
   const [creating, setCreating] = useState(false);
-  const [draft, setDraft] = useState({ name: "", contact: "", phone: "" });
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const deleting = rows.find(row => row.id === deletingId);
+  const [draft, setDraft] = useState(EMPTY_DRAFT);
 
-  const filtered = useMemo(
-    () => rows.filter((row) => (stage === "全部" || row.stage === stage) && (!query || `${row.name}${row.contact.name}${row.industry}`.includes(query))),
-    [rows, stage, query],
-  );
+  const { table, filtered, selectedItems, size, resetFilters } = useLocalList(rows, {
+    sortBy: {},
+    filter: (row) => (stage === "全部" || row.stage === stage) && (!query || `${row.name}${row.contact.name ?? ""}${row.industry ?? ""}`.includes(query)),
+  });
+  // Retain visible IDs only, even when their positions change.
+  const changeQuery = (update: () => void) => {
+    update();
+    table.onPageChange(1);
+  };
+  const pageStart = (table.currentPage - 1) * size;
+  const paginationLabel = filtered.length ? `第 ${pageStart + 1}-${pageStart + table.rows.length} 家，共 ${filtered.length} 家客户` : "共 0 家客户";
 
-  const columns: ColumnDef<Customer>[] = [
-    { key: "name", header: "客户", minWidth: 220, render: (row) => <div className="flex flex-col"><span className="font-medium text-fg-black">{row.name}</span><span className="text-xs text-fg-grey-700">{row.industry} · {row.region}</span></div> },
-    { key: "contact", header: "联系人", minWidth: 200, render: (row) => <CellImageText src={row.contact.avatar} title={row.contact.name} subtitle={row.contact.title} rounded="full" /> },
-    { key: "plan", header: "方案", minWidth: 160, render: (row) => row.plan },
-    { key: "fee", header: "年费", valueKind: "number", render: (row) => wan(row.annualFee) },
+  const exportRows = selectedItems.length ? selectedItems : filtered;
+  const exportAction = exportRows.length ? {
+    label: selectedItems.length ? `导出选中（${selectedItems.length}）` : "导出筛选结果",
+    onClick: () => downloadCsv("customers.csv", exportRows.map(row => ({
+      编号: row.id, 客户: row.name, 行业: row.industry, 地区: row.region, 联系人: row.contact.name,
+      手机: row.contact.phone, 邮箱: row.contact.email, 方案: row.plan, 年费: row.annualFee, 阶段: row.stage, 负责人: row.owner.name,
+    }))),
+  } : undefined;
+
+  const columns: ColumnDef<CustomerRecord>[] = [
+    {
+      key: "name",
+      header: "客户",
+      minWidth: 220,
+      render: (row) => (
+        <div className="flex flex-col">
+          <span className="font-medium text-fg-black">{row.name}</span>
+          <span className="text-xs text-fg-grey-700">{[row.industry, row.region].filter(Boolean).join(" · ") || "行业、地区待补充"}</span>
+        </div>
+      ),
+    },
+    {
+      key: "contact",
+      header: "联系人",
+      minWidth: 200,
+      render: (row) =>
+        row.contact.avatar && row.contact.name ? (
+          <CellImageText src={row.contact.avatar} title={row.contact.name} subtitle={row.contact.title ?? undefined} rounded="full" />
+        ) : (
+          <div className="flex items-center gap-2">
+            <Avatar alt={row.contact.name ?? ""} initials={row.contact.name ? undefined : "?"} size="md" />
+            <div className="flex flex-col">
+              <span className={row.contact.name ? "text-fg-black" : "text-fg-grey-700"}>{row.contact.name ?? "联系人待补充"}</span>
+              {row.contact.phone && <span className="text-xs text-fg-grey-700">{row.contact.phone}</span>}
+            </div>
+          </div>
+        ),
+    },
+    { key: "plan", header: "方案", minWidth: 160, render: (row) => row.plan ?? <span className="text-fg-grey-700">待定</span> },
+    { key: "fee", header: "年费", valueKind: "number", render: (row) => (row.annualFee === null ? <span className="text-fg-grey-700">—</span> : wan(row.annualFee)) },
     {
       key: "health",
       header: "健康度",
       valueKind: "number",
-      render: (row) => <span className={row.health < 60 ? "font-medium text-fg-red" : "text-fg-black"}>{row.health}</span>,
+      render: (row) =>
+        row.health === null ? (
+          <span className="text-fg-grey-700">—</span>
+        ) : (
+          <span className={row.health < 60 ? "font-medium text-fg-red" : "text-fg-black"}>{row.health}</span>
+        ),
     },
     { key: "owner", header: "负责人", minWidth: 120, render: (row) => <CellImageText src={row.owner.avatar} title={row.owner.name} rounded="full" /> },
     { key: "stage", header: "阶段", width: "w-[110px]", render: (row) => <StatusBadge label={row.stage} color={stageColor[row.stage]} /> },
@@ -71,34 +126,37 @@ function CustomersContent() {
       width: "w-[96px]",
       hideable: false,
       render: (row) => (
-        <CellActions
+        <CellActions showKebab={false}
           actions={["eye", "trash"]}
           onAction={(action) => {
             if (action === "eye") router.push(`${BASE}/customers/${row.id}`);
-            if (action === "trash") {
-              setRows((previous) => previous.filter((item) => item.id !== row.id));
-              toast({ title: `已删除 ${row.name}`, status: "success" });
-            }
+            if (action === "trash") setDeletingId(row.id);
           }}
         />
       ),
     },
   ];
 
+  const nameError = draft.name.trim() ? customerNameError(draft.name) : null;
+  const draftPhoneError = phoneError(draft.phone);
+  const canCreate = Boolean(draft.name.trim()) && !nameError && !draftPhoneError;
+
   const create = () => {
-    if (!draft.name.trim()) return;
-    const id = `c-${Date.now()}`;
-    setRows((previous) => [
-      { ...CUSTOMERS[3], id, name: draft.name.trim(), contact: { ...CUSTOMERS[3].contact, name: draft.contact || "待补充", phone: draft.phone }, stage: "试用", health: 70, since: "2026-11-25" },
-      ...previous,
-    ]);
+    const result = createCustomer(draft);
+    if (!result.ok) {
+      toast({ title: result.error, status: "error" });
+      return;
+    }
     setCreating(false);
-    setDraft({ name: "", contact: "", phone: "" });
-    toast({ title: "客户已创建", status: "success" });
+    setDraft(EMPTY_DRAFT);
+    setQuery("");
+    setStage("全部");
+    resetFilters();
+    toast({ title: `客户 ${result.value.name} 已创建`, status: "success" });
   };
 
   return (
-    <BusinessShell title="客户" secondaryAction={{ label: "导出" }} primaryAction={{ label: "新建客户", onClick: () => setCreating(true) }}>
+    <BusinessShell title="客户" secondaryAction={exportAction} primaryAction={{ label: "新建客户", onClick: () => { setDraft(EMPTY_DRAFT); setCreating(true); } }}>
       <div className="flex flex-col gap-5">
         <Grid columns={{ base: 1, lg: 3 }}>
           <CrmMetricCard
@@ -145,33 +203,42 @@ function CustomersContent() {
         </Grid>
         <Toolbar
           className="flex-col gap-4 lg:flex-row lg:items-center"
-          left={<ToolbarSearchInput placeholder="搜索客户、联系人或行业" value={query} onChange={setQuery} />}
+          left={<ToolbarSearchInput placeholder="搜索客户、联系人或行业" value={query} onChange={(value) => changeQuery(() => setQuery(value))} />}
           right={
             <ToolbarActions>
-              <ToolbarPillTabs color="blue" tabs={STAGES.map((item) => ({ label: item, active: item === stage }))} onChange={(index) => setStage(STAGES[index])} />
+              <ToolbarPillTabs color="blue" tabs={STAGES.map((item) => ({ label: item, active: item === stage }))} onChange={(index) => changeQuery(() => setStage(STAGES[index]))} />
             </ToolbarActions>
           }
         />
-        <DataTable<Customer>
+        <DataTable<CustomerRecord>
           columns={columns}
-          rows={filtered}
-          getRowKey={(row) => row.id}
-          showCheckbox
+          {...table}
           color="blue"
-          showPagination
-          currentPage={1}
-          totalPages={1}
-          paginationLabel={`共 ${filtered.length} 家客户`}
+          paginationLabel={paginationLabel}
           emptyState={
             <div className="flex flex-col items-center gap-3 py-10 text-sm text-fg-grey-700">
               没有符合条件的客户
-              <Button size="sm" variant="tertiary" onClick={() => { setQuery(""); setStage("全部"); }}>
+              <Button size="sm" variant="tertiary" onClick={() => { setQuery(""); setStage("全部"); resetFilters(); }}>
                 清空条件
               </Button>
             </div>
           }
         />
       </div>
+      <ConfirmationDialog
+        open={!!deleting}
+        onOpenChange={open => { if (!open) setDeletingId(null); }}
+        title="删除客户？"
+        description={deleting ? `将删除「${deleting.name}」。相关合同和工单将保留，客户会显示为已删除。` : ""}
+        color="red"
+        confirmLabel="删除"
+        cancelLabel="取消"
+        onCancel={() => setDeletingId(null)}
+        onConfirm={() => {
+          if (deleting && deleteCustomer(deleting.id)) toast({ title: `已删除 ${deleting.name}`, status: "success" });
+          setDeletingId(null);
+        }}
+      />
       <Modal
         open={creating}
         onOpenChange={setCreating}
@@ -181,16 +248,30 @@ function CustomersContent() {
             <Button variant="tertiary" onClick={() => setCreating(false)}>
               取消
             </Button>
-            <Button onClick={create} disabled={!draft.name.trim()}>
+            <Button onClick={create} disabled={!canCreate}>
               创建
             </Button>
           </div>
         }
       >
         <div className="flex flex-col gap-4">
-          <TextField label="客户名称" placeholder="例如：华东电网研究院" value={draft.name} onChange={(value) => setDraft((previous) => ({ ...previous, name: value }))} />
-          <TextField label="联系人" placeholder="姓名" value={draft.contact} onChange={(value) => setDraft((previous) => ({ ...previous, contact: value }))} />
-          <TextField label="联系电话" placeholder="手机号" value={draft.phone} onChange={(value) => setDraft((previous) => ({ ...previous, phone: value }))} />
+          <TextField
+            label="客户名称"
+            placeholder="例如：华东电网研究院"
+            value={draft.name}
+            state={nameError ? "error" : undefined}
+            errorMessage={nameError ?? undefined}
+            onChange={(value) => setDraft((previous) => ({ ...previous, name: value }))}
+          />
+          <TextField label="联系人" placeholder="姓名（可稍后补充）" value={draft.contact} onChange={(value) => setDraft((previous) => ({ ...previous, contact: value }))} />
+          <TextField
+            label="联系电话"
+            placeholder="手机号（可稍后补充）"
+            value={draft.phone}
+            state={draftPhoneError ? "error" : undefined}
+            errorMessage={draftPhoneError ?? undefined}
+            onChange={(value) => setDraft((previous) => ({ ...previous, phone: value }))}
+          />
         </div>
       </Modal>
     </BusinessShell>

@@ -28,10 +28,12 @@ export interface ClientDirectoryProps {
   clients?: ClientRecord[];
   onAdd?: () => void;
   onOpen?: (client: ClientRecord) => void;
+  onEmail?: (client: ClientRecord) => void;
+  onCall?: (client: ClientRecord) => void;
   className?: string;
 }
 
-export function ClientDirectory({ clients = defaultClients, onAdd, onOpen, className }: ClientDirectoryProps) {
+export function ClientDirectory({ clients = defaultClients, onAdd, onOpen, onEmail, onCall, className }: ClientDirectoryProps) {
   const [view, setView] = useState(0);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<Key>>(new Set());
@@ -43,7 +45,7 @@ export function ClientDirectory({ clients = defaultClients, onAdd, onOpen, class
     { key: "phone", header: "电话", minWidth: 130, render: client => <CellMuted>{client.phone}</CellMuted> },
     { key: "projects", header: "合作项目", minWidth: 90, valueKind: "number", render: client => <CellText>{client.projects} 个</CellText> },
     { key: "since", header: "合作起始", minWidth: 110, render: client => <CellMuted>{client.since}</CellMuted> },
-    { key: "open", header: "", minWidth: 48, render: client => <IconButton variant="ghost" color="grey" size="sm" aria-label={`查看${client.name}`} onClick={() => onOpen?.(client)}><EyeLinear size={16} /></IconButton> },
+    { key: "open", header: "", minWidth: 48, render: client => <IconButton variant="ghost" color="grey" size="sm" aria-label={`查看${client.name}`} disabled={!onOpen} onClick={() => onOpen?.(client)}><EyeLinear size={16} /></IconButton> },
   ];
 
   return <section className={cn("flex min-w-0 flex-col gap-4", className)}>
@@ -51,7 +53,7 @@ export function ClientDirectory({ clients = defaultClients, onAdd, onOpen, class
       <ToolbarSearchInput className="w-full sm:w-72" value={query} onChange={setQuery} placeholder="搜索客户、公司或邮箱" />
       <div className="flex flex-wrap items-center gap-3">
         <ButtonGroup ariaLabel="显示方式" shape="pill" items={[{ label: "表格" }, { label: "卡片" }]} activeIndex={view} onChange={setView} />
-        <Button iconLeft={<PlusIcon size={16} />} onClick={onAdd}>新增客户</Button>
+        <Button iconLeft={<PlusIcon size={16} />} disabled={!onAdd} onClick={onAdd}>新增客户</Button>
       </div>
     </div>
     {view === 0
@@ -60,7 +62,7 @@ export function ClientDirectory({ clients = defaultClients, onAdd, onOpen, class
         <Avatar src={client.avatar} alt={client.name} size="xl" />
         <div><p className="text-base font-semibold text-fg-black">{client.name}</p><p className="text-sm text-fg-grey-700">{client.company}</p></div>
         <dl className="grid w-full grid-cols-2 gap-3 rounded-2xl bg-fg-grey-50 p-3 text-sm"><div><dt className="text-xs text-fg-grey-700">合作项目</dt><dd className="mt-1 font-semibold text-fg-black">{client.projects} 个</dd></div><div><dt className="text-xs text-fg-grey-700">合作起始</dt><dd className="mt-1 font-semibold text-fg-black">{client.since.slice(0, 7)}</dd></div></dl>
-        <div className="flex gap-2"><IconButton variant="tertiary" size="sm" aria-label={`给${client.name}发邮件`}><LetterLinear size={16} /></IconButton><IconButton variant="tertiary" size="sm" aria-label={`致电${client.name}`}><PhoneLinear size={16} /></IconButton><Button size="sm" variant="tertiary" onClick={() => onOpen?.(client)}>查看</Button></div>
+        <div className="flex gap-2"><IconButton variant="tertiary" size="sm" disabled={!onEmail} onClick={() => onEmail?.(client)} aria-label={`给${client.name}发邮件`}><LetterLinear size={16} /></IconButton><IconButton variant="tertiary" size="sm" disabled={!onCall} onClick={() => onCall?.(client)} aria-label={`致电${client.name}`}><PhoneLinear size={16} /></IconButton><Button size="sm" variant="tertiary" disabled={!onOpen} onClick={() => onOpen?.(client)}>查看</Button></div>
       </Panel></li>)}</ul>}
   </section>;
 }

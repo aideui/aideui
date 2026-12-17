@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import {
   consumerScenarios,
   createConsumerInstallArgs,
@@ -17,9 +18,33 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "forge-core-consumer-"));
 const tarballDir = path.join(tempRoot, "tarball");
 const keepTemp = process.env.AIDEUI_KEEP_CONSUMER_TMP === "1";
 
+// Only count scripts executed by this route, excluding prefetch links and other
+// routes' chunks (the root fixture intentionally imports StreamingAnswer).
+function verifyInitialJs(consumerRoot) {
+  const output = path.join(consumerRoot, ".next");
+  function routeBytes(route) {
+    const html = fs.readFileSync(path.join(output, "server/app", `${route}.html`), "utf8");
+    const scripts = new Set([...html.matchAll(/<script\b[^>]*\ssrc="\/_next\/(static\/[^"?]+\.js)(?:\?[^"]*)?"/g)].map(match => match[1]));
+    if (!scripts.size) throw new Error(`No initial JS found for /${route}`);
+    let bytes = 0;
+    for (const file of scripts) bytes += gzipSync(fs.readFileSync(path.join(output, file))).length;
+    return bytes;
+  }
+
+  const base = routeBytes("base");
+  for (const [route, limit] of Object.entries({ iconsclient: 15, header: 150, layoutmain: 260 })) {
+    const delta = (routeBytes(route) - base) / 1024;
+    console.log(`Next 16 /${route} initial JS over /base: ${delta.toFixed(2)} KiB gzip (budget < ${limit})`);
+    if (delta >= limit) throw new Error(`Initial JS budget exceeded for /${route}`);
+  }
+}
+
 function verifyScenario({ scenario, tarballPath }) {
   const consumerRoot = path.join(tempRoot, scenario.name);
   fs.cpSync(fixtureRoot, consumerRoot, { recursive: true });
+  if (scenario.name === "next-16") {
+    fs.cpSync(path.join(root, "fixtures/next-16-budgets"), path.join(consumerRoot, "app"), { recursive: true });
+  }
   const packageJsonPath = path.join(consumerRoot, "package.json");
   const consumerPackage = createConsumerPackage(
     JSON.parse(fs.readFileSync(packageJsonPath, "utf8")),
@@ -69,6 +94,7 @@ function verifyScenario({ scenario, tarballPath }) {
 
   const buildId = path.join(consumerRoot, ".next/BUILD_ID");
   if (!fs.existsSync(buildId)) throw new Error("consumer build did not produce .next/BUILD_ID");
+  if (scenario.name === "next-16") verifyInitialJs(consumerRoot);
 
   const htmlPath = path.join(consumerRoot, ".next/server/app/index.html");
   if (!fs.existsSync(htmlPath)) {

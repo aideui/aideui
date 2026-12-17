@@ -52,3 +52,24 @@ test("commands and examples are usable as written", () => {
     }
   }
 });
+
+test("copied family TSX examples typecheck against the built public package", () => {
+  const files = new Map();
+  for (const slug of specific.family) {
+    for (const [, snippet] of taskPromptFor(slug).matchAll(/```tsx\n([\s\S]*?)```/g)) {
+      files.set(path.join(root, "examples", slug.replace("/", "-") + "-" + files.size + ".tsx"), snippet);
+    }
+  }
+  const options = {
+    strict: true, noEmit: true, skipLibCheck: true, types: [],
+    target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler, jsx: ts.JsxEmit.ReactJSX,
+  };
+  const host = ts.createCompilerHost(options);
+  const readFile = host.readFile;
+  host.readFile = file => files.get(file) ?? readFile(file);
+  const program = ts.createProgram([...files.keys()], options, host);
+  assert.ok(program.getSourceFile(path.join(root, "core/dist/index.d.ts")), "missing public Core declarations");
+  const diagnostics = ts.getPreEmitDiagnostics(program);
+  assert.equal(diagnostics.length, 0, ts.formatDiagnostics(diagnostics, host));
+});

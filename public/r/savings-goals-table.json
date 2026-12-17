@@ -15,7 +15,7 @@
         "title": "钱包页"
       }
     ],
-    "example": "import { SavingsGoalsTable } from \"@/components/blocks/savings-goals-table\";\n\nexport default function Example() {\n  return (<SavingsGoalsTable onCreate={goal => console.log(goal.title)} />);\n}\n",
+    "example": "\"use client\";\n\nimport { SavingsGoalsTable } from \"@/components/blocks/savings-goals-table\";\n\nexport default function Example() {\n  return (<SavingsGoalsTable onCreate={goal => console.log(goal.title)} />);\n}\n",
     "props": [
       {
         "component": "SavingsGoalsTable",

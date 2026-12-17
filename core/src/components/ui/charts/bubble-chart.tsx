@@ -47,11 +47,12 @@ const LAYOUTS: Record<number, LayoutPreset> = {
 };
 
 export function BubbleChart({ bubbles, accent = "blue", height = 240 }: BubbleChartProps) {
-  const count = bubbles.length;
+  const valid = bubbles.filter(bubble => Number.isFinite(bubble.value) && bubble.value >= 0);
+  const count = valid.length;
   const layout = LAYOUTS[count] ?? LAYOUTS[4];
 
   // Sort by value desc so largest gets largest preset slot.
-  const sorted = [...bubbles].sort((a, b) => b.value - a.value);
+  const sorted = valid.sort((a, b) => b.value - a.value);
   const rampFallback = rampColors(accent, sorted.length);
 
   return (
@@ -63,6 +64,7 @@ export function BubbleChart({ bubbles, accent = "blue", height = 240 }: BubbleCh
         return (
           <div
             key={i}
+            title={bubble.label}
             className={cn(
               "absolute rounded-full flex items-center justify-center text-white font-semibold leading-8 tracking-fg",
               color,

@@ -186,12 +186,12 @@ function ChartCard({ title, subtitle, wide, labels, series, legend }: { title: s
   </div>;
 }
 
-function RankCard({ title, subtitle, items, round }: { title: string; subtitle: string; items: RankItem[]; round?: boolean }) {
+function RankCard({ title, subtitle, items, round, ranking, onRankAction }: { ranking: "token" | "chat" | "user"; onRankAction?: AiWorkspaceOverviewProps["onRankAction"]; title: string; subtitle: string; items: RankItem[]; round?: boolean }) {
   return <ListGroup
     title={title}
     subtitle={subtitle}
     color="blue"
-    action={<KebabMenu accent="blue" items={[{ label: "查看完整榜单" }, { label: "导出 Excel" }]} />}
+    action={onRankAction && <KebabMenu accent="blue" items={[{ label: "查看完整榜单", onSelect: () => onRankAction("view", ranking, items) }, { label: "导出 Excel", onSelect: () => onRankAction("export", ranking, items) }]} />}
     items={items.length
       ? <div className="flex flex-col divide-y divide-fg-grey-100">{items.map((item, index) => <RankRow key={item.id} rank={index + 1} item={item} round={round} />)}</div>
       : <p className="py-6 text-center text-sm text-fg-grey-500">暂无数据</p>}
@@ -204,6 +204,8 @@ export interface AiWorkspaceOverviewProps {
   tokenRank?: RankItem[];
   chatRank?: RankItem[];
   userRank?: RankItem[];
+  onCreate?: (kind: "agent" | "workflow" | "knowledge" | "web" | "tool" | "model") => void;
+  onRankAction?: (action: "view" | "export", ranking: "token" | "chat" | "user", items: RankItem[]) => void;
   className?: string;
 }
 
@@ -213,6 +215,8 @@ export function AiWorkspaceOverview({
   tokenRank = defaultTokenRank,
   chatRank = defaultChatRank,
   userRank = defaultUserRank,
+  onCreate,
+  onRankAction,
   className = "",
 }: AiWorkspaceOverviewProps) {
   const [rangeIndex, setRangeIndex] = useState(0);
@@ -231,8 +235,15 @@ export function AiWorkspaceOverview({
       breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "工作台" }]} />}
       askAi={{ placeholder: "问问工作台的数据…", suggestions: ["本周哪个智能体最活跃？", "Tokens 消耗为什么上涨？"], onSend: () => "本周对话量最高的是「售后问答助手」，占全部对话的 38%。Tokens 上涨主要来自周四、周五的退换货咨询高峰。" }}
       actions={<div className="flex flex-wrap items-center gap-2">
-        <KebabMenu accent="blue" items={[{ label: "简单 Agent" }, { label: "高级工作流" }, { label: "通用知识库" }, { label: "Web 知识库" }, { label: "添加工具" }, { label: "添加模型" }]} />
-        <Button color="blue" iconLeft={<PlusIcon size={16} />}>新建应用智能体</Button>
+        {onCreate && <KebabMenu accent="blue" items={[
+          { label: "简单 Agent", onSelect: () => onCreate("agent") },
+          { label: "高级工作流", onSelect: () => onCreate("workflow") },
+          { label: "通用知识库", onSelect: () => onCreate("knowledge") },
+          { label: "Web 知识库", onSelect: () => onCreate("web") },
+          { label: "添加工具", onSelect: () => onCreate("tool") },
+          { label: "添加模型", onSelect: () => onCreate("model") },
+        ]} />}
+        <Button color="blue" iconLeft={<PlusIcon size={16} />} disabled={!onCreate} onClick={() => onCreate?.("agent")}>新建应用智能体</Button>
       </div>}
       className="flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0 [&>div:first-child]:sm:min-w-48 [&>div:last-child]:sm:flex-wrap"
     />
@@ -276,9 +287,9 @@ export function AiWorkspaceOverview({
         <p className="text-sm text-fg-grey-500">与监控统计使用同一时间范围</p>
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <RankCard title="Tokens 消耗" subtitle="应用智能体" items={tokenRank} />
-        <RankCard title="对话次数" subtitle="应用智能体" items={chatRank} />
-        <RankCard title="Tokens 消耗" subtitle="用户" items={userRank} round />
+        <RankCard title="Tokens 消耗" subtitle="应用智能体" items={tokenRank} ranking="token" onRankAction={onRankAction} />
+        <RankCard title="对话次数" subtitle="应用智能体" items={chatRank} ranking="chat" onRankAction={onRankAction} />
+        <RankCard title="Tokens 消耗" subtitle="用户" items={userRank} ranking="user" onRankAction={onRankAction} round />
       </div>
     </div>
   </div>;

@@ -7,6 +7,7 @@ import type { MotionPreference } from "../../../lib/motion";
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useReducedMotion } from "../../../internal/motion";
 import { cn } from "../../../lib/utils";
 import { useAgentControl } from "../../../lib/agent-control";
@@ -59,7 +60,7 @@ export function Toggle({
   motion = "auto",
   onChange,
   color = "blue",
-  disabled = false,
+  disabled: ownDisabled = false,
   size = "md",
   ariaLabel = "开关",
   draggable = false,
@@ -67,6 +68,7 @@ export function Toggle({
   name,
   value,
 }: ToggleProps) {
+  const disabled = useInheritedDisabled(ownDisabled);
   const [internalChecked, setInternalChecked] = useState(defaultChecked);
   const active = checked ?? internalChecked;
   const noMotion = useReducedMotion(motion);
@@ -218,7 +220,7 @@ export function RadioButton({
   checked = false,
   onChange,
   color = "blue",
-  disabled = false,
+  disabled: ownDisabled = false,
   ariaLabel = "单选项",
 }: {
   checked?: boolean;
@@ -227,6 +229,7 @@ export function RadioButton({
   disabled?: boolean;
   ariaLabel?: string;
 }) {
+  const disabled = useInheritedDisabled(ownDisabled);
   return (
     <button
       type="button"
@@ -271,7 +274,7 @@ export function RadioWithLabel({
   color = "blue",
   radioPosition = "left",
   dotColor,
-  disabled = false,
+  disabled: ownDisabled = false,
   className,
   tabIndex,
 }: {
@@ -285,6 +288,7 @@ export function RadioWithLabel({
   className?: string;
   tabIndex?: number;
 }) {
+  const disabled = useInheritedDisabled(ownDisabled);
   const accent = formAccents[color];
 
   const radioEl = <RadioVisual checked={checked} color={color} />;
@@ -344,7 +348,7 @@ export function CheckboxWithLabel({
   icon,
   avatar,
   dotColor,
-  disabled = false,
+  disabled: ownDisabled = false,
   name,
   value,
   className,
@@ -364,6 +368,7 @@ export function CheckboxWithLabel({
   disabled?: boolean;
   className?: string;
 }) {
+  const disabled = useInheritedDisabled(ownDisabled);
   const accent = formAccents[color];
 
   const checkboxEl = (
@@ -404,7 +409,7 @@ export function CheckboxWithLabel({
       disabled={disabled}
       name={name}
       value={value}
-      onCheckedChange={(next) => onChange?.(next)}
+      onCheckedChange={(next) => { if (!disabled) onChange?.(next); }}
       className={cn(
         "inline-flex items-start gap-2 overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-blue rounded-md",
         disabled && "opacity-60 cursor-not-allowed",

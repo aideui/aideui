@@ -1,9 +1,10 @@
 "use client";
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { useCallback, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { MotionPreference } from "../../../lib/motion";
 import { useReducedMotion } from "../../../internal/motion";
+import { useInheritedDisabled } from "../../../internal/form-bridge";
 import { cn } from "../../../lib/utils";
 import { useAgentControl } from "../../../lib/agent-control";
 import { AltArrowDownLinear, CheckCircleLinear, CloseCircleLinear } from "../../../icons";
@@ -112,8 +113,9 @@ export function SelectOption(props: SelectOptionProps) {
   const effectiveMotion = reduced ? "none" : motion;
   const accent = formAccents[color];
 
-  const isError = state === "error";
-  const isDisabled = state === "disabled";
+  // A disabled Fieldset / FormField disables the field like `state="disabled"`: look, keyboard, agent.
+  const isDisabled = useInheritedDisabled(state === "disabled");
+  const isError = state === "error" && !isDisabled;
   const isMultiple = type === "multiple";
   const isImage = type === "image";
   const isGrey = bgVariant === "grey";
@@ -132,7 +134,7 @@ export function SelectOption(props: SelectOptionProps) {
     if (isDisabled && open) setOpen(false);
   }, [isDisabled, open]);
 
-  // Single selection change: the new label slides in.
+  // Single selection change: a brief fade keeps the new label in place.
   const selectionKey = selectedValues.join("\u0000");
   const previousSelection = useRef(selectionKey);
   useLayoutEffect(() => {
@@ -140,9 +142,9 @@ export function SelectOption(props: SelectOptionProps) {
     previousSelection.current = selectionKey;
     if (!changed || reduced || isMultiple) return;
     const animation = contentRef.current?.animate?.([
-      { opacity: .4, transform: "translateY(5px)" },
-      { opacity: 1, transform: "translateY(0)" },
-    ], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+      { opacity: .65 },
+      { opacity: 1 },
+    ], { duration: 140, easing: "cubic-bezier(.2,.8,.2,1)" });
     return () => animation?.cancel();
   }, [selectionKey, reduced, isMultiple]);
 
@@ -165,15 +167,16 @@ export function SelectOption(props: SelectOptionProps) {
   // 默认宽度：single=200, multiple=248；业务可以通过 `width` prop 自定义。
   const defaultWidth = isMultiple ? "248px" : "200px";
   const triggerStyle = { width: width ?? defaultWidth, maxWidth: "100%" };
-  const surfaceStyle = {
-    "--forge-motion-enter-duration": "280ms",
-    "--forge-motion-exit-duration": "160ms",
-  } as CSSProperties;
-
   const triggerState = cn(
-    isError && "bg-fg-red-50 outline-fg-red",
+    isError && "bg-[var(--status-red-bg)] outline-fg-red",
     isDisabled && "bg-fg-grey-200 outline-fg-grey-200 cursor-not-allowed",
-    !isError && !isDisabled && cn(isGrey ? "bg-fg-grey-50" : "bg-background", "outline-fg-grey-100", openOutline[color]),
+    !isDisabled && "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] data-popup-open:outline-2 data-popup-open:outline-offset-[-2px]",
+    !isError && !isDisabled && cn(
+      isGrey ? "bg-fg-grey-50" : "bg-background",
+      "forge-field-interactive outline-fg-grey-200",
+      openOutline[color],
+      "group-data-[invalid]/field:bg-[var(--status-red-bg)] group-data-[invalid]/field:outline-fg-red",
+    ),
   );
 
   return (
@@ -191,6 +194,7 @@ export function SelectOption(props: SelectOptionProps) {
           multiple={isMultiple}
           value={isMultiple ? selectedValues : (props.value as string | undefined) ?? null}
           onValueChange={(next) => {
+            if (isDisabled) return;
             if (isMultiple) (props.onChange as ((value: string[]) => void) | undefined)?.((next as string[] | null) ?? []);
             else if (next != null) (props.onChange as ((value: string) => void) | undefined)?.(next as string);
           }}
@@ -209,7 +213,7 @@ export function SelectOption(props: SelectOptionProps) {
             aria-disabled={isDisabled}
             data-motion={effectiveMotion}
             className={cn(
-              "forge-motion-trigger flex items-center gap-2 px-4 py-3 outline outline-1 outline-offset-[-1px] transition-all cursor-pointer overflow-hidden",
+              "forge-motion-trigger flex items-center gap-2 px-4 py-3 outline outline-1 outline-offset-[-1px] overflow-hidden",
               shapeClass,
               isMultiple ? "min-h-12" : selectedItems[0]?.description ? "min-h-12 py-2" : "h-12",
               triggerState,
@@ -248,10 +252,9 @@ export function SelectOption(props: SelectOptionProps) {
                   <span
                     className={cn(
                       "block truncate text-sm font-normal leading-5 tracking-fg",
-                      isError && "text-fg-red",
                       isDisabled && "text-fg-grey-700",
-                      !selectedItems.length && !isError && "text-fg-grey-700",
-                      selectedItems.length > 0 && !isError && !isDisabled && "text-fg-black",
+                      !selectedItems.length && (isError ? "text-fg-grey-800" : "text-fg-grey-700 group-data-[invalid]/field:text-fg-grey-800"),
+                      selectedItems.length > 0 && !isDisabled && "text-fg-black",
                     )}
                   >{selectedItems[0]?.label ?? placeholder}</span>
                   {selectedItems[0]?.description && <span className="block truncate text-xs font-normal leading-4 tracking-fg text-fg-grey-700">{selectedItems[0].description}</span>}
@@ -259,7 +262,7 @@ export function SelectOption(props: SelectOptionProps) {
               </div>
             )}
             <span className="forge-chevron w-6 h-6 flex items-center justify-center shrink-0" data-motion={effectiveMotion} data-expanded={open}>
-              <AltArrowDownLinear size={20} className={isError ? "text-fg-red" : "text-fg-grey-700"} />
+              <AltArrowDownLinear size={20} className={isError ? "text-fg-red" : "text-fg-grey-700 group-data-[invalid]/field:text-fg-red"} />
             </span>
           </SelectPrimitive.Trigger>
           <SelectPrimitive.Portal>
@@ -279,7 +282,6 @@ export function SelectOption(props: SelectOptionProps) {
                   }
                 }}
                 className="forge-popup flex w-max min-w-(--anchor-width) max-w-(--available-width) max-h-[min(var(--available-height),15rem)] py-2 bg-background rounded-xl outline outline-1 outline-offset-[-1px] outline-fg-grey-100 shadow-[0px_4px_30px_0px_rgba(77,84,100,0.05)] overflow-hidden"
-                style={surfaceStyle}
               >
                 <SelectPrimitive.List className="flex-1 flex flex-col overflow-y-auto overscroll-contain outline-none">
                   {options.length === 0 && <div className="px-4 py-3 text-sm leading-5 tracking-fg text-fg-grey-500">{emptyLabel}</div>}
@@ -303,7 +305,7 @@ export function SelectOption(props: SelectOptionProps) {
                       {/* Reserve the same check column for all rows. */}
                       <SelectPrimitive.ItemIndicator
                         keepMounted
-                        className={cn("inline-flex size-[22px] shrink-0 items-center justify-center opacity-0 scale-[.65] data-selected:opacity-100 data-selected:scale-100", !reduced && "transition-[opacity,scale] duration-300", accent.text)}
+                        className={cn("inline-flex size-[22px] shrink-0 items-center justify-center opacity-0 scale-[.65] data-selected:opacity-100 data-selected:scale-100", !reduced && "transition-[opacity,scale] duration-(--forge-motion-feedback-duration)", accent.text)}
                       >
                         <CheckCircleLinear size={22} />
                       </SelectPrimitive.ItemIndicator>

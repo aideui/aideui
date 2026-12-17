@@ -56,11 +56,11 @@ export function FileManager({ files = defaultFiles, onUpload, onOpen, onDelete, 
 
   return <section className={cn("flex min-w-0 flex-col gap-6", className)}>
     <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-      <div className="-mx-1 min-w-0 fg-scrollbar-hidden overflow-x-auto px-1 pb-1"><ButtonGroup ariaLabel="文件类型" shape="pill" items={views.map(label => ({ label }))} activeIndex={view} onChange={setView} /></div>
+      <div className="min-w-0 fg-scrollbar-hidden overflow-x-auto pb-1"><ButtonGroup ariaLabel="文件类型" shape="pill" items={views.map(label => ({ label }))} activeIndex={view} onChange={setView} /></div>
       <div className="flex min-w-0 flex-wrap items-center gap-3">
         {selected.size > 0 && <span className="text-sm text-fg-grey-700">已选 {selected.size} 项</span>}
         <ToolbarSearchInput className="w-full sm:w-60" value={query} onChange={setQuery} placeholder="搜索文件" />
-        <Button iconLeft={<PlusIcon size={16} />} onClick={onUpload}>上传文件</Button>
+        <Button iconLeft={<PlusIcon size={16} />} disabled={!onUpload} onClick={onUpload}>上传文件</Button>
       </div>
     </div>
     {groups.length ? groups.map(group => <div key={group.title} className="flex flex-col gap-4">
@@ -68,7 +68,7 @@ export function FileManager({ files = defaultFiles, onUpload, onOpen, onDelete, 
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">{group.items.map(file => <li key={file.id}>
         <Panel variant="custom" className={cn("rounded-card border bg-background p-4 transition-colors", selected.has(file.id) ? "border-fg-blue" : "border-fg-grey-200")}>
           <div className="flex items-start justify-between"><Checkbox color="blue" checked={selected.has(file.id)} onChange={value => toggle(file.id, value)} aria-label={`选择${file.name}`} /><CellActions actions={[]} onKebab={() => setPendingDelete(file)} /></div>
-          <Button variant="unstyled" type="button" className="flex w-full flex-col items-center gap-4 pt-4 text-center" onClick={() => onOpen?.(file)}>
+          <Button variant="unstyled" type="button" className="flex w-full flex-col items-center gap-4 pt-4 text-center" disabled={!onOpen} onClick={() => onOpen?.(file)}>
             <FileTypeIcon fileName={file.kind === "folder" ? "folder" : `${file.name}.${file.kind}`} className="h-16 w-16" />
             <span className="w-full"><span className="block truncate text-sm font-medium text-fg-black">{file.name}</span><span className="mt-1 block text-xs text-fg-grey-500">{file.meta}</span></span>
           </Button>

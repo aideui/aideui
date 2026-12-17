@@ -50,8 +50,8 @@ export default function ChartCasePage() {
             <DonutChart
               segments={[
                 { value: 40, color: "bg-fg-violet" },
-                { value: 30, color: "bg-blue-600" },
-                { value: 20, color: "bg-emerald-500" },
+                { value: 30, color: "bg-fg-blue-600" },
+                { value: 20, color: "bg-fg-green-500" },
                 { value: 10, color: "bg-fg-yellow" },
               ]}
               centerValue="$8.4k"
@@ -222,6 +222,7 @@ export default function ChartCasePage() {
           <ChartCard title="Title Here" subtitle="Text Here" size="4col" width="fixed">
             <DonutChart
               size="md"
+              mode="progress"
               segments={[
                 { value: 50 },
                 { value: 25 },
@@ -606,8 +607,8 @@ export default function ChartCasePage() {
               size="sm"
               segments={[
                 { value: 45, color: "bg-fg-violet" },
-                { value: 30, color: "bg-blue-600" },
-                { value: 25, color: "bg-emerald-500" },
+                { value: 30, color: "bg-fg-blue-600" },
+                { value: 25, color: "bg-fg-green-500" },
               ]}
               centerValue="75%"
               trend="+10%"

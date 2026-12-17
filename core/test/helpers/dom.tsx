@@ -9,6 +9,8 @@ export function setup() {
   Object.assign(globalThis, {
     IS_REACT_ACT_ENVIRONMENT: true,
     window, self: window, document: window.document,
+    // jsdom EventTarget requires listener signals created by a DOM AbortController.
+    AbortController: window.AbortController, AbortSignal: window.AbortSignal,
     HTMLElement: window.HTMLElement, HTMLInputElement: window.HTMLInputElement, Element: window.Element, Node: window.Node,
     Event: window.Event, MouseEvent: window.MouseEvent, KeyboardEvent: window.KeyboardEvent, FocusEvent: window.FocusEvent, InputEvent: window.InputEvent,
     PointerEvent: window.MouseEvent, NodeFilter: window.NodeFilter, HTMLButtonElement: window.HTMLButtonElement, SVGElement: window.SVGElement, ShadowRoot: window.ShadowRoot, MutationObserver: window.MutationObserver,

@@ -674,7 +674,7 @@ body:has(.workspace-product) dialog button[aria-label] .solar-close-circle-linea
 
 .compact-board-header { padding:0; }
 .project-header .compact-board-toolbar { flex-direction:row; align-items:center; min-height:40px; gap:16px; }
-.compact-board-toolbar h1 { margin:0; white-space:nowrap; }
+.compact-board-toolbar h1 { margin:0; min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
 .compact-board-toolbar > div { flex-wrap:wrap; justify-content:flex-end; }
 .workspace-view-scopes { display:flex; flex-direction:column; gap:16px; }
 

@@ -41,7 +41,7 @@ export const defaultTopbarMenu: AppLayoutMenuSection[] = [
 
 function SamplePage() {
   return <div className="flex flex-col gap-5">
-    <PageTitleToolbar title="经营概览" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "经营", href: "#overview" }, { label: "概览" }]} />} actions={<Button color="blue">导出日报</Button>} />
+    <PageTitleToolbar title="经营概览" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "经营", href: "#overview" }, { label: "概览" }]} />} actions={<Button disabled color="blue">导出日报</Button>} />
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 [&>*]:!w-full">
       <StatCard title="今日成交" value="¥86,420" trend="12%" trendDirection="up" subtitle="较昨日" theme="white" width="full" />
       <StatCard title="待发货" value="38" subtitle="其中 6 单超过 24 小时" theme="white" width="full" />
@@ -65,6 +65,7 @@ export function LayoutTopbarProfile({ menuSections = defaultTopbarMenu, children
     appSubtitle="华东大区"
     menuSections={menuSections}
     profilePosition="topbar"
+    sidebarWidth="clamp(12rem, calc(100vw - 36rem), 16rem)"
     profile={{ name: "张宁", role: "运营负责人", avatar: "/images/team/edward-allen.png" }}
     topbarLeftMode="search"
     searchPlaceholder="搜索订单、商品或客户"

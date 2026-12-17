@@ -23,6 +23,26 @@
 export type DescriptionItemLead = ListItemIconLead | ListItemImageLead;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="icon"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"icon"` |  |
+| `icon` | 必填 | `ReactNode` |  |
+| `color` | 选填 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| "black" \| "red" \| undefined` |  |
+| `variant` | 选填 | `"solid" \| "light" \| "neutral" \| undefined` |  |
+| `size` | 选填 | `"lg" \| "md" \| "sm" \| "xs" \| undefined` |  |
+
+### `kind="image"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"image"` |  |
+| `src` | 必填 | `string` |  |
+| `alt` | 选填 | `string \| undefined` |  |
+
 ## ListItem (value)
 
 ```ts
@@ -87,6 +107,37 @@ export type ListItemLead =
   | ListItemAvatarLead
   | ListItemImageLead;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="icon"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"icon"` |  |
+| `icon` | 必填 | `ReactNode` |  |
+| `color` | 选填 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| "black" \| "red" \| undefined` |  |
+| `variant` | 选填 | `"solid" \| "light" \| "neutral" \| undefined` |  |
+| `size` | 选填 | `"lg" \| "md" \| "sm" \| "xs" \| undefined` |  |
+
+### `kind="avatar"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"avatar"` |  |
+| `src` | 选填 | `string \| undefined` |  |
+| `initials` | 选填 | `string \| undefined` |  |
+| `alt` | 选填 | `string \| undefined` |  |
+| `online` | 选填 | `boolean \| undefined` |  |
+| `size` | 选填 | `"lg" \| "md" \| "sm" \| "xs" \| "2xl" \| "xl" \| undefined` |  |
+
+### `kind="image"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"image"` |  |
+| `src` | 必填 | `string` |  |
+| `alt` | 选填 | `string \| undefined` |  |
 
 ## 选型
 

@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AddCircleLinear, CloudDownloadLinear } from "@aideui/core/icons";
 import {
+  Button,
   CellActions,
   CellImageText,
   CellText,
@@ -12,17 +13,29 @@ import {
   StatusBadge,
   Toolbar,
   ToolbarActions,
-  ToolbarDatepicker,
   ToolbarSearchInput,
+  ToolbarSelectDropdown,
   ToolbarShowSelect,
 } from "@aideui/core";
 import type { ColumnDef } from "@aideui/core";
-import {
-  ProtaskDeleteDialog,
-  ProtaskFilterTrigger,
-} from "../../_shared/protask-actions";
+import { downloadCsv } from "../../_shared/download-csv";
+import { useLocalList } from "../../_shared/use-local-list";
 import { FinancePageHeader, FinanceTemplateShell, financeStatusColor } from "../_chrome";
-import { invoices, type Invoice } from "../_data";
+import { FinanceDateFilter, matchesMonth } from "../_date-filter";
+import { toInvoiceRow, type Invoice } from "../_data";
+import { InvoiceDeleteConfirmDialog } from "./_invoice-dialogs";
+import { deleteInvoiceRecord, downloadInvoice, getInvoiceRecord, useInvoiceRecords } from "./_invoice-store";
+
+const pageSizeOptions = [3, 5, 10].map((size) => ({ label: String(size), value: String(size) }));
+const statusOptions = [
+  { label: "All status", value: "" },
+  ...(["Paid", "Pending", "Overdue", "Draft"] as const).map((status) => ({ label: status, value: status })),
+];
+const dateValue = (text: string) => {
+  const time = Date.parse(text);
+  return Number.isNaN(time) ? 0 : time;
+};
+const amountValue = (text: string) => Number(text.replace(/[^0-9.-]/g, "")) || 0;
 
 export default function FinanceInvoicesPage() {
   return (
@@ -35,11 +48,40 @@ export default function FinanceInvoicesPage() {
 function FinanceInvoicesContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [deleteTarget, setDeleteTarget] = useState<Invoice | null>(null);
+  const invoices = useInvoiceRecords().map(toInvoiceRow);
+  const [targetId, setTargetId] = useState<string | null>(null);
   const dialog = searchParams.get("dialog");
+  const fromLink = (dialog === "delete" || dialog === "invoice-delete") && searchParams.getAll("id").length === 1
+    ? searchParams.get("id") : null;
+  const deleteTarget = invoices.find(row => row.id === (targetId ?? fromLink));
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("");
+  const [month, setMonth] = useState("");
+  const needle = query.trim().toLowerCase();
+  const { table, selectedItems, size, setSize, resetFilters, clearSelection } = useLocalList(invoices, {
+    initialSize: 5,
+    filter: (row) =>
+      matchesMonth(row.invoiceDate, month) &&
+      (!status || row.status === status) &&
+      (!needle || [row.invoiceNumber, row.billTo, row.email, row.amount].some((text) => text.toLowerCase().includes(needle))),
+    sortBy: {
+      billTo: (row) => row.billTo,
+      amount: (row) => amountValue(row.amount),
+      invoiceDate: (row) => dateValue(row.invoiceDate),
+      dueDate: (row) => dateValue(row.dueDate),
+    },
+  });
   const closeDialog = () => {
-    setDeleteTarget(null);
+    setTargetId(null);
     if (dialog) router.replace("/templates/finance-template/invoices");
+  };
+  const confirmDelete = () => {
+    if (deleteTarget) deleteInvoiceRecord(deleteTarget.id);
+    closeDialog();
+  };
+  const download = (id: string) => {
+    const record = getInvoiceRecord(id);
+    if (record) downloadInvoice(record);
   };
   const columns: ColumnDef<Invoice>[] = [
     { key: "invoiceNumber", header: "ID", width: "w-[150px]", render: (row) => <CellText>{row.invoiceNumber}</CellText> },
@@ -60,7 +102,7 @@ function FinanceInvoicesContent() {
       width: "w-[120px]",
       render: (row) => (
         <div className="flex h-10 items-center justify-center gap-2">
-          <IconButton type="button" color="grey" variant="ghost" size="sm" shape="square" aria-label="Download invoice">
+          <IconButton type="button" color="grey" variant="ghost" size="sm" shape="square" aria-label={`Download invoice for ${row.billTo}`} onClick={() => download(row.id)}>
             <CloudDownloadLinear size={16} />
           </IconButton>
           <CellActions
@@ -68,7 +110,7 @@ function FinanceInvoicesContent() {
             showKebab={false}
             onAction={(action) => {
               if (action === "eye") router.push(`/templates/finance-template/invoices/${row.id}`);
-              if (action === "trash") setDeleteTarget(row);
+              if (action === "trash") setTargetId(row.id);
             }}
           />
         </div>
@@ -86,16 +128,50 @@ function FinanceInvoicesContent() {
           primaryAction={{ label: "Add Invoice", icon: <AddCircleLinear size={18} />, onClick: () => router.push("/templates/finance-template/invoices/new") }}
         />
         <Toolbar
-          className="flex-col gap-4 lg:flex-row lg:items-center"
-          left={<ToolbarSearchInput placeholder="Search. . ." />}
-          right={<ToolbarActions><ToolbarDatepicker label="Select Dates" /><ProtaskFilterTrigger color="blue" /><ToolbarShowSelect value="10" /></ToolbarActions>}
+          className="gap-4 sm:max-lg:flex-col sm:max-lg:items-stretch lg:items-center"
+          locale="en"
+          left={
+            <ToolbarSearchInput
+              placeholder="Search. . ."
+              ariaLabel="Search invoices"
+              value={query}
+              onChange={(next) => {
+                setQuery(next);
+                resetFilters();
+              }}
+            />
+          }
+          right={
+            <ToolbarActions>
+              <FinanceDateFilter label="Invoice date" dates={invoices.map((row) => row.invoiceDate)} value={month} onChange={(next) => { setMonth(next); resetFilters(); }} />
+              <ToolbarSelectDropdown
+                value={status}
+                options={statusOptions}
+                onChange={(next) => {
+                  setStatus(next);
+                  resetFilters();
+                }}
+              />
+              <ToolbarShowSelect locale="en" value={String(size)} options={pageSizeOptions} onChange={(next) => setSize(Number(next))} />
+            </ToolbarActions>
+          }
+          selection={{
+            count: selectedItems.length,
+            onClear: clearSelection,
+            actions: (
+              <Button color="blue" variant="tertiary" size="sm" onClick={() => downloadCsv("finance-invoices-selected.csv", selectedItems)}>
+                Export selected
+              </Button>
+            ),
+          }}
         />
-        <DataTable<Invoice> columns={columns} rows={invoices} color="blue" showCheckbox checkboxColor="blue" showPagination currentPage={1} totalPages={5} paginationLabel="Showing 1-10 from 100" />
-        <ProtaskDeleteDialog
-          open={!!deleteTarget || dialog === "delete" || dialog === "invoice-delete"}
+        <DataTable<Invoice> locale="en" columns={columns} {...table} color="blue" checkboxColor="blue" />
+        <InvoiceDeleteConfirmDialog
+          open={!!deleteTarget}
           title="Delete Invoice?"
-          description="Do you want to delete this invoice? This action can't be undone"
-          onClose={closeDialog}
+          description={deleteTarget ? `Do you want to delete invoice ${deleteTarget.invoiceNumber} for ${deleteTarget.billTo}? This action can't be undone` : "Do you want to delete this invoice? This action can't be undone"}
+          onCancel={closeDialog}
+          onConfirm={confirmDelete}
         />
       </div>
     </FinanceTemplateShell>

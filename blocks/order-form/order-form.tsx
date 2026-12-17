@@ -48,10 +48,11 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 export interface OrderFormProps {
   products?: OrderProduct[];
   onSubmit?: (draft: OrderDraft) => void;
+  onView?: (order: OrderDraft) => void;
   className?: string;
 }
 
-export function OrderForm({ products = defaultOrderProducts, onSubmit, className = "" }: OrderFormProps) {
+export function OrderForm({ products = defaultOrderProducts, onSubmit, onView, className = "" }: OrderFormProps) {
   const [step, setStep] = useState(1);
   const [done, setDone] = useState(false);
   const [draft, setDraft] = useState<OrderDraft>({ quantities: { watch: 2, headphones: 1 }, customer: "", phone: "", email: "", address: "", delivery: "express", payment: "transfer", note: "" });
@@ -93,7 +94,7 @@ export function OrderForm({ products = defaultOrderProducts, onSubmit, className
         <span className="text-fg-green-500"><CheckCircleBold size={56} /></span>
         <h2 className="text-xl font-semibold text-fg-black">订单已提交</h2>
         <p className="text-sm text-fg-grey-600">订单号 SO-20261109-019，应收 {money(total)}。仓库会在 24 小时内安排发货，客户将收到短信通知。</p>
-        <div className="mt-3 flex gap-2"><Button color="blue" variant="secondary" onClick={() => { setDone(false); setStep(1); setDraft(current => ({ ...current, customer: "", phone: "", email: "", address: "", note: "" })); }}>再录一单</Button><Button color="blue">查看订单</Button></div>
+        <div className="mt-3 flex gap-2"><Button color="blue" variant="secondary" onClick={() => { setDone(false); setStep(1); setDraft(current => ({ ...current, customer: "", phone: "", email: "", address: "", note: "" })); }}>再录一单</Button><Button color="blue" disabled={!onView} onClick={() => onView?.(draft)}>查看订单</Button></div>
       </div> : <>
         <Stepper color="blue" items={steps} current={step} onStepChange={target => { if (target < step) setStep(target); }} className="mx-auto max-w-3xl" />
         <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-5">

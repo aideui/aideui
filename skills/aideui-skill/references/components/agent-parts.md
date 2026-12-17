@@ -17,6 +17,76 @@ export type AgentMessagePart =
   | { type: string; [key: string]: unknown };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1（text）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"text"` |  |
+| `text` | 必填 | `string` |  |
+| `state` | 选填 | `"done" \| "streaming" \| undefined` |  |
+
+### `分支 2（text）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"reasoning"` |  |
+| `text` | 必填 | `string` |  |
+| `state` | 选填 | `"done" \| "streaming" \| undefined` |  |
+
+### `分支 3（toolCallId、state）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `` `tool-${string}` \| "dynamic-tool" `` |  |
+| `toolCallId` | 必填 | `string` |  |
+| `toolName` | 选填 | `string \| undefined` |  |
+| `state` | 必填 | `AgentToolState` |  |
+| `input` | 选填 | `unknown` |  |
+| `output` | 选填 | `unknown` |  |
+| `errorText` | 选填 | `string \| undefined` |  |
+| `approval` | 选填 | `AgentToolApproval \| undefined` |  |
+
+### `分支 4（sourceId、url）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"source-url"` |  |
+| `sourceId` | 必填 | `string` |  |
+| `url` | 必填 | `string` |  |
+| `title` | 选填 | `string \| undefined` |  |
+
+### `分支 5（sourceId、title）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"source-document"` |  |
+| `sourceId` | 必填 | `string` |  |
+| `title` | 必填 | `string` |  |
+| `filename` | 选填 | `string \| undefined` |  |
+
+### `分支 6（mediaType、url）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"file"` |  |
+| `mediaType` | 必填 | `string` |  |
+| `url` | 必填 | `string` |  |
+| `filename` | 选填 | `string \| undefined` |  |
+
+### `分支 7`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"step-start"` |  |
+
+### `分支 8`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `string` |  |
+
 ## AgentParts (value)
 
 ```ts

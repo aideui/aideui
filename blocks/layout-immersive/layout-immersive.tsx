@@ -39,7 +39,7 @@ function SamplePage() {
       </ul>
     </aside>
     <section className="flex min-w-0 flex-1 flex-col">
-      <header className="flex h-12 shrink-0 items-center border-b border-fg-grey-100 px-4 text-sm font-medium text-fg-black">{channel.name}</header>
+      <header className="flex min-h-12 shrink-0 items-center border-b border-fg-grey-100 px-4 py-2"><h1 className="min-w-0 wrap-anywhere text-sm font-medium text-fg-black">{channel.name}</h1></header>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 sm:px-8">
         {messages.map(message => <div key={message.id} className={`flex flex-col gap-1 ${message.mine ? "items-end" : "items-start"}`}>{message.mine ? null : <span className="px-1 text-xs text-fg-grey-500">{message.author}</span>}<ChatBubble type={message.mine ? "sent" : "received"} color="blue" content={message.text} /></div>)}
       </div>

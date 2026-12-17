@@ -40,6 +40,7 @@ export function ListGroup({
   className?: string;
 }) {
   const accent = accentColors[color];
+  const selectedTab = tabs?.find(tab => tab.value === activeTab)?.value ?? tabs?.[0]?.value;
   const hasTabs = Boolean(tabs && tabs.length > 0);
   const itemsClass = cn("self-stretch flex flex-col", density === "compact" ? "px-4 py-4 gap-3" : "px-5 py-5 gap-4");
 
@@ -64,7 +65,7 @@ export function ListGroup({
             </span>
           )}
         </div>
-        {closable ? (
+        {closable && onClose ? (
           <button
             type="button"
             onClick={onClose}
@@ -85,7 +86,7 @@ export function ListGroup({
             className="p-1 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 inline-flex w-full"
           >
             {tabs!.map((tab) => {
-              const isActive = tab.value === activeTab;
+              const isActive = tab.value === selectedTab;
               return (
                 <TabsPrimitive.Tab
                   key={tab.value}
@@ -106,12 +107,12 @@ export function ListGroup({
         </div>
       )}
 
-      {hasTabs ? <TabsPrimitive.Panel value={activeTab ?? tabs![0].value} className={itemsClass}>{items}</TabsPrimitive.Panel> : <div className={itemsClass}>{items}</div>}
+      {hasTabs ? <TabsPrimitive.Panel value={selectedTab!} className={itemsClass}>{items}</TabsPrimitive.Panel> : <div className={itemsClass}>{items}</div>}
     </div>
   );
   if (!hasTabs) return card;
   return (
-    <TabsPrimitive.Root value={activeTab ?? tabs![0].value} onValueChange={(value) => onTabChange?.(value as string)} render={<div className="contents" />}>
+    <TabsPrimitive.Root value={selectedTab!} onValueChange={(value) => onTabChange?.(value as string)} render={<div className="contents" />}>
       {card}
     </TabsPrimitive.Root>
   );

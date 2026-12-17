@@ -1,12 +1,14 @@
 "use client";
 
 import { Panel } from "@aideui/core";
-import { useState, useMemo } from "react";
+import { useState, useMemo, type Key } from "react";
+import { useParams, useRouter } from "next/navigation";
 import {
-  DataTable,
   CellImageText,
   CellText,
-  CellMuted,
+  Checkbox,
+  DataTable,
+  DropdownMenu,
   StatusBadge,
   StatCard,
   Button,
@@ -14,13 +16,25 @@ import {
   Breadcrumbs,
   TabBar,
   ReviewItem,
-  ToolbarSearchInput,
-  ToolbarDatepicker,
-  ToolbarFilterButton,
   Grid,
+  StyledLink,
 } from "@aideui/core";
 import type { ColumnDef } from "@aideui/core";
-import { MockFilterPanel } from "@/app/templates/_shared";
+import { Modal } from "@/app/templates/_shared";
+import { useShopRecords, type SellerItem } from "../../_shop-records";
+import {
+  DeleteRecordDialog,
+  DetailFilterButton,
+  DetailSearchInput,
+  EditRecordModal,
+  copyText,
+  emptyListMessage,
+  isNewShopRecord,
+  moneyValue,
+  useDetailList,
+  type EditField,
+  type FilterOption,
+} from "../../_detail-list";
 import {
   PhoneCallingLinear,
   ChatRoundLinear,
@@ -74,6 +88,8 @@ interface SellerAttachmentItem {
   previewUrl?: string;
 }
 
+type SellerEditKey = "storeName" | "ownerLabel" | "email" | "phone" | "address";
+
 // --- Status maps ---
 
 const orderStatusColorMap: Record<OrderRowItem["status"], "yellow" | "red" | "cyan" | "green"> = {
@@ -104,7 +120,26 @@ const productStatusLabelMap: Record<SellerProductRowItem["status"], string> = {
   sold_out: "Sold Out",
 };
 
-// --- Mock Data ---
+const attachmentKindLabelMap: Record<AttachmentKind, string> = {
+  image: "Image",
+  wav: "Audio",
+  zip: "Archive",
+  pdf: "PDF",
+  mp4: "Video",
+};
+
+const toOptions = (labels: Record<string, string>): FilterOption[] =>
+  Object.entries(labels).map(([value, label]) => ({ value, label }));
+
+const orderStatusOptions = toOptions(orderStatusLabelMap);
+const productStatusOptions = toOptions(productStatusLabelMap);
+const attachmentKindOptions = toOptions(attachmentKindLabelMap);
+const ratingOptions: FilterOption[] = [5, 4, 3, 2, 1].map((stars) => ({
+  value: String(stars),
+  label: `${stars} star${stars === 1 ? "" : "s"}`,
+}));
+
+// --- Demo data (shown only for the seeded sellers) ---
 
 const productImages = [
   "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=64&h=64&fit=crop",
@@ -126,7 +161,7 @@ const sellerProductRows: SellerProductRowItem[] = [
   { id: "p1", productName: "Handmade Pouch", variantLabel: "3 Variants", imageUrl: productImages[0], stock: 10, price: "$121.00", status: "low_stock" },
   { id: "p2", productName: "Smartwatch E2", variantLabel: "2 Variants", imageUrl: productImages[1], stock: 204, price: "$590.00", status: "published" },
   { id: "p3", productName: "Smartwatch E1", variantLabel: "3 Variants", imageUrl: productImages[2], stock: 48, price: "$125.00", status: "draft" },
-  { id: "p4", productName: "Headphone G1 Pro", variantLabel: "1 Variants", imageUrl: productImages[3], stock: 401, price: "$348.00", status: "published" },
+  { id: "p4", productName: "Headphone G1 Pro", variantLabel: "1 Variant", imageUrl: productImages[3], stock: 401, price: "$348.00", status: "published" },
   { id: "p5", productName: "Iphone X", variantLabel: "4 Variants", imageUrl: productImages[4], stock: 0, price: "$607.00", status: "sold_out" },
 ];
 
@@ -140,10 +175,10 @@ const reviewAvatars = [
 ];
 
 const sellerReviews: SellerReviewItem[] = [
-  { id: "r1", reviewerName: "Sin Tae", reviewedAt: "20 Des 2022, 08:00", avatarUrl: reviewAvatars[0], rating: 5, comment: reviewComment, attachments: [productImages[0], productImages[1], productImages[2]], moreCount: 3 },
-  { id: "r2", reviewerName: "Peg Legge", reviewedAt: "20 Des 2022, 08:00", avatarUrl: reviewAvatars[1], rating: 2, comment: reviewComment },
-  { id: "r3", reviewerName: "Jack Thompson", reviewedAt: "20 Des 2022, 08:00", avatarUrl: reviewAvatars[2], rating: 4, comment: reviewComment, attachments: [productImages[0], productImages[1], productImages[2]], moreCount: 3 },
-  { id: "r4", reviewerName: "Rita Book", reviewedAt: "20 Des 2022, 08:00", avatarUrl: reviewAvatars[3], rating: 5, comment: reviewComment, attachments: [productImages[0], productImages[1], productImages[2]], moreCount: 3 },
+  { id: "r1", reviewerName: "Sin Tae", reviewedAt: "20 Dec 2022, 08:00", avatarUrl: reviewAvatars[0], rating: 5, comment: reviewComment, attachments: [productImages[0], productImages[1], productImages[2]], moreCount: 3 },
+  { id: "r2", reviewerName: "Peg Legge", reviewedAt: "20 Dec 2022, 08:00", avatarUrl: reviewAvatars[1], rating: 2, comment: reviewComment },
+  { id: "r3", reviewerName: "Jack Thompson", reviewedAt: "20 Dec 2022, 08:00", avatarUrl: reviewAvatars[2], rating: 4, comment: reviewComment, attachments: [productImages[0], productImages[1], productImages[2]], moreCount: 3 },
+  { id: "r4", reviewerName: "Rita Book", reviewedAt: "20 Dec 2022, 08:00", avatarUrl: reviewAvatars[3], rating: 5, comment: reviewComment, attachments: [productImages[0], productImages[1], productImages[2]], moreCount: 3 },
 ];
 
 const attachmentBadgeStyles: Record<Exclude<AttachmentKind, "image">, { wrapper: string; label: string }> = {
@@ -154,46 +189,125 @@ const attachmentBadgeStyles: Record<Exclude<AttachmentKind, "image">, { wrapper:
 };
 
 const sellerAttachments: SellerAttachmentItem[] = [
-  { id: "a1", fileName: "File Name", fileSize: "100 KB", kind: "image", previewUrl: productImages[0] },
-  { id: "a2", fileName: "File Name", fileSize: "100 KB", kind: "wav" },
-  { id: "a3", fileName: "File Name", fileSize: "100 KB", kind: "image", previewUrl: productImages[3] },
-  { id: "a4", fileName: "File Name", fileSize: "100 KB", kind: "zip" },
-  { id: "a5", fileName: "File Name", fileSize: "100 KB", kind: "image", previewUrl: productImages[4] },
-  { id: "a6", fileName: "File Name", fileSize: "100 KB", kind: "pdf" },
-  { id: "a7", fileName: "File Name", fileSize: "100 KB", kind: "image", previewUrl: productImages[2] },
-  { id: "a8", fileName: "File Name", fileSize: "100 KB", kind: "mp4" },
-  { id: "a9", fileName: "File Name", fileSize: "100 KB", kind: "zip" },
+  { id: "a1", fileName: "Storefront banner.jpg", fileSize: "240 KB", kind: "image", previewUrl: productImages[0] },
+  { id: "a2", fileName: "Welcome message.wav", fileSize: "1.2 MB", kind: "wav" },
+  { id: "a3", fileName: "Headphone G1 Pro.jpg", fileSize: "180 KB", kind: "image", previewUrl: productImages[3] },
+  { id: "a4", fileName: "Product photos.zip", fileSize: "8.4 MB", kind: "zip" },
+  { id: "a5", fileName: "Iphone X.jpg", fileSize: "210 KB", kind: "image", previewUrl: productImages[4] },
+  { id: "a6", fileName: "Seller agreement.pdf", fileSize: "320 KB", kind: "pdf" },
+  { id: "a7", fileName: "Smartwatch E1.jpg", fileSize: "150 KB", kind: "image", previewUrl: productImages[2] },
+  { id: "a8", fileName: "Unboxing video.mp4", fileSize: "24.6 MB", kind: "mp4" },
+  { id: "a9", fileName: "Price list.zip", fileSize: "96 KB", kind: "zip" },
 ];
 
 const sellerTabs = ["Orders", "Product", "Reviews", "Attachment"] as const;
-type SellerTabKey = (typeof sellerTabs)[number];
+
+const sellerEditFields: EditField<SellerEditKey>[] = [
+  { key: "storeName", required: true, label: "Store Name" },
+  { key: "ownerLabel", label: "Owner" },
+  { key: "email", label: "Email" },
+  { key: "phone", label: "Phone Number" },
+  { key: "address", label: "Address", multiline: true },
+];
+
+const sellersHref = "/templates/ecommerce/sellers";
 
 // --- Component ---
 
 export default function SellerDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const { sellerList } = useShopRecords();
+  const seller = sellerList.find((item) => item.id === id);
+  if (!seller) return <SellerNotFound id={id} />;
+  return <SellerDetail key={seller.id} seller={seller} />;
+}
+
+function SellerNotFound({ id }: { id: string }) {
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-1">
+        <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">Seller Not Found</h1>
+        <Breadcrumbs
+          items={[
+            { label: "Dashboard", href: "/templates/ecommerce" },
+            { label: "Seller", href: sellersHref },
+            { label: "Not Found" },
+          ]}
+        />
+      </div>
+      <Panel variant="custom" role="alert" className="rounded-card border border-fg-grey-200 bg-background p-6">
+        <h2 className="text-xl font-semibold text-fg-black">This seller does not exist</h2>
+        <p className="mt-2 text-sm text-fg-grey-700 [overflow-wrap:anywhere]">
+          No seller exists with ID &ldquo;{id}&rdquo;. It may have been deleted.
+        </p>
+        <div className="mt-4">
+          <StyledLink color="blue" href={sellersHref}>Back to Sellers</StyledLink>
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+function SellerDetail({ seller }: { seller: SellerItem }) {
+  const router = useRouter();
+  const { setSellerList } = useShopRecords();
+  const isNewSeller = isNewShopRecord(seller.id);
   const [activeTabIndex, setActiveTabIndex] = useState(0);
   const activeTab = sellerTabs[activeTabIndex];
-  const [orderPage, setOrderPage] = useState(1);
-  const [productPage, setProductPage] = useState(1);
+  const [notice, setNotice] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [viewedOrder, setViewedOrder] = useState<OrderRowItem | null>(null);
+  // Newly added sellers have no history, so they never borrow the sample rows.
+  const [orders, setOrders] = useState(() => (isNewSeller ? [] : orderRowsSource));
+  const [products, setProducts] = useState(() => (isNewSeller ? [] : sellerProductRows));
+  const reviews = isNewSeller ? [] : sellerReviews;
+  const [attachments, setAttachments] = useState(() => (isNewSeller ? [] : sellerAttachments));
 
-  const display = {
-    storeName: "Linda Store",
-    avatarUrl: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=200&h=200&fit=crop&crop=face",
-    userId: "ID011221",
-    ownerName: "Laura Adams",
-    email: "lindablair@mail.com",
-    phone: "050 414 8788",
-    address: "1833 Bel Meadow Drive, Fontana, California 92335, USA",
-    lastOrder: "1 min ago",
-    added: "12 January 2023",
-    storeHandle: "linda_store",
-  };
+  const orderList = useDetailList(orders, {
+    searchText: (row) => [row.productName, row.subText, row.grandTotal, orderStatusLabelMap[row.status]],
+    facet: (row) => row.status,
+    sortBy: {
+      product: (row) => row.productName,
+      grandTotal: (row) => moneyValue(row.grandTotal),
+      status: (row) => orderStatusLabelMap[row.status],
+    },
+  });
+  const productList = useDetailList(products, {
+    searchText: (row) => [row.productName, row.variantLabel, row.price, productStatusLabelMap[row.status]],
+    facet: (row) => row.status,
+    sortBy: {
+      product: (row) => row.productName,
+      stock: (row) => row.stock,
+      price: (row) => moneyValue(row.price),
+      status: (row) => productStatusLabelMap[row.status],
+    },
+  });
+  const reviewList = useDetailList(reviews, {
+    searchText: (row) => [row.reviewerName, row.comment, row.reviewedAt],
+    facet: (row) => String(row.rating),
+  });
+  const attachmentList = useDetailList(attachments, {
+    searchText: (row) => [row.fileName, row.fileSize, attachmentKindLabelMap[row.kind]],
+    facet: (row) => row.kind,
+  });
+  const selectedAttachmentIds = attachmentList.table.selectedRowKeys;
+
+  const contactFields = [
+    { label: "Email", value: seller.email },
+    { label: "Phone Number", value: seller.phone },
+  ];
 
   const statCards = [
-    { title: "Total Order", value: "1,296", theme: "white" as const },
-    { title: "Earned", value: "$1,200", theme: "white" as const },
-    { title: "Canceled", value: "$1,200", theme: "white" as const },
+    { title: "Products", value: seller.productCount.toLocaleString("en-US"), theme: "white" as const },
+    { title: "Earned", value: seller.earning, theme: "white" as const },
+    { title: "Balance", value: seller.balance, theme: "white" as const },
   ];
+
+  async function copyField(label: string, value: string, prefix = "") {
+    const copied = await copyText(value);
+    setNotice(copied ? `${prefix}${label} copied.` : `Couldn't copy the ${label.toLowerCase()}. Your browser blocked clipboard access.`);
+  }
 
   const orderColumns = useMemo<ColumnDef<OrderRowItem>[]>(
     () => [
@@ -237,12 +351,21 @@ export default function SellerDetailPage() {
         key: "actions",
         header: "",
         width: "w-24",
-        render: () => (
+        render: (row) => (
           <div className="flex items-center justify-end gap-3 h-10">
-            <IconButton variant="ghost" shape="square" size="sm">
+            <IconButton variant="ghost" shape="square" size="sm" aria-label={`View ${row.productName} order`} onClick={() => setViewedOrder(row)}>
               <EyeLinear size={16} />
             </IconButton>
-            <IconButton variant="ghost" shape="square" size="sm">
+            <IconButton
+              variant="ghost"
+              shape="square"
+              size="sm"
+              aria-label={`Remove ${row.productName} order`}
+              onClick={() => {
+                setOrders((current) => current.filter((item) => item.id !== row.id));
+                setNotice(`Removed the ${row.productName} order from this demo list.`);
+              }}
+            >
               <TrashBinMinimalisticLinear size={16} />
             </IconButton>
           </div>
@@ -297,11 +420,27 @@ export default function SellerDetailPage() {
         key: "actions",
         header: "",
         width: "w-16",
-        render: () => (
+        render: (row) => (
           <div className="flex items-center justify-center h-10">
-            <IconButton variant="ghost" shape="square" size="sm" className="rotate-90">
-              <MenuDotsBold size={16} />
-            </IconButton>
+            <DropdownMenu
+              align="end"
+              items={[
+                {
+                  label: "Remove from list",
+                  danger: true,
+                  icon: <TrashBinMinimalisticLinear size={16} />,
+                  onSelect: () => {
+                    setProducts((current) => current.filter((item) => item.id !== row.id));
+                    setNotice(`Removed ${row.productName} from this demo list.`);
+                  },
+                },
+              ]}
+              trigger={
+                <IconButton variant="ghost" shape="square" size="sm" className="rotate-90" aria-label={`Actions for ${row.productName}`}>
+                  <MenuDotsBold size={16} />
+                </IconButton>
+              }
+            />
           </div>
         ),
       },
@@ -309,37 +448,128 @@ export default function SellerDetailPage() {
     []
   );
 
-  async function copyToClipboard(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // silently fail
-    }
+  function toggleAttachment(attachmentId: string, checked: boolean) {
+    const next = new Set(selectedAttachmentIds);
+    if (checked) next.add(attachmentId);
+    else next.delete(attachmentId);
+    attachmentList.table.onSelectedRowKeysChange(next);
   }
 
+  function removeAttachments(ids: ReadonlySet<Key>, message: string) {
+    setAttachments((current) => current.filter((item) => !ids.has(item.id)));
+    attachmentList.clearSelection();
+    setNotice(message);
+  }
+
+  function saveSeller(values: Record<SellerEditKey, string>) {
+    setSellerList((current) =>
+      current.map((item) =>
+        item.id === seller.id
+          ? {
+              ...item,
+              storeName: values.storeName.trim() || item.storeName,
+              ownerLabel: values.ownerLabel.trim() || item.ownerLabel,
+              email: values.email.trim(),
+              phone: values.phone.trim(),
+              address: values.address.trim(),
+            }
+          : item
+      )
+    );
+    setIsEditing(false);
+    setNotice("Seller details saved.");
+  }
+
+  function deleteSeller() {
+    router.push(sellersHref);
+    setSellerList((current) => current.filter((item) => item.id !== seller.id));
+  }
+
+  const sampleNote = isNewSeller
+    ? "This seller was just added, so there are no orders, products, reviews or attachments yet."
+    : "Demo data · the orders, products, reviews and attachments below are static samples, not this seller's records.";
+
   return (
+    <>
+      {isEditing && (
+        <EditRecordModal
+          title="Edit Seller"
+          fields={sellerEditFields}
+          initialValues={{
+            storeName: seller.storeName,
+            ownerLabel: seller.ownerLabel,
+            email: seller.email ?? "",
+            phone: seller.phone ?? "",
+            address: seller.address ?? "",
+          }}
+          onCancel={() => setIsEditing(false)}
+          onSave={saveSeller}
+        />
+      )}
+      <DeleteRecordDialog
+        open={isDeleteOpen}
+        noun="seller"
+        name={seller.storeName}
+        onCancel={() => setIsDeleteOpen(false)}
+        onConfirm={deleteSeller}
+      />
+      <Modal open={viewedOrder !== null} onClose={() => setViewedOrder(null)} title="Order Details">
+        {viewedOrder && (
+          <div className="space-y-4 px-6 py-6">
+            <CellImageText src={viewedOrder.imageUrl} title={viewedOrder.productName} subtitle={viewedOrder.subText || undefined} />
+            <dl className="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <dt className="font-medium text-fg-grey-700">Grand Total</dt>
+                <dd className="mt-1 font-semibold text-fg-black">{viewedOrder.grandTotal}</dd>
+              </div>
+              <div>
+                <dt className="font-medium text-fg-grey-700">Status</dt>
+                <dd className="mt-1">
+                  <StatusBadge label={orderStatusLabelMap[viewedOrder.status]} color={orderStatusColorMap[viewedOrder.status]} />
+                </dd>
+              </div>
+            </dl>
+            <p className="text-sm text-fg-grey-700">Demo order · not linked to an order record.</p>
+            <div className="flex justify-end">
+              <Button variant="tertiary" onClick={() => setViewedOrder(null)}>Close</Button>
+            </div>
+          </div>
+        )}
+      </Modal>
+
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-display-l font-semibold text-fg-black leading-9 tracking-fg">
+          <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">
             Seller Details
           </h1>
           <Breadcrumbs
             items={[
               { label: "Dashboard", href: "/templates/ecommerce" },
-              { label: "Seller", href: "/templates/ecommerce/sellers" },
-              { label: "Seller Details" },
+              { label: "Seller", href: sellersHref },
+              { label: seller.storeName },
             ]}
           />
         </div>
         <div className="flex items-center gap-3">
-          <IconButton variant="tertiary">
-            <MenuDotsBold size={20} />
-          </IconButton>
-          <Button iconLeft={<PenLinear size={16} />}>Edit</Button>
+          <DropdownMenu
+            align="end"
+            items={[
+              { label: "Copy seller ID", icon: <CopyLinear size={16} />, onSelect: () => void copyField("Seller ID", seller.id) },
+              { type: "divider" },
+              { label: "Delete seller", danger: true, icon: <TrashBinMinimalisticLinear size={16} />, onSelect: () => setIsDeleteOpen(true) },
+            ]}
+            trigger={
+              <IconButton variant="tertiary" aria-label="More seller actions">
+                <MenuDotsBold size={20} />
+              </IconButton>
+            }
+          />
+          <Button iconLeft={<PenLinear size={16} />} onClick={() => setIsEditing(true)}>Edit</Button>
         </div>
       </div>
+      <p role="status" className="text-sm font-medium text-fg-grey-700 empty:hidden">{notice}</p>
 
       {/* Content */}
       <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[336px_minmax(0,1fr)]" data-testid="seller-layout">
@@ -350,7 +580,7 @@ export default function SellerDetailPage() {
           <div className="relative z-10 flex flex-col items-center gap-3 pt-10">
             <div className="relative">
               <img
-                src={display.avatarUrl}
+                src={seller.avatarUrl}
                 alt=""
                 className="w-[100px] h-[100px] rounded-full object-cover bg-fg-grey-200 border-4 border-white"
               />
@@ -360,68 +590,69 @@ export default function SellerDetailPage() {
             </div>
             <div className="text-center">
               <h3 className="text-xl font-semibold text-fg-black">
-                {display.storeName}
+                {seller.storeName}
               </h3>
               <p className="text-sm text-fg-grey-700">
-                <span className="text-fg-black">ID:</span>{" "}
-                @{display.storeHandle}
+                <span className="text-fg-black">Rating:</span>{" "}
+                {seller.rating.toFixed(1)}
               </p>
             </div>
           </div>
 
           <Grid columns={{ base: 1, sm: 2 }} gap={12} className="relative z-10 mt-6">
-            <Button variant="tertiary" iconLeft={<PhoneCallingLinear size={16} />}>
+            <Button
+              variant="tertiary"
+              iconLeft={<PhoneCallingLinear size={16} />}
+              disabled={!seller.phone}
+              aria-label={seller.phone ? "Call: copy phone number (demo, no call is placed)" : "Call: no phone number on file"}
+              onClick={() => seller.phone && void copyField("Phone number", seller.phone, "Demo only, no call was placed. ")}
+            >
               Call
             </Button>
-            <Button iconLeft={<ChatRoundLinear size={16} />}>Message</Button>
+            <Button
+              iconLeft={<ChatRoundLinear size={16} />}
+              disabled={!seller.email}
+              aria-label={seller.email ? "Message: copy email address (demo, nothing is sent)" : "Message: no email address on file"}
+              onClick={() => seller.email && void copyField("Email address", seller.email, "Demo only, no message was sent. ")}
+            >
+              Message
+            </Button>
           </Grid>
 
           <div className="relative z-10 mt-5 space-y-4 border-t border-fg-grey-200 pt-5">
             <div>
               <p className="text-sm font-medium text-fg-grey-700">User ID</p>
-              <p className="mt-1 text-sm font-medium text-fg-black">{display.userId}</p>
+              <p className="mt-1 text-sm font-medium text-fg-black">{seller.id}</p>
             </div>
             <div>
               <p className="text-sm font-medium text-fg-grey-700">Owner</p>
-              <p className="mt-1 text-sm font-medium text-fg-black">{display.ownerName}</p>
+              <p className="mt-1 text-sm font-medium text-fg-black">{seller.ownerLabel}</p>
             </div>
-            <div className="flex gap-2">
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-fg-grey-700">Email</p>
-                <p className="mt-1 text-sm font-medium text-fg-black">{display.email}</p>
+            {contactFields.map((field) => (
+              <div key={field.label} className="flex gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-fg-grey-700">{field.label}</p>
+                  <p className="mt-1 text-sm font-medium text-fg-black">{field.value || "Not provided"}</p>
+                </div>
+                {field.value && (
+                  <Button variant="unstyled"
+                    type="button"
+                    aria-label={`Copy ${field.label.toLowerCase()}`}
+                    className="mt-6 cursor-pointer border-none bg-transparent p-0 text-fg-grey-500 hover:text-fg-blue transition-colors"
+                    onClick={() => void copyField(field.label, field.value!)}
+                  >
+                    <CopyLinear size={18} />
+                  </Button>
+                )}
               </div>
-              <Button variant="unstyled"
-                type="button"
-                className="mt-6 cursor-pointer border-none bg-transparent p-0 text-fg-grey-500 hover:text-fg-blue transition-colors"
-                onClick={() => void copyToClipboard(display.email)}
-              >
-                <CopyLinear size={18} />
-              </Button>
-            </div>
-            <div className="flex gap-2">
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-fg-grey-700">Phone Number</p>
-                <p className="mt-1 text-sm font-medium text-fg-black">{display.phone}</p>
-              </div>
-              <Button variant="unstyled"
-                type="button"
-                className="mt-6 cursor-pointer border-none bg-transparent p-0 text-fg-grey-500 hover:text-fg-blue transition-colors"
-                onClick={() => void copyToClipboard(display.phone)}
-              >
-                <CopyLinear size={18} />
-              </Button>
-            </div>
+            ))}
             <div>
               <p className="text-sm font-medium text-fg-grey-700">Address</p>
-              <p className="mt-1 text-sm font-medium text-fg-black">{display.address}</p>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-fg-grey-700">Last Order</p>
-              <p className="mt-1 text-sm font-medium text-fg-black">{display.lastOrder}</p>
+              <p className="mt-1 text-sm font-medium text-fg-black">{seller.address || "Not provided"}</p>
             </div>
             <div>
               <p className="text-sm font-medium text-fg-grey-700">Added</p>
-              <p className="mt-1 text-sm font-medium text-fg-black">{display.added}</p>
+              <p className="mt-1 text-sm font-medium text-fg-black">{seller.added}</p>
             </div>
           </div>
         </Panel>
@@ -435,9 +666,6 @@ export default function SellerDetailPage() {
                 key={card.title}
                 title={card.title}
                 value={card.value}
-                trend="10%"
-                trendDirection="up"
-                subtitle="+$150 today"
                 theme={card.theme}
                 className="flex-1"
               />
@@ -452,27 +680,25 @@ export default function SellerDetailPage() {
                 active: i === activeTabIndex,
               }))}
               onChange={setActiveTabIndex}
-              className="px-5 w-full"
+              className="w-full overflow-x-auto px-5"
             />
+            <p className="px-5 pt-4 text-sm text-fg-grey-700">{sampleNote}</p>
 
             {/* Orders Tab */}
             {activeTab === "Orders" && (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-                  <ToolbarSearchInput placeholder="Search..." />
+                  <DetailSearchInput label="orders" value={orderList.query} onChange={orderList.setQuery} />
                   <div className="flex items-center gap-3">
-                    <ToolbarDatepicker enablePopover />
-                    <ToolbarFilterButton panel={(close) => <MockFilterPanel close={close} />} />
+                    <DetailFilterButton groupTitle="Status" options={orderStatusOptions} selected={orderList.facets} onApply={orderList.setFacets} />
                   </div>
                 </div>
-                <DataTable
+                <DataTable<OrderRowItem>
+                  {...orderList.table}
+                  showCheckbox={false}
+                  locale="en"
                   columns={orderColumns}
-                  rows={orderRowsSource}
-                  showPagination
-                  currentPage={orderPage}
-                  totalPages={Math.ceil(1296 / 5)}
-                  onPageChange={setOrderPage}
-                  paginationLabel="Showing 1-5 from 1,296"
+                  emptyState={emptyListMessage("orders", orders.length > 0, orderList.isFiltered)}
                 />
               </div>
             )}
@@ -481,20 +707,17 @@ export default function SellerDetailPage() {
             {activeTab === "Product" && (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-                  <ToolbarSearchInput placeholder="Search..." />
+                  <DetailSearchInput label="products" value={productList.query} onChange={productList.setQuery} />
                   <div className="flex items-center gap-3">
-                    <ToolbarDatepicker enablePopover />
-                    <ToolbarFilterButton panel={(close) => <MockFilterPanel close={close} />} />
+                    <DetailFilterButton groupTitle="Status" options={productStatusOptions} selected={productList.facets} onApply={productList.setFacets} />
                   </div>
                 </div>
-                <DataTable
+                <DataTable<SellerProductRowItem>
+                  {...productList.table}
+                  showCheckbox={false}
+                  locale="en"
                   columns={productColumns}
-                  rows={sellerProductRows}
-                  showPagination
-                  currentPage={productPage}
-                  totalPages={Math.ceil(100 / 5)}
-                  onPageChange={setProductPage}
-                  paginationLabel="Showing 1-5 from 100"
+                  emptyState={emptyListMessage("products", products.length > 0, productList.isFiltered)}
                 />
               </div>
             )}
@@ -503,13 +726,13 @@ export default function SellerDetailPage() {
             {activeTab === "Reviews" && (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-                  <ToolbarSearchInput placeholder="Search..." />
+                  <DetailSearchInput label="reviews" value={reviewList.query} onChange={reviewList.setQuery} />
                   <div className="flex items-center gap-3">
-                    <ToolbarFilterButton panel={(close) => <MockFilterPanel close={close} />} />
+                    <DetailFilterButton groupTitle="Rating" options={ratingOptions} selected={reviewList.facets} onApply={reviewList.setFacets} />
                   </div>
                 </div>
                 <div className="flex flex-col gap-4 px-5 pb-5">
-                  {sellerReviews.map((review) => (
+                  {reviewList.filtered.map((review) => (
                     <ReviewItem
                       key={review.id}
                       avatar={review.avatarUrl}
@@ -522,6 +745,11 @@ export default function SellerDetailPage() {
                       variant="card"
                     />
                   ))}
+                  {!reviewList.filtered.length && (
+                    <p className="py-8 text-center text-sm text-fg-grey-700">
+                      {emptyListMessage("reviews", reviews.length > 0, reviewList.isFiltered)}
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -530,64 +758,106 @@ export default function SellerDetailPage() {
             {activeTab === "Attachment" && (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
-                  <ToolbarSearchInput placeholder="Search..." />
+                  <DetailSearchInput label="attachments" value={attachmentList.query} onChange={attachmentList.setQuery} />
                   <div className="flex items-center gap-3">
-                    <ToolbarFilterButton panel={(close) => <MockFilterPanel close={close} />} />
+                    <DetailFilterButton groupTitle="File type" options={attachmentKindOptions} selected={attachmentList.facets} onApply={attachmentList.setFacets} />
                   </div>
                 </div>
-                <Grid columns={{ base: 1, sm: 2, xl: 3 }} className="px-5 pb-5">
-                  {sellerAttachments.map((item) => (
-                    <Panel variant="custom"
-                      key={item.id}
-                      className="relative rounded-2xl border border-fg-grey-200 bg-background p-1 pb-5"
-                    >
-                      {/* Checkbox placeholder */}
-                      <div className="absolute left-4 top-4 h-5 w-5 rounded-md border-2 border-fg-grey-300 bg-background" />
-                      {/* Kebab */}
-                      <Button variant="unstyled"
-                        type="button"
-                        className="absolute right-4 top-4 flex h-6 w-6 items-center justify-center text-fg-grey-500 cursor-pointer rotate-90"
+                {selectedAttachmentIds.size > 0 && (
+                  <div className="mx-5 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-fg-grey-50 px-4 py-2">
+                    <p className="text-sm font-medium text-fg-black">{selectedAttachmentIds.size} selected</p>
+                    <div className="flex items-center gap-2">
+                      <Button size="sm" variant="tertiary" onClick={attachmentList.clearSelection}>Clear</Button>
+                      <Button
+                        size="sm"
+                        color="red"
+                        iconLeft={<TrashBinMinimalisticLinear size={16} />}
+                        onClick={() => removeAttachments(selectedAttachmentIds, `Removed ${selectedAttachmentIds.size} attachment${selectedAttachmentIds.size === 1 ? "" : "s"} from this demo list.`)}
                       >
-                        <MenuDotsBold size={16} />
+                        Remove selected
                       </Button>
-                      {/* Preview */}
-                      <div className="h-44 w-full overflow-hidden rounded-t-xl bg-fg-grey-100">
-                        {item.kind === "image" ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={item.previewUrl}
-                            alt=""
-                            className="h-full w-full object-cover"
+                    </div>
+                  </div>
+                )}
+                {attachmentList.filtered.length ? (
+                  <Grid columns={{ base: 1, sm: 2, xl: 3 }} className="px-5 pb-5">
+                    {attachmentList.filtered.map((item) => (
+                      <Panel variant="custom"
+                        key={item.id}
+                        className="relative rounded-2xl border border-fg-grey-200 bg-background p-1 pb-5"
+                      >
+                        <Checkbox
+                          className="absolute left-4 top-4 z-10"
+                          aria-label={`Select ${item.fileName}`}
+                          checked={selectedAttachmentIds.has(item.id)}
+                          onChange={(checked) => toggleAttachment(item.id, checked)}
+                        />
+                        <div className="absolute right-4 top-4 z-10">
+                          <DropdownMenu
+                            align="end"
+                            items={[
+                              {
+                                label: "Remove",
+                                danger: true,
+                                icon: <TrashBinMinimalisticLinear size={16} />,
+                                onSelect: () => removeAttachments(new Set([item.id]), `Removed ${item.fileName} from this demo list.`),
+                              },
+                            ]}
+                            trigger={
+                              <Button variant="unstyled"
+                                type="button"
+                                aria-label={`Actions for ${item.fileName}`}
+                                className="flex h-6 w-6 items-center justify-center text-fg-grey-500 cursor-pointer rotate-90"
+                              >
+                                <MenuDotsBold size={16} />
+                              </Button>
+                            }
                           />
-                        ) : (
-                          <div
-                            className={`flex h-full items-center justify-center ${attachmentBadgeStyles[item.kind].wrapper}`}
-                          >
+                        </div>
+                        {/* Preview */}
+                        <div className="h-44 w-full overflow-hidden rounded-t-xl bg-fg-grey-100">
+                          {item.kind === "image" ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={item.previewUrl}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
                             <div
-                              className={`rounded-lg px-2.5 py-1 text-2xl font-bold ${attachmentBadgeStyles[item.kind].label}`}
+                              className={`flex h-full items-center justify-center ${attachmentBadgeStyles[item.kind].wrapper}`}
                             >
-                              {item.kind.toUpperCase()}
+                              <div
+                                className={`rounded-lg px-2.5 py-1 text-2xl font-bold ${attachmentBadgeStyles[item.kind].label}`}
+                              >
+                                {item.kind.toUpperCase()}
+                              </div>
                             </div>
-                          </div>
-                        )}
-                      </div>
-                      {/* Info */}
-                      <div className="mt-4 px-5 text-center">
-                        <p className="truncate text-base font-semibold text-fg-black">
-                          {item.fileName}
-                        </p>
-                        <p className="mt-1 text-sm text-fg-grey-700">
-                          {item.fileSize}
-                        </p>
-                      </div>
-                    </Panel>
-                  ))}
-                </Grid>
+                          )}
+                        </div>
+                        {/* Info */}
+                        <div className="mt-4 px-5 text-center">
+                          <p className="truncate text-base font-semibold text-fg-black">
+                            {item.fileName}
+                          </p>
+                          <p className="mt-1 text-sm text-fg-grey-700">
+                            {item.fileSize}
+                          </p>
+                        </div>
+                      </Panel>
+                    ))}
+                  </Grid>
+                ) : (
+                  <p className="px-5 pb-8 pt-4 text-center text-sm text-fg-grey-700">
+                    {emptyListMessage("attachments", attachments.length > 0, attachmentList.isFiltered)}
+                  </p>
+                )}
               </div>
             )}
           </Panel>
         </div>
       </div>
     </div>
+    </>
   );
 }

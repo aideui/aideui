@@ -1,7 +1,55 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { collectFiles, publicRoute } from "../skills/aideui-skill/scripts/source-index.mjs";
+
+const PROJECT_ROOT = fs.realpathSync(path.resolve(import.meta.dirname, ".."));
+const CI_VARIABLES = ["CI", "CONTINUOUS_INTEGRATION", "GITHUB_ACTIONS", "GITLAB_CI", "BUILDKITE", "VERCEL", "NETLIFY"];
+const RELEASE_LIFECYCLES = new Set(["prepack", "pack", "postpack", "prepublish", "prepublishOnly", "publish", "postpublish"]);
+const CHECK_INPUTS = ["core/src", "core/package.json", "core/tsconfig.json", "docs/for-agents/components.md", "skills/aideui-skill/references/components", "skills/aideui-skill/references/component-selection", "scripts/gen-component-docs.mjs"];
+const isSet = value => value !== undefined && !/^(?:|0|false)$/i.test(value.trim());
+
+function inputFiles(root, relative) {
+  const absolute = path.join(root, relative);
+  if (!fs.existsSync(absolute)) return [];
+  return fs.statSync(absolute).isDirectory() ? collectFiles(root, relative, true).sort() : [relative];
+}
+
+// Covers everything gen-component-docs --check reads: generator inputs and outputs plus git revision and dirty state.
+function checkStateKey(root, inventoryText) {
+  const hash = createHash("sha256").update(inventoryText);
+  for (const file of CHECK_INPUTS.flatMap(input => inputFiles(root, input))) hash.update("\0" + file + "\0").update(fs.readFileSync(path.join(root, file)));
+  hash.update(execFileSync("git", ["status", "--porcelain=v2", "--branch", "--", "core/src", "core/package.json"], { cwd: root, encoding: "utf8" }));
+  hash.update(execFileSync("git", ["log", "-1", "--format=%H%n%cI", "--", "core/src", "core/package.json"], { cwd: root, encoding: "utf8" }));
+  return hash.digest("hex");
+}
+
+function runComponentDocsCheck(root) {
+  try {
+    execFileSync(process.execPath, [path.join(root, "scripts/gen-component-docs.mjs"), "--check"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch (error) {
+    throw new Error("Dirty core inventory failed gen-component-docs --check; regenerate component docs\n" + String(error.stderr || error.stdout || error.message).trim(), { cause: error });
+  }
+}
+
+// A dirty inventory is only usable in a local dev checkout of this repository whose generated docs exactly match the working tree.
+export function createDirtyInventoryGuard({ projectRoot = PROJECT_ROOT, env = process.env, stateKey = checkStateKey, runCheck = runComponentDocsCheck } = {}) {
+  const verified = new Set();
+  return (root, inventoryText) => {
+    const ci = CI_VARIABLES.find(name => isSet(env[name]));
+    if (ci) throw new Error("Dirty core inventory is not allowed in CI (" + ci + "); commit core changes and regenerate component docs");
+    if (RELEASE_LIFECYCLES.has(env.npm_lifecycle_event) || ["publish", "pack"].includes(env.npm_command)) throw new Error("Dirty core inventory is not allowed in releases; commit core changes and regenerate component docs");
+    if (fs.realpathSync(path.resolve(root)) !== projectRoot) throw new Error("Dirty core inventory is only allowed in the local project root " + projectRoot);
+    const key = stateKey(projectRoot, inventoryText);
+    if (verified.has(key)) return;
+    runCheck(projectRoot);
+    if (fs.readFileSync(path.join(projectRoot, "docs/for-agents/inventory.json"), "utf8") !== inventoryText || stateKey(projectRoot, inventoryText) !== key) throw new Error("Core inventory or sources changed during gen-component-docs --check; rerun");
+    verified.add(key);
+  };
+}
+
+const assertDirtyInventoryAllowed = createDirtyInventoryGuard();
 
 export function loadSources(root) {
   const read = relative => {
@@ -10,8 +58,10 @@ export function loadSources(root) {
     return text;
   };
   const core = JSON.parse(read("core/package.json"));
-  const inventory = JSON.parse(read("docs/for-agents/inventory.json"));
-  if (inventory.package !== core.name || inventory.version !== core.version || inventory.dirty) throw new Error("Core inventory version or source state mismatch; regenerate component docs");
+  const inventoryText = read("docs/for-agents/inventory.json");
+  const inventory = JSON.parse(inventoryText);
+  if (inventory.package !== core.name || inventory.version !== core.version || (inventory.dirty && inventory.dirty !== true)) throw new Error("Core inventory version or source state mismatch; regenerate component docs");
+  if (inventory.dirty === true) assertDirtyInventoryAllowed(root, inventoryText);
   if (!Array.isArray(inventory.components) || !inventory.components.length || inventory.componentCount !== inventory.components.length) throw new Error("Empty or incomplete export inventory");
   const references = ["SKILL.md", ...collectFiles(root, "skills/aideui-skill/references").filter(file => file.endsWith(".md") && !file.includes("/component-selection/") && !file.includes("/components/")).map(file => file.slice("skills/aideui-skill/".length))].sort().map(file => ({ file: "skills/aideui-skill/" + file, content: read("skills/aideui-skill/" + file) }));
   for (const required of ["SKILL.md", "references/audit-checklist.md", "references/screens.md", "references/blocks.md", "references/status-presentation.md"]) if (!references.some(item => item.file === "skills/aideui-skill/" + required)) throw new Error("Missing required skill source: " + required);
@@ -76,7 +126,7 @@ function llmsIndex(root, source) {
       const used = [...new Set([...primary, ...[...text.matchAll(/<([A-Z]\w+)/g)].map(found => found[1]).filter(name => values.has(name))])];
       return { slug: match[1], label: match[2], used };
     });
-  const templates = [...read("src/app/templates/page.tsx").matchAll(/href: "([^"]+)",\s*title: "([^"]+)",[^}]*?description: "([^"]+)"/g)];
+  const templates = JSON.parse(read("src/app/templates/_catalog.json"));
   const link = (title, url, note) => "- [" + title + "](" + url + ")" + (note ? ": " + note : "");
   return [
     "# AideUI",
@@ -107,7 +157,7 @@ function llmsIndex(root, source) {
     ].join("\n"),
     "## 组件\n\n" + families.map(family => link(family.label, SITE + "/components/" + family.slug + ".md", family.used.slice(0, 5).join("、"))).join("\n"),
     "## 页面组件\n\n" + [link("全部页面组件", SITE + "/blocks.md", "按分类列出"), ...source.blocks.map(block => link(block.title, SITE + "/blocks/" + block.name + ".md", block.category + "，" + clip(block.description, 48)))].join("\n"),
-    "## 模板\n\n" + templates.map(match => link(match[2], match[1].startsWith("http") ? match[1] : SITE + match[1], clip(match[3], 60))).join("\n"),
+    "## 模板\n\n" + templates.map(item => link(item.title, item.external ? item.href : SITE + item.href, clip(item.description, 60))).join("\n"),
     "## Optional\n\n" + [
       link("完整规范与导出清单", SITE + "/llms-full.md", "约 40 万字，规范全文、页面路由和全部导出"),
       link("语义与交互规范", SITE + "/llms-semantic.md"),

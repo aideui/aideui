@@ -78,7 +78,7 @@ const statusMeta: Record<TaskStatus, { label: string; color: "yellow" | "blue" |
 /** 智能体工场的品牌色是蓝色：把 core 默认的紫色色阶整体映射到蓝色 */
 const brandBlue = Object.fromEntries(["", "-50", "-100", "-200", "-300", "-400", "-500", "-600", "-700", "-800", "-900"].flatMap(step => [[`--fg-violet${step}`, `var(--fg-blue${step})`], [`--color-fg-violet${step}`, `var(--fg-blue${step})`]])) as CSSProperties;
 
-function ProfileCard({ agent, footer, onRun, onDelete }: { agent: AutonomousAgent; footer: ReactNode; onRun: () => void; onDelete?: () => void }) {
+function ProfileCard({ agent, footer, onRun, onDelete, onSettings }: { onSettings?: AutonomousAgentsProps["onSettings"];  agent: AutonomousAgent; footer: ReactNode; onRun: () => void; onDelete?: () => void }) {
   return <SurfaceCard padding="sm" className="relative h-full" contentClassName="flex h-full flex-col gap-3">
     <div className="flex items-start gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -93,7 +93,7 @@ function ProfileCard({ agent, footer, onRun, onDelete }: { agent: AutonomousAgen
     <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-fg-grey-100 pt-3">
       <div className="text-xs text-fg-grey-600">{footer}</div>
       <div className="flex flex-wrap gap-2">
-        <Button color="blue" variant="tertiary" size="sm">设置</Button>
+        <Button color="blue" variant="tertiary" size="sm" disabled={!onSettings} onClick={() => onSettings?.(agent)}>设置</Button>
         <Button color="blue" size="sm" onClick={onRun}>运行</Button>
         {onDelete ? <Button color="red" variant="tertiary" size="sm" onClick={onDelete}>删除</Button> : null}
       </div>
@@ -158,10 +158,13 @@ export interface AutonomousAgentsProps {
   agents?: AutonomousAgent[];
   tasks?: AutonomousTask[];
   knowledge?: KnowledgeBase[];
+  onCreate?: () => void;
+  onSettings?: (agent: AutonomousAgent) => void;
+  onViewTasks?: () => void;
   className?: string;
 }
 
-export function AutonomousAgents({ agents: initialAgents = defaultAutonomousAgents, tasks: initialTasks = defaultAutonomousTasks, knowledge = defaultKnowledgeBases, className = "" }: AutonomousAgentsProps) {
+export function AutonomousAgents({ agents: initialAgents = defaultAutonomousAgents, tasks: initialTasks = defaultAutonomousTasks, knowledge = defaultKnowledgeBases, onCreate, onSettings, onViewTasks, className = "" }: AutonomousAgentsProps) {
   const [agents, setAgents] = useState(initialAgents);
   const [tasks, setTasks] = useState(initialTasks);
   const [search, setSearch] = useState("");
@@ -179,7 +182,7 @@ export function AutonomousAgents({ agents: initialAgents = defaultAutonomousAgen
       subtitle="选择自主智能体发起任务；执行环境在侧栏「运行时」中管理。"
       breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "工作台", href: "#overview" }, { label: "智能体", href: "#apps" }, { label: "自主智能体" }]} />}
       askAi={{ placeholder: "问问自主智能体…", suggestions: ["哪个智能体适合整理周报？", "最近失败的任务是什么原因？"], onSend: () => "整理周报建议用「办公助理」，它默认挂载办公知识库，发送前会请你确认。最近失败的竞品调研任务是外部网页超时，重新运行即可。" }}
-      actions={<Button color="blue" size="lg" iconLeft={<PlusIcon size={16} />}>新建自主智能体</Button>}
+      actions={<Button color="blue" size="lg" disabled={!onCreate} onClick={onCreate} iconLeft={<PlusIcon size={16} />}>新建自主智能体</Button>}
       className="flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0"
     />
     <div className="w-full sm:max-w-sm"><TextField color="blue" aria-label="搜索自主智能体" placeholder="搜索名称或说明" value={search} onChange={setSearch} /></div>
@@ -189,19 +192,19 @@ export function AutonomousAgents({ agents: initialAgents = defaultAutonomousAgen
       <section className="flex flex-col gap-3">
         <h2 className="text-base font-semibold text-fg-black">系统预置</h2>
         {systemAgents.length ? <Grid columns={{ base: 1, md: 2, xl: 3 }} gap={16}>
-          {systemAgents.map(agent => <ProfileCard key={agent.id} agent={agent} footer={<span>知识库：{knowledgeLabels[agent.knowledge ?? "optional"]}</span>} onRun={() => setRunning(agent.id)} />)}
+          {systemAgents.map(agent => <ProfileCard key={agent.id} agent={agent} onSettings={onSettings} footer={<span>知识库：{knowledgeLabels[agent.knowledge ?? "optional"]}</span>} onRun={() => setRunning(agent.id)} />)}
         </Grid> : <p className="text-sm text-fg-grey-500">当前筛选无结果</p>}
       </section>
       <section className="flex flex-col gap-3">
         <h2 className="text-base font-semibold text-fg-black">我的</h2>
         {userAgents.length ? <Grid columns={{ base: 1, md: 2, xl: 3 }} gap={16}>
-          {userAgents.map(agent => <ProfileCard key={agent.id} agent={agent} footer={<span>{agent.parentId ? `基于 ${nameOf(agent.parentId)}` : "自建"}</span>} onRun={() => setRunning(agent.id)} onDelete={() => setDeleting(agent)} />)}
+          {userAgents.map(agent => <ProfileCard key={agent.id} agent={agent} onSettings={onSettings} footer={<span>{agent.parentId ? `基于 ${nameOf(agent.parentId)}` : "自建"}</span>} onRun={() => setRunning(agent.id)} onDelete={() => setDeleting(agent)} />)}
         </Grid> : <p className="text-sm text-fg-grey-600">{query ? "当前筛选无结果" : "还没有自定义的自主智能体，可点击新建。"}</p>}
       </section>
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-fg-black">最近任务</h2>
-          <Button color="blue" variant="tertiary" size="sm">全部</Button>
+          <Button color="blue" variant="tertiary" size="sm" disabled={!onViewTasks} onClick={onViewTasks}>全部</Button>
         </div>
         <ul className="divide-y divide-fg-grey-100 overflow-hidden rounded-2xl border border-fg-grey-200 bg-background">
           {tasks.map(task => <li key={task.id}>

@@ -52,6 +52,7 @@ export function ProjectCard({
   width?: CardWidth;
   className?: string;
 }) {
+  const percentage = Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0;
   const pColor = cardColors[progressColor];
   const lColor = cardColors[labelColor];
 
@@ -96,12 +97,12 @@ export function ProjectCard({
       <div className="self-stretch flex flex-col justify-start items-start gap-2">
         <div className="self-stretch inline-flex justify-start items-start gap-2">
           <span className="flex-1 text-fg-grey-700 text-sm font-medium leading-5 tracking-fg">进度</span>
-          <span className={`${pColor.text} text-sm font-medium leading-5 tracking-fg`}>{progress}%</span>
+          <span className={`${pColor.text} text-sm font-medium leading-5 tracking-fg`}>{percentage}%</span>
         </div>
         <div className="self-stretch h-2 bg-fg-grey-200 rounded-full overflow-hidden">
           <div
             className={`h-2 ${pColor.bar} rounded-full transition-all`}
-            style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
+            style={{ width: `${percentage}%` }}
           />
         </div>
       </div>

@@ -48,6 +48,14 @@ export function DealsTable({ deals = defaultDeals, onAdd, onOpen, onEdit, onExpo
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<Key>>(new Set());
   const [pendingDelete, setPendingDelete] = useState<DealRecord | null>(null);
+  // Local edits belong to the supplied snapshot. A replacement from the host takes precedence.
+  const [source, setSource] = useState(deals);
+  if (source !== deals) {
+    setSource(deals);
+    setRows(deals);
+    setSelected(new Set());
+    setPendingDelete(null);
+  }
   const keyword = query.trim().toLocaleLowerCase();
   const filtered = rows.filter(deal => `${deal.title} ${deal.client} ${deal.company} ${deal.invoice}`.toLocaleLowerCase().includes(keyword));
   const totals = (Object.keys(statusMeta) as DealStatus[]).map(status => ({ status, amount: rows.filter(deal => deal.status === status).reduce((sum, deal) => sum + deal.amount, 0) }));

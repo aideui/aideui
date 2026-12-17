@@ -2,26 +2,28 @@
 
 import { Panel } from "@aideui/core";
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import {
-  PenNewSquareLinear,
-  MenuDotsBold,
-  ArrowLeftLinear,
-} from "@aideui/core/icons";
+import { PenLinear, PenNewSquareLinear } from "@aideui/core/icons";
 import {
   Breadcrumbs,
   Button,
   DataTable,
+  FilterGroup,
+  FilterPanel,
+  IconButton,
   StatusBadge,
-  CellText,
+  CellNumber,
   CellImageText,
-  CellKebabMenu,
   ToolbarSearchInput,
   ToolbarFilterButton,
   ToolbarShowSelect,
+  StyledLink,
 } from "@aideui/core";
-import type { ColumnDef, StatusBadgeColor } from "@aideui/core";
-import { MockFilterPanel } from "@/app/templates/_shared";
+import type { ColumnDef } from "@aideui/core";
+import { categoryKey, useShopRecords, type CategoryItem } from "../../_shop-records";
+import { statusMap, type ProductInventoryItem } from "../../products/_inventory";
+import { useLocalPage } from "@/app/templates/_shared/use-local-list";
 
 const SHOW_PER_PAGE_OPTIONS = [
   { label: "5", value: "5" },
@@ -29,59 +31,151 @@ const SHOW_PER_PAGE_OPTIONS = [
   { label: "25", value: "25" },
 ];
 
-interface CategoryProductItem {
-  id: string;
-  name: string;
-  sales: string;
-  stock: number;
-  status: "low" | "ok" | "draft";
-  imageUrl: string;
-}
+type ProductStatus = ProductInventoryItem["status"];
+type StatusFilter = ProductStatus | "";
 
-const categoryProductList: CategoryProductItem[] = [
-  { id: "1", name: "Watch", sales: "141 Sales", stock: 10, status: "low", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "2", name: "Watch", sales: "141 Sales", stock: 204, status: "ok", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "3", name: "Watch", sales: "0 Sales", stock: 48, status: "draft", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "4", name: "Watch", sales: "141 Sales", stock: 401, status: "ok", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "5", name: "Watch", sales: "141 Sales", stock: 120, status: "ok", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "6", name: "Watch", sales: "141 Sales", stock: 432, status: "ok", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "7", name: "Watch", sales: "1/1 Sales", stock: 0, status: "low", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "8", name: "Watch", sales: "141 Sales", stock: 347, status: "ok", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "9", name: "Watch", sales: "141 Sales", stock: 299, status: "ok", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
-  { id: "10", name: "Watch", sales: "0 Sales", stock: 38, status: "draft", imageUrl: "https://placehold.co/32x32/e2e8f0/64748b?text=W" },
+const STATUS_FILTER_OPTIONS: { label: string; value: StatusFilter }[] = [
+  { label: "All statuses", value: "" },
+  ...(Object.keys(statusMap) as ProductStatus[]).map((value) => ({ label: statusMap[value].label, value })),
 ];
 
-const statusMap: Record<CategoryProductItem["status"], { label: string; color: StatusBadgeColor }> = {
-  ok: { label: "Published", color: "green" },
-  low: { label: "Low Stock", color: "red" },
-  draft: { label: "Draft", color: "grey" },
-};
+
+const productHref = (product: ProductInventoryItem) => `/templates/ecommerce/products/${encodeURIComponent(product.id)}`;
+
+function matchesSearch(product: ProductInventoryItem, query: string) {
+  if (!query) return true;
+  return [product.name, product.sku, product.variants].some((field) => field.toLowerCase().includes(query));
+}
 
 export default function CategoryDetailPage() {
-  const router = useRouter();
-  const params = useParams<{ id: string }>();
-  const categoryId = params?.id ?? "1";
-  const [page, setPage] = useState(1);
-  const [showPerPage, setShowPerPage] = useState("5");
+  const { id } = useParams<{ id: string }>();
+  const { categoryList } = useShopRecords();
+  const category = categoryList.find((item) => item.id === id);
+  if (!category) return <CategoryNotFound id={id} />;
+  return <CategoryDetail key={category.id} category={category} />;
+}
 
-  const columns: ColumnDef<CategoryProductItem>[] = useMemo(
+function CategoryNotFound({ id }: { id: string }) {
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">Category Not Found</h1>
+        <Breadcrumbs
+          items={[
+            { label: "Dashboard", href: "/templates/ecommerce" },
+            { label: "Categories", href: "/templates/ecommerce/categories" },
+            { label: "Not Found" },
+          ]}
+        />
+      </div>
+      <Panel variant="custom" role="alert" className="bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 p-6">
+        <h2 className="text-xl font-semibold text-fg-black">This category does not exist</h2>
+        <p className="mt-2 text-sm text-fg-grey-700 [overflow-wrap:anywhere]">
+          No category exists with ID &ldquo;{id}&rdquo;. It may have been deleted.
+        </p>
+        <div className="mt-4">
+          <StyledLink color="blue" href="/templates/ecommerce/categories">Back to Categories</StyledLink>
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+function StatusFilterPanel({ value, onApply, close }: {
+  value: StatusFilter;
+  onApply: (value: StatusFilter) => void;
+  close: () => void;
+}) {
+  const [draft, setDraft] = useState<StatusFilter>(value);
+  return (
+    <FilterPanel
+      title="Filter products"
+      resetLabel="Reset"
+      cancelLabel="Cancel"
+      applyLabel="Apply"
+      onReset={() => setDraft("")}
+      onCancel={close}
+      onApply={() => {
+        onApply(draft);
+        close();
+      }}
+    >
+      <FilterGroup
+        title="Status"
+        defaultOpen
+        content={{
+          type: "radio",
+          options: STATUS_FILTER_OPTIONS.map((option) => ({ ...option, checked: option.value === draft })),
+          onSelect: (next) => setDraft(next as StatusFilter),
+        }}
+      />
+    </FilterPanel>
+  );
+}
+
+function CategoryDetail({ category }: { category: CategoryItem }) {
+  const router = useRouter();
+  const { productList } = useShopRecords();
+  const [showPerPage, setShowPerPage] = useState("5");
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState<StatusFilter>("");
+
+  const linkedProducts = useMemo(() => {
+    const key = categoryKey(category.name);
+    return productList.filter((product) => categoryKey(product.category) === key);
+  }, [productList, category.name]);
+
+  const query = search.trim().toLowerCase();
+  const visibleProducts = useMemo(
+    () => linkedProducts.filter((product) => (!status || product.status === status) && matchesSearch(product, query)),
+    [linkedProducts, status, query]
+  );
+  const isFiltered = Boolean(query || status);
+
+  const pagination = useLocalPage(visibleProducts, Number(showPerPage));
+
+  function changeFilter(update: () => void) {
+    update();
+    pagination.onPageChange(1);
+  }
+
+  function resetFilters() {
+    changeFilter(() => {
+      setSearch("");
+      setStatus("");
+    });
+  }
+
+  const columns: ColumnDef<ProductInventoryItem>[] = useMemo(
     () => [
       {
         key: "product",
         header: "Product",
         width: "w-60",
-        render: (row) => <CellImageText src={row.imageUrl} title={row.name} subtitle={row.sales} />,
+        render: (row) => (
+          <Link href={productHref(row)} className="block">
+            <CellImageText src={row.imageUrl} title={row.name} subtitle={`SKU ${row.sku} · ${row.variants}`} />
+          </Link>
+        ),
       },
       {
         key: "stock",
         header: "Stock",
-        width: "w-[140px]",
-        render: (row) => <CellText>{String(row.stock)}</CellText>,
+        valueKind: "number",
+        width: "w-[120px]",
+        render: (row) => <CellNumber value={String(row.stock)} />,
+      },
+      {
+        key: "price",
+        header: "Price",
+        valueKind: "number",
+        width: "w-[120px]",
+        render: (row) => <CellNumber value={`$${row.price.toFixed(2)}`} />,
       },
       {
         key: "status",
         header: "Status",
-        width: "w-[160px]",
+        width: "w-[140px]",
         render: (row) => {
           const meta = statusMap[row.status];
           return <StatusBadge label={meta.label} color={meta.color} />;
@@ -90,31 +184,56 @@ export default function CategoryDetailPage() {
       {
         key: "actions",
         header: "",
-        width: "w-[80px]",
-        render: () => <CellKebabMenu />,
+        width: "w-[64px]",
+        render: (row) => (
+          <IconButton
+            variant="ghost"
+            shape="square"
+            size="sm"
+            aria-label={`Edit product ${row.name}`}
+            onClick={() => router.push(`${productHref(row)}/edit`)}
+          >
+            <PenLinear size={16} />
+          </IconButton>
+        ),
       },
     ],
-    []
+    [router]
   );
+
+  const emptyState = isFiltered ? (
+    <div className="flex flex-col items-center gap-3 py-6 text-center">
+      <p className="text-sm text-fg-grey-700">
+        No products in this category match the current search or status filter.
+      </p>
+      <Button variant="tertiary" onClick={resetFilters}>Reset filters</Button>
+    </div>
+  ) : (
+    <p className="py-6 text-center text-sm text-fg-grey-700">
+      No products are assigned to this category yet.
+    </p>
+  );
+
+  const statusLabel = status ? `Status: ${statusMap[status].label}` : "Status";
 
   return (
     <div className="flex flex-col gap-6">
       {/* Page Header */}
       <div className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
         <div className="flex flex-col gap-1">
-          <h1 className="text-display-l font-semibold text-fg-black leading-9 tracking-fg">Category Details</h1>
+          <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">Category Details</h1>
           <Breadcrumbs
             items={[
               { label: "Dashboard", href: "/templates/ecommerce" },
               { label: "Categories", href: "/templates/ecommerce/categories" },
-              { label: "Watch" },
+              { label: category.name },
             ]}
           />
         </div>
         <div className="flex items-center gap-3">
           <Button
             iconLeft={<PenNewSquareLinear size={16} />}
-            onClick={() => router.push(`/templates/ecommerce/categories/${categoryId}/edit`)}
+            onClick={() => router.push(`/templates/ecommerce/categories/${encodeURIComponent(category.id)}/edit`)}
           >
             Edit
           </Button>
@@ -122,57 +241,81 @@ export default function CategoryDetailPage() {
       </div>
 
       {/* Content */}
-      <div className="flex items-start gap-4">
+      <div className="flex flex-col items-stretch gap-4 lg:flex-row lg:items-start">
         {/* Left: Category Info */}
-        <Panel variant="custom" className="w-[320px] bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 p-5">
+        <Panel variant="custom" className="w-full lg:w-[320px] lg:shrink-0 bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 p-5">
           <img
-            src="https://placehold.co/280x280/e2e8f0/64748b?text=Watch"
-            alt="watch"
+            src={category.imageUrl}
+            alt={category.name}
             className="w-full h-[280px] rounded-xl object-cover"
           />
-          <h3 className="text-display-l font-semibold text-fg-black mt-5">Watch</h3>
-          <p className="text-sm text-fg-grey-700 mt-2 leading-5">
-            Our range of watches are perfect whether you&apos;re looking to upgrade.
+          <h3 className="text-display-l font-semibold text-fg-black mt-5 [overflow-wrap:anywhere]">{category.name}</h3>
+          <p className="text-sm text-fg-grey-700 mt-2 leading-5 [overflow-wrap:anywhere]">
+            {category.description || "No description"}
           </p>
           <div className="h-px bg-fg-grey-200 my-4" />
           <div className="flex flex-col gap-3">
             <div>
-              <p className="text-sm text-fg-grey-700">Sales</p>
-              <p className="text-sm font-medium text-fg-black mt-0.5">Google</p>
+              <p className="text-sm text-fg-grey-700">Products</p>
+              <p className="text-sm font-medium text-fg-black mt-0.5">{linkedProducts.length.toLocaleString("en-US")}</p>
             </div>
             <div>
-              <p className="text-sm text-fg-grey-700">Stock</p>
-              <p className="text-sm font-medium text-fg-black mt-0.5">204</p>
+              <p className="text-sm text-fg-grey-700">Stock across products</p>
+              <p className="text-sm font-medium text-fg-black mt-0.5">{category.stock}</p>
+            </div>
+            <div>
+              <p className="text-sm text-fg-grey-700">Recorded sales</p>
+              <p className="text-sm font-medium text-fg-black mt-0.5">{category.sales}</p>
+              <p className="text-xs text-fg-grey-700 mt-1 leading-4">
+                Category-level figure from the sample record. Per-product sales history isn&apos;t part of this demo.
+              </p>
             </div>
             <div>
               <p className="text-sm text-fg-grey-700">Added</p>
-              <p className="text-sm font-medium text-fg-black mt-0.5">12 December 2022</p>
+              <p className="text-sm font-medium text-fg-black mt-0.5">{category.added}</p>
             </div>
           </div>
         </Panel>
 
         {/* Right: Products in Category */}
-        <div className="flex-1">
-          <div className="mb-4 flex items-center justify-between">
-            <ToolbarSearchInput placeholder="Search..." />
+        <div className="flex-1 min-w-0">
+          <p className="mb-4 text-sm text-fg-grey-700" aria-live="polite">
+            {isFiltered
+              ? `${visibleProducts.length} of ${linkedProducts.length} products in this category match.`
+              : `${linkedProducts.length} ${linkedProducts.length === 1 ? "product" : "products"} assigned to this category in the product list.`}
+          </p>
+          <div className="mb-4 flex items-center justify-between gap-3 max-xl:flex-col max-xl:items-stretch">
+            <ToolbarSearchInput
+              placeholder="Search name or SKU..."
+              ariaLabel="Search products in this category"
+              value={search}
+              onChange={(value) => changeFilter(() => setSearch(value))}
+            />
             <div className="flex items-center gap-3">
-              <ToolbarFilterButton panel={(close) => <MockFilterPanel close={close} />} />
+              <ToolbarFilterButton
+                label={statusLabel}
+                panel={(close) => (
+                  <StatusFilterPanel value={status} close={close} onApply={(next) => changeFilter(() => setStatus(next))} />
+                )}
+              />
               <ToolbarShowSelect
+                locale="en"
                 value={showPerPage}
                 options={SHOW_PER_PAGE_OPTIONS}
-                onChange={setShowPerPage}
+                onChange={(value) => {
+                  setShowPerPage(value);
+                  pagination.onPageChange(1);
+                }}
               />
             </div>
           </div>
 
-          <DataTable<CategoryProductItem>
+          <DataTable<ProductInventoryItem>
+            getRowKey={(row) => row.id}
+            locale="en"
             columns={columns}
-            rows={categoryProductList}
-            showPagination
-            currentPage={page}
-            totalPages={10}
-            onPageChange={setPage}
-            paginationLabel={`Showing 1-${categoryProductList.length} from 100`}
+            emptyState={emptyState}
+            {...pagination}
           />
         </div>
       </div>

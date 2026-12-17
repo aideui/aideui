@@ -6,7 +6,7 @@
 ## Checkbox (value)
 
 ```ts
-({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
+({ checked, indeterminate, color, onChange, disabled: ownDisabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -93,7 +93,7 @@
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -313,7 +313,7 @@ export type CheckboxColor = keyof typeof checkboxColors;
 ## CheckboxControl (value)
 
 ```ts
-({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
+({ checked, indeterminate, color, onChange, disabled: ownDisabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -400,7 +400,7 @@ export type CheckboxColor = keyof typeof checkboxColors;
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |

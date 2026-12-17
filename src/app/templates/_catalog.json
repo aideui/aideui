@@ -1,0 +1,143 @@
+[
+  {
+    "href": "/templates/ai-chat",
+    "title": "AI 对话",
+    "description": "项目、插件、自动化和对话放在一起，右侧工作区看改动、预览和终端输出。",
+    "thumbnail": "/images/showcase/ai-chat.png",
+    "enTitle": "AI chat",
+    "enDescription": "Switch between projects, chats, plugins and automations in a sample workspace.",
+    "keywords": [
+      "chat",
+      "ai",
+      "对话"
+    ]
+  },
+  {
+    "href": "/templates/business",
+    "title": "业务系统",
+    "description": "客户、合同、回款、工单、报表和设置，列表、详情、看板和弹窗都能操作。",
+    "thumbnail": "/images/showcase/business.png",
+    "enTitle": "Business workspace",
+    "enDescription": "Customers, contracts, payments, tickets, reports and settings.",
+    "keywords": [
+      "business",
+      "合同",
+      "工单"
+    ]
+  },
+  {
+    "href": "/templates/agent",
+    "title": "智能体",
+    "description": "动态智能体工作台，支持流式生成、停止重试、工具调用、计划审核和交互输入。",
+    "thumbnail": "/images/showcase/agent-workspace.png",
+    "enTitle": "AI agent workspace",
+    "enDescription": "Streaming answers, stop and retry, tool calls, plan review and interactive inputs.",
+    "keywords": [
+      "agent",
+      "chat"
+    ]
+  },
+  {
+    "href": "/templates/task-board",
+    "title": "任务看板",
+    "description": "工作空间、项目和我的任务。支持拖动看板、列表、任务详情和本地保存。",
+    "thumbnail": "/images/showcase/task-board.png",
+    "enTitle": "Task board",
+    "enDescription": "Workspaces, projects and my tasks, with drag-and-drop kanban, list view and task details.",
+    "keywords": [
+      "todoist",
+      "kanban",
+      "任务",
+      "看板"
+    ]
+  },
+  {
+    "href": "/templates/project-template",
+    "title": "项目管理",
+    "description": "项目管理示例，包含项目、客户、成员、任务、文件和发票。",
+    "thumbnail": "/images/showcase/project-template.png",
+    "enTitle": "Project management",
+    "enDescription": "Projects, clients, members, tasks, files and invoices.",
+    "keywords": [
+      "project"
+    ]
+  },
+  {
+    "href": "/templates/finance-template",
+    "title": "财务",
+    "description": "财务后台示例，包含概览、交易、钱包、卡片和发票。",
+    "thumbnail": "/images/showcase/templates/finance-template-home.png",
+    "enTitle": "Finance",
+    "enDescription": "Overview, transactions, wallets, cards and invoices.",
+    "keywords": [
+      "finance"
+    ]
+  },
+  {
+    "href": "/templates/crm-template",
+    "title": "客户关系",
+    "description": "客户、线索、销售和活动管理的多页示例。",
+    "thumbnail": "/images/showcase/templates/crm-template-home.png",
+    "enTitle": "CRM",
+    "enDescription": "Customers, leads, sales pipeline and activity, with list, detail and form pages.",
+    "keywords": [
+      "crm"
+    ]
+  },
+  {
+    "href": "/templates/micellaneous-template",
+    "title": "杂项",
+    "description": "日历、聊天、文件和表格操作放在同一套侧栏里的示例。",
+    "thumbnail": "/images/showcase/templates/micellaneous-template-home.png",
+    "enTitle": "Team workspace",
+    "enDescription": "Calendar, messages, files and action lists in one workspace.",
+    "keywords": [
+      "calendar",
+      "chat",
+      "files"
+    ]
+  },
+  {
+    "href": "/templates/ecommerce/products",
+    "title": "电商后台",
+    "description": "商品、订单、客户、分类和卖家的列表、详情和表单。",
+    "thumbnail": "/images/showcase/ecommerce.png",
+    "enTitle": "E-commerce admin",
+    "enDescription": "Products, orders, customers, categories and sellers.",
+    "keywords": [
+      "ecommerce"
+    ]
+  },
+  {
+    "href": "/templates/dashboards",
+    "title": "仪表盘",
+    "description": "10 个已填数据的控制台，覆盖项目、分析、客户、电商和财务。",
+    "thumbnail": "/images/showcase/dashboards/ecommerce-1.png",
+    "enTitle": "Dashboards",
+    "enDescription": "Ten filled-in dashboards: analytics, CRM, e-commerce, finance and projects.",
+    "keywords": [
+      "dashboards"
+    ]
+  },
+  {
+    "href": "/templates/dashboard-builder",
+    "title": "仪表盘布局",
+    "description": "预览 8 种后台布局，比较侧栏配色和个人菜单的位置。",
+    "thumbnail": "/images/showcase/dashboard-builder-hero.png",
+    "enTitle": "Dashboard Builder",
+    "enDescription": "Preview eight layout variants with different sidebar colors and profile positions.",
+    "keywords": [
+      "dashboard builder",
+      "构建器",
+      "仪表盘外壳",
+      "布局"
+    ]
+  },
+  {
+    "href": "https://github.com/aideui/starter",
+    "title": "AideUI Starter",
+    "description": "Next.js 后台脚手架，包含登录、权限、模块生成器和 AI 助手。前往 GitHub 查看源码。",
+    "thumbnail": "/images/showcase/aideui-starter.png",
+    "external": true
+  }
+]

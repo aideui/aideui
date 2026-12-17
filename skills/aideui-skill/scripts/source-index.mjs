@@ -13,18 +13,19 @@ export function publicRoute(file, group) {
   return segments.filter(segment => !/^\(.*\)$/.test(segment)).join("/");
 }
 
-export function collectFiles(root, relative = "src/app") {
+export function collectFiles(root, relative = "src/app", includePrivate = false) {
   return fs.readdirSync(path.join(root, relative), { withFileTypes: true }).flatMap(entry => {
     const name = relative + "/" + entry.name;
-    if (entry.name.startsWith("_")) return [];
-    return entry.isDirectory() ? collectFiles(root, name) : [name];
+    if (entry.isSymbolicLink() || (!includePrivate && entry.name.startsWith("_"))) return [];
+    return entry.isDirectory() ? collectFiles(root, name, includePrivate) : [name];
   });
 }
 
-export async function listPages(group) {
+export async function sourceIndex(group) {
   if (!["components", "cases", "templates"].includes(group)) throw new Error("Unknown group: " + group);
+  const prefix = "src/app/" + group + "/";
   let files;
-  if (localRoot) files = collectFiles(localRoot, "src/app/" + group);
+  if (localRoot) files = collectFiles(localRoot, "src/app/" + group, group === "templates");
   else {
     if (!remoteFiles) {
       const response = await fetch("https://api.github.com/repos/" + repository + "/git/trees/" + branch + "?recursive=1");
@@ -33,9 +34,14 @@ export async function listPages(group) {
       if (tree.truncated || !Array.isArray(tree.tree)) throw new Error("Incomplete GitHub tree");
       remoteFiles = tree.tree.filter(entry => entry.type === "blob").map(entry => entry.path);
     }
-    files = remoteFiles;
+    files = remoteFiles.filter(file => file.startsWith(prefix));
   }
-  return files.filter(file => file.startsWith("src/app/" + group + "/") && file.endsWith("/page.tsx")).map(file => ({ file, route: publicRoute(file, group) })).filter(item => item.route !== null).sort((left, right) => left.route.localeCompare(right.route));
+  const pages = files.filter(file => file.endsWith("/page.tsx")).map(file => ({ file, route: publicRoute(file, group) })).filter(item => item.route !== null).sort((left, right) => left.route.localeCompare(right.route));
+  return { pages, files: new Set(files) };
+}
+
+export async function listPages(group) {
+  return (await sourceIndex(group)).pages;
 }
 
 export async function readSource(relative) {

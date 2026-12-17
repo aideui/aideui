@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { CalendarMonth } from "@/components/blocks/calendar-month";
 
 export default function Example() {

@@ -2,6 +2,7 @@
 
 import type { MotionPreference } from "../../lib/motion";
 import { useMovingIndicator } from "../../internal/motion";
+import { pagingLabels, type PagingLocale } from "../../internal/table-state";
 import { ToolbarSelection } from "../../internal/toolbar-selection";
 import { AnchoredPanel } from "../../internal/anchored-panel";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
@@ -57,14 +58,13 @@ export function Toolbar({
   locale = "zh",
   motion = "auto",
 }: ToolbarProps) {
-  if (selection) return <ToolbarSelection selection={selection} locale={locale} motion={motion} className={className} left={left} right={right} />;
+  const layout = cn(
+    "flex w-full flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-start",
+    className,
+  );
+  if (selection) return <ToolbarSelection selection={selection} locale={locale} motion={motion} className={layout} left={left} right={right} />;
   return (
-    <div
-      className={cn(
-        "flex w-full flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-start",
-        className,
-      )}
-    >
+    <div className={layout}>
       {left}
       {right}
     </div>
@@ -100,7 +100,7 @@ export function ToolbarSearchInput({
         onSubmit?.(inputRef.current?.value ?? "");
       }}
       className={cn(
-        "w-full min-w-0 px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-start items-center gap-1 overflow-hidden sm:w-80 sm:max-w-80",
+        "forge-toolbar-control forge-toolbar-search w-full min-w-0 px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-start items-center gap-1 overflow-hidden sm:w-80 sm:max-w-80",
         className,
       )}
     >
@@ -135,12 +135,15 @@ export function ToolbarSelectDropdown({
   onClick,
   options,
   onChange,
+  ariaLabel,
   className,
   motion = "auto",
 }: {
   placeholder?: string;
   value?: string;
   fixedWidth?: boolean;
+  /** Accessible name for the trigger when the visible text alone does not describe it. */
+  ariaLabel?: string;
   /** External click handler. If set, takes over (no built-in dropdown). */
   onClick?: () => void;
   /** Data-driven options. When set (and `onClick` not set), clicking pops the list. */
@@ -154,7 +157,7 @@ export function ToolbarSelectDropdown({
   const displayText = matched?.label ?? value ?? placeholder;
   const hasValue = value !== undefined;
   const triggerClass = cn(
-    "px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-2 overflow-hidden cursor-pointer",
+    "forge-toolbar-control px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-2 overflow-hidden cursor-pointer",
     fixedWidth && "w-20",
   );
   const face = (
@@ -164,19 +167,19 @@ export function ToolbarSelectDropdown({
           {displayText}
         </span>
       </div>
-      <div className="forge-chevron w-6 h-6 flex justify-center items-center" data-motion={motion}>
+      <div className="forge-chevron w-6 h-6 flex justify-center items-center" data-motion={motion} data-expanded={open}>
         <AltArrowDownLinear size={20} color="var(--fg-grey-700)" />
       </div>
     </>
   );
 
-  if (onClick || options === undefined) {
-    return <div className={cn("relative inline-flex", className)}><button type="button" onClick={onClick} className={triggerClass}>{face}</button></div>;
+  if (onClick || !options?.length) {
+    return <div className={cn("relative inline-flex", className)}><button type="button" aria-label={ariaLabel} onClick={onClick} disabled={!onClick} data-motion={motion} className={triggerClass}>{face}</button></div>;
   }
   return (
     <div className={cn("relative inline-flex", className)}>
       <MenuPrimitive.Root open={open} onOpenChange={setOpen} modal={false}>
-        <MenuPrimitive.Trigger className={triggerClass}>{face}</MenuPrimitive.Trigger>
+        <MenuPrimitive.Trigger aria-label={ariaLabel} data-motion={motion} className={triggerClass}>{face}</MenuPrimitive.Trigger>
         <MenuPrimitive.Portal>
           <MenuPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} className="z-50">
             <MenuPrimitive.Popup data-motion={motion} className="forge-popup min-w-(--anchor-width) max-h-(--available-height) overflow-y-auto bg-background rounded-2xl shadow-[0px_4px_30px_0px_rgba(77,84,100,0.05)] outline outline-1 outline-offset-[-1px] outline-fg-grey-200 p-2 flex flex-col gap-1">
@@ -187,7 +190,7 @@ export function ToolbarSelectDropdown({
                     value={opt.value}
                     closeOnClick
                     className={cn(
-                      "px-3 py-2 rounded-xl text-left text-sm leading-5 tracking-fg transition-colors whitespace-nowrap cursor-pointer outline-none data-highlighted:bg-fg-grey-100",
+                      "px-3 py-2 rounded-xl text-left text-sm leading-5 tracking-fg whitespace-nowrap cursor-pointer outline-none data-highlighted:bg-fg-grey-100",
                       value === opt.value ? "bg-fg-grey-100 text-fg-black font-medium" : "text-fg-grey-700",
                     )}
                   >
@@ -227,7 +230,8 @@ export function ToolbarDatepicker({
     <button
       type="button"
       onClick={usingInternal ? undefined : onClick}
-      className="px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden cursor-pointer"
+      disabled={!usingInternal && !onClick}
+      className="forge-toolbar-control px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden cursor-pointer"
     >
       <div className="w-6 h-6 flex justify-center items-center">
         <CalendarBoldDuotone size={20} color="var(--fg-grey-700)" />
@@ -272,7 +276,7 @@ export function ToolbarFilterButton({
       type="button"
       onClick={usingInternal ? undefined : onClick}
       disabled={!onClick && panel === undefined}
-      className="px-4 py-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+      className="forge-toolbar-control px-4 py-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center gap-1 overflow-hidden enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
     >
       <FilterBold size={20} color="var(--fg-grey-700)" />
       <span className="justify-start text-fg-grey-700 text-sm font-medium leading-5 tracking-fg whitespace-nowrap">
@@ -296,20 +300,26 @@ export function ToolbarShowSelect({
   options,
   onChange,
   className,
+  locale = "zh",
 }: {
   value?: string;
   onClick?: () => void;
   options?: ToolbarSelectOption[];
   onChange?: (value: string) => void;
   className?: string;
+  /** 标签语言，默认中文。 */
+  locale?: PagingLocale;
 }) {
+  const text = pagingLabels(locale);
+  const displayed = options?.find((option) => option.value === value)?.label ?? value;
   return (
     <div className={cn("flex justify-start items-center gap-2", className)}>
       <span className="justify-start text-fg-grey-700 text-sm font-medium leading-5 tracking-fg">
-        显示
+        {text.show}
       </span>
       <ToolbarSelectDropdown
         value={value}
+        ariaLabel={text.showValue(displayed)}
         fixedWidth
         onClick={onClick}
         options={options}
@@ -351,8 +361,9 @@ export function ToolbarKebabButton({
       type="button"
       aria-label={ariaLabel}
       onClick={onClick}
+      disabled={!onClick}
       className={cn(
-        "p-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center cursor-pointer",
+        "forge-toolbar-control p-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center cursor-pointer",
         className,
       )}
     >
@@ -373,9 +384,11 @@ export function ToolbarFavoriteButton({
   return (
     <button
       type="button"
+      aria-label="收藏"
       onClick={onClick}
+      disabled={!onClick}
       className={cn(
-        "p-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center cursor-pointer",
+        "forge-toolbar-control p-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-center items-center cursor-pointer",
         className,
       )}
     >
@@ -425,7 +438,7 @@ export function ToolbarPillTabs({
           aria-pressed={!!tab.active}
           onClick={() => onChange?.(index)}
           className={cn(
-            "relative z-[1] flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm leading-5 tracking-fg",
+            "forge-toolbar-pill relative z-[1] flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm leading-5 tracking-fg",
             tab.active
               ? cn(toolbarPillActive[color].split(" ").filter((value) => !value.startsWith("bg-")).join(" "), "font-semibold")
               : "text-fg-grey-700 font-medium",
@@ -579,7 +592,7 @@ export function PageTitleToolbar(props: PageTitleToolbarProps) {
             ) : null}
           </ToolbarActions>
         ) : undefined}
-        className="flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:gap-4 [&>div:first-child]:min-w-0 [&>div:first-child]:w-full"
+        className="flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 sm:[&>div:first-child]:basis-48 [&>div:first-child]:min-w-0 [&>div:first-child]:w-full"
         variant={variant}
       />
     );
@@ -651,8 +664,8 @@ function PageTitleToolbarFrame({
         className,
       )}
     >
-      <div className="flex-1 inline-flex flex-col justify-start items-start gap-2">
-        <h1 className="self-stretch justify-start text-fg-black text-2xl font-semibold leading-8 tracking-fg">
+      <div className="min-w-0 flex-1 inline-flex flex-col justify-start items-start gap-2">
+        <h1 className="[overflow-wrap:anywhere] self-stretch justify-start text-fg-black text-2xl font-semibold leading-8 tracking-fg">
           {title}
         </h1>
         {subtitle && (

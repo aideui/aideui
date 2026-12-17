@@ -156,10 +156,12 @@ function blankNode(kind: WorkflowNodeKind, index: number, x: number, y: number):
   return { id: `${kind}-${index}`, kind, title: meta[kind].label, x, y, expanded: true, fields };
 }
 
+const minScale = 0.3;
+
 function viewToFit(nodes: WorkflowNode[], sizes: Record<string, { width: number; height: number }>, width: number, height: number) {
-  const right = Math.max(...nodes.map(node => node.x + (sizes[node.id]?.width ?? 250)));
-  const bottom = Math.max(...nodes.map(node => node.y + (sizes[node.id]?.height ?? 200)));
-  const scale = Math.max(0.3, Math.min(1, (width - 64) / right, (height - 48) / bottom));
+  const right = Math.max(1, ...nodes.map(node => node.x + (sizes[node.id]?.width ?? 250)));
+  const bottom = Math.max(1, ...nodes.map(node => node.y + (sizes[node.id]?.height ?? 200)));
+  const scale = Math.max(minScale, Math.min(1, (width - 64) / right, (height - 48) / bottom));
   return { x: Math.max(16, (width - right * scale) / 2), y: 24, scale };
 }
 
@@ -275,7 +277,7 @@ export function WorkflowBuilder({ nodes: initialNodes = defaultWorkflowNodes, ed
   }
 
   function zoom(delta: number) {
-    setView(current => ({ ...current, scale: Math.min(1.2, Math.max(0.35, Math.round((current.scale + delta) * 100) / 100)) }));
+    setView(current => ({ ...current, scale: Math.min(1.2, Math.max(minScale, Math.round((current.scale + delta) * 100) / 100)) }));
   }
 
   function fit() {
@@ -304,7 +306,7 @@ export function WorkflowBuilder({ nodes: initialNodes = defaultWorkflowNodes, ed
   }
 
   function addNode(kind: WorkflowNodeKind) {
-    const right = Math.max(...nodes.map(node => node.x + (sizes[node.id]?.width ?? 250)));
+    const right = Math.max(1, ...nodes.map(node => node.x + (sizes[node.id]?.width ?? 250)));
     const node = blankNode(kind, nodes.length, right + 80, 120);
     commit({ nodes: [...nodes, node], edges });
     setSelected(node.id);
@@ -351,7 +353,7 @@ export function WorkflowBuilder({ nodes: initialNodes = defaultWorkflowNodes, ed
     <header className="flex flex-col gap-3 px-4 pt-5 sm:px-5">
       <div className="flex min-w-0 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h1 className="text-2xl font-semibold leading-8 tracking-fg text-fg-black">{appName}</h1>
+          <h1 className="min-w-0 wrap-anywhere text-2xl font-semibold leading-8 tracking-fg text-fg-black">{appName}</h1>
           <span className="inline-flex items-center gap-2 whitespace-nowrap"><span className="text-sm text-fg-grey-600">类型</span><CellText>高级工作流</CellText></span>
           <span className="inline-flex items-center gap-2 whitespace-nowrap"><span className="text-sm text-fg-grey-600">状态</span><StatusBadge label={published ? "已发布" : "未发布"} color={published ? "green" : "grey"} /></span>
         </div>

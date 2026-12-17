@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { RecentRecords } from "@/components/blocks/recent-records";
 
 export default function Example() {

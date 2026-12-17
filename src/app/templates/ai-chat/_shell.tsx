@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Avatar, Button, CommandSearch, Modal, Popover, TabBar, TextArea, Toggle, cn } from "@aideui/core";
+import { Avatar, Button, CommandSearch, Drawer, Modal, Popover, TabBar, TextArea, Toggle, cn } from "@aideui/core";
 import {
   AltArrowDownLinear,
   AltArrowRightLinear,
@@ -20,6 +20,8 @@ import {
   SettingsBold,
   UserPlusBold,
 } from "@aideui/core/icons";
+import { useTemplateMobile } from "../_shared/use-template-mobile";
+import { ThreadContext } from "./_threads";
 import { PROJECTS, THREADS } from "./_data";
 
 export const BASE = "/templates/ai-chat";
@@ -29,7 +31,14 @@ const SidebarContext = createContext<{ sidebarOpen: boolean; setSidebarOpen: (op
 export const useSidebar = () => useContext(SidebarContext);
 
 export function AiChatShell({ children }: { children: ReactNode }) {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const threadState = useState(THREADS);
+  const [threads] = threadState;
+  const mobile = useTemplateMobile();
+  const [desktopOpen, setDesktopOpen] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const sidebarOpen = !mobile && desktopOpen;
+  const setSidebarOpen = mobile ? setDrawerOpen : setDesktopOpen;
+  if (!mobile && drawerOpen) setDrawerOpen(false);
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -43,17 +52,76 @@ export function AiChatShell({ children }: { children: ReactNode }) {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearchOpen(true);
+        openSearch();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  function navigate(href: string) {
+    setDrawerOpen(false);
+    router.push(href);
+  }
+
+  function openSearch() {
+    setDrawerOpen(false);
+    setSearchOpen(true);
+  }
+
+  const navigation = (
+    <>
+      <nav className="flex flex-col gap-0.5 px-2">
+        <NavRow icon={<PenNewSquareLinear size={18} />} label="新对话" onClick={() => navigate(`${BASE}?new=1`)} active={pathname === BASE && !!params.get("new")} />
+        <NavRow icon={<MagniferLinear size={18} />} label="搜索" hint="⌘K" onClick={openSearch} />
+        <NavRow icon={<WidgetLinear size={18} />} label="插件" onClick={() => navigate(`${BASE}/plugins`)} active={pathname === `${BASE}/plugins`} />
+        <NavRow icon={<ClockCircleLinear size={18} />} label="自动化" onClick={() => navigate(`${BASE}/automations`)} active={pathname === `${BASE}/automations`} />
+      </nav>
+      <div className="mt-5 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2 pb-4">
+        <section className="flex flex-col gap-0.5">
+          <SectionLabel>项目</SectionLabel>
+          {PROJECTS.map((project) => {
+            const projectPath = `${BASE}/projects/${project.id}`;
+            return (
+              <div key={project.id} className="flex flex-col gap-0.5">
+                <div className={cn("group flex h-9 items-center rounded-xl pr-1 transition-colors hover:bg-fg-grey-100", pathname === projectPath && "bg-fg-grey-200/70")}>
+                  <Button variant="unstyled" type="button" onClick={() => navigate(projectPath)} className="flex h-full min-w-0 flex-1 items-center gap-2.5 px-2.5 text-left text-sm">
+                    <FolderLinear size={18} className="shrink-0 text-fg-grey-700" />
+                    <span className={cn("truncate", pathname === projectPath && "font-medium")}>{project.name}</span>
+                  </Button>
+                  <Button variant="unstyled"
+                    type="button"
+                    aria-label={expanded[project.id] ? `收起${project.name}` : `展开${project.name}`}
+                    onClick={() => setExpanded((previous) => ({ ...previous, [project.id]: !previous[project.id] }))}
+                    className="flex size-7 items-center justify-center rounded-lg text-fg-grey-700 hover:bg-fg-grey-200"
+                  >
+                    {expanded[project.id] ? <AltArrowDownLinear size={14} /> : <AltArrowRightLinear size={14} />}
+                  </Button>
+                </div>
+                {expanded[project.id] &&
+                  threads.filter((item) => item.projectId === project.id).map((thread) => {
+                    const id = thread.id;
+                    return <ThreadRow key={id} title={thread.title} active={id === activeThread} indent onClick={() => navigate(`${BASE}?thread=${id}`)} />;
+                  })}
+              </div>
+            );
+          })}
+        </section>
+        <section className="flex flex-col gap-0.5">
+          <SectionLabel>对话</SectionLabel>
+          {threads.filter((thread) => !thread.projectId).map((thread) => (
+            <ThreadRow key={thread.id} title={thread.title} active={thread.id === activeThread} onClick={() => navigate(`${BASE}?thread=${thread.id}`)} />
+          ))}
+        </section>
+      </div>
+      <ProfileMenu onOpenSettings={() => { setDrawerOpen(false); setSettingsOpen(true); }} />
+    </>
+  );
+
   return (
     <div className="flex h-dvh overflow-hidden bg-fg-grey-50 text-fg-black">
       {sidebarOpen && (
-        <aside className="flex w-[264px] shrink-0 flex-col">
+        <aside className="hidden md:flex w-[264px] shrink-0 flex-col">
           <div className="flex h-14 items-center justify-between px-4">
             <Link href={BASE} className="text-base font-semibold tracking-fg">
               AideUI
@@ -62,55 +130,19 @@ export function AiChatShell({ children }: { children: ReactNode }) {
               <SidebarMinimalisticLinear size={18} />
             </IconAction>
           </div>
-          <nav className="flex flex-col gap-0.5 px-2">
-            <NavRow icon={<PenNewSquareLinear size={18} />} label="新对话" onClick={() => router.push(`${BASE}?new=1`)} active={pathname === BASE && !!params.get("new")} />
-            <NavRow icon={<MagniferLinear size={18} />} label="搜索" hint="⌘K" onClick={() => setSearchOpen(true)} />
-            <NavRow icon={<WidgetLinear size={18} />} label="插件" onClick={() => router.push(`${BASE}/plugins`)} active={pathname === `${BASE}/plugins`} />
-            <NavRow icon={<ClockCircleLinear size={18} />} label="自动化" onClick={() => router.push(`${BASE}/automations`)} active={pathname === `${BASE}/automations`} />
-          </nav>
-          <div className="mt-5 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2 pb-4">
-            <section className="flex flex-col gap-0.5">
-              <SectionLabel>项目</SectionLabel>
-              {PROJECTS.map((project) => {
-                const projectPath = `${BASE}/projects/${project.id}`;
-                return (
-                  <div key={project.id} className="flex flex-col gap-0.5">
-                    <div className={cn("group flex h-9 items-center rounded-xl pr-1 transition-colors hover:bg-fg-grey-100", pathname === projectPath && "bg-fg-grey-200/70")}>
-                      <Button variant="unstyled" type="button" onClick={() => router.push(projectPath)} className="flex h-full min-w-0 flex-1 items-center gap-2.5 px-2.5 text-left text-sm">
-                        <FolderLinear size={18} className="shrink-0 text-fg-grey-700" />
-                        <span className={cn("truncate", pathname === projectPath && "font-medium")}>{project.name}</span>
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        aria-label={expanded[project.id] ? `收起${project.name}` : `展开${project.name}`}
-                        onClick={() => setExpanded((previous) => ({ ...previous, [project.id]: !previous[project.id] }))}
-                        className="flex size-7 items-center justify-center rounded-lg text-fg-grey-700 hover:bg-fg-grey-200"
-                      >
-                        {expanded[project.id] ? <AltArrowDownLinear size={14} /> : <AltArrowRightLinear size={14} />}
-                      </Button>
-                    </div>
-                    {expanded[project.id] &&
-                      project.threadIds.map((id) => {
-                        const thread = THREADS.find((item) => item.id === id)!;
-                        return <ThreadRow key={id} title={thread.title} active={id === activeThread} indent onClick={() => router.push(`${BASE}?thread=${id}`)} />;
-                      })}
-                  </div>
-                );
-              })}
-            </section>
-            <section className="flex flex-col gap-0.5">
-              <SectionLabel>对话</SectionLabel>
-              {THREADS.filter((thread) => !thread.projectId).map((thread) => (
-                <ThreadRow key={thread.id} title={thread.title} active={thread.id === activeThread} onClick={() => router.push(`${BASE}?thread=${thread.id}`)} />
-              ))}
-            </section>
-          </div>
-          <ProfileMenu onOpenSettings={() => setSettingsOpen(true)} />
+          {navigation}
         </aside>
+      )}
+      {mobile && (
+        <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} title="AideUI" side="left" closeLabel="收起侧栏">
+          {navigation}
+        </Drawer>
       )}
 
       <main className={cn("flex min-w-0 flex-1 overflow-hidden bg-background", sidebarOpen && "my-2 mr-2 rounded-2xl border border-fg-grey-200")}>
-        <SidebarContext.Provider value={{ sidebarOpen, setSidebarOpen }}>{children}</SidebarContext.Provider>
+        <SidebarContext.Provider value={{ sidebarOpen, setSidebarOpen }}>
+          <ThreadContext.Provider value={threadState}>{children}</ThreadContext.Provider>
+        </SidebarContext.Provider>
       </main>
 
       <Modal open={searchOpen} onOpenChange={setSearchOpen} title="搜索">
@@ -122,7 +154,7 @@ export function AiChatShell({ children }: { children: ReactNode }) {
           placeholder="搜索对话、项目或插件"
           emptyLabel="没有找到匹配的内容"
           items={[
-            ...THREADS.map((thread) => ({ id: `thread:${thread.id}`, label: thread.title, group: "对话", hint: thread.updated, icon: <ChatRoundLineLinear size={16} /> })),
+            ...threads.map((thread) => ({ id: `thread:${thread.id}`, label: thread.title, group: "对话", hint: thread.updated, icon: <ChatRoundLineLinear size={16} /> })),
             ...PROJECTS.map((project) => ({ id: `project:${project.id}`, label: project.name, group: "项目", icon: <FolderLinear size={16} /> })),
             { id: "page:plugins", label: "插件", group: "页面", icon: <WidgetLinear size={16} /> },
             { id: "page:automations", label: "自动化", group: "页面", icon: <ClockCircleLinear size={16} /> },
@@ -251,14 +283,14 @@ function SettingsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
         )}
         {tab === 2 && (
           <div className="flex flex-col">
-            <SettingRow title="保存对话记录" description="关闭后新对话不会出现在侧栏">
+            <SettingRow title="保存对话记录" description="仅演示设置选项，离开模板后对话重置">
               <Toggle checked={prefs.history} onChange={() => toggle("history")} ariaLabel="保存对话记录" />
             </SettingRow>
             <SettingRow title="用于改进模型" description="团队版默认关闭，你的数据不会用于训练">
               <Toggle checked={prefs.training} onChange={() => toggle("training")} ariaLabel="用于改进模型" />
             </SettingRow>
-            <SettingRow title="导出数据" description="打包所有对话和文件，完成后发到邮箱">
-              <Button size="sm" variant="tertiary" color="grey">导出</Button>
+            <SettingRow title="导出数据" description="仅演示本地对话，不连接邮箱">
+              <Button size="sm" variant="tertiary" color="grey" disabled title="演示环境不可用">导出</Button>
             </SettingRow>
           </div>
         )}
@@ -268,10 +300,10 @@ function SettingsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
               <Avatar src="/images/protask/crm/john-hoegan-avatar.png" alt="林晓" size="md" />
             </SettingRow>
             <SettingRow title="套餐" description="团队版 · 30 个席位，下次续费 2027-03-01">
-              <Button size="sm" variant="tertiary" color="grey">管理</Button>
+              <Button size="sm" variant="tertiary" color="grey" disabled title="演示环境不可用">管理</Button>
             </SettingRow>
-            <SettingRow title="删除账户" description="删除后对话、项目和文件都无法恢复">
-              <Button size="sm" variant="tertiary" color="red">删除</Button>
+            <SettingRow title="删除账户" description="示例账户不支持删除">
+              <Button size="sm" variant="tertiary" color="red" disabled title="演示环境不可用">删除</Button>
             </SettingRow>
           </div>
         )}
@@ -338,7 +370,7 @@ export function PageFrame({ title, description, action, children }: { title: str
   const { sidebarOpen, setSidebarOpen } = useSidebar();
   return (
     <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-      <div className="mx-auto flex w-full max-w-[960px] flex-col gap-6 px-8 pb-12 pt-6">
+      <div className="mx-auto flex w-full max-w-[960px] flex-col gap-6 px-4 pb-12 pt-4 sm:px-8 sm:pt-6">
         <header className="flex items-start gap-3">
           {!sidebarOpen && (
             <IconAction label="展开侧栏" onClick={() => setSidebarOpen(true)}>
@@ -346,7 +378,7 @@ export function PageFrame({ title, description, action, children }: { title: str
             </IconAction>
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-fg">{title}</h1>
+            <h1 className="[overflow-wrap:anywhere] text-2xl font-semibold tracking-fg">{title}</h1>
             {description && <p className="text-sm text-fg-grey-700">{description}</p>}
           </div>
           {action}

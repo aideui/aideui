@@ -16,8 +16,6 @@ import {
   CardSendBoldDuotone,
   BillListBoldDuotone,
   ChartBoldDuotone,
-  CalendarMinimalisticLinear,
-  AltArrowDownLinear,
   ArrowRightUpLinear,
   ArrowRightDownLinear,
 } from "@aideui/core/icons";
@@ -26,21 +24,21 @@ import {
   BalanceCard,
   LineChartStatCard,
   DonutChart,
-    PlusIcon,
-  KebabMenu,
+  PlusIcon,
   SurfaceCard,
 } from "@aideui/core";
 import type { AppLayoutMenuItem } from "@aideui/core";
 import { mainProfile, transactions, upsideDownBarData } from "../_shared";
+import { SampleDataNote } from "../_shared/sample-data-note";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Overview", href: "/templates/dashboards/finance-1" },
-  { icon: <ChartBoldDuotone size={20} />, label: "Wealth", href: "#wealth" },
-  { icon: <TransferHorizontalBoldDuotone size={20} />, label: "Transactions", href: "#transactions" },
-  { icon: <WalletBoldDuotone size={20} />, label: "Wallet", href: "#wallet" },
-  { icon: <CardBoldDuotone size={20} />, label: "Card", href: "#card" },
-  { icon: <CardSendBoldDuotone size={20} />, label: "Invoice", href: "#invoice" },
-  { icon: <BillListBoldDuotone size={20} />, label: "Reports", href: "#reports" },
+  { icon: <ChartBoldDuotone size={20} />, label: "Wealth", href: "/templates/finance-template/wealth" },
+  { icon: <TransferHorizontalBoldDuotone size={20} />, label: "Transactions", href: "/templates/finance-template/transactions" },
+  { icon: <WalletBoldDuotone size={20} />, label: "Wallet", href: "/templates/finance-template/wallets" },
+  { icon: <CardBoldDuotone size={20} />, label: "Card", href: "/templates/finance-template/cards" },
+  { icon: <CardSendBoldDuotone size={20} />, label: "Invoice", href: "/templates/finance-template/invoices" },
+  { icon: <BillListBoldDuotone size={20} />, label: "Reports", href: "/templates/business/reports" },
 ];
 
 
@@ -51,7 +49,6 @@ export default function Finance1Page() {
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="dark"
       accent="blue"
       profilePosition="topbar"
@@ -62,12 +59,11 @@ export default function Finance1Page() {
         {/* Page header */}
         <DashboardHeader className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-fg-black">Overview</h1>
+            <h1 className="wrap-anywhere text-2xl font-semibold text-fg-black">Overview</h1>
             <p className="text-sm text-fg-grey-500">Hello John, here&apos;s what happen with your finance</p>
           </div>
           <div className="flex items-center gap-3">
-            <Button color="grey" variant="tertiary" iconLeft={<CalendarMinimalisticLinear size={16} />}>Select Dates</Button>
-            <Button color="blue" iconLeft={<PlusIcon size={16} />}>Add Payment</Button>
+            <SampleDataNote />
           </div>
         </DashboardHeader>
 
@@ -80,7 +76,7 @@ export default function Finance1Page() {
             trendDirection="up"
             subtitle="+$150 today"
             cardNumber="*9821"
-            onTransfer={() => router.push("/templates/finance-template/transactions")}
+            onTransfer={() => router.push("/templates/finance-template/transactions?dialog=add-payment")}
             onRequest={() => router.push("/templates/finance-template/invoices/new")}
             density="compact"
           />
@@ -115,7 +111,6 @@ export default function Finance1Page() {
           <SurfaceCard
             title="Card"
             subtitle="All Your Cards"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             padding="sm"
             contentClassName="flex flex-col gap-3"
           >
@@ -124,13 +119,13 @@ export default function Finance1Page() {
               { id: "next", cardNumber: "9090", holderName: "John Doe Hoegan", expiry: "07/25", theme: "blue", variant: "flat" },
               { id: "previous", cardNumber: "9090", holderName: "John Doe Hoegan", expiry: "07/25", theme: "yellow", variant: "flat" },
             ]} />
-            <Button color="grey" variant="tertiary" size="sm" iconLeft={<PlusIcon size={16} />} className="w-full rounded-full">Add New Card</Button>
+            <Button color="grey" variant="tertiary" size="sm" iconLeft={<PlusIcon size={16} />} className="w-full rounded-full" onClick={() => router.push("/templates/finance-template/cards?dialog=card-add-card")}>Add New Card</Button>
           </SurfaceCard>
 
           <SurfaceCard
             title="Statistic"
             subtitle="Income and Expenses"
-            action={<Button color="grey" variant="tertiary" size="sm" iconRight={<AltArrowDownLinear size={14} />} className="rounded-full text-fg-grey-700">Monthly</Button>}
+            action={<span className="rounded-full bg-fg-grey-100 px-3 py-1 text-xs text-fg-grey-700">Monthly sample</span>}
             padding="sm"
             className="lg:col-span-2"
             contentClassName="flex flex-col gap-4"
@@ -179,11 +174,10 @@ export default function Finance1Page() {
             density="compact"
             title="Wallet"
             subtitle="Your saving progress"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col gap-3">
-                <WalletGoalCard title="Holiday" date="12 December 2025" amount="$1,600" progress={50} progressColor="purple" showActions />
-                <WalletGoalCard title="New Laptop" date="24 October 2025" amount="$1,480" progress={100} progressColor="green" showActions />
+                <WalletGoalCard title="Holiday" date="12 December 2025" amount="$1,600" progress={50} progressColor="purple" />
+                <WalletGoalCard title="New Laptop" date="24 October 2025" amount="$1,480" progress={100} progressColor="green" />
               </div>
             }
           />
@@ -192,7 +186,6 @@ export default function Finance1Page() {
             density="compact"
             title="Transactions"
             subtitle="Recent Transactions"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {transactions.map((t) => (
@@ -214,7 +207,6 @@ export default function Finance1Page() {
           <SurfaceCard
             title="All Expenses"
             subtitle="Based on categories"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             padding="sm"
             contentClassName="flex flex-col gap-3"
           >

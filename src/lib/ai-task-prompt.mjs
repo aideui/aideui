@@ -1,3 +1,4 @@
+import { branchSummary } from "./branch-reference.mjs";
 import data from "./mcp/data.json" with { type: "json" };
 
 // Builds the per-page "复制提示词" task brief. Every fact comes from data.json (scripts/generate-mcp-data.mjs),
@@ -87,6 +88,13 @@ function sharedTail(unverified) {
 }
 
 function propLines(item, example) {
+  if (item.branches) {
+    return branchSummary(item).map(({ label, required, optional, types }) => {
+      const describe = name => types[name] ? name + " (" + types[name] + ")" : name;
+      return "- " + label + "。必填 " + (required.map(describe).join("、") || "无")
+        + "。选填 " + (optional.map(describe).join("、") || "无") + "。其余字段不传。";
+    }).join("\n");
+  }
   const used = new Set([...example.matchAll(/\b(\w+)=/g)].map(match => match[1]));
   const picked = item.props.filter(prop => !prop.optional || used.has(prop.name) || prop.name in item.defaults).slice(0, 10);
   const lines = picked.map(prop => {
@@ -98,21 +106,42 @@ function propLines(item, example) {
   return lines.join("\n");
 }
 
+// Short usage fragments refer to page-local data. Supply only the bindings
+// needed by the chosen snippets, so the generated file can stand alone.
+const exampleBindings = {
+  date: "const [date, setDate] = useState(new Date());",
+  setDate: "const [date, setDate] = useState(new Date());",
+  avatar: 'const avatar = "https://i.pravatar.cc/100?img=1";',
+  regions: 'const regions = [{ name: "法国", flag: "https://flagcdn.com/w80/fr.png", salesLabel: "147 笔销售", value: "$7,456" }];',
+  setView: 'const [view, setView] = useState<string | null>("list");',
+  setPage: "const [page, setPage] = useState(3);",
+  askYourAiService: 'const askYourAiService = (message: string, _request: unknown) => "示例回复：" + message;',
+};
+
 // A self-contained Client Component file: imports, fragment root, and a note on what the snippet expects the caller to define.
 function exampleFile(name, coreNames, examples) {
   const icons = unique(examples.flatMap(item => item.icons));
   const others = unique(examples.flatMap(item => item.others));
   const variables = unique(examples.flatMap(item => item.variables));
-  const body = examples.map(item => item.code.split("\n").map(line => "      " + line).join("\n")).join("\n\n");
+  const bindings = unique(variables.map(key => exampleBindings[key]).filter(Boolean));
+  const unresolved = variables.filter(key => !Object.hasOwn(exampleBindings, key));
+  const body = examples.map(item => {
+    let code = item.code;
+    if (item.variables.includes("setPage")) code = code.replace("currentPage={3}", "currentPage={page}");
+    if (item.variables.includes("setView")) code = code.replace('defaultValue="list"', 'value={view}');
+    return code.split("\n").map(line => "      " + line).join("\n");
+  }).join("\n\n");
   return [
     '"use client";',
     "",
+    ...(bindings.some(line => line.includes("useState(") || line.includes("useState<")) ? ['import { useState } from "react";'] : []),
     `import { ${unique([...coreNames, ...examples.flatMap(item => item.components)]).join(", ")} } from "@aideui/core";`,
     ...(icons.length ? [`import { ${icons.join(", ")} } from "@aideui/core/icons";`] : []),
     ...(others.length ? [`// 示例还用到 ${others.join("、")}，按你的项目引入或实现`] : []),
     "",
     `export function ${name}() {`,
-    ...(variables.length ? [`  // 先定义示例用到的变量（useState、props 或接口数据）：${variables.join("、")}`] : []),
+    ...bindings.map(line => "  " + line),
+    ...(unresolved.length ? [`  // 先定义示例用到的变量：${unresolved.join("、")}`] : []),
     "  return (",
     "    <>",
     body,
@@ -136,7 +165,7 @@ function componentsPrompt({ title, url, summary, names, examples, sourceHint }) 
       ? [
         `最小示例（摘自文档页）。保存成单独的 Client Component 文件，例如 components/${url.split("/").pop()}-example.tsx，再在页面里渲染 \`<${exampleName} />\`：`,
         fence("tsx", exampleFile(exampleName, main.map(item => item.name), picked)),
-        "第一行 `\"use client\"` 不要删：示例里的组件可能接收函数 props 或用到状态，直接写进 Server Component 页面会跨 Server/Client 边界报错。注释里列出的变量要先定义，示例才能编译。",
+        "第一行 `\"use client\"` 不要删：示例里的组件可能接收函数 props 或用到状态，直接写进 Server Component 页面会跨 Server/Client 边界报错。接入业务时请替换示例数据和本地回调。",
       ].join("\n\n")
       : fence("tsx", `import { ${main.map(item => item.name).join(", ")} } from "@aideui/core";`),
     primaryExample ? "" : `这一页没有 ${primary.name} 的短示例，写法看 ${sourceHint} 或 MCP get_component（detail="full"）。`,

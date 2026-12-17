@@ -113,7 +113,7 @@ export function InvoiceForm({ value = defaultInvoiceForm, onSave, onSend, onCanc
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-fg-grey-100 pt-5">
         <span className={`text-sm ${error ? "text-fg-red" : "text-fg-grey-600"}`}>{error ?? status ?? "发送前可以先保存草稿"}</span>
         <div className="flex gap-2">
-          <Button color="grey" variant="tertiary" type="button" onClick={onCancel}>取消</Button>
+          <Button color="grey" variant="tertiary" type="button" disabled={!onCancel} onClick={onCancel}>取消</Button>
           <Button color="blue" variant="secondary" type="button" onClick={() => { onSave?.(form); setStatus("草稿已保存"); setError(null); }}>保存草稿</Button>
           <Button color="blue" type="submit">发送发票</Button>
         </div>

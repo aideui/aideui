@@ -20,7 +20,7 @@ import { NavigationMenu } from "../src/components/ui/navigation-menu";
 import { IconSelector } from "../src/components/ui/forms/icon-selector";
 import { ButtonGroup } from "../src/components/ui/button-group";
 import { FilterTrigger } from "../src/components/ui/filter-trigger";
-import { ToolbarSelectDropdown } from "../src/components/ui/toolbar";
+import { ToolbarDatepicker, ToolbarFavoriteButton, ToolbarFilterButton, ToolbarKebabButton, ToolbarSelectDropdown } from "../src/components/ui/toolbar";
 const protocol = "node:";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { test } = require(`${protocol}test`);
@@ -83,9 +83,12 @@ test("ContextMenu opens on right click", async () => {
   const env = setup();
   try {
     await act(async () => env.root.render(<ContextMenu motion="none" items={[{ label: "Copy" }]}><div id="area">Row</div></ContextMenu>));
+    const errors: string[] = [];
+    window.addEventListener("error", event => errors.push(event.message));
     const area = document.getElementById("area")!;
     await act(async () => { area.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 10, clientY: 10 })); });
     await flush();
+    assert.deepEqual(errors, [], "the context menu must open without throwing in a DOM event handler");
     assert.deepEqual(menuItems().map(item => item.textContent), ["Copy"]);
   } finally { await env.cleanup(); }
 });
@@ -268,7 +271,7 @@ const unhover = (child: Element) => act(async () => {
 });
 const tooltipText = () => document.querySelector('[role="tooltip"]')?.textContent ?? null;
 
-test("Tooltip waits for the hover delay, opens on focus and composes aria-describedby", async () => {
+test("Tooltip waits for the hover delay, opens on focus and composes aria-describedby", async (t: import("node:test").TestContext) => {
   const env = setup();
   try {
     await act(async () => env.root.render(<TooltipGroup delay={40}>
@@ -276,10 +279,14 @@ test("Tooltip waits for the hover delay, opens on focus and composes aria-descri
       <Tooltip content="Second" motion="none"><button>Two</button></Tooltip>
     </TooltipGroup>));
     const buttons = document.querySelectorAll("button");
+    // A busy worker can spend more than the whole delay in a single act().
+    t.mock.timers.enable({ apis: ["Date", "setTimeout"] });
     await hover(buttons[0]);
+    await act(async () => { t.mock.timers.tick(39); });
     assert.equal(tooltipText(), null);
-    await flush(); await flush(); await flush();
+    await act(async () => { t.mock.timers.tick(1); });
     assert.equal(tooltipText(), "First");
+    t.mock.timers.reset();
     assert.ok(buttons[0].getAttribute("aria-describedby")?.startsWith("existing "));
     await unhover(buttons[0]); await flush();
     await act(async () => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true })); buttons[1].focus(); }); await flush();
@@ -418,12 +425,39 @@ test("FilterTrigger panel opens below the trigger and closes through its close c
   } finally { await env.cleanup(); }
 });
 
+test("Toolbar triggers are disabled until a handler or built-in popup is available", async () => {
+  const env = setup(); const clicks: string[] = [];
+  try {
+    await act(async () => env.root.render(<>
+      <ToolbarSelectDropdown options={[]} />
+      <ToolbarDatepicker />
+      <ToolbarFilterButton />
+      <ToolbarKebabButton />
+      <ToolbarFavoriteButton />
+    </>));
+    const buttons = () => [...document.querySelectorAll("button")];
+    assert.deepEqual(buttons().map(button => button.disabled), [true, true, true, true, true]);
+    await act(async () => env.root.render(<>
+      <ToolbarSelectDropdown options={[]} onClick={() => clicks.push("select")} />
+      <ToolbarDatepicker enablePopover />
+      <ToolbarFilterButton panel="Filters" />
+      <ToolbarKebabButton onClick={() => clicks.push("menu")} />
+      <ToolbarFavoriteButton onClick={() => clicks.push("favorite")} />
+    </>));
+    const triggers = buttons();
+    assert.deepEqual(triggers.map(button => button.disabled), [false, false, false, false, false]);
+    for (const trigger of [triggers[0], triggers[3], triggers[4]]) await click(trigger);
+    assert.deepEqual(clicks, ["select", "menu", "favorite"]);
+  } finally { await env.cleanup(); }
+});
+
 test("ToolbarSelectDropdown is a radio menu that reports the chosen value", async () => {
   const env = setup(); const values: string[] = [];
   try {
     await act(async () => env.root.render(<ToolbarSelectDropdown motion="none" value="week" options={[{ label: "本周", value: "week" }, { label: "本月", value: "month" }]} onChange={value => values.push(value)} />));
     const trigger = document.querySelector("button")!;
     await click(trigger);
+    assert.equal(trigger.getAttribute("aria-expanded"), "true");
     const items = [...document.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
     assert.deepEqual(items.map(item => item.getAttribute("aria-checked")), ["true", "false"]);
     await click(items[1]);

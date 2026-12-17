@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { DealsTable } from "@/components/blocks/deals-table";
 
 export default function Example() {

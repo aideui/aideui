@@ -1,6 +1,7 @@
 "use client";
 
 import { PagedDataTable } from "../../../_shared/paged-data-table";
+import { downloadCsv } from "../../../_shared/download-csv";
 
 import { AppLayout, WalletGoalCard, ChartHeader, GroupedBarChart, ChartMetricRow } from "@aideui/core";
 import { TrendChart } from "@/blocks/trend-chart/trend-chart";
@@ -19,31 +20,29 @@ import {
   CartLargeBoldDuotone,
   WalletBoldDuotone,
   TagBoldDuotone,
-  CalendarMinimalisticLinear,
   VideocameraRecordLinear,
   PhoneLinear,
 } from "@aideui/core/icons";
 import {
   Button,
   ProgressStatCard,
-    DataTable,
   CellText,
   ProgressBadge,
-  KebabMenu,
-    ChartListItem,
+  ChartListItem,
   Grid,
   GridItem,
 } from "@aideui/core";
 import type { AppLayoutMenuItem, ColumnDef, MapRegion } from "@aideui/core";
 import { mainProfile, groupedStatisticBarData, groupedStatisticSeries, groupedStatisticTooltip } from "../_shared";
+import { SampleDataNote } from "../_shared/sample-data-note";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Dashboard", href: "/templates/dashboards/analytics" },
-  { icon: <BoxBoldDuotone size={20} />, label: "Product", href: "#product" },
-  { icon: <BagBoldDuotone size={20} />, label: "Orders", href: "#orders" },
-  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Leads", href: "#leads" },
-  { icon: <DocumentBoldDuotone size={20} />, label: "Page", href: "#page" },
-  { icon: <ChartBoldDuotone size={20} />, label: "Campaign", href: "#campaign" },
+  { icon: <BoxBoldDuotone size={20} />, label: "Product", href: "/templates/ecommerce/products" },
+  { icon: <BagBoldDuotone size={20} />, label: "Orders", href: "/templates/ecommerce/orders" },
+  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Leads", href: "/templates/crm-template/leads" },
+  { icon: <DocumentBoldDuotone size={20} />, label: "Layouts", href: "/templates/dashboard-builder" },
+  { icon: <ChartBoldDuotone size={20} />, label: "Business reports", href: "/templates/business/reports" },
 ];
 
 const visitSources = [
@@ -80,7 +79,7 @@ const referralRows: ReferralRow[] = [
   { id: "2", page: "Google", sessions: "1,069", sessionsDelta: "5%", sessionsTrend: "down", rate: "41.90%", rateDelta: "0%", rateTrend: "flat" },
   { id: "3", page: "Direct Messages", sessions: "974", sessionsDelta: "12%", sessionsTrend: "up", rate: "35%", rateDelta: "8%", rateTrend: "down" },
   { id: "4", page: "Blueskit.com", sessions: "891", sessionsDelta: "0%", sessionsTrend: "flat", rate: "32%", rateDelta: "5%", rateTrend: "up" },
-  { id: "5", page: "Intagram", sessions: "702", sessionsDelta: "0%", sessionsTrend: "flat", rate: "28.05%", rateDelta: "0%", rateTrend: "flat" },
+  { id: "5", page: "Instagram", sessions: "702", sessionsDelta: "0%", sessionsTrend: "flat", rate: "28.05%", rateDelta: "0%", rateTrend: "flat" },
 ];
 
 type PerformingRow = {
@@ -171,7 +170,6 @@ export default function AnalyticsPage() {
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="light"
       accent="purple"
       profilePosition="topbar"
@@ -182,10 +180,12 @@ export default function AnalyticsPage() {
         {/* Page header */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-fg-black">Dashboard</h1>
+            <h1 className="wrap-anywhere text-2xl font-semibold text-fg-black">Dashboard</h1>
             <p className="text-sm text-fg-grey-500">Hello John, here&apos;s what happen with your page</p>
           </div>
-          <Button variant="tertiary" iconLeft={<CalendarMinimalisticLinear size={16} />}>Select Dates</Button>
+          <div className="flex items-center gap-3">
+            <SampleDataNote />
+          </div>
         </div>
 
         {/* 4 progress stats */}
@@ -213,11 +213,10 @@ export default function AnalyticsPage() {
             density="compact" className="w-full"
             title="Campaign"
             subtitle="Active campaign"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col gap-3">
                 <WalletGoalCard title="Black Friday" date="22 Nov - 29 Nov 2024" amount="$40,000" progress={45} progressColor="purple" />
-                <WalletGoalCard title="Audio 30% Off" date="01 Aug - 31 Nov 2024" amount="$40,000" progress={45} progressColor="green" />
+                <WalletGoalCard title="Audio 30% Off" date="01 Aug - 30 Nov 2024" amount="$40,000" progress={45} progressColor="green" />
                 <div className="flex items-center gap-3 rounded-2xl border border-fg-grey-200 p-4">
                   <div className="size-10 rounded-full bg-fg-grey-100 flex items-center justify-center">
                     <UsersGroupTwoRoundedBoldDuotone size={20} />
@@ -225,7 +224,6 @@ export default function AnalyticsPage() {
                   <div className="flex-1">
                     <div className="text-sm font-medium text-fg-black">New Users</div>
                   </div>
-                  <KebabMenu items={[{ label: "View", onSelect: () => {} }]} />
                 </div>
               </div>
             }
@@ -247,7 +245,6 @@ export default function AnalyticsPage() {
             density="compact" className="w-full"
             title="Visit by Source"
             subtitle="Link clicked"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {visitSources.map((s, i) => (
@@ -270,7 +267,6 @@ export default function AnalyticsPage() {
             density="compact" className="w-full"
             title="Top Category"
             subtitle="Based on sales"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {topCategoriesAnalytics.map((c, i) => (
@@ -298,7 +294,7 @@ export default function AnalyticsPage() {
                 <h3 className="text-sm font-medium text-fg-black">Top Referral Pages</h3>
                 <p className="text-sm text-fg-grey-500">Based on session</p>
               </div>
-              <Button size="sm" iconLeft={<DocumentBoldDuotone size={14} />}>Reports</Button>
+              <Button size="sm" iconLeft={<DocumentBoldDuotone size={14} />} onClick={() => downloadCsv("top-referral-pages.csv", referralRows)}>Export CSV</Button>
             </DashboardHeader>
             <PagedDataTable<ReferralRow>
               columns={referralColumns}
@@ -312,7 +308,7 @@ export default function AnalyticsPage() {
                 <h3 className="text-sm font-medium text-fg-black">Top Performing Pages</h3>
                 <p className="text-sm text-fg-grey-500">Based on clicks</p>
               </div>
-              <Button size="sm" iconLeft={<DocumentBoldDuotone size={14} />}>Reports</Button>
+              <Button size="sm" iconLeft={<DocumentBoldDuotone size={14} />} onClick={() => downloadCsv("top-performing-pages.csv", performingRows)}>Export CSV</Button>
             </div>
             <PagedDataTable<PerformingRow>
               columns={performingColumns}

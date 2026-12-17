@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type Key } from "react";
-import { Button, ButtonGroup, CellImageText, CellMuted, CellText, CellTextSubtitle, ConfirmationDialog, DataTable, IconButton, PlusIcon, StatusBadge, ToolbarSearchInput, cn, type ColumnDef, type StatusBadgeColor } from "@aideui/core";
+import { useLocalPage, Button, ButtonGroup, CellImageText, CellMuted, CellText, CellTextSubtitle, ConfirmationDialog, DataTable, IconButton, PlusIcon, StatusBadge, ToolbarSearchInput, cn, type ColumnDef, type StatusBadgeColor } from "@aideui/core";
 import { DownloadMinimalisticLinear, PenLinear, TrashBinMinimalisticLinear } from "@aideui/core/icons";
 
 export type ProductStatus = "published" | "low-stock" | "sold-out" | "draft";
@@ -60,15 +60,21 @@ export function ProductsTable({ products = defaultProducts, pageSize = 8, onAdd,
   const [rows, setRows] = useState(products);
   const [filter, setFilter] = useState(0);
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Set<Key>>(new Set());
   const [pendingDelete, setPendingDelete] = useState<ProductRecord | null>(null);
+  // Local edits belong to the supplied snapshot. A replacement from the host takes precedence.
+  const [source, setSource] = useState(products);
+  if (source !== products) {
+    setSource(products);
+    setRows(products);
+    setSelected(new Set());
+    setPendingDelete(null);
+  }
   const status = filters[filter].value;
   const keyword = query.trim().toLocaleLowerCase();
   const filtered = rows.filter(product => (status === "all" || product.status === status) && `${product.name} ${product.sku} ${product.category}`.toLocaleLowerCase().includes(keyword));
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 8;
+  const { rows: visible, currentPage, totalPages, firstRow, lastRow, onPageChange: setPage } = useLocalPage(filtered, size);
   const price = (value: number) => `¥${value.toLocaleString("zh-CN", { minimumFractionDigits: 2 })}`;
 
   const columns: ColumnDef<ProductRecord>[] = [
@@ -95,7 +101,7 @@ export function ProductsTable({ products = defaultProducts, pageSize = 8, onAdd,
 
   return <section className={cn("flex min-w-0 flex-col gap-4", className)}>
     <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-      <div className="-mx-1 min-w-0 fg-scrollbar-hidden overflow-x-auto px-1 pb-1"><ButtonGroup ariaLabel="商品状态" shape="pill" items={filters.map(item => ({ label: item.label }))} activeIndex={filter} onChange={index => { setFilter(index); setPage(1); }} /></div>
+      <div className="min-w-0 fg-scrollbar-hidden overflow-x-auto pb-1"><ButtonGroup ariaLabel="商品状态" shape="pill" items={filters.map(item => ({ label: item.label }))} activeIndex={filter} onChange={index => { setFilter(index); setPage(1); }} /></div>
       <div className="flex min-w-0 flex-wrap items-center gap-3">
         <ToolbarSearchInput className="w-full sm:w-64" value={query} onChange={value => { setQuery(value); setPage(1); }} placeholder="搜索商品名称或 SKU" />
         <Button variant="tertiary" iconLeft={<DownloadMinimalisticLinear size={16} />} onClick={() => onExport?.(filtered)}>导出</Button>
@@ -113,7 +119,7 @@ export function ProductsTable({ products = defaultProducts, pageSize = 8, onAdd,
       currentPage={currentPage}
       totalPages={totalPages}
       onPageChange={setPage}
-      paginationLabel={filtered.length ? `显示第 ${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filtered.length)} 条，共 ${filtered.length} 条${selected.size ? `，已选 ${selected.size} 条` : ""}` : "没有符合条件的商品"}
+      paginationLabel={filtered.length ? `显示第 ${firstRow}–${lastRow} 条，共 ${filtered.length} 条${selected.size ? `，已选 ${selected.size} 条` : ""}` : "没有符合条件的商品"}
       emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">没有符合条件的商品，请调整筛选或搜索。</p>}
     />
     {pendingDelete && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">

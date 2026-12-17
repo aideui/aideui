@@ -106,7 +106,7 @@
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |

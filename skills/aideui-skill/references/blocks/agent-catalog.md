@@ -4,7 +4,7 @@
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
+依赖：core ^0.15.0；组件：useLocalPage、Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
 
 ## 最小可用示例
 
@@ -23,4 +23,6 @@ export default function Example() {
 | agents | 否 | `AppAgent[] \| undefined` |
 | folders | 否 | `AgentFolder[] \| undefined` |
 | templates | 否 | `AgentTemplate[] \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
+| onAction | 否 | `((action: "debug" \| "settings" \| "edit", agent: AppAgent) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

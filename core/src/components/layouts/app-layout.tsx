@@ -315,7 +315,11 @@ export function AppLayout({
     ].join(",");
     const getFocusable = () =>
       [...(sidebarRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ?? [])]
-        .filter((element) => !element.closest('[inert], [aria-hidden="true"]'));
+        .filter((element) =>
+          element.tabIndex >= 0 &&
+          !element.matches(':disabled, input[type="hidden"]') &&
+          !element.closest('[hidden], [inert], [aria-hidden="true"]')
+        );
     const focusable = getFocusable();
     focusable[0]?.focus();
 
@@ -458,6 +462,14 @@ export function AppLayout({
   const iconActive = (id: PopoverId) =>
     openPopover === id ? cn(accentCfg.activeBg, "text-white") : config.topbarIcon;
 
+  const desktopHeaderToggle = !hideHeader && profilePosition === "topbar" && topbarLeftMode === "hamburger";
+  const desktopToggleLabel = english
+    ? (sidebarCollapsed ? "Expand main navigation" : "Collapse main navigation")
+    : (sidebarCollapsed ? "展开主导航" : "收起主导航");
+  const mobileToggleLabel = english
+    ? (mobileSidebarOpen ? "Close main navigation" : "Open main navigation")
+    : (mobileSidebarOpen ? "关闭主导航" : "打开主导航");
+
   const toggleSidebar = () => {
     if (window.matchMedia("(max-width: 767px)").matches) {
       if (!mobileSidebarOpen && document.activeElement instanceof HTMLElement) {
@@ -533,16 +545,18 @@ export function AppLayout({
             {logo ?? <img src={mode === "dark" ? forgeLogoDarkDataUrl : forgeLogoDataUrl} alt="AideUI" className="w-8 h-8 shrink-0" />}
             <span aria-hidden={sidebarCollapsed || undefined} className={cn("forge-sidebar-logo min-w-0 truncate whitespace-nowrap text-2xl font-semibold leading-8 tracking-fg", config.logoText)}>{logoText}</span>
           </div>
-          <button
-            type="button"
-            aria-label={english ? (isMobile ? "Close main navigation" : sidebarCollapsed ? "Expand main navigation" : "Collapse main navigation") : (isMobile ? "关闭主导航" : sidebarCollapsed ? "展开主导航" : "收起主导航")}
-            aria-expanded={isMobile ? undefined : !sidebarCollapsed}
-            aria-controls="forge-app-sidebar"
-            onClick={() => isMobile ? setMobileSidebarOpen(false) : toggleSidebar()}
-            className={cn("forge-sidebar-toggle absolute right-0 top-6 w-7 h-8 rounded-l-lg flex items-center justify-center focus-visible:outline-2 focus-visible:outline-fg-violet", config.hamburger, sidebarBg)}
-          >
-            {isMobile ? <CloseSquareLinear size={20} /> : <HamburgerMenuLinear size={20} />}
-          </button>
+          {(!desktopHeaderToggle || isMobile) && (
+            <button
+              type="button"
+              aria-label={isMobile ? (english ? "Close main navigation" : "关闭主导航") : desktopToggleLabel}
+              aria-expanded={isMobile ? undefined : !sidebarCollapsed}
+              aria-controls="forge-app-sidebar"
+              onClick={() => isMobile ? setMobileSidebarOpen(false) : toggleSidebar()}
+              className={cn("forge-sidebar-toggle absolute right-0 top-6 w-7 h-8 rounded-l-lg flex items-center justify-center focus-visible:outline-2 focus-visible:outline-fg-violet", config.hamburger, sidebarBg)}
+            >
+              {isMobile ? <CloseSquareLinear size={20} /> : <HamburgerMenuLinear size={20} />}
+            </button>
+          )}
         </div>
 
         {/* Team switcher */}
@@ -746,8 +760,8 @@ export function AppLayout({
                 leftMode={topbarLeftMode}
                 onHamburgerClick={toggleSidebar}
                 showMobileMenuButton
-                hamburgerAriaLabel={mobileSidebarOpen ? "关闭主导航" : "打开主导航"}
-                hamburgerExpanded={mobileSidebarOpen}
+                hamburgerAriaLabel={desktopHeaderToggle && !isMobile ? desktopToggleLabel : mobileToggleLabel}
+                hamburgerExpanded={desktopHeaderToggle && !isMobile ? !sidebarCollapsed : mobileSidebarOpen}
                 hamburgerControls="forge-app-sidebar"
                 searchPlaceholder={searchPlaceholder}
                 showCalendar
@@ -788,7 +802,7 @@ export function AppLayout({
               title={pageTitle}
               onHamburgerClick={toggleSidebar}
               showMobileMenuButton
-              hamburgerAriaLabel={mobileSidebarOpen ? "关闭主导航" : "打开主导航"}
+              hamburgerAriaLabel={mobileToggleLabel}
               hamburgerExpanded={mobileSidebarOpen}
               hamburgerControls="forge-app-sidebar"
               showBackButton
@@ -809,7 +823,7 @@ export function AppLayout({
               title={pageTitle}
               onHamburgerClick={toggleSidebar}
               showMobileMenuButton
-              hamburgerAriaLabel={mobileSidebarOpen ? "关闭主导航" : "打开主导航"}
+              hamburgerAriaLabel={mobileToggleLabel}
               hamburgerExpanded={mobileSidebarOpen}
               hamburgerControls="forge-app-sidebar"
               showBackButton={false}

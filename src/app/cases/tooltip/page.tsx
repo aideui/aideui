@@ -66,6 +66,7 @@ export default function TooltipCasePage() {
           {anchorStates.map((st) => (
             <Labeled key={st} label={st}>
               <TooltipAnchor
+                aria-label="查看说明"
                 icon={<InfoCircleBoldDuotone size={14} />}
                 state={st}
               />
@@ -77,6 +78,7 @@ export default function TooltipCasePage() {
           {anchorStates.map((st) => (
             <Labeled key={st} label={st}>
               <TooltipAnchor
+                aria-label="查看帮助"
                 icon={<QuestionCircleBoldDuotone size={14} />}
                 state={st}
               />
@@ -96,6 +98,7 @@ export default function TooltipCasePage() {
               <div className={positionPadding[p]}>
                 <Tooltip content={shortText} position={p} size="sm" open>
                   <TooltipAnchor
+                    aria-label="查看说明"
                     icon={<InfoCircleBoldDuotone size={14} />}
                     state="active"
                   />
@@ -111,6 +114,7 @@ export default function TooltipCasePage() {
               <div className={positionPadding[p]}>
                 <Tooltip content={longText} position={p} size="lg" open>
                   <TooltipAnchor
+                    aria-label="查看帮助"
                     icon={<QuestionCircleBoldDuotone size={14} />}
                     state="active"
                   />
@@ -125,6 +129,7 @@ export default function TooltipCasePage() {
             <div className="pt-10">
               <Tooltip content={shortText} position="top">
                 <TooltipAnchor
+                  aria-label="查看说明"
                   icon={<InfoCircleBoldDuotone size={14} />}
                   state="idle"
                 />

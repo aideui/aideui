@@ -1,3 +1,4 @@
+import { inlineBlockAssets } from "./block-assets.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,7 @@ const screenTitles = {
   "micellaneous-template": "团队工作区", agent: "智能体工作台", business: "业务系统", "ai-chat": "AI 对话", "task-board": "任务看板", "dashboard-builder": "看板编辑器", orders: "订单管理",
 };
 const pageTitles = {
+  "/templates/finance-template": "财务登录页",
   "/templates/ecommerce/products": "商品列表页", "/templates/ecommerce/customers": "客户列表页", "/templates/ecommerce/sellers": "商家列表页", "/templates/ecommerce/categories": "分类管理页",
   "/templates/ecommerce/orders/1": "订单详情页", "/templates/ecommerce/orders/1/invoice": "订单发票页", "/templates/ecommerce/customers/1": "客户详情页", "/templates/ecommerce/products/1": "商品详情页",
   "/templates/ecommerce/products/new": "新增商品页", "/templates/ecommerce/products/1/edit": "编辑商品页", "/templates/ecommerce/orders/new": "新建订单页",
@@ -61,7 +63,7 @@ const items = catalog.map(({ name, title, description, component, category, scre
   if (typeof shell === "object" && shell.with !== undefined && !catalog.some(entry => entry.name === shell.with && entry.name !== name)) throw new Error(`${name}: unknown shell partner ${shell.with}`);
   if (!examples[name]) throw new Error(`${name}: missing example`);
   const source = `blocks/${name}/${name}.tsx`;
-  const content = fs.readFileSync(path.join(root, source), "utf8");
+  const content = inlineBlockAssets(root, fs.readFileSync(path.join(root, source), "utf8"));
   if (!content.includes(`export function ${component}`)) throw new Error(`${name}: missing component`);
   const sourceFile = program.getSourceFile(path.join(root, source));
   const exports = sourceFile.statements.filter(statement => ts.isFunctionDeclaration(statement) && statement.modifiers?.some(modifier => modifier.kind === ts.SyntaxKind.ExportKeyword));
@@ -75,7 +77,7 @@ const items = catalog.map(({ name, title, description, component, category, scre
     })) };
   });
   const coreComponents = sourceFile.statements.filter(ts.isImportDeclaration).filter(statement => statement.moduleSpecifier.text === "@aideui/core").flatMap(statement => statement.importClause?.namedBindings?.elements?.filter(element => !element.isTypeOnly).map(element => element.name.text) ?? []);
-  const example = `import { ${component} } from "@/components/blocks/${name}";\n\nexport default function Example() {\n  return (${examples[name]});\n}\n`;
+  const example = `${examples[name].includes("=>") ? '"use client";\n\n' : ""}import { ${component} } from "@/components/blocks/${name}";\n\nexport default function Example() {\n  return (${examples[name]});\n}\n`;
   const item = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name, type: "registry:block", title, description,
@@ -103,12 +105,18 @@ const { AGENT_ENTRIES } = await loadTsData("src/app/agent/_kit/_agent-meta.ts");
 const kitItems = kitNavGroups.flatMap(group => group.items);
 const onSurface = (surface, slug) => kitItems.some(item => item.slug === slug && (item.surfaces ?? ["components", "cases"]).includes(surface));
 const searchFile = "src/app/_components/search-index.json";
-// Blocks and AideUI Agent entries are regenerated; component and case entries survive only while their page is still in the nav.
+// Template, Block and AideUI Agent entries are regenerated; component and case entries survive only while their page is still in the nav.
 const search = JSON.parse(fs.readFileSync(path.join(root, searchFile), "utf8")).filter(entry => {
-  if (/^\/(?:blocks|agent)(?:[/?#]|$)/.test(entry.id)) return false;
+  if (/^\/(?:blocks|agent|templates)(?:[/?#]|$)/.test(entry.id)) return false;
   const page = /^\/(components|cases)\/([^/?#]+)/.exec(entry.id);
   return !page || onSurface(page[1], page[2]);
 });
+const templateCatalog = JSON.parse(fs.readFileSync(path.join(root, "src/app/templates/_catalog.json"), "utf8"));
+search.push({ id: "/templates", label: "模板", group: "模板", keywords: ["templates", "examples"] });
+for (const item of templateCatalog) {
+  if (item.external) continue;
+  search.push({ id: item.href, label: item.title, group: "模板", keywords: [item.enTitle, ...item.keywords, item.description] });
+}
 search.push({ id: "/agent", label: "AideUI Agent", group: "AideUI Agent", hint: `${AGENT_ENTRIES.length} 个智能体组件`, keywords: ["agent", "智能体", "AI", "对话", "AideUI Agent"] });
 search.push(
   { id: "/agent/api", label: "AideUI Agent API", group: "AideUI Agent", hint: "全部组件属性", keywords: ["api", "props", ...AGENT_ENTRIES.flatMap(entry => entry.apis)] },

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, KebabMenu, Modal, TextField, cn, useToast } from "@aideui/core";
-import { AddCircleLinear, AltArrowDownLinear, AltArrowRightLinear, MagniferLinear, SidebarMinimalisticLinear } from "@aideui/core/icons";
+import { AddCircleLinear, AltArrowRightLinear, MagniferLinear, SidebarMinimalisticLinear } from "@aideui/core/icons";
 import { SettingsIcon } from "@solar-icons/react/linear/settings";
 import { IconAction, useSidebar } from "../_shell";
 import { PLUGINS, type Plugin, type PluginSection } from "../_data";
@@ -29,25 +29,22 @@ export default function PluginsPage() {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">
-      <div className="mx-auto flex w-full max-w-[940px] flex-col px-8 pb-16 pt-4">
-        <header className="flex items-start gap-4">
+      <div className="mx-auto flex w-full max-w-[940px] flex-col px-4 sm:px-8 pb-16 pt-4">
+        <header className="flex flex-wrap items-start gap-4">
           {!sidebarOpen && (
             <IconAction label="展开侧栏" onClick={() => setSidebarOpen(true)}>
               <SidebarMinimalisticLinear size={18} />
             </IconAction>
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <h1 className="text-2xl font-medium leading-9 tracking-fg text-fg-black">插件</h1>
-            <p className="text-base text-fg-grey-700">连接插件，让助手在你常用的工具里一起干活</p>
+            <h1 className="[overflow-wrap:anywhere] text-2xl font-medium leading-9 tracking-fg text-fg-black">插件</h1>
+            <p className="text-base text-fg-grey-700">在本页试用添加和移除操作，不会连接外部服务</p>
           </div>
-          <div className="flex items-center gap-3 pt-1">
-            <TextField shape="pill" className="w-64" value={query} onChange={setQuery} placeholder="搜索插件" aria-label="搜索插件" iconLeft={<MagniferLinear size={16} />} />
+          <div className="flex w-full items-center gap-3 pt-1 lg:w-auto">
+            <TextField shape="pill" className="min-w-0 flex-1 lg:w-64 lg:flex-none" value={query} onChange={setQuery} placeholder="搜索插件" aria-label="搜索插件" iconLeft={<MagniferLinear size={16} />} />
             <IconAction label="管理已添加的插件" onClick={() => setFilter("已安装")}>
               <SettingsIcon size={18} />
             </IconAction>
-            <Button size="sm" color="black" iconRight={<AltArrowDownLinear size={14} />}>
-              添加
-            </Button>
           </div>
         </header>
 
@@ -67,7 +64,7 @@ export default function PluginsPage() {
               {section}
               <AltArrowRightLinear size={16} className="text-fg-grey-700" />
             </h2>
-            <div className="mt-4 grid gap-x-12 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-x-12 lg:grid-cols-2">
               {items.map((plugin) => (
                 <div key={plugin.id} className="group -mx-3 flex items-center gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-fg-grey-50">
                   <Button variant="unstyled" type="button" onClick={() => setOpenId(plugin.id)} className="flex min-w-0 flex-1 items-center gap-4 text-left">

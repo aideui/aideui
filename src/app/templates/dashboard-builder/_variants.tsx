@@ -122,19 +122,19 @@ export const variants: BuilderVariant[] = [
 ];
 
 export const menuItems: AppLayoutMenuItem[] = [
-  { icon: <HomeSmileBoldDuotone size={20} />, label: "Text Menu", href: "#a" },
-  { icon: <InboxBoldDuotone size={20} />, label: "Text Menu", href: "#b", badge: 3 },
-  { icon: <CalendarBoldDuotone size={20} />, label: "Text Menu", href: "#c" },
-  { icon: <ChartSquareBoldDuotone size={20} />, label: "Text Menu", href: "#d" },
-  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Text Menu", href: "#e" },
-  { icon: <MagniferBoldDuotone size={20} />, label: "Text Menu", href: "#f" },
-  { icon: <SettingsBoldDuotone size={20} />, label: "Text Menu", href: "#g" },
+  { icon: <HomeSmileBoldDuotone size={20} />, label: "Current layout", href: "/templates/dashboard-builder" },
+  { icon: <InboxBoldDuotone size={20} />, label: "Orders", href: "/templates/ecommerce/orders", badge: 3 },
+  { icon: <CalendarBoldDuotone size={20} />, label: "Calendar", href: "/templates/micellaneous-template/calendar" },
+  { icon: <ChartSquareBoldDuotone size={20} />, label: "Analytics", href: "/templates/dashboards/analytics" },
+  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Customers", href: "/templates/crm-template/customers" },
+  { icon: <MagniferBoldDuotone size={20} />, label: "Templates", href: "/templates" },
+  { icon: <SettingsBoldDuotone size={20} />, label: "Settings", href: "/templates/business/settings" },
 ];
 
 export const favoriteItems: AppLayoutMenuItem[] = [
-  { icon: <FolderBoldDuotone size={20} />, label: "Text Menu", href: "#fa" },
-  { icon: <StarBoldDuotone size={20} />, label: "Text Menu", href: "#fb" },
-  { icon: <FolderBoldDuotone size={20} />, label: "Text Menu", href: "#fc" },
+  { icon: <FolderBoldDuotone size={20} />, label: "Projects", href: "/templates/project-template/projects" },
+  { icon: <StarBoldDuotone size={20} />, label: "Leads", href: "/templates/crm-template/leads" },
+  { icon: <FolderBoldDuotone size={20} />, label: "Files", href: "/templates/project-template/files" },
 ];
 
 export const profile: AppLayoutProfile = {

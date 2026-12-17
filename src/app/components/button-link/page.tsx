@@ -14,10 +14,6 @@ import { CodeBlock, type ApiTableRow } from "../_api-table";
 
 const CODE_IMPORT = `import { Button, IconButton, StyledLink, ButtonGroup, SplitButton } from "@aideui/core";`;
 
-const CODE_BUTTON_USAGE = `<Button>保存修改</Button>
-<Button variant="secondary">次要按钮</Button>
-<Button variant="tertiary">轻量按钮</Button>`;
-
 const CODE_BUTTON_SIZES = `<Button size="sm">小</Button>
 <Button size="md">中</Button>
 <Button size="lg">大</Button>`;
@@ -34,7 +30,9 @@ const CODE_BUTTON_COLORS = `<Button color="purple">紫色</Button>
 
 const CODE_BUTTON_VARIANTS = `<Button variant="primary">主要按钮</Button>
 <Button variant="secondary">次要按钮</Button>
-<Button variant="tertiary">轻量按钮</Button>`;
+<Button variant="tertiary">轻量按钮</Button>
+<Button variant="hold" color="red">按住确认</Button>
+<Button variant="unstyled" className="rounded-lg border border-fg-grey-200 px-3 py-2 text-sm font-semibold text-fg-blue hover:bg-fg-grey-50">自定义外观</Button>`;
 
 const CODE_BUTTON_ICON = `<Button iconLeft={<StarLinear size={16} />}>收藏</Button>
 <Button iconRight={<ArrowRightLinear size={16} />}>下一步</Button>`;
@@ -43,11 +41,20 @@ const CODE_BUTTON_DISABLED = `<Button disabled>禁用</Button>
 <Button variant="secondary" disabled>禁用</Button>
 <Button variant="tertiary" disabled>禁用</Button>`;
 
-const CODE_BUTTON_ALL = `${CODE_BUTTON_SIZES}
+const CODE_BUTTON_ALL = `import { Button } from "@aideui/core";
+import { StarLinear, ArrowRightLinear } from "@aideui/core/icons";
+
+export default function ButtonExamples() {
+  return (
+    <>
+${CODE_BUTTON_SIZES}
 ${CODE_BUTTON_COLORS}
 ${CODE_BUTTON_VARIANTS}
 ${CODE_BUTTON_ICON}
-${CODE_BUTTON_DISABLED}`;
+${CODE_BUTTON_DISABLED}
+    </>
+  );
+}`;
 
 const BUTTON_PROPS: ApiTableRow[] = [
   { attr: "effect", type: "'glass' | 'magnetic' | 'ripple' | 'roll'", defaultValue: "—", description: "玻璃、箭头跟随、涟漪或文字切换。不传则只有基础样式。" },
@@ -76,9 +83,9 @@ const BUTTON_PROPS: ApiTableRow[] = [
   },
   {
     attr: "variant",
-    type: "'primary' | 'secondary' | 'tertiary' | 'hold'",
+    type: "'primary' | 'secondary' | 'tertiary' | 'hold' | 'unstyled'",
     defaultValue: "'primary'",
-    description: "实底、浅底、描边或长按确认样式。",
+    description: "实底、浅底、描边、长按确认或自定义外观。unstyled 仅渲染子内容，保留原生按钮行为和禁用状态，颜色、尺寸和图标槽不生效。",
   },
   {
     attr: "size",
@@ -118,15 +125,15 @@ const BUTTON_PROPS: ApiTableRow[] = [
   },
 ];
 
-const CODE_ICONBUTTON_USAGE = `<IconButton><StarLinear size={20} /></IconButton>
-<IconButton variant="secondary"><HeartLinear size={20} /></IconButton>
-<IconButton variant="tertiary"><TrashBinTrashLinear size={20} /></IconButton>`;
+const CODE_ICONBUTTON_USAGE = `<IconButton aria-label="收藏"><StarLinear size={20} /></IconButton>
+<IconButton aria-label="喜欢" variant="secondary"><HeartLinear size={20} /></IconButton>
+<IconButton aria-label="删除" variant="tertiary"><TrashBinTrashLinear size={20} /></IconButton>`;
 
-const CODE_ICONBUTTON_SHAPE = `<IconButton shape="circle"><StarLinear size={20} /></IconButton>
-<IconButton shape="square"><StarLinear size={20} /></IconButton>`;
+const CODE_ICONBUTTON_SHAPE = `<IconButton aria-label="收藏" shape="circle"><StarLinear size={20} /></IconButton>
+<IconButton aria-label="收藏" shape="square"><StarLinear size={20} /></IconButton>`;
 
-const CODE_ICONBUTTON_GHOST = `<IconButton variant="ghost"><StarLinear size={20} /></IconButton>
-<IconButton variant="ghost" shape="square"><HeartLinear size={20} /></IconButton>`;
+const CODE_ICONBUTTON_GHOST = `<IconButton aria-label="收藏" variant="ghost"><StarLinear size={20} /></IconButton>
+<IconButton aria-label="喜欢" variant="ghost" shape="square"><HeartLinear size={20} /></IconButton>`;
 
 const CODE_ICONBUTTON_ALL = `${CODE_ICONBUTTON_USAGE}
 ${CODE_ICONBUTTON_SHAPE}
@@ -363,7 +370,7 @@ export default function ButtonLinkCasePage() {
         <SubSection title="导入" stack>
           <CodeBlock code={CODE_IMPORT} />
         </SubSection>
-        <DocExample id="button" title="Button" summary="小中大、九种颜色、实底浅底描边、左右图标和禁用，每行代码对应一颗按钮。" code={CODE_BUTTON_ALL}>
+        <DocExample id="button" title="Button" summary="比较尺寸、颜色和五种样式。按住红色按钮确认，再点击可撤销；自定义外观由 className 控制。" code={CODE_BUTTON_ALL}>
           <div className="flex w-full flex-col items-center gap-4">
             <div className="flex flex-wrap justify-center gap-3">
               <Button size="sm">小</Button>
@@ -385,6 +392,8 @@ export default function ButtonLinkCasePage() {
               <Button variant="primary">主要按钮</Button>
               <Button variant="secondary">次要按钮</Button>
               <Button variant="tertiary">轻量按钮</Button>
+              <Button variant="hold" color="red">按住确认</Button>
+              <Button variant="unstyled" className="rounded-lg border border-fg-grey-200 px-3 py-2 text-sm font-semibold text-fg-blue hover:bg-fg-grey-50">自定义外观</Button>
               <Button iconLeft={<StarLinear size={16} />}>收藏</Button>
               <Button iconRight={<ArrowRightLinear size={16} />}>下一步</Button>
               <Button disabled>禁用</Button>
@@ -398,13 +407,13 @@ export default function ButtonLinkCasePage() {
       <Section title="例子" description="图标按钮、链接、分段组和拆分按钮各自成一组。样子不同的都留在这一组里。">
         <DocExample id="iconbutton" title="IconButton" summary="实底、浅底、描边、圆形、方形和透明底。" code={CODE_ICONBUTTON_ALL} minHeight={140}>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <IconButton><StarLinear size={20} /></IconButton>
-            <IconButton variant="secondary"><HeartLinear size={20} /></IconButton>
-            <IconButton variant="tertiary"><TrashBinTrashLinear size={20} /></IconButton>
-            <IconButton shape="circle"><StarLinear size={20} /></IconButton>
-            <IconButton shape="square"><StarLinear size={20} /></IconButton>
-            <IconButton variant="ghost"><StarLinear size={20} /></IconButton>
-            <IconButton variant="ghost" shape="square"><HeartLinear size={20} /></IconButton>
+            <IconButton aria-label="收藏"><StarLinear size={20} /></IconButton>
+            <IconButton aria-label="喜欢" variant="secondary"><HeartLinear size={20} /></IconButton>
+            <IconButton aria-label="删除" variant="tertiary"><TrashBinTrashLinear size={20} /></IconButton>
+            <IconButton aria-label="收藏" shape="circle"><StarLinear size={20} /></IconButton>
+            <IconButton aria-label="收藏" shape="square"><StarLinear size={20} /></IconButton>
+            <IconButton aria-label="收藏" variant="ghost"><StarLinear size={20} /></IconButton>
+            <IconButton aria-label="喜欢" variant="ghost" shape="square"><HeartLinear size={20} /></IconButton>
           </div>
         </DocExample>
         <DocExample id="styledlink" title="StyledLink" summary="默认、蓝色、绿色、左右图标和禁用。" code={CODE_LINK_ALL} minHeight={140}>

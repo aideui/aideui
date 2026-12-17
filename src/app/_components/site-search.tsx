@@ -10,21 +10,7 @@ import { componentsNavGroups } from "../components/_nav";
 import { agentNavGroups } from "../agent/_nav";
 import pageIndex from "./search-index.json";
 
-const templateItems: CommandSearchItem[] = [
-  { id: "/templates", label: "模板", group: "模板", keywords: ["templates", "examples"] },
-  { id: "/templates/project-template", label: "项目管理", group: "模板", keywords: ["project"] },
-  { id: "/templates/finance-template", label: "财务", group: "模板", keywords: ["finance"] },
-  { id: "/templates/crm-template", label: "客户关系", group: "模板", keywords: ["crm"] },
-  { id: "/templates/micellaneous-template", label: "杂项", group: "模板", keywords: ["calendar", "chat", "files"] },
-  { id: "/templates/ecommerce/products", label: "电商后台", group: "模板", keywords: ["ecommerce"] },
-  { id: "/templates/task-board", label: "任务看板", group: "模板", keywords: ["todoist", "kanban", "任务", "看板"] },
-  { id: "/templates/dashboards", label: "仪表盘", group: "模板", keywords: ["dashboards"] },
-  { id: "/templates/agent", label: "智能体", group: "模板", keywords: ["agent", "chat"] },
-];
-
-const searchItems: CommandSearchItem[] = [...(pageIndex as CommandSearchItem[]), ...templateItems].filter(
-  (item, index, all) => all.findIndex((other) => other.id === item.id) === index,
-);
+const searchItems: CommandSearchItem[] = pageIndex;
 
 function directoryGroups(pathname: string) {
   if (["/components", "/cases"].some((root) => pathname === root || pathname.startsWith(`${root}/`))) return componentsNavGroups;

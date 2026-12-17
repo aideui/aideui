@@ -4,11 +4,13 @@
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、SelectOption、TextArea、TextField、cn。
+依赖：core ^0.15.0；组件：Button、SelectOption、TextArea、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsProfile } from "@/components/blocks/settings-profile";
 
 export default function Example() {

@@ -2,6 +2,7 @@
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { useRef, type ButtonHTMLAttributes, type Ref } from "react";
+import { useInheritedDisabled } from "../../internal/disabled-scope";
 import { useAgentControl } from "../../lib/agent-control";
 import type { MotionPreference } from "../../lib/motion";
 import { cn } from "../../lib/utils";
@@ -51,7 +52,7 @@ export function Checkbox({
   indeterminate = false,
   color = "blue",
   onChange,
-  disabled = false,
+  disabled: ownDisabled = false,
   motion = "auto",
   name,
   value,
@@ -74,6 +75,7 @@ export function Checkbox({
   required?: boolean;
   ref?: Ref<HTMLButtonElement>;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) {
+  const disabled = useInheritedDisabled(ownDisabled);
   const prevented = useRef(false);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   useAgentControl(buttonRef, { kind: "checkbox", value: indeterminate ? null : checked, disabled, set: next => onChange?.(Boolean(next)) }, Boolean(onChange));
@@ -102,7 +104,7 @@ export function Checkbox({
       onCheckedChange={(next, details) => {
         // A consumer onClick that calls preventDefault() still vetoes the change.
         if (prevented.current) { prevented.current = false; details.cancel(); return; }
-        onChange?.(next);
+        if (!disabled) onChange?.(next);
       }}
       className={cn(
         "w-5 h-5 relative shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-blue",

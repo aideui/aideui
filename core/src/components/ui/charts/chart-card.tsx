@@ -49,14 +49,16 @@ export function ChartCard({
 }: ChartCardProps) {
   const widthMode = width ?? "full";
 
-  const actionElement = action ?? (
+  const actionElement = action ?? (onMenuClick && (
     <button
+      type="button"
+      aria-label="更多操作"
       onClick={onMenuClick}
       className="p-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-start items-center gap-2"
     >
       <ThreeDotsVerticalIcon />
     </button>
-  );
+  ));
 
   return (
     <div

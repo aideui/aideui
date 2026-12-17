@@ -29,6 +29,8 @@ export interface SettingsBillingProps {
   currentPlan?: string;
   usage?: { label: string; used: number; limit: number; unit: string }[];
   onChangePlan?: (planId: string, yearly: boolean) => void;
+  onChangePayment?: () => void;
+  onDownloadInvoice?: (invoiceId: string) => void;
   className?: string;
 }
 
@@ -38,7 +40,7 @@ const defaultUsage = [
   { label: "知识库存储", used: 3.2, limit: 10, unit: "GB" },
 ];
 
-export function SettingsBilling({ plans = defaultBillingPlans, currentPlan = "team", usage = defaultUsage, onChangePlan, className }: SettingsBillingProps) {
+export function SettingsBilling({ plans = defaultBillingPlans, currentPlan = "team", usage = defaultUsage, onChangePlan, onChangePayment, onDownloadInvoice, className }: SettingsBillingProps) {
   const [yearly, setYearly] = useState(0);
   const [selected, setSelected] = useState(currentPlan);
   const price = (plan: BillingPlan) => yearly ? Math.round(plan.monthly * 0.8) : plan.monthly;
@@ -50,7 +52,7 @@ export function SettingsBilling({ plans = defaultBillingPlans, currentPlan = "te
       </Panel>
       <Panel variant="template" title="付款方式">
         <CreditCard cardNumber="6829" holderName="知行科技" expiry="12/28" theme="blue" width="full" />
-        <Button variant="tertiary" size="sm">更换付款方式</Button>
+        <Button disabled={!onChangePayment} onClick={onChangePayment} variant="tertiary" size="sm">更换付款方式</Button>
       </Panel>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-semibold text-fg-black">套餐</h2><ButtonGroup ariaLabel="计费周期" shape="pill" items={[{ label: "按月" }, { label: "按年 · 省 20%" }]} activeIndex={yearly} onChange={setYearly} /></div>
@@ -62,7 +64,7 @@ export function SettingsBilling({ plans = defaultBillingPlans, currentPlan = "te
       <Button className="mt-auto" variant={plan.id === currentPlan ? "tertiary" : "primary"} disabled={plan.id === currentPlan} onClick={() => { setSelected(plan.id); onChangePlan?.(plan.id, yearly === 1); }}>{plan.id === currentPlan ? "使用中" : selected === plan.id ? "已选择，待确认" : plan.monthly > (plans.find(item => item.id === currentPlan)?.monthly ?? 0) ? "升级" : "降级"}</Button>
     </li>)}</ul>
     <Panel variant="template" title="历史账单">
-      <ul className="flex flex-col divide-y divide-fg-grey-200">{defaultBillingInvoices.map(invoice => <li key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"><div><p className="text-sm font-medium text-fg-black">{invoice.period}</p><p className="font-mono text-xs text-fg-grey-500">{invoice.id}</p></div><div className="flex items-center gap-4"><span className="text-sm tabular-nums text-fg-black">¥{invoice.amount.toLocaleString("zh-CN")}</span><StatusBadge label={invoice.status} color="green" variant="soft" /><Button size="sm" variant="unstyled" className="text-fg-grey-700 hover:text-fg-blue" aria-label={`下载${invoice.period}账单`}><DownloadMinimalisticLinear size={16} /></Button></div></li>)}</ul>
+      <ul className="flex flex-col divide-y divide-fg-grey-200">{defaultBillingInvoices.map(invoice => <li key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"><div><p className="text-sm font-medium text-fg-black">{invoice.period}</p><p className="font-mono text-xs text-fg-grey-500">{invoice.id}</p></div><div className="flex items-center gap-4"><span className="text-sm tabular-nums text-fg-black">¥{invoice.amount.toLocaleString("zh-CN")}</span><StatusBadge label={invoice.status} color="green" variant="soft" /><Button disabled={!onDownloadInvoice} onClick={() => onDownloadInvoice?.(invoice.id)} size="sm" variant="unstyled" className="text-fg-grey-700 hover:text-fg-blue" aria-label={`下载${invoice.period}账单`}><DownloadMinimalisticLinear size={16} /></Button></div></li>)}</ul>
     </Panel>
   </section>;
 }

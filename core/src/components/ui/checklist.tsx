@@ -2,6 +2,7 @@
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import type { MotionPreference } from "../../lib/motion";
+import { useInheritedDisabled } from "../../internal/disabled-scope";
 import { useReducedMotion } from "../../internal/motion";
 
 /**
@@ -92,6 +93,7 @@ export function ChecklistItem({
   motion?: MotionPreference;
 }) {
   const reduced = useReducedMotion(motion);
+  const disabled = useInheritedDisabled();
   const [own, setOwn] = useState(defaultChecked);
   const done = checked ?? own;
   const [stage, setStage] = useState<Stage>(done ? "settled" : "idle");
@@ -162,6 +164,7 @@ export function ChecklistItem({
 
   return (
     <CheckboxPrimitive.Root
+      disabled={disabled}
       nativeButton
       render={<button type="button" />}
       data-motion={motion}

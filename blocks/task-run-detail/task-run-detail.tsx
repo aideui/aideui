@@ -184,11 +184,14 @@ function ArtifactList({ artifacts }: { artifacts: TaskArtifact[] }) {
 
 export interface TaskRunDetailProps {
   task?: TaskRunDetailData;
+  onBack?: () => void;
+  onDelete?: (id: string) => void;
   className?: string;
 }
 
-export function TaskRunDetail({ task = defaultTaskRun, className = "" }: TaskRunDetailProps) {
-  const [confirmDelete, setConfirmDelete] = useState(false);
+export function TaskRunDetail({ task = defaultTaskRun, onBack, onDelete, className = "" }: TaskRunDetailProps) {
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  if (deleteId !== null && (!onDelete || deleteId !== task.id)) setDeleteId(null);
   const meta = statusMeta[task.status];
   const rows = [["自主智能体", task.agent], ["人工确认", task.approval], ["创建", task.createdAt], ["更新", task.updatedAt]];
 
@@ -199,8 +202,8 @@ export function TaskRunDetail({ task = defaultTaskRun, className = "" }: TaskRun
         breadcrumbs={<Breadcrumbs color="blue" className="flex-wrap gap-y-1" items={[{ label: "工作台", href: "#overview" }, { label: "智能体", href: "#apps" }, { label: "自主智能体", href: "#autonomous" }, { label: task.goal }]} />}
         askAi={{ placeholder: "问问这个任务…", suggestions: ["总结一下根因", "处置建议谁来跟进？"], onSend: () => "根因是库存服务连接池耗尽：夜间对账任务提前启动占用了 60% 连接。处置建议里 P0 由陈思远在 11/10 前调整对账时间。" }}
         actions={<div className="flex flex-wrap gap-2">
-          <Button color="blue" variant="secondary" onClick={() => setConfirmDelete(true)}>删除</Button>
-          <Button color="blue" variant="secondary">返回</Button>
+          <Button color="blue" variant="secondary" disabled={!onDelete} onClick={() => setDeleteId(task.id)}>删除</Button>
+          <Button color="blue" variant="secondary" disabled={!onBack} onClick={onBack}>返回</Button>
         </div>}
         className="flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0 [&>div:first-child]:sm:min-w-48 [&>div:last-child]:sm:flex-wrap"
       />
@@ -255,8 +258,6 @@ export function TaskRunDetail({ task = defaultTaskRun, className = "" }: TaskRun
       </div>
     </section>
 
-    {confirmDelete ? <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4">
-      <ConfirmationDialog title="删除任务？" description={`确定删除「${task.goal}」？记录与产物将移除且不可恢复。`} color="red" confirmLabel="删除" cancelLabel="取消" onCancel={() => setConfirmDelete(false)} onConfirm={() => setConfirmDelete(false)} />
-    </div> : null}
+    <ConfirmationDialog open={deleteId === task.id && !!onDelete} title="删除任务？" description={`确定删除「${task.goal}」？记录与产物将移除且不可恢复。`} color="red" confirmLabel="删除" cancelLabel="取消" onCancel={() => setDeleteId(null)} onConfirm={() => { if (deleteId !== task.id) return; setDeleteId(null); onDelete?.(deleteId); }} />
   </div>;
 }

@@ -6,7 +6,7 @@
 ## Pagination (value)
 
 ```ts
-({ totalPages, currentPage, onPageChange, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
+({ totalPages: rawTotalPages, currentPage: rawCurrentPage, onPageChange, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |

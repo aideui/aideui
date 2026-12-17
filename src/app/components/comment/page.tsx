@@ -3,6 +3,7 @@
 import { CommentItem, ReviewItem } from "@aideui/core";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample } from "../_doc-blocks";
+import { branchApiRows } from "../_branch-api-rows";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
 
 const CODE_IMPORT = `import { CommentItem, ReviewItem } from "@aideui/core";`;
@@ -57,17 +58,22 @@ const COMMENT_PROPS: ApiTableRow[] = [
   { attr: "className", type: "string", defaultValue: "—", description: "外层额外 className。" },
 ];
 
-const REVIEW_PROPS: ApiTableRow[] = [
-  { attr: "avatar", type: "string", defaultValue: "—", description: "用户头像 URL。" },
-  { attr: "name", type: "string", defaultValue: "—", description: "用户姓名。" },
-  { attr: "subtitle", type: "string", defaultValue: "—", description: "用户下方副标题（如“已购买用户”）。" },
-  { attr: "date", type: "string", defaultValue: "—", description: "评价时间。" },
-  { attr: "rating", type: "number", defaultValue: "0", description: "评分，0-5。" },
-  { attr: "content", type: "string", defaultValue: "—", description: "评价正文。" },
-  { attr: "images", type: "string[]", defaultValue: "—", description: "附图 URL 数组。" },
-  { attr: "overflowImageCount", type: "number", defaultValue: "—", description: "尾部 +N 缩略图数字。" },
-  { attr: "variant", type: "'regular' | 'card'", defaultValue: "'regular'", description: "card 变体有白底卡片外壳。" },
-];
+const REVIEW_PROPS = branchApiRows("ReviewItem", {
+  variant: "默认以列表行展示，card 使用独立卡片。",
+  avatar: "用户头像 URL。",
+  name: "用户姓名。",
+  subtitle: "姓名下方的说明，如“已购买用户”。",
+  date: "评价时间。",
+  rating: "评分，范围为 0 到 5。",
+  content: "评价正文。",
+  ratingLabel: "列表行中星级前的文字，卡片不显示此标签。",
+  images: "附图 URL 数组。",
+  overflowImageCount: "附图末尾显示的额外图片数量。",
+  className: "根元素附加样式。",
+  onMenuClick: "点击更多操作时调用。未传入时隐藏菜单按钮。",
+  menuLabel: "菜单按钮的无障碍名称。",
+  width: "full 填满父容器，fixed 使用固定宽度。",
+}, { variant: "'regular'", ratingLabel: "评分", menuLabel: "更多操作", width: "'full'" });
 
 const avatar = "https://i.pravatar.cc/100?img=1";
 const avatar2 = "https://i.pravatar.cc/100?img=2";

@@ -171,10 +171,11 @@ function ProjectCard({ project, actions }: { project: PortfolioProject; actions:
 export interface ProjectPortfolioProps {
   projects?: PortfolioProject[];
   stats?: PortfolioTaskStats;
+  onCreate?: () => void;
   className?: string;
 }
 
-export function ProjectPortfolio({ projects: initialProjects = defaultPortfolioProjects, stats = defaultPortfolioTaskStats, className = "" }: ProjectPortfolioProps) {
+export function ProjectPortfolio({ projects: initialProjects = defaultPortfolioProjects, stats = defaultPortfolioTaskStats, onCreate, className = "" }: ProjectPortfolioProps) {
   const [projects, setProjects] = useState(initialProjects);
   const [view, setView] = useState(0);
   const [status, setStatus] = useState<ProjectStatus | "all">("all");
@@ -214,7 +215,7 @@ export function ProjectPortfolio({ projects: initialProjects = defaultPortfolioP
       title="项目总览"
       breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "工作台", href: "#overview" }, { label: "工作区", href: "#projects" }, { label: "项目" }]} />}
       askAi={{ placeholder: "问问项目进展…", suggestions: ["哪些项目需要关注？", "本周完成了多少任务？"], onSend: () => "需要关注的是「第三季度经营复盘」和「订单中心稳定性治理」：两个都是紧急优先级，前者有 2 项任务待审核，后者有 1 项任务失败待重跑。" }}
-      actions={<Button color="blue" size="lg">新建项目</Button>}
+      actions={<Button disabled={!onCreate} onClick={onCreate} color="blue" size="lg">新建项目</Button>}
       className="flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0"
     />
     <Overview projects={filtered} stats={stats} />

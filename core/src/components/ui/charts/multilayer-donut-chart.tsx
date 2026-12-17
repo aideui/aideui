@@ -59,7 +59,8 @@ export function MultilayerDonutChart({
   trendDirection,
   subtitle,
 }: MultilayerDonutChartProps) {
-  const animatedValues = useAnimatedChartValues(layers.map(layer => layer.value), motion);
+  const values = layers.map(layer => Number.isFinite(layer.value) ? Math.max(0, layer.value) : 0);
+  const animatedValues = useAnimatedChartValues(values, motion);
   const rampFallback = rampColors(accent, layers.length);
   return (
     <div className="relative" style={{ width: SIZE, height: SIZE }}>
@@ -67,12 +68,12 @@ export function MultilayerDonutChart({
         {layers.map((layer, i) => {
           const radius = OUTER_RADIUS - i * (STROKE_WIDTH + RING_GAP);
           if (radius <= 0) return null;
-          const value = Math.max(0, animatedValues[i] ?? layer.value);
+          const value = Math.max(0, animatedValues[i] ?? values[i]);
           const pct = Math.min(value, 100);
           const filledEnd = START_ANGLE_CSS + (pct / 100) * SWEEP;
           const trackColor = layer.trackColor ? resolveColor(layer.trackColor) : TRACK_COLOR_HEX;
           const fillColor = resolveColor(layer.color ?? rampFallback[i]);
-          if (sweep === 360) { const overflow = value > 100 ? value % 100 || 100 : 0; const angle = (value / 100) * Math.PI * 2 - Math.PI / 2; return <g key={i} data-ring-value={layer.value} style={{ opacity: activeIndex !== undefined && activeIndex !== i ? .3 : 1 }}>
+          if (sweep === 360) { const overflow = value > 100 ? value % 100 || 100 : 0; const angle = (value / 100) * Math.PI * 2 - Math.PI / 2; return <g key={i} data-ring-value={values[i]} style={{ opacity: activeIndex !== undefined && activeIndex !== i ? .3 : 1 }}>
             <circle cx={CENTER} cy={CENTER} r={radius} fill="none" stroke={trackColor} strokeWidth={STROKE_WIDTH} />
             <circle data-ring-lap="first" cx={CENTER} cy={CENTER} r={radius} fill="none" stroke={fillColor} strokeWidth={STROKE_WIDTH} pathLength="100" strokeDasharray={`${pct} 100`} transform={`rotate(-90 ${CENTER} ${CENTER})`} strokeLinecap="round" />
             {overflow > 0 && <circle data-ring-lap="overflow" cx={CENTER} cy={CENTER} r={radius} fill="none" stroke={fillColor} strokeOpacity=".65" strokeWidth={STROKE_WIDTH + 3} pathLength="100" strokeDasharray={`${overflow} 100`} transform={`rotate(-90 ${CENTER} ${CENTER})`} strokeLinecap="round" />}

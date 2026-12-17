@@ -1,24 +1,21 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { StarsLinear } from "../../icons";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { PlusLinear, StarsLinear } from "../../icons";
 import type {
-  AskAiLink,
-  AskAiMessage,
   AskAiRequest,
   AskAiResponse,
   AskAiSessionItem,
 } from "../../internal/ask-ai-types";
+// Only the entry is static: the panel, its conversation and streamdown load on first open.
+import { ASK_AI_ENTRY_CLASS, usePanelInset } from "../../internal/agent-panel-shell";
+import {
+  loadAskAiPanel,
+  loadedAskAiPanel,
+  type AskAiPanelComponent,
+} from "../../internal/ask-ai-entry";
 import { cn } from "../../lib/utils";
 import type { AccentColor } from "./accent-utils";
-import { Button } from "./button";
-import { AGENT_ENTRY_CLASS, AgentPanel } from "./agent/agent-panel";
-import { AgentMessage, PromptSuggestions } from "./agent/agent-conversation";
-import { AgentWelcome } from "./agent/agent-welcome";
-import { StreamingAnswer } from "./agent/streaming-answer";
-import { ThinkingIndicator } from "./agent/thinking";
-
-const EMPTY_MESSAGES: AskAiMessage[] = [];
 
 export type {
   AskAiLink,
@@ -53,18 +50,13 @@ export interface AskAiProps {
   landingDescription?: string;
 }
 
-function responseLinks(links: AskAiLink[] = []): AskAiLink[] {
-  return links.filter(({ label, href }) => {
-    if (!label.trim() || !href.trim()) return false;
-    try {
-      return ["http:", "https:"].includes(new URL(href, "https://forge.local").protocol);
-    } catch {
-      return false;
-    }
-  }).slice(0, 2).map(({ label, href }) => ({ label: label.trim(), href: href.trim() }));
-}
-
 const DEFAULT_SUGGESTIONS = ["这个页面可以做什么？", "下一步该做什么？", "帮我总结当前内容"];
+
+type LoadState = "loading" | "failed" | "retrying";
+
+function prefetchPanel() {
+  loadAskAiPanel().catch(() => {});
+}
 
 /**
  * The page-header entry to AideUI Agent: the header button opens the AideUI Agent panel (AgentPanel)
@@ -89,170 +81,141 @@ export function AskAi({
   landingDescription = "告诉我你想了解什么，我来帮你梳理。",
 }: AskAiProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const requestRef = useRef<AbortController | null>(null);
   const [open, setOpen] = useState(false);
   const [inheritedAccent, setInheritedAccent] = useState<AccentColor | undefined>();
   const accent = color ?? inheritedAccent;
-  const [draft, setDraft] = useState("");
-  const sessionsControlled = sessions !== undefined;
-  const [internalSessions, setInternalSessions] = useState<AskAiSessionItem[]>([]);
-  const sessionList = sessions ?? internalSessions;
-  const [pickedId, setPickedId] = useState<string | null>(currentSessionId ?? null);
-  const activeId = currentSessionId !== undefined ? currentSessionId : pickedId;
-  const threadKey = activeId || "default";
-  const [threads, setThreads] = useState<Record<string, AskAiMessage[]>>({});
-  const threadsRef = useRef(threads);
-  useLayoutEffect(() => { threadsRef.current = threads; }, [threads]);
-  const conversation = threads[threadKey] ?? EMPTY_MESSAGES;
-  const [pending, setPending] = useState(false);
-  // The reply that arrived last fades in; replies already read show at once.
-  const [fresh, setFresh] = useState<string>();
-  const [error, setError] = useState<string | null>(null);
-  const [failedQuestion, setFailedQuestion] = useState<string | null>(null);
+  // Set on first open and kept mounted while closed, so the conversation survives; never on the server.
+  const [Panel, setPanel] = useState<AskAiPanelComponent | null>(null);
+  const [loadState, setLoadState] = useState<LoadState>("loading");
+  const panelRoot = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  const loading = useRef(false);
 
-  useEffect(() => () => requestRef.current?.abort(), []);
   useLayoutEffect(() => {
     const value = triggerRef.current?.closest("[data-accent]")?.getAttribute("data-accent");
     setInheritedAccent(value === "purple" || value === "blue" || value === "black" ? value : undefined);
   }, [open]);
 
-  function writeThread(key: string, next: AskAiMessage[]) {
-    const updated = { ...threadsRef.current, [key]: next };
-    threadsRef.current = updated;
-    setThreads(updated);
-  }
-
-  function selectSession(id: string) {
-    if (currentSessionId === undefined) setPickedId(id);
-    setError(null);
-    setFailedQuestion(null);
-    onSelectSession?.(id);
-  }
-
-  function startNewSession() {
-    setDraft("");
-    setError(null);
-    setFailedQuestion(null);
-    if (!sessionsControlled) {
-      const id = `ask-${Date.now()}`;
-      setInternalSessions((prev) => [{ id, title: "新对话" }, ...prev]);
-      setPickedId(id);
+  useLayoutEffect(() => {
+    // Move focus into the newly mounted panel, unless the user moved elsewhere while it loaded.
+    const active = document.activeElement;
+    if (open && (!active || active === document.body || active === triggerRef.current)) {
+      panelRoot.current?.querySelector<HTMLButtonElement>('button[aria-label="关闭"]')?.focus();
+    } else if (wasOpen.current && !open && (!active || active === document.body)) {
+      triggerRef.current?.focus();
     }
-    onNewSession?.();
+    wasOpen.current = open;
+  }, [open, Panel]);
+
+  function setPanelOpen(next: boolean) {
+    if (!next) loading.current = false;
+    setOpen(next);
   }
 
-  function stop() {
-    requestRef.current?.abort();
-    requestRef.current = null;
-    setPending(false);
-  }
-
-  async function send(question: string, retry = false) {
-    const text = question.trim();
-    if (!text || requestRef.current || disabled) return;
-    const controller = new AbortController();
-    requestRef.current = controller;
-    const sentKey = threadKey;
-    const prior = threadsRef.current[sentKey] ?? [];
-    const history: AskAiMessage[] = retry ? prior : [...prior, { role: "user", content: text }];
-    writeThread(sentKey, history);
-    if (!sessionsControlled && activeId) {
-      setInternalSessions((prev) => prev.map((item) => (
-        item.id === activeId && item.title === "新对话"
-          ? { ...item, title: text.replace(/\s+/g, " ").slice(0, 80) }
-          : item
-      )));
+  function loadPanel(state: LoadState) {
+    const ready = loadedAskAiPanel();
+    if (ready) {
+      setPanel(() => ready);
+      return;
     }
-    setDraft("");
-    setError(null);
-    setFailedQuestion(null);
-    setPending(true);
-    try {
-      const response = await onSend(text, {
-        messages: history.map((message) => ({ ...message, ...(message.links && { links: message.links.map((link) => ({ ...link })) }) })),
-        signal: controller.signal,
-      });
-      if (controller.signal.aborted) return;
-      const reply = typeof response === "string" ? { text: response } : response;
-      if (!reply.text.trim()) throw new Error("Empty response");
-      const links = responseLinks(reply.links);
-      writeThread(sentKey, [...history, { role: "assistant", content: reply.text, ...(links.length > 0 && { links }) }]);
-      setFresh(`${sentKey}:${history.length}`);
-    } catch {
-      if (!controller.signal.aborted) {
-        setError("回复暂时未能完成，请重试。");
-        setFailedQuestion(text);
-      }
-    } finally {
-      if (!controller.signal.aborted) {
-        requestRef.current = null;
-        setPending(false);
-      }
-    }
+    loading.current = true;
+    setLoadState(state);
+    loadAskAiPanel().then(
+      (component) => { if (loading.current) setPanel(() => component); },
+      () => { if (loading.current) setLoadState("failed"); },
+    );
   }
 
-  const transcript = conversation.length > 0 || pending || error ? (
-    <div role="log" aria-label="对话记录" aria-live="polite" className="flex flex-col gap-5">
-      {conversation.map((message, index) => message.role === "user"
-        ? <AgentMessage key={index} role="user">{message.content}</AgentMessage>
-        : (
-          <div key={index} className="flex flex-col gap-2">
-            <StreamingAnswer text={message.content} format="markdown" size="sm" streaming={fresh === `${threadKey}:${index}`} />
-            {message.links && (
-              <div className="flex flex-wrap gap-2">
-                {message.links.map((link, linkIndex) => <a key={linkIndex} href={link.href} className="max-w-full break-words rounded-full border border-fg-grey-200 px-3 py-1.5 text-sm font-medium text-fg-black hover:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-grey-500">{link.label}</a>)}
-              </div>
-            )}
-          </div>
-        ))}
-      {pending && <ThinkingIndicator />}
-      {error && <div className="flex items-center gap-3"><p role="alert" className="text-sm text-fg-red">{error}</p><Button size="sm" variant="tertiary" color="grey" onClick={() => failedQuestion && void send(failedQuestion, true)}>重试</Button></div>}
-    </div>
-  ) : undefined;
-
-  const empty = (
-    <AgentWelcome
-      size="sm"
-      title={landingTitle || "有什么可以帮你？"}
-      description={landingDescription}
-      footer={<PromptSuggestions size="sm" suggestions={suggestions} onSelect={(question) => void send(question)} />}
-    />
-  );
+  function openPanel() {
+    setOpen(true);
+    if (!Panel) loadPanel("loading");
+  }
 
   return (
     <>
       <button ref={triggerRef} type="button" aria-label={label} aria-haspopup="dialog"
         aria-expanded={open}
-        disabled={disabled} onClick={() => setOpen(true)}
-        className={cn(AGENT_ENTRY_CLASS, "px-3 md:px-4 hover:shadow-[0_4px_16px_-6px_var(--fg-cyan-500)] aria-expanded:shadow-[0_4px_16px_-6px_var(--fg-blue-500)] focus-visible:ring-2 focus-visible:ring-fg-grey-500 disabled:cursor-not-allowed disabled:opacity-50", className)}>
+        aria-busy={open && !Panel && loadState !== "failed" ? true : undefined}
+        disabled={disabled} onClick={openPanel}
+        onPointerEnter={Panel || disabled ? undefined : prefetchPanel}
+        onFocus={Panel || disabled ? undefined : prefetchPanel}
+        className={cn(ASK_AI_ENTRY_CLASS, "px-3 md:px-4 hover:shadow-[0_4px_16px_-6px_var(--fg-cyan-500)] aria-expanded:shadow-[0_4px_16px_-6px_var(--fg-blue-500)] focus-visible:ring-2 focus-visible:ring-fg-grey-500 disabled:cursor-not-allowed disabled:opacity-50", className)}>
         <StarsLinear size={20} color="var(--fg-blue-500)" />
         <span className="hidden md:inline text-sm font-medium whitespace-nowrap">{label}</span>
       </button>
-      <div data-accent={accent} className="contents">
-        <AgentPanel
-          title={label}
-          open={open}
-          onOpenChange={setOpen}
-          launcher={false}
-          empty={empty}
-          followKey={`${conversation.length}-${pending}`}
-          onNewChat={startNewSession}
-          sessions={sessionList}
-          currentSessionId={activeId ?? undefined}
-          onSelectSession={selectSession}
-          composer={composer ?? {
-            value: draft,
-            onChange: setDraft,
-            onSend: (message: string) => void send(message),
-            placeholder,
-            disabled,
-            status: pending ? "running" : "idle",
-            onStop: stop,
-          }}
-        >
-          {messagesSlot ?? transcript}
-        </AgentPanel>
+      <div className="contents" ref={panelRoot} onKeyDown={event => {
+        if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+        if (!(event.target instanceof Element) || !event.target.closest("aside[data-forge-agent]")) return;
+        event.stopPropagation();
+        setPanelOpen(false);
+      }}>
+        {Panel ? (
+          <Panel
+            onSend={onSend}
+            messages={messagesSlot}
+            composer={composer}
+            sessions={sessions}
+            currentSessionId={currentSessionId}
+            onNewSession={onNewSession}
+            onSelectSession={onSelectSession}
+            landingTitle={landingTitle}
+            label={label}
+            suggestions={suggestions}
+            placeholder={placeholder}
+            disabled={disabled}
+            landingDescription={landingDescription}
+            open={open}
+            onOpenChange={setPanelOpen}
+            accent={accent}
+          />
+        ) : open && (
+          <PanelPending
+            label={label}
+            accent={accent}
+            state={loadState}
+            onRetry={() => loadPanel("retrying")}
+            onClose={() => setPanelOpen(false)}
+          />
+        )}
       </div>
     </>
+  );
+}
+
+/** Stands in for the panel while its code loads, and offers a retry if that fails. */
+function PanelPending({ label, accent, state, onRetry, onClose }: {
+  label: string;
+  accent?: AccentColor;
+  state: LoadState;
+  onRetry: () => void;
+  onClose: () => void;
+}) {
+  usePanelInset(true);
+  const retrying = state === "retrying";
+  return (
+    <div data-accent={accent} className="contents">
+      <aside role="dialog" aria-label={label} aria-busy={state !== "failed"} data-forge-agent="pending" className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[400px] flex-col border-l border-fg-grey-200 bg-background shadow-2xl lg:shadow-none">
+        <header className="flex h-12 shrink-0 items-center justify-between border-b border-fg-grey-200 pl-4 pr-2">
+          <span className="flex items-center gap-1.5 text-sm font-medium tracking-fg text-fg-black"><StarsLinear size={16} color="var(--accent)" />{label}</span>
+          <button type="button" aria-label="关闭" title="关闭" onClick={onClose} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-grey-700 transition-colors hover:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-grey-500">
+            <PlusLinear size={18} className="rotate-45" />
+          </button>
+        </header>
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+          {state === "loading" ? (
+            <p role="status" className="text-sm text-fg-grey-700">正在加载 {label}…</p>
+          ) : (
+            <>
+              <p role="alert" className="text-sm text-fg-red">{label} 暂时未能加载，请检查网络后重试。</p>
+              {/* Stays mounted while retrying so keyboard focus is not dropped. */}
+              <button type="button" aria-disabled={retrying || undefined} onClick={retrying ? undefined : onRetry}
+                className="rounded-full border border-fg-grey-200 px-4 py-1.5 text-sm font-medium text-fg-black transition-colors hover:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-grey-500 aria-disabled:cursor-wait aria-disabled:opacity-60">
+                {retrying ? "正在重试…" : "重试"}
+              </button>
+            </>
+          )}
+        </div>
+      </aside>
+    </div>
   );
 }

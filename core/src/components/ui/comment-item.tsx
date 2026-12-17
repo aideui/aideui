@@ -48,14 +48,16 @@ function CommentInner({
           ))}
         </div>
       )}
-      <button
-        type="button"
-        onClick={onReply}
-        className="inline-flex justify-start items-center gap-1 cursor-pointer"
-      >
-        <ReplyLinear size={20} color="currentColor" />
-        <span className="text-accent text-sm font-medium leading-5 tracking-fg">{replyLabel}</span>
-      </button>
+      {onReply && (
+        <button
+          type="button"
+          onClick={onReply}
+          className="inline-flex justify-start items-center gap-1 cursor-pointer"
+        >
+          <ReplyLinear size={20} color="currentColor" />
+          <span className="text-accent text-sm font-medium leading-5 tracking-fg">{replyLabel}</span>
+        </button>
+      )}
     </div>
   );
 }

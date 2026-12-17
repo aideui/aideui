@@ -37,16 +37,19 @@ export function Stepper({
   /** A single moving marker, for example the vehicle in a delivery tracker. */
   indicator?: ReactNode;
 }) {
+  const step = Number.isFinite(current) ? Math.trunc(current) : 1;
+  const selected = Math.min(items?.length ?? 0, Math.max(1, step));
   if (items) return <ol className={cn("forge-stepper list-none p-0 m-0", className)} data-motion={motion} data-color={color} aria-label={locale === "en" ? "Progress steps" : "进度步骤"}>
-    {indicator && items.length > 0 && <li aria-hidden className="forge-stepper-indicator" style={{ left: `${(Math.min(items.length, Math.max(1, current)) - .5) / items.length * 100}%` }}>{indicator}</li>}
-    {items.map((item, index) => <li key={item.id} data-state={index + 1 < current ? "complete" : index + 1 === current ? "current" : "pending"} aria-current={index + 1 === current ? "step" : undefined}>
-      <button type="button" disabled={!onStepChange} onClick={() => onStepChange?.(index + 1)}><span className="forge-stepper-marker">{index + 1 < current ? <CheckCircleLinear size={20} /> : item.icon ?? index + 1}</span><span className="text-xs font-medium">{item.label}</span>{item.description && <span className="text-xs text-fg-grey-700">{item.description}</span>}</button>
+    {indicator && items.length > 0 && <li aria-hidden className="forge-stepper-indicator" style={{ left: `${(selected - .5) / items.length * 100}%` }}>{indicator}</li>}
+    {items.map((item, index) => <li key={item.id} data-state={index + 1 < selected ? "complete" : index + 1 === selected ? "current" : "pending"} aria-current={index + 1 === selected ? "step" : undefined}>
+      <button type="button" disabled={!onStepChange} onClick={() => onStepChange?.(index + 1)}><span className="forge-stepper-marker">{index + 1 < selected ? <CheckCircleLinear size={20} /> : item.icon ?? index + 1}</span><span className="text-xs font-medium">{item.label}</span>{item.description && <span className="text-xs text-fg-grey-700">{item.description}</span>}</button>
     </li>)}
   </ol>;
-  const clamped = Math.min(total, Math.max(0, current));
+  const count = Number.isFinite(total) ? Math.max(0, Math.trunc(total)) : 0;
+  const clamped = Math.min(count, Math.max(0, step));
   return (
     <div className={cn("inline-flex items-center gap-1.5", className)}>
-      {Array.from({ length: total }).map((_, i) => {
+      {Array.from({ length: count }).map((_, i) => {
         const isOn = i < clamped;
         return (
           <div

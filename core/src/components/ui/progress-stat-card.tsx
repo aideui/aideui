@@ -81,7 +81,7 @@ export function ProgressStatCard({
   const isWhite = themeKey === "white";
   const isWide = size === "wide";
   const isCompact = density === "compact";
-  const clampedProgress = Math.max(0, Math.min(100, progressValue));
+  const clampedProgress = Number.isFinite(progressValue) ? Math.max(0, Math.min(100, progressValue)) : 0;
   const iconSize = size === "lg" ? 48 : 40;
 
   const actionNode = action ?? (onKebabClick ? <CardKebabButton theme={cfg} onClick={onKebabClick} /> : null);

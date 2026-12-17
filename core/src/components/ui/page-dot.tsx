@@ -46,10 +46,10 @@ export function PageDot({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={styleClass}>
+      <button type="button" onClick={onClick} aria-current={active ? "page" : undefined} className={styleClass}>
         {children}
       </button>
     );
   }
-  return <span className={styleClass}>{children}</span>;
+  return <span aria-current={active ? "page" : undefined} className={styleClass}>{children}</span>;
 }

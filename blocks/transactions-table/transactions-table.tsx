@@ -75,7 +75,7 @@ export function TransactionsTable({ transactions = defaultTransactions, categori
   return <div className={cn("grid min-w-0 grid-cols-1 items-start gap-4 xl:grid-cols-[300px_minmax(0,1fr)]", className)}>
     <div className="flex min-w-0 flex-col gap-4">
       <Panel variant="template" title="本月支出" subtitle="按类别统计">
-        <div className="flex justify-center"><DonutChart segments={categories.map(item => ({ label: item.label, value: item.amount, color: item.color }))} centerValue={`¥${(spent / 10000).toFixed(1)}万`} subtitle="支出合计" size="sm" /></div>
+        <div className="flex justify-center"><DonutChart mode="composition" segments={categories.map(item => ({ label: item.label, value: item.amount, color: item.color }))} centerValue={`¥${(spent / 10000).toFixed(1)}万`} subtitle="支出合计" size="sm" /></div>
         <ul className="flex flex-col gap-3">{categories.map(item => <li key={item.label} className="flex items-center gap-3"><span className={cn("size-3 shrink-0 rounded", item.color)} /><div className="min-w-0 flex-1"><p className="text-sm font-medium text-fg-black">{item.label}</p><p className="text-xs text-fg-grey-700">{item.note}</p></div><span className="text-sm font-medium tabular-nums text-fg-black">¥{item.amount.toLocaleString("zh-CN")}</span></li>)}</ul>
       </Panel>
       <Panel variant="template" title="月度预算" subtitle={`预算 ¥${budget.toLocaleString("zh-CN")}`}>

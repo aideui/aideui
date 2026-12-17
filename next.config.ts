@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
   // AideUI Agent moved out of the component library into /agent.
   async redirects() {
     return [
+      { source: "/templates/ecommerce", destination: "/templates/dashboards/ecommerce-1", permanent: false },
       { source: "/components/agent", destination: "/agent/api", permanent: true },
       { source: "/cases/agent", destination: "/agent/scenarios", permanent: true },
       { source: "/components/chat-input-bar", destination: "/agent/chat-input-bar", permanent: true },

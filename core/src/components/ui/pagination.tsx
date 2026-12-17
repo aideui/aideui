@@ -5,6 +5,7 @@ import { motion as animated } from "motion/react";
 import { cn } from "../../lib/utils";
 import type { MotionPreference } from "../../lib/motion";
 import { useMovingIndicator, useReducedMotion } from "../../internal/motion";
+import { getForwardPageWindow, normalizeCurrentPage, normalizeTotalPages, pagingLabels } from "../../internal/table-state";
 import { AltArrowLeftLinear, AltArrowRightLinear } from "../../icons";
 import { PageDot, type PageDotColor } from "./page-dot";
 
@@ -12,28 +13,16 @@ import { PageDot, type PageDotColor } from "./page-dot";
 // Pagination - 分页器
 // 复合组件：prev/next + PageDot 数字 + ellipsis
 // color: purple, blue, black（继承自 PageDot）
+// Figma pattern: active 起头向后展开 5 个页码窗口，左右按需 ellipsis，不强制 first/last
 // ============================================================
 
 export type PaginationColor = PageDotColor;
 
 const activeColors = { purple: "bg-fg-violet", blue: "bg-fg-blue", black: "bg-fg-black" } as const;
 
-// Figma pattern: active 起头向后展开 5 个页码窗口，左右按需 ellipsis，不强制 first/last
-function getPageNumbers(totalPages: number, currentPage: number, visible = 5): (number | "...")[] {
-  if (totalPages < 1) return [];
-  const clamped = Math.min(totalPages, Math.max(1, currentPage));
-  const end = Math.min(totalPages, clamped + visible - 1);
-
-  const pages: (number | "...")[] = [];
-  if (clamped > 1) pages.push("...");
-  for (let i = clamped; i <= end; i++) pages.push(i);
-  if (end < totalPages) pages.push("...");
-  return pages;
-}
-
 export function Pagination({
-  totalPages,
-  currentPage,
+  totalPages: rawTotalPages,
+  currentPage: rawCurrentPage,
   onPageChange,
   color = "blue",
   className,
@@ -53,10 +42,14 @@ export function Pagination({
   const root = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(5);
   const reduced = useReducedMotion(motion);
-  const pages = getPageNumbers(totalPages, currentPage, visible);
+  const totalPages = normalizeTotalPages(rawTotalPages);
+  const currentPage = normalizeCurrentPage(rawCurrentPage, totalPages);
+  const pages = getForwardPageWindow(totalPages, currentPage, visible);
   const indicator = useMovingIndicator(root, "[aria-current='page']", `${totalPages}:${currentPage}:${visible}`);
-  const zh = locale === "zh";
+  const text = pagingLabels(locale);
   const activeIndex = pages.indexOf(currentPage);
+  const canGoPrevious = Boolean(onPageChange) && currentPage > 1;
+  const canGoNext = Boolean(onPageChange) && currentPage < totalPages;
 
   useLayoutEffect(() => {
     const parent = root.current?.parentElement;
@@ -70,7 +63,7 @@ export function Pagination({
       // Keep PageDot's 40px hit area and 8px spacing. Observe the parent so
       // changing the number of pages cannot trigger a resize feedback loop.
       while (count > 1) {
-        const slots = getPageNumbers(totalPages, currentPage, count).length + 2;
+        const slots = getForwardPageWindow(totalPages, currentPage, count).length + 2;
         if (slots * 40 + (slots - 1) * 8 <= available) break;
         count--;
       }
@@ -84,7 +77,7 @@ export function Pagination({
   }, [totalPages, currentPage]);
 
   return (
-    <div ref={root} role="navigation" aria-label={zh ? "分页" : "Pagination"} data-motion={reduced ? "none" : motion}
+    <div ref={root} role="navigation" aria-label={text.navigation} data-motion={reduced ? "none" : motion}
       className={cn("relative isolate flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto", className)}>
       <span ref={indicator} aria-hidden className={cn("forge-moving-indicator rounded-full", activeColors[color])}
         style={{
@@ -99,10 +92,10 @@ export function Pagination({
         } as CSSProperties} />
       <animated.button
         type="button"
-        aria-label={zh ? "上一页" : "Previous page"}
-        onClick={() => onPageChange?.(Math.max(1, currentPage - 1))}
-        disabled={currentPage <= 1}
-        whileTap={reduced || currentPage <= 1 ? undefined : { scale: .94 }}
+        aria-label={text.previousPage}
+        onClick={() => { if (canGoPrevious) onPageChange?.(currentPage - 1); }}
+        disabled={!canGoPrevious}
+        whileTap={reduced || !canGoPrevious ? undefined : { scale: .94 }}
         className="relative shrink-0 p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-fg-grey-700"
       >
         <AltArrowLeftLinear size={20} />
@@ -118,10 +111,11 @@ export function Pagination({
             key={page}
             type="button"
             aria-current={page === currentPage ? "page" : undefined}
-            aria-label={zh ? `第 ${page} 页` : `Page ${page}`}
+            aria-label={text.page(page)}
             onClick={() => onPageChange?.(page)}
-            whileTap={reduced ? undefined : { scale: .94 }}
-            className={cn("relative z-[1] w-10 h-10 p-2 rounded-full shrink-0 inline-flex items-center justify-center text-sm font-medium cursor-pointer",
+            disabled={!onPageChange}
+            whileTap={reduced || !onPageChange ? undefined : { scale: .94 }}
+            className={cn("relative z-[1] w-10 h-10 p-2 rounded-full shrink-0 inline-flex items-center justify-center text-sm font-medium cursor-pointer disabled:cursor-default",
               page === currentPage ? "text-white" : "outline outline-1 outline-offset-[-1px] outline-fg-grey-200 text-fg-grey-700")}
           >
             {page}
@@ -131,10 +125,10 @@ export function Pagination({
 
       <animated.button
         type="button"
-        aria-label={zh ? "下一页" : "Next page"}
-        onClick={() => onPageChange?.(Math.min(totalPages, currentPage + 1))}
-        disabled={currentPage >= totalPages}
-        whileTap={reduced || currentPage >= totalPages ? undefined : { scale: .94 }}
+        aria-label={text.nextPage}
+        onClick={() => { if (canGoNext) onPageChange?.(currentPage + 1); }}
+        disabled={!canGoNext}
+        whileTap={reduced || !canGoNext ? undefined : { scale: .94 }}
         className="relative shrink-0 p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-fg-grey-700"
       >
         <AltArrowRightLinear size={20} />

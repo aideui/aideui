@@ -62,6 +62,44 @@ export type FilterGroupContent =
     };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="empty"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"empty"` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"checkbox"` |  |
+| `options` | 必填 | `FilterGroupCheckboxOption[]` |  |
+| `onToggle` | 选填 | `((value: string, checked: boolean) => void) \| undefined` |  |
+
+### `type="radio"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"radio"` |  |
+| `options` | 必填 | `FilterGroupRadioOption[]` |  |
+| `onSelect` | 选填 | `((value: string) => void) \| undefined` |  |
+
+### `type="range"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"range"` |  |
+| `minLabel` | 选填 | `string \| undefined` |  |
+| `maxLabel` | 选填 | `string \| undefined` |  |
+| `minPlaceholder` | 选填 | `string \| undefined` |  |
+| `maxPlaceholder` | 选填 | `string \| undefined` |  |
+| `minValue` | 选填 | `string \| undefined` |  |
+| `maxValue` | 选填 | `string \| undefined` |  |
+| `onMinChange` | 选填 | `((value: string) => void) \| undefined` |  |
+| `onMaxChange` | 选填 | `((value: string) => void) \| undefined` |  |
+
 ## FilterGroupRadioOption (type)
 
 ```ts

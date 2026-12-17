@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { FileManager } from "@/components/blocks/file-manager";
 
 export default function Example() {

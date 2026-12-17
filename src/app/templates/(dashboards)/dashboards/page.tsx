@@ -29,7 +29,7 @@ export default function DashboardsGallery() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 lg:px-8">
         <header className="flex flex-col gap-3 mb-10">
-          <h1 className="text-4xl font-bold tracking-fg text-fg-black">Dashboards</h1>
+          <h1 className="wrap-anywhere text-4xl font-bold tracking-fg text-fg-black">Dashboards</h1>
           <p className="max-w-2xl text-base leading-7 text-fg-grey-700">
             10 个填好业务内容的 SaaS 控制台样板，覆盖 Finance / E-Commerce / Project / Analytics / CRM 五大场景。挑一个最贴的复制改造。
           </p>
@@ -53,7 +53,7 @@ export default function DashboardsGallery() {
                 />
               </div>
               <div className="flex flex-col gap-3 p-6">
-                <h2 className="text-lg font-bold tracking-fg text-fg-black">{e.title}</h2>
+                <h2 className="wrap-anywhere text-lg font-bold tracking-fg text-fg-black">{e.title}</h2>
                 <p className="text-sm leading-6 text-fg-grey-700">{e.subtitle}</p>
                 <div className="mt-2 flex items-center gap-1 text-sm font-medium text-fg-violet">
                   打开模板

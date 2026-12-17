@@ -46,11 +46,11 @@ const CODE_BUBBLE_POSITION = `<TooltipBubble content="示例文本" position="to
 const CODE_BUBBLE_SIZE = `<TooltipBubble content="示例文本" size="sm" />
 <TooltipBubble content="这里展示详细说明，帮助你了解当前操作。" size="lg" />`;
 
-const CODE_ANCHOR_USAGE = `<TooltipAnchor icon={<InfoCircleBoldDuotone size={14} />} state="idle" />
-<TooltipAnchor icon={<InfoCircleBoldDuotone size={14} />} state="active" />`;
+const CODE_ANCHOR_USAGE = `<TooltipAnchor aria-label="查看说明" icon={<InfoCircleBoldDuotone size={14} />} state="idle" />
+<TooltipAnchor aria-label="查看说明" icon={<InfoCircleBoldDuotone size={14} />} state="active" />`;
 
 const CODE_TOOLTIP_USAGE = `<Tooltip content="示例文本" position="top" size="lg" open={true}>
-  <TooltipAnchor icon={<InfoCircleBoldDuotone size={14} />} state="active" />
+  <TooltipAnchor aria-label="查看说明" icon={<InfoCircleBoldDuotone size={14} />} state="active" />
 </Tooltip>`;
 
 const BUBBLE_PROPS: ApiTableRow[] = [
@@ -137,7 +137,7 @@ export default function TooltipCasePage() {
         <SubSection title="最小示例" stack>
           <DocExample id="tooltip" title="Tooltip" summary="这里把 open 固定打开，方便查看。正式使用时去掉 open。" code={CODE_TOOLTIP_USAGE} minHeight={180}>
             <Tooltip content={SHORT} position="top" size="sm" open>
-              <TooltipAnchor icon={<InfoCircleBoldDuotone size={14} />} state="active" />
+              <TooltipAnchor aria-label="查看说明" icon={<InfoCircleBoldDuotone size={14} />} state="active" />
             </Tooltip>
           </DocExample>
         </SubSection>
@@ -161,10 +161,10 @@ export default function TooltipCasePage() {
         <ExampleGrid>
           <DocExample id="tooltipanchor" title="TooltipAnchor" summary="idle 是灰色，active 是强调色。信息图标和警告图标都可以当入口。" code={CODE_ANCHOR_USAGE} minHeight={140}>
             <div className="flex items-center gap-6">
-              <TooltipAnchor icon={<InfoCircleBoldDuotone size={14} />} state="idle" />
-              <TooltipAnchor icon={<InfoCircleBoldDuotone size={14} />} state="active" />
-              <TooltipAnchor icon={<DangerCircleBoldDuotone size={14} />} state="idle" />
-              <TooltipAnchor icon={<DangerCircleBoldDuotone size={14} />} state="active" />
+              <TooltipAnchor aria-label="查看说明" icon={<InfoCircleBoldDuotone size={14} />} state="idle" />
+              <TooltipAnchor aria-label="查看说明" icon={<InfoCircleBoldDuotone size={14} />} state="active" />
+              <TooltipAnchor aria-label="查看警告" icon={<DangerCircleBoldDuotone size={14} />} state="idle" />
+              <TooltipAnchor aria-label="查看警告" icon={<DangerCircleBoldDuotone size={14} />} state="active" />
             </div>
           </DocExample>
           <DocExample id="previewcard" title="PreviewCard" summary="悬停或聚焦链接时，预览它指向的人、项目或文档。" code={CODE_PREVIEWCARD_USAGE} minHeight={140}>

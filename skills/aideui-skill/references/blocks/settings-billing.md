@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { SettingsBilling } from "@/components/blocks/settings-billing";
 
 export default function Example() {
@@ -24,4 +26,6 @@ export default function Example() {
 | currentPlan | 否 | `string \| undefined` |
 | usage | 否 | `{ label: string; used: number; limit: number; unit: string; }[] \| undefined` |
 | onChangePlan | 否 | `((planId: string, yearly: boolean) => void) \| undefined` |
+| onChangePayment | 否 | `(() => void) \| undefined` |
+| onDownloadInvoice | 否 | `((invoiceId: string) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

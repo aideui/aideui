@@ -50,18 +50,29 @@ export function Folder({ label, items = [], color = "blue", size = "md", open, d
   const book = mode === "book";
   const folderHeight = width * (book ? 1.28 : .78);
   useEffect(() => {
-    const close = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) { setFocused(null); if (open === undefined) setInternal(false); } };
+    if (!expanded || disabled) return;
+    const close = (event: PointerEvent) => {
+      if (root.current?.contains(event.target as Node)) return;
+      setFocused(null);
+      if (open === undefined) setInternal(false);
+      onOpenChange?.(false);
+    };
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
-  }, [open]);
-  const change = (next: boolean) => { if (open === undefined) setInternal(next); onOpenChange?.(next); };
+  }, [disabled, expanded, open, onOpenChange]);
+  const change = (next: boolean) => {
+    if (disabled || next === expanded) return;
+    if (!next) setFocused(null);
+    if (open === undefined) setInternal(next);
+    onOpenChange?.(next);
+  };
   const transition = reduced ? { duration: 0 } : { type: "spring" as const, stiffness: 220 * Math.max(.2, speed), damping: 30 - Math.min(1, Math.max(0, bounce)) * 14, mass: .85 };
   const ink = "var(--folder-color)";
   const tabLeft = tabPosition === "left" ? 8 : tabPosition === "center" ? 34 : 54;
   const backOutline = folderOutline(tabLeft);
   return <div ref={root} data-theme={theme} className={`relative inline-flex flex-col items-center gap-5 ${className}`} style={{ width, "--folder-color": ["violet", "blue", "green"].includes(color) ? `var(--color-fg-${color})` : color, opacity: disabled ? .5 : 1 } as CSSProperties}
     onPointerEnter={() => { if (!disabled) { setHovered(true); if (openOn === "hover") change(true); } }} onPointerLeave={() => { setHovered(false); if (openOn === "hover") change(false); }}
-    onKeyDown={event => { if (event.key === "Escape" && expanded) { setFocused(null); change(false); event.currentTarget.querySelector<HTMLButtonElement>("[aria-expanded]")?.focus(); } }}>
+    onKeyDown={event => { if (event.key === "Escape" && expanded && !disabled) { event.stopPropagation(); change(false); event.currentTarget.querySelector<HTMLButtonElement>("[aria-expanded]")?.focus(); } }}>
     <div className="relative w-full" style={{ height: folderHeight + width * .6, perspective: 1000 }}>
       <motion.div className="absolute bottom-0 w-full" style={{ height: folderHeight, transformStyle: "preserve-3d" }}
         animate={{ y: !reduced && hovered ? -7 : 0, rotateX: !reduced && hovered ? 6 * tilt : 0, rotateY: !reduced && hovered ? -8 * tilt : 0 }} transition={transition}>
@@ -69,10 +80,15 @@ export function Folder({ label, items = [], color = "blue", size = "md", open, d
           <path d={backOutline} fill={folderBackFill(ink)} />
         </svg>
         <span aria-hidden className="absolute flex items-center justify-center whitespace-nowrap font-semibold text-fg-white" style={{ left: `${tabLeft}%`, top: -folderHeight * .115, width: "29%", height: folderHeight * .1115, fontSize: 12, lineHeight: 1, pointerEvents: "none" }}>{label}</span>
+        <motion.button type="button" disabled={disabled} aria-expanded={expanded} aria-controls={id} aria-label={`${expanded ? "收起" : "展开"}${label}`} onClick={() => { setFocused(null); change(!expanded); }}
+          className="absolute bottom-0 left-0 z-10 flex w-full flex-col justify-end overflow-hidden rounded-2xl p-5 text-left text-fg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg-black"
+          style={{ height: book ? "100%" : "70%", transformOrigin: book ? "0% 50%" : "50% 100%", background: variant === "glass" ? `linear-gradient(140deg, color-mix(in srgb, ${ink} 28%, transparent), color-mix(in srgb, ${ink} 12%, transparent))` : variant === "matte" ? ink : folderFrontFill(ink), backdropFilter: variant === "glass" ? `blur(${2 + frost * 15}px) saturate(1.5)` : undefined, border: "none", boxShadow: folderShadow, backfaceVisibility: "hidden" }}
+          initial={false} animate={{ rotateY: !reduced && book && expanded ? -170 : 0, rotateX: reduced || book ? 0 : expanded ? -64 : hovered && peek ? -15 : 0, scaleY: reduced && expanded ? .64 : 1 }} transition={transition}>
+        </motion.button>
         <div id={id} aria-label={`${label}中的文件`} className="absolute inset-0">
           {items.slice(0, 6).map((item, index, visible) => {
             const offset = index - (visible.length - 1) / 2;
-            return <motion.button key={item.id ?? index} type="button" disabled={disabled || !expanded} tabIndex={expanded ? 0 : -1} aria-hidden={!expanded} aria-pressed={zoomOnClick ? focused === index : undefined} onClick={() => { if (dragging.current) return; if (zoomOnClick) setFocused(current => current === index ? null : index); onItemClick?.(item, index); }}
+            return <motion.button key={item.id ?? index} type="button" disabled={disabled || !expanded} tabIndex={expanded && !disabled ? 0 : -1} aria-hidden={!expanded} aria-pressed={zoomOnClick ? focused === index : undefined} onClick={() => { if (dragging.current) return; if (zoomOnClick) setFocused(current => current === index ? null : index); onItemClick?.(item, index); }}
               className="absolute flex flex-col overflow-hidden rounded-xl bg-background p-4 text-left text-fg-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg-violet"
               drag={draggable && expanded && !reduced} dragMomentum={false} onDragStart={() => { dragging.current = true; }} onDragEnd={() => { setTimeout(() => { dragging.current = false; }, 0); }}
               style={{ touchAction: draggable ? "none" : undefined, bottom: "6%", left: book ? "10%" : "23%", width: book ? "80%" : "54%", height: book ? "88%" : "83%", transformOrigin: "50% 90%", zIndex: focused === index ? 30 : index + 1, boxShadow: "0 4px 12px rgba(0,0,0,.12)", background: paperColor }}
@@ -91,11 +107,6 @@ export function Folder({ label, items = [], color = "blue", size = "md", open, d
             </motion.button>;
           })}
         </div>
-        <motion.button type="button" disabled={disabled} aria-expanded={expanded} aria-controls={id} aria-label={`${expanded ? "收起" : "展开"}${label}`} onClick={() => { setFocused(null); change(!expanded); }}
-          className="absolute bottom-0 left-0 z-10 flex w-full flex-col justify-end overflow-hidden rounded-2xl p-5 text-left text-fg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg-black"
-          style={{ height: book ? "100%" : "70%", transformOrigin: book ? "0% 50%" : "50% 100%", background: variant === "glass" ? `linear-gradient(140deg, color-mix(in srgb, ${ink} 28%, transparent), color-mix(in srgb, ${ink} 12%, transparent))` : variant === "matte" ? ink : folderFrontFill(ink), backdropFilter: variant === "glass" ? `blur(${2 + frost * 15}px) saturate(1.5)` : undefined, border: "none", boxShadow: folderShadow, backfaceVisibility: "hidden" }}
-          initial={false} animate={{ rotateY: !reduced && book && expanded ? -170 : 0, rotateX: reduced || book ? 0 : expanded ? -64 : hovered && peek ? -15 : 0, scaleY: reduced && expanded ? .64 : 1 }} transition={transition}>
-        </motion.button>
       </motion.div>
     </div>
   </div>;

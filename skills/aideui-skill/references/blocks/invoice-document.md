@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { InvoiceDocument } from "@/components/blocks/invoice-document";
 
 export default function Example() {

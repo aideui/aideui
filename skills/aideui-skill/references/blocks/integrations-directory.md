@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { IntegrationsDirectory } from "@/components/blocks/integrations-directory";
 
 export default function Example() {

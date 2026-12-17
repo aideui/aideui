@@ -124,12 +124,33 @@ test("WalletGoalCard preserves optional actions and invokes localized callbacks"
   } finally { await environment.close(); }
 });
 
+test("compact metrics wrap long labels and keep legible up and down trends", () => {
+  for (const Card of [StatCard, LineChartStatCard]) {
+    for (const direction of ["up", "down"] as const) {
+      const doc = parse(<Card density="compact" title="MonthlyRecurringRevenue" value="$1,234,567.89" trend="10%" trendDirection={direction} />);
+      const label = [...doc.querySelectorAll("span")].find(node => node.textContent === "MonthlyRecurringRevenue");
+      assert.ok(label?.classList.contains("wrap-anywhere"));
+      assert.equal(doc.querySelector(".tabular-nums")?.textContent, "$1,234,567.89");
+      const trend = [...doc.querySelectorAll("span")].find(node => node.textContent === "10%");
+      assert.ok(trend?.className.includes(direction === "down" ? "text-fg-red" : "--status-green-fg"));
+    }
+  }
+});
+
 const defaultComponents = { StatCard, ProgressStatCard, LineChartStatCard, BarChartStatCard, WheelChartStatCard, BalanceCard, ImageStatCard, HighlightCard, ListGroup };
 
-test("all 81 default card combinations retain exact pre-migration markup", () => {
+test("81 card combinations retain pre-migration markup with balance actions configured", () => {
   for (const entry of defaults.cases) {
     const Component = defaultComponents[entry.name as keyof typeof defaultComponents] as (props: Record<string, unknown>) => ReactNode;
-    const markup = renderToStaticMarkup(<Component title="Title" subtitle="Subtitle" value="100" balance="100" image="/image.png" items="List" size={entry.size} theme={entry.theme} trend="10%" avatars={["/avatar.png"]} />);
+    const props = { title: "Title", subtitle: "Subtitle", value: "100", balance: "100", image: "/image.png", items: "List", size: entry.size, theme: entry.theme, trend: "10%", avatars: ["/avatar.png"] };
+    let markup = renderToStaticMarkup(<Component {...props} />);
+    if (entry.name === "BalanceCard") {
+      // Default action slots stay visible but are independently disabled until wired.
+      assert.equal(markup.match(/<button[^>]* disabled=""/g)?.length, 2);
+      assert.match(markup, /转账.*收款/);
+      // With both callbacks, the original markup remains byte-for-byte stable.
+      markup = renderToStaticMarkup(<Component {...props} onTransfer={() => {}} onRequest={() => {}} />);
+    }
     assert.equal(createHash("sha256").update(markup).digest("hex"), entry.sha256, entry.name + "/" + entry.size + "/" + entry.theme);
   }
 });

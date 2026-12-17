@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Modal, TextArea, TextField, Toggle, cn, useToast } from "@aideui/core";
 import { ClockCircleLinear, FolderLinear } from "@aideui/core/icons";
 import { PlayIcon } from "@solar-icons/react/linear/play";
@@ -17,14 +17,27 @@ export default function AutomationsPage() {
   const [creating, setCreating] = useState(false);
   const [draft, setDraft] = useState({ name: "", prompt: "", schedule: SCHEDULES[0] });
 
+  const timers = useRef(new Set<number>());
+  const [runs, setRuns] = useState(18);
+  useEffect(() => {
+    const active = timers.current;
+    return () => active.forEach(timer => window.clearTimeout(timer));
+  }, []);
+  const close = () => {
+    setCreating(false);
+    setDraft({ name: "", prompt: "", schedule: SCHEDULES[0] });
+  };
   const update = (id: string, patch: Partial<Automation>) => setItems((previous) => previous.map((item) => (item.id === id ? { ...item, ...patch } : item)));
 
   const runNow = (item: Automation) => {
     update(item.id, { lastRun: { time: "正在运行…", result: "成功" } });
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
+      timers.current.delete(timer);
+      setRuns(count => count + 1);
       update(item.id, { lastRun: { time: "刚刚", result: "成功" } });
       toast({ title: `「${item.name}」已运行完成`, status: "success" });
     }, 1600);
+    timers.current.add(timer);
   };
 
   const create = () => {
@@ -33,16 +46,15 @@ export default function AutomationsPage() {
       { id: `a-${Date.now()}`, name: draft.name.trim(), prompt: draft.prompt.trim(), schedule: draft.schedule, next: draft.schedule.replace(/^每(天|个工作日)/, "明天"), lastRun: { time: "还没运行过", result: "跳过" }, enabled: true, channel: "站内通知" },
       ...previous,
     ]);
-    setCreating(false);
-    setDraft({ name: "", prompt: "", schedule: SCHEDULES[0] });
+    close();
     toast({ title: "自动化已创建", status: "success" });
   };
 
   return (
-    <PageFrame title="自动化" description="让助手按时间表自动做事，结果发到你指定的地方。" action={<Button size="sm" color="black" onClick={() => setCreating(true)}>新建自动化</Button>}>
+    <PageFrame title="自动化" description="仅在本页模拟创建和运行，离开后重置，不会定时执行或发送通知。" action={<Button size="sm" color="black" onClick={() => setCreating(true)}>新建自动化</Button>}>
       <div className="grid gap-3 sm:grid-cols-3">
         <Summary label="运行中" value={`${items.filter((item) => item.enabled).length} 个`} />
-        <Summary label="本周运行" value="18 次" />
+        <Summary label="本周运行" value={`${runs} 次`} />
         <Summary label="需要处理" value={`${items.filter((item) => item.lastRun.result === "失败").length} 个失败`} danger={items.some((item) => item.lastRun.result === "失败")} />
       </div>
       <div className="flex flex-col divide-y divide-fg-grey-100 rounded-2xl border border-fg-grey-200">
@@ -86,11 +98,11 @@ export default function AutomationsPage() {
       </div>
       <Modal
         open={creating}
-        onOpenChange={setCreating}
+        onOpenChange={open => open ? setCreating(true) : close()}
         title="新建自动化"
         footer={
           <div className="flex justify-end gap-3">
-            <Button variant="tertiary" onClick={() => setCreating(false)}>
+            <Button variant="tertiary" onClick={close}>
               取消
             </Button>
             <Button color="black" disabled={!draft.name.trim() || !draft.prompt.trim()} onClick={create}>

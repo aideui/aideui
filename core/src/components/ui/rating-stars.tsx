@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { StarBold } from "../../icons";
+import { useInheritedDisabled } from "../../internal/disabled-scope";
 import { useReducedMotion } from "../../internal/motion";
 import { useAgentControl } from "../../lib/agent-control";
 import type { MotionPreference } from "../../lib/motion";
@@ -13,12 +14,13 @@ const sizeMap: Record<RatingStarsSize, { icon: number; text: string }> = {
   lg: { icon: 20, text: "text-base leading-6" },
 };
 
-export function RatingStars({ value, total = 5, showValue = true, size = "md", className = "", onChange, readOnly = !onChange, disabled = false, locale = "zh", ariaLabel, motion = "auto" }: {
+export function RatingStars({ value, total = 5, showValue = true, size = "md", className = "", onChange, readOnly = !onChange, disabled: ownDisabled = false, locale = "zh", ariaLabel, motion = "auto" }: {
   value: number; total?: number; showValue?: boolean; size?: RatingStarsSize; className?: string;
   /** Omit to keep the original read-only rating. */
   onChange?: (value: number) => void;
   readOnly?: boolean; disabled?: boolean; locale?: "zh" | "en"; ariaLabel?: string; motion?: MotionPreference;
 }) {
+  const disabled = useInheritedDisabled(ownDisabled);
   const [preview, setPreview] = useState<number | null>(null);
   const reduced = useReducedMotion(motion);
   const s = sizeMap[size];

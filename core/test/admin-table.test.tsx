@@ -95,15 +95,62 @@ test("DataTable: inline edit saves on Enter, cancels on Escape and validates", a
     await type(input, "-5");
     await press(input, "Enter");
     assert.ok(document.querySelector('[role="alert"]')?.textContent?.includes("不能为负数"));
+    assert.ok(document.querySelector('[role="alert"]')?.classList.contains("text-fg-red"));
     await type(input, "250");
     await press(input, "Enter");
     assert.deepEqual(saved, ["250"]);
     assert.equal(document.querySelector("tbody input"), null);
+    assert.equal(document.activeElement, document.querySelectorAll('[aria-label="编辑"]')[1]);
     await click(document.querySelectorAll<HTMLElement>('[aria-label="编辑"]')[0]);
     input = document.querySelector<HTMLInputElement>("tbody input")!;
     await press(input, "Escape");
     assert.equal(document.querySelector("tbody input"), null);
+    assert.equal(document.activeElement, document.querySelector('[aria-label="编辑"]'));
     assert.deepEqual(saved, ["250"]);
+  } finally { await env.cleanup(); }
+});
+
+test("DataTable: leaving an editor keeps the next cell focused, including during a pending save", async () => {
+  const env = setup();
+  const saves: string[] = [];
+  let resolveSave!: () => void;
+  const editable: ColumnDef<Order>[] = [columns[0], { ...columns[1], edit: {
+    value: row => row.amount,
+    onSave: (_row, value) => {
+      saves.push(value);
+      return new Promise<void>(resolve => { resolveSave = resolve; });
+    },
+  } }];
+  try {
+    await act(async () => env.root.render(<DataTable columns={editable} rows={orders} />));
+    const first = () => document.querySelector<HTMLElement>('[aria-label="编辑"]')!;
+    const next = document.querySelectorAll<HTMLElement>('[aria-label="编辑"]')[1];
+    const moveOn = async () => {
+      await act(async () => next.focus());
+      await flush();
+      assert.equal(document.activeElement, next);
+    };
+    await press(first(), " ");
+    assert.equal(document.activeElement, document.querySelector("tbody input"));
+    await moveOn();
+    assert.deepEqual(saves, []);
+    for (const [value, enter] of [["120", false], ["130", true]] as const) {
+      await press(first(), "F2");
+      const input = document.querySelector<HTMLInputElement>("tbody input")!;
+      await type(input, value);
+      if (enter) {
+        await press(input, "Enter");
+        assert.equal(document.activeElement, input);
+        assert.ok(input.readOnly);
+      }
+      await moveOn();
+      assert.equal(input.getAttribute("aria-busy"), "true");
+      await act(async () => resolveSave());
+      await flush();
+      assert.equal(document.querySelector("tbody input"), null);
+      assert.equal(document.activeElement, next);
+    }
+    assert.deepEqual(saves, ["120", "130"]);
   } finally { await env.cleanup(); }
 });
 

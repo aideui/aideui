@@ -1,6 +1,10 @@
 "use client";
 
-import { PagedDataTable } from "../../../_shared/paged-data-table";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+import { useLocalList } from "../../../_shared/use-local-list";
+import { Modal } from "../../../_shared/modal";
 
 import { AppLayout, Panel } from "@aideui/core";
 import { KpiMetrics } from "@/blocks/kpi-metrics/kpi-metrics";
@@ -21,7 +25,6 @@ import {
   GameboyBoldDuotone,
   KeyboardBoldDuotone,
   AltArrowRightLinear,
-  FilterLinear,
   ArrowRightUpLinear,
 } from "@aideui/core/icons";
 import {
@@ -38,7 +41,11 @@ import {
   CellMuted,
   StatusBadge,
   KebabMenu,
-    ChartListItem,
+  ChartListItem,
+  ToolbarShowSelect,
+  ToolbarFilterButton,
+  FilterPanel,
+  FilterGroup,
 } from "@aideui/core";
 import type {
   AppLayoutMenuItem,
@@ -47,26 +54,27 @@ import type {
   MapRegion,
 } from "@aideui/core";
 import { mainProfile, orders, topProducts, months, type OrderRow } from "../_shared";
+import { SampleDataNote } from "../_shared/sample-data-note";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Dashboard", href: "/templates/dashboards/ecommerce-2" },
-  { icon: <BoxBoldDuotone size={20} />, label: "Product", href: "#product" },
-  { icon: <BagBoldDuotone size={20} />, label: "Orders", href: "#orders" },
-  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Customers", href: "#customers" },
-  { icon: <ShopBoldDuotone size={20} />, label: "Seller", href: "#seller" },
-  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "#file" },
+  { icon: <BoxBoldDuotone size={20} />, label: "Product", href: "/templates/ecommerce/products" },
+  { icon: <BagBoldDuotone size={20} />, label: "Orders", href: "/templates/ecommerce/orders" },
+  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Customers", href: "/templates/ecommerce/customers" },
+  { icon: <ShopBoldDuotone size={20} />, label: "Seller", href: "/templates/ecommerce/sellers" },
+  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "/templates/micellaneous-template/files" },
 ];
 
 const favoriteItems: AppLayoutMenuItem[] = [
-  { icon: <MouseBoldDuotone size={20} />, label: "Logic Wireless Mouse", href: "#mouse" },
-  { icon: <GameboyBoldDuotone size={20} />, label: "PS Controller", href: "#ps" },
-  { icon: <KeyboardBoldDuotone size={20} />, label: "Ximi Keyboard", href: "#kb" },
+  { icon: <MouseBoldDuotone size={20} />, label: "Categories", href: "/templates/ecommerce/categories" },
+  { icon: <GameboyBoldDuotone size={20} />, label: "Add product", href: "/templates/ecommerce/products/new" },
+  { icon: <KeyboardBoldDuotone size={20} />, label: "Add order", href: "/templates/ecommerce/orders/new" },
 ];
 
 const orderStatusColor: Record<OrderRow["status"], StatusBadgeColor> = {
   Processing: "yellow",
   Canceled: "red",
-  Shiped: "blue",
+  Shipped: "blue",
   Success: "green",
   Delivered: "green",
 };
@@ -77,7 +85,8 @@ const regionsForMap: MapRegion[] = [
   { name: "Indonesia", flag: "https://placehold.co/44x44/dc2626/fff?text=ID", salesLabel: "50 Sales", value: "$2,500" },
 ];
 
-const orderColumns: ColumnDef<OrderRow>[] = [
+function createOrderColumns(onView: (order: OrderRow) => void): ColumnDef<OrderRow>[] {
+  return [
   {
     key: "invoice",
     header: "Invoice",
@@ -95,7 +104,6 @@ const orderColumns: ColumnDef<OrderRow>[] = [
   {
     key: "date",
     header: "Date",
-    sortable: true,
     width: "w-[120px]",
     render: (row) => <CellMuted>{row.date ?? ""}</CellMuted>,
   },
@@ -128,16 +136,124 @@ const orderColumns: ColumnDef<OrderRow>[] = [
     key: "actions",
     header: "",
     width: "w-[60px]",
-    render: () => <KebabMenu items={[{ label: "View", onSelect: () => {} }]} />,
+    render: (row) => <KebabMenu items={[{ label: "View", onSelect: () => onView(row) }]} />,
   },
-];
+  ];
+}
+
+const pageSizes = [2, 5, 10, 25].map((size) => ({ label: String(size), value: String(size) }));
+
+const orderSort = {
+  invoice: (row: OrderRow) => row.invoice ?? "",
+  product: (row: OrderRow) => row.product,
+  status: (row: OrderRow) => row.status,
+};
+
+const orderStatuses = Object.keys(orderStatusColor) as OrderRow["status"][];
+
+function OrderStatusFilter({ value, onApply, close }: {
+  value: OrderRow["status"][];
+  onApply: (statuses: OrderRow["status"][]) => void;
+  close: () => void;
+}) {
+  const [draft, setDraft] = useState(value);
+  return (
+    <FilterPanel title="Filters" resetLabel="Reset" cancelLabel="Cancel" applyLabel="Apply"
+      onReset={() => setDraft([])} onCancel={close} onApply={() => { onApply(draft); close(); }}>
+      <FilterGroup
+        title="Status"
+        defaultOpen
+        content={{
+          type: "checkbox",
+          options: orderStatuses.map((status) => ({ label: status, value: status, checked: draft.includes(status) })),
+          onToggle: (status: string, checked: boolean) => setDraft((current) => {
+            const next = current.filter((item) => item !== status);
+            return checked ? [...next, status as OrderRow["status"]] : next;
+          }),
+        }}
+      />
+    </FilterPanel>
+  );
+}
+
+function OrderDetails({ order }: { order: OrderRow }) {
+  const details: [string, string][] = [
+    ["Invoice", order.invoice ?? "—"],
+    ["Product", order.productSubtitle ? `${order.product} (${order.productSubtitle})` : order.product],
+    ["Date", order.date ?? "—"],
+    ["Customer", order.customer],
+    ["Email", order.customerEmail],
+    ["Total", order.total],
+    ["Payment", order.payment ?? "—"],
+  ];
+  return (
+    <dl className="flex flex-col gap-3 text-sm">
+      {details.map(([label, value]) => (
+        <div key={label} className="flex items-start justify-between gap-4">
+          <dt className="text-fg-grey-500">{label}</dt>
+          <dd className="text-right text-fg-black">{value}</dd>
+        </div>
+      ))}
+      <div className="flex items-center justify-between gap-4">
+        <dt className="text-fg-grey-500">Status</dt>
+        <dd><StatusBadge label={order.status} color={orderStatusColor[order.status]} /></dd>
+      </div>
+    </dl>
+  );
+}
+
+function RecentOrders() {
+  const router = useRouter();
+  const [statuses, setStatuses] = useState<OrderRow["status"][]>([]);
+  const [viewingId, setViewingId] = useState<string>();
+  const { table, selectedItems, size, setSize, resetFilters, clearSelection } = useLocalList(orders, {
+    initialSize: 10,
+    sortBy: orderSort,
+    filter: (row) => statuses.length === 0 || statuses.includes(row.status),
+  });
+  const orderColumns = createOrderColumns((order) => setViewingId(order.id));
+  const viewing = orders.find((order) => order.id === viewingId);
+
+  function applyStatuses(next: OrderRow["status"][]) {
+    setStatuses(next);
+    resetFilters();
+  }
+
+  return (
+    <RecentRecords>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-medium text-fg-black">Recent Orders</h3>
+          <p className="text-sm text-fg-grey-500">
+            {selectedItems.length ? `${selectedItems.length} selected` : "Recent orders"}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {selectedItems.length > 0 && (
+            <Button variant="tertiary" size="sm" onClick={clearSelection}>Clear selection</Button>
+          )}
+          <ToolbarFilterButton
+            label={statuses.length ? `Filters (${statuses.length})` : "Filters"}
+            panel={(close) => <OrderStatusFilter value={statuses} onApply={applyStatuses} close={close} />}
+          />
+          <ToolbarShowSelect locale="en" value={String(size)} options={pageSizes} onChange={(value) => setSize(Number(value))} />
+          <Button size="sm" iconRight={<AltArrowRightLinear size={14} />} onClick={() => router.push("/templates/ecommerce/orders")}>Browse orders</Button>
+        </div>
+      </div>
+      <DataTable<OrderRow> locale="en" columns={orderColumns} {...table} emptyState={statuses.length ? "No orders match this status." : "No orders yet."} />
+      <Modal open={Boolean(viewing)} onClose={() => setViewingId(undefined)} title={viewing ? `Order ${viewing.invoice ?? viewing.id}` : "Order"}>
+        {viewing && <OrderDetails order={viewing} />}
+      </Modal>
+    </RecentRecords>
+  );
+}
 
 export default function Ecommerce2Page() {
+  const router = useRouter();
   return (
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="light"
       accent="purple"
       profilePosition="topbar"
@@ -145,9 +261,13 @@ export default function Ecommerce2Page() {
       favoriteItems={favoriteItems}
       profile={mainProfile}
       pageTitle="Dashboard"
-      primaryAction={{ label: "Add Order" }}
     >
       <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          <SampleDataNote />
+          <Button onClick={() => router.push("/templates/ecommerce/orders/new")}>Add Order</Button>
+        </div>
+
         {/* 3 stats */}
         <KpiMetrics className="grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:!w-full">
           <ProgressStatCard
@@ -190,15 +310,10 @@ export default function Ecommerce2Page() {
           <TrendChart className="lg:col-span-2">
             <DashboardHeader className="flex items-start justify-between">
               <div>
-                <h3 className="text-sm font-medium text-fg-black">Statistic</h3>
+                <h3 className="wrap-anywhere text-sm font-medium text-fg-black">Statistic</h3>
                 <p className="text-sm text-fg-grey-500">Income and Expenses</p>
               </div>
-              <div className="inline-flex items-center gap-1 rounded-full bg-fg-grey-100 p-1 text-xs">
-                <button className="px-3 py-1.5 text-fg-grey-500">Day</button>
-                <button className="px-3 py-1.5 text-fg-grey-500">Week</button>
-                <button className="px-3 py-1.5 rounded-full bg-background shadow-sm text-fg-black">Month</button>
-                <button className="px-3 py-1.5 text-fg-grey-500">Year</button>
-              </div>
+              <span className="text-xs text-fg-grey-500">Monthly view · sample data</span>
             </DashboardHeader>
             <div className="flex items-center gap-4">
               {[
@@ -247,7 +362,6 @@ export default function Ecommerce2Page() {
                 <h3 className="text-sm font-medium text-fg-black">Expenses</h3>
                 <p className="text-sm text-fg-grey-500">Based on category</p>
               </div>
-              <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
             </div>
             <BubbleChart
               bubbles={[
@@ -282,7 +396,6 @@ export default function Ecommerce2Page() {
             density="compact"
             title="Top Product"
             subtitle="Based on Sales"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {topProducts.slice(0, 7).map((p) => (
@@ -308,7 +421,6 @@ export default function Ecommerce2Page() {
             density="compact"
             title="Top Category"
             subtitle="Based on sales"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {[
@@ -334,25 +446,7 @@ export default function Ecommerce2Page() {
         </div>
 
         {/* Recent Orders table */}
-        <RecentRecords >
-          <div className="flex items-start justify-between">
-            <div>
-              <h3 className="text-sm font-medium text-fg-black">Recent Orders</h3>
-              <p className="text-sm text-fg-grey-500">Recent orders</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="tertiary" size="sm" iconLeft={<FilterLinear size={14} />}>Filters</Button>
-              <Button variant="tertiary" size="sm">Show 5</Button>
-              <Button size="sm" iconRight={<AltArrowRightLinear size={14} />}>See More</Button>
-            </div>
-          </div>
-          <PagedDataTable<OrderRow>
-            columns={orderColumns}
-            pageSize={10}
-            rows={orders}
-            showCheckbox
-          />
-        </RecentRecords>
+        <RecentOrders />
       </div>
     </AppLayout>
   );

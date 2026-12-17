@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "../../lib/utils";
 import { AltArrowLeftLinear, AltArrowRightLinear, AltArrowDownLinear, PenLinear, MenuDotsBold, CloseCircleLinear } from "../../icons";
 import { accentColors, type AccentColor } from "./accent-utils";
@@ -20,7 +20,8 @@ import { MONTH_NAMES, DAY_NAMES_UPPER, getDaysInMonth, getFirstDayOfMonth, forma
 // can render all 6 variants statically side-by-side.
 // ============================================================
 
-const HOURS = [6, 7, 8, 9, 10, 11, 12, 13, 14];
+const BASE_FIRST_HOUR = 6;
+const BASE_LAST_HOUR = 14;
 
 const subscribeToHydration = () => () => undefined;
 const getClientHydrationSnapshot = () => true;
@@ -30,10 +31,86 @@ export type CalendarView = "month" | "week" | "day";
 
 export interface CalendarEvent {
   day: number;
+  /** Full year. Defaults to the calendar's source year (`year` prop or the initial year). */
+  year?: number;
+  /** Zero-based month, same as FullCalendar `month`. Defaults to the source month. */
+  month?: number;
   label: string;
   color: EventTagColor;
   avatar?: string;
+  /** Local hour 0–23. Omit for an all-day event. */
   hour?: number;
+}
+
+interface DayBucket {
+  all: CalendarEvent[];
+  allDay: CalendarEvent[];
+  byHour: Map<number, CalendarEvent[]>;
+}
+
+const NO_EVENTS: CalendarEvent[] = [];
+const EMPTY_BUCKET: DayBucket = { all: [], allDay: [], byHour: new Map() };
+
+const dateKey = (year: number, month: number, day: number) => `${year}-${month}-${day}`;
+
+function eventHour(event: CalendarEvent): number | null {
+  const { hour } = event;
+  if (typeof hour !== "number" || !Number.isFinite(hour) || hour < 0 || hour >= 24) return null;
+  return Math.floor(hour);
+}
+
+function indexEvents(events: CalendarEvent[], sourceYear: number, sourceMonth: number) {
+  const index = new Map<string, DayBucket>();
+  for (const event of events) {
+    const year = event.year ?? sourceYear;
+    const month = event.month ?? sourceMonth;
+    if (!Number.isInteger(year) || !Number.isInteger(month) || month < 0 || month > 11) continue;
+    if (!Number.isInteger(event.day) || event.day < 1 || event.day > getDaysInMonth(year, month)) continue;
+    const key = dateKey(year, month, event.day);
+    let bucket = index.get(key);
+    if (!bucket) {
+      bucket = { all: [], allDay: [], byHour: new Map() };
+      index.set(key, bucket);
+    }
+    bucket.all.push(event);
+    const hour = eventHour(event);
+    if (hour === null) bucket.allDay.push(event);
+    else {
+      const hourEvents = bucket.byHour.get(hour);
+      if (hourEvents) hourEvents.push(event);
+      else bucket.byHour.set(hour, [event]);
+    }
+  }
+  return index;
+}
+
+function visibleHours(buckets: DayBucket[]) {
+  let first = BASE_FIRST_HOUR;
+  let last = BASE_LAST_HOUR;
+  for (const bucket of buckets) {
+    for (const hour of bucket.byHour.keys()) {
+      if (hour < first) first = hour;
+      if (hour > last) last = hour;
+    }
+  }
+  return Array.from({ length: last - first + 1 }, (_, i) => first + i);
+}
+
+function formatWeekTitle(start: Date, end: Date) {
+  const startText = `${start.getFullYear()}/${start.getMonth() + 1}/${start.getDate()}`;
+  if (start.getFullYear() !== end.getFullYear()) {
+    return `${startText}–${end.getFullYear()}/${end.getMonth() + 1}/${end.getDate()}`;
+  }
+  if (start.getMonth() !== end.getMonth()) {
+    return `${startText}–${end.getMonth() + 1}/${end.getDate()}`;
+  }
+  return `${start.getDate()}-${end.getDate()} ${MONTH_NAMES[start.getMonth()]} ${start.getFullYear()}`;
+}
+
+function normalizeMonth(year: number, month: number) {
+  if (Number.isInteger(month) && month >= 0 && month <= 11) return { year, month };
+  const normalized = new Date(year, Math.trunc(month) || 0, 1);
+  return { year: normalized.getFullYear(), month: normalized.getMonth() };
 }
 
 const barBg: Record<EventTagColor, string> = {
@@ -53,7 +130,7 @@ export function FullCalendar({
   year: yearProp,
   month: monthProp,
   day: dayProp,
-  events = [],
+  events = NO_EVENTS,
   detailPanel,
   onCloseDetail,
   onViewChange,
@@ -84,14 +161,29 @@ export function FullCalendar({
     getServerHydrationSnapshot,
   );
   const today = hydrated ? new Date() : null;
+  // Implicit defaults stay on the first client date so a page left open across midnight keeps its month.
+  const [initialToday] = useState(() => new Date());
+  const defaultDate = hydrated ? initialToday : null;
   const [cursor, setCursor] = useState<{ year: number; month: number; day: number } | null>(null);
   const [localView, setLocalView] = useState<CalendarView | null>(null);
   const currentView = onViewChange ? view : localView ?? view;
-  const yr = cursor?.year ?? yearProp ?? today?.getFullYear() ?? 2024;
-  const mo = cursor?.month ?? monthProp ?? today?.getMonth() ?? 0;
-  const dy = cursor?.day ?? dayProp ?? today?.getDate() ?? 1;
-
+  const { year: sourceYear, month: sourceMonth } = normalizeMonth(
+    yearProp ?? defaultDate?.getFullYear() ?? 2024,
+    monthProp ?? defaultDate?.getMonth() ?? 0,
+  );
+  const yr = cursor?.year ?? sourceYear;
+  const mo = cursor?.month ?? sourceMonth;
   const daysInMonth = getDaysInMonth(yr, mo);
+  const requestedDay = cursor?.day ?? dayProp ?? defaultDate?.getDate() ?? 1;
+  const dy = Math.min(Math.max(Math.trunc(requestedDay) || 1, 1), daysInMonth);
+
+  const eventIndex = useMemo(
+    () => indexEvents(events, sourceYear, sourceMonth),
+    [events, sourceYear, sourceMonth],
+  );
+  const bucketFor = (year: number, month: number, day: number) =>
+    eventIndex.get(dateKey(year, month, day)) ?? EMPTY_BUCKET;
+
   const firstDay = getFirstDayOfMonth(yr, mo);
   const prevMonthDays = getDaysInMonth(yr, mo === 0 ? 11 : mo - 1);
   const isTodayCell = (d: number) =>
@@ -113,7 +205,7 @@ export function FullCalendar({
   const prev = () => currentView === "week" ? shiftDays(-7) : currentView === "day" ? shiftDays(-1) : shiftMonth(-1);
   const next = () => currentView === "week" ? shiftDays(7) : currentView === "day" ? shiftDays(1) : shiftMonth(1);
   const goToday = () => {
-    const localToday = today ?? new Date();
+    const localToday = new Date();
     setCursor({ year: localToday.getFullYear(), month: localToday.getMonth(), day: localToday.getDate() });
   };
   const navUnit = currentView === "week" ? "周" : currentView === "day" ? "天" : "个月";
@@ -122,6 +214,11 @@ export function FullCalendar({
   const viewDate = new Date(yr, mo, dy);
   const ws = new Date(viewDate); ws.setDate(viewDate.getDate() - viewDate.getDay());
   const weekDays = Array.from({ length: 7 }, (_, i) => { const d = new Date(ws); d.setDate(ws.getDate() + i); return d; });
+  const timeBuckets = currentView === "week"
+    ? weekDays.map((d) => bucketFor(d.getFullYear(), d.getMonth(), d.getDate()))
+    : currentView === "day" ? [bucketFor(yr, mo, dy)] : [];
+  const hours = visibleHours(timeBuckets);
+  const hasAllDay = timeBuckets.some((bucket) => bucket.allDay.length > 0);
 
   // Month grid (42 cells)
   const cells: { day: number; cur: boolean }[] = [];
@@ -132,18 +229,20 @@ export function FullCalendar({
   const titleText = currentView === "month"
     ? `${MONTH_NAMES[mo]} ${yr}`
     : currentView === "week"
-      ? `${weekDays[0].getDate()}-${weekDays[6].getDate()} ${MONTH_NAMES[weekDays[0].getMonth()]} ${weekDays[0].getFullYear()}`
+      ? formatWeekTitle(weekDays[0], weekDays[6])
       : `${dy} ${MONTH_NAMES[mo]} ${yr}`;
 
   return (
     <div className={cn("bg-background rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200 overflow-hidden relative", className)}>
 
       {/* ── Top bar ── */}
-      <div className="px-4 py-3 border-b border-fg-grey-200 flex items-center gap-3">
+      <div className="px-4 py-3 border-b border-fg-grey-200 flex flex-wrap items-center gap-3">
         <button type="button" onClick={goToday} className="px-3 py-1.5 rounded-lg outline outline-1 outline-offset-[-1px] outline-fg-grey-200 text-xs font-medium text-fg-grey-700 hover:bg-fg-grey-100 cursor-pointer shrink-0">今天</button>
-        <button type="button" aria-label={`上一${navUnit}`} onClick={prev} className="p-1 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 hover:bg-fg-grey-100 cursor-pointer text-fg-grey-700"><AltArrowLeftLinear size={14} /></button>
-        <span className="text-fg-black text-sm font-medium leading-5 tracking-fg min-w-36 text-center">{titleText}</span>
-        <button type="button" aria-label={`下一${navUnit}`} onClick={next} className="p-1 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 hover:bg-fg-grey-100 cursor-pointer text-fg-grey-700"><AltArrowRightLinear size={14} /></button>
+        <div className="flex items-center gap-2">
+          <button type="button" aria-label={`上一${navUnit}`} onClick={prev} className="p-1 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 hover:bg-fg-grey-100 cursor-pointer text-fg-grey-700"><AltArrowLeftLinear size={14} /></button>
+          <span role="status" className="text-fg-black text-sm font-medium leading-5 tracking-fg min-w-28 shrink-0 whitespace-nowrap text-center">{titleText}</span>
+          <button type="button" aria-label={`下一${navUnit}`} onClick={next} className="p-1 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 hover:bg-fg-grey-100 cursor-pointer text-fg-grey-700"><AltArrowRightLinear size={14} /></button>
+        </div>
         <div className="flex-1" />
         <label className="relative inline-flex items-center">
           <span className="sr-only">日历视图</span>
@@ -174,7 +273,7 @@ export function FullCalendar({
             </div>
           ))}
           {cells.map((c, i) => {
-            const evs = c.cur ? events.filter((e) => e.day === c.day).map((e) => ({ label: e.label, color: e.color, avatar: e.avatar })) : [];
+            const evs = c.cur ? bucketFor(yr, mo, c.day).all.map((e) => ({ label: e.label, color: e.color, avatar: e.avatar })) : [];
             const tod = c.cur && isTodayCell(c.day);
             return (
               <CalendarDayCell
@@ -209,12 +308,24 @@ export function FullCalendar({
               );
             })}
           </div>
-          {/* Time rows — 7-column grid, events placed by day + hour */}
-          {HOURS.map((h) => (
+          {hasAllDay && (
+            <div className="grid grid-cols-[56px_repeat(7,1fr)] min-h-11 border-b border-fg-grey-100">
+              <div className="px-1 py-1 text-right text-[10px] text-fg-grey-700 font-medium">全天</div>
+              {timeBuckets.map((bucket, di) => (
+                <div key={di} className="border-l border-fg-grey-100 px-0.5 py-0.5 flex flex-col gap-0.5">
+                  {bucket.allDay.map((ev, j) => (
+                    <EventTag key={j} label={ev.label} color={ev.color} avatar={ev.avatar} size="sm" variant="solid" />
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+          {/* Time rows — 7-column grid, events placed by exact local date + hour */}
+          {hours.map((h) => (
             <div key={h} className="grid grid-cols-[56px_repeat(7,1fr)] min-h-11 border-b border-fg-grey-100">
               <div className="px-1 py-1 text-right text-[10px] text-fg-grey-700 font-medium">{formatHour(h)}</div>
-              {weekDays.map((d, di) => {
-                const cellEvs = events.filter((e) => e.hour === h && e.day === d.getDate());
+              {timeBuckets.map((bucket, di) => {
+                const cellEvs = bucket.byHour.get(h) ?? [];
                 return (
                   <div key={di} className="border-l border-fg-grey-100 px-0.5 py-0.5 flex flex-col gap-0.5">
                     {cellEvs.map((ev, j) => (
@@ -231,22 +342,22 @@ export function FullCalendar({
       {/* ── Day View ── */}
       {currentView === "day" && (
         <div>
-          {HOURS.map((h) => {
-            const hEvs = events.filter((e) => e.hour === h && e.day === dy);
-            return (
-              <div key={h} className="flex min-h-11 border-b border-fg-grey-100">
-                <div className="w-14 px-1 py-1 text-right text-[10px] text-fg-grey-700 font-medium shrink-0">{formatHour(h)}</div>
-                <div className="flex-1 border-l border-fg-grey-100 flex flex-col gap-1 py-0.5">
-                  {hEvs.map((ev, j) => (
-                    <div key={j} className={cn("h-7 rounded-lg flex items-center px-3 gap-2", barBg[ev.color])}>
-                      {ev.avatar && <img src={ev.avatar} alt="" className="w-4 h-4 rounded-full border border-white/50 object-cover" />}
-                      <span className={cn("text-xs font-medium truncate", ev.color === "yellow" ? "text-fg-black" : "text-white")}>{ev.label}</span>
-                    </div>
-                  ))}
-                </div>
+          {[
+            ...(hasAllDay ? [{ key: "all-day", label: "全天", items: timeBuckets[0].allDay }] : []),
+            ...hours.map((h) => ({ key: String(h), label: formatHour(h), items: timeBuckets[0].byHour.get(h) ?? [] })),
+          ].map((row) => (
+            <div key={row.key} className="flex min-h-11 border-b border-fg-grey-100">
+              <div className="w-14 px-1 py-1 text-right text-[10px] text-fg-grey-700 font-medium shrink-0">{row.label}</div>
+              <div className="flex-1 border-l border-fg-grey-100 flex flex-col gap-1 py-0.5">
+                {row.items.map((ev, j) => (
+                  <div key={j} className={cn("h-7 rounded-lg flex items-center px-3 gap-2", barBg[ev.color])}>
+                    {ev.avatar && <img src={ev.avatar} alt="" className="w-4 h-4 rounded-full border border-white/50 object-cover" />}
+                    <span className={cn("text-xs font-medium truncate", ev.color === "yellow" ? "text-fg-black" : "text-white")}>{ev.label}</span>
+                  </div>
+                ))}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       )}
 

@@ -105,6 +105,9 @@ export function previewVariables(theme, reference) {
   return {
     ...Object.fromEntries(SCALE_STEPS.map(step => [`--fg-blue-${step}`, scale[step]])),
     "--fg-blue": scale[500],
+    "--status-blue-fg": scale[700],
+    "--status-blue-bg": scale[50],
+    "--status-blue-border": "color-mix(in srgb, var(--fg-blue-200) 55%, transparent)",
     "--accent": scale[500],
     "--accent-soft": scale[100],
     "--accent-soft-foreground": theme.mode === "dark" ? scale[800] : scale[500],

@@ -188,7 +188,7 @@ function Donut({ title, points, total }: { title?: string; points: { label: stri
   return (
     <Panel title={title}>
       <div className="text-fg-black">
-        <DonutChart interactive segments={points} activeIndex={active} onActiveIndexChange={setActive} centerValue={formatNumber(shown)} subtitle={active === undefined ? "合计" : `${points[active].label} · ${Math.round((points[active].value / (total || 1)) * 100)}%`} ariaLabel={title} />
+        <DonutChart mode="composition" interactive segments={points} activeIndex={active} onActiveIndexChange={setActive} centerValue={formatNumber(shown)} subtitle={active === undefined ? "合计" : `${points[active].label} · ${Math.round((points[active].value / (total || 1)) * 100)}%`} ariaLabel={title} />
       </div>
       <ValueRows rows={points} total={total} active={active} onActive={setActive} />
     </Panel>

@@ -1,6 +1,6 @@
 # AideUI 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.15.0，共 767 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.15.0，共 769 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/aideui-skill/SKILL.md)
 
@@ -446,6 +446,7 @@
 | InsightSeries | type | [源码](../../core/src/components/ui/agent/insight-cards.tsx) | [insight-cards](../../skills/aideui-skill/references/components/insight-cards.md) |
 | InsightTone | type | [源码](../../core/src/components/ui/agent/insight-cards.tsx) | [insight-cards](../../skills/aideui-skill/references/components/insight-cards.md) |
 | isAgentChange | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/aideui-skill/references/components/agent-control.md) |
+| isEmailAddress | value | [源码](../../core/src/lib/field-validation.ts) | [field-validation](../../skills/aideui-skill/references/components/field-validation.md) |
 | Kbd | value | [源码](../../core/src/components/ui/data-display.tsx) | [data-display](../../skills/aideui-skill/references/components/data-display.md) |
 | KebabMenu | value | [源码](../../core/src/components/ui/kebab-menu.tsx) | [kebab-menu](../../skills/aideui-skill/references/components/kebab-menu.md) |
 | KebabMenuAccent | type | [源码](../../core/src/components/ui/kebab-menu.tsx) | [kebab-menu](../../skills/aideui-skill/references/components/kebab-menu.md) |
@@ -766,6 +767,7 @@
 | TypographySizeRow | value | [源码](../../core/src/components/ui/style-guide.tsx) | [style-guide](../../skills/aideui-skill/references/components/style-guide.md) |
 | TypographyWeightSample | value | [源码](../../core/src/components/ui/style-guide.tsx) | [style-guide](../../skills/aideui-skill/references/components/style-guide.md) |
 | useAgentControl | value | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/aideui-skill/references/components/agent-control.md) |
+| useLocalPage | value | [源码](../../core/src/lib/use-local-page.ts) | [use-local-page](../../skills/aideui-skill/references/components/use-local-page.md) |
 | UserCard | value | [源码](../../core/src/components/ui/user-card.tsx) | [user-card](../../skills/aideui-skill/references/components/user-card.md) |
 | useToast | value | [源码](../../core/src/components/ui/toast.tsx) | [toast](../../skills/aideui-skill/references/components/toast.md) |
 | WalletGoalCard | value | [源码](../../core/src/components/ui/wallet-goal-card.tsx) | [wallet-goal-card](../../skills/aideui-skill/references/components/wallet-goal-card.md) |

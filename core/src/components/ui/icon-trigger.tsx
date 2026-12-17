@@ -76,8 +76,10 @@ export function IconTrigger({
   const focusTarget = () => {
     if (!initialFocus) return false;
     const node = panelRef.current;
-    const selected = initialFocus === "selected" ? node?.querySelector<HTMLElement>('[aria-checked="true"],[aria-selected="true"]') : null;
-    return selected ?? node?.querySelector<HTMLElement>('button:not(:disabled),input:not(:disabled),[tabindex="0"]') ?? true;
+    const targets = Array.from(node?.querySelectorAll<HTMLElement>('button,input:not([type="hidden"]),select,textarea,a[href],[tabindex]') ?? [])
+      .filter(item => !item.matches(":disabled") && !item.closest('[inert],[hidden],[aria-disabled="true"],[aria-hidden="true"]'));
+    const selected = initialFocus === "selected" ? targets.find(item => item.matches('[aria-checked="true"],[aria-selected="true"]')) : undefined;
+    return selected ?? targets.find(item => item.tabIndex >= 0) ?? true;
   };
 
   const trigger = usingInternal ? (

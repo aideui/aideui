@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Breadcrumbs, Button, PageTitleToolbar, StatusBadge, TabBar, TextField, Toggle } from "@aideui/core";
-import { CopyLinear } from "@aideui/core/icons";
+import { Breadcrumbs, Button, CopyButton, PageTitleToolbar, StatusBadge, TabBar, TextField, Toggle } from "@aideui/core";
 
 export interface ProviderField {
   key: string;
@@ -48,7 +47,6 @@ export const defaultProviderGroups: ProviderGroup[] = [
 
 function ProviderCard({ provider, onChange }: { provider: ProviderConfig; onChange: (next: ProviderConfig) => void }) {
   const [state, setState] = useState<"idle" | "saved" | "tested" | "missing">("idle");
-  const [copied, setCopied] = useState(false);
   const missing = provider.fields.filter(field => !provider.values[field.key]?.trim());
   return <section className="overflow-hidden rounded-2xl border border-fg-grey-200 bg-background">
     <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-10">
@@ -71,7 +69,7 @@ function ProviderCard({ provider, onChange }: { provider: ProviderConfig; onChan
             </div>
             {provider.callback ? <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium text-fg-black">回调地址</span>
-              <div className="flex items-center gap-2 rounded-xl bg-fg-grey-50 px-3 py-2.5"><code className="min-w-0 flex-1 truncate text-xs text-fg-grey-800">{provider.callback}</code><button type="button" onClick={() => { void navigator.clipboard?.writeText(provider.callback!); setCopied(true); }} className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-fg-blue"><CopyLinear size={14} />{copied ? "已复制" : "复制"}</button></div>
+              <div className="flex items-center gap-2 rounded-xl bg-fg-grey-50 px-3 py-2.5"><code className="min-w-0 flex-1 truncate text-xs text-fg-grey-800">{provider.callback}</code><CopyButton value={provider.callback} label="复制" className="shrink-0 text-xs text-fg-blue" /></div>
               <p className="text-xs text-fg-grey-500">填到服务商后台的授权回调或支付通知地址里。</p>
             </div> : null}
           </>}
@@ -96,6 +94,7 @@ export function ProviderSettingsForm({ groups: initialGroups = defaultProviderGr
   const [groups, setGroups] = useState(initialGroups);
   const [tab, setTab] = useState(0);
   const group = groups[tab];
+  if (!group) return <p role="status" className={className}>暂无服务配置</p>;
   const update = (next: ProviderConfig) => setGroups(current => current.map((entry, index) => index === tab ? { ...entry, providers: entry.providers.map(provider => provider.id === next.id ? next : provider) } : entry));
 
   return <div className={`flex min-w-0 flex-col gap-5 ${className}`}>

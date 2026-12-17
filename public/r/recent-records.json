@@ -43,7 +43,7 @@
         "title": "项目协作看板"
       }
     ],
-    "example": "import { RecentRecords } from \"@/components/blocks/recent-records\";\n\nexport default function Example() {\n  return (<RecentRecords columns={[{ key: \"name\", header: \"订单\", render: row => row.name }]} data={[{ id: \"1\", name: \"订单 1\" }]} getRowKey={row => row.id} />);\n}\n",
+    "example": "\"use client\";\n\nimport { RecentRecords } from \"@/components/blocks/recent-records\";\n\nexport default function Example() {\n  return (<RecentRecords columns={[{ key: \"name\", header: \"订单\", render: row => row.name }]} data={[{ id: \"1\", name: \"订单 1\" }]} getRowKey={row => row.id} />);\n}\n",
     "props": [
       {
         "component": "RecentRecords",

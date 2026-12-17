@@ -6,7 +6,7 @@
 ## RatingStars (value)
 
 ```ts
-({ value, total, showValue, size, className, onChange, readOnly, disabled, locale, ariaLabel, motion }: { value: number; total?: number; showValue?: boolean; size?: RatingStarsSize; className?: string; onChange?: (value: number) => void; readOnly?: boolean; disabled?: boolean; locale?: "zh" | "en"; ariaLabel?: string; motion?: MotionPreference; }) => JSX.Element
+({ value, total, showValue, size, className, onChange, readOnly, disabled: ownDisabled, locale, ariaLabel, motion }: { value: number; total?: number; showValue?: boolean; size?: RatingStarsSize; className?: string; onChange?: (value: number) => void; readOnly?: boolean; disabled?: boolean; locale?: "zh" | "en"; ariaLabel?: string; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |

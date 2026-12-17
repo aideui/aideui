@@ -51,6 +51,8 @@ export function StyledLink({
   if (disabled) {
     return (
       <span
+        role="link"
+        aria-disabled="true"
         className={`inline-flex items-start gap-1 opacity-60 ${linkColors[color]} text-sm font-medium leading-5 tracking-fg ${className}`}
       >
         {iconLeft && <span className="w-5 h-5 flex items-center justify-center">{iconLeft}</span>}

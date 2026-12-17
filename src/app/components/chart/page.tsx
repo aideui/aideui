@@ -110,7 +110,9 @@ const CARD_PROPS: ApiTableRow[] = [
 ];
 
 const DONUT_PROPS: ApiTableRow[] = [
-  { attr: "segments", type: "{ value, color? }[]", defaultValue: "—", description: "环形分段。不传 color 时按 accent 取色。" },
+  { attr: "segments", type: "{ value, label?, disabled?, color? }[]", defaultValue: "—", description: "环形分段。不传 color 时按 accent 取色；disabled、0、负数和非有限值按 0 计。" },
+  { attr: "mode", type: "'progress' | 'composition'", defaultValue: "单段 'progress'，多段 'composition'", description: "progress 把 value 当作 100 里的百分比，余下显示轨道，合计超过 100 时按比例铺满；composition 按启用段的合计算占比，始终铺满整环。开关 interactive 不改变比例。" },
+  { attr: "interactive", type: "boolean", defaultValue: "false", description: "每段可聚焦、可点击，Enter / Space 触发 onSegmentToggle，悬停或聚焦触发 onActiveIndexChange。" },
   { attr: "accent", type: "'purple' | 'blue' | 'black'", defaultValue: "'blue'", description: "占比图和柱状图共用的主色。" },
   { attr: "centerValue", type: "string", defaultValue: "—", description: "中心大数字。" },
   { attr: "trend / trendDirection", type: "string / 'up' | 'down'", defaultValue: "—", description: "中心趋势。方向决定颜色和箭头。" },

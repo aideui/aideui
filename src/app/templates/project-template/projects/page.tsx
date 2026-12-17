@@ -2,12 +2,11 @@
 
 import { KpiMetrics } from "@/blocks/kpi-metrics/kpi-metrics";
 import { Panel } from "@aideui/core";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AddCircleLinear,
   CloudDownloadLinear,
-  Pen2Linear,
 } from "@aideui/core/icons";
 import {
   Avatar,
@@ -18,20 +17,24 @@ import {
   CellMuted,
   CellText,
   DataTable,
-  LineChartStatCard,
+  EmptyState,
+  Pagination,
   ProgressBar,
   StatusBadge,
-  ToolbarDatepicker,
-  ToolbarFilterButton,
   ToolbarPillTabs,
   ToolbarShowSelect,
 } from "@aideui/core";
 import type { ColumnDef, StatusBadgeColor } from "@aideui/core";
 import { PageTop, ProjectTemplateShell } from "../_chrome";
-import { projects, type Project, type ProjectStatus } from "../_data";
+import type { Project, ProjectStatus } from "../_data";
+import { deleteProject, editProject, useProjectRecords } from "../_records";
 import { projectPageStackClass } from "../_density";
-import { TemplateDeleteDialog, TemplateFormModal } from "../_modals";
+import { TemplateDeleteDialog } from "../_modals";
+import { ProjectFormModal, createProjectFromForm } from "../_project-form";
 import { ProjectLogo } from "../_logos";
+import { downloadCsv } from "../../_shared/download-csv";
+import { useLocalList } from "../../_shared/use-local-list";
+import { matchesSelected, ProjectFacetButton, uniqueValues, type FacetMap } from "../_filters";
 
 const statusColors: Record<ProjectStatus, StatusBadgeColor> = {
   "In Progress": "yellow",
@@ -44,22 +47,44 @@ const statusTabs = ["All Status", "In Progress", "Completed", "Blocked"] as cons
 
 type ModalState = "add" | "edit" | "delete" | null;
 
+const pageSizes = [5, 10, 25, 50].map((size) => ({ label: String(size), value: String(size) }));
+const dateValue = (text: string) => Date.parse(text) || 0;
+const amountValue = (text: string) => Number(text.replace(/[^0-9.-]/g, "")) || 0;
+const sortBy: Record<string, (row: Project) => string | number> = {
+  dueDate: (row) => dateValue(row.dueDate),
+  budget: (row) => amountValue(row.budget),
+  status: (row) => row.status,
+};
+const csvRows = (rows: Project[]) =>
+  rows.map(({ id, name, client, dueDate, budget, spent, progress, status }) => ({ id, name, client, dueDate, budget, spent, progress, status }));
+
 export default function ProjectTemplatePage() {
   const router = useRouter();
   const [activeStatus, setActiveStatus] = useState<(typeof statusTabs)[number]>("All Status");
   const [view, setView] = useState<"table" | "card">("table");
   const [modal, setModal] = useState<ModalState>(null);
-  const [selectedProject, setSelectedProject] = useState<Project>(projects[0]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [facets, setFacets] = useState<FacetMap>({});
+  const { projects, tasks } = useProjectRecords();
+  const selectedProject = projects.find((project) => project.id === selectedId);
+  const clientOptions = uniqueValues(projects.map((project) => project.client));
+  const dueDateOptions = uniqueValues(projects.map((project) => project.dueDate));
 
-  const filteredProjects = useMemo(() => {
-    if (activeStatus === "All Status") return projects;
-    return projects.filter((project) => project.status === activeStatus);
-  }, [activeStatus]);
+  const { table, filtered, selectedItems, size, setSize, resetFilters } = useLocalList(projects, {
+    sortBy,
+    filter: (project) =>
+      (activeStatus === "All Status" || project.status === activeStatus) &&
+      matchesSelected(project.client, facets.Client) &&
+      matchesSelected(project.dueDate, facets["Due date"]),
+  });
+  const exportRows = selectedItems.length ? selectedItems : filtered;
 
-  const openModal = (state: ModalState, project = projects[0]) => {
-    setSelectedProject(project);
+  const openModal = (state: ModalState, project?: Project) => {
+    setSelectedId(project?.id ?? null);
     setModal(state);
   };
+  const closeModal = () => setModal(null);
+  const linkedTaskCount = selectedProject ? tasks.filter((task) => task.projectId === selectedProject.id).length : 0;
 
   const columns: ColumnDef<Project>[] = [
     {
@@ -96,7 +121,7 @@ export default function ProjectTemplatePage() {
       header: "",
       width: "w-[104px]",
       render: (row) => (
-        <CellActions
+        <CellActions showKebab={false}
           actions={["eye", "pen", "trash"]}
           onAction={(action) => {
             if (action === "eye") router.push(`/templates/project-template/projects/${row.id}`);
@@ -116,29 +141,43 @@ export default function ProjectTemplatePage() {
           current="Project"
           actions={
             <div className="flex items-center gap-4">
-              <Button variant="tertiary" iconLeft={<CloudDownloadLinear size={20} />}>Export</Button>
+              <Button
+                variant="tertiary"
+                iconLeft={<CloudDownloadLinear size={20} />}
+                disabled={!exportRows.length}
+                aria-label={`Export ${exportRows.length} ${exportRows.length === 1 ? "project" : "projects"} as CSV`}
+                onClick={() => downloadCsv(selectedItems.length ? "projects-selected.csv" : "projects.csv", csvRows(exportRows))}
+              >
+                {selectedItems.length ? `Export ${selectedItems.length} selected` : "Export"}
+              </Button>
               <Button iconLeft={<AddCircleLinear size={20} />} onClick={() => openModal("add")}>Add New</Button>
             </div>
           }
         />
 
-        <KpiMetrics className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <LineChartStatCard density="compact" size="wide" theme="white" title="Total Project" value="6,784" trend="4%" trendDirection="up" subtitle="+150 today" chartColor="purple" series={[18, 28, 21, 30, 29, 38, 33, 35, 52, 36, 41, 43, 44, 58]} />
-          <LineChartStatCard density="compact" size="wide" theme="white" title="In Progress" value="4,412" trend="10%" trendDirection="up" subtitle="+150 today" chartColor="cyan" series={[20, 24, 18, 29, 23, 32, 30, 44, 36, 42, 39, 51, 55, 66]} />
-          <LineChartStatCard density="compact" size="wide" theme="white" title="Completed" value="1,920" trend="2%" trendDirection="down" subtitle="+150 today" chartColor="green" series={[50, 48, 35, 30, 42, 39, 41, 48, 54, 46, 52, 51, 55, 53]} />
-          <LineChartStatCard density="compact" size="wide" theme="white" title="Blocked" value="140" trend="0%" trendDirection="down" subtitle="+50 today" chartColor="red" series={[60, 49, 45, 31, 28, 32, 30, 22, 18, 20, 16, 17, 15, 14]} />
-        </KpiMetrics>
+        <KpiMetrics
+          variant="plain"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+          metrics={[
+            { id: "total", title: "Total Project", value: String(projects.length) },
+            { id: "in-progress", title: "In Progress", value: String(projects.filter((project) => project.status === "In Progress").length) },
+            { id: "completed", title: "Completed", value: String(projects.filter((project) => project.status === "Completed").length) },
+            { id: "blocked", title: "Blocked", value: String(projects.filter((project) => project.status === "Blocked").length) },
+          ]}
+        />
 
         <div className="h-px bg-fg-grey-200" />
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <ToolbarPillTabs
             color="blue"
             tabs={statusTabs.map((label) => ({ label, active: label === activeStatus }))}
-            onChange={(index) => setActiveStatus(statusTabs[index])}
-            className="min-w-[500px]"
+            onChange={(index) => {
+              setActiveStatus(statusTabs[index]);
+              resetFilters();
+            }}
           />
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <ButtonGroup
               color="blue"
               shape="pill"
@@ -146,37 +185,90 @@ export default function ProjectTemplatePage() {
               items={[{ label: "Table" }, { label: "Card" }]}
               onChange={(index) => setView(index === 0 ? "table" : "card")}
             />
-            <ToolbarDatepicker label="Select Dates" />
-            <ToolbarFilterButton label="Filters" />
-            <ToolbarShowSelect value="10" options={[{ label: "10", value: "10" }, { label: "25", value: "25" }, { label: "50", value: "50" }]} />
+            <ProjectFacetButton
+              groups={[{ title: "Client", options: clientOptions }, { title: "Due date", options: dueDateOptions }]}
+              value={facets}
+              onApply={(next) => {
+                setFacets(next);
+                resetFilters();
+              }}
+            />
+            <ToolbarShowSelect locale="en" value={String(size)} options={pageSizes} onChange={(next) => setSize(Number(next))} />
           </div>
         </div>
 
         {view === "table" ? (
           <DataTable<Project>
+            locale="en"
             columns={columns}
-            rows={filteredProjects}
+            {...table}
+            emptyState={projects.length ? "No projects match these filters" : "No projects yet"}
             color="blue"
             checkboxColor="blue"
-            showCheckbox
-            showPagination
-            currentPage={1}
-            totalPages={5}
-            paginationLabel={`Showing 1-${filteredProjects.length} from 100`}
           />
+        ) : table.rows.length ? (
+          <div className="flex flex-col gap-4">
+            <ProjectCardGrid projects={table.rows} onEdit={(project) => openModal("edit", project)} onDelete={(project) => openModal("delete", project)} />
+            <CardPager {...table} />
+          </div>
         ) : (
-          <ProjectCardGrid projects={filteredProjects} onEdit={(project) => openModal("edit", project)} onDelete={(project) => openModal("delete", project)} />
+          <EmptyState
+            size="compact"
+            title={projects.length ? "No projects match these filters" : "No projects yet"}
+            description={projects.length ? "Clear filters or choose another status to see projects." : "Add a project to get started."}
+          />
         )}
       </div>
 
       <ProjectFormModal
-        mode={modal === "edit" ? "edit" : "add"}
-        open={modal === "add" || modal === "edit"}
-        project={selectedProject}
-        onClose={() => setModal(null)}
+        mode="add"
+        open={modal === "add"}
+        onClose={closeModal}
+        onSubmit={(values) => {
+          const result = createProjectFromForm(values);
+          if (typeof result !== "string") {
+            setActiveStatus("All Status");
+            resetFilters();
+          }
+          return result;
+        }}
       />
-      <TemplateDeleteDialog open={modal === "delete"} title="Delete Project?" description={`Are you sure you want to delete ${selectedProject.name}? This action can't be undone.`} onClose={() => setModal(null)} />
+      <ProjectFormModal
+        key={selectedProject?.id}
+        mode="edit"
+        open={modal === "edit" && !!selectedProject}
+        project={selectedProject}
+        onClose={closeModal}
+        onSubmit={(values) => {
+          if (!selectedProject) return "Project no longer exists.";
+          return editProject(selectedProject.id, {
+            name: values["Project Name"],
+            dueDate: values["Due Date"],
+            budget: values.Budget,
+            description: values.Description ?? "",
+          });
+        }}
+      />
+      <TemplateDeleteDialog
+        open={modal === "delete" && !!selectedProject}
+        title="Delete Project?"
+        description={`Are you sure you want to delete ${selectedProject?.name ?? "this project"}? ${linkedTaskCount} linked ${linkedTaskCount === 1 ? "task" : "tasks"} will also be deleted. This action can't be undone.`}
+        onClose={closeModal}
+        onConfirm={() => {
+          if (!selectedProject) return "Project no longer exists.";
+          return deleteProject(selectedProject.id);
+        }}
+      />
     </ProjectTemplateShell>
+  );
+}
+
+function CardPager({ paginationLabel, currentPage, totalPages, onPageChange }: { paginationLabel: string; currentPage: number; totalPages: number; onPageChange: (page: number) => void }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <span className="text-sm font-medium leading-5 tracking-fg text-fg-grey-700">{paginationLabel}</span>
+      <Pagination locale="en" color="blue" currentPage={currentPage} totalPages={totalPages} onPageChange={onPageChange} />
+    </div>
   );
 }
 
@@ -197,7 +289,7 @@ function ProjectCardGrid({
         <Panel variant="custom" as="article" key={project.id} className="rounded-[20px] border border-fg-grey-200 bg-background p-4">
           <div className="flex items-start justify-between">
             <ProjectLogo name={project.logo} />
-            <CellActions
+            <CellActions showKebab={false}
               actions={["eye", "pen", "trash"]}
               onAction={(action) => {
                 if (action === "eye") router.push(`/templates/project-template/projects/${project.id}`);
@@ -230,34 +322,5 @@ function ProjectCardGrid({
         </Panel>
       ))}
     </div>
-  );
-}
-
-function ProjectFormModal({
-  mode,
-  open,
-  project,
-  onClose,
-}: {
-  mode: "add" | "edit";
-  open: boolean;
-  project: Project;
-  onClose: () => void;
-}) {
-  return (
-    <TemplateFormModal
-      open={open}
-      title={mode === "add" ? "Add Project" : "Edit Project"}
-      fields={[
-        { label: "Project Name", value: mode === "edit" ? project.name : undefined, placeholder: "Project Name" },
-        { label: "Client", value: mode === "edit" ? project.client : undefined, placeholder: "Select Client" },
-        { label: "Due Date", value: mode === "edit" ? project.dueDate : undefined, placeholder: "Due Date" },
-        { label: "Budget", value: mode === "edit" ? project.budget : undefined, placeholder: "$0.00" },
-        { label: "Description", value: mode === "edit" ? project.description : undefined, placeholder: "Project description" },
-      ]}
-      submitIcon={mode === "edit" ? <Pen2Linear size={18} /> : <AddCircleLinear size={18} />}
-      submitLabel={mode === "edit" ? "Save Changes" : "Add Project"}
-      onClose={onClose}
-    />
   );
 }

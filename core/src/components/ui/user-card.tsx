@@ -73,6 +73,8 @@ export function UserCard({
         {/* Menu button */}
         {onMenuClick && (
           <button
+            type="button"
+            aria-label="更多操作"
             onClick={onMenuClick}
             className="w-6 h-6 p-2 absolute right-0 top-0 inline-flex justify-center items-center cursor-pointer"
           >

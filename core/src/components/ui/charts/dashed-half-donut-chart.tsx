@@ -1,3 +1,4 @@
+import { segmentFractions } from "../../../internal/chart-geometry";
 import { resolveColor, ChartCenterText, rampColors, TRACK_COLOR_HEX } from "./chart-utils";
 import { type AccentColor } from "../accent-utils";
 
@@ -59,17 +60,12 @@ export function DashedHalfDonutChart({
   trackColor,
 }: DashedHalfDonutChartProps) {
   const rampFallback = rampColors(accent, segments.length);
-  const total = segments.reduce((sum, s) => sum + s.value, 0);
-  // When values sum to ≤100, treat as absolute percent (leave remainder as track).
-  // Otherwise normalize so segments fill the half-circle.
-  const useNormalized = total > 100;
+  const fractions = segmentFractions(segments);
   const arcs: { d: string; color: string }[] = [];
 
   let cumulative = 0;
   segments.forEach((segment, i) => {
-    const pct = useNormalized
-      ? (total > 0 ? segment.value / total : 0)
-      : segment.value / 100;
+    const pct = fractions[i];
     const startAngle = 180 + cumulative * 180;
     const endAngle = 180 + (cumulative + pct) * 180;
     if (endAngle > startAngle) {

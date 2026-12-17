@@ -22,4 +22,5 @@ export default function Example() {
 |---|---|---|
 | projects | 否 | `PortfolioProject[] \| undefined` |
 | stats | 否 | `PortfolioTaskStats \| undefined` |
+| onCreate | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |

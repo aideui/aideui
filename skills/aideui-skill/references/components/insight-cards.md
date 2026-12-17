@@ -41,6 +41,29 @@ export type InsightChart =
   | { kind: "segments"; items: { label: string; pct: number; tone?: InsightTone }[] };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="spark"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"spark"` |  |
+| `series` | 必填 | `InsightSeries[]` |  |
+
+### `kind="bars"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"bars"` |  |
+| `values` | 必填 | `number[]` |  |
+
+### `kind="segments"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"segments"` |  |
+| `items` | 必填 | `{ label: string; pct: number; tone?: InsightTone; }[]` |  |
+
 ## InsightSeries (type)
 
 ```ts

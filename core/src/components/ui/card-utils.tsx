@@ -460,6 +460,16 @@ export const statCardSizes = {
 
 export type CardDensity = "default" | "compact";
 
+const compactWhiteTheme: CardThemeConfig = {
+  ...cardThemes.white,
+  titleColor: "text-fg-grey-800",
+  trendColor: "text-[color:var(--status-green-fg)]",
+};
+
+export function statThemeForDensity(theme: CardThemeConfig, density: CardDensity) {
+  return density === "compact" && theme === cardThemes.white ? compactWhiteTheme : theme;
+}
+
 export type StatCardSize = keyof typeof statCardSizes;
 
 export function StatCardShell({
@@ -501,6 +511,7 @@ export function StatCardShell({
   width?: CardWidth;
   className?: string;
 }) {
+  const colors = statThemeForDensity(theme, density);
   const sz = statCardSizes[size];
   const isCompact = density === "compact";
   const isWide = size === "wide";
@@ -524,7 +535,7 @@ export function StatCardShell({
       <div className="self-stretch inline-flex justify-start items-start gap-2 relative z-10">
         {isWide ? (
           <>
-            <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg truncate", theme.titleColor)}>
+            <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg", isCompact ? "min-w-0 wrap-anywhere" : "truncate", colors.titleColor)}>
               {title}
             </span>
             {icon && (
@@ -550,7 +561,7 @@ export function StatCardShell({
                   size={iconSize}
                 />
               )}
-              <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg truncate", theme.titleColor)}>
+              <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg", isCompact ? "min-w-0 wrap-anywhere" : "truncate", colors.titleColor)}>
                 {title}
               </span>
             </div>
@@ -560,12 +571,12 @@ export function StatCardShell({
       </div>
 
       {/* Value + trend row with optional chart on the right */}
-      <div className="self-stretch inline-flex justify-between items-end gap-4 relative z-10">
-        <div className={cn("flex flex-col min-w-0", "gap-2", isWide ? "shrink-0" : "flex-1")}>
-          <div className={cn("font-semibold tracking-fg", isCompact && size !== "lg" ? "text-2xl leading-8" : sz.value, theme.valueColor)}>
+      <div className={cn("self-stretch inline-flex justify-between items-end gap-4 relative z-10", isCompact && "mt-auto")}>
+        <div className={cn("flex flex-col min-w-0", "gap-2", isWide && !isCompact ? "shrink-0" : "flex-1")}>
+          <div className={cn("font-semibold tracking-fg", isCompact && size !== "lg" ? "text-2xl leading-8" : sz.value, isCompact && "min-w-0 tabular-nums wrap-anywhere", theme.valueColor)}>
             {value}
           </div>
-          <CardTrend trend={trend} direction={trendDirection} subtitle={subtitle} theme={theme} />
+          <CardTrend trend={trend} direction={trendDirection} subtitle={subtitle} theme={colors} />
         </div>
         {chartSlot && (
           <div className={cn(isWide ? "flex-1 min-w-0 self-end" : "shrink-0")}>
@@ -590,6 +601,8 @@ export function CardKebabButton({
 }) {
   return (
     <button
+      aria-label="更多操作"
+      disabled={!onClick}
       type="button"
       onClick={onClick}
       className={cn(

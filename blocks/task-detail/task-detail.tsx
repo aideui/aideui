@@ -59,10 +59,11 @@ export const defaultTaskDetail: TaskDetailData = {
 export interface TaskDetailProps {
   task?: TaskDetailData;
   onChecklistChange?: (items: TaskChecklistItem[]) => void;
+  onAddMember?: (task: TaskDetailData) => void;
   className?: string;
 }
 
-export function TaskDetail({ task = defaultTaskDetail, onChecklistChange, className }: TaskDetailProps) {
+export function TaskDetail({ task = defaultTaskDetail, onChecklistChange, onAddMember, className }: TaskDetailProps) {
   const [checklist, setChecklist] = useState(task.checklist);
   const [draft, setDraft] = useState("");
   const done = checklist.filter(item => item.done).length;
@@ -90,7 +91,7 @@ export function TaskDetail({ task = defaultTaskDetail, onChecklistChange, classN
           <div><dt className="text-fg-grey-700">负责人</dt><dd className="mt-1 font-medium text-fg-black">{task.owner.name}</dd></div>
         </dl>
       </Panel>
-      <Panel variant="template" title="成员" action={<IconButton variant="tertiary" size="sm" aria-label="添加成员"><PlusIcon size={16} /></IconButton>}>
+      <Panel variant="template" title="成员" action={<IconButton variant="tertiary" size="sm" aria-label="添加成员" disabled={!onAddMember} onClick={() => onAddMember?.({ ...task, checklist })}><PlusIcon size={16} /></IconButton>}>
         <AvatarGroup>{task.members.map(member => <Avatar key={member.name} src={member.avatar} alt={member.name} size="md" />)}</AvatarGroup>
       </Panel>
       <Panel variant="template" title="附件">

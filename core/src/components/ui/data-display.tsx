@@ -213,29 +213,53 @@ export interface CopyButtonProps {
 
 /** Copies an ID, key or link and confirms for a moment. */
 export function CopyButton({ value, label, copiedLabel = "已复制", ariaLabel = "复制", onCopy, className }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
+  const [result, setResult] = useState<{ value: string; success: boolean } | null>(null);
+  const pending = useRef(false);
+  const generation = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const copied = result?.value === value && result.success;
+  const failed = result?.value === value && !result.success;
+  useEffect(() => () => {
+    generation.current++;
+    pending.current = false;
+    clearTimeout(timer.current);
+  }, [value]);
+  if (result && result.value !== value) setResult(null);
+
   async function copy() {
+    if (pending.current) return;
+    const request = generation.current;
+    pending.current = true;
+    let success = false;
     try {
       await navigator.clipboard.writeText(value);
+      success = true;
     } catch {
-      // Clipboard can be blocked (insecure origin, permissions); fall back to a hidden selection.
+      // A permission prompt can outlive the row. Never copy a previous record in the fallback.
+      if (request !== generation.current) return;
+      const previous = document.activeElement;
       const field = document.createElement("textarea");
       field.value = value;
-      field.setAttribute("readonly", "");
+      field.readOnly = true;
       field.style.position = "fixed";
       field.style.opacity = "0";
       document.body.appendChild(field);
-      field.select();
-      const copiedByFallback = typeof document.execCommand === "function" && document.execCommand("copy");
-      field.remove();
-      if (!copiedByFallback) return;
+      try {
+        field.select();
+        success = typeof document.execCommand === "function" && document.execCommand("copy");
+      } catch {
+        success = false;
+      } finally {
+        field.remove();
+        if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+      }
     }
-    setCopied(true);
-    onCopy?.(value);
+    if (request !== generation.current) return;
+    pending.current = false;
+    setResult({ value, success });
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 1600);
+    timer.current = setTimeout(() => setResult(null), 1600);
+    if (success) onCopy?.(value);
   }
   return (
     <button
@@ -244,14 +268,14 @@ export function CopyButton({ value, label, copiedLabel = "已复制", ariaLabel 
       aria-label={label ? undefined : copied ? copiedLabel : ariaLabel}
       className={cn(
         "inline-flex items-center gap-1 rounded-lg text-sm font-medium tracking-fg transition-colors focus-visible:outline-2 focus-visible:outline-fg-blue cursor-pointer",
-        label ? "h-8 px-2.5" : "size-8 justify-center",
+        label || failed ? "h-8 px-2.5" : "size-8 justify-center",
         copied ? "text-fg-green-500" : "text-fg-grey-700 hover:bg-fg-grey-100 hover:text-fg-black",
         className,
       )}
     >
       <span aria-hidden className="flex">{copied ? <CheckCircleLinear size={16} /> : <CopyLinear size={16} />}</span>
       {label && <span>{copied ? copiedLabel : label}</span>}
-      <span role="status" className="sr-only">{copied ? copiedLabel : ""}</span>
+      <span role="status" className={failed ? "text-xs text-fg-red" : "sr-only"}>{failed ? "复制失败" : copied ? copiedLabel : ""}</span>
     </button>
   );
 }

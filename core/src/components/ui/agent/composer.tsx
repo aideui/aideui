@@ -423,7 +423,7 @@ export function ComposerAction({ label, icon, onClick, toggleQuickActions = fals
       aria-label={label}
       title={label}
       {...(pressed === undefined ? { onClick: press } : { pressed, onPressedChange: press })}
-      disabled={composer.disabled || (pickFiles && !composer.openFilePicker)}
+      disabled={composer.disabled || (toggleQuickActions ? !composer.quickActions.length : pickFiles ? !composer.openFilePicker : !onClick)}
       className={cn("forge-composer-plus inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full text-sm font-medium text-fg-black transition-colors hover:bg-fg-grey-100 aria-pressed:bg-accent-soft aria-pressed:text-accent disabled:opacity-50", showLabel ? "px-3" : "w-9")}
     >
       {icon ?? <PlusLinear size={18} className={cn("transition-transform", toggleQuickActions && composer.quickOpen && "rotate-45")} />}
@@ -444,7 +444,7 @@ export function ComposerModelMenu({ models, model, onModelChange, label }: Compo
   const composer = useComposer("ComposerModelMenu");
   const [open, setOpen] = useState(false);
   if (!models.length) return null;
-  return <PromptModelMenu models={models} model={model} label={label ?? pick(composer.locale, "选择模型", "Model")} disabled={composer.disabled} open={open} onOpenChange={setOpen} onModelChange={onModelChange} />;
+  return <PromptModelMenu models={models} model={model} label={label ?? pick(composer.locale, "选择模型", "Model")} disabled={composer.disabled || !onModelChange} open={open} onOpenChange={setOpen} onModelChange={onModelChange} />;
 }
 
 /** Send, or stop while a reply streams. */

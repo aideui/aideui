@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type Key } from "react";
-import { Button, ButtonGroup, CellImageText, DataTable, Modal, Panel, PlusIcon, ProgressBar, SelectOption, TabBar, TextField, ToolbarSearchInput, cn, type ColumnDef } from "@aideui/core";
+import { Button, ButtonGroup, CellImageText, DataTable, Modal, Panel, PlusIcon, ProgressBar, SelectOption, TabBar, TextField, ToolbarSearchInput, cn, isEmailAddress, type ColumnDef } from "@aideui/core";
 
 export type MemberRole = "owner" | "admin" | "member" | "viewer";
 
@@ -35,6 +35,13 @@ export const defaultTeams = [
 
 const roleLabel: Record<MemberRole, string> = { owner: "所有者", admin: "管理员", member: "成员", viewer: "只读" };
 const roleFilters: { label: string; value: MemberRole | "all" }[] = [{ label: "全部", value: "all" }, { label: "管理员", value: "admin" }, { label: "成员", value: "member" }, { label: "只读", value: "viewer" }];
+const emptyInvite = { email: "", role: "member" as MemberRole };
+
+function matchesMember(member: WorkspaceMember, role: MemberRole | "all", query: string) {
+  const needle = query.trim().toLocaleLowerCase();
+  const roleOk = role === "all" || member.role === role || (role === "admin" && member.role === "owner");
+  return roleOk && `${member.name} ${member.email} ${member.team}`.toLocaleLowerCase().includes(needle);
+}
 
 export interface SettingsMembersProps {
   members?: WorkspaceMember[];
@@ -50,11 +57,20 @@ export function SettingsMembers({ members = defaultWorkspaceMembers, seats = 10,
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<Key>>(new Set());
   const [inviting, setInviting] = useState(false);
-  const [invite, setInvite] = useState<{ email: string; role: MemberRole }>({ email: "", role: "member" });
+  const [invite, setInvite] = useState(emptyInvite);
   const role = roleFilters[filter].value;
-  const visible = rows.filter(member => (role === "all" || member.role === role || (role === "admin" && member.role === "owner")) && `${member.name} ${member.email} ${member.team}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const visible = rows.filter(member => matchesMember(member, role, query));
+  const visibleSelection = new Set(visible.filter(member => selected.has(member.id)).map(member => member.id));
+  // Drop hidden rows also when a role edit makes one stop matching the filter.
+  if (visibleSelection.size !== selected.size) setSelected(visibleSelection);
+  const email = invite.email.trim();
+  const duplicate = rows.some(member => member.email.toLowerCase() === email.toLowerCase());
   const used = rows.length;
   const admins = rows.filter(member => member.role === "owner" || member.role === "admin").length;
+  const pending = rows.filter(member => member.invited).length;
+  const removableIds = new Set(visible
+    .filter(member => member.role !== "owner" && visibleSelection.has(member.id))
+    .map(member => member.id));
 
   const columns: ColumnDef<WorkspaceMember>[] = [
     { key: "name", header: "成员", minWidth: 230, render: member => <CellImageText src={member.avatar} title={member.invited ? "待接受邀请" : member.name} subtitle={member.email} rounded="full" /> },
@@ -63,39 +79,55 @@ export function SettingsMembers({ members = defaultWorkspaceMembers, seats = 10,
     { key: "usage", header: "本月用量", minWidth: 150, render: member => <ProgressBar value={member.usage} color={member.usage > 75 ? "yellow" : "blue"} label={`${member.usage}%`} size="sm" /> },
   ];
 
+  function closeInvite(open: boolean) {
+    setInviting(open);
+    if (!open) setInvite(emptyInvite);
+  }
+
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(invite.email)) return;
-    setRows(current => [...current, { id: `m-${Date.now()}`, name: invite.email, email: invite.email, avatar: "/images/blocks/people/song-zhiyi.jpg", role: invite.role, team: "未分组", usage: 0, invited: true }]);
-    onInvite?.(invite.email, invite.role);
-    setInvite({ email: "", role: "member" });
-    setInviting(false);
+    if (!isEmailAddress(email) || used >= seats || duplicate) return;
+    setQuery("");
+    setFilter(0);
+    setSelected(new Set());
+    const existingIds = new Set(rows.map(member => member.id));
+    let index = rows.length + 1;
+    while (existingIds.has(`invite-${index}`)) index++;
+    const id = `invite-${index}`;
+    setRows(current => [...current, { id, name: email, email, avatar: "/images/blocks/people/song-zhiyi.jpg", role: invite.role, team: "未分组", usage: 0, invited: true }]);
+    onInvite?.(email, invite.role);
+    closeInvite(false);
+  }
+
+  function removeVisibleSelected() {
+    setRows(current => current.filter(member => !removableIds.has(member.id)));
+    setSelected(new Set());
   }
 
   return <section className={cn("flex min-w-0 flex-col gap-4", className)}>
     <div className="fg-scrollbar-hidden overflow-x-auto border-b border-fg-grey-200"><TabBar color="blue" tabs={[{ label: "成员", active: tab === 0 }, { label: "团队", active: tab === 1 }]} onChange={setTab} /></div>
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <Panel variant="template"><p className="text-sm text-fg-grey-700">成员</p><p className="text-2xl font-semibold tabular-nums text-fg-black">{used}</p><p className="text-xs text-fg-grey-700">{rows.filter(member => member.invited).length} 人待接受邀请</p></Panel>
-      <Panel variant="template"><p className="text-sm text-fg-grey-700">席位</p><p className="text-2xl font-semibold tabular-nums text-fg-black">{used} <span className="text-base font-medium text-fg-grey-500">/ {seats}</span></p><ProgressBar value={Math.round((used / seats) * 100)} color="blue" size="sm" /></Panel>
+      <Panel variant="template"><p className="text-sm text-fg-grey-700">成员</p><p className="text-2xl font-semibold tabular-nums text-fg-black">{used}</p><p className="text-xs text-fg-grey-700">{pending} 人待接受邀请</p></Panel>
+      <Panel variant="template"><p className="text-sm text-fg-grey-700">席位</p><p className="text-2xl font-semibold tabular-nums text-fg-black">{used} <span className="text-base font-medium text-fg-grey-500">/ {seats}</span></p><ProgressBar value={seats > 0 ? Math.min(100, Math.round((used / seats) * 100)) : 0} color="blue" size="sm" /></Panel>
       <Panel variant="template"><p className="text-sm text-fg-grey-700">管理员</p><p className="text-2xl font-semibold tabular-nums text-fg-black">{admins}</p><p className="text-xs text-fg-grey-700">可邀请、移除与修改账单</p></Panel>
     </div>
     {tab === 0 ? <>
       <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <ButtonGroup ariaLabel="角色筛选" shape="pill" items={roleFilters.map(item => ({ label: item.label }))} activeIndex={filter} onChange={setFilter} />
         <div className="flex min-w-0 flex-wrap items-center gap-3">
-          {selected.size > 0 && <Button variant="tertiary" onClick={() => { setRows(current => current.filter(member => member.role === "owner" || !selected.has(member.id))); setSelected(new Set()); }}>移除 {selected.size} 人</Button>}
+          {removableIds.size > 0 && <Button variant="tertiary" onClick={removeVisibleSelected}>移除 {removableIds.size} 人</Button>}
           <ToolbarSearchInput className="w-full sm:w-60" value={query} onChange={setQuery} placeholder="搜索姓名、邮箱或团队" />
           <Button iconLeft={<PlusIcon size={16} />} disabled={used >= seats} onClick={() => setInviting(true)}>邀请成员</Button>
         </div>
       </div>
-      <DataTable<WorkspaceMember> columns={columns} rows={visible} getRowKey={member => member.id} showCheckbox selectedRowKeys={selected} onSelectedRowKeysChange={setSelected} emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">没有匹配的成员。</p>} />
+      <DataTable<WorkspaceMember> columns={columns} rows={visible} getRowKey={member => member.id} showCheckbox selectedRowKeys={visibleSelection} onSelectedRowKeysChange={setSelected} emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">没有匹配的成员。</p>} />
     </> : <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">{defaultTeams.map(team => <li key={team.id}><Panel variant="template"><p className="text-base font-semibold text-fg-black">{team.name}</p><p className="text-sm text-fg-grey-700">{team.members} 名成员 · 负责人 {team.lead}</p></Panel></li>)}</ul>}
-    <Modal open={inviting} onOpenChange={setInviting} title="邀请成员">
+    <Modal open={inviting} onOpenChange={closeInvite} title="邀请成员">
       <form className="flex flex-col gap-4" onSubmit={submit}>
-        <TextField label="邮箱" type="email" shape="pill" value={invite.email} onChange={value => setInvite({ ...invite, email: value })} placeholder="name@company.com" />
+        <TextField label="邮箱" type="email" shape="pill" value={invite.email} onChange={value => setInvite({ ...invite, email: value })} placeholder="name@company.com" {...(duplicate ? { state: "error" as const, errorMessage: "该邮箱已加入或已受邀" } : {})} />
         <SelectOption label="角色" shape="pill" options={(["admin", "member", "viewer"] as MemberRole[]).map(value => ({ value, label: roleLabel[value] }))} value={invite.role} onChange={value => setInvite({ ...invite, role: value as MemberRole })} />
-        <p className="text-xs text-fg-grey-700">剩余 {seats - used} 个席位，邀请链接 7 天内有效。</p>
-        <div className="flex justify-end gap-3"><Button type="button" variant="tertiary" onClick={() => setInviting(false)}>取消</Button><Button type="submit" disabled={!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(invite.email)}>发送邀请</Button></div>
+        <p className="text-xs text-fg-grey-700">剩余 {Math.max(0, seats - used)} 个席位，邀请链接 7 天内有效。</p>
+        <div className="flex justify-end gap-3"><Button type="button" variant="tertiary" onClick={() => closeInvite(false)}>取消</Button><Button type="submit" disabled={!isEmailAddress(email) || used >= seats || duplicate}>发送邀请</Button></div>
       </form>
     </Modal>
   </section>;

@@ -23,4 +23,6 @@ export default function Example() {
 | project | 否 | `BoardProject \| undefined` |
 | lanes | 否 | `BoardLane[] \| undefined` |
 | items | 否 | `WorkItem[] \| undefined` |
+| onProjectAction | 否 | `((action: "edit" \| "archive" \| "delete" \| "resource", project: BoardProject) => void) \| undefined` |
+| onTaskAction | 否 | `((action: "more" \| "wake", item: WorkItem) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

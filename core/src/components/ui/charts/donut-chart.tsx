@@ -1,9 +1,9 @@
 "use client";
 
-import { ringFractions } from "../../../internal/chart-geometry";
 import { useAnimatedChartValues } from "../../../internal/animated-chart-values";
 import type { MotionPreference } from "../../../lib/motion";
 import { cn } from "../../../lib/utils";
+import { segmentFractions } from "../../../internal/chart-geometry";
 import { buildConicGradient, ChartCenterText, rampColors, resolveColor } from "./chart-utils";
 import { type AccentColor } from "../accent-utils";
 
@@ -17,7 +17,14 @@ interface DonutSegment {
 
 interface DonutChartProps {
   segments: DonutSegment[];
-  /** Individually focusable segments normalized to the included total. */
+  /**
+   * How values map onto the ring. `progress` reads each value as a percent of 100 and leaves the rest as track
+   * (totals above 100 are normalized to a full ring). `composition` divides by the sum of enabled values so they
+   * always fill the ring. Defaults to `progress` for a single segment and `composition` for several.
+   * Static and interactive rendering share the same ratios.
+   */
+  mode?: "progress" | "composition";
+  /** Renders individually focusable segments. Ratios still follow `mode`; this does not change the denominator. */
   interactive?: boolean;
   activeIndex?: number;
   onActiveIndexChange?: (index: number | undefined) => void;
@@ -35,14 +42,33 @@ interface DonutChartProps {
   trackColor?: string;
 }
 
+/** Largest gap between interactive arcs (percent of the ring). */
+const MAX_ARC_GAP = 0.8;
+
+/** Gap shrinks with the arc so a positive slice always keeps a positive length and arcs never overlap. */
+function arcGap(percent: number, visibleCount: number) {
+  return visibleCount > 1 && percent < 100 ? Math.min(MAX_ARC_GAP, percent * 0.1) : 0;
+}
+
 const sizeMap = {
   sm: { outer: "max-w-40", inner: "w-3/5 h-3/5" },
   md: { outer: "max-w-60", inner: "w-3/5 h-3/5" },
   lg: { outer: "max-w-72", inner: "w-3/5 h-3/5" },
 };
 
+function chartArcs(values: readonly number[], count: number) {
+  let start = 0;
+  return Array.from({ length: count }, (_, i) => {
+    const fraction = Math.max(0, values[i] ?? 0);
+    const arc = { start, fraction };
+    start += fraction;
+    return arc;
+  });
+}
+
 export function DonutChart({
   segments,
+  mode,
   interactive = false, activeIndex, onActiveIndexChange, onSegmentToggle, motion = "auto", ariaLabel = "分类占比",
   accent = "blue",
   centerValue,
@@ -52,18 +78,57 @@ export function DonutChart({
   size = "md",
   trackColor,
 }: DonutChartProps) {
-  const fractions = ringFractions(segments.map(segment => segment.disabled ? 0 : segment.value));
-  const animated = useAnimatedChartValues(fractions.flatMap(part => [part.start, part.fraction]), motion);
+  const fractions = segmentFractions(segments, mode ?? (segments.length === 1 ? "progress" : "composition"));
+  // Starts are derived from the animated fractions so added or removed segments never sweep across their neighbours.
+  const animatedFractions = useAnimatedChartValues(fractions, motion);
+  const animatedArcs = chartArcs(animatedFractions, segments.length);
   const s = sizeMap[size];
   const rampFallback = rampColors(accent, segments.length);
+  const visibleCount = fractions.filter(fraction => fraction > 0).length;
   const resolved = segments.map((seg, i) => ({
-    value: seg.value,
+    value: fractions[i] * 100,
     color: seg.color ?? rampFallback[i],
   }));
   if (interactive) return <div className="flex w-full flex-col items-center"><div className={cn("relative w-full aspect-square", s.outer)}>
     <svg viewBox="0 0 216 216" className="h-full w-full overflow-visible" role="group" aria-label={ariaLabel} onPointerLeave={() => onActiveIndexChange?.(undefined)}>
       <circle cx="108" cy="108" r="80" fill="none" stroke={trackColor ? resolveColor(trackColor) : "var(--fg-grey-200)"} strokeWidth="24" />
-      {segments.map((segment, i) => { const start = animated[i * 2] ?? 0, fraction = animated[i * 2 + 1] ?? 0, angle = (start + fraction / 2) * Math.PI * 2 - Math.PI / 2; return <circle key={i} data-chart-segment={i} role="button" tabIndex={segment.disabled ? -1 : 0} aria-label={`${segment.label ?? i + 1}: ${segment.value}`} aria-pressed={!segment.disabled} cx="108" cy="108" r="80" fill="none" stroke={resolveColor(segment.color ?? rampFallback[i])} strokeWidth="24" pathLength="100" strokeDasharray={`${Math.max(0, fraction * 100 - .8)} 100`} strokeDashoffset={-start * 100} transform={`translate(${activeIndex === i ? Math.cos(angle) * 6 : 0} ${activeIndex === i ? Math.sin(angle) * 6 : 0}) rotate(-90 108 108)`} style={{ cursor: "pointer", opacity: activeIndex !== undefined && activeIndex !== i ? .45 : 1 }} onPointerEnter={() => onActiveIndexChange?.(i)} onFocus={() => onActiveIndexChange?.(i)} onBlur={() => onActiveIndexChange?.(undefined)} onClick={() => onSegmentToggle?.(i)} onKeyDown={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); onSegmentToggle?.(i); } }} />; })}
+      {segments.map((segment, i) => {
+        const { start, fraction } = animatedArcs[i];
+        const angle = (start + fraction / 2) * Math.PI * 2 - Math.PI / 2;
+        const percent = fraction * 100;
+        const isActive = activeIndex === i;
+        return (
+          <circle
+            key={i}
+            data-chart-segment={i}
+            role="button"
+            tabIndex={0}
+            aria-label={`${segment.label ?? i + 1}: ${segment.value}`}
+            aria-pressed={!segment.disabled}
+            cx="108"
+            cy="108"
+            r="80"
+            fill="none"
+            stroke={resolveColor(segment.color ?? rampFallback[i])}
+            strokeWidth="24"
+            pathLength="100"
+            strokeDasharray={`${percent > 0 ? percent - arcGap(percent, visibleCount) : 0} 100`}
+            strokeDashoffset={-start * 100}
+            transform={`translate(${isActive ? Math.cos(angle) * 6 : 0} ${isActive ? Math.sin(angle) * 6 : 0}) rotate(-90 108 108)`}
+            style={{ cursor: "pointer", opacity: activeIndex !== undefined && !isActive ? 0.45 : 1 }}
+            onPointerEnter={() => onActiveIndexChange?.(i)}
+            onFocus={() => onActiveIndexChange?.(i)}
+            onBlur={() => onActiveIndexChange?.(undefined)}
+            onClick={() => onSegmentToggle?.(i)}
+            onKeyDown={event => {
+              if (event.key === " " || event.key === "Enter") {
+                event.preventDefault();
+                if (!event.repeat) onSegmentToggle?.(i);
+              }
+            }}
+          />
+        );
+      })}
     </svg><div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center"><ChartCenterText centerValue={centerValue} trend={trend} trendDirection={trendDirection} /></div>
   </div>{subtitle && <div className="mt-2 text-sm text-fg-grey-700">{subtitle}</div>}</div>;
   return (

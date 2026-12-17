@@ -1,5 +1,8 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
 import { PagedDataTable } from "../../../_shared/paged-data-table";
 
 import { WalletProgressPanel } from "@/blocks/goal-progress-list/goal-progress-list";
@@ -21,7 +24,6 @@ import {
   BillListBoldDuotone,
   CalendarMinimalisticLinear,
   AltArrowRightLinear,
-  AltArrowDownLinear,
   ArrowRightUpLinear,
   ArrowRightDownLinear,
   FilterLinear,
@@ -29,7 +31,6 @@ import {
 import {
   Button,
   DashedHalfDonutChart,
-  DataTable,
   CellImageText,
   CellTextSubtitle,
   CellText,
@@ -43,15 +44,17 @@ import type {
   StatusBadgeColor,
 } from "@aideui/core";
 import { mainProfile, transactions, upsideDownBarData, type TransactionRow } from "../_shared";
+import { RecordDetailsModal } from "../_shared/record-details-modal";
+import { SampleDataNote } from "../_shared/sample-data-note";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Overview", href: "/templates/dashboards/finance-2" },
-  { icon: <ChartBoldDuotone size={20} />, label: "Wealth", href: "#wealth" },
-  { icon: <TransferHorizontalBoldDuotone size={20} />, label: "Transactions", href: "#transactions" },
-  { icon: <WalletBoldDuotone size={20} />, label: "Wallet", href: "#wallet" },
-  { icon: <CardBoldDuotone size={20} />, label: "Card", href: "#card" },
-  { icon: <CardSendBoldDuotone size={20} />, label: "Invoice", href: "#invoice" },
-  { icon: <BillListBoldDuotone size={20} />, label: "Reports", href: "#reports" },
+  { icon: <ChartBoldDuotone size={20} />, label: "Wealth", href: "/templates/finance-template/wealth" },
+  { icon: <TransferHorizontalBoldDuotone size={20} />, label: "Transactions", href: "/templates/finance-template/transactions" },
+  { icon: <WalletBoldDuotone size={20} />, label: "Wallet", href: "/templates/finance-template/wallets" },
+  { icon: <CardBoldDuotone size={20} />, label: "Card", href: "/templates/finance-template/cards" },
+  { icon: <CardSendBoldDuotone size={20} />, label: "Invoice", href: "/templates/finance-template/invoices" },
+  { icon: <BillListBoldDuotone size={20} />, label: "Reports", href: "/templates/business/reports" },
 ];
 
 const statusColorMap: Record<TransactionRow["status"], StatusBadgeColor> = {
@@ -60,7 +63,13 @@ const statusColorMap: Record<TransactionRow["status"], StatusBadgeColor> = {
   Canceled: "red",
 };
 
-const transactionColumns: ColumnDef<TransactionRow>[] = [
+const statusFilters = ["All", "Pending", "Success", "Canceled"] as const;
+type StatusFilter = (typeof statusFilters)[number];
+const nextStatusFilter = (current: StatusFilter) => statusFilters[(statusFilters.indexOf(current) + 1) % statusFilters.length];
+const filterTransactions = (status: StatusFilter) => (status === "All" ? transactions : transactions.filter((transaction) => transaction.status === status));
+
+function createTransactionColumns(onView: (transaction: TransactionRow) => void): ColumnDef<TransactionRow>[] {
+  return [
   {
     key: "name",
     header: "Name/Business",
@@ -91,9 +100,52 @@ const transactionColumns: ColumnDef<TransactionRow>[] = [
     key: "actions",
     header: "",
     width: "w-[60px]",
-    render: () => <KebabMenu items={[{ label: "View", onSelect: () => {} }]} />,
+    render: (row) => <KebabMenu items={[{ label: "View", onSelect: () => onView(row) }]} />,
   },
-];
+  ];
+}
+
+function RecentTransactions() {
+  const router = useRouter();
+  const [viewingId, setViewingId] = useState<string>();
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("All");
+  const transactionColumns = createTransactionColumns((transaction) => setViewingId(transaction.id));
+  const viewing = transactions.find((transaction) => transaction.id === viewingId);
+
+  return (
+    <RecentRecords >
+      <div className="flex items-start justify-between">
+        <div>
+          <h3 className="text-sm font-medium text-fg-black">Transaction</h3>
+          <p className="text-sm text-fg-grey-500">Recent transactions</p>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-fg-grey-100 px-3 py-1 text-xs text-fg-grey-700"><CalendarMinimalisticLinear size={14} />29 Oct – 12 Dec 2023</span>
+          <Button color="grey" variant="tertiary" size="sm" iconLeft={<FilterLinear size={14} />} className="rounded-full text-fg-grey-700" aria-label={`Filter transactions by status, current: ${statusFilter}`} onClick={() => setStatusFilter(nextStatusFilter(statusFilter))}>{statusFilter === "All" ? "Filters" : `Filters: ${statusFilter}`}</Button>
+          <Button color="black" size="sm" iconRight={<AltArrowRightLinear size={14} />} className="rounded-full" onClick={() => router.push("/templates/finance-template/transactions")}>See More</Button>
+        </div>
+      </div>
+      <PagedDataTable<TransactionRow>
+        columns={transactionColumns}
+        rows={filterTransactions(statusFilter)}
+        emptyState="No transactions match this status."
+      />
+      <RecordDetailsModal
+        open={Boolean(viewing)}
+        onClose={() => setViewingId(undefined)}
+        title={viewing ? `Transaction ${viewing.name}` : "Transaction"}
+        details={viewing ? [
+          { label: "Name/Business", value: viewing.name },
+          { label: "Category", value: viewing.category },
+          { label: "Amount", value: viewing.amount },
+          { label: "Date", value: viewing.date },
+          { label: "Time", value: viewing.time ?? "—" },
+          { label: "Status", value: <StatusBadge label={viewing.status} color={statusColorMap[viewing.status]} /> },
+        ] : []}
+      />
+    </RecentRecords>
+  );
+}
 
 function AllExpensesPanel() {
   return (
@@ -103,7 +155,6 @@ function AllExpensesPanel() {
           <h3 className="text-sm font-medium leading-5 text-fg-black">All Expenses</h3>
           <p className="mt-1 text-xs font-medium text-fg-grey-700">Based on categories</p>
         </div>
-        <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
       </div>
       <DashedHalfDonutChart
         segments={[
@@ -149,35 +200,37 @@ function AllExpensesPanel() {
 }
 
 export default function Finance2Page() {
+  const router = useRouter();
   return (
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="light"
       accent="black"
       profilePosition="topbar"
       menuItems={menuItems}
       profile={mainProfile}
       pageTitle="Dashboard"
-      primaryAction={{ label: "Add Payment" }}
     >
+      <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <SampleDataNote />
+      </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="flex flex-col gap-4">
           <Panel gap="none" className="min-h-[380px]">
             <DashboardHeader className="flex items-start justify-between">
               <div>
-                <h3 className="text-sm font-medium leading-5 text-fg-black">Card</h3>
+                <h3 className="wrap-anywhere text-sm font-medium leading-5 text-fg-black">Card</h3>
                 <p className="mt-1 text-xs font-medium text-fg-grey-700">All Your Cards</p>
               </div>
-              <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
             </DashboardHeader>
             <CardCarousel size="default" cards={[
               { id: "primary", cardNumber: "9090", holderName: "John Doe Hoegan", expiry: "07/25", theme: "purple", variant: "gradient" },
               { id: "next", cardNumber: "9090", holderName: "John Doe Hoegan", expiry: "07/25", theme: "blue", variant: "flat" },
               { id: "previous", cardNumber: "9090", holderName: "John Doe Hoegan", expiry: "07/25", theme: "yellow", variant: "flat" },
             ]} />
-            <Button color="grey" variant="tertiary" iconLeft={<PlusIcon size={16} />} className="h-10 w-full rounded-full text-sm font-medium">Add New Card</Button>
+            <Button color="grey" variant="tertiary" iconLeft={<PlusIcon size={16} />} className="h-10 w-full rounded-full text-sm font-medium" onClick={() => router.push("/templates/finance-template/cards?dialog=card-add-card")}>Add New Card</Button>
           </Panel>
 
           <WalletProgressPanel />
@@ -196,7 +249,7 @@ export default function Finance2Page() {
                 <h3 className="text-sm font-medium leading-5 text-fg-black">Statistic</h3>
                 <p className="mt-1 text-xs font-medium text-fg-grey-700">Income and Expenses</p>
               </div>
-              <Button color="grey" variant="tertiary" iconRight={<AltArrowDownLinear size={14} />} className="h-10 rounded-full px-5 text-sm font-medium text-fg-grey-700">Monthly</Button>
+              <span className="rounded-full bg-fg-grey-100 px-4 py-2 text-xs text-fg-grey-700">Monthly sample</span>
             </div>
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-3">
@@ -235,25 +288,10 @@ export default function Finance2Page() {
             />
           </TrendChart>
 
-          <RecentRecords >
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-sm font-medium text-fg-black">Transaction</h3>
-                <p className="text-sm text-fg-grey-500">Recent transactions</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button color="grey" variant="tertiary" size="sm" iconLeft={<CalendarMinimalisticLinear size={14} />} className="rounded-full text-fg-grey-700">Select Dates</Button>
-                <Button color="grey" variant="tertiary" size="sm" iconLeft={<FilterLinear size={14} />} className="rounded-full text-fg-grey-700">Filters</Button>
-                <Button color="black" size="sm" iconRight={<AltArrowRightLinear size={14} />} className="rounded-full">See More</Button>
-              </div>
-            </div>
-            <PagedDataTable<TransactionRow>
-              columns={transactionColumns}
-              rows={transactions}
-            />
-          </RecentRecords>
+          <RecentTransactions />
         </div>
 
+      </div>
       </div>
     </AppLayout>
   );

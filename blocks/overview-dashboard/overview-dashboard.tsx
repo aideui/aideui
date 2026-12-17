@@ -73,7 +73,7 @@ export function OverviewDashboard({ title = "经营概览", description = "知�
         <div className="@container min-w-0"><GroupedBarChart {...trend} heightClass={cn(trend.heightClass ?? "h-56", "min-w-0 grid-cols-[44px_minmax(0,1fr)] @max-[480px]:grid-cols-[32px_minmax(0,1fr)] @max-[480px]:gap-2 @max-[480px]:[&>div:last-child]:gap-1 [&>div:last-child>div]:min-w-0 @max-[480px]:[&>div:last-child>div>div]:gap-1 @max-[480px]:[&>div:last-child>div>div>span]:w-2 @max-[480px]:[&>div:last-child>div>div:last-child]:text-[10px]")} /></div>
       </Panel>
       <Panel title="收入构成" subtitle="按业务类型统计">
-        <DonutChart {...composition} />
+        <DonutChart mode="composition" {...composition} />
         <div className="flex flex-col gap-3 text-sm">{composition.segments.map(segment => <div key={segment.label} className="flex items-center gap-2"><span className={cn("size-2 shrink-0 rounded-full", segment.color)} /><span className="text-fg-grey-700">{segment.label}</span><span className="ml-auto font-semibold tabular-nums text-fg-black">¥{segment.value.toLocaleString("zh-CN")}</span></div>)}</div>
       </Panel>
     </div>

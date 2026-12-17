@@ -40,6 +40,8 @@ export type Project = {
   status: ProjectStatus;
   logo: ProjectLogoKey;
   description: string;
+  /** Member IDs explicitly linked to this project; `members` holds anonymous photos only. */
+  memberIds?: readonly string[];
 };
 
 export type Client = {
@@ -69,6 +71,7 @@ export type Member = {
 
 export type Task = {
   id: string;
+  projectId: string;
   name: string;
   project: string;
   client: string;
@@ -79,6 +82,8 @@ export type Task = {
   priority: Priority;
   status: "Not Started" | "In Progress" | "Finished";
   logo: ProjectLogoKey;
+  /** Member IDs explicitly linked to this task; `members` holds anonymous photos only. */
+  memberIds?: readonly string[];
 };
 
 export const projects: Project[] = [
@@ -91,7 +96,7 @@ export const projects: Project[] = [
   { id: "cms", name: "Internal CMS To...", client: "Zola", dueDate: "24 Feb 2024", members: [avatar("d1"), avatar("d2"), avatar("d3"), avatar("d4")], memberOverflow: 8, budget: "$40,000.00", spent: "$4,100", progress: 12, status: "Draft", logo: "zola", description: "Internal CMS tooling for content teams and operations." },
   { id: "app", name: "App Redesign", client: "Slashtri", dueDate: "24 Feb 2024", members: [avatar("e1"), avatar("e2"), avatar("e3")], budget: "$40,000.00", spent: "$16,900", progress: 45, status: "Blocked", logo: "slashtri", description: "Mobile app redesign blocked by product decision on navigation structure." },
   { id: "media", name: "Media Campaign", client: "Shieldfy", dueDate: "24 Feb 2024", members: [avatar("f1"), avatar("f2")], budget: "$40,000.00", spent: "$39,200", progress: 100, status: "Completed", logo: "shieldfy", description: "Media campaign production and post-launch reporting." },
-  { id: "lightbulb", name: "Project Alpha", client: "Lightbulb", dueDate: "24 Feb 2024", members: [avatar("g1"), avatar("g2"), avatar("g3"), avatar("g4")], memberOverflow: 3, budget: "$40,000.00", spent: "$14,000", progress: 25, status: "Completed", logo: "lightbulb", description: "Flagship project used across Protask detail and favorite navigation examples." },
+  { id: "lightbulb", name: "Project Alpha", client: "Lightbulb", dueDate: "24 Feb 2024", members: [avatar("g1"), avatar("g2"), avatar("g3"), avatar("g4")], memberOverflow: 3, budget: "$40,000.00", spent: "$14,000", progress: 25, status: "Completed", logo: "lightbulb", description: "Flagship project used across AideUI detail and favorite navigation examples." },
 ];
 
 export const clients: Client[] = [
@@ -109,18 +114,18 @@ export const clients: Client[] = [
 
 export const members: Member[] = [
   { id: "linda", name: "Linda Blair", handle: "@linda_blair321", role: "Project Manager", assigned: 43, email: "lindablair@mail.com", phone: "050 414 8788", joined: "12 December 2022", lastOnline: "1 Hour Ago", avatar: avatar("member-linda") },
-  { id: "jay", name: "Jay Hargudson", handle: "@jay_hargudson", role: "Project Manager", assigned: 28, email: "jay@mail.com", phone: "050 414 8778", joined: "20 Desember 2022", lastOnline: "Online", avatar: avatar("member-jay") },
+  { id: "jay", name: "Jay Hargudson", handle: "@jay_hargudson", role: "Project Manager", assigned: 28, email: "jay@mail.com", phone: "050 414 8778", joined: "20 December 2022", lastOnline: "Online", avatar: avatar("member-jay") },
   { id: "jessica", name: "Jessica Patricia", handle: "@jessica", role: "Front End Developer", assigned: 18, email: "jessica@mail.com", phone: "050 414 8778", joined: "03 January 2023", lastOnline: "3 Hours Ago", avatar: avatar("member-jessica") },
   { id: "john", name: "John Bushmill", handle: "@john", role: "UI/UX Designer", assigned: 16, email: "john@mail.com", phone: "050 414 8778", joined: "15 January 2023", lastOnline: "Yesterday", avatar: avatar("member-john") },
   { id: "mary", name: "Mary Patricia", handle: "@mary", role: "Mobile Developer", assigned: 14, email: "mary@mail.com", phone: "050 414 8778", joined: "12 December 2023", lastOnline: "2 Days Ago", avatar: avatar("member-mary") },
 ];
 
 export const tasks: Task[] = [
-  { id: "marketing-partnership", name: "Marketing Partn...", project: "Target", client: "Target", dueDate: "21 Oct 2022", progress: 50, members: [avatar("m1"), avatar("m2"), avatar("m3"), avatar("m4")], memberOverflow: 5, priority: "Low", status: "In Progress", logo: "target" },
-  { id: "app-redesign", name: "App Redesign", project: "4Square", client: "4Square", dueDate: "21 Oct 2022", progress: 100, members: [avatar("m5"), avatar("m6")], priority: "High", status: "Finished", logo: "fourSquare" },
-  { id: "payment-redesign", name: "Payment Redesi...", project: "Oce Auto", client: "Oce Auto", dueDate: "21 Oct 2022", progress: 0, members: [avatar("m7"), avatar("m8"), avatar("m9")], priority: "Medium", status: "Not Started", logo: "oce" },
-  { id: "landing-page", name: "Landing Page De...", project: "Odoble", client: "Odoble", dueDate: "21 Oct 2022", progress: 45, members: [avatar("m10"), avatar("m11"), avatar("m12"), avatar("m13")], priority: "High", status: "In Progress", logo: "odoble" },
-  { id: "template-design", name: "Template Design", project: "Oksy.co", client: "Oksy.co", dueDate: "21 Oct 2022", progress: 100, members: [avatar("m14"), avatar("m15"), avatar("m16"), avatar("m17")], memberOverflow: 2, priority: "Low", status: "Finished", logo: "oksy" },
+  { id: "marketing-partnership", projectId: "template", name: "Marketing Partn...", project: "Target", client: "Target", dueDate: "21 Oct 2022", progress: 50, members: [avatar("m1"), avatar("m2"), avatar("m3"), avatar("m4")], memberOverflow: 5, priority: "Low", status: "In Progress", logo: "target" },
+  { id: "app-redesign", projectId: "website", name: "App Redesign", project: "4Square", client: "4Square", dueDate: "21 Oct 2022", progress: 100, members: [avatar("m5"), avatar("m6")], priority: "High", status: "Finished", logo: "fourSquare" },
+  { id: "payment-redesign", projectId: "promotion", name: "Payment Redesi...", project: "Oce Auto", client: "Oce Auto", dueDate: "21 Oct 2022", progress: 0, members: [avatar("m7"), avatar("m8"), avatar("m9")], priority: "Medium", status: "Not Started", logo: "oce" },
+  { id: "landing-page", projectId: "marketing", name: "Landing Page De...", project: "Odoble", client: "Odoble", dueDate: "21 Oct 2022", progress: 45, members: [avatar("m10"), avatar("m11"), avatar("m12"), avatar("m13")], priority: "High", status: "In Progress", logo: "odoble" },
+  { id: "template-design", projectId: "alpha", name: "Template Design", project: "Oksy.co", client: "Oksy.co", dueDate: "21 Oct 2022", progress: 100, members: [avatar("m14"), avatar("m15"), avatar("m16"), avatar("m17")], memberOverflow: 2, priority: "Low", status: "Finished", logo: "oksy" },
 ];
 
 export const activityItems = [

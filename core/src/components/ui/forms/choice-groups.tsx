@@ -7,6 +7,7 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import { useRef, useState, type ReactNode } from "react";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useAgentControl } from "../../../lib/agent-control";
 import type { MotionPreference } from "../../../lib/motion";
 import { cn } from "../../../lib/utils";
@@ -68,11 +69,13 @@ export interface RadioGroupProps {
 }
 
 /** One choice from a list. Arrow keys move and select; Tab leaves the group. */
-export function RadioGroup({ options, value, defaultValue, onChange, name, required, disabled, color = "blue", orientation = "vertical", ariaLabel, className }: RadioGroupProps) {
+export function RadioGroup({ options, value, defaultValue, onChange, name, required, disabled: ownDisabled, color = "blue", orientation = "vertical", ariaLabel, className }: RadioGroupProps) {
+  const disabled = useInheritedDisabled(ownDisabled);
   // Held here rather than in Base UI so the agent bridge can set it when the caller passes no value.
   const [internal, setInternal] = useState<string | null>(defaultValue ?? null);
   const current = value === undefined ? internal : value;
   const change = (next: string) => {
+    if (disabled) return;
     if (value === undefined) setInternal(next);
     onChange?.(next);
   };
@@ -121,7 +124,8 @@ export interface CheckboxGroupProps {
 }
 
 /** Several independent choices, optionally with a "select all" parent. */
-export function CheckboxGroup({ options, value, defaultValue, onChange, selectAllLabel, name, disabled, color = "blue", orientation = "vertical", ariaLabel, motion = "auto", className }: CheckboxGroupProps) {
+export function CheckboxGroup({ options, value, defaultValue, onChange, selectAllLabel, name, disabled: ownDisabled, color = "blue", orientation = "vertical", ariaLabel, motion = "auto", className }: CheckboxGroupProps) {
+  const disabled = useInheritedDisabled(ownDisabled);
   const allValues = options.filter((option) => !option.disabled).map((option) => option.value);
   const box = (checked: boolean, indeterminate: boolean) => (
     <span aria-hidden className="relative size-5 shrink-0"><CheckboxVisual checked={checked} indeterminate={indeterminate} color={color} motion={motion} /></span>
@@ -129,6 +133,7 @@ export function CheckboxGroup({ options, value, defaultValue, onChange, selectAl
   const [internal, setInternal] = useState<string[]>(defaultValue ?? []);
   const current = value ?? internal;
   const change = (next: string[]) => {
+    if (disabled) return;
     if (value === undefined) setInternal(next);
     onChange?.(next);
   };
@@ -186,11 +191,13 @@ export type ToggleGroupProps = ToggleGroupBase & (
 
 /** Segmented buttons: one pressed (view switcher) or several (formatting toolbar). */
 export function ToggleGroup(props: ToggleGroupProps) {
-  const { options, size = "md", disabled, ariaLabel, className } = props;
+  const { options, size = "md", ariaLabel, className } = props;
+  const disabled = useInheritedDisabled(props.disabled);
   const toArray = (next: string | string[] | null | undefined) => (next == null ? [] : Array.isArray(next) ? next : [next]);
   const [internal, setInternal] = useState<string[]>(() => toArray(props.defaultValue));
   const current = props.value === undefined ? internal : toArray(props.value);
   const change = (next: string[]) => {
+    if (disabled) return;
     if (props.value === undefined) setInternal(next);
     if (props.multiple) props.onChange?.(next);
     else props.onChange?.(next[0] ?? null);

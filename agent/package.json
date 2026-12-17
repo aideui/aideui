@@ -33,7 +33,7 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.test.ts test/harness/*.test.ts",
+    "test": "tsx --tsconfig ../tsconfig.json --test test/*.test.ts test/harness/*.test.ts",
     "prepublishOnly": "pnpm build && pnpm typecheck && pnpm test"
   },
   "peerDependencies": {

@@ -1,6 +1,6 @@
 "use client";
 
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { AppLayout } from "@aideui/core";
 import {
   findVariant,
@@ -8,22 +8,29 @@ import {
   favoriteItems,
   profile,
   teamMeta,
+  variantHref,
+  variants,
 } from "../_variants";
 
 export function VariantContent({ variant }: { variant: string }) {
+  const router = useRouter();
   const v = findVariant(variant);
   if (!v) notFound();
 
+  const nextVariant = variants[(variants.indexOf(v) + 1) % variants.length];
   const headerProps = v.showPageHeader
     ? {
         pageHeaderVariant: "detail" as const,
-        pageTitle: "Page Title",
-        secondaryAction: { label: "Tertiary" },
-        primaryAction: { label: "Primary" },
+        pageTitle: v.title,
+        showKebab: false,
+        showFavorite: false,
+        onBack: () => router.push("/templates/dashboard-builder"),
+        secondaryAction: { label: "所有布局", onClick: () => router.push("/templates/dashboard-builder") },
+        primaryAction: { label: "下一布局", onClick: () => router.push(variantHref(nextVariant.slug)) },
       }
     : {};
 
-  const currentHref = `/dashboard-builder/${v.slug}`;
+  const currentHref = variantHref(v.slug);
   const activeMenuItems = menuItems.map((item, i) =>
     i === 0 ? { ...item, href: currentHref } : item,
   );

@@ -97,7 +97,7 @@ export type DivergingBarChartProps = Parameters<typeof DivergingBarChart>[0];
 | `series` | 是 | `ChartMetricSeries[]` |  |
 | `activeIndex` | 否 | `number \| undefined` | Highlighted category. While `showTooltip` is on, the hovered or focused category takes over. |
 | `tooltipItems` | 否 | `GroupedBarTooltipItem[] \| undefined` | Static tooltip pinned above the chart. Prefer `showTooltip` for values that follow the pointer. |
-| `yAxisLabels` | 否 | `string[] \| "auto" \| undefined` | Axis labels from top to bottom. `"auto"` derives round ticks from the visible series, formats them with `formatValue` and draws bars from a zero baseline. |
+| `yAxisLabels` | 否 | `"auto" \| string[] \| undefined` | Axis labels from top to bottom. `"auto"` derives round ticks from the visible series, formats them with `formatValue` and draws bars from a zero baseline. |
 | `heightClass` | 否 | `string \| undefined` |  |
 | `layout` | 否 | `GroupedBarLayout \| undefined` | `grouped` (default) places series side by side; `stacked` piles positive values up and negative values down from zero. |
 | `showLegend` | 否 | `boolean \| undefined` | Renders the series as toggle buttons above the chart. |

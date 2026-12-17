@@ -15,13 +15,14 @@ export interface CardCarouselProps {
 export function CardCarousel({ cards, size = "default", index, defaultIndex = 0, onIndexChange, showPagination = false }: CardCarouselProps) {
   const [selected, setSelected] = useState(defaultIndex);
   if (!cards.length) return null;
-  const current = Math.max(0, Math.min(cards.length - 1, index ?? selected));
+  const requested = index ?? selected;
+  const current = Number.isFinite(requested) ? Math.max(0, Math.min(cards.length - 1, Math.trunc(requested))) : 0;
   const compact = size === "compact";
   const { id: activeId, ...active } = cards[current];
   const { id: previousId, ...previous } = cards[(current + cards.length - 1) % cards.length];
   const { id: nextId, ...next } = cards[(current + 1) % cards.length];
   return <>
-    <div className={compact ? "relative -mx-4 h-40 overflow-hidden" : "relative -mx-4 h-56 overflow-hidden"}>
+    <div className={compact ? "relative h-40 overflow-hidden" : "relative h-56 overflow-hidden"}>
       <div className={compact ? "absolute left-0 top-3 h-32 w-8 overflow-hidden rounded-r-xl" : "absolute left-0 top-6 h-40 w-10 overflow-hidden rounded-r-2xl"}>
         <div className="absolute left-[-236px] top-0"><CreditCard key={previousId} {...previous} className="[&_*]:invisible" /></div>
       </div>

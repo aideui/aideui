@@ -1,11 +1,13 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AddCircleLinear } from "@aideui/core/icons";
-import { CellActions, CellText, DataTable, StatusBadge, Toolbar, ToolbarActions, ToolbarSearchInput, ToolbarShowSelect } from "@aideui/core";
+import { Button, CellActions, CellText, DataTable, StatusBadge, Toolbar, ToolbarActions, ToolbarSearchInput, ToolbarSelectDropdown, ToolbarShowSelect } from "@aideui/core";
 import type { ColumnDef, StatusBadgeColor } from "@aideui/core";
-import { ProtaskDeleteDialog, ProtaskEditDialog, ProtaskFilterTrigger, ProtaskViewDialog } from "../../_shared/protask-actions";
+import { downloadCsv } from "../../_shared/download-csv";
+import { parseProtaskDate, ProtaskDeleteDialog, ProtaskEditDialog, ProtaskFormDialog, ProtaskViewDialog } from "../../_shared/protask-actions";
+import { useLocalList } from "../../_shared/use-local-list";
 import { MicellaneousPageHeader, MicellaneousTemplateShell } from "../_chrome";
 import { actions, type ActionRow } from "../_data";
 
@@ -22,6 +24,43 @@ const statusColor: Record<ActionRow["status"], StatusBadgeColor> = {
   Blocked: "red",
 };
 
+const pageSizeOptions = [3, 5, 10].map((size) => ({ label: String(size), value: String(size) }));
+const statusOptions = [
+  { label: "All status", value: "" },
+  ...(Object.keys(statusColor) as ActionRow["status"][]).map((status) => ({ label: status, value: status })),
+];
+const dateValue = (text: string) => {
+  const time = Date.parse(text);
+  return Number.isNaN(time) ? 0 : time;
+};
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const formatDate = (date: Date) => `${String(date.getDate()).padStart(2, "0")} ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
+const priorities = Object.keys(priorityColor) as ActionRow["priority"][];
+const statuses = Object.keys(statusColor) as ActionRow["status"][];
+const actionsPath = "/templates/micellaneous-template/actions";
+const matchOption = <T extends string>(options: T[], raw: string) => options.find((option) => option.toLowerCase() === raw.toLowerCase());
+
+type ActionValues = Omit<ActionRow, "id">;
+
+function parseActionValues(title: string, owner: string, due: string, status: string, priority: string): { error: string } | { data: ActionValues } {
+  const task = title.trim();
+  const person = owner.trim();
+  if (!task) return { error: "Task is required." };
+  if (task.length > 100) return { error: "Task must be 100 characters or fewer." };
+  if (!person) return { error: "Owner is required." };
+  const time = parseProtaskDate(due.trim());
+  if (!time) return { error: "Due date must be a valid date, for example 24 Jan 2026." };
+  const matchedStatus = status.trim() ? matchOption(statuses, status.trim()) : "Open";
+  if (!matchedStatus) return { error: `Status must be one of: ${statuses.join(", ")}.` };
+  const matchedPriority = priority.trim() ? matchOption(priorities, priority.trim()) : "Medium";
+  if (!matchedPriority) return { error: `Priority must be one of: ${priorities.join(", ")}.` };
+  return { data: { title: task, owner: person, due: formatDate(time), status: matchedStatus, priority: matchedPriority } };
+}
+
+function actionError(result: ReturnType<typeof parseActionValues>) {
+  return "error" in result ? result.error : undefined;
+}
+
 export default function MicellaneousActionsPage() {
   return (
     <Suspense fallback={null}>
@@ -33,16 +72,64 @@ export default function MicellaneousActionsPage() {
 function MicellaneousActionsContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [viewTarget, setViewTarget] = useState<ActionRow | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<ActionRow | null>(null);
-  const [editTarget, setEditTarget] = useState<ActionRow | null>(null);
+  const [items, setItems] = useState<ActionRow[]>(actions);
+  const nextActionNumber = useRef(Math.max(0, ...actions.map((row) => Number(row.id.replace(/\D/g, "")) || 0)) + 1);
+  const [viewId, setViewId] = useState<string | null>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [editId, setEditId] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
   const dialog = searchParams.get("dialog");
-  const queryTarget = actions[0];
+  const actionIds = searchParams.getAll("action");
+  const actionId = actionIds.length === 1 ? actionIds[0] : null;
+  const findTarget = (id: string | null, dialogNames: string[]) =>
+    items.find((row) => row.id === (id ?? (dialog && dialogNames.includes(dialog) ? actionId : null)));
+  const viewTarget = findTarget(viewId, ["view", "view-action"]);
+  const deleteTarget = findTarget(deleteId, ["delete", "delete-action"]);
+  const editTarget = findTarget(editId, ["edit", "edit-action"]);
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("");
+  const needle = query.trim().toLowerCase();
+  const { table, selectedItems, size, setSize, resetFilters, clearSelection } = useLocalList(items, {
+    initialSize: 5,
+    filter: (row) =>
+      (!status || row.status === status) &&
+      (!needle || [row.id, row.title, row.owner, row.priority].some((text) => text.toLowerCase().includes(needle))),
+    sortBy: {
+      id: (row) => row.id,
+      due: (row) => dateValue(row.due),
+    },
+  });
   const closeDialog = () => {
-    setViewTarget(null);
-    setDeleteTarget(null);
-    setEditTarget(null);
-    if (dialog) router.replace("/templates/micellaneous-template/actions");
+    setViewId(null);
+    setDeleteId(null);
+    setEditId(null);
+    setAddOpen(false);
+    if (dialog) router.replace(actionsPath);
+  };
+  const addAction = ([title = "", owner = "", due = "", priority = "", statusValue = ""]: string[]) => {
+    const result = parseActionValues(title, owner, due, statusValue, priority);
+    if ("error" in result) return;
+    const id = `ACT-${nextActionNumber.current++}`;
+    setItems((current) => [{ id, ...result.data }, ...current]);
+    setQuery("");
+    setStatus("");
+    resetFilters();
+    closeDialog();
+  };
+  const saveAction = ([title = "", owner = "", due = "", statusValue = ""]: string[]) => {
+    if (!editTarget) return closeDialog();
+    const result = parseActionValues(title, owner, due, statusValue, editTarget.priority);
+    if ("error" in result) return;
+    setItems((current) => current.map((row) => (row.id === editTarget.id ? { ...row, ...result.data } : row)));
+    clearSelection();
+    closeDialog();
+  };
+  const confirmDelete = () => {
+    if (deleteTarget) {
+      setItems((current) => current.filter((row) => row.id !== deleteTarget.id));
+      clearSelection();
+    }
+    closeDialog();
   };
 
   const columns: ColumnDef<ActionRow>[] = [
@@ -58,11 +145,11 @@ function MicellaneousActionsContent() {
       width: "w-[100px]",
       render: (row) => (
         <CellActions
-          actions={["eye", "pen", "trash"]}
+          actions={["eye", "pen", "trash"]} showKebab={false}
           onAction={(action) => {
-            if (action === "eye") setViewTarget(row);
-            if (action === "pen") setEditTarget(row);
-            if (action === "trash") setDeleteTarget(row);
+            if (action === "eye") setViewId(row.id);
+            if (action === "pen") setEditId(row.id);
+            if (action === "trash") setDeleteId(row.id);
           }}
         />
       ),
@@ -76,44 +163,94 @@ function MicellaneousActionsContent() {
           variant="collection"
           title="Table Action"
           current="Table Action"
-          primaryAction={{ label: "Add Action", icon: <AddCircleLinear size={18} /> }}
+          primaryAction={{ label: "Add Action", icon: <AddCircleLinear size={18} />, onClick: () => setAddOpen(true) }}
         />
         <Toolbar
           className="flex-col gap-4 lg:flex-row lg:items-center"
-          left={<ToolbarSearchInput placeholder="Search actions..." />}
-          right={<ToolbarActions><ProtaskFilterTrigger color="blue" /><ToolbarShowSelect value="10" /></ToolbarActions>}
+          locale="en"
+          left={
+            <ToolbarSearchInput
+              placeholder="Search actions..."
+              ariaLabel="Search actions"
+              value={query}
+              onChange={(next) => {
+                setQuery(next);
+                resetFilters();
+              }}
+            />
+          }
+          right={
+            <ToolbarActions>
+              <ToolbarSelectDropdown
+                value={status}
+                options={statusOptions}
+                onChange={(next) => {
+                  setStatus(next);
+                  resetFilters();
+                }}
+              />
+              <ToolbarShowSelect locale="en" value={String(size)} options={pageSizeOptions} onChange={(next) => setSize(Number(next))} />
+            </ToolbarActions>
+          }
+          selection={{
+            count: selectedItems.length,
+            onClear: clearSelection,
+            actions: (
+              <Button color="blue" variant="tertiary" size="sm" onClick={() => downloadCsv("actions-selected.csv", selectedItems)}>
+                Export selected
+              </Button>
+            ),
+          }}
         />
-        <DataTable<ActionRow> title="Action Board" subtitle="Table and row action pattern" columns={columns} rows={actions} showCheckbox showPagination currentPage={1} totalPages={3} paginationLabel="Showing 1-4 from 24" />
+        <DataTable<ActionRow> locale="en" title="Action Board" subtitle="Table and row action pattern" columns={columns} {...table} />
         <ProtaskDeleteDialog
-          open={Boolean(deleteTarget) || dialog === "delete" || dialog === "delete-action"}
+          open={!!deleteTarget}
           title="Delete Action?"
-          description="Do you want to delete this action? This action can't be undone."
+          description={`Delete “${deleteTarget?.title}” from this demo?`}
           onClose={closeDialog}
+          onConfirm={confirmDelete}
         />
         <ProtaskViewDialog
-          open={Boolean(viewTarget) || dialog === "view" || dialog === "view-action"}
+          open={!!viewTarget}
           title="Action Details"
           fields={[
-            { label: "ID", value: (viewTarget ?? queryTarget).id },
-            { label: "Task", value: (viewTarget ?? queryTarget).title },
-            { label: "Owner", value: (viewTarget ?? queryTarget).owner },
-            { label: "Due Date", value: (viewTarget ?? queryTarget).due },
-            { label: "Priority", value: (viewTarget ?? queryTarget).priority },
-            { label: "Status", value: (viewTarget ?? queryTarget).status },
+            { label: "ID", value: viewTarget?.id ?? "" },
+            { label: "Task", value: viewTarget?.title ?? "" },
+            { label: "Owner", value: viewTarget?.owner ?? "" },
+            { label: "Due Date", value: viewTarget?.due ?? "" },
+            { label: "Priority", value: viewTarget?.priority ?? "" },
+            { label: "Status", value: viewTarget?.status ?? "" },
           ]}
           onClose={closeDialog}
         />
         <ProtaskEditDialog
-          open={Boolean(editTarget) || dialog === "edit" || dialog === "edit-action"}
+          open={!!editTarget}
           title="Edit Action"
           description="Update the row action fields before saving."
           fields={[
-            { label: "Task", value: (editTarget ?? queryTarget).title },
-            { label: "Owner", value: (editTarget ?? queryTarget).owner },
-            { label: "Due Date", value: (editTarget ?? queryTarget).due },
-            { label: "Status", value: (editTarget ?? queryTarget).status },
+            { label: "Task", value: editTarget?.title ?? "" },
+            { label: "Owner", value: editTarget?.owner ?? "" },
+            { label: "Due Date", value: editTarget?.due ?? "" },
+            { label: "Status", value: editTarget?.status ?? "" },
           ]}
+          validate={([title = "", owner = "", due = "", statusValue = ""]) => actionError(parseActionValues(title, owner, due, statusValue, ""))}
           onClose={closeDialog}
+          onConfirm={saveAction}
+        />
+        <ProtaskFormDialog
+          open={addOpen || dialog === "add" || dialog === "add-action"}
+          title="Add Action"
+          submitLabel="Add Action"
+          fields={[
+            { label: "Task", value: "" },
+            { label: "Owner", value: "" },
+            { label: "Due Date", value: "", placeholder: "24 Jan 2026" },
+            { label: "Priority", value: "", placeholder: "High, Medium or Low (default Medium)", optional: true },
+            { label: "Status", value: "", placeholder: "Open, In Review, Done or Blocked (default Open)", optional: true },
+          ]}
+          validate={([title = "", owner = "", due = "", priority = "", statusValue = ""]) => actionError(parseActionValues(title, owner, due, statusValue, priority))}
+          onClose={closeDialog}
+          onConfirm={addAction}
         />
       </div>
     </MicellaneousTemplateShell>

@@ -1,12 +1,11 @@
 "use client";
 
-import { PagedDataTable } from "../../../_shared/paged-data-table";
+import { useRouter } from "next/navigation";
 
 import { AppLayout, ChartHeader, GroupedBarChart, Panel } from "@aideui/core";
 import { KpiMetrics } from "@/blocks/kpi-metrics/kpi-metrics";
 import { TrendChart } from "@/blocks/trend-chart/trend-chart";
 import { CompositionCard } from "@/blocks/composition-card/composition-card";
-import { RecentRecords } from "@/blocks/recent-records/recent-records";
 import { RankingList } from "@/blocks/ranking-list/ranking-list";
 import { DashboardHeader } from "@/app/templates/_shared/dashboard-header";
 
@@ -20,100 +19,42 @@ import {
   MouseBoldDuotone,
   GameboyBoldDuotone,
   KeyboardBoldDuotone,
-  CalendarMinimalisticLinear,
-  AltArrowRightLinear,
-  EyeLinear,
-  TrashBinMinimalisticLinear,
-  FilterLinear,
 } from "@aideui/core/icons";
 import {
   Button,
   BarChartStatCard,
   HalfDonutChart,
   PieChart,
-  DataTable,
-  CellImageText,
-  CellText,
-  CellTextSubtitle,
-  StatusBadge,
-  KebabMenu,
-  IconButton,
-    ChartListItem,
+  ChartListItem,
   PlusIcon,
 } from "@aideui/core";
-import type { AppLayoutMenuItem, ColumnDef, StatusBadgeColor } from "@aideui/core";
-import { mainProfile, orders, topProducts, regions, groupedStatisticBarData, groupedStatisticSeries, groupedStatisticTooltip, type OrderRow } from "../_shared";
+import type { AppLayoutMenuItem } from "@aideui/core";
+import { mainProfile, topProducts, regions, groupedStatisticBarData, groupedStatisticSeries, groupedStatisticTooltip } from "../_shared";
+import { SampleDataNote } from "../_shared/sample-data-note";
+import { RecentRecords } from "@/blocks/recent-records/recent-records";
+import { NEW_ORDER_HREF, RecentOrdersPanel } from "../_shared/order-actions";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Dashboard", href: "/templates/dashboards/ecommerce-3" },
-  { icon: <BoxBoldDuotone size={20} />, label: "Product", href: "#product" },
-  { icon: <BagBoldDuotone size={20} />, label: "Orders", href: "#orders" },
-  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Customers", href: "#customers" },
-  { icon: <ShopBoldDuotone size={20} />, label: "Seller", href: "#seller" },
-  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "#file" },
+  { icon: <BoxBoldDuotone size={20} />, label: "Product", href: "/templates/ecommerce/products" },
+  { icon: <BagBoldDuotone size={20} />, label: "Orders", href: "/templates/ecommerce/orders" },
+  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Customers", href: "/templates/ecommerce/customers" },
+  { icon: <ShopBoldDuotone size={20} />, label: "Seller", href: "/templates/ecommerce/sellers" },
+  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "/templates/micellaneous-template/files" },
 ];
 
 const favoriteItems: AppLayoutMenuItem[] = [
-  { icon: <MouseBoldDuotone size={20} />, label: "Logic Wireless Mouse", href: "#mouse" },
-  { icon: <GameboyBoldDuotone size={20} />, label: "PS Controller", href: "#ps" },
-  { icon: <KeyboardBoldDuotone size={20} />, label: "Ximi Keyboard", href: "#kb" },
-];
-
-const orderStatusColor: Record<OrderRow["status"], StatusBadgeColor> = {
-  Processing: "yellow",
-  Canceled: "red",
-  Shiped: "blue",
-  Success: "green",
-  Delivered: "green",
-};
-
-const orderColumns: ColumnDef<OrderRow>[] = [
-  {
-    key: "product",
-    header: "Product",
-    sortable: true,
-    flex: true,
-    render: (row) => <CellImageText src={row.productImg} title={row.product} subtitle={row.productSubtitle ?? ""} />,
-  },
-  {
-    key: "customer",
-    header: "Customer",
-    width: "w-[200px]",
-    render: (row) => <CellTextSubtitle title={row.customer} subtitle={row.customerEmail} />,
-  },
-  {
-    key: "total",
-    header: "Total",
-    sortable: true,
-    width: "w-[120px]",
-    render: (row) => <CellText>{row.total}</CellText>,
-  },
-  {
-    key: "status",
-    header: "Status",
-    sortable: true,
-    width: "w-[140px]",
-    render: (row) => <StatusBadge label={row.status} color={orderStatusColor[row.status]} />,
-  },
-  {
-    key: "actions",
-    header: "",
-    width: "w-[80px]",
-    render: () => (
-      <div className="flex items-center gap-2">
-        <IconButton variant="ghost" shape="square" size="sm"><EyeLinear size={14} /></IconButton>
-        <IconButton variant="ghost" shape="square" size="sm"><TrashBinMinimalisticLinear size={14} /></IconButton>
-      </div>
-    ),
-  },
+  { icon: <MouseBoldDuotone size={20} />, label: "Categories", href: "/templates/ecommerce/categories" },
+  { icon: <GameboyBoldDuotone size={20} />, label: "Add product", href: "/templates/ecommerce/products/new" },
+  { icon: <KeyboardBoldDuotone size={20} />, label: "Add order", href: "/templates/ecommerce/orders/new" },
 ];
 
 export default function Ecommerce3Page() {
+  const router = useRouter();
   return (
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="light"
       accent="black"
       profilePosition="topbar"
@@ -125,13 +66,12 @@ export default function Ecommerce3Page() {
         {/* Page header */}
         <DashboardHeader className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-fg-black">Dashboard</h1>
+            <h1 className="wrap-anywhere text-2xl font-semibold text-fg-black">Dashboard</h1>
             <p className="text-sm text-fg-grey-500">Hello John, here&apos;s what happen with your store</p>
           </div>
           <div className="flex items-center gap-3">
-            <Button variant="tertiary" iconLeft={<CalendarMinimalisticLinear size={16} />}>Select Dates</Button>
-            <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
-            <Button color="black" iconLeft={<PlusIcon size={16} />}>Add Order</Button>
+            <SampleDataNote />
+            <Button color="black" iconLeft={<PlusIcon size={16} />} onClick={() => router.push(NEW_ORDER_HREF)}>Add Order</Button>
           </div>
         </DashboardHeader>
 
@@ -151,7 +91,6 @@ export default function Ecommerce3Page() {
                 <h3 className="text-sm font-medium text-fg-black">Target</h3>
                 <p className="text-sm text-fg-grey-500">Revenue target</p>
               </div>
-              <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
             </div>
             <HalfDonutChart
               segments={[{ value: 60.02, color: "var(--fg-violet-500)" }]}
@@ -196,7 +135,6 @@ export default function Ecommerce3Page() {
                 <h3 className="text-sm font-medium text-fg-black">All Expenses</h3>
                 <p className="text-sm text-fg-grey-500">Based on categories</p>
               </div>
-              <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
             </div>
             <div className="flex justify-center">
               <PieChart
@@ -230,7 +168,6 @@ export default function Ecommerce3Page() {
             density="compact"
             title="Top Product"
             subtitle="Based on Sales"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {topProducts.map((p) => (
@@ -255,7 +192,6 @@ export default function Ecommerce3Page() {
             density="compact"
             title="Top Category"
             subtitle="Based on sales"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {[
@@ -284,27 +220,13 @@ export default function Ecommerce3Page() {
         {/* Recent Orders + Top Region */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <RecentRecords className="lg:col-span-2">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-sm font-medium text-fg-black">Recent Orders</h3>
-                <p className="text-sm text-fg-grey-500">Recent orders</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button variant="tertiary" size="sm" iconLeft={<FilterLinear size={14} />}>Filters</Button>
-                <Button color="black" size="sm" iconRight={<AltArrowRightLinear size={14} />}>See More</Button>
-              </div>
-            </div>
-            <PagedDataTable<OrderRow>
-              columns={orderColumns}
-              rows={orders}
-            />
+            <RecentOrdersPanel accent="black" />
           </RecentRecords>
 
           <RankingList
             density="compact"
             title="Top Region"
             subtitle="Sales by region"
-            action={<KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {regions.map((r) => (

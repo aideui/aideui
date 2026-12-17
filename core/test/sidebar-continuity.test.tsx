@@ -300,3 +300,37 @@ for (const motion of ["auto", "none"] as const) {
     }
   });
 }
+
+test("desktop hamburger owns the only sidebar toggle and reports the actual collapsed state", async () => {
+  const dom = installDom();
+  const root = createRoot(document.getElementById("root")!);
+  try {
+    for (const language of ["zh-CN", "en-US"] as const) {
+      await act(async () => root.render(
+        <PathnameContext.Provider value="/preview">
+          <AppLayout menuSections={sections} topbarLeftMode="hamburger" language={language} motion="none">
+            <main>Content</main>
+          </AppLayout>
+        </PathnameContext.Provider>,
+      ));
+      const toggles = document.querySelectorAll<HTMLButtonElement>('button[aria-controls="forge-app-sidebar"]');
+      assert.equal(toggles.length, 1);
+      const trigger = toggles[0];
+      assert.ok(trigger.hasAttribute("data-forge-menu-trigger"));
+      trigger.focus();
+      for (const expanded of [true, false]) {
+        const expected = language === "en-US"
+          ? (expanded ? "Collapse main navigation" : "Expand main navigation")
+          : (expanded ? "收起主导航" : "展开主导航");
+        assert.equal(trigger.getAttribute("aria-label"), expected);
+        assert.equal(trigger.getAttribute("aria-expanded"), String(expanded));
+        assert.equal(document.getElementById("forge-app-sidebar")?.dataset.collapsed, String(!expanded));
+        await act(async () => trigger.click());
+        assert.equal(document.activeElement, trigger);
+      }
+    }
+  } finally {
+    await act(async () => root.unmount());
+    dom.window.close();
+  }
+});

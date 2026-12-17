@@ -7,11 +7,9 @@ import {
   BagBoldDuotone,
   UsersGroupTwoRoundedBoldDuotone,
   ShopBoldDuotone,
-  MouseBoldDuotone,
-  GameboyBoldDuotone,
-  KeyboardBoldDuotone,
 } from "@aideui/core/icons";
 import type { AppLayoutMenuItem } from "@aideui/core";
+import { ShopRecordsProvider, useShopRecords } from "./ecommerce/_shop-records";
 
 const menuItems: AppLayoutMenuItem[] = [
   {
@@ -28,12 +26,6 @@ const menuItems: AppLayoutMenuItem[] = [
   { icon: <ShopBoldDuotone size={20} />, label: "Seller", href: "/templates/ecommerce/sellers" },
 ];
 
-const favoriteItems: AppLayoutMenuItem[] = [
-  { icon: <MouseBoldDuotone size={20} />, label: "Logic Wireless Mouse", href: "/templates/ecommerce/products/logic-mouse" },
-  { icon: <GameboyBoldDuotone size={20} />, label: "PS Controller", href: "/templates/ecommerce/products/ps-controller" },
-  { icon: <KeyboardBoldDuotone size={20} />, label: "Ximi Keyboard", href: "/templates/ecommerce/products/ximi-keyboard" },
-];
-
 const profile = {
   avatar: "https://i.pravatar.cc/150?u=forge-user",
   name: "Alex Morgan",
@@ -41,6 +33,16 @@ const profile = {
 };
 
 export default function AppLayoutRoot({ children }: { children: ReactNode }) {
+  return <ShopRecordsProvider><ShopLayout>{children}</ShopLayout></ShopRecordsProvider>;
+}
+
+function ShopLayout({ children }: { children: ReactNode }) {
+  const { productList } = useShopRecords();
+  const favoriteItems: AppLayoutMenuItem[] = productList.slice(0, 3).map(product => ({
+    icon: <BoxBoldDuotone size={20} />,
+    label: product.name,
+    href: `/templates/ecommerce/products/${product.id}`,
+  }));
   return (
     <AppLayout
       mode="light"
@@ -49,7 +51,7 @@ export default function AppLayoutRoot({ children }: { children: ReactNode }) {
       menuItems={menuItems}
       favoriteItems={favoriteItems}
       profile={profile}
-      teamName="AideUI Studio"
+      appName="AideUI Studio"
       teamAvatar="https://i.pravatar.cc/150?u=team"
       teamMemberCount={12}
       notifications={99}

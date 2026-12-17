@@ -25,4 +25,6 @@ export default function Example() {
 | tokenRank | 否 | `RankItem[] \| undefined` |
 | chatRank | 否 | `RankItem[] \| undefined` |
 | userRank | 否 | `RankItem[] \| undefined` |
+| onCreate | 否 | `((kind: "agent" \| "workflow" \| "knowledge" \| "web" \| "tool" \| "model") => void) \| undefined` |
+| onRankAction | 否 | `((action: "view" \| "export", ranking: "token" \| "chat" \| "user", items: RankItem[]) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

@@ -9,18 +9,41 @@
 (props: ReviewItemRegular | ReviewItemCard) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="regular"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `variant` | 否 | `"regular" \| "card" \| undefined` |  |
-| `avatar` | 是 | `string` |  |
-| `name` | 是 | `string` |  |
-| `date` | 是 | `string` |  |
-| `rating` | 是 | `number` |  |
-| `content` | 是 | `string` |  |
-| `ratingLabel` | 否 | `string \| undefined` |  |
-| `images` | 否 | `string[] \| undefined` |  |
-| `overflowImageCount` | 否 | `number \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
+| `variant` | 选填 | `"regular" \| undefined` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `avatar` | 必填 | `string` |  |
+| `name` | 必填 | `string` |  |
+| `date` | 必填 | `string` |  |
+| `rating` | 必填 | `number` |  |
+| `content` | 必填 | `string` |  |
+| `ratingLabel` | 选填 | `string \| undefined` |  |
+| `images` | 选填 | `string[] \| undefined` |  |
+| `overflowImageCount` | 选填 | `number \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+
+### `variant="card"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"card"` |  |
+| `onMenuClick` | 选填 | `(() => void) \| undefined` |  |
+| `menuLabel` | 选填 | `string \| undefined` |  |
+| `width` | 选填 | `CardWidth \| undefined` | Use full to fill dashboard/grid columns. Use fixed only for Figma-size showcases. |
+| `avatar` | 必填 | `string` |  |
+| `name` | 必填 | `string` |  |
+| `date` | 必填 | `string` |  |
+| `rating` | 必填 | `number` |  |
+| `content` | 必填 | `string` |  |
+| `ratingLabel` | 选填 | `string \| undefined` |  |
+| `images` | 选填 | `string[] \| undefined` |  |
+| `overflowImageCount` | 选填 | `number \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## 选型
 

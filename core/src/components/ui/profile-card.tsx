@@ -61,9 +61,10 @@ export function ProfileCard({
         ? "text-white"
         : "text-fg-grey-700";
 
+  const Root = onClick ? "button" : "div";
   return (
-    <button
-      type="button"
+    <Root
+      type={onClick ? "button" : undefined}
       onClick={onClick}
       className={cn(
         "w-full p-4 rounded-xl inline-flex items-center gap-3 transition-colors text-left",
@@ -96,9 +97,9 @@ export function ProfileCard({
           </span>
         )}
       </div>
-      <span className={cn("w-6 h-6 flex items-center justify-center shrink-0", arrowClass)}>
+      {onClick && <span className={cn("w-6 h-6 flex items-center justify-center shrink-0", arrowClass)}>
         <AltArrowDownLinear size={16} />
-      </span>
-    </button>
+      </span>}
+    </Root>
   );
 }

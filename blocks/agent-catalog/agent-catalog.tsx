@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type CSSProperties } from "react";
-import { Breadcrumbs, Button, ButtonGroup, ConfirmationDialog, IconButton, Modal, PageTitleToolbar, PlusIcon, SelectOption, StatusBadge, TextField } from "@aideui/core";
+import { useLocalPage, Breadcrumbs, Button, ButtonGroup, ConfirmationDialog, IconButton, Modal, PageTitleToolbar, PlusIcon, SelectOption, StatusBadge, TextField } from "@aideui/core";
 import { ChatRoundLinear, PenLinear, TrashBinMinimalisticLinear } from "@aideui/core/icons";
 
 export interface AppAgent {
@@ -96,7 +96,7 @@ function FolderSidebar({ folders, selectedId, onSelect, onCreate }: { folders: A
           <h3 className="text-sm font-medium text-fg-black">目录</h3>
           <button type="button" className="text-xs text-fg-blue-700 hover:underline" onClick={() => setCreating(value => !value)}>{creating ? "取消" : "新建"}</button>
         </div>
-        <input className="mt-2 h-8 w-full rounded-lg border border-fg-grey-200 px-2 text-xs outline-none focus:border-fg-blue-400" placeholder="搜索目录" value={query} onChange={event => setQuery(event.target.value)} />
+        <input className="mt-2 h-8 w-full rounded-lg border border-fg-grey-200 px-2 text-xs outline-none focus:border-fg-blue-400" aria-label="搜索目录" placeholder="搜索目录" value={query} onChange={event => setQuery(event.target.value)} />
         {creating ? <div className="mt-2 flex flex-col gap-2">
           <TextField value={name} onChange={setName} placeholder="文件夹名称" />
           <Button color="blue" size="sm" disabled={!name.trim()} onClick={() => { onCreate(name.trim()); setName(""); setCreating(false); }}>创建到当前目录下</Button>
@@ -113,8 +113,8 @@ function FolderSidebar({ folders, selectedId, onSelect, onCreate }: { folders: A
   </aside>;
 }
 
-function AgentCard({ agent, onDelete }: { agent: AppAgent; onDelete: () => void }) {
-  return <article className="flex h-full min-h-[168px] cursor-pointer flex-col rounded-2xl border border-fg-grey-200 bg-background p-4 transition-colors hover:border-fg-grey-300">
+function AgentCard({ agent, onDelete, onAction }: { onAction?: AgentCatalogProps["onAction"]; agent: AppAgent; onDelete: () => void }) {
+  return <article className="flex h-full min-h-[168px] flex-col rounded-2xl border border-fg-grey-200 bg-background p-4 transition-colors hover:border-fg-grey-300">
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-start gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -135,9 +135,9 @@ function AgentCard({ agent, onDelete }: { agent: AppAgent; onDelete: () => void 
     <div className="mt-4 flex items-center justify-between gap-2 border-t border-fg-grey-100 pt-3">
       <div className="min-w-0 flex-1 text-xs text-fg-grey-600">更新 {formatDate(agent.updatedAt)}</div>
       <div className="flex shrink-0 items-center gap-1">
-        <IconButton variant="ghost" shape="square" size="sm" aria-label="调试对话"><ChatRoundLinear size={16} /></IconButton>
-        <IconButton variant="ghost" shape="square" size="sm" aria-label="设置"><SettingsLinearIcon size={16} /></IconButton>
-        <IconButton variant="ghost" shape="square" size="sm" aria-label="编辑"><PenLinear size={16} /></IconButton>
+        <IconButton variant="ghost" shape="square" size="sm" aria-label="调试对话" disabled={!onAction} onClick={() => onAction?.("debug", agent)}><ChatRoundLinear size={16} /></IconButton>
+        <IconButton variant="ghost" shape="square" size="sm" aria-label="设置" disabled={!onAction} onClick={() => onAction?.("settings", agent)}><SettingsLinearIcon size={16} /></IconButton>
+        <IconButton variant="ghost" shape="square" size="sm" aria-label="编辑" disabled={!onAction} onClick={() => onAction?.("edit", agent)}><PenLinear size={16} /></IconButton>
         <IconButton variant="ghost" shape="square" size="sm" aria-label="删除" onClick={onDelete}><TrashBinMinimalisticLinear size={16} /></IconButton>
       </div>
     </div>
@@ -166,17 +166,18 @@ export interface AgentCatalogProps {
   agents?: AppAgent[];
   folders?: AgentFolder[];
   templates?: AgentTemplate[];
+  onCreate?: () => void;
+  onAction?: (action: "debug" | "settings" | "edit", agent: AppAgent) => void;
   className?: string;
 }
 
-export function AgentCatalog({ agents: initialAgents = defaultAppAgents, folders: initialFolders = defaultAgentFolders, templates = defaultAgentTemplates, className = "" }: AgentCatalogProps) {
+export function AgentCatalog({ agents: initialAgents = defaultAppAgents, folders: initialFolders = defaultAgentFolders, templates = defaultAgentTemplates, onCreate, onAction, className = "" }: AgentCatalogProps) {
   const [agents, setAgents] = useState(initialAgents);
   const [folders, setFolders] = useState(initialFolders);
   const [folderId, setFolderId] = useState(initialFolders[0]?.id ?? "default");
   const [filterIndex, setFilterIndex] = useState(0);
   const [sortKey, setSortKey] = useState<"update" | "name">("update");
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [deleting, setDeleting] = useState<AppAgent | null>(null);
 
@@ -189,9 +190,7 @@ export function AgentCatalog({ agents: initialAgents = defaultAppAgents, folders
       .filter(agent => !text || `${agent.name} ${agent.description} ${agent.owner}`.toLowerCase().includes(text))
       .sort((left, right) => sortKey === "name" ? left.name.localeCompare(right.name, "zh-CN") : right.updatedAt.localeCompare(left.updatedAt));
   }, [agents, folderId, filterIndex, query, sortKey]);
-  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const safePage = Math.min(page, pageCount);
-  const paged = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+  const { rows: paged, currentPage: safePage, totalPages: pageCount, onPageChange: setPage } = useLocalPage(filtered, pageSize);
   const folderEmpty = !agents.some(agent => agent.folderId === folderId);
 
   function applyTemplate(template: AgentTemplate) {
@@ -208,7 +207,7 @@ export function AgentCatalog({ agents: initialAgents = defaultAppAgents, folders
       askAi={{ placeholder: "问问应用智能体…", suggestions: ["哪些智能体还没发布？", "帮我找处理发票的智能体"], onSend: () => "根目录下有 3 个未发布的智能体：运维故障分析、招聘初筛、标书要点梳理。处理发票可以用「发票信息提取」，它是已发布的高级工作流。" }}
       actions={<div className="flex flex-wrap items-center gap-2">
         <Button color="blue" variant="tertiary" onClick={() => setTemplateOpen(true)}>从模板创建</Button>
-        <Button color="blue" iconLeft={<PlusIcon size={16} />}>新建应用智能体</Button>
+        <Button color="blue" iconLeft={<PlusIcon size={16} />} disabled={!onCreate} onClick={onCreate}>新建应用智能体</Button>
       </div>}
       className="flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0 [&>div:first-child]:sm:min-w-48 [&>div:last-child]:sm:flex-wrap"
     />
@@ -219,7 +218,7 @@ export function AgentCatalog({ agents: initialAgents = defaultAppAgents, folders
           <ButtonGroup items={filterTabs} activeIndex={filterIndex} color="blue" shape="pill" onChange={index => { setFilterIndex(index); setPage(1); }} />
           <div className="flex flex-wrap items-center gap-3">
             <SelectOption color="blue" width="160px" value={sortKey} options={[{ value: "update", label: "按更新时间" }, { value: "name", label: "按名称" }]} onChange={value => { setSortKey(value === "name" ? "name" : "update"); setPage(1); }} className="!gap-0" />
-            <div className="w-[240px] shrink-0"><TextField color="blue" placeholder="搜索名称 / 描述 / 创建人" value={query} onChange={value => { setQuery(value); setPage(1); }} className="!gap-0" /></div>
+            <div className="w-[240px] shrink-0"><TextField color="blue" aria-label="搜索名称 / 描述 / 创建人" placeholder="搜索名称 / 描述 / 创建人" value={query} onChange={value => { setQuery(value); setPage(1); }} className="!gap-0" /></div>
             <span className="shrink-0 text-sm text-fg-grey-600">共 {filtered.length} 个{filtered.length > pageSize ? ` · 第 ${safePage}/${pageCount} 页` : null}</span>
           </div>
         </div>
@@ -228,7 +227,7 @@ export function AgentCatalog({ agents: initialAgents = defaultAppAgents, folders
             {folderEmpty ? <div className="flex flex-col items-center gap-3 text-sm text-fg-grey-600">
               <p>当前目录暂无应用智能体</p>
               <div className="flex flex-wrap justify-center gap-2">
-                <Button color="blue" size="sm" iconLeft={<PlusIcon size={16} />}>新建应用智能体</Button>
+                <Button color="blue" size="sm" iconLeft={<PlusIcon size={16} />} disabled={!onCreate} onClick={onCreate}>新建应用智能体</Button>
                 <Button color="blue" size="sm" variant="tertiary" onClick={() => setTemplateOpen(true)}>从模板创建</Button>
               </div>
             </div> : <div className="flex flex-col items-center gap-3 text-sm text-fg-grey-600">
@@ -236,12 +235,12 @@ export function AgentCatalog({ agents: initialAgents = defaultAppAgents, folders
               <Button color="blue" size="sm" variant="tertiary" onClick={() => { setFilterIndex(0); setQuery(""); }}>清除筛选</Button>
             </div>}
           </div> : <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {paged.map(agent => <AgentCard key={agent.id} agent={agent} onDelete={() => setDeleting(agent)} />)}
+            {paged.map(agent => <AgentCard key={agent.id} agent={agent} onAction={onAction} onDelete={() => setDeleting(agent)} />)}
           </div>}
           {filtered.length > pageSize ? <div className="mt-4 flex items-center justify-end gap-2 border-t border-fg-grey-100 pt-3 text-sm">
-            <Button color="blue" variant="tertiary" size="sm" disabled={safePage <= 1} onClick={() => setPage(current => Math.max(1, current - 1))}>上一页</Button>
+            <Button color="blue" variant="tertiary" size="sm" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>上一页</Button>
             <span className="tabular-nums text-fg-grey-600">{safePage} / {pageCount}</span>
-            <Button color="blue" variant="tertiary" size="sm" disabled={safePage >= pageCount} onClick={() => setPage(current => Math.min(pageCount, current + 1))}>下一页</Button>
+            <Button color="blue" variant="tertiary" size="sm" disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)}>下一页</Button>
           </div> : null}
         </div>
       </div>

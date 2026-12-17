@@ -48,6 +48,7 @@ export function BarUpsideDownChart({
   const maxLower = maxOf(data.map((d) => d.lowerValue), 1);
   const maxValue = Math.max(maxUpper, maxLower);
 
+  const percent = (value: number) => Number.isFinite(value) && value > 0 ? (value / maxValue) * 100 : 0;
   const barClasses =
     barWidth === "thin" ? "w-2 rounded-full" : "w-8 rounded-lg";
 
@@ -55,8 +56,8 @@ export function BarUpsideDownChart({
     <div className={cn("inline-flex w-full items-start", height)}>
       {data.map((item, i) => {
         const isActive = i === activeIndex;
-        const upperPct = (item.upperValue / maxValue) * 100;
-        const lowerPct = (item.lowerValue / maxValue) * 100;
+        const upperPct = percent(item.upperValue);
+        const lowerPct = percent(item.lowerValue);
 
         return (
           <div

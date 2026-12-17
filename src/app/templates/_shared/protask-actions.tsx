@@ -6,15 +6,12 @@ import {
   BarChart,
   Button,
   ConfirmationDialog,
-  FilterGroup,
-  FilterPanel,
-  FilterTrigger,
   SelectOption,
   TextArea,
   TextField,
   type AccentColor,
 } from "@aideui/core";
-import { CloudUploadLinear, Pen2Linear, TrashBinMinimalisticLinear } from "@aideui/core/icons";
+import { Pen2Linear, TrashBinMinimalisticLinear } from "@aideui/core/icons";
 import { Modal } from "./modal";
 import { CalendarMinimalisticBoldIcon } from "@solar-icons/react";
 
@@ -38,11 +35,13 @@ export function ProtaskDeleteDialog({
   title,
   description,
   onClose,
+  onConfirm,
 }: {
   open: boolean;
   title: string;
   description: string;
   onClose: () => void;
+  onConfirm: () => void;
 }) {
   return (
     <Modal open={open} onClose={onClose} width="w-[520px]">
@@ -55,9 +54,93 @@ export function ProtaskDeleteDialog({
         icon={<TrashBinMinimalisticLinear size={32} color="currentColor" />}
         layout="spread"
         onCancel={onClose}
-        onConfirm={onClose}
+        onConfirm={onConfirm}
       />
     </Modal>
+  );
+}
+
+// Date-only fields must round-trip even on machines west of UTC.
+export function parseProtaskDate(input: string): Date | null {
+  const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input);
+  const display = /^(\d{1,2})\s+([a-z]{3})\s+(\d{4})$/i.exec(input);
+  if (!iso && !display) return null;
+  const year = Number(iso?.[1] ?? display?.[3]);
+  const month = iso ? Number(iso[2]) - 1 : months.indexOf(display?.[2].toLowerCase() ?? "");
+  const day = Number(iso?.[3] ?? display?.[1]);
+  const date = new Date(year, month, day);
+  return date.getFullYear() === year && date.getMonth() === month && date.getDate() === day ? date : null;
+}
+
+type ProtaskDraftField = { label: string; value?: string; placeholder?: string; optional?: boolean };
+
+function ProtaskDraftBody({
+  fields,
+  onConfirm,
+  validate,
+  onClose,
+  description,
+  confirmLabel,
+  confirmIcon,
+}: {
+  fields: ProtaskDraftField[];
+  onConfirm: (values: string[]) => void;
+  validate?: (values: string[]) => string | undefined;
+  onClose: () => void;
+  description?: string;
+  confirmLabel: string;
+  confirmIcon?: ReactNode;
+}) {
+  const [draft, setDraft] = useState(() => fields.map((field) => field.value ?? ""));
+  const [error, setError] = useState<string | undefined>();
+
+  const submit = () => {
+    const values = fields.map((_, index) => (draft[index] ?? "").trim());
+    const missing = fields.findIndex((field, index) => !field.optional && values[index] === "");
+    const message = missing >= 0 ? `${fields[missing].label} is required` : validate?.(values);
+    if (message) {
+      setError(message);
+      return;
+    }
+    onConfirm(values);
+  };
+
+  return (
+    <>
+      <div className="flex flex-col gap-5 p-6">
+        {description ? (
+          <p className="text-sm font-normal leading-5 tracking-fg text-fg-grey-700">{description}</p>
+        ) : null}
+        {error ? (
+          <p role="alert" className="rounded-xl bg-fg-red-100 px-4 py-3 text-sm font-medium leading-5 tracking-fg text-fg-red">
+            {error}
+          </p>
+        ) : null}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {fields.map((field, index) => (
+            <TextField
+              key={field.label}
+              label={field.label}
+              value={draft[index] ?? ""}
+              placeholder={field.placeholder}
+              onChange={(value) => {
+                setDraft((current) => current.map((item, itemIndex) => (itemIndex === index ? value : item)));
+                setError(undefined);
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="flex justify-end gap-3 border-t border-fg-grey-200 p-6">
+        <Button color="grey" variant="tertiary" onClick={onClose}>
+          Cancel
+        </Button>
+        <Button iconLeft={confirmIcon} onClick={submit}>
+          {confirmLabel}
+        </Button>
+      </div>
+    </>
   );
 }
 
@@ -68,41 +151,31 @@ export function ProtaskEditDialog({
   fields,
   onClose,
   onConfirm,
+  validate,
   confirmLabel = "Save Changes",
 }: {
   open: boolean;
   title: string;
   description: string;
-  fields: Array<{ label: string; value: string; placeholder?: string }>;
+  fields: Array<{ label: string; value: string; placeholder?: string; optional?: boolean }>;
   onClose: () => void;
-  onConfirm?: () => void;
+  onConfirm: (values: string[]) => void;
+  validate?: (values: string[]) => string | undefined;
   confirmLabel?: string;
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} width="w-[620px]">
-      <div className="flex flex-col gap-5 p-6">
-        <p className="text-sm font-normal leading-5 tracking-fg text-fg-grey-700">
-          {description}
-        </p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {fields.map((field) => (
-            <TextField
-              key={field.label}
-              label={field.label}
-              value={field.value}
-              placeholder={field.placeholder}
-            />
-          ))}
-        </div>
-      </div>
-      <div className="flex justify-end gap-3 border-t border-fg-grey-200 p-6">
-        <Button color="grey" variant="tertiary" onClick={onClose}>
-          Cancel
-        </Button>
-        <Button iconLeft={<Pen2Linear size={18} />} onClick={onConfirm ?? onClose}>
-          {confirmLabel}
-        </Button>
-      </div>
+      {open ? (
+        <ProtaskDraftBody
+          fields={fields}
+          onConfirm={onConfirm}
+          validate={validate}
+          onClose={onClose}
+          description={description}
+          confirmLabel={confirmLabel}
+          confirmIcon={<Pen2Linear size={18} />}
+        />
+      ) : null}
     </Modal>
   );
 }
@@ -138,9 +211,11 @@ export function ProtaskViewDialog({
 export function ProtaskSaveChangesDialog({
   open,
   onClose,
+  onConfirm,
 }: {
   open: boolean;
   onClose: () => void;
+  onConfirm: () => void;
 }) {
   return (
     <Modal open={open} onClose={onClose} width="w-[480px]">
@@ -153,7 +228,7 @@ export function ProtaskSaveChangesDialog({
         icon={<span className="text-3xl font-semibold leading-none text-fg-yellow">!</span>}
         layout="spread"
         onCancel={onClose}
-        onConfirm={onClose}
+        onConfirm={onConfirm}
       />
     </Modal>
   );
@@ -165,238 +240,200 @@ export function ProtaskFormDialog({
   fields,
   submitLabel,
   onClose,
+  onConfirm,
+  validate,
 }: {
   open: boolean;
   title: string;
-  fields: Array<{ label: string; value?: string; placeholder?: string }>;
+  fields: Array<{ label: string; value?: string; placeholder?: string; optional?: boolean }>;
   submitLabel: string;
   onClose: () => void;
+  onConfirm: (values: string[]) => void;
+  validate?: (values: string[]) => string | undefined;
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} width="w-[620px]">
-      <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2">
-        {fields.map((field) => (
-          <TextField
-            key={field.label}
-            label={field.label}
-            value={field.value}
-            placeholder={field.placeholder}
-          />
-        ))}
-      </div>
-      <div className="flex justify-end gap-3 border-t border-fg-grey-200 p-6">
-        <Button color="grey" variant="tertiary" onClick={onClose}>
-          Cancel
-        </Button>
-        <Button onClick={onClose}>{submitLabel}</Button>
-      </div>
+      {open ? (
+        <ProtaskDraftBody
+          fields={fields}
+          onConfirm={onConfirm}
+          validate={validate}
+          onClose={onClose}
+          confirmLabel={submitLabel}
+        />
+      ) : null}
     </Modal>
   );
 }
+
+export type ProtaskActivityDraft = {
+  kind: "call" | "meet" | "notes";
+  mode: "schedule" | "log" | "notes";
+  title: string;
+  description: string;
+  date?: string;
+  purpose?: string;
+  reminder?: string;
+  result?: string;
+};
+
+const ACTIVITY_TITLE_MAX = 80;
+const ACTIVITY_DESCRIPTION_MAX = 1000;
+const reminderOptions = [
+  { value: "10 min before", label: "10 min before" },
+  { value: "25 min before", label: "25 min before" },
+  { value: "1 hour before", label: "1 hour before" },
+];
 
 export function ProtaskActivityDialog({
   open,
   dialogId,
   onClose,
+  onSubmit,
 }: {
   open: boolean;
   dialogId: string;
   onClose: () => void;
+  onSubmit: (draft: ProtaskActivityDraft) => void;
 }) {
-  const isCall = dialogId.includes("call");
-  const isMeet = dialogId.includes("meet");
-  const isNotes = dialogId.includes("notes");
-  const isLog = dialogId.includes("log");
-  const title = isNotes ? "Add Notes" : isMeet ? "Add Meet" : "Add Call";
-  const submitLabel = isNotes ? "Add Notes" : isMeet ? "Add Meet" : isLog ? "Add Log" : "Add Schedule";
+  const kind: ProtaskActivityDraft["kind"] = dialogId.includes("notes") ? "notes" : dialogId.includes("meet") ? "meet" : "call";
+  const title = kind === "notes" ? "Add Notes" : kind === "meet" ? "Add Meet" : "Add Call";
 
   return (
     <Modal open={open} onClose={onClose} title={title} width="w-[720px]">
+      {open ? (
+        <ActivityDialogBody
+          key={dialogId}
+          kind={kind}
+          initialMode={kind === "notes" ? "notes" : dialogId.includes("log") ? "log" : "schedule"}
+          onClose={onClose}
+          onSubmit={onSubmit}
+        />
+      ) : null}
+    </Modal>
+  );
+}
+
+type ActivityDialogDraft = { title: string; description: string; date: string; purpose: string; reminder: string; result: string };
+
+const emptyActivityDraft: ActivityDialogDraft = { title: "", description: "", date: "", purpose: "", reminder: "", result: "" };
+
+// Remounted per open so Cancel always discards the draft.
+function ActivityDialogBody({
+  kind,
+  initialMode,
+  onClose,
+  onSubmit,
+}: {
+  kind: ProtaskActivityDraft["kind"];
+  initialMode: ProtaskActivityDraft["mode"];
+  onClose: () => void;
+  onSubmit: (draft: ProtaskActivityDraft) => void;
+}) {
+  const [mode, setMode] = useState(initialMode);
+  const [draft, setDraft] = useState(emptyActivityDraft);
+  const [error, setError] = useState<string | undefined>();
+  const submitLabel = kind === "notes" ? "Add Notes" : mode === "log" ? "Add Log" : kind === "meet" ? "Add Meet" : "Add Schedule";
+
+  const update = (key: keyof ActivityDialogDraft) => (value: string) => {
+    setDraft((current) => ({ ...current, [key]: value }));
+    setError(undefined);
+  };
+
+  const submit = () => {
+    const title = draft.title.trim().replace(/\s+/g, " ");
+    const description = draft.description.trim();
+    const dateInput = draft.date.trim();
+    const date = dateInput ? parseProtaskDate(dateInput) : null;
+    const message = !title
+      ? "Title is required"
+      : title.length > ACTIVITY_TITLE_MAX
+        ? `Title must be ${ACTIVITY_TITLE_MAX} characters or fewer`
+        : !description
+          ? "Description is required"
+          : description.length > ACTIVITY_DESCRIPTION_MAX
+            ? `Description must be ${ACTIVITY_DESCRIPTION_MAX} characters or fewer`
+            : mode === "schedule" && dateInput && !date
+              ? "Use a valid date like 14 Feb 2025"
+              : undefined;
+    if (message) {
+      setError(message);
+      return;
+    }
+    const optional = (value: string) => value.trim().replace(/\s+/g, " ") || undefined;
+    onSubmit({
+      kind,
+      mode,
+      title,
+      description,
+      ...(mode === "schedule"
+        ? {
+            date: date ? date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : undefined,
+            purpose: optional(draft.purpose),
+            reminder: optional(draft.reminder),
+          }
+        : mode === "log"
+          ? { result: optional(draft.result) }
+          : {}),
+    });
+    onClose();
+  };
+
+  return (
+    <>
       <div className="flex flex-col gap-5 p-6">
-        {!isNotes ? (
-          <div className="grid grid-cols-2 border-b border-fg-grey-200">
-            <ActivityDialogTab active={!isLog}>Schedule</ActivityDialogTab>
-            <ActivityDialogTab active={isLog}>Log</ActivityDialogTab>
+        {kind !== "notes" ? (
+          <div role="tablist" className="grid grid-cols-2 border-b border-fg-grey-200">
+            <ActivityDialogTab active={mode === "schedule"} onSelect={() => setMode("schedule")}>Schedule</ActivityDialogTab>
+            <ActivityDialogTab active={mode === "log"} onSelect={() => setMode("log")}>Log</ActivityDialogTab>
           </div>
         ) : null}
-        <TextField label="Title" placeholder="Type name. . ." />
-        <TextArea label="Description" placeholder="Type description. . ." rows={6} autoGrow={false} />
-        {isNotes ? <NotesUploadBlock /> : isLog ? <LogFields isMeet={isMeet} /> : <ScheduleFields />}
+        {error ? (
+          <p role="alert" className="rounded-xl bg-fg-red-100 px-4 py-3 text-sm font-medium leading-5 tracking-fg text-fg-red">
+            {error}
+          </p>
+        ) : null}
+        <TextField label="Title" placeholder="Type name. . ." value={draft.title} onChange={update("title")} />
+        <TextArea label="Description" placeholder="Type description. . ." rows={6} autoGrow={false} value={draft.description} onChange={update("description")} />
+        {mode === "schedule" ? (
+          <>
+            <TextField label="Purpose" placeholder="Type purpose. . ." value={draft.purpose} onChange={update("purpose")} />
+            <SelectOption label="Reminder" width="100%" placeholder="Select reminder" options={reminderOptions} value={draft.reminder} onChange={update("reminder")} />
+            <TextField
+              label="Date"
+              placeholder="e.g. 14 Feb 2025"
+              iconLeft={<CalendarMinimalisticBoldIcon size={18} />}
+              value={draft.date}
+              onChange={update("date")}
+            />
+          </>
+        ) : mode === "log" ? (
+          <TextField label="Result" placeholder="Type result. . ." value={draft.result} onChange={update("result")} />
+        ) : null}
       </div>
       <div className="flex justify-between gap-3 border-t border-fg-grey-200 p-6">
         <Button color="grey" variant="tertiary" onClick={onClose}>
           Cancel
         </Button>
-        <Button onClick={onClose}>{submitLabel}</Button>
+        <Button onClick={submit}>{submitLabel}</Button>
       </div>
-    </Modal>
+    </>
   );
 }
 
-function ActivityDialogTab({ active, children }: { active: boolean; children: ReactNode }) {
+function ActivityDialogTab({ active, onSelect, children }: { active: boolean; onSelect: () => void; children: ReactNode }) {
   return (
-    <div className={`flex flex-col items-center gap-4 text-sm leading-5 tracking-fg ${active ? "font-medium text-fg-blue" : "font-medium text-fg-grey-700"}`}>
+    <Button
+      variant="unstyled"
+      type="button"
+      role="tab"
+      aria-selected={active}
+      onClick={onSelect}
+      className={`flex flex-col items-center gap-4 text-sm font-medium leading-5 tracking-fg ${active ? "text-fg-blue" : "text-fg-grey-700"}`}
+    >
       <span>{children}</span>
       <span className={`h-0.5 w-full ${active ? "bg-fg-blue" : "bg-transparent"}`} />
-    </div>
-  );
-}
-
-function ScheduleFields() {
-  return (
-    <>
-      <TextField label="Purpose" placeholder="Type purpose. . ." />
-      <SelectOption
-        label="Reminder"
-        width="100%"
-        options={[
-          { value: "10", label: "10 min before" },
-          { value: "25", label: "25 min before" },
-          { value: "60", label: "1 hour before" },
-        ]}
-      />
-      <TextField label="Date" placeholder="Select Dates" iconLeft={<CalendarMinimalisticBoldIcon size={18} />} />
-    </>
-  );
-}
-
-function LogFields({ isMeet }: { isMeet: boolean }) {
-  return (
-    <>
-      <TextField label="Result" placeholder="Type result. . ." />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <UploadButton label="Record" />
-        {isMeet ? <UploadButton label="Attachment" /> : null}
-      </div>
-    </>
-  );
-}
-
-function NotesUploadBlock() {
-  return (
-    <div>
-      <p className="mb-2 text-sm font-medium leading-5 tracking-fg text-fg-grey-700">Image</p>
-      <Panel variant="custom" className="flex min-h-44 flex-col items-center justify-center rounded-2xl border border-fg-grey-200 bg-background p-6 text-center">
-        <span className="grid size-12 place-items-center rounded-full bg-fg-blue-100 text-fg-blue">
-          <CloudUploadLinear size={24} />
-        </span>
-        <p className="mt-4 text-sm font-medium leading-5 tracking-fg text-fg-grey-700">
-          Drag and drop image here, or click add image
-        </p>
-        <Button className="mt-5">Upload Image</Button>
-      </Panel>
-    </div>
-  );
-}
-
-function UploadButton({ label }: { label: string }) {
-  return (
-    <div>
-      <p className="mb-2 text-sm font-medium leading-5 tracking-fg text-fg-grey-700">{label}</p>
-      <Button>Add File</Button>
-    </div>
-  );
-}
-
-export function ProtaskFilterTrigger({
-  color = "blue",
-  count = 3,
-  groups,
-}: {
-  color?: AccentColor;
-  count?: number;
-  groups?: ReactNode;
-}) {
-  return (
-    <FilterTrigger
-      color={color}
-      count={count}
-      panel={(close) => <ProtaskFilterPanel color={color} groups={groups} close={close} />}
-    />
-  );
-}
-
-// Reset remounts the groups so every option returns to its default selection.
-function ProtaskFilterPanel({ color, groups, close }: { color: AccentColor; groups?: ReactNode; close: () => void }) {
-  const [resetKey, setResetKey] = useState(0);
-  return (
-    <FilterPanel color={color} onReset={() => setResetKey((key) => key + 1)} onCancel={close} onApply={close}>
-      <div key={resetKey} className="contents">{groups ?? <DefaultFilterGroups color={color} />}</div>
-    </FilterPanel>
-  );
-}
-
-export function ProtaskFilterDialog({
-  open,
-  onClose,
-  color = "blue",
-}: {
-  open: boolean;
-  onClose: () => void;
-  color?: AccentColor;
-}) {
-  return (
-    <Modal open={open} onClose={onClose} title="Filters" width="w-[420px]">
-      <div className="p-6">
-        <DefaultFilterGroups color={color} />
-      </div>
-      <div className="flex justify-between gap-3 border-t border-fg-grey-200 p-6">
-        <Button color="grey" variant="tertiary" onClick={onClose}>
-          Reset
-        </Button>
-        <Button color={color} onClick={onClose}>
-          Apply Filters
-        </Button>
-      </div>
-    </Modal>
-  );
-}
-
-export function DefaultFilterGroups({ color = "blue" }: { color?: AccentColor }) {
-  return (
-    <>
-      <FilterGroup
-        color={color}
-        title="Status"
-        defaultOpen
-        content={{
-          type: "checkbox",
-          options: [
-            { label: "Paid", value: "paid", checked: true },
-            { label: "Pending", value: "pending", checked: true },
-            { label: "Overdue", value: "overdue" },
-            { label: "Idle", value: "idle" },
-          ],
-          onToggle: () => {},
-        }}
-      />
-      <FilterGroup
-        color={color}
-        title="Date range"
-        content={{
-          type: "radio",
-          options: [
-            { label: "Today", value: "today" },
-            { label: "This week", value: "week", checked: true },
-            { label: "This month", value: "month" },
-          ],
-          onSelect: () => {},
-        }}
-      />
-      <FilterGroup
-        color={color}
-        title="Amount"
-        content={{
-          type: "range",
-          minLabel: "Min",
-          maxLabel: "Max",
-          minValue: "100",
-          maxValue: "5,000",
-          onMinChange: () => {},
-          onMaxChange: () => {},
-        }}
-      />
-    </>
+    </Button>
   );
 }
 

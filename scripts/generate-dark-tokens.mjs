@@ -92,6 +92,8 @@ export function renderBlock(css) {
     ...darkPalette(css),
     "",
     ...SEMANTIC,
+    // Status colors use the same scale steps, whose lightness flips in dark mode.
+    ...css.slice(0, css.indexOf(START)).split("\n").filter(line => line.trimStart().startsWith("--status-")),
     "}",
     "",
     '[data-theme="dark"][data-accent="purple"] {',

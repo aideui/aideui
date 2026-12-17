@@ -23,18 +23,23 @@ test("ChatInputBar respects IME, Shift+Enter, attachment and async draft ownersh
   try {
     await render();
     const input = document.querySelector("textarea")!;
-    const key = (options: KeyboardEventInit) => act(async () => { input.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...options })); });
+    const key = (options: KeyboardEventInit, timeStamp?: number) => act(async () => {
+      const event = new dom.window.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...options });
+      if (timeStamp !== undefined) Object.defineProperty(event, "timeStamp", { value: timeStamp });
+      input.dispatchEvent(event);
+    });
     await key({ isComposing: true }); await key({ keyCode: 229 }); await key({ shiftKey: true });
     assert.equal(sent.length, 0);
     await act(async () => input.dispatchEvent(new dom.window.CompositionEvent("compositionstart", { bubbles: true })));
     await key({ isComposing: false });
     assert.equal(sent.length, 0, "composition lifecycle protects browsers with missing key flags");
-    await act(async () => input.dispatchEvent(new dom.window.CompositionEvent("compositionend", { bubbles: true })));
-    await key({});
+    // Exercise both sides of the IME guard independently of time spent awaiting React on busy runners.
+    const end = new dom.window.CompositionEvent("compositionend", { bubbles: true });
+    await act(async () => input.dispatchEvent(end));
+    await key({}, end.timeStamp + 79);
     assert.equal(sent.length, 0, "candidate-confirming Enter after compositionend must not send");
-    await new Promise(resolve => setTimeout(resolve, 90));
     const changesBeforeSend = changes.length;
-    await key({}); assert.deepEqual(sent, ["草稿"]); assert.equal(changes.length, changesBeforeSend);
+    await key({}, end.timeStamp + 80); assert.deepEqual(sent, ["草稿"]); assert.equal(changes.length, changesBeforeSend);
     await pointerClick(document.querySelector<HTMLButtonElement>('button[aria-label="添加内容和工具"]')!);
     const attachment = document.querySelector<HTMLButtonElement>('[aria-label="添加附件"]')!;
     assert.equal(attachment.textContent, "添加附件"); assert.equal(attachment.title, "添加附件");

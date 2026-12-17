@@ -1,32 +1,59 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { Button, Composer, ComposerAction, ComposerInput, ComposerSend, ComposerToolbar, TextArea, useToast } from "@aideui/core";
-import { ChatRoundLineLinear, FileTextLinear, PaperclipLinear, PenLinear } from "@aideui/core/icons";
+import { Button, Composer, ComposerInput, ComposerSend, ComposerToolbar, TextArea, useToast } from "@aideui/core";
+import { ChatRoundLineLinear, FileTextLinear, PenLinear } from "@aideui/core/icons";
+import { prepareDraft } from "../../_draft";
 import { BASE, PageFrame } from "../../_shell";
-import { PROJECTS, PROJECT_DETAILS, THREADS } from "../../_data";
+import { useThreads } from "../../_threads";
+import { PROJECTS, PROJECT_DETAILS, type Project } from "../../_data";
 
 export default function ProjectPage() {
   const { id } = useParams<{ id: string }>();
+  const project = PROJECTS.find((item) => item.id === id);
+  return project ? <ProjectDetail key={project.id} project={project} /> : <ProjectNotFound />;
+}
+
+function ProjectNotFound() {
+  return (
+    <PageFrame title="项目不存在" description="没有找到这个项目，它可能已被删除，或链接有误。">
+      <Link href={BASE} className="text-sm text-fg-blue-500 hover:underline">
+        返回对话首页
+      </Link>
+    </PageFrame>
+  );
+}
+
+function ProjectDetail({ project }: { project: Project }) {
   const router = useRouter();
   const { toast } = useToast();
-  const project = PROJECTS.find((item) => item.id === id) ?? PROJECTS[0];
   const detail = PROJECT_DETAILS[project.id];
   const [instructions, setInstructions] = useState(detail.instructions);
+  const [savedInstructions, setSavedInstructions] = useState(detail.instructions);
   const [editing, setEditing] = useState(false);
-  const threads = THREADS.filter((thread) => thread.projectId === project.id);
+  const [inbox] = useThreads();
+  const threads = inbox.filter((thread) => thread.projectId === project.id);
+
+  const startConversation = (text: string) => {
+    const draft = text.trim();
+    if (!draft) return;
+    router.push(`${BASE}?new=1&project=${encodeURIComponent(project.id)}&draft=${prepareDraft(project.id, draft)}`);
+  };
 
   return (
     <PageFrame title={project.name} description={detail.description}>
-      <Composer onSend={() => router.push(`${BASE}?thread=${threads[0]?.id ?? "hero"}`)} placeholder={`在「${project.name}」里开始新对话`}>
-        <ComposerInput rows={2} />
-        <ComposerToolbar>
-          <ComposerAction label="添加附件" icon={<PaperclipLinear size={18} />} />
-          <span className="flex-1" />
-          <ComposerSend />
-        </ComposerToolbar>
-      </Composer>
+      <div className="flex flex-col gap-2">
+        <Composer onSend={startConversation} placeholder={`在「${project.name}」里开始新对话`}>
+          <ComposerInput rows={2} />
+          <ComposerToolbar>
+            <span className="flex-1" />
+            <ComposerSend />
+          </ComposerToolbar>
+        </Composer>
+        <p className="text-xs text-fg-grey-700">草稿将带到「{project.name}」的新对话中。本地演示不会调用 AI 或向外部发送内容。</p>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <section className="flex flex-col gap-3">
@@ -64,10 +91,10 @@ export default function ProjectPage() {
               <>
                 <TextArea value={instructions} onChange={setInstructions} rows={5} aria-label="项目说明" />
                 <div className="flex justify-end gap-2">
-                  <Button size="sm" variant="tertiary" onClick={() => { setInstructions(detail.instructions); setEditing(false); }}>
+                  <Button size="sm" variant="tertiary" onClick={() => { setInstructions(savedInstructions); setEditing(false); }}>
                     取消
                   </Button>
-                  <Button size="sm" color="black" onClick={() => { setEditing(false); toast({ title: "项目说明已保存", status: "success" }); }}>
+                  <Button size="sm" color="black" onClick={() => { setSavedInstructions(instructions); setEditing(false); toast({ title: "项目说明已在本页保存", status: "success" }); }}>
                     保存
                   </Button>
                 </div>
@@ -75,12 +102,12 @@ export default function ProjectPage() {
             ) : (
               <p className="text-sm leading-6 text-fg-grey-900">{instructions}</p>
             )}
-            <span className="text-xs text-fg-grey-700">这个项目里的每个对话都会遵守</span>
+            <span className="text-xs text-fg-grey-700">说明仅在当前页面预览</span>
           </section>
           <section className="flex flex-col gap-3 rounded-2xl border border-fg-grey-200 p-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-medium">资料 · {detail.files.length}</h2>
-              <Button size="sm" variant="tertiary" color="grey">上传</Button>
+              <span className="text-xs text-fg-grey-700">只读样例</span>
             </div>
             <ul className="flex flex-col gap-1">
               {detail.files.map((file) => (

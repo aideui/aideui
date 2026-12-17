@@ -122,7 +122,7 @@ export function AiAssistantHome({ peers = defaultChatPeers, threads: initialThre
     <div className="flex min-h-0 flex-1 flex-col px-2 pb-3">
       <label className="mb-0.5 flex w-full cursor-text items-center gap-3 rounded-xl px-3 py-2.5 text-fg-grey-700 transition hover:bg-fg-grey-50">
         <button type="button" className="shrink-0" aria-label={query ? "清除搜索" : "搜索"} onClick={event => { event.preventDefault(); setQuery(""); }}>{query ? <CloseCircleLinear size={20} /> : <MagniferLinear size={20} />}</button>
-        <input value={query} onChange={event => setQuery(event.target.value)} placeholder="搜索智能体或会话" className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-fg-black outline-none placeholder:text-fg-grey-500" />
+        <input value={query} onChange={event => setQuery(event.target.value)} aria-label="搜索智能体或会话" placeholder="搜索智能体或会话" className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-fg-black outline-none placeholder:text-fg-grey-500" />
       </label>
       <button type="button" onClick={() => setThreadId(null)} className="mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left font-medium text-fg-black transition hover:bg-fg-grey-50"><PenNewSquareLinear size={20} />新建聊天</button>
       <button type="button" className="mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left font-medium text-fg-black transition hover:bg-fg-grey-50"><UsersGroupRoundedLinear size={20} />新建群聊</button>
@@ -190,7 +190,7 @@ export function AiAssistantHome({ peers = defaultChatPeers, threads: initialThre
         <div className="flex flex-1 flex-col items-center justify-center px-4">
           <div className="mb-8 w-full max-w-[720px]">
             <div className="mb-3"><AgentChip peer={selected} size={48} /></div>
-            <h1 className="text-[28px] font-semibold tracking-tight text-fg-black sm:text-[32px]">{selected.name}</h1>
+            <h1 className="wrap-anywhere text-[28px] font-semibold tracking-tight text-fg-black sm:text-[32px]">{selected.name}</h1>
             <p className="mt-2 max-w-[32rem] text-[14px] leading-6 text-fg-grey-600">{selected.intro}</p>
           </div>
           <div className="mb-5 w-full max-w-[720px]">

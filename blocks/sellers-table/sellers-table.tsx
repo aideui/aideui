@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type Key } from "react";
-import { Button, CellImageText, CellRating, CellText, DataTable, IconButton, Modal, PlusIcon, StatusBadge, ToolbarSearchInput, cn, type ColumnDef } from "@aideui/core";
+import { useLocalPage, Button, CellImageText, CellRating, CellText, DataTable, IconButton, Modal, PlusIcon, StatusBadge, ToolbarSearchInput, cn, type ColumnDef } from "@aideui/core";
 import { ChatRoundLinear, DownloadMinimalisticLinear, EyeLinear, LetterLinear } from "@aideui/core/icons";
 
 export interface SellerRecord {
@@ -38,14 +38,12 @@ export interface SellersTableProps {
 
 export function SellersTable({ sellers = defaultSellers, pageSize = 8, onAdd, onExport, onMessage, className }: SellersTableProps) {
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Set<Key>>(new Set());
   const [viewing, setViewing] = useState<SellerRecord | null>(null);
   const keyword = query.trim().toLocaleLowerCase();
   const filtered = sellers.filter(seller => `${seller.store} ${seller.owner}`.toLocaleLowerCase().includes(keyword));
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 8;
+  const { rows: visible, currentPage, totalPages, firstRow, lastRow, onPageChange: setPage } = useLocalPage(filtered, size);
   const money = (value: number) => `¥${value.toLocaleString("zh-CN")}`;
 
   const columns: ColumnDef<SellerRecord>[] = [
@@ -81,7 +79,7 @@ export function SellersTable({ sellers = defaultSellers, pageSize = 8, onAdd, on
       currentPage={currentPage}
       totalPages={totalPages}
       onPageChange={setPage}
-      paginationLabel={filtered.length ? `显示第 ${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filtered.length)} 家，共 ${filtered.length} 家商家` : "没有找到匹配的商家"}
+      paginationLabel={filtered.length ? `显示第 ${firstRow}–${lastRow} 家，共 ${filtered.length} 家商家` : "没有找到匹配的商家"}
       emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">没有找到匹配的商家。</p>}
     />
     <Modal open={viewing !== null} onOpenChange={open => { if (!open) setViewing(null); }} title={viewing?.store ?? "商家详情"}>

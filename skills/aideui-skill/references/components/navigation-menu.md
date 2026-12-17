@@ -25,6 +25,25 @@ export type NavigationMenuItem =
   | { label: string; links?: NavigationMenuLink[]; content?: ReactNode; columns?: 1 | 2 };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1（href）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `label` | 必填 | `string` |  |
+| `href` | 必填 | `string` |  |
+| `active` | 选填 | `boolean \| undefined` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `label` | 必填 | `string` |  |
+| `links` | 选填 | `NavigationMenuLink[] \| undefined` |  |
+| `content` | 选填 | `ReactNode` |  |
+| `columns` | 选填 | `2 \| 1 \| undefined` |  |
+
 ## NavigationMenuLink (type)
 
 ```ts

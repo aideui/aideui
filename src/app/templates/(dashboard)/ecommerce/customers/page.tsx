@@ -4,7 +4,6 @@ import { FileInput } from "@aideui/core";
 import { useState, useCallback, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
-  DataTable,
   CellImageText,
   CellText,
   CellMuted,
@@ -15,32 +14,23 @@ import {
   TextField,
   TextArea,
   ConfirmationDialog,
-  Pagination,
   Avatar,
 } from "@aideui/core";
 import type { ColumnDef } from "@aideui/core";
 import {
   LetterLinear,
   PhoneCallingLinear,
-  ChatRoundLinear,
   TrashBinMinimalisticLinear,
   DownloadMinimalisticLinear,
   PenLinear,
 } from "@aideui/core/icons";
 import { PlusIcon } from "@aideui/core";
 import { Modal } from "@/app/templates/_shared";
+import { downloadCsv } from "@/app/templates/_shared/download-csv";
+import { ResponsiveTable } from "@/app/templates/_shared/responsive-table";
+import { useLocalList } from "@/app/templates/_shared/use-local-list";
 
-interface CustomerItem {
-  id: string;
-  name: string;
-  email: string;
-  avatarUrl: string;
-  phone: string;
-  orders: number;
-  balance: string;
-  status: "online" | "offline";
-  created: string;
-}
+import { createShopId, useShopRecords, type CustomerItem } from "../_shop-records";
 
 interface AddCustomerFormValue {
   name: string;
@@ -49,135 +39,23 @@ interface AddCustomerFormValue {
   address: string;
 }
 
-const initialCustomerList: CustomerItem[] = [
-  {
-    id: "1",
-    name: "John Bushmill",
-    email: "johnb@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
-    phone: "078 5054 8877",
-    orders: 124,
-    balance: "$121.00",
-    status: "offline",
-    created: "29 Dec 2022",
-  },
-  {
-    id: "2",
-    name: "Laura Prichet",
-    email: "laura_prichet@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
-    phone: "215 302 3376",
-    orders: 45,
-    balance: "$590.00",
-    status: "online",
-    created: "24 Dec 2022",
-  },
-  {
-    id: "3",
-    name: "Susan William",
-    email: "susanwil@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
-    phone: "050 414 8778",
-    orders: 984,
-    balance: "$125.00",
-    status: "offline",
-    created: "12 Dec 2022",
-  },
-  {
-    id: "4",
-    name: "Josh Bill",
-    email: "josh_bill@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face",
-    phone: "216 75 612 706",
-    orders: 99,
-    balance: "$348.00",
-    status: "online",
-    created: "21 Oct 2022",
-  },
-  {
-    id: "5",
-    name: "Josh Adam",
-    email: "josh_adam@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face",
-    phone: "02 75 150 655",
-    orders: 1540,
-    balance: "$607.00",
-    status: "online",
-    created: "21 Oct 2022",
-  },
-  {
-    id: "6",
-    name: "Jennifer Patricia",
-    email: "jennpat@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face",
-    phone: "078 6013 3854",
-    orders: 431,
-    balance: "$234.00",
-    status: "online",
-    created: "21 Oct 2022",
-  },
-  {
-    id: "7",
-    name: "Rajesh Masvidal",
-    email: "rajesh_m@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=face",
-    phone: "828 216 2190",
-    orders: 36,
-    balance: "$760.00",
-    status: "offline",
-    created: "19 Sep 2022",
-  },
-  {
-    id: "8",
-    name: "Fajar Surya",
-    email: "fsurya@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&fit=crop&crop=face",
-    phone: "078 7173 9261",
-    orders: 77,
-    balance: "$400.00",
-    status: "online",
-    created: "19 Sep 2022",
-  },
-  {
-    id: "9",
-    name: "Lisa Greg",
-    email: "lisag@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=face",
-    phone: "077 6157 4248",
-    orders: 89,
-    balance: "$812.00",
-    status: "online",
-    created: "19 Sep 2022",
-  },
-  {
-    id: "10",
-    name: "Linda Blair",
-    email: "lindablair@mail.com",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=80&h=80&fit=crop&crop=face",
-    phone: "050 414 8778",
-    orders: 1296,
-    balance: "$723.00",
-    status: "offline",
-    created: "10 Aug 2022",
-  },
-];
+const defaultAvatarUrl =
+  "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face";
+const moneyValue = (text: string) => Number(text.replace(/[^\d.-]/g, "")) || 0;
+const customerHref = (row: CustomerItem) => `/templates/ecommerce/customers/${row.id}`;
 
 export default function CustomersPage() {
   const router = useRouter();
-  const [page, setPage] = useState(1);
-  const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
-  const [customerList, setCustomerList] =
-    useState<CustomerItem[]>(initialCustomerList);
+  const { customerList, setCustomerList } = useShopRecords();
+  const { table, filtered, selectedItems, size, setSize } = useLocalList(customerList, {
+    initialSize: 5,
+    sortBy: {
+      name: (row) => row.name,
+      orders: (row) => row.orders,
+      balance: (row) => moneyValue(row.balance),
+      status: (row) => row.status,
+    },
+  });
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<CustomerItem | null>(null);
@@ -218,20 +96,36 @@ export default function CustomersPage() {
 
   const handleDeleteCustomer = useCallback((customerId: string) => {
     setCustomerList((prev) => prev.filter((item) => item.id !== customerId));
+  }, [setCustomerList]);
+
+  const resetAddModal = useCallback(() => {
+    setIsAddModalOpen(false);
+    setUploadedProfileImageUrl("");
+    setAddCustomerFormValue({ name: "", email: "", phone: "", address: "" });
   }, []);
 
   const handleCloseAddModal = useCallback(() => {
-    setIsAddModalOpen(false);
-    if (uploadedProfileImageUrl) {
-      URL.revokeObjectURL(uploadedProfileImageUrl);
-    }
-    setUploadedProfileImageUrl("");
-    setAddCustomerFormValue({ name: "", email: "", phone: "", address: "" });
-  }, [uploadedProfileImageUrl]);
+    if (uploadedProfileImageUrl) URL.revokeObjectURL(uploadedProfileImageUrl);
+    resetAddModal();
+  }, [uploadedProfileImageUrl, resetAddModal]);
 
   const handleSubmitAddCustomer = useCallback(() => {
-    handleCloseAddModal();
-  }, [handleCloseAddModal]);
+    const newItem: CustomerItem = {
+      id: createShopId(),
+      name: addCustomerFormValue.name.trim() || "New customer",
+      email: addCustomerFormValue.email.trim(),
+      address: addCustomerFormValue.address.trim(),
+      avatarUrl: uploadedProfileImageUrl || defaultAvatarUrl,
+      phone: addCustomerFormValue.phone.trim(),
+      orders: 0,
+      balance: "$0.00",
+      status: "offline",
+      created: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+    };
+    setCustomerList((prev) => [newItem, ...prev]);
+    // The new row now displays the uploaded image, so its object URL must stay alive.
+    resetAddModal();
+  }, [addCustomerFormValue, uploadedProfileImageUrl, resetAddModal, setCustomerList]);
 
   const handleOpenEditModal = useCallback((record: CustomerItem) => {
     setEditTarget(record);
@@ -239,7 +133,7 @@ export default function CustomersPage() {
       name: record.name,
       email: record.email,
       phone: record.phone,
-      address: "1833 Bel Meadow Drive, Fontana, California 92335, USA",
+      address: record.address ?? "",
     });
   }, []);
 
@@ -261,15 +155,16 @@ export default function CustomersPage() {
         item.id === editTarget.id
           ? {
               ...item,
-              name: editCustomerFormValue.name,
-              email: editCustomerFormValue.email,
-              phone: editCustomerFormValue.phone,
+              name: editCustomerFormValue.name.trim(),
+              email: editCustomerFormValue.email.trim(),
+              phone: editCustomerFormValue.phone.trim(),
+              address: editCustomerFormValue.address.trim(),
             }
           : item
       )
     );
     handleCloseEditModal();
-  }, [editTarget, editCustomerFormValue, handleCloseEditModal]);
+  }, [editTarget, editCustomerFormValue, handleCloseEditModal, setCustomerList]);
 
   const handleUploadProfileImage = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -294,7 +189,7 @@ export default function CustomersPage() {
         render: (row) => (
           <div
             className="cursor-pointer"
-            onClick={() => router.push(`/templates/ecommerce/customers/${row.id}`)}
+            onClick={() => router.push(customerHref(row))}
           >
             <CellImageText
               src={row.avatarUrl}
@@ -310,7 +205,7 @@ export default function CustomersPage() {
         header: "Phone",
         sortable: false,
         width: "w-40",
-        render: (row) => <CellMuted>{row.phone}</CellMuted>,
+        render: (row) => <CellMuted>{row.phone || "—"}</CellMuted>,
       },
       {
         key: "orders",
@@ -351,19 +246,17 @@ export default function CustomersPage() {
         width: "w-36",
         render: (row) => (
           <div className="flex items-center justify-end gap-2 h-10">
-            <IconButton variant="ghost" shape="square" size="sm">
+            <IconButton variant="ghost" shape="square" size="sm" disabled={!row.email} onClick={() => { if (row.email) window.location.href = `mailto:${encodeURIComponent(row.email)}`; }} aria-label={`Email ${row.name}`}>
               <LetterLinear size={16} />
             </IconButton>
-            <IconButton variant="ghost" shape="square" size="sm">
+            <IconButton variant="ghost" shape="square" size="sm" disabled={!/\d/.test(row.phone)} onClick={() => { window.location.href = `tel:${row.phone.replace(/[^+0-9]/g, "")}`; }} aria-label={`Call ${row.name}`}>
               <PhoneCallingLinear size={16} />
-            </IconButton>
-            <IconButton variant="ghost" shape="square" size="sm">
-              <ChatRoundLinear size={16} />
             </IconButton>
             <IconButton
               variant="ghost"
               shape="square"
               size="sm"
+              aria-label={`Edit ${row.name}`}
               onClick={() => handleOpenEditModal(row)}
             >
               <PenLinear size={16} />
@@ -372,6 +265,7 @@ export default function CustomersPage() {
               variant="ghost"
               shape="square"
               size="sm"
+              aria-label={`Delete ${row.name}`}
               onClick={() => handleOpenDeleteModal(row)}
             >
               <TrashBinMinimalisticLinear size={16} />
@@ -383,7 +277,25 @@ export default function CustomersPage() {
     [handleOpenDeleteModal, handleOpenEditModal, router]
   );
 
-  const totalPages = Math.ceil(100 / 10);
+  const summary = useCallback(
+    (row: CustomerItem) => {
+      const href = customerHref(row);
+      return {
+        title: row.name,
+        subtitle: row.email || row.phone,
+        value: row.balance,
+        meta: `${row.orders.toLocaleString("en")} orders · ${row.phone || "—"} · Created ${row.created}`,
+        href,
+        ariaLabel: `Customer ${row.name}`,
+        actions: [
+          { label: "View details", onSelect: () => router.push(href) },
+          { label: "Edit", onSelect: () => handleOpenEditModal(row) },
+          { label: "Delete", danger: true, onSelect: () => handleOpenDeleteModal(row) },
+        ],
+      };
+    },
+    [handleOpenDeleteModal, handleOpenEditModal, router]
+  );
 
   return (
     <div className="space-y-6">
@@ -428,7 +340,6 @@ export default function CustomersPage() {
                 />
                 <FileInput
                   ref={fileInputRef}
-
                   accept="image/*"
                   className="hidden"
                   onChange={handleUploadProfileImage}
@@ -477,7 +388,7 @@ export default function CustomersPage() {
           <Button variant="tertiary" onClick={handleCloseAddModal}>
             Cancel
           </Button>
-          <Button onClick={handleSubmitAddCustomer}>Submit</Button>
+          <Button disabled={!addCustomerFormValue.name.trim()} onClick={handleSubmitAddCustomer}>Submit</Button>
         </div>
       </Modal>
 
@@ -500,13 +411,6 @@ export default function CustomersPage() {
                   initials={editTarget?.name?.[0] ?? "?"}
                   size="lg"
                 />
-                <Button
-                  variant="tertiary"
-                  size="sm"
-                  iconLeft={<PlusIcon size={16} />}
-                >
-                  Upload
-                </Button>
               </div>
             </div>
             <TextField
@@ -539,14 +443,14 @@ export default function CustomersPage() {
           <Button variant="tertiary" onClick={handleCloseEditModal}>
             Cancel
           </Button>
-          <Button onClick={handleSubmitEditCustomer}>Save</Button>
+          <Button disabled={!editCustomerFormValue.name.trim()} onClick={handleSubmitEditCustomer}>Save</Button>
         </div>
       </Modal>
 
       {/* Header */}
       <div className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
         <div className="flex flex-col gap-1">
-          <h1 className="text-display-l font-semibold text-fg-black leading-9 tracking-fg">Customers</h1>
+          <h1 className="min-w-0 wrap-anywhere text-display-l font-semibold text-fg-black leading-9 tracking-fg">Customers</h1>
           <Breadcrumbs
             items={[
               { label: "Dashboard", href: "/templates/ecommerce" },
@@ -557,9 +461,11 @@ export default function CustomersPage() {
         <div className="flex items-center gap-3">
           <Button
             variant="tertiary"
+            disabled={!filtered.length}
             iconLeft={<DownloadMinimalisticLinear size={16} />}
+            onClick={() => downloadCsv("customers.csv", filtered)}
           >
-            Export
+            Export all
           </Button>
           <Button
             iconLeft={<PlusIcon size={16} />}
@@ -571,31 +477,16 @@ export default function CustomersPage() {
       </div>
 
       {/* Table */}
-      <DataTable
+      <ResponsiveTable<CustomerItem>
         columns={columns}
-        rows={customerList}
-        showCheckbox
-        selectedRows={selectedRows}
-        onSelectRow={(index, checked) => {
-          setSelectedRows((prev) => {
-            const next = new Set(prev);
-            if (checked) next.add(index);
-            else next.delete(index);
-            return next;
-          });
-        }}
-        onSelectAll={(checked) => {
-          if (checked) {
-            setSelectedRows(new Set(customerList.map((_, i) => i)));
-          } else {
-            setSelectedRows(new Set());
-          }
-        }}
-        showPagination
-        currentPage={page}
-        totalPages={totalPages}
-        onPageChange={setPage}
-        paginationLabel={`Showing 1-10 from 100`}
+        {...table}
+        label="Customers"
+        exportName="customers"
+        selectedItems={selectedItems}
+        pageSize={size}
+        pageSizeOptions={[5, 10, 25]}
+        onPageSizeChange={setSize}
+        summary={summary}
       />
     </div>
   );

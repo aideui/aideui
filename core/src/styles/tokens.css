@@ -209,6 +209,29 @@
   --warning-soft: var(--fg-yellow-50);
   --warning-muted: var(--fg-yellow-600);
 
+  /* Soft status text and fills re-resolve against each theme's local palette. */
+  --status-purple-fg: var(--fg-violet-700);
+  --status-purple-bg: var(--fg-violet-50);
+  --status-purple-border: color-mix(in srgb, var(--fg-violet-200) 55%, transparent);
+  --status-blue-fg: var(--fg-blue-700);
+  --status-blue-bg: var(--fg-blue-50);
+  --status-blue-border: color-mix(in srgb, var(--fg-blue-200) 55%, transparent);
+  --status-yellow-fg: var(--fg-yellow-900);
+  --status-yellow-bg: var(--fg-yellow-50);
+  --status-yellow-border: color-mix(in srgb, var(--fg-yellow-200) 55%, transparent);
+  --status-cyan-fg: var(--fg-cyan-800);
+  --status-cyan-bg: var(--fg-cyan-50);
+  --status-cyan-border: color-mix(in srgb, var(--fg-cyan-200) 55%, transparent);
+  --status-green-fg: var(--fg-green-800);
+  --status-green-bg: var(--fg-green-50);
+  --status-green-border: color-mix(in srgb, var(--fg-green-200) 55%, transparent);
+  --status-red-fg: var(--fg-red-700);
+  --status-red-bg: var(--fg-red-50);
+  --status-red-border: color-mix(in srgb, var(--fg-red-200) 55%, transparent);
+  --status-grey-fg: var(--fg-grey-800);
+  --status-grey-bg: var(--fg-grey-50);
+  --status-grey-border: var(--fg-grey-200);
+
   /* Interactive */
   --focus: var(--fg-blue);
   --hover: var(--fg-grey-100);
@@ -461,6 +484,27 @@
   --warning-muted: var(--fg-yellow-600);
   --focus: var(--fg-blue);
   --hover: rgba(255, 255, 255, 0.06);
+  --status-purple-fg: var(--fg-violet-700);
+  --status-purple-bg: var(--fg-violet-50);
+  --status-purple-border: color-mix(in srgb, var(--fg-violet-200) 55%, transparent);
+  --status-blue-fg: var(--fg-blue-700);
+  --status-blue-bg: var(--fg-blue-50);
+  --status-blue-border: color-mix(in srgb, var(--fg-blue-200) 55%, transparent);
+  --status-yellow-fg: var(--fg-yellow-900);
+  --status-yellow-bg: var(--fg-yellow-50);
+  --status-yellow-border: color-mix(in srgb, var(--fg-yellow-200) 55%, transparent);
+  --status-cyan-fg: var(--fg-cyan-800);
+  --status-cyan-bg: var(--fg-cyan-50);
+  --status-cyan-border: color-mix(in srgb, var(--fg-cyan-200) 55%, transparent);
+  --status-green-fg: var(--fg-green-800);
+  --status-green-bg: var(--fg-green-50);
+  --status-green-border: color-mix(in srgb, var(--fg-green-200) 55%, transparent);
+  --status-red-fg: var(--fg-red-700);
+  --status-red-bg: var(--fg-red-50);
+  --status-red-border: color-mix(in srgb, var(--fg-red-200) 55%, transparent);
+  --status-grey-fg: var(--fg-grey-800);
+  --status-grey-bg: var(--fg-grey-50);
+  --status-grey-border: var(--fg-grey-200);
 }
 
 [data-theme="dark"][data-accent="purple"] {
@@ -652,6 +696,43 @@ body {
   display: none;
 }
 
+/* Preserve native scrolling and the system scrollbar in forced-colors mode. */
+@media (forced-colors: none) {
+  .fg-scrollbar-thin {
+    --fg-scroll-thumb: transparent;
+  }
+  .fg-scrollbar-thin[data-forge-table-scroll] {
+    --fg-scroll-thumb: color-mix(in srgb, var(--fg-grey-500) 45%, transparent);
+  }
+  .fg-scrollbar-thin:is(:hover, :focus-within) {
+    --fg-scroll-thumb: var(--fg-grey-500);
+  }
+  /* The transparent border leaves a 4px thumb with an 8px drag target. */
+  .fg-scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .fg-scrollbar-thin::-webkit-scrollbar-track,
+  .fg-scrollbar-thin::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  .fg-scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--fg-scroll-thumb);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+  }
+  .fg-scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--fg-grey-700);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .fg-scrollbar-thin {
+      scrollbar-width: thin;
+      scrollbar-color: var(--fg-scroll-thumb) transparent;
+    }
+  }
+}
+
 /* Button feedback: native button semantics, no client-side animation runtime. */
 :root {
   --forge-motion-feedback-duration: 140ms;
@@ -661,15 +742,15 @@ body {
 }
 
 .forge-button:focus-visible {
-  outline: 2px solid var(--fg-violet);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .forge-button:enabled:hover { filter: brightness(1.04); }
+  .forge-button:enabled:not([aria-disabled="true"]):hover { filter: brightness(1.04); }
 }
 
-.forge-button:enabled:active { filter: brightness(0.94); }
+.forge-button:enabled:not([aria-disabled="true"]):active { filter: brightness(0.94); }
 
 @media (prefers-reduced-motion: no-preference) {
   .forge-button[data-motion="auto"] {
@@ -677,14 +758,14 @@ body {
       scale var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease),
       filter var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease);
   }
-  .forge-button[data-motion="auto"]:enabled:active {
+  .forge-button[data-motion="auto"]:enabled:not([aria-disabled="true"]):active {
     scale: var(--forge-motion-button-press-scale);
     transition-duration: var(--forge-motion-press-duration);
   }
 }
 
 /* SplitButton: the two halves read as one control, so neither half shrinks on press. */
-.forge-split-button .forge-button:enabled:active { scale: 1; }
+.forge-split-button .forge-button:enabled:not([aria-disabled="true"]):active { scale: 1; }
 .forge-split-button .forge-button:focus-visible { position: relative; z-index: 1; outline-offset: 2px; }
 .forge-split-button-trigger[data-popup-open] .forge-split-button-chevron { rotate: 180deg; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1426,7 +1507,7 @@ body {
 .forge-button[data-effect],.forge-styled-link[data-effect]{position:relative;isolation:isolate;transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .25s,background-color .25s}
 .forge-button[data-effect="magnetic"],.forge-styled-link[data-effect="magnetic"]{translate:var(--forge-magnet-x,0px) var(--forge-magnet-y,0px)}
 .forge-button[data-effect="magnetic"] .forge-action-icon{transition:transform .35s}
-.forge-button[data-effect="magnetic"]:hover .forge-action-icon{transform:translateX(3px)}
+.forge-button[data-effect="magnetic"]:enabled:not([aria-disabled="true"]):hover .forge-action-icon{transform:translateX(3px)}
 .forge-button[data-effect="magnetic"][data-action-pressed] .forge-action-icon{animation:forge-arrow-travel .6s both}
 /* Glass material only; the consumer supplies anything behind it. */
 .forge-button[data-effect="glass"]{--forge-glass-height:48px;--forge-glass-light:var(--color-white,#fff);--forge-glass-shade:var(--color-fg-black);width:var(--forge-glass-width,180px);max-width:100%;height:var(--forge-glass-height);min-width:0;padding-inline:16px;border:0;outline:none;isolation:isolate;color:var(--color-fg-black);text-shadow:0 1px 0 color-mix(in srgb,var(--forge-glass-light) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--forge-glass-light) 14%,transparent),color-mix(in srgb,var(--forge-glass-light) 3%,transparent) 50%,color-mix(in srgb,var(--forge-glass-light) 10%,transparent));-webkit-backdrop-filter:blur(2px) saturate(180%) brightness(1.06);backdrop-filter:blur(2px) saturate(180%) brightness(1.06);box-shadow:inset 2px 2px 1px -1px color-mix(in srgb,var(--forge-glass-light) 90%,transparent),inset -2px -2px 1px -1px color-mix(in srgb,var(--forge-glass-light) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--forge-glass-light) 28%,transparent),inset 0 0 12px 1px color-mix(in srgb,var(--forge-glass-light) 14%,transparent),inset 0 -6px 12px -8px color-mix(in srgb,var(--forge-glass-light) 75%,transparent),0 10px 24px -10px color-mix(in srgb,var(--forge-glass-shade) 28%,transparent),0 2px 6px -2px color-mix(in srgb,var(--forge-glass-shade) 16%,transparent);transition:width .7s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.34,1.16,.64,1),box-shadow .6s}
@@ -1437,11 +1518,11 @@ body {
 /* Specular rim: bright where light hits the top-left and bottom-right edges, nearly clear on the sides. */
 .forge-button[data-effect="glass"]:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--forge-glass-light) 95%,transparent),color-mix(in srgb,var(--forge-glass-light) 15%,transparent) 32%,transparent 50%,color-mix(in srgb,var(--forge-glass-light) 12%,transparent) 68%,color-mix(in srgb,var(--forge-glass-light) 80%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .forge-button[data-effect="glass"]:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(130px 70px at var(--forge-pointer-x,50%) var(--forge-pointer-y,0%),color-mix(in srgb,var(--forge-glass-light) 55%,transparent),transparent 70%)}
-.forge-button[data-effect="glass"]:is(:hover,:focus-visible):after{opacity:1}
-.forge-button[data-effect="glass"]:active:not(:disabled){transform:scale(1.03,.92)}
-.forge-button[data-effect="glass"]:focus-visible{outline:2px solid var(--color-fg-blue);outline-offset:4px}
+.forge-button[data-effect="glass"]:enabled:not([aria-disabled="true"]):is(:hover,:focus-visible):after{opacity:1}
+.forge-button[data-effect="glass"]:enabled:not([aria-disabled="true"]):active{transform:scale(1.03,.92)}
+.forge-button[data-effect="glass"]:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .forge-glass-sheen{position:absolute;top:-40%;bottom:-40%;left:0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--forge-glass-light) 45%,transparent) 50%,transparent);transform:translateX(-150%) skewX(-12deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.forge-button[data-effect="glass"]:is(:hover,:focus-visible) .forge-glass-sheen{transform:translateX(300%) skewX(-12deg)}
+.forge-button[data-effect="glass"]:enabled:not([aria-disabled="true"]):is(:hover,:focus-visible) .forge-glass-sheen{transform:translateX(300%) skewX(-12deg)}
 .forge-button[data-effect="glass"] .forge-action-label{white-space:nowrap;transition:opacity .35s,filter .4s,transform .55s}
 .forge-button[data-effect="glass"][data-loading]{width:var(--forge-glass-height);padding-inline:0;gap:0;cursor:progress}
 .forge-button[data-effect="glass"][data-loading] .forge-action-label{position:absolute;opacity:0;filter:blur(4px);transform:translateY(-10px);pointer-events:none}
@@ -1452,7 +1533,7 @@ body {
 .forge-action-label{position:relative;display:inline-block;overflow:hidden;vertical-align:middle}
 .forge-roll-letter{position:relative;display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .forge-roll-letter:after{content:attr(data-letter);position:absolute;left:0;top:100%;white-space:pre}
-[data-effect="roll"]:is(:hover,:focus-visible) .forge-roll-letter{transform:translateY(-100%)}
+[data-effect="roll"]:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) .forge-roll-letter{transform:translateY(-100%)}
 .forge-action-spinner{animation:forge-action-spin 1s linear infinite}
 .forge-action-progress{position:absolute;inset:0 auto 0 0;pointer-events:none;background:currentColor;opacity:.16;transition:width .2s linear;z-index:-1}
 .forge-button:has(>.forge-action-progress){position:relative;isolation:isolate}
@@ -1596,3 +1677,42 @@ body {
 /* DataTable pinned columns: a soft edge where scrolled content slides under. */
 .forge-table-pin-left { box-shadow: 6px 0 8px -6px rgb(77 84 100 / .16); }
 .forge-table-pin-right { box-shadow: -6px 0 8px -6px rgb(77 84 100 / .16); }
+
+/* Keyboard and pointer feedback never changes the toolbar's measured size. */
+.forge-toolbar-control:disabled { cursor: not-allowed; opacity: .5; }
+@media (hover: hover) and (pointer: fine) {
+  .forge-field-interactive:where(:hover:not(:focus-within, [data-popup-open], [data-disabled], :has(:disabled, [data-invalid]), [data-invalid] *)) { outline-color: var(--fg-grey-500); }
+  .forge-toolbar-control:where(:not(:disabled, [data-disabled], [aria-disabled="true"]):hover) { outline-color: var(--fg-grey-500); }
+  .forge-toolbar-pill[aria-pressed="false"]:hover { color: var(--text-primary); }
+}
+.forge-toolbar-control:is([data-popup-open], [aria-expanded="true"]) { outline-color: var(--focus); }
+.forge-toolbar-control:focus-visible,
+.forge-toolbar-search:focus-within,
+.forge-toolbar-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* The header, frozen cells and scrolling columns share one continuous row surface. */
+[data-forge-table-content] > thead > tr > th {
+  background-color: color-mix(in srgb, var(--background) 55%, var(--border-muted));
+  color: var(--text-secondary);
+}
+[data-forge-table-content] > tbody > tr[data-row-key] > td.sticky { background-color: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  [data-forge-table-content] > tbody > tr[data-row-key]:where(:hover:not([data-selected="true"])) {
+    background-color: color-mix(in srgb, var(--background) 52%, var(--border-muted));
+  }
+}
+[data-forge-table-content] > tbody > tr[data-selected="true"] {
+  background-color: color-mix(in srgb, var(--accent) 7%, var(--background));
+}
+@media (forced-colors: active) {
+  [data-forge-table-content] > tbody > tr[data-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forge-toolbar-control:not([data-motion="none"]),
+  .forge-text-field-box:not([data-motion="none"] *) {
+    transition: outline-color var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease),
+                background-color var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease);
+  }
+  [data-motion="auto"] > .forge-toolbar-pill { transition: color var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease); }
+  [data-forge-table-content] > tbody > tr[data-row-key] { transition: background-color var(--forge-motion-feedback-duration) var(--forge-motion-feedback-ease); }
+}

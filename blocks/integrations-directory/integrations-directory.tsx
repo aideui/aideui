@@ -37,6 +37,7 @@ export function IntegrationsDirectory({ integrations = defaultIntegrations, onCo
   const [items, setItems] = useState(integrations);
   const [category, setCategory] = useState("全部");
   const [query, setQuery] = useState("");
+  const [failed, setFailed] = useState<Set<string>>(new Set());
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach(timer => window.clearTimeout(timer)), []);
   const categories = ["全部", "已连接", ...Array.from(new Set(items.map(item => item.category)))];
@@ -47,7 +48,21 @@ export function IntegrationsDirectory({ integrations = defaultIntegrations, onCo
   async function toggle(item: Integration) {
     if (item.state === "connected") { setState(item.id, "available"); return; }
     setState(item.id, "connecting");
-    if (onConnect) { await onConnect(item); setState(item.id, "connected"); return; }
+    if (onConnect) {
+      setFailed(current => {
+        const next = new Set(current);
+        next.delete(item.id);
+        return next;
+      });
+      try {
+        await onConnect(item);
+        setState(item.id, "connected");
+      } catch {
+        setFailed(current => new Set(current).add(item.id));
+        setState(item.id, "available");
+      }
+      return;
+    }
     timers.current.push(window.setTimeout(() => setState(item.id, "connected"), 1200));
   }
 
@@ -60,6 +75,7 @@ export function IntegrationsDirectory({ integrations = defaultIntegrations, onCo
       {visible.length ? <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">{visible.map(item => <li key={item.id} className="flex flex-col gap-3 rounded-card border border-fg-grey-200 bg-background p-5">
         <div className="flex items-center gap-3"><span className={cn("grid size-11 place-items-center rounded-xl text-base font-semibold", item.tone)}>{item.initial}</span><div className="min-w-0 flex-1"><p className="truncate text-base font-semibold text-fg-black">{item.name}</p><p className="text-xs text-fg-grey-700">{item.category}</p></div>{item.state === "connected" && <StatusBadge label="已连接" color="green" variant="soft" />}</div>
         <p className="line-clamp-2 min-h-12 text-sm leading-6 text-fg-grey-700">{item.description}</p>
+        {failed.has(item.id) && <p role="alert" className="text-xs text-fg-red">{item.name} 连接失败，请重试</p>}
         <Button size="sm" variant={item.state === "available" ? "primary" : "tertiary"} disabled={item.state === "connecting"} onClick={() => toggle(item)}>{item.state === "connecting" ? "连接中…" : item.state === "connected" ? "断开连接" : "连接"}</Button>
       </li>)}</ul> : <p className="rounded-card border border-dashed border-fg-grey-200 py-16 text-center text-sm text-fg-grey-700">没有找到相关应用</p>}
     </div>

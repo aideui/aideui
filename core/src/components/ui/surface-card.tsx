@@ -71,23 +71,23 @@ export function SurfaceCard({
       {hasHeader && (
         <div
           className={cn(
-            "flex items-start justify-between gap-4 border-b border-fg-grey-200 px-5 py-4",
+            "flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-fg-grey-200 px-5 py-4",
             headerClassName
           )}
         >
-          <div className="min-w-0">
+          <div className="flex-[1_1_10rem] min-w-0 wrap-anywhere">
             {title && (
-              <h2 className="text-sm font-medium leading-5 tracking-fg text-fg-black">
+              <h2 className="text-sm font-semibold leading-5 tracking-fg text-fg-black">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="mt-1 text-xs font-medium leading-4.5 tracking-fg text-fg-grey-700">
+              <p className="mt-1 text-xs font-normal leading-4.5 tracking-fg text-fg-grey-700">
                 {subtitle}
               </p>
             )}
           </div>
-          {action && <div className="shrink-0">{action}</div>}
+          {action && <div className="ml-auto shrink-0 max-w-full">{action}</div>}
         </div>
       )}
 

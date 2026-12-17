@@ -1,24 +1,16 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import {
   CartLargeBoldDuotone,
   ChartBoldDuotone,
-  TagBoldDuotone,
   UserBoldDuotone,
   UsersGroupTwoRoundedBoldDuotone,
   WidgetBoldDuotone,
 } from "@aideui/core/icons";
-import { AppLayout } from "@aideui/core";
-import { PageTitleToolbar } from "@aideui/core";
-import type {
-  AppLayoutMenuItem,
-  PageTitleToolbarAction,
-  PageTitleToolbarDateAction,
-  PageTitleToolbarMenuAction,
-  StatusBadgeColor,
-} from "@aideui/core";
-import { ProtaskLogoMark } from "../_shared/protask-logo";
+import type { AppLayoutMenuItem, StatusBadgeColor } from "@aideui/core";
+import { ProtaskPageHeader, ProtaskShell, type ProtaskPageHeaderProps } from "../_shared/protask-chrome";
 import { mainProfile, teamMeta, type CustomerStatus, type LeadStatus, type SaleStatus } from "./_data";
 
 const menuItems: AppLayoutMenuItem[] = [
@@ -27,71 +19,40 @@ const menuItems: AppLayoutMenuItem[] = [
   { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Leads", href: "/templates/crm-template/leads" },
   { icon: <CartLargeBoldDuotone size={20} />, label: "Sales", href: "/templates/crm-template/sales" },
   { icon: <ChartBoldDuotone size={20} />, label: "Activity", href: "/templates/crm-template/activity" },
-  { icon: <TagBoldDuotone size={20} />, label: "Campaign", href: "#" },
 ];
 
 export function CrmTemplateShell({ children }: { children: ReactNode }) {
   return (
-    <AppLayout
+    <ProtaskShell
       mode="light"
-      accent="blue"
-      logo={<ProtaskLogoMark />}
-      profilePosition="topbar"
       menuItems={menuItems}
       profile={mainProfile}
-      teamName={teamMeta.teamName}
+      appName={teamMeta.teamName}
       teamAvatar={teamMeta.teamAvatar}
       teamMemberCount={teamMeta.teamMemberCount}
-      teamSubtitle="24 Members"
-      menuSectionLabel="MAIN MENU"
       notifications={99}
       messages={99}
       topbarLeftMode="hamburger"
       topbarAccent="black"
-      logoText="Protask"
     >
+      <p className="mb-3 text-xs text-fg-grey-700">CRM demo · Changes to records reset on reload.</p>
       {children}
-    </AppLayout>
+    </ProtaskShell>
   );
 }
 
-interface CrmPageHeaderBase {
-  title: string;
-  current: string;
-  subtitle?: string;
+type CrmPageHeaderProps = ProtaskPageHeaderProps & {
   parents?: Array<{ label: string; href?: string }>;
-}
-
-type CrmPageHeaderProps =
-  | (CrmPageHeaderBase & {
-      variant: "overview";
-      dateAction?: PageTitleToolbarDateAction;
-      primaryAction?: PageTitleToolbarAction;
-    })
-  | (CrmPageHeaderBase & {
-      variant: "collection";
-      dateAction?: PageTitleToolbarDateAction;
-      secondaryAction?: PageTitleToolbarAction;
-      primaryAction?: PageTitleToolbarAction;
-    })
-  | (CrmPageHeaderBase & {
-      variant: "detail";
-      menuAction?: PageTitleToolbarMenuAction;
-      secondaryAction?: PageTitleToolbarAction;
-      primaryAction?: PageTitleToolbarAction;
-    })
-  | (Omit<CrmPageHeaderBase, "subtitle"> & {
-      variant: "action";
-      secondaryAction: PageTitleToolbarAction;
-      primaryAction: PageTitleToolbarAction;
-    });
+};
 
 export function CrmPageHeader({ current, parents = [], ...props }: CrmPageHeaderProps) {
+  const router = useRouter();
+  const crumbs = [{ label: "Dashboard", href: "/templates/crm-template/overview" }, ...parents];
   return (
-    <PageTitleToolbar
+    <ProtaskPageHeader
       {...props}
-      color={"blue" as const}
-      breadcrumbItems={[{ label: "Dashboard", href: "/templates/crm-template/customers" }, ...parents, { label: current }]}
+      current={current}
+      parents={crumbs.map(({ label, href }) => ({ label, onClick: href ? () => router.push(href) : undefined }))}
     />
   );
 }

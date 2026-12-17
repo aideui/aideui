@@ -2,9 +2,11 @@
 
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef, type ReactNode, type TextareaHTMLAttributes } from "react";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { cn } from "../../../lib/utils";
 import {
   FieldFrame,
+  FIELD_INVALID_SURFACE,
   getFieldClasses,
   type FieldColor,
   type FieldShape,
@@ -31,7 +33,7 @@ export type TextAreaProps = {
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea({
   placeholder,
   value,
-  state = "idle",
+  state: ownState = "idle",
   shape = "rounded",
   color = "blue",
   label,
@@ -52,8 +54,9 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
   const autoId = useId();
   const inputId = id ?? autoId;
   const errorId = `${inputId}-error`;
+  const isDisabled = useInheritedDisabled(ownState === "disabled" || Boolean(disabled));
+  const state: TextAreaState = isDisabled && ownState !== "disabled" && !disabled ? "disabled" : ownState;
   const { wrapper, text } = getFieldClasses({ state, shape, color });
-  const isDisabled = state === "disabled" || disabled;
   const ref = useRef<HTMLTextAreaElement>(null);
   useImperativeHandle(forwardedRef, () => ref.current as HTMLTextAreaElement, []);
 
@@ -83,7 +86,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       errorId={errorId}
       inputId={inputId}
     >
-      <div className={cn("px-4 py-3 overflow-hidden", wrapper, state !== "disabled" && "has-[[data-invalid]]:bg-fg-red-100 has-[[data-invalid]]:outline-fg-red", className)}>
+      <div className={cn("px-4 py-3 overflow-hidden", wrapper, state !== "disabled" && FIELD_INVALID_SURFACE, className)}>
         {/* Field.Control keeps the textarea in sync with an enclosing FormField. */}
         <FieldPrimitive.Control
           render={<textarea rows={rows} />}

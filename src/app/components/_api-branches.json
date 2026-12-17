@@ -1,0 +1,1825 @@
+{
+  "Combobox": {
+    "props": [
+      {
+        "name": "options",
+        "optional": false,
+        "type": "ComboboxOption[]",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "emptyText",
+        "optional": true,
+        "type": "ReactNode",
+        "description": "Shown when the query matches nothing."
+      },
+      {
+        "name": "errorMessage",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "state",
+        "optional": true,
+        "type": "FloatingFieldState | undefined",
+        "description": ""
+      },
+      {
+        "name": "shape",
+        "optional": true,
+        "type": "FloatingFieldShape | undefined",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "FormAccentColor | undefined",
+        "description": ""
+      },
+      {
+        "name": "width",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "Field width, any CSS width. Defaults to 100% of the parent."
+      },
+      {
+        "name": "headerAction",
+        "optional": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "Form field name; submits the selected value(s)."
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "\"zh\" | \"en\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "motion",
+        "optional": true,
+        "type": "MotionPreference | undefined",
+        "description": ""
+      },
+      {
+        "name": "multiple",
+        "optional": true,
+        "type": "false | undefined | true",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "string | null | undefined | string[]",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "optional": true,
+        "type": "string | null | undefined | string[]",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "((value: string | null) => void) | undefined | ((value: string[]) => void)",
+        "description": ""
+      }
+    ],
+    "branches": [
+      {
+        "label": "multiple=false（可省略）",
+        "props": [
+          {
+            "name": "options",
+            "optional": false,
+            "type": "ComboboxOption[]",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "emptyText",
+            "optional": true,
+            "type": "ReactNode",
+            "description": "Shown when the query matches nothing."
+          },
+          {
+            "name": "errorMessage",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "state",
+            "optional": true,
+            "type": "FloatingFieldState | undefined",
+            "description": ""
+          },
+          {
+            "name": "shape",
+            "optional": true,
+            "type": "FloatingFieldShape | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "FormAccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "width",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Field width, any CSS width. Defaults to 100% of the parent."
+          },
+          {
+            "name": "headerAction",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "name",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Form field name; submits the selected value(s)."
+          },
+          {
+            "name": "locale",
+            "optional": true,
+            "type": "\"zh\" | \"en\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "multiple",
+            "optional": true,
+            "type": "false | undefined",
+            "description": ""
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string | null | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "optional": true,
+            "type": "string | null | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((value: string | null) => void) | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "multiple=true",
+        "props": [
+          {
+            "name": "options",
+            "optional": false,
+            "type": "ComboboxOption[]",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "emptyText",
+            "optional": true,
+            "type": "ReactNode",
+            "description": "Shown when the query matches nothing."
+          },
+          {
+            "name": "errorMessage",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "state",
+            "optional": true,
+            "type": "FloatingFieldState | undefined",
+            "description": ""
+          },
+          {
+            "name": "shape",
+            "optional": true,
+            "type": "FloatingFieldShape | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "FormAccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "width",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Field width, any CSS width. Defaults to 100% of the parent."
+          },
+          {
+            "name": "headerAction",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "name",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Form field name; submits the selected value(s)."
+          },
+          {
+            "name": "locale",
+            "optional": true,
+            "type": "\"zh\" | \"en\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "multiple",
+            "optional": false,
+            "type": "true",
+            "description": ""
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((value: string[]) => void) | undefined",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  },
+  "PageTitleToolbar": {
+    "props": [
+      {
+        "name": "variant",
+        "optional": true,
+        "type": "\"overview\" | \"collection\" | \"detail\" | \"action\"",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "dateAction",
+        "optional": true,
+        "type": "PageTitleToolbarDateAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "primaryAction",
+        "optional": true,
+        "type": "PageTitleToolbarAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "secondaryAction",
+        "optional": true,
+        "type": "PageTitleToolbarAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "menuAction",
+        "optional": true,
+        "type": "PageTitleToolbarMenuAction | undefined",
+        "description": ""
+      },
+      {
+        "name": "askAi",
+        "optional": true,
+        "type": "AskAiProps | undefined",
+        "description": "Optional AideUI Agent entry, with the same configuration as PageHeader."
+      },
+      {
+        "name": "title",
+        "optional": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "breadcrumbItems",
+        "optional": true,
+        "type": "BreadcrumbItem[]",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "ToolbarColor | undefined",
+        "description": ""
+      },
+      {
+        "name": "breadcrumbs",
+        "optional": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "actions",
+        "optional": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "branches": [
+      {
+        "label": "variant=\"overview\"",
+        "props": [
+          {
+            "name": "variant",
+            "optional": false,
+            "type": "\"overview\"",
+            "description": ""
+          },
+          {
+            "name": "subtitle",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "dateAction",
+            "optional": true,
+            "type": "PageTitleToolbarDateAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "primaryAction",
+            "optional": true,
+            "type": "PageTitleToolbarAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "secondaryAction",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "menuAction",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "askAi",
+            "optional": true,
+            "type": "AskAiProps | undefined",
+            "description": "Optional AideUI Agent entry, with the same configuration as PageHeader."
+          },
+          {
+            "name": "title",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "breadcrumbItems",
+            "optional": false,
+            "type": "BreadcrumbItem[]",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "ToolbarColor | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "variant=\"collection\"",
+        "props": [
+          {
+            "name": "variant",
+            "optional": false,
+            "type": "\"collection\"",
+            "description": ""
+          },
+          {
+            "name": "subtitle",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "dateAction",
+            "optional": true,
+            "type": "PageTitleToolbarDateAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "secondaryAction",
+            "optional": true,
+            "type": "PageTitleToolbarAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "primaryAction",
+            "optional": true,
+            "type": "PageTitleToolbarAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "menuAction",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "askAi",
+            "optional": true,
+            "type": "AskAiProps | undefined",
+            "description": "Optional AideUI Agent entry, with the same configuration as PageHeader."
+          },
+          {
+            "name": "title",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "breadcrumbItems",
+            "optional": false,
+            "type": "BreadcrumbItem[]",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "ToolbarColor | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "variant=\"detail\"",
+        "props": [
+          {
+            "name": "variant",
+            "optional": false,
+            "type": "\"detail\"",
+            "description": ""
+          },
+          {
+            "name": "subtitle",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "dateAction",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "menuAction",
+            "optional": true,
+            "type": "PageTitleToolbarMenuAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "secondaryAction",
+            "optional": true,
+            "type": "PageTitleToolbarAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "primaryAction",
+            "optional": true,
+            "type": "PageTitleToolbarAction | undefined",
+            "description": ""
+          },
+          {
+            "name": "askAi",
+            "optional": true,
+            "type": "AskAiProps | undefined",
+            "description": "Optional AideUI Agent entry, with the same configuration as PageHeader."
+          },
+          {
+            "name": "title",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "breadcrumbItems",
+            "optional": false,
+            "type": "BreadcrumbItem[]",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "ToolbarColor | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "variant=\"action\"",
+        "props": [
+          {
+            "name": "variant",
+            "optional": false,
+            "type": "\"action\"",
+            "description": ""
+          },
+          {
+            "name": "subtitle",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "dateAction",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "menuAction",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "secondaryAction",
+            "optional": false,
+            "type": "PageTitleToolbarAction",
+            "description": ""
+          },
+          {
+            "name": "primaryAction",
+            "optional": false,
+            "type": "PageTitleToolbarAction",
+            "description": ""
+          },
+          {
+            "name": "askAi",
+            "optional": true,
+            "type": "AskAiProps | undefined",
+            "description": "Optional AideUI Agent entry, with the same configuration as PageHeader."
+          },
+          {
+            "name": "title",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "breadcrumbItems",
+            "optional": false,
+            "type": "BreadcrumbItem[]",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "ToolbarColor | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "省略 variant",
+        "props": [
+          {
+            "name": "askAi",
+            "optional": true,
+            "type": "AskAiProps | undefined",
+            "description": "Optional AideUI Agent entry, with the same configuration as PageHeader."
+          },
+          {
+            "name": "variant",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          },
+          {
+            "name": "title",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "subtitle",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "breadcrumbs",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "actions",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  },
+  "ReviewItem": {
+    "props": [
+      {
+        "name": "variant",
+        "optional": true,
+        "type": "\"regular\" | undefined | \"card\"",
+        "description": ""
+      },
+      {
+        "name": "subtitle",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "avatar",
+        "optional": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "optional": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "date",
+        "optional": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "rating",
+        "optional": false,
+        "type": "number",
+        "description": ""
+      },
+      {
+        "name": "content",
+        "optional": false,
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "ratingLabel",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "images",
+        "optional": true,
+        "type": "string[] | undefined",
+        "description": ""
+      },
+      {
+        "name": "overflowImageCount",
+        "optional": true,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "onMenuClick",
+        "optional": true,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "menuLabel",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "width",
+        "optional": true,
+        "type": "CardWidth | undefined",
+        "description": "Use full to fill dashboard/grid columns. Use fixed only for Figma-size showcases."
+      }
+    ],
+    "branches": [
+      {
+        "label": "variant=\"regular\"（可省略）",
+        "props": [
+          {
+            "name": "variant",
+            "optional": true,
+            "type": "\"regular\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "subtitle",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "avatar",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "name",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "date",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "rating",
+            "optional": false,
+            "type": "number",
+            "description": ""
+          },
+          {
+            "name": "content",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "ratingLabel",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "images",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "overflowImageCount",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "variant=\"card\"",
+        "props": [
+          {
+            "name": "variant",
+            "optional": false,
+            "type": "\"card\"",
+            "description": ""
+          },
+          {
+            "name": "onMenuClick",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "menuLabel",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "width",
+            "optional": true,
+            "type": "CardWidth | undefined",
+            "description": "Use full to fill dashboard/grid columns. Use fixed only for Figma-size showcases."
+          },
+          {
+            "name": "avatar",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "name",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "date",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "rating",
+            "optional": false,
+            "type": "number",
+            "description": ""
+          },
+          {
+            "name": "content",
+            "optional": false,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "ratingLabel",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "images",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "overflowImageCount",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  },
+  "SelectOption": {
+    "props": [
+      {
+        "name": "options",
+        "optional": false,
+        "type": "SelectOptionItem[]",
+        "description": ""
+      },
+      {
+        "name": "motion",
+        "optional": true,
+        "type": "MotionPreference | undefined",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "state",
+        "optional": true,
+        "type": "SelectOptionState | undefined",
+        "description": ""
+      },
+      {
+        "name": "shape",
+        "optional": true,
+        "type": "SelectOptionShape | undefined",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "FormAccentColor | undefined",
+        "description": ""
+      },
+      {
+        "name": "type",
+        "optional": true,
+        "type": "\"image\" | \"single\" | \"general\" | undefined | \"multiple\"",
+        "description": ""
+      },
+      {
+        "name": "bgVariant",
+        "optional": true,
+        "type": "SelectOptionBgVariant | undefined",
+        "description": ""
+      },
+      {
+        "name": "width",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. \"320px\", \"100%\")."
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "headerAction",
+        "optional": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "emptyLabel",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "Shown in the open list when there are no options yet (e.g. a field that depends on another)."
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "string | undefined | string[]",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "((value: string) => void) | undefined | ((value: string[]) => void)",
+        "description": ""
+      }
+    ],
+    "branches": [
+      {
+        "label": "type=\"image\" / \"single\" / \"general\"（可省略）",
+        "props": [
+          {
+            "name": "options",
+            "optional": false,
+            "type": "SelectOptionItem[]",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "errorMessage",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "state",
+            "optional": true,
+            "type": "SelectOptionState | undefined",
+            "description": ""
+          },
+          {
+            "name": "shape",
+            "optional": true,
+            "type": "SelectOptionShape | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "FormAccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "type",
+            "optional": true,
+            "type": "\"image\" | \"single\" | \"general\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "bgVariant",
+            "optional": true,
+            "type": "SelectOptionBgVariant | undefined",
+            "description": ""
+          },
+          {
+            "name": "width",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. \"320px\", \"100%\")."
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "headerAction",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "emptyLabel",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Shown in the open list when there are no options yet (e.g. a field that depends on another)."
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((value: string) => void) | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "type=\"multiple\"",
+        "props": [
+          {
+            "name": "options",
+            "optional": false,
+            "type": "SelectOptionItem[]",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "errorMessage",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "state",
+            "optional": true,
+            "type": "SelectOptionState | undefined",
+            "description": ""
+          },
+          {
+            "name": "shape",
+            "optional": true,
+            "type": "SelectOptionShape | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "FormAccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "type",
+            "optional": false,
+            "type": "\"multiple\"",
+            "description": ""
+          },
+          {
+            "name": "bgVariant",
+            "optional": true,
+            "type": "SelectOptionBgVariant | undefined",
+            "description": ""
+          },
+          {
+            "name": "width",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. \"320px\", \"100%\")."
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "headerAction",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "emptyLabel",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Shown in the open list when there are no options yet (e.g. a field that depends on another)."
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((value: string[]) => void) | undefined",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  },
+  "ToggleGroup": {
+    "props": [
+      {
+        "name": "options",
+        "optional": false,
+        "type": "ToggleGroupOption[]",
+        "description": ""
+      },
+      {
+        "name": "size",
+        "optional": true,
+        "type": "\"md\" | \"sm\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "ariaLabel",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "multiple",
+        "optional": true,
+        "type": "false | undefined | true",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "string | null | undefined | string[]",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "optional": true,
+        "type": "string | undefined | string[]",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "((value: string | null) => void) | undefined | ((value: string[]) => void)",
+        "description": ""
+      }
+    ],
+    "branches": [
+      {
+        "label": "multiple=false（可省略）",
+        "props": [
+          {
+            "name": "options",
+            "optional": false,
+            "type": "ToggleGroupOption[]",
+            "description": ""
+          },
+          {
+            "name": "size",
+            "optional": true,
+            "type": "\"md\" | \"sm\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "ariaLabel",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "multiple",
+            "optional": true,
+            "type": "false | undefined",
+            "description": ""
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string | null | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((value: string | null) => void) | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "multiple=true",
+        "props": [
+          {
+            "name": "options",
+            "optional": false,
+            "type": "ToggleGroupOption[]",
+            "description": ""
+          },
+          {
+            "name": "size",
+            "optional": true,
+            "type": "\"md\" | \"sm\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "ariaLabel",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "multiple",
+            "optional": false,
+            "type": "true",
+            "description": ""
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((value: string[]) => void) | undefined",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  },
+  "TreeSelect": {
+    "props": [
+      {
+        "name": "nodes",
+        "optional": false,
+        "type": "TreeNode[]",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "searchable",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "defaultExpandedIds",
+        "optional": true,
+        "type": "string[] | undefined",
+        "description": ""
+      },
+      {
+        "name": "clearable",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "name",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "FormAccentColor | undefined",
+        "description": ""
+      },
+      {
+        "name": "shape",
+        "optional": true,
+        "type": "FloatingFieldShape | undefined",
+        "description": ""
+      },
+      {
+        "name": "motion",
+        "optional": true,
+        "type": "MotionPreference | undefined",
+        "description": ""
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "\"zh\" | \"en\" | undefined",
+        "description": ""
+      },
+      {
+        "name": "width",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "multiple",
+        "optional": true,
+        "type": "false | undefined | true",
+        "description": ""
+      },
+      {
+        "name": "value",
+        "optional": true,
+        "type": "string | null | undefined | string[]",
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "optional": true,
+        "type": "string | null | undefined | string[]",
+        "description": ""
+      },
+      {
+        "name": "onChange",
+        "optional": true,
+        "type": "((id: string | null) => void) | undefined | ((ids: string[]) => void)",
+        "description": ""
+      }
+    ],
+    "branches": [
+      {
+        "label": "multiple=false（可省略）",
+        "props": [
+          {
+            "name": "nodes",
+            "optional": false,
+            "type": "TreeNode[]",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "searchable",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultExpandedIds",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "clearable",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "errorMessage",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "name",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "FormAccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "shape",
+            "optional": true,
+            "type": "FloatingFieldShape | undefined",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "locale",
+            "optional": true,
+            "type": "\"zh\" | \"en\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "width",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "multiple",
+            "optional": true,
+            "type": "false | undefined",
+            "description": ""
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string | null | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "optional": true,
+            "type": "string | null | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((id: string | null) => void) | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "multiple=true",
+        "props": [
+          {
+            "name": "nodes",
+            "optional": false,
+            "type": "TreeNode[]",
+            "description": ""
+          },
+          {
+            "name": "label",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "placeholder",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "searchable",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultExpandedIds",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "clearable",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "disabled",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "errorMessage",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "name",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "FormAccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "shape",
+            "optional": true,
+            "type": "FloatingFieldShape | undefined",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "locale",
+            "optional": true,
+            "type": "\"zh\" | \"en\" | undefined",
+            "description": ""
+          },
+          {
+            "name": "width",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "multiple",
+            "optional": false,
+            "type": "true",
+            "description": ""
+          },
+          {
+            "name": "value",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "defaultValue",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "onChange",
+            "optional": true,
+            "type": "((ids: string[]) => void) | undefined",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  }
+}

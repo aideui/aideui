@@ -14,13 +14,18 @@ export const teamMeta = {
   teamMemberCount: 24,
 };
 
-export type CustomerStatus = "Paid" | "Pending" | "Overdue" | "Idle";
-export type LeadStatus = "New" | "Warm" | "Lost" | "Hot" | "Cold" | "Success";
-export type SaleStatus = "Pending" | "Overdue" | "Paid";
+export const SALE_PIPELINE = ["Draft", "Negotiation", "Completed"] as const;
+export const CUSTOMER_STATUSES = ["Paid", "Pending", "Overdue", "Idle"] as const;
+export type CustomerStatus = (typeof CUSTOMER_STATUSES)[number];
+export const LEAD_STATUSES = ["New", "Warm", "Hot", "Cold", "Lost", "Success"] as const;
+export type LeadStatus = (typeof LEAD_STATUSES)[number];
+export const SALE_STATUSES = ["Pending", "Overdue", "Paid"] as const;
+export type SaleStatus = (typeof SALE_STATUSES)[number];
 export type ActivityType = "Call" | "Meet" | "Notes" | "Activity";
 
 export type Customer = {
   id: string;
+  notes?: string;
   name: string;
   email: string;
   avatar: string;
@@ -34,6 +39,7 @@ export type Customer = {
 
 export type Lead = {
   id: string;
+  notes?: string;
   name: string;
   email: string;
   avatar: string;
@@ -46,6 +52,9 @@ export type Lead = {
 
 export type Sale = {
   id: string;
+  customerId?: string;
+  notes?: string;
+  stage?: string;
   transaction: string;
   invoiceId: string;
   total: string;
@@ -63,6 +72,7 @@ export type Sale = {
 
 export type Activity = {
   id: string;
+  leadId: string;
   type: ActivityType;
   title: string;
   customer: string;
@@ -100,20 +110,20 @@ export const leads: Lead[] = [
 
 export const sales: Sale[] = [
   { id: "sales-web-redesign-1", transaction: "Web Redesign", invoiceId: "INV23064", total: "$121.00", client: "Patricia P", clientCompany: "Company", clientAvatar: avatar("sales-patricia"), payment: "Mastercard", customer: "Patricia P", product: "Web Redesign", amount: "$121.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Pending" },
-  { id: "sales-crm-tools-1", transaction: "Internal CRM Tools #2", invoiceId: "INV23064", total: "$590.00", client: "Laura Prichet", clientCompany: "Company", clientAvatar: avatar("sales-laura"), payment: "Visa", customer: "Laura Prichet", product: "Internal CRM Tools #2", amount: "$590.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Pending" },
-  { id: "sales-marketing-1", transaction: "Marketing Project", invoiceId: "INV23064", total: "$125.00", client: "Mohammad Karim", clientCompany: "Company", clientAvatar: avatar("sales-karim"), payment: "Transfer", customer: "Mohammad Karim", product: "Marketing Project", amount: "$125.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Overdue" },
-  { id: "sales-landing-1", transaction: "Landing Page", invoiceId: "INV23064", total: "$348.00", client: "Josh Bill", clientCompany: "Company", clientAvatar: avatar("sales-josh-bill"), payment: "Paypall", customer: "Josh Bill", product: "Landing Page", amount: "$348.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
-  { id: "sales-omnichannel-1", transaction: "Omnichannel Project", invoiceId: "INV23064", total: "$607.00", client: "Josh Adam", clientCompany: "Company", clientAvatar: avatar("sales-josh-adam"), payment: "Visa", customer: "Josh Adam", product: "Omnichannel Project", amount: "$607.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
-  { id: "sales-web-redesign-2", transaction: "Web Redesign", invoiceId: "INV23064", total: "$234.00", client: "Sin Tae", clientCompany: "Company", clientAvatar: avatar("sales-sin-tae"), payment: "Visa", customer: "Sin Tae", product: "Web Redesign", amount: "$234.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Overdue" },
-  { id: "sales-crm-tools-2", transaction: "Internal CRM Tools #2", invoiceId: "INV23064", total: "$760.00", client: "Rajesh Masvidal", clientCompany: "Company", clientAvatar: avatar("sales-rajesh"), payment: "Transfer", customer: "Rajesh Masvidal", product: "Internal CRM Tools #2", amount: "$760.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Pending" },
-  { id: "sales-marketing-2", transaction: "Marketing Project", invoiceId: "INV23064", total: "$400.00", client: "Fajar Surya", clientCompany: "Company", clientAvatar: avatar("sales-fajar"), payment: "Mastercard", customer: "Fajar Surya", product: "Marketing Project", amount: "$400.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
-  { id: "sales-landing-2", transaction: "Landing Page", invoiceId: "INV23064", total: "$812.00", client: "Lisa Greg", clientCompany: "Company", clientAvatar: avatar("sales-lisa"), payment: "Paypall", customer: "Lisa Greg", product: "Landing Page", amount: "$812.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Overdue" },
-  { id: "sales-omnichannel-2", transaction: "Omnichannel Project", invoiceId: "INV23064", total: "$123.00", client: "Linda Blair", clientCompany: "Company", clientAvatar: avatar("sales-linda"), payment: "Paypall", customer: "Linda Blair", product: "Omnichannel Project", amount: "$123.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
+  { id: "sales-crm-tools-1", customerId: "laura-prichet", transaction: "Internal CRM Tools #2", invoiceId: "INV23064", total: "$590.00", client: "Laura Prichet", clientCompany: "Company", clientAvatar: avatar("sales-laura"), payment: "Visa", customer: "Laura Prichet", product: "Internal CRM Tools #2", amount: "$590.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Pending" },
+  { id: "sales-marketing-1", customerId: "mohammad-karim", transaction: "Marketing Project", invoiceId: "INV23064", total: "$125.00", client: "Mohammad Karim", clientCompany: "Company", clientAvatar: avatar("sales-karim"), payment: "Transfer", customer: "Mohammad Karim", product: "Marketing Project", amount: "$125.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Overdue" },
+  { id: "sales-landing-1", customerId: "josh-bill", transaction: "Landing Page", invoiceId: "INV23064", total: "$348.00", client: "Josh Bill", clientCompany: "Company", clientAvatar: avatar("sales-josh-bill"), payment: "Paypall", customer: "Josh Bill", product: "Landing Page", amount: "$348.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
+  { id: "sales-omnichannel-1", customerId: "josh-adam", transaction: "Omnichannel Project", invoiceId: "INV23064", total: "$607.00", client: "Josh Adam", clientCompany: "Company", clientAvatar: avatar("sales-josh-adam"), payment: "Visa", customer: "Josh Adam", product: "Omnichannel Project", amount: "$607.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
+  { id: "sales-web-redesign-2", customerId: "sin-tae", transaction: "Web Redesign", invoiceId: "INV23064", total: "$234.00", client: "Sin Tae", clientCompany: "Company", clientAvatar: avatar("sales-sin-tae"), payment: "Visa", customer: "Sin Tae", product: "Web Redesign", amount: "$234.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Overdue" },
+  { id: "sales-crm-tools-2", customerId: "rajesh-masvidal", transaction: "Internal CRM Tools #2", invoiceId: "INV23064", total: "$760.00", client: "Rajesh Masvidal", clientCompany: "Company", clientAvatar: avatar("sales-rajesh"), payment: "Transfer", customer: "Rajesh Masvidal", product: "Internal CRM Tools #2", amount: "$760.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Pending" },
+  { id: "sales-marketing-2", customerId: "fajar-surya", transaction: "Marketing Project", invoiceId: "INV23064", total: "$400.00", client: "Fajar Surya", clientCompany: "Company", clientAvatar: avatar("sales-fajar"), payment: "Mastercard", customer: "Fajar Surya", product: "Marketing Project", amount: "$400.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
+  { id: "sales-landing-2", customerId: "lisa-greg", transaction: "Landing Page", invoiceId: "INV23064", total: "$812.00", client: "Lisa Greg", clientCompany: "Company", clientAvatar: avatar("sales-lisa"), payment: "Paypall", customer: "Lisa Greg", product: "Landing Page", amount: "$812.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Overdue" },
+  { id: "sales-omnichannel-2", customerId: "linda-blair", transaction: "Omnichannel Project", invoiceId: "INV23064", total: "$123.00", client: "Linda Blair", clientCompany: "Company", clientAvatar: avatar("sales-linda"), payment: "Paypall", customer: "Linda Blair", product: "Omnichannel Project", amount: "$123.00", closeDate: "14 Jan 2025", owner: "John D Hoegan", status: "Paid" },
 ];
 
 export const activities: Activity[] = [
-  { id: "ACT-1", type: "Call", title: "Intro call scheduled", customer: "John Bushmill", avatar: avatar("act-john"), date: "04/10/25", time: "12:45", note: "Discussed renewal timing and decision process." },
-  { id: "ACT-2", type: "Meet", title: "Product walkthrough", customer: "Laura Prichet", avatar: avatar("act-laura"), date: "04/10/25", time: "14:20", note: "Shared CRM pipeline and sales report screens." },
-  { id: "ACT-3", type: "Notes", title: "Budget note added", customer: "Mohammad Karim", avatar: avatar("act-karim"), date: "04/11/25", time: "09:10", note: "Finance approval required before invoice creation." },
-  { id: "ACT-4", type: "Activity", title: "Status changed", customer: "Linda Blair", avatar: avatar("act-linda"), date: "04/11/25", time: "16:30", note: "Lead moved from Warm to Success." },
+  { id: "ACT-1", leadId: "lead-john-bushmill", type: "Call", title: "Intro call scheduled", customer: "John Bushmill", avatar: avatar("act-john"), date: "04/10/25", time: "12:45", note: "Discussed renewal timing and decision process." },
+  { id: "ACT-2", leadId: "lead-laura-prichet", type: "Meet", title: "Product walkthrough", customer: "Laura Prichet", avatar: avatar("act-laura"), date: "04/10/25", time: "14:20", note: "Shared CRM pipeline and sales report screens." },
+  { id: "ACT-3", leadId: "lead-mohammad-karim", type: "Notes", title: "Budget note added", customer: "Mohammad Karim", avatar: avatar("act-karim"), date: "04/11/25", time: "09:10", note: "Finance approval required before invoice creation." },
+  { id: "ACT-4", leadId: "lead-linda-blair", type: "Activity", title: "Status changed", customer: "Linda Blair", avatar: avatar("act-linda"), date: "04/11/25", time: "16:30", note: "Lead moved from Warm to Success." },
 ];

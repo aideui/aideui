@@ -196,21 +196,21 @@ const CODE_IMPORT = `import {
   Form, FormField, Fieldset, RadioGroup, CheckboxGroup,
 } from "@aideui/core";`;
 
-const CODE_TF_COLORS = `<TextField color="purple" state="focus" placeholder="紫色聚焦" />
-<TextField color="blue" state="focus" placeholder="蓝色聚焦" />
-<TextField color="black" state="focus" placeholder="黑色聚焦" />`;
+const CODE_TF_COLORS = `<TextField aria-label="紫色焦点示例" color="purple" state="focus" placeholder="紫色聚焦" />
+<TextField aria-label="蓝色焦点示例" color="blue" state="focus" placeholder="蓝色聚焦" />
+<TextField aria-label="黑色焦点示例" color="black" state="focus" placeholder="黑色聚焦" />`;
 
-const CODE_TF_STATES = `<TextField placeholder="默认" />
-<TextField state="filled" value="已输入内容" />
-<TextField state="focus" placeholder="聚焦" />
-<TextField state="disabled" placeholder="禁用" />
-<TextField state="error" placeholder="输入内容" errorMessage="请输入有效内容" />`;
+const CODE_TF_STATES = `<TextField aria-label="默认输入示例" placeholder="默认" />
+<TextField aria-label="已填内容示例" state="filled" value="已输入内容" />
+<TextField aria-label="焦点示例" state="focus" placeholder="聚焦" />
+<TextField aria-label="禁用示例" state="disabled" placeholder="禁用" />
+<TextField aria-label="错误状态示例" state="error" placeholder="输入内容" errorMessage="请输入有效内容" />`;
 
-const CODE_TF_FIELDS = `<TextField iconLeft={<MagnifierBoldIcon size={20} />} placeholder="搜索…" />
-<TextField iconRight={<MagnifierBoldIcon size={20} />} placeholder="输入内容" />
-<TextField suffix="cm" placeholder="输入长度" />
-<TextField shape="rounded" placeholder="圆角矩形" />
-<TextField shape="pill" placeholder="胶囊" />`;
+const CODE_TF_FIELDS = `<TextField aria-label="搜索" iconLeft={<MagnifierBoldIcon size={20} />} placeholder="搜索…" />
+<TextField aria-label="搜索关键词" iconRight={<MagnifierBoldIcon size={20} />} placeholder="输入内容" />
+<TextField aria-label="长度（厘米）" suffix="cm" placeholder="输入长度" />
+<TextField aria-label="圆角输入示例" shape="rounded" placeholder="圆角矩形" />
+<TextField aria-label="胶囊输入示例" shape="pill" placeholder="胶囊" />`;
 
 const TF_PROPS: ApiTableRow[] = [
   { attr: "value", type: "string", defaultValue: "—", description: "当前值（受控）。" },
@@ -224,7 +224,7 @@ const TF_PROPS: ApiTableRow[] = [
   { attr: "errorMessage", type: "string", defaultValue: "—", description: "error 态下方的错误文案。" },
 ];
 
-const CODE_TA_USAGE = `<TextArea placeholder="请输入内容…" />
+const CODE_TA_USAGE = `<TextArea aria-label="内容" placeholder="请输入内容…" />
 <TextArea label="个人简介" placeholder="介绍一下自己…" />`;
 
 const TA_PROPS: ApiTableRow[] = [
@@ -411,25 +411,25 @@ export default function InputFieldCasePage() {
       <Section title="例子" description="同一颗输入框的状态、颜色、图标和外形放在一起，代码按行跟在下面。其它控件按种类各留一个。">
         <DocExample id="textfield" title="TextField" summary="展示态、聚焦色、图标、单位和外形都是单行输入。" code={`${CODE_TF_STATES}\n${CODE_TF_COLORS}\n${CODE_TF_FIELDS}`}>
           <div className="flex w-full flex-wrap items-start justify-center gap-3">
-            <TextField placeholder="默认" className="w-56" />
-            <TextField state="filled" value="已输入内容" className="w-56" />
-            <TextField state="focus" placeholder="聚焦" className="w-56" />
-            <TextField state="disabled" placeholder="禁用" className="w-56" />
-            <TextField state="error" placeholder="输入内容" errorMessage="请输入有效内容" className="w-56" />
-            <TextField color="purple" state="focus" placeholder="紫色聚焦" className="w-56" />
-            <TextField color="blue" state="focus" placeholder="蓝色聚焦" className="w-56" />
-            <TextField color="black" state="focus" placeholder="黑色聚焦" className="w-56" />
-            <TextField iconLeft={<MagnifierBoldIcon size={20} />} placeholder="搜索…" className="w-56" />
-            <TextField iconRight={<MagnifierBoldIcon size={20} />} placeholder="输入内容" className="w-56" />
-            <TextField suffix="cm" placeholder="输入长度" className="w-56" />
-            <TextField shape="rounded" placeholder="圆角矩形" className="w-56" />
-            <TextField shape="pill" placeholder="胶囊" className="w-56" />
+            <TextField aria-label="默认输入示例" placeholder="默认" className="w-56" />
+            <TextField aria-label="已填内容示例" state="filled" value="已输入内容" className="w-56" />
+            <TextField aria-label="焦点示例" state="focus" placeholder="聚焦" className="w-56" />
+            <TextField aria-label="禁用示例" state="disabled" placeholder="禁用" className="w-56" />
+            <TextField aria-label="错误状态示例" state="error" placeholder="输入内容" errorMessage="请输入有效内容" className="w-56" />
+            <TextField aria-label="紫色焦点示例" color="purple" state="focus" placeholder="紫色聚焦" className="w-56" />
+            <TextField aria-label="蓝色焦点示例" color="blue" state="focus" placeholder="蓝色聚焦" className="w-56" />
+            <TextField aria-label="黑色焦点示例" color="black" state="focus" placeholder="黑色聚焦" className="w-56" />
+            <TextField aria-label="搜索" iconLeft={<MagnifierBoldIcon size={20} />} placeholder="搜索…" className="w-56" />
+            <TextField aria-label="搜索关键词" iconRight={<MagnifierBoldIcon size={20} />} placeholder="输入内容" className="w-56" />
+            <TextField aria-label="长度（厘米）" suffix="cm" placeholder="输入长度" className="w-56" />
+            <TextField aria-label="圆角输入示例" shape="rounded" placeholder="圆角矩形" className="w-56" />
+            <TextField aria-label="胶囊输入示例" shape="pill" placeholder="胶囊" className="w-56" />
           </div>
         </DocExample>
         <ExampleGrid>
           <DocExample id="textarea" title="TextArea" summary="多行文本，标题写在输入区上方。" code={CODE_TA_USAGE}>
             <div className="flex flex-col gap-3">
-              <TextArea placeholder="请输入内容…" className="w-full" />
+              <TextArea aria-label="内容" placeholder="请输入内容…" className="w-full" />
               <TextArea label="个人简介" placeholder="介绍一下自己…" className="w-full" />
             </div>
           </DocExample>

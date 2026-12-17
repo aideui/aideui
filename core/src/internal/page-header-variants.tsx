@@ -108,8 +108,8 @@ export function SearchHeader({
   const accent = accentColors[color!];
 
   return (
-    <div className={cn("w-full px-4 py-3 sm:px-6 border-b border-fg-grey-200 flex flex-col justify-center items-start", className)}>
-      <div className="self-stretch flex flex-wrap md:flex-nowrap justify-between items-center gap-2 sm:gap-4">
+    <div className={cn("w-full px-4 py-3 sm:px-6 border-b border-fg-grey-200 flex flex-col justify-center items-start", showMobileMenuButton && "@container/topbar", className)}>
+      <div className="self-stretch flex flex-wrap justify-between items-center gap-2 sm:gap-4 @max-[620px]/topbar:gap-2">
         {/* Left: search input or hamburger button */}
         {showMobileMenuButton && leftMode !== "hamburger" && (
           <HeaderMenuButton
@@ -128,7 +128,7 @@ export function SearchHeader({
             controls={hamburgerControls}
           />
         ) : (
-          <div className={cn("flex-1 md:basis-auto max-w-none md:max-w-80 min-w-0 px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-start items-center gap-1 overflow-hidden", !showMobileMenuButton && "basis-full")}>
+          <div className={cn("flex-1 md:basis-44 @max-[620px]/topbar:!basis-24 max-w-none md:max-w-80 min-w-0 px-4 py-3 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-start items-center gap-1 overflow-hidden", !showMobileMenuButton && "basis-full")}>
             <div className="w-6 h-6 flex justify-center items-center gap-2 text-fg-grey-700">
               <MagniferLinear size={20} />
             </div>
@@ -149,11 +149,11 @@ export function SearchHeader({
         {/* Right actions */}
         <div
           className={cn(
-            "min-w-0 max-w-full flex-wrap md:flex-nowrap md:shrink-0 justify-start items-center gap-2",
+            "min-w-0 max-w-full flex-wrap md:shrink-0 justify-start items-center gap-2",
             showMobileMenuButton ? "hidden md:flex" : "flex",
           )}
         >
-          <div className="pr-3 max-w-full flex flex-wrap md:flex-nowrap justify-start items-center gap-2">
+          <div className="pr-3 max-w-full flex flex-wrap justify-start items-center gap-2 @max-[620px]/topbar:gap-0 @max-[620px]/topbar:pr-0">
             {/* Calendar — Figma: data-style="Bold Duotone" */}
             {showCalendar && (
               <button
@@ -245,7 +245,7 @@ export function SearchHeader({
           {/* Divider + Profile */}
           {showProfile && profile && (
             <>
-              <div className="w-0 h-8 outline outline-1 outline-offset-[-0.50px] outline-fg-grey-200" />
+              <div className="w-0 h-8 outline outline-1 outline-offset-[-0.50px] outline-fg-grey-200 @max-[620px]/topbar:hidden" />
               <button
                 type="button"
                 aria-label={`打开 ${profile.name} 的个人菜单`}
@@ -253,7 +253,7 @@ export function SearchHeader({
                 aria-expanded={profileExpanded}
                 data-popover-trigger="profile"
                 onClick={onProfileClick}
-                className={cn("min-w-0 max-w-full px-3.5 py-3 rounded-xl flex justify-start items-center gap-3 transition-colors", profileButtonClassName ?? "hover:bg-fg-grey-100")}
+                className={cn("min-w-0 max-w-full px-3.5 py-3 rounded-xl @max-[620px]/topbar:!p-1 @max-[620px]/topbar:[&>div:not(:first-child)]:hidden flex justify-start items-center gap-3 transition-colors", profileButtonClassName ?? "hover:bg-fg-grey-100")}
               >
                 <div className="inline-flex flex-col justify-start items-end">
                   <img className="w-10 h-10 shrink-0 rounded-full" src={profile.avatar} alt={profile.name} />
@@ -321,7 +321,7 @@ export function TitleHeader({
         )}
       >
         <div className="flex w-full min-w-0 flex-col items-stretch gap-2 @min-[560px]:flex-row @min-[560px]:flex-nowrap @min-[560px]:items-center @min-[560px]:gap-3 @min-[1000px]:gap-4">
-          <div className="flex shrink-0 items-center gap-2 @min-[1000px]:gap-3">
+          <div className="flex min-w-0 items-center gap-2 @min-[1000px]:gap-3">
             {showMobileMenuButton && (
               <HeaderMenuButton
                 onClick={onHamburgerClick}
@@ -345,7 +345,7 @@ export function TitleHeader({
               <img className="h-10 w-10 shrink-0 rounded-full @min-[1000px]:h-12 @min-[1000px]:w-12" src={titleAvatar} alt="" />
             )}
             {title && (
-              <div data-forge-page-title className="whitespace-nowrap text-base font-semibold leading-6 tracking-fg text-fg-black @min-[1000px]:text-lg @min-[1000px]:leading-7">{title}</div>
+              <div data-forge-page-title className="min-w-0 [overflow-wrap:anywhere] text-base font-semibold leading-6 tracking-fg text-fg-black @min-[1000px]:text-lg @min-[1000px]:leading-7">{title}</div>
             )}
           </div>
 

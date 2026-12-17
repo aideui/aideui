@@ -1,5 +1,10 @@
 # Changelog
 
+## 未发布
+
+- 从 `@aideui/core` 导入 `useLocalPage(items, pageSize)` 对完整的本地数据分页。页码从 1 开始，页长变化会返回首页，记录减少时会回到有效页。服务端已分页的数据直接交给表格。
+- `isEmailAddress(value)` 检查邮箱是否包含用户名、单个 @ 和带点的域名。表单自行决定是否先去掉首尾空格。使用这两个导出的 Block 需要同步升级 Core。
+
 ## 0.15.0
 
 - 新增 `SplitButton`：主按钮直接执行默认操作，右侧箭头展开更多操作（`items`）。支持 `variant`、`size`、`color`、`loading`、`menuDisabled`，两段都能用键盘聚焦。

@@ -6,6 +6,7 @@ import { CalendarLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
 import { formatAgentDate, parseAgentDate, useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
+import { useFormControlBridge } from "../../../internal/form-bridge";
 import { Datepicker } from "./datepicker";
 import { FieldFrame } from "./field-utils";
 import { floatingFieldClass, floatingIconButtonClass, type FloatingFieldShape } from "./floating-field";
@@ -53,13 +54,17 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
   const triggerId = useId();
   const errorId = useId();
   const accent = formAccents[color];
-  const state = disabled ? "disabled" : errorMessage ? "error" : "idle";
+  const form = useFormControlBridge({ name, disabled, codec: "text", triggerId, entries: [current ? formatDateTime(current, withSeconds).replace(" ", "T") : ""] });
+  // A field disabled while open closes and stays closed when enabled again.
+  if (form.disabled && open) setOpen(false);
+  const state = form.disabled ? "disabled" : errorMessage || form.invalid ? "error" : "idle";
 
   // Keep every draft inside minDate / maxDate, whichever control changed it.
   const clamp = (next: Date) => minDate && next < minDate ? new Date(minDate) : maxDate && next > maxDate ? new Date(maxDate) : next;
   const setDraftClamped = (next: Date) => setDraft(clamp(next));
 
   function commit(next: Date | null) {
+    if (form.disabled) return;
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
@@ -73,7 +78,7 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
     max: formatAgentDate(maxDate, agentFormat) ?? undefined,
     step,
     clearable,
-    disabled,
+    disabled: form.disabled,
     set: (next) => {
       if (next === "" && clearable) return commit(null);
       let date = parseAgentDate(String(next), agentFormat);
@@ -102,24 +107,25 @@ export function DateTimePicker({ value, defaultValue = null, onChange, withSecon
 
   return (
     <FieldFrame label={label} errorMessage={errorMessage} showError={state === "error"} errorId={errorId} inputId={triggerId} className={cn("max-w-full", className)}>
-      <PopoverPrimitive.Root open={open} onOpenChange={next => { if (next) setDraft(current); setOpen(next); }} modal={false}>
+      <PopoverPrimitive.Root open={open} onOpenChange={next => { if (next) setDraft(current); setOpen(next); if (!next) form.onLeave(); }} modal={false}>
         <div ref={fieldRef} className={cn(floatingFieldClass({ state, shape, color }), "h-12 pr-2")} style={{ width: width ?? "100%", maxWidth: "100%" }}>
           <span aria-hidden className="flex text-fg-grey-700"><CalendarLinear size={20} /></span>
           <PopoverPrimitive.Trigger
             id={triggerId}
-            disabled={disabled}
+            disabled={form.disabled}
             aria-invalid={state === "error" || undefined}
-            aria-describedby={state === "error" ? errorId : undefined}
+            aria-labelledby={!label && form.labelledBy ? `${form.labelledBy} ${triggerId}` : undefined}
+            aria-describedby={[state === "error" && errorMessage ? errorId : undefined, form.describedBy].filter(Boolean).join(" ") || undefined}
             className="flex h-full min-w-0 flex-1 cursor-pointer items-center text-left outline-none disabled:cursor-not-allowed"
           >
             <span className={cn("truncate text-sm leading-5 tracking-fg tabular-nums", current ? (state === "error" ? "text-fg-red" : "text-fg-black") : "text-fg-grey-700")}>
               {current ? formatDateTime(current, withSeconds) : placeholder ?? (locale === "en" ? "Select date and time" : "选择日期时间")}
             </span>
           </PopoverPrimitive.Trigger>
-          {clearable && current && !disabled && (
+          {clearable && current && !form.disabled && (
             <button type="button" aria-label={locale === "en" ? "Clear" : "清除"} className={floatingIconButtonClass} onClick={() => commit(null)}><CloseCircleLinear size={18} /></button>
           )}
-          {name && <input type="hidden" name={name} value={current ? formatDateTime(current, withSeconds).replace(" ", "T") : ""} />}
+          {form.inputs}
         </div>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Positioner anchor={fieldRef} side="bottom" align="start" sideOffset={6} collisionPadding={8} className="z-50">

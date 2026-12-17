@@ -21,4 +21,6 @@ export default function Example() {
 | Prop | 必填 | Type |
 |---|---|---|
 | task | 否 | `TaskRunDetailData \| undefined` |
+| onBack | 否 | `(() => void) \| undefined` |
+| onDelete | 否 | `((id: string) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

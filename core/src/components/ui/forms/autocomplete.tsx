@@ -5,6 +5,7 @@ import { useId, useRef, type ReactNode } from "react";
 import { CloseCircleLinear, MagniferLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
 import { cn } from "../../../lib/utils";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useControllableOpen } from "../../../internal/floating";
 import { FieldFrame } from "./field-utils";
 import type { FormAccentColor } from "./form-utils";
@@ -84,12 +85,15 @@ export function Autocomplete({
   className,
   motion = "auto",
 }: AutocompleteProps) {
+  const disabled = useInheritedDisabled(state === "disabled");
+  const effectiveState = disabled ? "disabled" : state;
   const inputId = useId();
   const errorId = useId();
   const anchorRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useControllableOpen(undefined, undefined);
+  if (disabled && open) setOpen(false);
   const items = options.map(normalize);
-  const isError = state === "error";
+  const isError = effectiveState === "error";
 
   return (
     <FieldFrame
@@ -109,19 +113,19 @@ export function Autocomplete({
           defaultValue={defaultValue}
           onValueChange={next => onChange?.(next)}
           open={open}
-          onOpenChange={next => setOpen(next)}
-          disabled={state === "disabled"}
+          onOpenChange={next => { if (!next || !disabled) setOpen(next); }}
+          disabled={disabled}
           name={name}
           modal={false}
         >
-          <AutocompletePrimitive.InputGroup ref={anchorRef} className={cn(floatingFieldClass({ state, shape, color }), "h-12")}>
+          <AutocompletePrimitive.InputGroup ref={anchorRef} className={cn(floatingFieldClass({ state: effectiveState, shape, color }), "h-12")}>
             {searchIcon && <MagniferLinear size={20} aria-hidden className="shrink-0 text-fg-grey-700" />}
             <AutocompletePrimitive.Input
               id={inputId}
               placeholder={placeholder ?? (locale === "en" ? "Type to search…" : "输入关键词...")}
               aria-invalid={isError || undefined}
               aria-describedby={isError && errorMessage ? errorId : undefined}
-              className={floatingInputClass(state)}
+              className={floatingInputClass(effectiveState)}
             />
             <AutocompletePrimitive.Clear aria-label={locale === "en" ? "Clear" : "清除"} className={floatingIconButtonClass}>
               <CloseCircleLinear size={18} />

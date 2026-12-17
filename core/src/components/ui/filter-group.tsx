@@ -282,10 +282,11 @@ function RangeField({
         </span>
         <input
           type="text"
+          aria-label={label}
           value={value}
           placeholder={placeholder}
           onChange={(e) => onChange?.(e.target.value)}
-          className="flex-1 bg-transparent outline-none text-sm leading-5 text-fg-black placeholder:text-fg-grey-500"
+          className="min-w-0 flex-1 bg-transparent outline-none text-sm leading-5 text-fg-black placeholder:text-fg-grey-500"
         />
       </div>
     </div>

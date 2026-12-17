@@ -3,6 +3,7 @@
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CloseCircleLinear } from "../../../icons";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
@@ -31,7 +32,8 @@ export interface TagInputProps {
 }
 
 /** Free-form multiple values: keywords, email recipients, labels. Paste a list to add several at once. */
-export function TagInput({ value, defaultValue = [], onChange, label, placeholder, max, validate, separators = [",", "，"], disabled = false, errorMessage, name, color = "blue", shape = "rounded", locale = "zh", className }: TagInputProps) {
+export function TagInput({ value, defaultValue = [], onChange, label, placeholder, max, validate, separators = [",", "，"], disabled: ownDisabled = false, errorMessage, name, color = "blue", shape = "rounded", locale = "zh", className }: TagInputProps) {
+  const disabled = useInheritedDisabled(ownDisabled);
   const [inner, setInner] = useState(defaultValue);
   const tags = value ?? inner;
   const [draft, setDraft] = useState("");
@@ -46,6 +48,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
   const state = disabled ? "disabled" : message ? "error" : "idle";
 
   function update(next: string[]) {
+    if (disabled) return;
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
@@ -62,6 +65,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
     disabled,
     normalize: agentTags,
     set: (next) => {
+      if (disabled) return;
       let problem: string | null = null;
       const accepted = agentTags(next).filter(tag => {
         const message = validate?.(tag);
@@ -117,7 +121,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
                 <CloseCircleLinear size={14} />
               </button>
             )}
-            {name && <input type="hidden" name={name} value={tag} />}
+            {name && <input type="hidden" name={name} value={tag} disabled={disabled || undefined} />}
           </span>
         ))}
         <InputPrimitive

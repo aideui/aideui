@@ -6,6 +6,7 @@ import { AltArrowDownLinear, CheckCircleLinear, CloseCircleLinear } from "../../
 import type { MotionPreference } from "../../../lib/motion";
 import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useControllableOpen } from "../../../internal/floating";
 import { FieldFrame } from "./field-utils";
 import { formAccents, type FormAccentColor } from "./form-utils";
@@ -88,7 +89,7 @@ export function Combobox(props: ComboboxProps) {
     placeholder,
     emptyText,
     errorMessage,
-    state = "idle",
+    state: ownState = "idle",
     shape = "rounded",
     color = "blue",
     width,
@@ -103,7 +104,10 @@ export function Combobox(props: ComboboxProps) {
   const anchorRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useControllableOpen(undefined, undefined);
   const accent = formAccents[color];
-  const disabled = state === "disabled";
+  const disabled = useInheritedDisabled(ownState === "disabled");
+  // Disabling closes an open list for good; enabling again leaves it closed.
+  if (disabled && open) setOpen(false);
+  const state: ComboboxState = disabled ? "disabled" : ownState;
   const isError = state === "error";
   const resolvedPlaceholder = placeholder ?? (locale === "en" ? "Search…" : "搜索...");
   const resolvedEmpty = emptyText ?? (locale === "en" ? "No results" : "没有匹配项");
@@ -111,6 +115,18 @@ export function Combobox(props: ComboboxProps) {
   const [internal, setInternal] = useState<string | string[] | null>(() => props.defaultValue ?? (props.multiple ? [] : null));
   const current = props.value === undefined ? internal : props.value;
   const change = (next: string | string[] | null) => {
+    if (disabled) return;
+    if (props.multiple) {
+      const before = (current as string[] | null) ?? [];
+      const requested = (next as string[] | null) ?? [];
+      // Locked selections can't be removed by chips, Backspace or the agent bridge.
+      const locked = before.filter(value => findOption(options, value)?.disabled);
+      const merged = locked.length
+        ? [...before.filter(value => locked.includes(value) || requested.includes(value)), ...requested.filter(value => !before.includes(value))]
+        : requested;
+      if (merged.length === before.length && merged.every((value, index) => value === before[index])) return;
+      next = merged;
+    }
     if (props.value === undefined) setInternal(next);
     if (props.multiple) props.onChange?.((next as string[]) ?? []);
     else props.onChange?.(next as string | null);
@@ -144,8 +160,8 @@ export function Combobox(props: ComboboxProps) {
     itemToStringLabel: (option: ComboboxOption) => option.label,
     itemToStringValue: (option: ComboboxOption) => option.value,
     isItemEqualToValue: (option: ComboboxOption, selected: ComboboxOption) => option.value === selected.value,
-    open,
-    onOpenChange: (next: boolean) => setOpen(next),
+    open: open && !disabled,
+    onOpenChange: (next: boolean) => { if (!next || !disabled) setOpen(next); },
     disabled,
     name,
     modal: false,
@@ -174,7 +190,7 @@ export function Combobox(props: ComboboxProps) {
                 {(selected: ComboboxOption[]) => selected.map(option => (
                   <ComboboxPrimitive.Chip key={option.value} className={cn("inline-flex items-center gap-0.5 rounded-full py-1.5 pl-2.5 pr-1.5 outline-none", tagBackground[color])}>
                     <span className={cn("whitespace-nowrap text-xs font-medium leading-[18px] tracking-fg", accent.text)}>{option.label}</span>
-                    <ComboboxPrimitive.ChipRemove aria-label={`${locale === "en" ? "Remove" : "移除"} ${option.label}`} className={cn("flex size-[18px] cursor-pointer items-center justify-center", accent.text)}>
+                    <ComboboxPrimitive.ChipRemove disabled={disabled || option.disabled} aria-label={`${locale === "en" ? "Remove" : "移除"} ${option.label}`} className={cn("flex size-[18px] cursor-pointer items-center justify-center", accent.text)}>
                       <CloseCircleLinear size={14} />
                     </ComboboxPrimitive.ChipRemove>
                   </ComboboxPrimitive.Chip>

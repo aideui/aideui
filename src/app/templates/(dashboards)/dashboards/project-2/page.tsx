@@ -20,8 +20,6 @@ import {
   TagBoldDuotone,
   ArrowRightUpLinear,
   ArrowRightDownLinear,
-  PhoneCallingLinear,
-  LetterLinear,
 } from "@aideui/core/icons";
 import {
   ProgressStatCard,
@@ -31,25 +29,24 @@ import {
   PieChart,
   ProjectCard,
   Avatar,
-  IconButton,
-  KebabMenu,
-    FullCalendar,
+  FullCalendar,
 } from "@aideui/core";
 import type { AppLayoutMenuItem, CalendarEvent } from "@aideui/core";
 import { mainProfile, teamMeta, teamMembers, months } from "../_shared";
+import { SampleDataNote } from "../_shared/sample-data-note";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Overview", href: "/templates/dashboards/project-2" },
-  { icon: <FolderBoldDuotone size={20} />, label: "Project", href: "#project" },
-  { icon: <UserBoldDuotone size={20} />, label: "Client", href: "#client" },
-  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "#file" },
-  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Team Member", href: "#team" },
-  { icon: <BillListBoldDuotone size={20} />, label: "Invoice", href: "#invoice" },
+  { icon: <FolderBoldDuotone size={20} />, label: "Project", href: "/templates/project-template/projects" },
+  { icon: <UserBoldDuotone size={20} />, label: "Client", href: "/templates/project-template/clients" },
+  { icon: <FolderWithFilesBoldDuotone size={20} />, label: "File Manager", href: "/templates/project-template/files" },
+  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Team Member", href: "/templates/project-template/members" },
+  { icon: <BillListBoldDuotone size={20} />, label: "Invoice", href: "/templates/project-template/invoices" },
 ];
 
 const favoriteItems: AppLayoutMenuItem[] = [
-  { icon: <StarBoldDuotone size={20} />, label: "Project Alpha", href: "#alpha" },
-  { icon: <TagBoldDuotone size={20} />, label: "Black Friday", href: "#friday" },
+  { icon: <StarBoldDuotone size={20} />, label: "Project list", href: "/templates/project-template/projects" },
+  { icon: <TagBoldDuotone size={20} />, label: "Project files", href: "/templates/project-template/files" },
 ];
 
 const calendarEvents: CalendarEvent[] = [
@@ -72,10 +69,11 @@ export default function Project2Page() {
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="light"
       accent="blue"
       profilePosition="sidebar"
+      showKebab={false}
+      showDatePicker={false}
       menuItems={menuItems}
       favoriteItems={favoriteItems}
       profile={mainProfile}
@@ -85,6 +83,10 @@ export default function Project2Page() {
       pageTitle="Overview"
     >
       <div className="flex flex-col gap-5">
+        <div className="flex justify-end">
+          <SampleDataNote />
+        </div>
+
         {/* 3 stats */}
         <KpiMetrics className="grid grid-cols-1 gap-4 lg:grid-cols-3 items-stretch [&>*]:!w-full">
           <ProgressStatCard
@@ -134,12 +136,7 @@ export default function Project2Page() {
                 <h3 className="text-sm font-medium text-fg-black">Statistic</h3>
                 <p className="text-sm text-fg-grey-500">Income and expenses</p>
               </div>
-              <div className="inline-flex items-center gap-1 rounded-full bg-fg-grey-100 p-1 text-xs">
-                <button className="px-3 py-1.5 rounded-full bg-background shadow-sm text-fg-black">All</button>
-                <button className="px-3 py-1.5 text-fg-grey-500">Income</button>
-                <button className="px-3 py-1.5 text-fg-grey-500">Expenses</button>
-                <button className="px-3 py-1.5 text-fg-grey-500">Profit</button>
-              </div>
+              <span className="text-xs text-fg-grey-500">Income, expenses and profit by month</span>
             </DashboardHeader>
             <div className="flex items-center gap-4">
               {[
@@ -189,7 +186,6 @@ export default function Project2Page() {
                 <h3 className="text-sm font-medium text-fg-black">All Project</h3>
                 <p className="text-sm text-fg-grey-500">Based on status</p>
               </div>
-              <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
             </div>
             <div className="flex justify-center">
               <PieChart
@@ -217,7 +213,6 @@ export default function Project2Page() {
             density="compact"
             title="Recent Project"
             subtitle="Recent Active Project"
-            action={<KebabMenu items={[{ label: "View all", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col gap-3">
                 {recentProjects.map((p) => (
@@ -242,7 +237,6 @@ export default function Project2Page() {
             density="compact"
             title="Team Member"
             subtitle="All Team Member"
-            action={<KebabMenu items={[{ label: "View all", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col">
                 {teamMembers.slice(0, 8).map((m) => (
@@ -253,10 +247,6 @@ export default function Project2Page() {
                         <div className="text-sm font-medium text-fg-black">{m.name}</div>
                         <div className="text-xs text-fg-grey-500">{m.role}</div>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <IconButton variant="ghost" shape="square" size="sm"><PhoneCallingLinear size={14} /></IconButton>
-                      <IconButton variant="ghost" shape="square" size="sm"><LetterLinear size={14} /></IconButton>
                     </div>
                   </div>
                 ))}
@@ -270,7 +260,6 @@ export default function Project2Page() {
                 <h3 className="text-sm font-medium text-fg-black">Calendar</h3>
                 <p className="text-sm text-fg-grey-500">Recent schedule</p>
               </div>
-              <KebabMenu items={[{ label: "View all", onSelect: () => {} }]} />
             </div>
             <FullCalendar
               view="month"

@@ -40,6 +40,15 @@ export function CategoriesTable({ categories = defaultCategories, onSave, onDele
   const [selected, setSelected] = useState<Set<Key>>(new Set());
   const [editing, setEditing] = useState<{ id?: string; draft: CategoryDraft } | null>(null);
   const [pendingDelete, setPendingDelete] = useState<CategoryRecord | null>(null);
+  // Local edits belong to the supplied snapshot. A replacement from the host takes precedence.
+  const [source, setSource] = useState(categories);
+  if (source !== categories) {
+    setSource(categories);
+    setRows(categories);
+    setSelected(new Set());
+    setPendingDelete(null);
+    setEditing(null);
+  }
 
   const columns: ColumnDef<CategoryRecord>[] = [
     { key: "name", header: "分类", minWidth: 280, render: category => <CellImageText src={category.image} title={category.name} subtitle={category.description} /> },

@@ -119,8 +119,10 @@ test("plain loading actions respond to system reduced motion without requiring a
   } finally { await env.close(); }
 });
 
-test("reduced motion stops the toast expiry animation without disabling automatic dismissal", async () => {
+test("reduced motion stops the toast expiry animation without disabling automatic dismissal", async (t: import("node:test").TestContext) => {
   const env = await setup(false); let api: ToastApi | undefined;
+  // Hold the expiry clock still while asserting both motion preferences.
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"] });
   function Probe() { api = useToast(); return null; }
   try {
     await env.render(<ToastProvider><Probe /></ToastProvider>);
@@ -128,7 +130,7 @@ test("reduced motion stops the toast expiry animation without disabling automati
     assert.equal(document.querySelector<HTMLElement>(".forge-toast-timer>span")!.style.animationName, "");
     await act(async () => env.setReduced(true));
     assert.equal(document.querySelector<HTMLElement>(".forge-toast-timer>span")!.style.animationName, "none");
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 200)); });
+    await act(async () => { t.mock.timers.tick(200); });
     assert.ok(!document.querySelector("[data-toast-id]"));
   } finally { await env.close(); }
 });

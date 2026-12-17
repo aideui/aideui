@@ -135,6 +135,8 @@ function CardHeader({
       </div>
       {onMenuClick && (
         <button
+          type="button"
+          aria-label="更多操作"
           onClick={onMenuClick}
           className="p-3.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex items-center justify-center cursor-pointer hover:bg-fg-grey-100 text-fg-grey-700"
         >
@@ -169,9 +171,10 @@ export function MapCard({
 }) {
   const [search, setSearch] = useState("");
 
-  const filteredRegions = search
+  const query = search.trim().toLowerCase();
+  const filteredRegions = query
     ? regions.filter((r) =>
-        r.name.toLowerCase().includes(search.toLowerCase()),
+        r.name.toLowerCase().includes(query),
       )
     : regions;
 
@@ -201,12 +204,14 @@ export function MapCard({
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
+                  aria-label="搜索地区"
                   placeholder="搜索..."
                   className="flex-1 text-sm font-normal leading-5 tracking-fg text-fg-black placeholder:text-fg-grey-700 outline-none bg-transparent"
                 />
               </div>
             </div>
             <div className="p-6 flex flex-col gap-5 overflow-hidden">
+              {!filteredRegions.length && <p role="status" className="text-sm text-fg-grey-700">{query ? "没有匹配的地区" : "暂无地区数据"}</p>}
               {filteredRegions.map((r) => (
                 <RegionRow key={r.name} region={r} />
               ))}

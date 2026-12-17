@@ -115,10 +115,10 @@ import { MagniferLinear, BellBoldDuotone } from "@aideui/core/icons";
 
 ## 查找 icon 名字
 
-如果不确定某语义的 icon 名：
+先用 MCP 的 `get_rules(topic="icons")` 查 `exports`，按原名从 `@aideui/core/icons` 导入。不要自行拼接后缀。也可以在项目中按关键词查已安装版本的声明文件。
 
 ```bash
-ls node_modules/@aideui/core/icons/dist/icons/ | grep -i <关键词>
+grep -iE '^declare const .*eye' node_modules/@aideui/core/dist/icons.d.ts
 ```
 
 常用关键词 → 文件名 映射：用"搜索 = magnifer"、"邮件 = letter"、"钱包 = wallet"、"编辑 = pen"、"删除 = trash" 等英文词 grep。

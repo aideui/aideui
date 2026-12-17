@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Breadcrumbs, Button, ChatInputBar, Modal, PageTitleToolbar, StatusBadge, type ChatInputBarQuickAction } from "@aideui/core";
+import { Breadcrumbs, Button, ChatInputBar, ConfirmationDialog, Modal, PageTitleToolbar, StatusBadge, type ChatInputBarQuickAction } from "@aideui/core";
 import { DocumentTextLinear } from "@aideui/core/icons";
 
 export interface ConversationTurn {
@@ -88,10 +88,14 @@ function ConversationBubble({ turn }: { turn: ConversationTurn }) {
 
 export interface AgentRunProps {
   session?: AgentRunSession;
+  onBack?: () => void;
+  onDelete?: (id: string) => void;
   className?: string;
 }
 
-export function AgentRun({ session = defaultAgentRunSession, className = "" }: AgentRunProps) {
+export function AgentRun({ session = defaultAgentRunSession, onBack, onDelete, className = "" }: AgentRunProps) {
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  if (deleteId !== null && (!onDelete || deleteId !== session.id)) setDeleteId(null);
   const [conversation, setConversation] = useState(session.conversation);
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState<"waiting_input" | "running">("waiting_input");
@@ -135,8 +139,8 @@ export function AgentRun({ session = defaultAgentRunSession, className = "" }: A
         breadcrumbs={<Breadcrumbs color="blue" className="flex-wrap gap-y-1" items={[{ label: "工作台", href: "#overview" }, { label: "智能体", href: "#apps" }, { label: "自主智能体", href: "#autonomous" }, { label: session.goal }]} />}
         askAi={{ placeholder: "问问这个任务…", suggestions: ["简报里还缺什么？"], onSend: () => "简报已覆盖续约率、流失数量和原因。可以再补一段下季度的重点续约名单，便于管理层分配资源。" }}
         actions={<div className="flex flex-wrap gap-2">
-          <Button color="blue" variant="secondary">删除</Button>
-          <Button color="blue" variant="secondary">返回</Button>
+          <Button color="blue" variant="secondary" disabled={!onDelete} onClick={() => setDeleteId(session.id)}>删除</Button>
+          <Button color="blue" variant="secondary" disabled={!onBack} onClick={onBack}>返回</Button>
         </div>}
         className="flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4 [&>div:first-child]:w-full [&>div:first-child]:min-w-0 [&>div:first-child]:sm:min-w-48 [&>div:last-child]:sm:flex-wrap"
       />
@@ -208,5 +212,6 @@ export function AgentRun({ session = defaultAgentRunSession, className = "" }: A
     <Modal open={preview !== null} onOpenChange={open => { if (!open) setPreview(null); }} title={preview?.name ?? "产物"} width="w-[min(92vw,720px)]">
       <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words rounded-xl bg-fg-grey-50 p-4 font-mono text-xs leading-6 text-fg-grey-900">{preview?.content}</pre>
     </Modal>
+    <ConfirmationDialog open={deleteId === session.id && !!onDelete} title="删除会话？" description={`确定删除「${session.goal}」？`} color="red" onCancel={() => setDeleteId(null)} onConfirm={() => { if (deleteId !== session.id) return; setDeleteId(null); onDelete?.(deleteId); }} />
   </div>;
 }

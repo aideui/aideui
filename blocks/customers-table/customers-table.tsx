@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type Key } from "react";
-import { Avatar, Button, CellImageText, CellMuted, CellText, DataTable, IconButton, Modal, PlusIcon, StatusBadge, TextField, ToolbarSearchInput, cn, type ColumnDef } from "@aideui/core";
+import { useLocalPage, Avatar, Button, CellImageText, CellMuted, CellText, DataTable, IconButton, Modal, PlusIcon, StatusBadge, TextField, ToolbarSearchInput, cn, type ColumnDef } from "@aideui/core";
 import { DownloadMinimalisticLinear, LetterLinear, PhoneLinear } from "@aideui/core/icons";
 
 export interface CustomerRecord {
@@ -45,15 +45,20 @@ export interface CustomersTableProps {
 export function CustomersTable({ customers = defaultCustomers, pageSize = 8, onCreate, onExport, onContact, className }: CustomersTableProps) {
   const [rows, setRows] = useState(customers);
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Set<Key>>(new Set());
   const [creating, setCreating] = useState(false);
   const [draft, setDraft] = useState<NewCustomer>({ name: "", email: "", phone: "" });
+  // Local edits belong to the supplied snapshot. A replacement from the host takes precedence.
+  const [source, setSource] = useState(customers);
+  if (source !== customers) {
+    setSource(customers);
+    setRows(customers);
+    setSelected(new Set());
+  }
   const keyword = query.trim().toLocaleLowerCase();
   const filtered = rows.filter(customer => `${customer.name} ${customer.email} ${customer.phone}`.toLocaleLowerCase().includes(keyword));
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 8;
+  const { rows: visible, currentPage, totalPages, firstRow, lastRow, onPageChange: setPage } = useLocalPage(filtered, size);
 
   const columns: ColumnDef<CustomerRecord>[] = [
     { key: "name", header: "客户", minWidth: 240, render: customer => customer.avatar ? <CellImageText src={customer.avatar} title={customer.name} subtitle={customer.email} rounded="full" /> : <div className="flex items-center gap-3"><Avatar initials={customer.name.slice(0, 1)} alt={customer.name} size="sm" /><div className="min-w-0"><p className="truncate text-sm font-medium text-fg-black">{customer.name}</p><p className="truncate text-xs text-fg-grey-700">{customer.email || "未填写邮箱"}</p></div></div> },
@@ -98,7 +103,7 @@ export function CustomersTable({ customers = defaultCustomers, pageSize = 8, onC
       currentPage={currentPage}
       totalPages={totalPages}
       onPageChange={setPage}
-      paginationLabel={filtered.length ? `显示第 ${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filtered.length)} 条，共 ${filtered.length} 位客户` : "没有找到匹配的客户"}
+      paginationLabel={filtered.length ? `显示第 ${firstRow}–${lastRow} 条，共 ${filtered.length} 位客户` : "没有找到匹配的客户"}
       emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">没有找到匹配的客户，请换个关键词。</p>}
     />
     <Modal open={creating} onOpenChange={setCreating} title="新增客户">

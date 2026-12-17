@@ -29,6 +29,7 @@ import { filterIconIndexes } from "../src/components/ui/forms/icon-selector";
 import {
   DataTable,
   FullWidthTable,
+  ProgressBadge,
   StatusBadge,
   getDefaultTableMinWidth,
   getPaginationSummary,
@@ -439,8 +440,11 @@ test("DataTable 旧索引模式按可见行逐项判断全选", () => {
 
 test("StatusBadge 默认是浅底灰色，实心变体仍可用", () => {
   const quiet = render(StatusBadge, { label: "草稿" });
-  assert.match(quiet, /bg-fg-grey-50/);
-  assert.match(quiet, /text-fg-grey-700/);
+  assert.match(quiet, /--status-grey-bg/);
+  for (const color of ["blue", "green", "red", "yellow", "cyan", "purple", "grey"] as const) {
+    const badge = render(StatusBadge, { label: "状态", color });
+    for (const part of ["fg", "bg", "border"]) assert.ok(badge.includes(`--status-${color}-${part}`));
+  }
   assert.doesNotMatch(quiet, /bg-fg-green-500/);
   assert.doesNotMatch(quiet, /text-white/);
 
@@ -509,6 +513,17 @@ test("FullWidthTable 旧索引模式不会把无效索引误判为全选", () =>
 
   assert.ok(selectAll);
   assert.match(selectAll, /aria-checked="false"/);
+});
+
+test("表单错误和进度提示沿用 AideUI 原红，浅底状态标签独立取色", () => {
+  const error = { state: "error", errorMessage: "请检查输入" };
+  for (const html of [render(TextField, error), render(TextArea, error), render(SelectOption, { ...error, options: [] })]) {
+    const doc = new JSDOM(html).window.document;
+    assert.equal(doc.querySelector("span.text-fg-red")?.textContent, error.errorMessage);
+    assert.ok(doc.querySelector(".outline-fg-red"));
+  }
+  assert.match(render(ProgressBadge, { label: "逾期", color: "red" }), /\btext-fg-red\b/);
+  assert.match(render(StatusBadge, { label: "逾期", color: "red" }), /--status-red-fg/);
 });
 
 test("文本输入组件透传原生属性并关联错误提示", () => {

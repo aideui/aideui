@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type RefObject } from "react";
+import { useInheritedDisabled } from "../internal/disabled-scope";
 
 export type AgentControlValue = string | string[] | boolean | number | number[];
 
@@ -114,7 +115,6 @@ export function agentControls(): AgentControlEntry[] {
   return [...registry().values()].map(read => read()).filter((entry): entry is AgentControlEntry => Boolean(entry?.element.isConnected));
 }
 
-/** Registers a component with the page's agent bridge while it is mounted. */
 // Disabled fields and options are out of reach for the agent as they are for the user: a disabled
 // option keeps its state, whatever the requested value says.
 function guardedSet(control: AgentFieldControl, value: AgentControlValue) {
@@ -129,17 +129,25 @@ function guardedSet(control: AgentFieldControl, value: AgentControlValue) {
   control.set(value);
 }
 
+/** Registers a component with the page's agent bridge while it is mounted. */
 export function useAgentControl(ref: RefObject<HTMLElement | null>, control: AgentControl, enabled = true) {
-  const latest = useRef(control);
+  // A surrounding `Fieldset` / `FormField` `disabled` closes the field to the agent as it does to the user.
+  const scopeDisabled = useInheritedDisabled();
+  const effective: AgentControl = scopeDisabled && control.kind !== "table" ? { ...control, disabled: true } : control;
+  const latest = useRef(effective);
   useLayoutEffect(() => {
-    latest.current = control;
+    latest.current = effective;
   });
   useLayoutEffect(() => {
     if (!enabled) return;
     const key = {};
     const controls = registry();
+    // An agent may hold on to a control it read earlier. Once this registration is gone (unmounted,
+    // remounted under a new key, bridge turned off) or its element left the page, its actions do nothing.
+    const live = (element: HTMLElement) => controls.get(key) === entry && ref.current === element && element.isConnected;
     // Every action runs inside the attribution window, so change handlers can call isAgentChange().
-    const attributed = <A extends unknown[]>(action: (...args: A) => void) => (...args: A) => {
+    const attributed = <A extends unknown[]>(element: HTMLElement, action: (...args: A) => void) => (...args: A) => {
+      if (!live(element)) return;
       agentChanges++;
       try {
         action(...args);
@@ -147,18 +155,19 @@ export function useAgentControl(ref: RefObject<HTMLElement | null>, control: Age
         agentChanges--;
       }
     };
-    const read = (): AgentControl => {
+    const read = (element: HTMLElement): AgentControl => {
       const control = latest.current;
-      if (control.kind !== "table") return { ...control, set: attributed((value: AgentControlValue) => { if (latest.current.kind !== "table") guardedSet(latest.current, value); }) };
+      if (control.kind !== "table") return { ...control, set: attributed(element, (value: AgentControlValue) => { if (latest.current.kind !== "table") guardedSet(latest.current, value); }) };
       const current = () => latest.current as AgentTableControl;
       return {
         ...control,
-        select: control.select && attributed((keys: string[]) => current().select?.(keys)),
-        sortBy: control.sortBy && attributed((column: string) => current().sortBy?.(column)),
-        goToPage: control.goToPage && attributed((page: number) => current().goToPage?.(page)),
+        select: control.select && attributed(element, (keys: string[]) => current().select?.(keys)),
+        sortBy: control.sortBy && attributed(element, (column: string) => current().sortBy?.(column)),
+        goToPage: control.goToPage && attributed(element, (page: number) => current().goToPage?.(page)),
       };
     };
-    controls.set(key, () => (ref.current ? { element: ref.current, control: read() } : undefined));
+    const entry = (): AgentControlEntry | undefined => (ref.current ? { element: ref.current, control: read(ref.current) } : undefined);
+    controls.set(key, entry);
     return () => {
       controls.delete(key);
     };

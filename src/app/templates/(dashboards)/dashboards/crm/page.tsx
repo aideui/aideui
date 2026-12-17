@@ -1,8 +1,13 @@
 "use client";
 
+import { StatusFilter } from "../_shared/status-filter";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
 import { PagedDataTable } from "../../../_shared/paged-data-table";
 
-import { AppLayout, ChartHeader, GroupedBarChart, ChartMetricRow, Panel } from "@aideui/core";
+import { AppLayout, ChartHeader, GroupedBarChart, ChartMetricRow, Panel, ToolbarFilterButton } from "@aideui/core";
 import { KpiMetrics } from "@/blocks/kpi-metrics/kpi-metrics";
 import { TrendChart } from "@/blocks/trend-chart/trend-chart";
 import { RecentRecords } from "@/blocks/recent-records/recent-records";
@@ -17,9 +22,7 @@ import {
   ChartBoldDuotone,
   TagBoldDuotone,
   WalletBoldDuotone,
-  CalendarMinimalisticLinear,
   AltArrowRightLinear,
-  FilterLinear,
   VideocameraRecordLinear,
   UsersGroupRoundedLinear,
   DocumentTextLinear,
@@ -28,7 +31,6 @@ import {
   Button,
   BarChartStatCard,
   MeterChart,
-  DataTable,
   CellImageText,
   CellMuted,
   CellText,
@@ -43,14 +45,16 @@ import type {
   StatusBadgeColor,
 } from "@aideui/core";
 import { mainProfile, teamMeta, leads, groupedStatisticBarData, groupedStatisticSeries, groupedStatisticTooltip, type LeadRow } from "../_shared";
+import { RecordDetailsModal } from "../_shared/record-details-modal";
+import { SampleDataNote } from "../_shared/sample-data-note";
 
 const menuItems: AppLayoutMenuItem[] = [
   { icon: <WidgetBoldDuotone size={20} />, label: "Overview", href: "/templates/dashboards/crm" },
-  { icon: <UserBoldDuotone size={20} />, label: "Customer", href: "#customer" },
-  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Leads", href: "#leads" },
-  { icon: <CartLargeBoldDuotone size={20} />, label: "Sales", href: "#sales" },
-  { icon: <ChartBoldDuotone size={20} />, label: "Activity", href: "#activity" },
-  { icon: <TagBoldDuotone size={20} />, label: "Campaign", href: "#campaign" },
+  { icon: <UserBoldDuotone size={20} />, label: "Customer", href: "/templates/crm-template/customers" },
+  { icon: <UsersGroupTwoRoundedBoldDuotone size={20} />, label: "Leads", href: "/templates/crm-template/leads" },
+  { icon: <CartLargeBoldDuotone size={20} />, label: "Sales", href: "/templates/crm-template/sales" },
+  { icon: <ChartBoldDuotone size={20} />, label: "Activity", href: "/templates/crm-template/activity" },
+  { icon: <TagBoldDuotone size={20} />, label: "Analytics", href: "/templates/dashboards/analytics" },
 ];
 
 const leadStatusColor: Record<LeadRow["status"], StatusBadgeColor> = {
@@ -61,7 +65,8 @@ const leadStatusColor: Record<LeadRow["status"], StatusBadgeColor> = {
   Success: "green",
 };
 
-const leadColumns: ColumnDef<LeadRow>[] = [
+function createLeadColumns(onView: (lead: LeadRow) => void): ColumnDef<LeadRow>[] {
+  return [
   {
     key: "name",
     header: "Name",
@@ -92,18 +97,28 @@ const leadColumns: ColumnDef<LeadRow>[] = [
     key: "actions",
     header: "",
     width: "w-[60px]",
-    render: () => (
-      <KebabMenu items={[{ label: "View", onSelect: () => {} }]} />
+    render: (r) => (
+      <KebabMenu items={[{ label: "View", onSelect: () => onView(r) }]} />
     ),
   },
-];
+  ];
+}
+
+const leadsHref = "/templates/crm-template/leads";
+const statusFilterOptions = Object.keys(leadStatusColor) as LeadRow["status"][];
 
 export default function CrmPage() {
+  const router = useRouter();
+  const [viewingLeadId, setViewingLeadId] = useState<string>();
+  const [statusFilter, setStatusFilter] = useState<LeadRow["status"][]>([]);
+  const visibleLeads = statusFilter.length ? leads.filter((lead) => statusFilter.includes(lead.status)) : leads;
+  const leadColumns = createLeadColumns((lead) => setViewingLeadId(lead.id));
+  const viewingLead = leads.find((lead) => lead.id === viewingLeadId);
+
   return (
     <AppLayout
       notifications={99}
       messages={99}
-      logoText="Protask"
       mode="light"
       accent="purple"
       profilePosition="topbar"
@@ -117,12 +132,11 @@ export default function CrmPage() {
         {/* Page header */}
         <DashboardHeader className="flex items-start justify-between max-sm:flex-col max-sm:items-stretch max-sm:gap-3 max-sm:[&>div]:min-w-0 max-sm:[&>div]:max-w-full max-sm:[&>div]:flex-wrap">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-fg-black">Overview</h1>
+            <h1 className="wrap-anywhere text-2xl font-semibold text-fg-black">Overview</h1>
             <p className="text-sm text-fg-grey-500">Hello John, here&apos;s what happen with your dashboard</p>
           </div>
           <div className="flex items-center gap-3">
-            <Button color="grey" variant="tertiary" iconLeft={<CalendarMinimalisticLinear size={16} />}>Select Dates</Button>
-            <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
+            <SampleDataNote />
           </div>
         </DashboardHeader>
 
@@ -183,7 +197,7 @@ export default function CrmPage() {
         {/* Average Sales bar + Success Rate meter */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <TrendChart className="lg:col-span-2">
-            <ChartHeader title="Average Sales" subtitle="Income and expenses" tabs={["All", "Income", "Expenses", "Profit"]} />
+            <ChartHeader title="Average Sales" subtitle="Income and expenses" />
             <ChartMetricRow series={groupedStatisticSeries.slice(0, 1)} />
             <GroupedBarChart
               data={groupedStatisticBarData.map((item) => ({ ...item, values: item.values.slice(0, 1) }))}
@@ -199,7 +213,6 @@ export default function CrmPage() {
                 <h3 className="text-sm font-medium text-fg-black">Success Rate</h3>
                 <p className="text-sm text-fg-grey-500">Conversion rate</p>
               </div>
-              <KebabMenu items={[{ label: "Refresh", onSelect: () => {} }]} />
             </div>
             <MeterChart
               segments={[{ value: 75, color: "bg-fg-violet" }]}
@@ -233,14 +246,28 @@ export default function CrmPage() {
                 <p className="text-sm text-fg-grey-500">Recent leads</p>
               </div>
               <div className="flex items-center gap-2">
-                <Button color="grey" variant="tertiary" size="sm" iconLeft={<CalendarMinimalisticLinear size={14} />} className="rounded-full text-fg-grey-700">Select Dates</Button>
-                <Button color="grey" variant="tertiary" size="sm" iconLeft={<FilterLinear size={14} />} className="rounded-full text-fg-grey-700">Filters</Button>
-                <Button color="purple" size="sm" iconRight={<AltArrowRightLinear size={14} />} className="rounded-full">See More</Button>
+                <ToolbarFilterButton
+                  label={statusFilter.length ? `Filters (${statusFilter.length})` : "Filters"}
+                  panel={close => <StatusFilter statuses={statusFilterOptions} value={statusFilter} onApply={setStatusFilter} close={close} />}
+                />
+                <Button color="purple" size="sm" iconRight={<AltArrowRightLinear size={14} />} className="rounded-full" onClick={() => router.push(leadsHref)}>See More</Button>
               </div>
             </div>
             <PagedDataTable<LeadRow>
               columns={leadColumns}
-              rows={leads}
+              rows={visibleLeads}
+            />
+            <RecordDetailsModal
+              open={Boolean(viewingLead)}
+              onClose={() => setViewingLeadId(undefined)}
+              title={viewingLead ? `Lead ${viewingLead.name}` : "Lead"}
+              details={viewingLead ? [
+                { label: "Name", value: viewingLead.name },
+                { label: "Email", value: viewingLead.email },
+                { label: "Phone", value: viewingLead.phone },
+                { label: "Status", value: <StatusBadge label={viewingLead.status} color={leadStatusColor[viewingLead.status]} /> },
+                { label: "Added", value: viewingLead.added },
+              ] : []}
             />
           </RecentRecords>
 
@@ -248,7 +275,6 @@ export default function CrmPage() {
             density="compact"
             title="Activity"
             subtitle="Recent activity"
-            action={<KebabMenu items={[{ label: "View all", onSelect: () => {} }]} />}
             items={
               <div className="flex flex-col gap-4">
                 <ActivityCard

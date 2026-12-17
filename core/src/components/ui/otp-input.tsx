@@ -4,6 +4,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { OTPField } from "@base-ui/react/otp-field";
 import { AnimatePresence, motion } from "motion/react";
+import { useInheritedDisabled } from "../../internal/disabled-scope";
 import { useReducedMotion } from "../../internal/motion";
 import type { MotionPreference } from "../../lib/motion";
 
@@ -44,6 +45,7 @@ const errorResetPause = .18;
 export function OtpInput({ length = 6, locale = "zh", value: controlled, defaultValue = "", onChange, onComplete, verify, onSuccess,
   disabled = false, autoFocus = false, name, inputLabel = locale === "zh" ? "验证码" : "Verification code", hint = locale === "zh" ? "请输入验证码" : "Enter your verification code", verifyingLabel = locale === "zh" ? "正在验证…" : "Verifying…",
   clearOnError = true, successLabel = locale === "zh" ? "验证成功" : "Verified", errorLabel = locale === "zh" ? "验证码不正确，请重试" : "Incorrect code. Try again", motion: motionPreference = "auto", className = "" }: OtpInputProps) {
+  const isDisabled = useInheritedDisabled(disabled);
   const size = Number.isFinite(length) ? Math.max(2, Math.min(10, Math.round(length))) : 6;
   const clean = (text: string) => text.replace(/\D/g, "").slice(0, size);
   const [internal, setInternal] = useState(defaultValue);
@@ -60,11 +62,12 @@ export function OtpInput({ length = 6, locale = "zh", value: controlled, default
   const isControlled = controlled !== undefined;
   const reduced = useReducedMotion(motionPreference);
   const hintId = useId();
+  const labelId = useId();
   // Disabling editing does not cancel an already submitted verification.
   useEffect(() => () => { request.current++; }, []);
   function change(next: string) {
     next = clean(next);
-    if (next === value || disabled || state === "pending") return;
+    if (next === value || isDisabled || state === "pending") return;
     const generation = ++request.current;
     latest.current = next;
     if (controlled === undefined) setInternal(next);
@@ -84,7 +87,7 @@ export function OtpInput({ length = 6, locale = "zh", value: controlled, default
   }
   useLayoutEffect(() => { if (result.state === "pending" && (result.value !== value || result.value.length !== size)) request.current++; }, [result, value, size]);
   useEffect(() => {
-    if (state !== "err" || !clearOnError || disabled) return;
+    if (state !== "err" || !clearOnError || isDisabled) return;
     const generation = request.current;
     const timer = setTimeout(() => {
       if (generation !== request.current || latest.current !== result.value) return;
@@ -96,10 +99,11 @@ export function OtpInput({ length = 6, locale = "zh", value: controlled, default
       // the user has moved to another control.
     }, Math.max(1400, (errorDuration + (size - 1) * errorStagger + errorResetPause) * 1000));
     return () => clearTimeout(timer);
-  }, [state, result, clearOnError, disabled, isControlled, size]);
+  }, [state, result, clearOnError, isDisabled, isControlled, size]);
   const message = state === "pending" ? verifyingLabel : state === "ok" ? successLabel : state === "err" ? errorLabel : hint;
-  return <div className={`forge-otp ${className}`} data-motion={motionPreference} data-status={state} data-disabled={disabled || undefined} style={{ "--forge-otp-count": size } as React.CSSProperties}>
-    <OTPField.Root className="forge-otp__stage" length={size} value={value} onValueChange={change} name={name} disabled={disabled} readOnly={state === "pending"} inputMode="numeric"
+  return <div className={`forge-otp ${className}`} data-motion={motionPreference} data-status={state} data-disabled={isDisabled || undefined} style={{ "--forge-otp-count": size } as React.CSSProperties}>
+    <span id={labelId} hidden>{inputLabel}</span>
+    <OTPField.Root className="forge-otp__stage" length={size} value={value} onValueChange={change} name={name} disabled={isDisabled} readOnly={state === "pending"} inputMode="numeric"
       aria-label={inputLabel} aria-describedby={hintId} aria-invalid={state === "err" || undefined} aria-busy={state === "pending" || undefined}>
       <motion.div className="forge-otp__row" animate={state === "err" && !reduced ? { x: [0, -13, 12, -10, 8, -5, 3, 0] } : { x: 0 }} transition={{ duration: reduced ? 0 : .66 }}>
         {Array.from({ length: size }, (_, i) => <span className="forge-otp__slot" key={i}>
@@ -123,7 +127,8 @@ export function OtpInput({ length = 6, locale = "zh", value: controlled, default
             </motion.svg>
             <span className="forge-otp__caret" aria-hidden="true" />
             <OTPField.Input className="forge-otp__field" autoFocus={autoFocus && i === 0} spellCheck={false}
-              aria-label={i === 0 ? inputLabel : `${inputLabel} ${i + 1}/${size}`} aria-invalid={state === "err" || undefined}
+              aria-labelledby={i === 0 ? labelId : undefined}
+              aria-label={i === 0 ? undefined : `${inputLabel} ${i + 1}/${size}`} aria-invalid={state === "err" || undefined}
               onFocus={() => setFocusedSlot(i)} onBlur={() => setFocusedSlot(current => current === i ? null : current)} />
           </motion.div>
         </span>)}

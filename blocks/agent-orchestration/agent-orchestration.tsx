@@ -59,9 +59,10 @@ export interface AgentOrchestrationProps {
 }
 
 export function AgentOrchestration({ run = defaultAgentOrchestration, className }: AgentOrchestrationProps) {
-  const [selected, setSelected] = useState(run.agents.find(agent => agent.state === "running")?.id ?? run.agents[0].id);
+  const [selected, setSelected] = useState(run.agents.find(agent => agent.state === "running")?.id ?? run.agents[0]?.id);
   const [round, setRound] = useState(0);
   const active = run.agents.find(agent => agent.id === selected) ?? run.agents[0];
+  if (!active) return <p role="status" className={className}>暂无智能体</p>;
   const totalCost = run.agents.reduce((sum, agent) => sum + agent.cost, 0);
   const totalCalls = run.agents.reduce((sum, agent) => sum + agent.calls.length, 0);
 
@@ -76,7 +77,7 @@ export function AgentOrchestration({ run = defaultAgentOrchestration, className 
         <span className="h-6 w-px bg-fg-grey-300" />
         <div className="relative grid w-full grid-cols-4 gap-4 pt-6 before:absolute before:left-[12.5%] before:right-[12.5%] before:top-0 before:h-px before:bg-fg-grey-300">
           {run.agents.map(agent => <div key={agent.id} className="relative flex flex-col items-center before:absolute before:-top-6 before:h-6 before:w-px before:bg-fg-grey-300">
-            <Button variant="unstyled" type="button" aria-pressed={agent.id === selected} onClick={() => setSelected(agent.id)} className={cn("w-full rounded-2xl border bg-background p-3 text-left transition-colors", agent.id === selected ? "border-fg-blue ring-2 ring-fg-blue-100" : "border-fg-grey-200 hover:border-fg-grey-400")}>
+            <Button variant="unstyled" type="button" aria-pressed={agent.id === active.id} onClick={() => setSelected(agent.id)} className={cn("w-full rounded-2xl border bg-background p-3 text-left transition-colors", agent.id === active.id ? "border-fg-blue ring-2 ring-fg-blue-100" : "border-fg-grey-200 hover:border-fg-grey-400")}>
               <span className="flex items-center justify-between gap-2"><span className="truncate text-sm font-medium text-fg-black">{agent.name}</span><span className={cn("size-2 shrink-0 rounded-full", stateMeta[agent.state].bar, agent.state === "running" && "animate-pulse")} /></span>
               <span className="mt-1 block text-xs text-fg-grey-700">{agent.role}</span>
               <span className="mt-2 block text-xs tabular-nums text-fg-grey-500">{agent.calls.length} 次调用 · ¥{agent.cost.toFixed(2)}</span>
@@ -87,7 +88,7 @@ export function AgentOrchestration({ run = defaultAgentOrchestration, className 
     </Panel>
     <div className="grid min-w-0 grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
       <Panel variant="template" title="调用时间线" subtitle={`共 ${run.totalSeconds} 秒`}>
-        <CallTimeline key={round} run={run} selected={selected} />
+        <CallTimeline key={round} run={run} selected={active.id} />
       </Panel>
       <Panel variant="template" title={active.name} subtitle={active.role} action={<StatusBadge label={stateMeta[active.state].label} color={stateMeta[active.state].color} variant="soft" />}>
         <ol className="flex flex-col gap-3">{active.calls.map((call, index) => <li key={call.id} className="flex items-center gap-3 text-sm"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-fg-grey-100 text-xs tabular-nums text-fg-grey-700">{index + 1}</span><span className="min-w-0 flex-1 truncate text-fg-black">{call.label}</span><span className="text-xs tabular-nums text-fg-grey-500">{call.duration}s</span></li>)}</ol>

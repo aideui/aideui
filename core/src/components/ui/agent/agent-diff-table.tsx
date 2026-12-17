@@ -119,9 +119,19 @@ export function AgentDiffTable({
                   row.change !== "keep" && !active && "opacity-50",
                 )}
               >
-                {columns.map((column) => (
+                {columns.map((column, index) => (
                   <td key={column.key} className="px-4 py-2.5 text-fg-black">
-                    {row.cells[column.key]}
+                    {index === 0 && interactive ? (
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={row.cells[column.key] || row.id}
+                        onClick={event => { event.stopPropagation(); toggle(row.id); }}
+                        className="block w-full text-left focus-visible:outline-accent"
+                      >
+                        {row.cells[column.key]}
+                      </button>
+                    ) : row.cells[column.key]}
                   </td>
                 ))}
               </tr>

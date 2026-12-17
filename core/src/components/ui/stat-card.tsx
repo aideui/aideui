@@ -6,6 +6,7 @@ import { cn } from "../../lib/utils";
 import {
   cardThemes,
   statCardSizes,
+  statThemeForDensity,
   CardGlow,
   CardTrend,
   CardIconChip,
@@ -80,7 +81,7 @@ export function StatCard({
   className?: string;
 }) {
   const themeKey = resolveCardTheme(theme);
-  const cfg = cardThemes[themeKey];
+  const cfg = statThemeForDensity(cardThemes[themeKey], density);
   const sz = statCardSizes[size];
   const isWide = size === "wide";
   const isCompact = density === "compact";
@@ -106,7 +107,7 @@ export function StatCard({
       {isWide ? (
         <>
           <div className="self-stretch inline-flex justify-between items-center gap-2 relative z-10">
-            <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg truncate", cfg.titleColor)}>
+            <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg", isCompact ? "min-w-0 wrap-anywhere" : "truncate", cfg.titleColor)}>
               {title}
             </span>
             {icon ? (
@@ -121,20 +122,20 @@ export function StatCard({
               <div className="shrink-0">{actionNode}</div>
             ) : null}
           </div>
-          <div className={cn("self-stretch font-semibold tracking-fg relative z-10", isCompact ? "text-2xl leading-8" : sz.value, cfg.valueColor)}>
+          <div className={cn("self-stretch font-semibold tracking-fg relative z-10", isCompact ? "mt-auto min-w-0 text-2xl leading-8 tabular-nums wrap-anywhere" : sz.value, cfg.valueColor)}>
             {renderedValue}
           </div>
         </>
       ) : (
-        <div className="self-stretch inline-flex justify-start items-start gap-2 relative z-10">
-          <div className={cn("flex-1 inline-flex flex-col justify-start items-start min-w-0", "gap-4")}>
+        <div className={cn("self-stretch inline-flex justify-start items-start gap-2 relative z-10", isCompact && "grow")}>
+          <div className={cn("flex-1 inline-flex flex-col justify-start items-start min-w-0", isCompact ? "self-stretch gap-3" : "gap-4")}>
             <div className="self-stretch inline-flex justify-start items-center gap-2">
               {icon && <CardIconChip icon={icon} theme={cfg} themeKey={themeKey} variant={badgeVariant} size={iconSize} />}
-              <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg truncate", cfg.titleColor)}>
+              <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg", isCompact ? "min-w-0 wrap-anywhere" : "truncate", cfg.titleColor)}>
                 {title}
               </span>
             </div>
-            <div className={cn("self-stretch font-semibold tracking-fg", isCompact && size !== "lg" ? "text-2xl leading-8" : sz.value, cfg.valueColor)}>
+            <div className={cn("self-stretch font-semibold tracking-fg", isCompact && size !== "lg" ? "text-2xl leading-8" : sz.value, isCompact && "mt-auto min-w-0 tabular-nums wrap-anywhere", cfg.valueColor)}>
               {renderedValue}
             </div>
           </div>

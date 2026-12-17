@@ -2,6 +2,7 @@
 
 import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 import { cn } from "../../../lib/utils";
+import { segmentFractions } from "../../../internal/chart-geometry";
 import { TrendText, rampColors } from "./chart-utils";
 import { type AccentColor } from "../accent-utils";
 
@@ -32,20 +33,15 @@ export function MeterChart({
   ariaLabel,
 }: MeterChartProps) {
   const rampFallback = rampColors(accent, segments.length);
-  const total = segments.reduce((sum, s) => sum + s.value, 0);
-  // When values sum to ≤100, treat as absolute percent (leave remainder as grey track).
-  // When sum > 100, normalize so segments fill the full bar.
-  const useNormalized = total > 100;
+  const fractions = segmentFractions(segments);
 
+  const total = Math.min(100, fractions.reduce((sum, f) => sum + f * 100, 0));
   return (
     <div className="flex w-full flex-col gap-2">
-      <MeterPrimitive.Root value={Math.min(100, useNormalized ? 100 : total)} aria-label={ariaLabel ?? subtitle} className={cn("flex w-full overflow-hidden rounded-xl", height)}>
+      <MeterPrimitive.Root value={total} aria-label={ariaLabel ?? subtitle ?? "占比"} className={cn("flex w-full overflow-hidden rounded-xl", height)}>
         {segments.map((segment, i) => {
-          const pct = total > 0
-            ? useNormalized
-              ? (segment.value / total) * 100
-              : segment.value
-            : 0;
+          const pct = fractions[i] * 100;
+          if (!pct) return null;
           return (
             <div
               key={i}
@@ -59,7 +55,7 @@ export function MeterChart({
             </div>
           );
         })}
-        {!useNormalized && total < 100 && <div className="flex-1 bg-fg-grey-200" />}
+        {total < 100 && <div className="flex-1 bg-fg-grey-200" />}
       </MeterPrimitive.Root>
       {(subtitle || trend) && (
         <div className="flex items-center justify-between">

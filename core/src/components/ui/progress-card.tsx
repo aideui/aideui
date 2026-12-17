@@ -52,6 +52,7 @@ export function ProgressCard({
   const themeKey = resolveCardTheme(theme);
   const cfg = cardThemes[themeKey];
   const isWhite = themeKey === "white";
+  const degrees = Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) * 3.6 : 0;
   const trackColor = isWhite ? "var(--fg-grey-200)" : "rgba(255,255,255,0.2)";
 
   return (
@@ -74,7 +75,7 @@ export function ProgressCard({
         <div className="relative w-40 h-40">
           <div
             className="w-full h-full rounded-full"
-            style={{ background: `conic-gradient(${progressColor} ${progress * 3.6}deg, ${trackColor} ${progress * 3.6}deg)` }}
+            style={{ background: `conic-gradient(${progressColor} ${degrees}deg, ${trackColor} ${degrees}deg)` }}
           />
           <div className={cn("absolute inset-3 rounded-full flex flex-col items-center justify-center", innerBgMap[themeKey])}>
             <span className={cn("text-display-l font-semibold tracking-fg", cfg.valueColor)}>{value}</span>

@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { AltArrowLeftLinear, AltArrowRightLinear, MagniferLinear } from "../../../icons";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useAgentControl } from "../../../lib/agent-control";
 import type { MotionPreference } from "../../../lib/motion";
 import { cn } from "../../../lib/utils";
@@ -29,13 +30,14 @@ export interface TransferProps {
   className?: string;
 }
 
-function Pane({ title, items, checked, onToggle, onToggleAll, searchable, color, motion, locale, emptyText }: {
+function Pane({ title, items, checked, onToggle, onToggleAll, searchable, color, motion, locale, emptyText, disabled }: {
   title: ReactNode; items: TransferItem[]; checked: Set<string>;
   onToggle: (value: string) => void; onToggleAll: (values: string[], on: boolean) => void;
-  searchable: boolean; color: FormAccentColor; motion: MotionPreference; locale: "zh" | "en"; emptyText: string;
+  searchable: boolean; color: FormAccentColor; motion: MotionPreference; locale: "zh" | "en"; emptyText: string; disabled: boolean;
 }) {
   const [query, setQuery] = useState("");
-  const visible = query ? items.filter(item => item.label.toLowerCase().includes(query.toLowerCase())) : items;
+  const visible = (query ? items.filter(item => item.label.toLowerCase().includes(query.toLowerCase())) : items)
+    .map(item => (disabled && !item.disabled ? { ...item, disabled: true } : item));
   const enabled = visible.filter(item => !item.disabled).map(item => item.value);
   const count = enabled.filter(value => checked.has(value)).length;
   const all = enabled.length > 0 && count === enabled.length;
@@ -59,7 +61,7 @@ function Pane({ title, items, checked, onToggle, onToggleAll, searchable, color,
       {searchable && (
         <label className="m-2 flex h-9 items-center gap-1.5 rounded-xl px-3 outline outline-1 outline-offset-[-1px] outline-fg-grey-200 focus-within:outline-fg-blue">
           <MagniferLinear size={16} className="shrink-0 text-fg-grey-500" />
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={locale === "en" ? "Search" : "搜索"} aria-label={`${typeof title === "string" ? title : ""} ${locale === "en" ? "search" : "搜索"}`.trim()} className="min-w-0 flex-1 bg-transparent text-sm tracking-fg text-fg-black outline-none placeholder:text-fg-grey-500" />
+          <input type="search" disabled={disabled} value={query} onChange={event => setQuery(event.target.value)} placeholder={locale === "en" ? "Search" : "搜索"} aria-label={`${typeof title === "string" ? title : ""} ${locale === "en" ? "search" : "搜索"}`.trim()} className="min-w-0 flex-1 bg-transparent text-sm tracking-fg text-fg-black outline-none placeholder:text-fg-grey-500" />
         </label>
       )}
       <ul role="listbox" aria-multiselectable aria-label={typeof title === "string" ? title : undefined} className="m-0 flex h-64 list-none flex-col overflow-y-auto p-1.5">
@@ -92,18 +94,20 @@ function Pane({ title, items, checked, onToggle, onToggleAll, searchable, color,
 
 /** Move items between "available" and "chosen", e.g. assigning permissions or members. */
 export function Transfer({ items, value, defaultValue = [], onChange, titles, searchable = true, color = "blue", motion = "auto", locale = "zh", className }: TransferProps) {
+  const disabled = useInheritedDisabled();
   const [inner, setInner] = useState(defaultValue);
   const chosen = value ?? inner;
   const chosenSet = useMemo(() => new Set(chosen), [chosen]);
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const left = items.filter(item => !chosenSet.has(item.value));
   const right = items.filter(item => chosenSet.has(item.value));
-  const leftChecked = left.filter(item => checked.has(item.value)).map(item => item.value);
-  const rightChecked = right.filter(item => checked.has(item.value)).map(item => item.value);
+  const leftChecked = left.filter(item => !item.disabled && checked.has(item.value)).map(item => item.value);
+  const rightChecked = right.filter(item => !item.disabled && checked.has(item.value)).map(item => item.value);
   const [leftTitle, rightTitle] = titles ?? (locale === "en" ? ["Available", "Selected"] : ["可选", "已选"]);
   const emptyText = locale === "en" ? "No items" : "暂无数据";
 
   function update(next: string[]) {
+    if (disabled) return;
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
@@ -118,8 +122,10 @@ export function Transfer({ items, value, defaultValue = [], onChange, titles, se
     label: typeof rightTitle === "string" ? rightTitle : undefined,
     value: chosen,
     options: items.map(item => ({ value: item.value, label: item.label, disabled: item.disabled })),
+    disabled,
     normalize: next => agentChosen(next),
     set: (next) => {
+      if (disabled) return;
       update(agentChosen(next));
       setChecked(new Set());
     },
@@ -130,7 +136,10 @@ export function Transfer({ items, value, defaultValue = [], onChange, titles, se
   function toggleAll(values: string[], on: boolean) {
     setChecked(current => { const next = new Set(current); for (const itemValue of values) { if (on) next.add(itemValue); else next.delete(itemValue); } return next; });
   }
-  function move(values: string[], toRight: boolean) {
+  function move(requested: string[], toRight: boolean) {
+    const movable = new Set(items.filter(item => !item.disabled).map(item => item.value));
+    const values = requested.filter(itemValue => movable.has(itemValue));
+    if (!values.length) return;
     update(toRight ? [...chosen, ...values] : chosen.filter(itemValue => !values.includes(itemValue)));
     setChecked(current => { const next = new Set(current); values.forEach(itemValue => next.delete(itemValue)); return next; });
   }
@@ -138,12 +147,12 @@ export function Transfer({ items, value, defaultValue = [], onChange, titles, se
   const moveButton = "flex size-9 cursor-pointer items-center justify-center rounded-full bg-background text-fg-grey-700 outline outline-1 outline-offset-[-1px] outline-fg-grey-200 transition-colors hover:bg-fg-grey-100 hover:text-fg-black disabled:cursor-not-allowed disabled:opacity-40";
   return (
     <div ref={rootRef} className={cn("flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center", className)}>
-      <Pane title={leftTitle} items={left} checked={checked} onToggle={toggle} onToggleAll={toggleAll} searchable={searchable} color={color} motion={motion} locale={locale} emptyText={emptyText} />
+      <Pane title={leftTitle} items={left} checked={checked} onToggle={toggle} onToggleAll={toggleAll} searchable={searchable} color={color} motion={motion} locale={locale} emptyText={emptyText} disabled={disabled} />
       <div className="flex shrink-0 justify-center gap-2 sm:flex-col">
-        <button type="button" aria-label={locale === "en" ? "Move to selected" : "移到已选"} disabled={!leftChecked.length} onClick={() => move(leftChecked, true)} className={moveButton}><AltArrowRightLinear size={18} className="max-sm:rotate-90" /></button>
-        <button type="button" aria-label={locale === "en" ? "Move back" : "移回可选"} disabled={!rightChecked.length} onClick={() => move(rightChecked, false)} className={moveButton}><AltArrowLeftLinear size={18} className="max-sm:rotate-90" /></button>
+        <button type="button" aria-label={locale === "en" ? "Move to selected" : "移到已选"} disabled={disabled || !leftChecked.length} onClick={() => move(leftChecked, true)} className={moveButton}><AltArrowRightLinear size={18} className="max-sm:rotate-90" /></button>
+        <button type="button" aria-label={locale === "en" ? "Move back" : "移回可选"} disabled={disabled || !rightChecked.length} onClick={() => move(rightChecked, false)} className={moveButton}><AltArrowLeftLinear size={18} className="max-sm:rotate-90" /></button>
       </div>
-      <Pane title={rightTitle} items={right} checked={checked} onToggle={toggle} onToggleAll={toggleAll} searchable={searchable} color={color} motion={motion} locale={locale} emptyText={emptyText} />
+      <Pane title={rightTitle} items={right} checked={checked} onToggle={toggle} onToggleAll={toggleAll} searchable={searchable} color={color} motion={motion} locale={locale} emptyText={emptyText} disabled={disabled} />
     </div>
   );
 }

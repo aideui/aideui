@@ -15,7 +15,7 @@
         "title": "智能体工作台"
       }
     ],
-    "example": "import { PromptEvals } from \"@/components/blocks/prompt-evals\";\n\nexport default function Example() {\n  return (<PromptEvals onRun={() => {}} />);\n}\n",
+    "example": "\"use client\";\n\nimport { PromptEvals } from \"@/components/blocks/prompt-evals\";\n\nexport default function Example() {\n  return (<PromptEvals onRun={() => {}} />);\n}\n",
     "props": [
       {
         "component": "PromptEvals",

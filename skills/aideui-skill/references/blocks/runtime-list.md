@@ -22,4 +22,5 @@ export default function Example() {
 |---|---|---|
 | runtimes | 否 | `AgentRuntime[] \| undefined` |
 | defaultRuntimeId | 否 | `string \| undefined` |
+| onRefresh | 否 | `(() => void) \| undefined` |
 | className | 否 | `string \| undefined` |

@@ -1,5 +1,7 @@
 "use client";
 
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
+
 import { useRef, useState } from "react";
 import { cn } from "../../../lib/utils";
 import {
@@ -98,6 +100,7 @@ export function FileCard({
   onRetry?: (id: string) => void;
   className?: string;
 }) {
+  const disabled = useInheritedDisabled();
   const state = file.state ?? "uploaded";
   const isUploading = state === "uploading";
   const isSuccess = state === "success";
@@ -170,6 +173,7 @@ export function FileCard({
         {isError && onRetry && (
           <button
             type="button"
+            disabled={disabled}
             aria-label={`${en ? "Retry upload" : "重试上传"} ${file.name}`}
             title={en ? "Retry upload" : "重试上传"}
             onClick={() => onRetry(file.id)}
@@ -181,6 +185,7 @@ export function FileCard({
         {onRemove && (
           <button
             type="button"
+            disabled={disabled}
             aria-label={`${en ? "Remove attachment" : "移除附件"} ${file.name}`}
             title={en ? "Remove attachment" : "移除附件"}
             onClick={() => onRemove(file.id)}
@@ -217,6 +222,7 @@ export function FileUpload({
   onRetry?: (id: string) => void;
   className?: string;
 }) {
+  const disabled = useInheritedDisabled();
   const inputRef = useRef<HTMLInputElement>(null);
   const accent = accentColors[color];
   const [dragOver, setDragOver] = useState(false);
@@ -224,7 +230,7 @@ export function FileUpload({
   function handleDrop(e: React.DragEvent) {
     e.preventDefault();
     setDragOver(false);
-    if (e.dataTransfer.files.length > 0) onUpload?.(e.dataTransfer.files);
+    if (!disabled && e.dataTransfer.files.length > 0) onUpload?.(e.dataTransfer.files);
   }
 
   return (
@@ -241,7 +247,7 @@ export function FileUpload({
           dragOver ? cn("border-accent bg-accent-soft") : "border-transparent",
         )}
         onDrop={handleDrop}
-        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+        onDragOver={(e) => { e.preventDefault(); setDragOver(!disabled); }}
         onDragLeave={() => setDragOver(false)}
       >
         {files.length > 0 && (
@@ -261,6 +267,7 @@ export function FileUpload({
 
         <button
           type="button"
+          disabled={disabled || !onUpload}
           onClick={() => inputRef.current?.click()}
           className={cn(
             "px-4 py-3.5 rounded-full flex justify-center items-center overflow-hidden cursor-pointer self-start",
@@ -275,10 +282,11 @@ export function FileUpload({
         <input
           ref={inputRef}
           type="file"
+          disabled={disabled || !onUpload}
           multiple
           className="hidden"
           onChange={(e) => {
-            if (e.target.files && e.target.files.length > 0) onUpload?.(e.target.files);
+            if (!disabled && e.target.files && e.target.files.length > 0) onUpload?.(e.target.files);
             e.target.value = "";
           }}
         />

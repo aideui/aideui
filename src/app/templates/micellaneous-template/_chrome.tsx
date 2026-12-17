@@ -2,9 +2,8 @@
 
 import type { ReactNode } from "react";
 import { ChatRoundLineLinear, DocumentTextLinear, FolderOpenLinear, ListCheckLinear } from "@aideui/core/icons";
-import { AppLayout, PageTitleToolbar } from "@aideui/core";
-import type { AppLayoutMenuItem, PageTitleToolbarPresetProps } from "@aideui/core";
-import { ProtaskLogoMark } from "../_shared/protask-logo";
+import type { AppLayoutMenuItem } from "@aideui/core";
+import { ProtaskPageHeader, ProtaskShell, type ProtaskPageHeaderProps } from "../_shared/protask-chrome";
 import { mainProfile, teamMeta } from "./_data";
 
 const menuItems: AppLayoutMenuItem[] = [
@@ -16,42 +15,27 @@ const menuItems: AppLayoutMenuItem[] = [
 
 export function MicellaneousTemplateShell({ children }: { children: ReactNode }) {
   return (
-    <AppLayout
+    <ProtaskShell
       mode="light"
-      accent="blue"
-      logo={<ProtaskLogoMark />}
-      profilePosition="topbar"
       menuItems={menuItems}
       profile={mainProfile}
       teamName={teamMeta.teamName}
       teamAvatar={teamMeta.teamAvatar}
       teamMemberCount={teamMeta.teamMemberCount}
-      teamSubtitle="24 Members"
-      menuSectionLabel="MAIN MENU"
       notifications={12}
       messages={8}
       searchPlaceholder="Search..."
-      logoText="Protask"
     >
       {children}
-    </AppLayout>
+    </ProtaskShell>
   );
 }
 
-type WithoutMiscChromeDefaults<T> = T extends unknown
-  ? Omit<T, "breadcrumbItems" | "color">
-  : never;
-
-type MicellaneousPageHeaderProps = WithoutMiscChromeDefaults<PageTitleToolbarPresetProps> & {
-  current: string;
-};
-
-export function MicellaneousPageHeader({ current, ...props }: MicellaneousPageHeaderProps) {
+export function MicellaneousPageHeader(props: ProtaskPageHeaderProps) {
   return (
-    <PageTitleToolbar
+    <ProtaskPageHeader
       {...props}
-      color={"blue" as const}
-      breadcrumbItems={[{ label: "Dashboard", href: "/templates/micellaneous-template/calendar" }, { label: current }]}
+      parents={[{ label: "Dashboard", href: "/templates/micellaneous-template/calendar" }]}
     />
   );
 }

@@ -397,6 +397,16 @@ test("AppLayout 移动分支只展开子菜单，叶子导航才关闭抽屉，�
     assert.equal(branch.getAttribute("aria-expanded"), "false");
     assert.ok(leaf.closest('[inert][aria-hidden="true"]'));
 
+    const excluded = document.createElement("div");
+    excluded.innerHTML = '<button tabindex="-1">程序聚焦</button><div hidden><button>隐藏操作</button></div><input type="hidden">';
+    sidebar.append(excluded);
+    close.focus();
+    await act(async () => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true }));
+    });
+    assert.ok(document.activeElement === branch, "反向 Tab 应跳过隐藏和仅允许程序聚焦的控件");
+    excluded.remove();
+
     branch.focus();
     await act(async () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));

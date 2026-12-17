@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { PromptEvals } from "@/components/blocks/prompt-evals";
 
 export default function Example() {

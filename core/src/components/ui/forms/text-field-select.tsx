@@ -1,5 +1,7 @@
 "use client";
 
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
+
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { useRef, useState } from "react";
 import type { MotionPreference } from "../../../lib/motion";
@@ -37,11 +39,13 @@ export function TextFieldSelectSuffix({
   color?: FormAccentColor;
   motion?: MotionPreference;
 }) {
+  const disabled = useInheritedDisabled();
   const [open, setOpen] = useState(false);
+  if (disabled && open) setOpen(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   return (
-    <SelectPrimitive.Root value={value} onValueChange={(next) => { if (next != null) onChange?.(next); }} open={open} onOpenChange={setOpen} modal={false}>
+    <SelectPrimitive.Root disabled={disabled} value={value} onValueChange={(next) => { if (next != null) onChange?.(next); }} open={open && !disabled} onOpenChange={setOpen} modal={false}>
       <SelectPrimitive.Trigger
         ref={triggerRef}
         data-motion={motion}

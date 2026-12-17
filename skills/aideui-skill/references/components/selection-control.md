@@ -6,7 +6,7 @@
 ## CheckboxWithLabel (value)
 
 ```ts
-({ checked, motion, onChange, label, color, checkboxPosition, icon, avatar, dotColor, disabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
+({ checked, motion, onChange, label, color, checkboxPosition, icon, avatar, dotColor, disabled: ownDisabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -34,7 +34,7 @@ export type ControlColor = FormAccentColor;
 ## RadioButton (value)
 
 ```ts
-({ checked, onChange, color, disabled, ariaLabel, }: { checked?: boolean; onChange?: (checked: boolean) => void; color?: ControlColor; disabled?: boolean; ariaLabel?: string; }) => JSX.Element
+({ checked, onChange, color, disabled: ownDisabled, ariaLabel, }: { checked?: boolean; onChange?: (checked: boolean) => void; color?: ControlColor; disabled?: boolean; ariaLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -48,7 +48,7 @@ export type ControlColor = FormAccentColor;
 ## RadioWithLabel (value)
 
 ```ts
-({ checked, onChange, label, color, radioPosition, dotColor, disabled, className, tabIndex, }: { checked?: boolean; onChange?: (checked: boolean) => void; label: string; color?: ControlColor; radioPosition?: "left" | "right"; dotColor?: string; disabled?: boolean; className?: string; tabIndex?: number; }) => JSX.Element
+({ checked, onChange, label, color, radioPosition, dotColor, disabled: ownDisabled, className, tabIndex, }: { checked?: boolean; onChange?: (checked: boolean) => void; label: string; color?: ControlColor; radioPosition?: "left" | "right"; dotColor?: string; disabled?: boolean; className?: string; tabIndex?: number; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -66,7 +66,7 @@ export type ControlColor = FormAccentColor;
 ## Toggle (value)
 
 ```ts
-({ checked, defaultChecked, motion, onChange, color, disabled, size, ariaLabel, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
+({ checked, defaultChecked, motion, onChange, color, disabled: ownDisabled, size, ariaLabel, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |

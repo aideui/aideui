@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { TaskDetail } from "@/components/blocks/task-detail";
 
 export default function Example() {
@@ -22,4 +24,5 @@ export default function Example() {
 |---|---|---|
 | task | 否 | `TaskDetailData \| undefined` |
 | onChecklistChange | 否 | `((items: TaskChecklistItem[]) => void) \| undefined` |
+| onAddMember | 否 | `((task: TaskDetailData) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

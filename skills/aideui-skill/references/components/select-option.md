@@ -9,24 +9,49 @@
 (props: SelectOptionProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="image" / "single" / "general"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `options` | 是 | `SelectOptionItem[]` |  |
-| `motion` | 否 | `MotionPreference \| undefined` |  |
-| `placeholder` | 否 | `string \| undefined` |  |
-| `label` | 否 | `string \| undefined` |  |
-| `errorMessage` | 否 | `string \| undefined` |  |
-| `state` | 否 | `SelectOptionState \| undefined` |  |
-| `shape` | 否 | `SelectOptionShape \| undefined` |  |
-| `color` | 否 | `FormAccentColor \| undefined` |  |
-| `type` | 否 | `"image" \| "single" \| "multiple" \| "general" \| undefined` |  |
-| `bgVariant` | 否 | `SelectOptionBgVariant \| undefined` |  |
-| `width` | 否 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
-| `className` | 否 | `string \| undefined` |  |
-| `headerAction` | 否 | `ReactNode` |  |
-| `emptyLabel` | 否 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
-| `value` | 否 | `string \| string[] \| undefined` |  |
-| `onChange` | 否 | `((value: string) => void) \| ((value: string[]) => void) \| undefined` |  |
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 选填 | `"image" \| "single" \| "general" \| undefined` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string) => void) \| undefined` |  |
+
+### `type="multiple"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 必填 | `"multiple"` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## SelectOptionBgVariant (type)
 
@@ -59,6 +84,50 @@ export interface SelectOptionItem {
 ```ts
 export type SelectOptionProps = SingleProps | MultipleProps;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="image" / "single" / "general"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 选填 | `"image" \| "single" \| "general" \| undefined` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string) => void) \| undefined` |  |
+
+### `type="multiple"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 必填 | `"multiple"` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## SelectOptionShape (type)
 

@@ -36,8 +36,8 @@ const CODE_HEADER_TITLE = `<PageHeader
 const CODE_BREADCRUMB_USAGE = `<Breadcrumbs
   items={[
     { label: "首页", href: "/" },
-    { label: "项目", href: "/projects" },
-    { label: "详情" },
+    { label: "项目", href: "/templates/project-template/projects" },
+    { label: "项目详情" },
   ]}
 />`;
 
@@ -47,11 +47,11 @@ const CODE_BREADCRUMB_COLLAPSE = `<Breadcrumbs
   itemsAfterCollapse={2}
   items={[
     { label: "首页", href: "/" },
-    { label: "组织", href: "/org" },
-    { label: "研发中心", href: "/org/rd" },
-    { label: "项目", href: "/projects" },
-    { label: "AideUI", href: "/projects/aideui" },
-    { label: "设置" },
+    { label: "模板", href: "/templates" },
+    { label: "电商看板", href: "/templates/dashboards/ecommerce-1" },
+    { label: "订单", href: "/templates/ecommerce/orders" },
+    { label: "订单详情", href: "/templates/ecommerce/orders/1" },
+    { label: "发票" },
   ]}
 />`;
 
@@ -84,18 +84,18 @@ const BREADCRUMB_PROPS: ApiTableRow[] = [
 ];
 
 const longBreadcrumbItems = [
-  { label: "首页", href: "#" },
-  { label: "组织", href: "#" },
-  { label: "研发中心", href: "#" },
-  { label: "项目", href: "#" },
-  { label: "AideUI", href: "#" },
-  { label: "设置" },
+  { label: "首页", href: "/" },
+  { label: "模板", href: "/templates" },
+  { label: "电商看板", href: "/templates/dashboards/ecommerce-1" },
+  { label: "订单", href: "/templates/ecommerce/orders" },
+  { label: "订单详情", href: "/templates/ecommerce/orders/1" },
+  { label: "发票" },
 ];
 
 const breadcrumbItems = [
   { label: "首页", href: "/" },
-  { label: "项目", href: "/projects" },
-  { label: "详情" },
+  { label: "项目", href: "/templates/project-template/projects" },
+  { label: "项目详情" },
 ];
 
 export default function PageHeaderCasePage() {
@@ -139,7 +139,7 @@ export default function PageHeaderCasePage() {
           <DocExample id="breadcrumbs" title="Breadcrumbs" summary="最后一项是当前页，前面的项可以返回。" code={CODE_BREADCRUMB_USAGE}>
             <Breadcrumbs items={breadcrumbItems} />
           </DocExample>
-          <DocExample id="breadcrumbs-collapse" title="Breadcrumbs 折叠" summary="路径超过 maxItems 时，中间项收进「…」，点开下拉菜单可直达。" code={CODE_BREADCRUMB_COLLAPSE}>
+          <DocExample id="breadcrumbs-collapse" apiId="breadcrumbs" title="Breadcrumbs 折叠" summary="路径超过 maxItems 时，中间项收进「…」，点开下拉菜单可直达。" code={CODE_BREADCRUMB_COLLAPSE}>
             <Breadcrumbs maxItems={4} itemsBeforeCollapse={1} itemsAfterCollapse={2} items={longBreadcrumbItems} />
           </DocExample>
         </ExampleGrid>

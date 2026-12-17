@@ -18,7 +18,8 @@ import {
 } from "@aideui/core";
 import { TrendChart } from "@/blocks/trend-chart/trend-chart";
 import { BusinessShell } from "../_chrome";
-import { CUSTOMERS, MONTHS, SALES } from "../_data";
+import { useCustomerRecords } from "../_records";
+import { MONTHS, REVENUE_BY_MONTH, SALES } from "../_data";
 
 const PERIODS = ["按月", "按季度"];
 
@@ -26,8 +27,9 @@ const TARGET_SERIES = [
   { label: "实际签约", colorClass: "bg-fg-blue-500", value: "¥1,042 万", trend: "up" as const, trendValue: "24.5%" },
   { label: "目标", colorClass: "bg-fg-grey-300", value: "¥1,200 万" },
 ];
-const MONTHLY = { actual: [62, 68, 71, 69, 78, 84, 88, 86, 95, 101, 112, 128], target: [80, 80, 85, 90, 90, 95, 100, 100, 105, 110, 115, 120] };
-const QUARTERLY = { actual: [201, 231, 269, 341], target: [245, 275, 305, 345] };
+const MONTHLY = { actual: REVENUE_BY_MONTH.signed, target: [80, 85, 85, 90, 95, 95, 100, 105, 110, 115, 120, 120] };
+const quarters = (values: number[]) => [0, 3, 6, 9].map(start => values.slice(start, start + 3).reduce((sum, value) => sum + value, 0));
+const QUARTERLY = { actual: quarters(MONTHLY.actual), target: quarters(MONTHLY.target) };
 
 const PRODUCTS = [
   { label: "数据集开发平台", value: 437, percent: 84, color: "var(--fg-blue-500)" },
@@ -74,12 +76,14 @@ export default function ReportsPage() {
   const labels = period === "按月" ? MONTHS : ["Q1", "Q2", "Q3", "Q4"];
   const top = Math.ceil(Math.max(...source.actual, ...source.target) / 10) * 10;
   const active = source.actual.length - 1;
-  const renewals = [...CUSTOMERS].sort((a, b) => a.renewalDate.localeCompare(b.renewalDate)).slice(0, 5);
+  const renewals = useCustomerRecords().flatMap(({ id, name, renewalDate, health, annualFee }) =>
+    renewalDate && health !== null && annualFee !== null ? [{ id, name, renewalDate, health, annualFee }] : []
+  ).sort((a, b) => a.renewalDate.localeCompare(b.renewalDate)).slice(0, 5);
 
   return (
-    <BusinessShell title="报表" secondaryAction={{ label: "导出 PDF" }} primaryAction={{ label: "订阅周报" }}>
+    <BusinessShell title="报表" secondaryAction={{ label: "打印或另存为 PDF", onClick: () => window.print() }}>
       <div className="flex flex-col gap-5">
-        <Grid columns={{ base: 1, sm: 2, lg: 4 }}>
+        <Grid columns={{ base: 1, lg: 2, "2xl": 4 }}>
           <BarChartStatCard width="full" density="compact" size="wide" theme="white" title="年度签约" value="¥1,042 万" trend="24.5%" subtitle="较去年" barColor="purple" bars={[40, 46, 48, 47, 53, 57, 60, 58, 64, 68, 76, 86]} />
           <WheelChartStatCard width="full" density="compact" size="wide" theme="white" title="目标完成率" value="86.8%" trend="6.2%" subtitle="年度目标 ¥1,200 万" wheelColor="blue" wheelPercent={87} />
           <LineChartStatCard width="full" density="compact" size="wide" theme="white" title="平均客单价" value="¥26.7 万" trend="9.1%" subtitle="39 份新签" chartColor="cyan" series={[19, 21, 20, 22, 23, 22, 24, 25, 24, 26, 25, 27]} />
@@ -89,26 +93,30 @@ export default function ReportsPage() {
         <Grid>
           <GridItem span={{ base: "full", lg: 8 }}>
             <TrendChart className="h-full">
-              <ChartHeader title="签约额与目标" subtitle="单位：万元" tabs={PERIODS} activeTab={period} onTabChange={setPeriod} />
+              <ChartHeader title="签约额与目标" subtitle="年度示例数据，单位为万元" tabs={PERIODS} activeTab={period} onTabChange={setPeriod} />
               <ChartMetricRow series={TARGET_SERIES} />
-              <GroupedBarChart
-                key={period}
-                data={labels.map((label, index) => ({ label, values: [source.actual[index], source.target[index]] }))}
-                series={TARGET_SERIES}
-                activeIndex={active}
-                tooltipItems={[
-                  { label: "实际签约", value: `¥${source.actual[active]} 万`, colorClass: "bg-fg-blue-500", trend: "up" },
-                  { label: "目标", value: `¥${source.target[active]} 万`, colorClass: "bg-fg-grey-300" },
-                ]}
-                yAxisLabels={[1, 0.75, 0.5, 0.25, 0].map((ratio) => (ratio === 0 ? "0" : `${Math.round(top * ratio)}万`))}
-                heightClass="h-72"
-              />
+              <div className="overflow-x-auto">
+                <div className={period === "按月" ? "min-w-[720px]" : "min-w-[320px]"}>
+                  <GroupedBarChart
+                    key={period}
+                    data={labels.map((label, index) => ({ label, values: [source.actual[index], source.target[index]] }))}
+                    series={TARGET_SERIES}
+                    activeIndex={active}
+                    tooltipItems={[
+                      { label: "实际签约", value: `¥${source.actual[active]} 万`, colorClass: "bg-fg-blue-500", trend: "up" },
+                      { label: "目标", value: `¥${source.target[active]} 万`, colorClass: "bg-fg-grey-300" },
+                    ]}
+                    yAxisLabels={[1, 0.75, 0.5, 0.25, 0].map((ratio) => (ratio === 0 ? "0" : `${Math.round(top * ratio)}万`))}
+                    heightClass="h-72"
+                  />
+                </div>
+              </div>
             </TrendChart>
           </GridItem>
           <GridItem span={{ base: "full", lg: 4 }}>
             <Panel title="产品线完成度" subtitle="实际签约 / 年度目标" className="h-full">
               <div className="flex flex-1 flex-col items-center justify-center gap-6">
-                <div className="w-52">
+                <div className="w-60">
                   <MultilayerDonutChart layers={PRODUCTS.map((item) => ({ value: item.percent, color: item.color }))} centerValue="¥958万" subtitle="三条主线合计" />
                 </div>
                 <div className="flex w-full flex-col gap-3">
@@ -157,7 +165,7 @@ export default function ReportsPage() {
               ))}
             </div>
           </Panel>
-          <Panel title="客户行业" subtitle={`${CUSTOMERS.length + 1634} 家客户`}>
+          <Panel title="客户行业" subtitle="年度样本共 1,642 家客户">
             <div className="flex items-center gap-5 py-2">
               <div className="w-32 shrink-0">
                 <DonutChart segments={INDUSTRY.map((item) => ({ value: item.value, label: item.label, color: item.color }))} size="sm" />
@@ -197,6 +205,7 @@ export default function ReportsPage() {
           </Panel>
           <Panel title="续约预测" subtitle="按到期时间排序">
             <div className="flex flex-col">
+              {!renewals.length && <p className="py-4 text-sm text-fg-grey-700">暂无续约计划</p>}
               {renewals.map((customer) => {
                 const chance = customer.health >= 80 ? "高" : customer.health >= 60 ? "中" : "低";
                 return (

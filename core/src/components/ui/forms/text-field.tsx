@@ -2,10 +2,12 @@
 
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { forwardRef, useId, type ForwardRefExoticComponent, type InputHTMLAttributes, type ReactNode, type RefAttributes } from "react";
+import { DisabledScope, useInheritedDisabled } from "../../../internal/disabled-scope";
 import { cn } from "../../../lib/utils";
 import {
   FieldFrame,
   FieldTag,
+  FIELD_INVALID_SURFACE,
   getFieldClasses,
   type FieldColor,
   type FieldShape,
@@ -45,7 +47,7 @@ export type TextFieldProps = {
 export const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes<HTMLInputElement>> = forwardRef<HTMLInputElement, TextFieldProps>(function TextField({
   placeholder,
   value,
-  state = "idle",
+  state: ownState = "idle",
   shape = "rounded",
   color = "blue",
   label,
@@ -72,10 +74,11 @@ export const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes
   const autoId = useId();
   const inputId = id ?? autoId;
   const errorId = `${inputId}-error`;
+  const isDisabled = useInheritedDisabled(ownState === "disabled" || Boolean(disabled));
+  const state: TextFieldState = isDisabled && ownState !== "disabled" && !disabled ? "disabled" : ownState;
   const { wrapper, text } = getFieldClasses({ state, shape, color });
   // Inside a FormField, a failed validation marks the input data-invalid.
-  const invalidFromForm = state !== "disabled" && "has-[[data-invalid]]:bg-fg-red-100 has-[[data-invalid]]:outline-fg-red";
-  const isDisabled = state === "disabled" || disabled;
+  const invalidFromForm = state !== "disabled" && FIELD_INVALID_SURFACE;
   const hasTags = tags && tags.length > 0;
   const floating = labelPlacement === "floating" && Boolean(label) && !hasTags;
   // Tag chips already have internal padding (p-2), so the outer wrapper uses
@@ -126,7 +129,7 @@ export const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes
         </div>
         {suffix && (
           <span className="flex items-center gap-1 text-fg-grey-700 text-sm font-normal leading-5 tracking-fg shrink-0">
-            {suffix}
+            <DisabledScope disabled={isDisabled}>{suffix}</DisabledScope>
           </span>
         )}
         {iconRight && (

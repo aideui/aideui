@@ -57,7 +57,7 @@ export function CardsManagement({ cards = defaultManagedCards, onAddCard, onFree
           {item.frozen && <span className="absolute inset-0 grid place-items-center rounded-[20px] bg-fg-black/40"><span className="rounded-full bg-background px-3 py-1 text-xs font-medium text-fg-black">已冻结</span></span>}
         </Button>
       </li>)}</ul>
-      <Button variant="tertiary" className="w-full" iconLeft={<PlusIcon size={16} />} onClick={onAddCard}>申请新卡</Button>
+      <Button variant="tertiary" className="w-full" iconLeft={<PlusIcon size={16} />} disabled={!onAddCard} onClick={onAddCard}>申请新卡</Button>
     </Panel>
     {active && <div className="flex min-w-0 flex-col gap-4">
       <Panel variant="template" title={active.name} subtitle={`尾号 ${active.card.cardNumber} · 有效期 ${active.card.expiry}`} action={<StatusBadge label={active.frozen ? "已冻结" : "正常使用"} color={active.frozen ? "grey" : "green"} variant="soft" />}>

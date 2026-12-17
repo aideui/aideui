@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AgentCodeBlock,
   AgentMessage,
   Button,
   Composer,
-  ComposerAction,
   ComposerInput,
   ComposerModelMenu,
   ComposerSend,
   ComposerToolbar,
   Conversation,
+  Drawer,
   MessageActions,
   Reasoning,
   ThinkingIndicator,
@@ -22,9 +22,18 @@ import {
   type ComposerStatus,
   useToast,
 } from "@aideui/core";
-import { CodeLinear, DocumentTextLinear, FolderLinear, LightbulbLinear, PaperclipLinear, ShareLinear, SidebarMinimalisticLinear, StarsLinear } from "@aideui/core/icons";
-import { IconAction, useSidebar } from "./_shell";
-import { FILE_CHANGES, MODELS, PROJECTS, REPLY, TERMINAL_LINES, THREADS, type Thread, type Turn } from "./_data";
+import { CodeLinear, DocumentTextLinear, FolderLinear, LightbulbLinear, ShareLinear, SidebarMinimalisticLinear, StarsLinear } from "@aideui/core/icons";
+import { useTemplateCompact } from "../_shared/use-template-mobile";
+import { discardDraft, projectDraft } from "./_draft";
+import { BASE, IconAction, useSidebar } from "./_shell";
+import { useThreads } from "./_threads";
+import { FILE_CHANGES, MODELS, PROJECTS, REPLY, TERMINAL_LINES, type Turn } from "./_data";
+
+// Allocate once per send so React can replay state updaters without changing IDs.
+let sendSequence = 0;
+function nextSendId() {
+  return `${Date.now().toString(36)}-${++sendSequence}`;
+}
 
 type PanelTab = "changes" | "preview" | "terminal";
 
@@ -37,58 +46,91 @@ const SUGGESTIONS = [
 
 export default function AiChatTemplatePage() {
   const params = useSearchParams();
-  const requested = params.get("new") ? null : params.get("thread") ?? "hero";
+  const ids = params.getAll("thread");
+  const requested = params.get("new") ? null : ids.length > 1 ? "" : ids[0] ?? "hero";
   const { sidebarOpen, setSidebarOpen } = useSidebar();
-  const [threads, setThreads] = useState<Thread[]>(THREADS);
-  const [created, setCreated] = useState<{ from: string | null; id: string } | null>(null);
-  const [panelOpen, setPanelOpen] = useState(true);
+  const [threads, setThreads] = useThreads();
+  const router = useRouter();
+  const { toast } = useToast();
+  const compact = useTemplateCompact();
+  const [docked, setDocked] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const panelOpen = compact ? drawerOpen : docked;
+  const setPanelOpen = compact ? setDrawerOpen : setDocked;
+  if (!compact && drawerOpen) setDrawerOpen(false);
   const [panelTab, setPanelTab] = useState<PanelTab>("changes");
   const [activeFile, setActiveFile] = useState(FILE_CHANGES[0].path);
   const [model, setModel] = useState("deep");
-  const [projectId, setProjectId] = useState<string | null>(null);
-  const [status, setStatus] = useState<ComposerStatus>("idle");
-  const timers = useRef<number[]>([]);
+  const incomingProject = PROJECTS.find((item) => item.id === params.get("project"))?.id ?? null;
+  const incomingDraft = requested === null ? projectDraft(incomingProject, params.get("draft")) : "";
+  const incomingKey = params.toString();
+  const [projectId, setProjectId] = useState<string | null>(incomingProject);
+  const [draft, setDraft] = useState(incomingDraft);
+  const [seenKey, setSeenKey] = useState(incomingKey);
+  if (seenKey !== incomingKey) {
+    setSeenKey(incomingKey);
+    setProjectId(incomingProject);
+    setDraft(incomingDraft);
+  }
+  const timers = useRef(new Map<string, number[]>());
 
-  const activeId = created && created.from === requested ? created.id : requested;
-  const thread = threads.find((item) => item.id === activeId);
+  const thread = threads.find((item) => item.id === requested);
+  const status: ComposerStatus = thread?.turns.some(turn => turn.role === "assistant" && turn.streaming) ? "running" : "idle";
   const project = PROJECTS.find((item) => item.id === thread?.projectId);
 
-  useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), []);
+  useEffect(() => {
+    const activeTimers = timers.current;
+    return () => {
+      activeTimers.forEach(group => group.forEach(timer => window.clearTimeout(timer)));
+      activeTimers.clear();
+      setThreads(items => items.map(item => item.turns.some(turn => turn.role === "assistant" && turn.streaming)
+        ? { ...item, turns: item.turns.map(turn => turn.role === "assistant" && turn.streaming
+            ? { ...turn, streaming: false, paragraphs: turn.paragraphs.length ? turn.paragraphs : ["演示已停止。"] }
+            : turn) }
+        : item));
+    };
+  }, [setThreads]);
 
   const updateTurns = (threadId: string, update: (turns: Turn[]) => Turn[]) =>
     setThreads((previous) => previous.map((item) => (item.id === threadId ? { ...item, turns: update(item.turns), updated: "刚刚" } : item)));
 
   const reply = (threadId: string, text: string) => {
-    const replyId = `reply-${Date.now()}`;
-    updateTurns(threadId, (turns) => [...turns, { id: `user-${Date.now()}`, role: "user", text }, { id: replyId, role: "assistant", paragraphs: [], streaming: true }]);
-    setStatus("running");
+    if (timers.current.has(threadId)) return;
+    const sendId = nextSendId();
+    const replyId = `reply-${sendId}`;
+    updateTurns(threadId, (turns) => [...turns, { id: `user-${sendId}`, role: "user", text }, { id: replyId, role: "assistant", paragraphs: [], streaming: true }]);
+    const group: number[] = [];
+    timers.current.set(threadId, group);
     const steps: Array<[number, (turn: Extract<Turn, { role: "assistant" }>) => Extract<Turn, { role: "assistant" }>]> = [
       [1400, (turn) => ({ ...turn, thoughtSeconds: 1, tools: REPLY.tools.slice(0, 1) })],
       [2300, (turn) => ({ ...turn, tools: REPLY.tools, paragraphs: REPLY.paragraphs.slice(0, 1) })],
       [3200, (turn) => ({ ...turn, paragraphs: REPLY.paragraphs, changes: ["app/(site)/page.tsx"], streaming: false })],
     ];
     steps.forEach(([delay, apply]) => {
-      timers.current.push(
+      group.push(
         window.setTimeout(() => {
           updateTurns(threadId, (turns) => turns.map((turn) => (turn.id === replyId && turn.role === "assistant" ? apply(turn) : turn)));
-          if (delay === 3200) setStatus("idle");
+          if (delay === 3200) timers.current.delete(threadId);
         }, delay),
       );
     });
   };
 
   const startThread = (text: string) => {
-    const id = `new-${Date.now()}`;
+    if (!text.trim()) return;
+    discardDraft(params.get("draft"));
+    setDraft("");
+    const id = `new-${nextSendId()}`;
     setThreads((previous) => [{ id, title: text.slice(0, 18), projectId: projectId ?? undefined, updated: "刚刚", turns: [] }, ...previous]);
-    setCreated({ from: requested, id });
-    window.setTimeout(() => reply(id, text), 0);
+    reply(id, text);
+    router.replace(`${BASE}?thread=${encodeURIComponent(id)}`);
   };
 
   const stop = () => {
-    timers.current.forEach((timer) => window.clearTimeout(timer));
-    timers.current = [];
-    if (thread) updateTurns(thread.id, (turns) => turns.map((turn) => (turn.role === "assistant" && turn.streaming ? { ...turn, streaming: false, paragraphs: turn.paragraphs.length ? turn.paragraphs : ["已停止。"] } : turn)));
-    setStatus("idle");
+    if (!thread) return;
+    timers.current.get(thread.id)?.forEach(timer => window.clearTimeout(timer));
+    timers.current.delete(thread.id);
+    updateTurns(thread.id, (turns) => turns.map((turn) => (turn.role === "assistant" && turn.streaming ? { ...turn, streaming: false, paragraphs: turn.paragraphs.length ? turn.paragraphs : ["已停止。"] } : turn)));
   };
 
   const openChanges = (path: string) => {
@@ -98,6 +140,15 @@ export default function AiChatTemplatePage() {
   };
 
 
+  if (!thread && requested !== null) {
+    return (
+      <section className="flex flex-1 flex-col items-center justify-center gap-4">
+        <h1 className="text-lg font-semibold">未找到指定对话</h1>
+        <p className="text-sm text-fg-grey-700">请检查链接，离开模板后新增的演示对话会重置。</p>
+        <Button onClick={() => router.replace(BASE)}>返回对话</Button>
+      </section>
+    );
+  }
   if (!thread) {
     return (
       <section className="flex min-w-0 flex-1 flex-col">
@@ -108,13 +159,13 @@ export default function AiChatTemplatePage() {
             </IconAction>
           )}
         </header>
-        <div className="mx-auto flex w-full max-w-[720px] flex-1 flex-col justify-center gap-8 px-6 pb-24">
+        <div className="mx-auto flex w-full max-w-[720px] flex-1 flex-col justify-center-safe overflow-y-auto gap-8 px-6 pb-24">
           <div className="flex flex-col items-center gap-2 text-center">
             <h1 className="text-[28px] font-semibold tracking-fg">下午好，林晓</h1>
             <p className="text-sm text-fg-grey-700">今天想先做哪件事？</p>
           </div>
           <div className="flex flex-col gap-3">
-            <ChatComposer threadKey="new" placeholder="描述你要做的事，或输入 / 调用插件" onSend={startThread} status={status} onStop={stop} model={model} onModelChange={setModel} />
+            <ChatComposer threadKey="new" placeholder="描述你要做的事，或输入 / 调用插件" value={draft} onValueChange={setDraft} onSend={startThread} status={status} onStop={stop} model={model} onModelChange={setModel} />
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs text-fg-grey-700">放进项目</span>
               {PROJECTS.map((item) => (
@@ -128,6 +179,7 @@ export default function AiChatTemplatePage() {
                   {item.name}
                 </Button>
               ))}
+              <span className="ml-auto text-xs text-fg-grey-700">演示环境，不调用 AI</span>
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -146,38 +198,50 @@ export default function AiChatTemplatePage() {
     );
   }
 
+  const workspace = <WorkspacePanel tab={panelTab} onTabChange={setPanelTab} activeFile={activeFile} onFileChange={setActiveFile} />;
   return (
     <>
       <section className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-3 px-4">
+        <header className="flex min-h-14 shrink-0 items-center gap-3 px-4 py-2">
           {!sidebarOpen && (
             <IconAction label="展开侧栏" onClick={() => setSidebarOpen(true)}>
               <SidebarMinimalisticLinear size={18} />
             </IconAction>
           )}
-          <div className="flex min-w-0 flex-1 items-center gap-2 text-sm">
-            {project && <span className="shrink-0 text-fg-grey-700">{project.name}</span>}
-            {project && <span className="text-fg-grey-400">/</span>}
-            <span className="truncate font-medium">{thread.title}</span>
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-sm">
+            {project && <span className="hidden max-w-full [overflow-wrap:anywhere] text-fg-grey-700 sm:inline">{project.name}</span>}
+            {project && <span className="hidden text-fg-grey-400 sm:inline">/</span>}
+            <h1 className="min-w-0 [overflow-wrap:anywhere] font-medium">{thread.title}</h1>
           </div>
           <IconAction label={panelOpen ? "收起工作区" : "打开工作区"} active={panelOpen} onClick={() => setPanelOpen((open) => !open)}>
             <SidebarMinimalisticLinear size={18} className="-scale-x-100" />
           </IconAction>
-          <Button size="sm" variant="secondary" color="grey" iconLeft={<ShareLinear size={16} />}>
-            分享
+          <Button size="sm" variant="secondary" color="grey" iconLeft={<ShareLinear size={16} />} onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(thread.turns.map(turn => turn.role === "user" ? turn.text : turn.paragraphs.join("\n")).join("\n\n"));
+              toast({ title: "已复制对话内容", status: "success" });
+            } catch {
+              toast({ title: "无法访问剪贴板，请手动复制", status: "error" });
+            }
+          }}>
+            复制对话
           </Button>
         </header>
 
         <div className="min-h-0 flex-1">
           <Conversation followKey={thread.turns} className="h-full">
             <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-6 pb-10 pt-4">
-              {thread.turns.map((turn) =>
+              {thread.turns.map((turn, index) =>
                 turn.role === "user" ? (
                   <AgentMessage key={turn.id} role="user">
                     {turn.text}
                   </AgentMessage>
                 ) : (
-                  <AssistantTurn key={turn.id} turn={turn} onOpenChanges={openChanges} />
+                  <AssistantTurn key={turn.id} turn={turn} onOpenChanges={openChanges}
+                    onRetry={status === "idle" && thread.turns[index - 1]?.role === "user" ? () => {
+                      const previous = thread.turns[index - 1];
+                      if (previous?.role === "user") reply(thread.id, previous.text);
+                    } : undefined} />
                 ),
               )}
             </div>
@@ -190,17 +254,20 @@ export default function AiChatTemplatePage() {
         </div>
       </section>
 
-      {panelOpen && <WorkspacePanel tab={panelTab} onTabChange={setPanelTab} activeFile={activeFile} onFileChange={setActiveFile} />}
+      {compact ? (
+        <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} title="工作区" closeLabel="收起工作区">
+          {workspace}
+        </Drawer>
+      ) : docked && workspace}
     </>
   );
 }
 
-function ChatComposer({ threadKey, placeholder, onSend, status, onStop, model, onModelChange }: { threadKey: string; placeholder: string; onSend: (text: string) => void; status: ComposerStatus; onStop: () => void; model: string; onModelChange: (id: string) => void }) {
+function ChatComposer({ threadKey, placeholder, value, onValueChange, onSend, status, onStop, model, onModelChange }: { threadKey: string; value?: string; onValueChange?: (value: string) => void; placeholder: string; onSend: (text: string) => void; status: ComposerStatus; onStop: () => void; model: string; onModelChange: (id: string) => void }) {
   return (
-    <Composer key={threadKey} onSend={onSend} status={status} onStop={onStop} placeholder={placeholder} hasMessages={threadKey !== "new"}>
+    <Composer key={threadKey} value={value} onValueChange={onValueChange} onSend={onSend} status={status} onStop={onStop} placeholder={placeholder} hasMessages={threadKey !== "new"}>
       <ComposerInput rows={2} />
       <ComposerToolbar>
-        <ComposerAction label="添加附件" icon={<PaperclipLinear size={18} />} />
         <ComposerModelMenu models={MODELS} model={model} onModelChange={onModelChange} />
         <span className="flex-1" />
         <ComposerSend />
@@ -209,14 +276,13 @@ function ChatComposer({ threadKey, placeholder, onSend, status, onStop, model, o
   );
 }
 
-function AssistantTurn({ turn, onOpenChanges }: { turn: Extract<Turn, { role: "assistant" }>; onOpenChanges: (path: string) => void }) {
-  const { toast } = useToast();
+function AssistantTurn({ turn, onOpenChanges, onRetry }: { onRetry?: () => void; turn: Extract<Turn, { role: "assistant" }>; onOpenChanges: (path: string) => void }) {
   const changes = useMemo(() => FILE_CHANGES.filter((file) => turn.changes?.includes(file.path)), [turn.changes]);
   const waiting = turn.streaming && !turn.tools && turn.paragraphs.length === 0;
   return (
     <AgentMessage
       role="assistant"
-      actions={turn.streaming ? undefined : <MessageActions copyText={turn.paragraphs.join("\n")} onRetry={() => toast({ title: "已按原问题重新生成", status: "success" })} />}
+      actions={turn.streaming ? undefined : <MessageActions copyText={turn.paragraphs.join("\n")} onRetry={onRetry} />}
     >
       {waiting ? (
         <ThinkingIndicator phases={["正在读取项目", "正在规划改动"]} />
@@ -273,7 +339,7 @@ function WorkspacePanel({ tab, onTabChange, activeFile, onFileChange }: { tab: P
     { id: "terminal", label: "终端" },
   ];
   return (
-    <aside className="flex w-[46%] min-w-[420px] max-w-[640px] shrink-0 flex-col border-l border-fg-grey-200">
+    <aside className="flex h-[calc(100dvh-7rem)] w-full min-w-0 max-w-[640px] shrink-0 flex-col xl:h-auto xl:w-[46%] xl:min-w-[420px] xl:border-l border-fg-grey-200">
       <div className="flex h-14 shrink-0 items-center gap-1 px-3">
         {tabs.map((item) => (
           <Button variant="unstyled"
@@ -350,14 +416,7 @@ function WorkspacePanel({ tab, onTabChange, activeFile, onFileChange }: { tab: P
 
       <div className="flex shrink-0 items-center justify-between gap-3 border-t border-fg-grey-200 px-4 py-3">
         <span className="text-xs text-fg-grey-700">分支 feat/hero-two-column</span>
-        <div className="flex gap-2">
-          <Button size="sm" variant="secondary" color="grey">
-            撤销
-          </Button>
-          <Button size="sm" color="blue">
-            提交改动
-          </Button>
-        </div>
+        <span className="text-xs text-fg-grey-700">只读演示，不会更改代码</span>
       </div>
     </aside>
   );

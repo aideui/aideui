@@ -38,7 +38,7 @@ function WheelSlot({
   const fillClass = isWhite ? wheelBg[color] : "bg-white";
   const trackClass = isWhite ? "bg-fg-grey-200" : "bg-white/25";
   // Use conic-gradient via inline style so fill angle is data-driven.
-  const clamped = Math.max(0, Math.min(100, percent));
+  const clamped = Number.isFinite(percent) ? Math.max(0, Math.min(100, percent)) : 0;
   const angle = (clamped / 100) * 360;
   const dimensionClass = density === "compact"
     ? size === "wide" ? "w-20 h-20 ml-auto" : size === "lg" ? "w-16 h-12" : "w-12 h-12"

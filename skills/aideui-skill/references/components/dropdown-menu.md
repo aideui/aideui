@@ -27,6 +27,62 @@
 export type ContextMenuEntry = DropdownMenuEntry;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="item"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 选填 | `"item" \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `description` | 选填 | `ReactNode` |  |
+| `shortcut` | 选填 | `string \| undefined` | Shortcut hint shown on the right, e.g. "⌘K". Display only. |
+| `danger` | 选填 | `boolean \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Renders the item as a link. |
+| `onSelect` | 选填 | `(() => void) \| undefined` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"checkbox"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `checked` | 必填 | `boolean` |  |
+| `onCheckedChange` | 必填 | `(checked: boolean) => void` |  |
+
+### `type="submenu"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"submenu"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="group"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"group"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="divider"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"divider"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+
 ## ContextMenuProps (type)
 
 ```ts
@@ -116,6 +172,62 @@ export type DropdownMenuEntry =
   | DropdownMenuDividerEntry;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="item"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 选填 | `"item" \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `description` | 选填 | `ReactNode` |  |
+| `shortcut` | 选填 | `string \| undefined` | Shortcut hint shown on the right, e.g. "⌘K". Display only. |
+| `danger` | 选填 | `boolean \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Renders the item as a link. |
+| `onSelect` | 选填 | `(() => void) \| undefined` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"checkbox"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `checked` | 必填 | `boolean` |  |
+| `onCheckedChange` | 必填 | `(checked: boolean) => void` |  |
+
+### `type="submenu"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"submenu"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="group"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"group"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="divider"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"divider"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+
 ## DropdownMenuGroupEntry (type)
 
 ```ts
@@ -162,3 +274,59 @@ export type DropdownMenuEntry =
   | DropdownMenuGroupEntry
   | DropdownMenuDividerEntry;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="item"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 选填 | `"item" \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `description` | 选填 | `ReactNode` |  |
+| `shortcut` | 选填 | `string \| undefined` | Shortcut hint shown on the right, e.g. "⌘K". Display only. |
+| `danger` | 选填 | `boolean \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Renders the item as a link. |
+| `onSelect` | 选填 | `(() => void) \| undefined` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"checkbox"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `checked` | 必填 | `boolean` |  |
+| `onCheckedChange` | 必填 | `(checked: boolean) => void` |  |
+
+### `type="submenu"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"submenu"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="group"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"group"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="divider"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"divider"` |  |
+| `key` | 选填 | `string \| undefined` |  |

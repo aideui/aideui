@@ -36,13 +36,16 @@ function CurrencyInput({
       <div className="flex-1 h-6 flex justify-start items-center gap-2 overflow-hidden">
         {value !== undefined ? (
           <input
+            aria-label={currency}
             type="text"
             value={value}
+            readOnly={!onChange}
             onChange={(e) => onChange?.(e.target.value)}
             className="justify-start text-fg-black text-sm font-normal leading-5 tracking-fg bg-transparent outline-none w-full"
           />
         ) : (
           <input
+            aria-label={currency}
             type="text"
             placeholder={placeholder}
             onChange={(e) => onChange?.(e.target.value)}
@@ -50,17 +53,20 @@ function CurrencyInput({
           />
         )}
       </div>
-      <button
-        onClick={onCurrencyChange}
-        className="h-6 flex justify-start items-center gap-1 overflow-hidden cursor-pointer text-fg-grey-700"
-      >
-        <div className="justify-start text-sm font-normal leading-5 tracking-fg">
-          {currency}
-        </div>
-        <div className="w-6 h-6 flex justify-center items-center gap-2">
-          <AltArrowDownLinear size={20} />
-        </div>
-      </button>
+      {onCurrencyChange ? (
+        <button
+          type="button"
+          onClick={onCurrencyChange}
+          className="h-6 flex justify-start items-center gap-1 overflow-hidden cursor-pointer text-fg-grey-700"
+        >
+          <div className="justify-start text-sm font-normal leading-5 tracking-fg">
+            {currency}
+          </div>
+          <div className="w-6 h-6 flex justify-center items-center gap-2">
+            <AltArrowDownLinear size={20} />
+          </div>
+        </button>
+      ) : <span className="text-sm font-medium text-fg-grey-700">{currency}</span>}
     </div>
   );
 }
@@ -129,12 +135,16 @@ export function CurrencyConverter({
             {subtitle}
           </div>
         </div>
-        <button
-          onClick={onMenuClick}
-          className="p-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-start items-center gap-2 cursor-pointer text-fg-grey-700"
-        >
-          <MenuDotsBold size={20} className="rotate-90" />
-        </button>
+        {onMenuClick && (
+          <button
+            type="button"
+            aria-label="更多操作"
+            onClick={onMenuClick}
+            className="p-3.5 bg-background rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 flex justify-start items-center gap-2 cursor-pointer text-fg-grey-700"
+          >
+            <MenuDotsBold size={20} className="rotate-90" />
+          </button>
+        )}
       </div>
 
       {/* Body */}
@@ -163,20 +173,23 @@ export function CurrencyConverter({
         </div>
 
         {/* Convert button */}
-        <button
-          onClick={onConvert}
-          className={cn(
-            "self-stretch pl-3.5 pr-4 py-3.5 rounded-full inline-flex justify-center items-center gap-1 overflow-hidden cursor-pointer",
-            buttonColors[color]
-          )}
-        >
-          <span className="w-5 h-5 flex items-center justify-center text-white">
-            {convertIcon ?? <TransferVerticalLinear size={20} />}
-          </span>
-          <div className="justify-start text-white text-sm font-medium leading-5 tracking-fg">
-            {convertLabel}
-          </div>
-        </button>
+        {onConvert && (
+          <button
+            type="button"
+            onClick={onConvert}
+            className={cn(
+              "self-stretch pl-3.5 pr-4 py-3.5 rounded-full inline-flex justify-center items-center gap-1 overflow-hidden cursor-pointer",
+              buttonColors[color]
+            )}
+          >
+            <span className="w-5 h-5 flex items-center justify-center text-white">
+              {convertIcon ?? <TransferVerticalLinear size={20} />}
+            </span>
+            <div className="justify-start text-white text-sm font-medium leading-5 tracking-fg">
+              {convertLabel}
+            </div>
+          </button>
+        )}
       </div>
     </div>
   );

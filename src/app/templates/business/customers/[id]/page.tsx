@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
   Avatar,
@@ -20,7 +21,8 @@ import {
 } from "@aideui/core";
 import { CalendarMinimalisticLinear, ChatRoundLineLinear, LetterLinear, PhoneLinear, WalletMoneyLinear } from "@aideui/core/icons";
 import { BASE, BusinessShell } from "../../_chrome";
-import { ACTIVITIES, CONTRACTS, CUSTOMERS, SALES, TICKETS, contractStatusColor, stageColor, wan, yuan, type Contract } from "../../_data";
+import { contractStatusColor, stageColor, wan, yuan } from "../../_data";
+import { addActivity, useTicketRecords, useContractRecords, useCustomerActivities, useCustomerRecord, type ContractRecord, type CustomerRecord } from "../../_records";
 
 const TABS = ["概况", "合同", "工单", "跟进记录"];
 
@@ -39,25 +41,45 @@ const activityIcon = {
 };
 
 export default function CustomerDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const customer = useCustomerRecord(id);
+  return <ToastProvider>{customer ? <CustomerDetail key={customer.id} customer={customer} /> : <CustomerNotFound />}</ToastProvider>;
+}
+
+function CustomerNotFound() {
   return (
-    <ToastProvider>
-      <CustomerDetail />
-    </ToastProvider>
+    <BusinessShell title="客户不存在" back={`${BASE}/customers`}>
+      <Panel>
+        <div className="flex flex-col items-center gap-3 py-10 text-center">
+          <p className="text-sm text-fg-grey-700">没有找到这位客户，它可能已被删除，或链接有误。</p>
+          <Link href={`${BASE}/customers`} className="text-sm text-fg-blue-500 hover:underline">
+            返回客户列表
+          </Link>
+        </div>
+      </Panel>
+    </BusinessShell>
   );
 }
 
-function CustomerDetail() {
-  const { id } = useParams<{ id: string }>();
+function CustomerDetail({ customer }: { customer: CustomerRecord }) {
+  const { contact } = customer;
   const router = useRouter();
   const { toast } = useToast();
-  const customer = CUSTOMERS.find((item) => item.id === id) ?? CUSTOMERS[1];
   const [tab, setTab] = useState(0);
   const [note, setNote] = useState("");
-  const [activities, setActivities] = useState(ACTIVITIES.map((item) => ({ ...item, customerId: customer.id })));
-  const contracts = CONTRACTS.filter((item) => item.customerId === customer.id);
-  const tickets = TICKETS.filter((item) => item.customerId === customer.id);
+  const activities = useCustomerActivities(customer.id);
+  const contracts = useContractRecords().filter((item) => item.customerId === customer.id);
+  const tickets = useTicketRecords().filter((item) => item.customerId === customer.id);
+  // Usage and health scores only exist once a customer has been scored; new customers have none yet.
+  const scored = customer.health !== null;
+  // Only digits and a leading "+" survive, so the tel: URI needs no further encoding.
+  const dialable = (contact.phone ?? "").replace(/(?!^)\+|[^\d+]/g, "");
+  const telephoneUri = /\d/.test(dialable) ? `tel:${dialable}` : null;
+  const emailAddress = contact.email?.trim() ?? "";
+  const mailtoUri = emailAddress ? `mailto:${encodeURIComponent(emailAddress)}` : null;
+  const reachableBy = [contact.phone, contact.email].filter(Boolean).join(" · ");
 
-  const contractColumns: ColumnDef<Contract>[] = [
+  const contractColumns: ColumnDef<ContractRecord>[] = [
     { key: "id", header: "合同编号", valueKind: "identifier", width: "w-[140px]", render: (row) => <span className="text-fg-grey-700">{row.id}</span> },
     { key: "title", header: "内容", minWidth: 200, render: (row) => <span className="font-medium text-fg-black">{row.title}</span> },
     { key: "signed", header: "签订日期", valueKind: "identifier", render: (row) => row.signedAt },
@@ -67,43 +89,44 @@ function CustomerDetail() {
   ];
 
   const addNote = () => {
-    if (!note.trim()) return;
-    setActivities((previous) => [{ id: `n-${Date.now()}`, customerId: customer.id, who: SALES.lin, title: "添加跟进记录", detail: note.trim(), time: "刚刚", kind: "call" }, ...previous]);
+    if (!addActivity(customer.id, note)) return;
     setNote("");
     toast({ title: "跟进记录已保存", status: "success" });
   };
 
   return (
-    <BusinessShell title={customer.name} back={`${BASE}/customers`} secondaryAction={{ label: "编辑" }} primaryAction={{ label: "新建合同", onClick: () => router.push(`${BASE}/contracts?new=1`) }}>
+    <BusinessShell
+      title={customer.name}
+      back={`${BASE}/customers`}
+      primaryAction={{ label: "新建合同", onClick: () => router.push(`${BASE}/contracts?new=1&customer=${encodeURIComponent(customer.id)}`) }}
+    >
       <div className="flex flex-col gap-5">
         <Panel variant="dashboard">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex size-14 items-center justify-center rounded-2xl bg-fg-blue-50 text-xl font-semibold text-fg-blue-500">{customer.name.slice(0, 1)}</div>
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-1 basis-48 flex-col gap-1">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-semibold text-fg-black">{customer.name}</h2>
                 <StatusBadge label={customer.stage} color={stageColor[customer.stage]} />
               </div>
-              <span className="text-sm text-fg-grey-700">
-                {customer.industry} · {customer.region} · {customer.plan}
-              </span>
+              <span className="text-sm text-fg-grey-700">{[customer.industry, customer.region, customer.plan].filter(Boolean).join(" · ") || "行业、地区和方案待补充"}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Button size="sm" variant="tertiary" iconLeft={<PhoneLinear size={16} />}>
+              <Button size="sm" variant="tertiary" iconLeft={<PhoneLinear size={16} />} disabled={!telephoneUri} onClick={() => openContactLink(telephoneUri)}>
                 致电
               </Button>
-              <Button size="sm" variant="tertiary" iconLeft={<LetterLinear size={16} />}>
+              <Button size="sm" variant="tertiary" iconLeft={<LetterLinear size={16} />} disabled={!mailtoUri} onClick={() => openContactLink(mailtoUri)}>
                 发邮件
               </Button>
             </div>
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-fg-grey-100 pt-4 md:grid-cols-3 xl:grid-cols-6">
-            <Fact label="年费" value={wan(customer.annualFee)} />
-            <Fact label="健康度" value={<span className={customer.health < 60 ? "text-fg-red" : undefined}>{customer.health} / 100</span>} />
+            <Fact label="年费" value={customer.annualFee === null ? "待定" : wan(customer.annualFee)} />
+            <Fact label="健康度" value={customer.health === null ? "未评估" : <span className={customer.health < 60 ? "text-fg-red" : undefined}>{customer.health} / 100</span>} />
             <Fact label="合作开始" value={customer.since} />
-            <Fact label="下次续约" value={customer.renewalDate} />
+            <Fact label="下次续约" value={customer.renewalDate ?? "—"} />
             <Fact label="负责人" value={<span className="flex items-center gap-2"><Avatar src={customer.owner.avatar} alt={customer.owner.name} size="xs" />{customer.owner.name}</span>} />
-            <Fact label="主要联系人" value={`${customer.contact.name} · ${customer.contact.title}`} />
+            <Fact label="主要联系人" value={contact.name ? [contact.name, contact.title].filter(Boolean).join(" · ") : "待补充"} />
           </dl>
         </Panel>
 
@@ -113,53 +136,57 @@ function CustomerDetail() {
           <Grid>
             <GridItem span={{ base: "full", lg: 7 }}>
               <Panel title="健康度构成" subtitle="每周一自动计算">
-                <div className="flex flex-col gap-4">
-                  {HEALTH_PARTS.map((part) => (
-                    <div key={part.label} className="flex flex-col gap-2">
-                      <div className="flex items-baseline justify-between text-sm">
-                        <span className="font-medium text-fg-black">{part.label}</span>
-                        <span className="text-fg-grey-700">
-                          {part.note} · <span className="tabular-nums text-fg-black">{part.value}</span>
+                {scored ? (
+                  <div className="flex flex-col gap-4">
+                    {HEALTH_PARTS.map((part) => (
+                      <div key={part.label} className="flex flex-col gap-2">
+                        <div className="flex items-baseline justify-between text-sm">
+                          <span className="font-medium text-fg-black">{part.label}</span>
+                          <span className="text-fg-grey-700">
+                            {part.note} · <span className="tabular-nums text-fg-black">{part.value}</span>
+                          </span>
+                        </div>
+                        <span className="h-2 overflow-hidden rounded-full bg-fg-grey-100">
+                          <span className={`block h-full rounded-full ${part.value < 80 ? "bg-fg-yellow" : "bg-fg-blue-500"}`} style={{ width: `${part.value}%` }} />
                         </span>
                       </div>
-                      <span className="h-2 overflow-hidden rounded-full bg-fg-grey-100">
-                        <span className={`block h-full rounded-full ${part.value < 80 ? "bg-fg-yellow" : "bg-fg-blue-500"}`} style={{ width: `${part.value}%` }} />
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="py-10 text-center text-sm text-fg-grey-700">还没有评估数据，开通使用后的下一个周一生成</p>
+                )}
               </Panel>
             </GridItem>
             <GridItem span={{ base: "full", lg: 5 }}>
               <Panel title="月活跃用户" subtitle="近 12 个月">
-                <SmoothLineChart series={[{ data: [42, 48, 51, 55, 60, 58, 66, 71, 74, 79, 83, 86], color: "bg-fg-violet", fillArea: true }]} height="h-40" yDomain={[30, 95]} showYAxis yAxisLabels={["90", "60", "30"]} xAxisLabels={["12月", "", "", "3月", "", "", "6月", "", "", "9月", "", "11月"]} />
+                {scored ? (
+                  <SmoothLineChart series={[{ data: [42, 48, 51, 55, 60, 58, 66, 71, 74, 79, 83, 86], color: "bg-fg-violet", fillArea: true }]} height="h-40" yDomain={[30, 95]} showYAxis yAxisLabels={["90", "60", "30"]} xAxisLabels={["12月", "", "", "3月", "", "", "6月", "", "", "9月", "", "11月"]} />
+                ) : (
+                  <p className="py-10 text-center text-sm text-fg-grey-700">暂无使用数据</p>
+                )}
               </Panel>
             </GridItem>
             <GridItem span="full">
               <Panel title="联系人">
                 <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                  {[customer.contact, CUSTOMERS[(CUSTOMERS.indexOf(customer) + 2) % CUSTOMERS.length].contact].map((contact, index) => (
-                    <div key={contact.email} className="flex items-center gap-3 rounded-2xl border border-fg-grey-200 p-4">
-                      <Avatar src={contact.avatar} alt={contact.name} size="md" />
-                      <div className="flex min-w-0 flex-1 flex-col">
-                        <span className="text-sm font-medium text-fg-black">
-                          {contact.name}
-                          {index === 0 && <span className="ml-2 text-xs font-normal text-fg-blue-500">主要联系人</span>}
-                        </span>
-                        <span className="truncate text-xs text-fg-grey-700">{index === 0 ? contact.title : "采购经理"}</span>
-                        <span className="truncate text-xs text-fg-grey-700">
-                          {contact.phone} · {contact.email}
-                        </span>
-                      </div>
+                  <div className="flex items-center gap-3 rounded-2xl border border-fg-grey-200 p-4">
+                    <Avatar src={contact.avatar ?? undefined} alt={contact.name ?? ""} initials={contact.name ? undefined : "?"} size="md" />
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-sm font-medium text-fg-black">
+                        {contact.name ?? "联系人待补充"}
+                        <span className="ml-2 text-xs font-normal text-fg-blue-500">主要联系人</span>
+                      </span>
+                      {contact.title && <span className="truncate text-xs text-fg-grey-700">{contact.title}</span>}
+                      <span className="truncate text-xs text-fg-grey-700">{reachableBy || "联系方式待补充"}</span>
                     </div>
-                  ))}
+                  </div>
                 </div>
               </Panel>
             </GridItem>
           </Grid>
         )}
 
-        {tab === 1 && <DataTable<Contract> title="合同" subtitle={`${contracts.length} 份`} columns={contractColumns} rows={contracts} getRowKey={(row) => row.id} color="blue" emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">还没有合同</p>} />}
+        {tab === 1 && <DataTable<ContractRecord> title="合同" subtitle={`${contracts.length} 份`} columns={contractColumns} rows={contracts} getRowKey={(row) => row.id} color="blue" emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">还没有合同</p>} />}
 
         {tab === 2 && (
           <Panel title="工单" subtitle={`${tickets.length} 个`}>
@@ -214,6 +241,10 @@ function CustomerDetail() {
   );
 }
 
+function openContactLink(uri: string | null) {
+  if (uri) window.location.assign(uri);
+}
+
 function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
@@ -222,4 +253,3 @@ function Fact({ label, value }: { label: string; value: ReactNode }) {
     </div>
   );
 }
-

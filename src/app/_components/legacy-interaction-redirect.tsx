@@ -69,7 +69,7 @@ export function LegacyInteractionRedirect({ surface }: { surface: "components" |
 
   return (
     <div className="flex max-w-xl flex-col gap-4">
-      <h1 className="font-display text-3xl font-bold tracking-fg text-fg-black">交互动效已按组件拆开</h1>
+      <h1 className="wrap-anywhere font-display text-3xl font-bold tracking-fg text-fg-black">交互动效已按组件拆开</h1>
       <p className="text-sm leading-6 text-fg-grey-700">
         这个地址没有单独的动效页。请从下面进入对应的{surface === "cases" ? "案例" : "组件"}。
       </p>

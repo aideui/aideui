@@ -9,6 +9,7 @@ import {
   collectWildcardApi,
   collectWildcardExportEntries,
 } from "./package-contract.mjs";
+import { iconModules } from "./icon-modules.mjs";
 import * as packageApiSnapshot from "./package-api-snapshot.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -32,9 +33,12 @@ const [pack] = JSON.parse(
 // 0.14.0 for the Splitter drag-collapse and the AideUI rename;
 // 0.15.0 for SplitButton, Breadcrumbs collapse, stacked GroupedBarChart and Composer attachments and history.
 const limits = {
-  packed: 1_190_000,
+  // Separate budgets for the per-icon modules and their maps/declarations.
+  // Packed size is measured across the whole tarball (gzip is not additive).
+  packed: 1_250_000,
+  iconFiles: 200_000,
   unpacked: 4_720_000,
-  entries: 680,
+  entries: 701, // 695 + JS, map and types for use-local-page and field-validation
   sourceMaps: 2_580_000,
   normalJsRaw: 41_000,
   normalJsGzip: 20_000,
@@ -89,9 +93,23 @@ function checkLimit(label, actual, limit) {
 }
 
 checkLimit("packed size", pack.size, limits.packed);
-checkLimit("unpacked size", pack.unpackedSize, limits.unpacked);
-if (pack.entryCount > limits.entries) {
-  errors.push(`entry count: ${pack.entryCount} > ${limits.entries}`);
+const { modules } = iconModules(fs.readFileSync(path.join(root, "src/icons.tsx"), "utf8"));
+const expectedIcons = new Set();
+for (const source of modules.keys()) {
+  const stem = "dist/icons/" + source.replace(/\.tsx?$/, "");
+  for (const suffix of [".js", ".js.map", ".d.ts"]) expectedIcons.add(stem + suffix);
+}
+const iconFiles = pack.files.filter(file => file.path.startsWith("dist/icons/"));
+for (const file of iconFiles) {
+  if (!expectedIcons.delete(file.path)) errors.push("unexpected icon file: " + file.path);
+}
+for (const file of expectedIcons) errors.push("missing icon file: " + file);
+const iconBytes = iconFiles.reduce((total, file) => total + file.size, 0);
+checkLimit("generated icons", iconBytes, limits.iconFiles);
+checkLimit("unpacked size excluding generated icons", pack.unpackedSize - iconBytes, limits.unpacked);
+const normalEntries = pack.entryCount - iconFiles.length;
+if (normalEntries > limits.entries) {
+  errors.push(`non-icon entry count: ${normalEntries} > ${limits.entries}`);
 }
 if (pack.entryCount !== pack.files.length) {
   errors.push(`entryCount (${pack.entryCount}) does not match files.length (${pack.files.length})`);
@@ -213,13 +231,23 @@ for (const file of jsFiles) {
 const sourceMapBytes = pack.files
   .filter((file) => file.path.endsWith(".js.map"))
   .reduce((total, file) => total + file.size, 0);
-checkLimit("all JavaScript sourcemaps", sourceMapBytes, limits.sourceMaps);
+const iconMapBytes = iconFiles.filter(file => file.path.endsWith(".js.map")).reduce((sum, file) => sum + file.size, 0);
+checkLimit("non-icon JavaScript sourcemaps", sourceMapBytes - iconMapBytes, limits.sourceMaps);
 
 const styles = pack.files.find((file) => file.path === "dist/styles.css");
 if (!styles) errors.push("dist/styles.css is missing from tarball");
 else {
   checkLimit("dist/styles.css raw", styles.size, limits.stylesRaw);
   const stylesContents = fs.readFileSync(path.join(root, styles.path), "utf8");
+  // The workspace's PostCSS configuration must not consume the theme before publishing.
+  const themeVariables = css => {
+    const body = /@theme\s+inline\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    return [...body.matchAll(/(--[\w-]+)\s*:/g)].map(match => match[1]).sort();
+  };
+  const sourceTheme = themeVariables(fs.readFileSync(path.join(root, "src/styles/tokens.css"), "utf8"));
+  if (!sourceTheme.length || !isDeepStrictEqual(themeVariables(stylesContents), sourceTheme)) {
+    errors.push("dist/styles.css must preserve all @theme inline tokens for Tailwind consumers");
+  }
   const requiredTypographyVariables = [
     "--forge-typography-contract-version",
     "--forge-font-sans-family",

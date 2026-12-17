@@ -208,7 +208,7 @@ export type CellLinkColor = keyof typeof cellLinkColors;
 ## DataTable (value)
 
 ```ts
-<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages, onPageChange, paginationLabel, tableMinWidth, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, className, }: DataTableProps<T>) => JSX.Element
+<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages, onPageChange, paginationLabel, tableMinWidth, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, locale, className, }: DataTableProps<T>) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -256,6 +256,7 @@ export type CellLinkColor = keyof typeof cellLinkColors;
 | `pageSizeOptions` | 否 | `number[] \| undefined` |  |
 | `onPageSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `showQuickJumper` | 否 | `boolean \| undefined` | Adds a "go to page" field next to the pagination. |
+| `locale` | 否 | `PagingLocale \| undefined` | Control labels language, defaults to Chinese. Caller-provided text (headers, emptyState) is not translated. |
 | `className` | 否 | `string \| undefined` |  |
 
 ## DataTableColor (type)
@@ -328,6 +329,8 @@ export type DataTableProps<T> = {
   onPageSizeChange?: (size: number) => void;
   /** Adds a "go to page" field next to the pagination. */
   showQuickJumper?: boolean;
+  /** Control labels language, defaults to Chinese. Caller-provided text (headers, emptyState) is not translated. */
+  locale?: PagingLocale;
   className?: string;
 };
 ```
@@ -335,7 +338,7 @@ export type DataTableProps<T> = {
 ## FullWidthTable (value)
 
 ```ts
-<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages, onPageChange, paginationLabel, tableMinWidth, showRowCount, rowCountOptions, currentRowCount, onRowCountChange, totalRows, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, className, }: FullWidthTableProps<T>) => JSX.Element
+<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages: explicitTotalPages, onPageChange, paginationLabel, tableMinWidth, showRowCount, rowCountOptions, currentRowCount, onRowCountChange, totalRows, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, locale, className, }: FullWidthTableProps<T>) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -383,6 +386,7 @@ export type DataTableProps<T> = {
 | `pageSizeOptions` | 否 | `number[] \| undefined` |  |
 | `onPageSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `showQuickJumper` | 否 | `boolean \| undefined` | Adds a "go to page" field next to the pagination. |
+| `locale` | 否 | `PagingLocale \| undefined` | Control labels language, defaults to Chinese. Caller-provided text (headers, emptyState) is not translated. |
 | `className` | 否 | `string \| undefined` |  |
 | `showRowCount` | 否 | `boolean \| undefined` |  |
 | `rowCountOptions` | 否 | `number[] \| undefined` |  |

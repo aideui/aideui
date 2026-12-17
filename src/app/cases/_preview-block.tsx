@@ -3,7 +3,7 @@
 // PreviewBlock — HeroUI 风格：Preview 上 + Code 下折叠
 // 不是 tab 切换，两个区并存在一个卡片里
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { CopyLinear, CheckCircleLinear } from "@aideui/core/icons";
 import { cn } from "@aideui/core";
 
@@ -20,6 +20,7 @@ export function PreviewBlock({
   className?: string;
   minHeight?: number;
 }) {
+  const codeId = useId();
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -66,10 +67,10 @@ export function PreviewBlock({
         </button>
 
         <div
-          className="relative overflow-hidden transition-[max-height] duration-200"
+          className="relative overflow-hidden transition-[max-height] duration-200 motion-reduce:transition-none"
           style={{ maxHeight: expanded ? 10000 : COLLAPSED_HEIGHT }}
         >
-          <pre className="overflow-x-auto py-4 pr-10 text-[13px] leading-relaxed text-fg-black">
+          <pre id={codeId} className="overflow-x-auto py-4 pr-10 text-[13px] leading-relaxed text-fg-black">
             <code className="block font-mono">
               {lines.map((line, i) => (
                 <div key={i} className="flex">
@@ -90,6 +91,8 @@ export function PreviewBlock({
 
           <button
             type="button"
+            aria-expanded={expanded}
+            aria-controls={codeId}
             onClick={() => setExpanded((v) => !v)}
             className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-background px-4 py-1.5 text-xs font-semibold text-fg-black shadow-sm transition-colors hover:bg-fg-grey-50"
           >

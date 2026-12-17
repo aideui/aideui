@@ -1,5 +1,7 @@
 "use client";
 
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
+
 /* eslint-disable @next/next/no-img-element */
 import { useRef, useState } from "react";
 import { cn } from "../../../lib/utils";
@@ -76,6 +78,7 @@ export function MediaUpload({
   onRemove?: (id: string) => void;
   className?: string;
 }) {
+  const disabled = useInheritedDisabled();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const accent = formAccents[color];
@@ -85,7 +88,7 @@ export function MediaUpload({
   function handleDrop(e: React.DragEvent) {
     e.preventDefault();
     setDragOver(false);
-    if (e.dataTransfer.files.length > 0) onUpload?.(e.dataTransfer.files);
+    if (!disabled && e.dataTransfer.files.length > 0) onUpload?.(e.dataTransfer.files);
   }
 
   return (
@@ -98,7 +101,7 @@ export function MediaUpload({
 
       <div
         onDrop={handleDrop}
-        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+        onDragOver={(e) => { e.preventDefault(); setDragOver(!disabled); }}
         onDragLeave={() => setDragOver(false)}
         className={cn(
           "self-stretch p-6 bg-background rounded-xl outline outline-1 outline-offset-[-1px] flex flex-col justify-center items-center gap-4 overflow-hidden transition-colors",
@@ -108,38 +111,46 @@ export function MediaUpload({
         {/* Preview row (if items exist) */}
         {items.length > 0 && (
           <div className="inline-flex items-start gap-4 flex-wrap justify-center">
-            {items.map((item) => (
-              <div key={item.id} className="relative inline-flex flex-col items-end">
-                <img
-                  className={cn("w-24 h-24 rounded-xl object-cover", item.state === "uploading" && "opacity-50")}
-                  src={item.src}
-                  alt=""
-                />
-                {item.state === "success" && (
-                  <div className="w-6 h-6 p-1 absolute top-1 right-1 bg-fg-green-500 rounded-full flex justify-center items-center">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path d="M3 7.5L5.5 10L11 4.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
-                )}
-                {item.state === "error" && onRemove && (
-                  <button
-                    type="button"
-                    onClick={() => onRemove(item.id)}
-                    className="w-8 h-8 p-1.5 absolute top-1 right-1 bg-fg-red-100 rounded-full flex justify-center items-center cursor-pointer text-fg-red"
-                  >
-                    <CloseCircleLinear size={20} />
-                  </button>
-                )}
-                {item.state === "uploading" && typeof item.progress === "number" && (
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-1 bg-accent-soft rounded-full outline outline-1 outline-offset-[-1px] outline-accent">
-                    <span className="text-accent text-xs font-medium leading-4 tracking-fg">
-                      {item.progress}%
-                    </span>
-                  </div>
-                )}
-              </div>
-            ))}
+            {items.map((item, index) => {
+              const progress = typeof item.progress === "number" && Number.isFinite(item.progress) ? Math.max(0, Math.min(100, item.progress)) : undefined;
+              return (
+                <div key={item.id} className="relative inline-flex flex-col items-end">
+                  <img
+                    className={cn("w-24 h-24 rounded-xl object-cover", item.state === "uploading" && "opacity-50")}
+                    src={item.src}
+                    alt=""
+                  />
+                  {item.state === "success" && (
+                    <div className="w-6 h-6 p-1 absolute top-1 right-1 bg-fg-green-500 rounded-full flex justify-center items-center">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M3 7.5L5.5 10L11 4.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                  )}
+                  {item.state === "error" && !onRemove && (
+                    <span className="text-xs text-fg-red" role="status">图片 {index + 1} 上传失败</span>
+                  )}
+                  {item.state === "error" && onRemove && (
+                    <button
+                      type="button"
+                      disabled={disabled}
+                      aria-label={`移除上传失败的图片 ${index + 1}`}
+                      onClick={() => onRemove(item.id)}
+                      className="w-8 h-8 p-1.5 absolute top-1 right-1 bg-fg-red-100 rounded-full flex justify-center items-center cursor-pointer text-fg-red"
+                    >
+                      <CloseCircleLinear size={20} />
+                    </button>
+                  )}
+                  {item.state === "uploading" && (
+                    <div role="progressbar" aria-label={`图片 ${index + 1} 上传进度`} aria-valuenow={progress} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-1 bg-accent-soft rounded-full outline outline-1 outline-offset-[-1px] outline-accent">
+                      <span className="text-accent text-xs font-medium leading-4 tracking-fg">
+                        {progress === undefined ? "上传中" : `${progress}%`}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 
@@ -156,6 +167,7 @@ export function MediaUpload({
         {/* Button */}
         <button
           type="button"
+          disabled={disabled || !onUpload}
           onClick={() => inputRef.current?.click()}
           className={cn(
             "px-4 py-3.5 rounded-full flex justify-center items-center overflow-hidden cursor-pointer",
@@ -170,11 +182,13 @@ export function MediaUpload({
         <input
           ref={inputRef}
           type="file"
+          disabled={disabled || !onUpload}
           multiple
           accept="image/*"
           className="hidden"
           onChange={(e) => {
-            if (e.target.files && e.target.files.length > 0) onUpload?.(e.target.files);
+            if (!disabled && e.target.files && e.target.files.length > 0) onUpload?.(e.target.files);
+            e.target.value = "";
           }}
         />
       </div>
@@ -202,6 +216,7 @@ export function ProfileImgUpload({
   onUpload?: (files: FileList) => void;
   className?: string;
 }) {
+  const disabled = useInheritedDisabled();
   const inputRef = useRef<HTMLInputElement>(null);
   const accent = formAccents[color];
 
@@ -225,6 +240,7 @@ export function ProfileImgUpload({
         {/* Upload link */}
         <button
           type="button"
+          disabled={disabled || !onUpload}
           onClick={() => inputRef.current?.click()}
           className="flex items-start gap-1 cursor-pointer"
         >
@@ -240,10 +256,12 @@ export function ProfileImgUpload({
         <input
           ref={inputRef}
           type="file"
+          disabled={disabled || !onUpload}
           accept="image/*"
           className="hidden"
           onChange={(e) => {
-            if (e.target.files && e.target.files.length > 0) onUpload?.(e.target.files);
+            if (!disabled && e.target.files && e.target.files.length > 0) onUpload?.(e.target.files);
+            e.target.value = "";
           }}
         />
       </div>

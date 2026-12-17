@@ -41,12 +41,14 @@ export type ActionRow = {
   status: "Open" | "In Review" | "Done" | "Blocked";
 };
 
+export const designTeamMemberCount = 12;
+
 export const contacts: Contact[] = [
   { id: "jane", name: "Jane Cooper", role: "Product Manager", avatar: avatar("jane"), unread: 3, online: true },
   { id: "wade", name: "Wade Warren", role: "Designer", avatar: avatar("wade"), online: true },
   { id: "esther", name: "Esther Howard", role: "Developer", avatar: avatar("esther"), unread: 1 },
   { id: "darlene", name: "Darlene Robertson", role: "Marketing", avatar: avatar("darlene") },
-  { id: "team", name: "Design Team", role: "12 Members", avatar: protaskCrmAsset("team-avatar.png"), unread: 8, online: true },
+  { id: "team", name: "Design Team", role: `${designTeamMemberCount} Members`, avatar: protaskCrmAsset("team-avatar.png"), unread: 8, online: true },
 ];
 
 export const files: ManagedFile[] = [

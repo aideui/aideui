@@ -927,7 +927,7 @@
     "component": "LoginForm",
     "shell": "none",
     "screens": [
-      "/templates/finance-template/register"
+      "/templates/finance-template"
     ]
   },
   {

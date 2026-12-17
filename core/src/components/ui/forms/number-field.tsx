@@ -3,6 +3,7 @@
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { MinusLinear, PlusLinear } from "../../../icons";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import { FieldFrame } from "./field-utils";
@@ -52,7 +53,7 @@ export function NumberField({
   placeholder,
   suffix,
   errorMessage,
-  state = "idle",
+  state: ownState = "idle",
   shape = "rounded",
   color = "blue",
   width,
@@ -63,11 +64,14 @@ export function NumberField({
 }: NumberFieldProps) {
   const inputId = useId();
   const errorId = useId();
+  const disabled = useInheritedDisabled(ownState === "disabled");
+  const state: FloatingFieldState = disabled ? "disabled" : ownState;
   const isError = state === "error";
   // Held here rather than in Base UI so the agent bridge can set it when the caller passes no value.
   const [internal, setInternal] = useState<number | null>(defaultValue ?? null);
   const current = value === undefined ? internal : value;
   const change = (next: number | null) => {
+    if (disabled) return;
     if (value === undefined) setInternal(next);
     onChange?.(next);
   };
@@ -78,7 +82,7 @@ export function NumberField({
     min,
     max,
     step,
-    disabled: state === "disabled",
+    disabled,
     set: (next) => change(next === "" || next === null ? null : Number(next)),
   });
 
@@ -100,7 +104,7 @@ export function NumberField({
         step={step}
         format={format}
         locale={locale === "en" ? "en-US" : "zh-CN"}
-        disabled={state === "disabled"}
+        disabled={disabled}
         name={name}
         style={{ width: width ?? "100%", maxWidth: "100%" }}
       >

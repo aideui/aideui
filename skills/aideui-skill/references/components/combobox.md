@@ -9,26 +9,53 @@
 (props: ComboboxProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `options` | 是 | `ComboboxOption[]` |  |
-| `label` | 否 | `string \| undefined` |  |
-| `placeholder` | 否 | `string \| undefined` |  |
-| `emptyText` | 否 | `ReactNode` | Shown when the query matches nothing. |
-| `errorMessage` | 否 | `string \| undefined` |  |
-| `state` | 否 | `FloatingFieldState \| undefined` |  |
-| `shape` | 否 | `FloatingFieldShape \| undefined` |  |
-| `color` | 否 | `FormAccentColor \| undefined` |  |
-| `width` | 否 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
-| `headerAction` | 否 | `ReactNode` |  |
-| `name` | 否 | `string \| undefined` | Form field name; submits the selected value(s). |
-| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
-| `motion` | 否 | `MotionPreference \| undefined` |  |
-| `multiple` | 否 | `boolean \| undefined` |  |
-| `value` | 否 | `string \| string[] \| null \| undefined` |  |
-| `defaultValue` | 否 | `string \| string[] \| null \| undefined` |  |
-| `onChange` | 否 | `((value: string \| null) => void) \| ((value: string[]) => void) \| undefined` |  |
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| null \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## ComboboxColor (type)
 
@@ -53,6 +80,54 @@ export interface ComboboxOption {
 ```ts
 export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| null \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## ComboboxShape (type)
 

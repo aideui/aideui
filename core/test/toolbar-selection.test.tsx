@@ -117,3 +117,18 @@ test("motion-none and system reduced motion expose one current count and English
     }
   } finally { await env.close(); }
 });
+
+test("selection keeps the consumer's responsive layout on the flex container", async () => {
+  const env = await setup();
+  try {
+    for (const count of [0, 1, 0]) {
+      await env.render(<Toolbar className="sm:max-lg:flex-col" left={<input />} right="Filters"
+        selection={{ count, actions: "Export", onClear() {} }} />);
+      const toolbar = document.querySelector("[data-forge-toolbar-selection]")!;
+      assert.ok(toolbar.classList.contains("flex"));
+      assert.ok(toolbar.classList.contains("sm:max-lg:flex-col"));
+      assert.equal(toolbar.querySelector("input")?.parentElement?.className, count ? "hidden" : "contents");
+      if (count) assert.ok(toolbar.lastElementChild?.classList.contains("w-full"));
+    }
+  } finally { await env.close(); }
+});

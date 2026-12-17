@@ -1,3 +1,4 @@
+import { inlineBlockAssets } from "./block-assets.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -22,6 +23,7 @@ test("registry generation is deterministic and every catalog item can be copied 
     assert.equal(item.meta.category, entry.category);
     assert.doesNotMatch(JSON.stringify(item.meta.props), /\/Users\/|\/private\/|import\("\//);
     assert.ok(item.meta.screens.length > 0, `${entry.name} has no related Screen`);
+    if (entry.name === "login-form") assert.equal(item.meta.screens[0].href, "/templates/finance-template");
     for (const screen of item.meta.screens) {
       assert.match(screen.href, /^\/templates\//);
       assert.ok(screen.title);
@@ -35,7 +37,9 @@ test("registry generation is deterministic and every catalog item can be copied 
     assert.equal(item.meta.core.version, item.dependencies[0].split("@").at(-1));
     assert.equal(file.type, "registry:component");
     assert.equal(file.target, `@components/blocks/${entry.name}.tsx`);
-    assert.equal(file.content, fs.readFileSync(file.path, "utf8"));
+    assert.equal(file.content, inlineBlockAssets(process.cwd(), fs.readFileSync(file.path, "utf8")));
+    assert.doesNotMatch(file.content, /["'`]\/images\//);
+    if (item.meta.example.includes("=>")) assert.ok(item.meta.example.startsWith('"use client";'), entry.name);
     const source = ts.createSourceFile(file.target, file.content, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     for (const statement of source.statements.filter(ts.isImportDeclaration)) {
       assert.ok(["react", "@aideui/core", "@aideui/core/icons"].includes(statement.moduleSpecifier.text), `${entry.name} uses a private dependency`);
@@ -100,4 +104,23 @@ test("copied registry sources typecheck against built public declarations withou
     const diagnostics = ts.getPreEmitDiagnostics(program);
     assert.equal(diagnostics.length, 0, ts.formatDiagnosticsWithColorAndContext(diagnostics, { getCurrentDirectory: () => process.cwd(), getCanonicalFileName: file => file, getNewLine: () => "\n" }));
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
+test("template gallery and search cover every project and standalone example exactly once", () => {
+  const items = JSON.parse(fs.readFileSync("src/app/templates/_catalog.json", "utf8"));
+  const entries = items.filter(item => !item.external);
+  const search = JSON.parse(fs.readFileSync("src/app/_components/search-index.json", "utf8"))
+    .filter(item => item.id.startsWith("/templates/"));
+  const expected = ["ai-chat", "business", "agent", "task-board", "project-template", "finance-template",
+    "crm-template", "micellaneous-template", "ecommerce/products", "dashboards", "dashboard-builder"];
+  assert.deepEqual(entries.map(item => item.href).sort(), expected.map(path => "/templates/" + path).sort());
+  assert.deepEqual(search.map(item => item.id), entries.map(item => item.href));
+  for (const item of entries) {
+    assert.ok(isScreenRoute(item.href), item.href);
+    assert.ok(item.enTitle && item.enDescription && item.title && item.description);
+    assert.ok(fs.existsSync("public" + item.thumbnail), item.thumbnail);
+    const match = search.find(entry => entry.id === item.href);
+    assert.equal(match.label, item.title);
+    assert.ok(match.keywords.includes(item.enTitle));
+  }
 });

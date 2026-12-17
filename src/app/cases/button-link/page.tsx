@@ -163,6 +163,17 @@ export default function ButtonLinkCasePage() {
         </SubSection>
       </Section>
 
+      <Section title="自定义外观" description="unstyled 保留按钮语义。通过 className 定义样式，禁用时仍不可点击。">
+        <SubSection title="unstyled">
+          <Labeled label="默认">
+            <Button variant="unstyled" className="rounded-lg border border-fg-grey-200 px-3 py-2 text-sm font-semibold text-fg-blue hover:bg-fg-grey-50">自定义外观</Button>
+          </Labeled>
+          <Labeled label="禁用">
+            <Button variant="unstyled" disabled className="cursor-not-allowed rounded-lg border border-fg-grey-200 px-3 py-2 text-sm text-fg-grey-500">自定义外观</Button>
+          </Labeled>
+        </SubSection>
+      </Section>
+
       <Section title="按钮禁用" description="每种样式和带图标的按钮都可以禁用。">
         <SubSection title="样式">
           {buttonVariants.map((variant) => (

@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { OrderForm } from "@/components/blocks/order-form";
 
 export default function Example() {
@@ -22,4 +24,5 @@ export default function Example() {
 |---|---|---|
 | products | 否 | `OrderProduct[] \| undefined` |
 | onSubmit | 否 | `((draft: OrderDraft) => void) \| undefined` |
+| onView | 否 | `((order: OrderDraft) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

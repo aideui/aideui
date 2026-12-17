@@ -39,6 +39,7 @@ export function WalletGoalCard({
   iconBg = "var(--fg-violet-50)",
   icon,
 }: WalletGoalCardProps) {
+  const percentage = Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0;
   return (
     <div className="rounded-2xl border border-fg-grey-200 p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between">
@@ -51,17 +52,17 @@ export function WalletGoalCard({
             <div className="text-xs text-fg-grey-500">{date}</div>
           </div>
         </div>
-        <KebabMenu items={[{ label: editLabel, onSelect: () => onEdit?.() }]} />
+        {onEdit && <KebabMenu items={[{ label: editLabel, onSelect: onEdit }]} />}
       </div>
       <div className="flex items-center justify-between">
         <span className="text-base font-semibold text-fg-black">{amount}</span>
-        <span className="text-sm font-medium text-fg-grey-700">{progress}%</span>
+        <span className="text-sm font-medium text-fg-grey-700">{percentage}%</span>
       </div>
-      <ProgressBar value={progress} color={progressColor} size="md" />
-      {showActions && (
+      <ProgressBar value={percentage} color={progressColor} size="md" />
+      {showActions && (onTopUp || onWithdraw) && (
         <div className="flex items-center gap-2">
-          <Button variant="tertiary" size="sm" className="flex-1" onClick={onTopUp}>{topUpLabel}</Button>
-          <Button variant="tertiary" size="sm" className="flex-1" onClick={onWithdraw}>{withdrawLabel}</Button>
+          {onTopUp && <Button variant="tertiary" size="sm" className="flex-1" onClick={onTopUp}>{topUpLabel}</Button>}
+          {onWithdraw && <Button variant="tertiary" size="sm" className="flex-1" onClick={onWithdraw}>{withdrawLabel}</Button>}
         </div>
       )}
     </div>

@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { WealthOverview } from "@/components/blocks/wealth-overview";
 
 export default function Example() {

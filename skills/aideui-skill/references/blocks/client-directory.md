@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { ClientDirectory } from "@/components/blocks/client-directory";
 
 export default function Example() {
@@ -23,4 +25,6 @@ export default function Example() {
 | clients | 否 | `ClientRecord[] \| undefined` |
 | onAdd | 否 | `(() => void) \| undefined` |
 | onOpen | 否 | `((client: ClientRecord) => void) \| undefined` |
+| onEmail | 否 | `((client: ClientRecord) => void) \| undefined` |
+| onCall | 否 | `((client: ClientRecord) => void) \| undefined` |
 | className | 否 | `string \| undefined` |

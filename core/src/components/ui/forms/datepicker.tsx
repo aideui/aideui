@@ -2,6 +2,7 @@
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useCallback, useState, useRef, useEffect, useId, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { formatAgentDate, parseAgentDate, useAgentControl } from "../../../lib/agent-control";
 import { cn } from "../../../lib/utils";
 import {
@@ -62,7 +63,7 @@ export function Datepicker({
   calendarOnly = false,
   minDate,
   maxDate,
-  state = "idle",
+  state: ownState = "idle",
   shape = "rounded",
   color = "blue",
   mode = "single",
@@ -136,8 +137,11 @@ export function Datepicker({
   const accent = formAccents[color];
   const range = rangeStyles[color];
 
+  const isDisabled = useInheritedDisabled(ownState === "disabled");
+  // Disabling closes an open calendar for good; enabling again leaves it closed.
+  if (isDisabled && open) { setOpen(false); setPickingEnd(false); setView("calendar"); }
+  const state: DatepickerState = isDisabled ? "disabled" : ownState;
   const isError = state === "error";
-  const isDisabled = state === "disabled";
   // Dates the calendar would grey out are refused, so the agent cannot pick what the user could not.
   const agentDay = (text: unknown) => {
     const date = parseAgentDate(String(text ?? ""), "YYYY-MM-DD");
@@ -283,15 +287,16 @@ export function Datepicker({
     <>
             {/* Header */}
             <div className="flex items-center gap-2 border-b border-fg-grey-200 p-4">
-              <button type="button" aria-label={locale === "zh" ? "上个月" : "Previous month"} onClick={prevMonth} className="p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 cursor-pointer hover:bg-fg-grey-100 transition-colors">
+              <button type="button" aria-label={locale === "zh" ? "上个月" : "Previous month"} disabled={isDisabled} onClick={prevMonth} className="p-2.5 rounded-full disabled:cursor-not-allowed disabled:opacity-40 outline outline-1 outline-offset-[-1px] outline-fg-grey-200 cursor-pointer hover:bg-fg-grey-100 transition-colors">
                 <AltArrowLeftLinear size={16} />
               </button>
 
               <button
                 type="button"
+                disabled={isDisabled}
                 onClick={() => setView(view === "months" ? "calendar" : "months")}
                 className={cn(
-                  "flex-1 h-10 px-3 py-2.5 bg-background rounded-lg flex items-center gap-2 cursor-pointer",
+                  "flex-1 h-10 px-3 py-2.5 bg-background rounded-lg flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
                   view === "months" && `outline outline-1 outline-offset-[-1px] ${accent.outline}`,
                 )}
               >
@@ -301,9 +306,10 @@ export function Datepicker({
 
               <button
                 type="button"
+                disabled={isDisabled}
                 onClick={() => setView(view === "years" ? "calendar" : "years")}
                 className={cn(
-                  "w-24 h-10 px-3 py-2.5 bg-background rounded-lg flex items-center gap-2 cursor-pointer",
+                  "w-24 h-10 px-3 py-2.5 bg-background rounded-lg flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
                   view === "years" && `outline outline-1 outline-offset-[-1px] ${accent.outline}`,
                 )}
               >
@@ -311,7 +317,7 @@ export function Datepicker({
                 <span className="text-fg-grey-700"><AltArrowDownLinear size={16} /></span>
               </button>
 
-              <button type="button" aria-label={locale === "zh" ? "下个月" : "Next month"} onClick={nextMonth} className="p-2.5 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 cursor-pointer hover:bg-fg-grey-100 transition-colors">
+              <button type="button" aria-label={locale === "zh" ? "下个月" : "Next month"} disabled={isDisabled} onClick={nextMonth} className="p-2.5 rounded-full disabled:cursor-not-allowed disabled:opacity-40 outline outline-1 outline-offset-[-1px] outline-fg-grey-200 cursor-pointer hover:bg-fg-grey-100 transition-colors">
                 <AltArrowRightLinear size={16} />
               </button>
             </div>
@@ -325,8 +331,9 @@ export function Datepicker({
                     <button
                       type="button"
                       key={i}
+                      disabled={isDisabled}
                       onClick={() => { setViewMonth(i); setView("calendar"); }}
-                      className="h-11 px-4 py-3 flex items-center gap-2 cursor-pointer hover:bg-fg-grey-100"
+                      className="h-11 px-4 py-3 flex items-center gap-2 cursor-pointer hover:bg-fg-grey-100 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <span className={cn(
                         "text-sm leading-5 tracking-fg",
@@ -350,8 +357,9 @@ export function Datepicker({
                     <button
                       type="button"
                       key={y}
+                      disabled={isDisabled}
                       onClick={() => { setViewYear(y); setView("calendar"); }}
-                      className="h-11 px-4 py-3 flex items-center gap-2 cursor-pointer hover:bg-fg-grey-100"
+                      className="h-11 px-4 py-3 flex items-center gap-2 cursor-pointer hover:bg-fg-grey-100 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <span className={cn(
                         "text-sm leading-5 tracking-fg",
@@ -424,7 +432,7 @@ export function Datepicker({
 
                 {mode === "range" && confirmSelection && <div className="flex items-center justify-between gap-3 border-t border-fg-grey-200 px-4 py-3">
                   <span className="text-xs text-fg-grey-700" aria-live="polite">{draft.start && draft.end ? `${Math.round((Date.UTC(draft.end.getFullYear(), draft.end.getMonth(), draft.end.getDate()) - Date.UTC(draft.start.getFullYear(), draft.start.getMonth(), draft.start.getDate())) / 86400000)} ${locale === "zh" ? "晚" : "nights"}` : locale === "zh" ? "请选择日期区间" : "Choose a date range"}</span>
-                  <button type="button" disabled={!draft.start || !draft.end} onClick={() => { if (draft.start && draft.end) { onRangeChange?.(draft.start, draft.end); if (!inline) { setOpen(false); triggerRef.current?.focus(); } } }} className={cn("rounded-full px-4 py-2 text-sm font-medium text-white disabled:opacity-40", accent.bg)}>{locale === "zh" ? "应用" : "Apply"}</button>
+                  <button type="button" disabled={isDisabled || !draft.start || !draft.end} onClick={() => { if (!isDisabled && draft.start && draft.end) { onRangeChange?.(draft.start, draft.end); if (!inline) { setOpen(false); triggerRef.current?.focus(); } } }} className={cn("rounded-full px-4 py-2 text-sm font-medium text-white disabled:opacity-40", accent.bg)}>{locale === "zh" ? "应用" : "Apply"}</button>
                 </div>}
                 {/* Range hint */}
                 {mode === "range" && pickingEnd && (
@@ -449,7 +457,7 @@ export function Datepicker({
         <label htmlFor={triggerId} className="text-sm font-medium text-fg-black mb-1">{label}</label>
       )}
       <div className="relative" ref={anchorRef}>
-        {mode === "range" && rangeLabels ? <div className="grid grid-cols-2 gap-2">{rangeLabels.map((text, i) => <button key={text} ref={i === 0 ? triggerRef : undefined} id={i === 0 ? triggerId : undefined} type="button" disabled={isDisabled} aria-expanded={visible} aria-controls={dialogId} onClick={() => { if (!inline && !open) { setDraft({ start: rangeStart, end: rangeEnd }); setOpen(true); } setPickingEnd(i === 1 && Boolean(pickedStart)); }} className={cn(wrapperClass, "flex-col items-start")}><span className="text-xs text-fg-grey-700">{text}</span><span className="text-sm">{(i === 0 ? pickedStart : pickedEnd) ? formatDate((i === 0 ? pickedStart : pickedEnd)!, locale) : placeholder}</span></button>)}</div> : <button
+        {mode === "range" && rangeLabels ? <div className="grid grid-cols-2 gap-2">{rangeLabels.map((text, i) => <button key={text} ref={i === 0 ? triggerRef : undefined} id={i === 0 ? triggerId : undefined} type="button" disabled={isDisabled} aria-expanded={visible && !isDisabled} aria-controls={dialogId} onClick={() => { if (!inline && !open) { setDraft({ start: rangeStart, end: rangeEnd }); setOpen(true); } setPickingEnd(i === 1 && Boolean(pickedStart)); }} className={cn(wrapperClass, "flex-col items-start")}><span className="text-xs text-fg-grey-700">{text}</span><span className="text-sm">{(i === 0 ? pickedStart : pickedEnd) ? formatDate((i === 0 ? pickedStart : pickedEnd)!, locale) : placeholder}</span></button>)}</div> : <button
           ref={triggerRef}
           id={triggerId}
           type="button"

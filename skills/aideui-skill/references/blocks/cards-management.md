@@ -9,6 +9,8 @@
 ## 最小可用示例
 
 ```tsx
+"use client";
+
 import { CardsManagement } from "@/components/blocks/cards-management";
 
 export default function Example() {

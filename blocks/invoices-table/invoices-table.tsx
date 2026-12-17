@@ -58,15 +58,15 @@ export function InvoicesTable({ invoices = defaultInvoices, onCreate, onOpen, on
     { key: "issuedAt", header: "开票日期", minWidth: 110, render: invoice => <CellMuted>{invoice.issuedAt}</CellMuted> },
     { key: "dueAt", header: "到期日", minWidth: 110, render: invoice => <CellMuted>{invoice.dueAt}</CellMuted> },
     { key: "status", header: "状态", minWidth: 90, render: invoice => <StatusBadge {...statusMeta[invoice.status]} variant="soft" /> },
-    { key: "actions", header: "", minWidth: 80, render: invoice => <div className="flex gap-1"><IconButton variant="ghost" color="grey" size="sm" aria-label={`下载${invoice.id}`} onClick={() => onDownload?.(invoice)}><DownloadMinimalisticLinear size={16} /></IconButton><IconButton variant="ghost" color="grey" size="sm" aria-label={`查看${invoice.id}`} onClick={() => onOpen?.(invoice)}><EyeLinear size={16} /></IconButton></div> },
+    { key: "actions", header: "", minWidth: 80, render: invoice => <div className="flex gap-1"><IconButton variant="ghost" color="grey" size="sm" aria-label={`下载${invoice.id}`} disabled={!onDownload} onClick={() => onDownload?.(invoice)}><DownloadMinimalisticLinear size={16} /></IconButton><IconButton variant="ghost" color="grey" size="sm" aria-label={`查看${invoice.id}`} disabled={!onOpen} onClick={() => onOpen?.(invoice)}><EyeLinear size={16} /></IconButton></div> },
   ];
 
   return <section className={cn("flex min-w-0 flex-col gap-4", className)}>
     <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-      <div className="-mx-1 min-w-0 fg-scrollbar-hidden overflow-x-auto px-1 pb-1"><ButtonGroup ariaLabel="发票状态" shape="pill" items={filters.map(item => ({ label: item.label }))} activeIndex={filter} onChange={setFilter} /></div>
+      <div className="min-w-0 fg-scrollbar-hidden overflow-x-auto pb-1"><ButtonGroup ariaLabel="发票状态" shape="pill" items={filters.map(item => ({ label: item.label }))} activeIndex={filter} onChange={setFilter} /></div>
       <div className="flex min-w-0 flex-wrap items-center gap-3">
         <ToolbarSearchInput className="w-full sm:w-60" value={query} onChange={setQuery} placeholder="搜索发票号或付款方" />
-        <Button iconLeft={<PlusIcon size={16} />} onClick={onCreate}>新建发票</Button>
+        <Button iconLeft={<PlusIcon size={16} />} disabled={!onCreate} onClick={onCreate}>新建发票</Button>
       </div>
     </div>
     <DataTable<InvoiceRecord>

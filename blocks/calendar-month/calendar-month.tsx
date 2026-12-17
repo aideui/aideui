@@ -43,20 +43,30 @@ export interface CalendarMonthProps {
 
 export function CalendarMonth({ events = defaultScheduleEvents, year = 2026, month = 10, day = 9, onCreate, className }: CalendarMonthProps) {
   const [selected, setSelected] = useState<ScheduleEvent | null>(null);
-  const upcoming = [...events].sort((left, right) => left.day - right.day || (left.hour ?? 0) - (right.hour ?? 0)).filter(event => event.day >= day).slice(0, 4);
+  const eventDate = (event: ScheduleEvent) => ({ year: event.year ?? year, month: event.month ?? month, day: event.day });
+  const sortKey = (event: ScheduleEvent) => {
+    const date = eventDate(event);
+    return (date.year * 12 + date.month) * 32 + date.day;
+  };
+  const selectedKey = (year * 12 + month) * 32 + day;
+  const upcoming = events
+    .filter(event => sortKey(event) >= selectedKey)
+    .sort((left, right) => sortKey(left) - sortKey(right) || (left.hour ?? -1) - (right.hour ?? -1))
+    .slice(0, 4);
+  const selectedDate = selected ? eventDate(selected) : null;
 
   return <div className={cn("grid min-w-0 grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]", className)}>
     <div className="min-w-0 fg-scrollbar-hidden overflow-x-auto"><FullCalendar view="month" color="blue" year={year} month={month} day={day} events={events} className="min-w-[640px]" /></div>
     <SurfaceCard className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3"><h3 className="text-lg font-semibold text-fg-black">近期日程</h3><Button size="sm" onClick={onCreate}>新建日程</Button></div>
+      <div className="flex items-center justify-between gap-3"><h3 className="text-lg font-semibold text-fg-black">近期日程</h3><Button size="sm" disabled={!onCreate} onClick={onCreate}>新建日程</Button></div>
       <ul className="flex flex-col gap-3">{upcoming.map(event => <li key={event.id}><Button variant="unstyled" type="button" className="flex w-full items-start gap-3 rounded-xl border border-fg-grey-200 p-3 text-left transition-colors hover:bg-fg-grey-50" onClick={() => setSelected(event)}>
         <span className={cn("mt-1 size-2.5 shrink-0 rounded-full", dotColor[event.color])} />
-        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-fg-black">{event.title}</span><span className="mt-1 block text-xs text-fg-grey-700">{month + 1} 月 {event.day} 日 · {event.time}</span></span>
+        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium text-fg-black">{event.title}</span><span className="mt-1 block text-xs text-fg-grey-700">{eventDate(event).month + 1} 月 {event.day} 日 · {event.time}</span></span>
       </Button></li>)}</ul>
     </SurfaceCard>
     <Modal open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }} title={selected?.title ?? "日程详情"}>
-      {selected && <dl className="flex flex-col gap-4 text-sm">
-        <div className="flex items-center gap-3"><dt className="text-fg-grey-700"><CalendarMinimalisticLinear size={18} /></dt><dd className="text-fg-black">{year} 年 {month + 1} 月 {selected.day} 日</dd></div>
+      {selected && selectedDate && <dl className="flex flex-col gap-4 text-sm">
+        <div className="flex items-center gap-3"><dt className="text-fg-grey-700"><CalendarMinimalisticLinear size={18} /></dt><dd className="text-fg-black">{selectedDate.year} 年 {selectedDate.month + 1} 月 {selectedDate.day} 日</dd></div>
         <div className="flex items-center gap-3"><dt className="text-fg-grey-700"><ClockCircleLinear size={18} /></dt><dd className="text-fg-black">{selected.time}</dd></div>
         <div className="flex items-center gap-3"><dt className="text-fg-grey-700"><MapPointBoldDuotone size={18} /></dt><dd className="text-fg-black">{selected.place}</dd></div>
         <div className="flex items-start gap-3"><dt className="pt-1 text-fg-grey-700"><UsersGroupRoundedLinear size={18} /></dt><dd className="flex flex-wrap gap-3">{selected.attendees.map(person => <span key={person.name} className="flex items-center gap-2"><Avatar src={person.avatar} alt={person.name} size="sm" />{person.name}</span>)}</dd></div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type Key, type ReactNode } from "react";
-import { Avatar, AvatarGroup, Button, ButtonGroup, CellImageText, CellMuted, CellText, DataTable, IconButton, Panel, PlusIcon, SmoothLineChart, StatusBadge, ToolbarSearchInput, cn, type ColumnDef, type StatusBadgeColor } from "@aideui/core";
+import { useLocalPage, Avatar, AvatarGroup, Button, ButtonGroup, CellImageText, CellMuted, CellText, DataTable, IconButton, Panel, PlusIcon, SmoothLineChart, StatusBadge, ToolbarSearchInput, cn, type ColumnDef, type StatusBadgeColor } from "@aideui/core";
 import { CheckCircleBoldDuotone, CloseCircleBoldDuotone, DownloadMinimalisticLinear, EyeLinear, UsersGroupTwoRoundedBoldDuotone } from "@aideui/core/icons";
 
 export type LeadTemperature = "new" | "hot" | "warm" | "cold" | "won" | "lost";
@@ -69,14 +69,12 @@ export interface LeadsTableProps {
 export function LeadsTable({ leads = defaultLeads, pageSize = 8, onAdd, onExport, onOpen, className }: LeadsTableProps) {
   const [filter, setFilter] = useState(0);
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Set<Key>>(new Set());
   const status = filters[filter].value;
   const keyword = query.trim().toLocaleLowerCase();
   const filtered = leads.filter(lead => (status === "all" || lead.status === status) && `${lead.name} ${lead.company} ${lead.email}`.toLocaleLowerCase().includes(keyword));
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 8;
+  const { rows: visible, currentPage, totalPages, firstRow, lastRow, onPageChange: setPage } = useLocalPage(filtered, size);
   const won = leads.filter(lead => lead.status === "won").length;
   const lost = leads.filter(lead => lead.status === "lost").length;
 
@@ -97,7 +95,7 @@ export function LeadsTable({ leads = defaultLeads, pageSize = 8, onAdd, onExport
       <LeadMetric title="已流失" period="10 月 1 日至今" value={String(lost)} trend="2%" direction="down" note="较上月减少" icon={<CloseCircleBoldDuotone size={20} />} iconClassName="text-fg-red" footer={<SmoothLineChart series={[{ data: [44, 47, 43, 41, 38, 35, 33, 31], color: "var(--fg-red)", fillArea: true }]} height="h-16" yDomain={[28, 50]} />} />
     </div>
     <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-      <div className="-mx-1 min-w-0 fg-scrollbar-hidden overflow-x-auto px-1 pb-1"><ButtonGroup ariaLabel="线索状态" shape="pill" items={filters.map(item => ({ label: item.label }))} activeIndex={filter} onChange={index => { setFilter(index); setPage(1); }} /></div>
+      <div className="min-w-0 fg-scrollbar-hidden overflow-x-auto pb-1"><ButtonGroup ariaLabel="线索状态" shape="pill" items={filters.map(item => ({ label: item.label }))} activeIndex={filter} onChange={index => { setFilter(index); setPage(1); }} /></div>
       <div className="flex min-w-0 flex-wrap items-center gap-3">
         <ToolbarSearchInput className="w-full sm:w-60" value={query} onChange={value => { setQuery(value); setPage(1); }} placeholder="搜索联系人或公司" />
         <Button variant="tertiary" iconLeft={<DownloadMinimalisticLinear size={16} />} onClick={() => onExport?.(filtered)}>导出</Button>
@@ -115,7 +113,7 @@ export function LeadsTable({ leads = defaultLeads, pageSize = 8, onAdd, onExport
       currentPage={currentPage}
       totalPages={totalPages}
       onPageChange={setPage}
-      paginationLabel={filtered.length ? `显示第 ${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, filtered.length)} 条，共 ${filtered.length} 条线索` : "没有符合条件的线索"}
+      paginationLabel={filtered.length ? `显示第 ${firstRow}–${lastRow} 条，共 ${filtered.length} 条线索` : "没有符合条件的线索"}
       emptyState={<p className="py-10 text-center text-sm text-fg-grey-700">没有符合条件的线索。</p>}
     />
   </section>;

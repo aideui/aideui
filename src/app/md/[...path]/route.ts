@@ -1,3 +1,4 @@
+import { branchMarkdown } from "@/lib/branch-reference.mjs";
 import TurndownService from "turndown";
 import rawData from "@/lib/mcp/data.json";
 import { kitNavGroups } from "@/app/_components/kit-nav";
@@ -7,7 +8,8 @@ export const runtime = "nodejs";
 const SITE = "https://aideui.com";
 const families = kitNavGroups.flatMap((group) => group.items.map((item) => ({ ...item, group: group.title })));
 
-type Component = { name: string; label?: string; kind: string; oneShotDefault: boolean; import: string; cases: string[]; docs?: string[]; defaults: Record<string, string>; props: { name: string; optional: boolean; type: string; description: string }[] };
+type Field = { name: string; optional: boolean; type: string; description: string; forbidden?: boolean };
+type Component = { name: string; label?: string; kind: string; oneShotDefault: boolean; import: string; cases: string[]; docs?: string[]; defaults: Record<string, string>; props: Field[]; branches?: { label: string; props: Field[] }[] };
 type Block = { slug: string; title: string; category: string; description: string; install: string };
 type Doc = { slug: string; title: string; content: string };
 const data = rawData as unknown as { coreVersion: string; components: Component[]; blocks: Block[]; rules: Doc[]; guides: Doc[] };
@@ -20,7 +22,7 @@ function componentSection(component: Component) {
   return [
     `## ${component.name}${component.label ? `（${component.label}）` : ""}`,
     "```tsx\n" + component.import + "\n```",
-    rows.length ? "| 属性 | 必填 | 类型 | 说明 |\n|---|---|---|---|\n" + rows.join("\n") : "",
+    component.branches ? branchMarkdown(component.branches) : rows.length ? "| 属性 | 必填 | 类型 | 说明 |\n|---|---|---|---|\n" + rows.join("\n") : "",
     defaults ? `默认值：${defaults}` : "",
   ].filter(Boolean).join("\n\n");
 }
@@ -31,12 +33,14 @@ function familyMarkdown(slug: string) {
   const members = data.components.filter((component) => component.kind === "value" && /^[A-Z]/.test(component.name) && (component.cases.includes(`/cases/${slug}`) || component.docs?.includes(slug)));
   const primary = members.filter((component) => component.oneShotDefault || component.label || component.docs?.includes(slug));
   const listed = (primary.length ? primary : members).sort((left, right) => Number(right.oneShotDefault) - Number(left.oneShotDefault) || right.props.length - left.props.length).slice(0, 24);
+  const included = new Set(listed.map(component => component.name));
+  const remaining = members.filter(component => !included.has(component.name));
   return [
     `# ${family.label}`,
     `> AideUI 组件 · ${family.group} · core ${data.coreVersion}。页面：${SITE}/components/${slug} · 案例：${SITE}/cases/${slug}`,
     "组件从 `@aideui/core` 引入，图标从 `@aideui/core/icons` 引入。完整参数和源码可用 MCP 的 get_component（detail=\"full\"）查询。",
     ...listed.map(componentSection),
-    members.length > listed.length ? `## 其他相关导出\n\n${members.slice(listed.length).map((component) => component.name).join("、")}` : "",
+    remaining.length ? `## 其他相关导出\n\n${remaining.map((component) => component.name).join("、")}` : "",
   ].filter(Boolean).join("\n\n") + "\n";
 }
 

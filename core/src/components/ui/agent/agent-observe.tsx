@@ -192,7 +192,7 @@ export function TraceWaterfall({ spans, now, selectedId, onSelect, title, curren
             const width = Math.max(0.8, ((end(span) - span.start) / total) * 100);
             return (
               <li key={span.id}>
-                <button type="button" aria-pressed={selectedId === span.id} onClick={() => onSelect?.(span.id)} className="grid w-full grid-cols-[minmax(0,9rem)_minmax(0,1fr)_3.5rem] items-center gap-3 rounded-lg px-1.5 py-1.5 text-left hover:bg-fg-grey-50 aria-pressed:bg-accent-soft">
+                <button type="button" disabled={!onSelect} aria-pressed={selectedId === span.id} onClick={() => onSelect?.(span.id)} className="grid w-full grid-cols-[minmax(0,9rem)_minmax(0,1fr)_3.5rem] items-center gap-3 rounded-lg px-1.5 py-1.5 text-left hover:bg-fg-grey-50 aria-pressed:bg-accent-soft">
                   <span className={cn("truncate text-sm", span.status === "error" ? "text-fg-red" : "text-fg-black", span.kind === "tool" && "font-mono text-xs")} style={{ paddingLeft: (span.depth ?? 0) * 14 }}>{span.name}</span>
                   <span className="relative h-2.5 rounded-full bg-fg-grey-100">
                     <span className={cn("absolute inset-y-0 rounded-full transition-[width] duration-500", span.status === "error" ? "bg-fg-red" : SPAN_COLOR[span.kind], span.status === "running" && "forge-pulse-dot")} style={{ left: `${left}%`, width: `${Math.min(width, 100 - left)}%` }} />
@@ -252,7 +252,7 @@ function TreeNode({ agent, root, selectedId, onSelect, currency, locale }: { age
     <li className={cn("@container relative flex flex-col", !root && "before:absolute before:-left-4 before:top-6 before:h-px before:w-4 before:bg-fg-grey-200")}>
       <Disclosure open={!folded} onOpenChange={next => setFolded(!next)} className="contents">
       <div className={cn("flex min-w-0 items-center gap-3 rounded-2xl bg-background px-3 py-2.5 outline outline-1 outline-offset-[-1px] transition-colors", selected ? "outline-accent shadow-[0_0_0_3px_var(--accent-soft)]" : "outline-fg-grey-200 hover:outline-fg-grey-300")}>
-        <button type="button" onClick={() => onSelect?.(agent.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+        <button type="button" disabled={!onSelect} aria-pressed={selected} onClick={() => onSelect?.(agent.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
           <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-xl", root ? "bg-accent text-accent-foreground" : "bg-accent-soft text-accent")}><StarsLinear size={16} /></span>
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="flex min-w-0 items-baseline gap-2"><span className="min-w-0 truncate text-sm font-medium text-fg-black">{agent.name}</span>{agent.role && <span className="hidden shrink-0 text-xs text-fg-grey-500 @[22rem]:inline">{agent.role}</span>}</span>
@@ -340,6 +340,7 @@ export function AgentLanes({ lanes, blocks, now, onSelect, title, locale = "zh",
                 <button
                   key={block.id}
                   type="button"
+                  disabled={!onSelect}
                   title={block.title}
                   onClick={() => onSelect?.(block.id)}
                   className={cn("absolute inset-y-1 truncate rounded-md px-2 text-left text-xs font-medium outline outline-1 outline-offset-[-1px] transition-[width] duration-500", LANE_STYLE[block.status])}

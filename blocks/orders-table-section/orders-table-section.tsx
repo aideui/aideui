@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Avatar, Button, DataTable, IconButton, Modal, Pagination, Panel, StatusBadge, Toolbar, ToolbarSearchInput, ToolbarSelectDropdown, cn, type ColumnDef, type StatusBadgeColor } from "@aideui/core";
+import { useLocalPage, Avatar, Button, DataTable, IconButton, Modal, Pagination, Panel, StatusBadge, Toolbar, ToolbarSearchInput, ToolbarSelectDropdown, cn, type ColumnDef, type StatusBadgeColor } from "@aideui/core";
 import { DownloadLinear, EyeLinear } from "@aideui/core/icons";
 
 export interface OrderRecord {
@@ -42,15 +42,12 @@ export interface OrdersTableSectionProps {
 export function OrdersTableSection({ title = "订单列表", description = "知行科技 · 最近成交与待处理订单", orders = defaultOrders, pageSize = 6, onViewOrder, onExport, className }: OrdersTableSectionProps) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
-  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<OrderRecord | null>(null);
   const [feedback, setFeedback] = useState("");
   const keyword = query.trim().toLocaleLowerCase();
   const filtered = orders.filter(order => (status === "all" || order.status === status) && `${order.id} ${order.customer} ${order.company}`.toLocaleLowerCase().includes(keyword));
   const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 6;
-  const totalPages = Math.max(1, Math.ceil(filtered.length / size));
-  const currentPage = Math.min(page, totalPages);
-  const visible = filtered.slice((currentPage - 1) * size, currentPage * size);
+  const { rows: visible, currentPage, totalPages, firstRow, lastRow, onPageChange: setPage } = useLocalPage(filtered, size);
   const currency = (amount: number) => `¥${amount.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const columns: ColumnDef<OrderRecord>[] = [
     { key: "id", header: "订单号", minWidth: 160, render: order => <span className="font-medium text-fg-black">{order.id}</span> },
@@ -86,7 +83,7 @@ export function OrdersTableSection({ title = "订单列表", description = "知�
       </li>)}</ul>
     </div>
     {!visible.length && <div className="py-10 text-center text-sm text-fg-grey-700">{orders.length ? "没有符合条件的订单，请调整搜索或筛选。" : "暂无订单记录。"}</div>}
-    <footer className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-fg-grey-700" role="status">{feedback || `共 ${filtered.length} 条${filtered.length ? `，第 ${(currentPage - 1) * size + 1}–${Math.min(currentPage * size, filtered.length)} 条` : ""}`}</p><Pagination totalPages={totalPages} currentPage={currentPage} onPageChange={setPage} /></footer>
+    <footer className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-fg-grey-700" role="status">{feedback || `共 ${filtered.length} 条${filtered.length ? `，第 ${firstRow}–${lastRow} 条` : ""}`}</p><Pagination totalPages={totalPages} currentPage={currentPage} onPageChange={setPage} /></footer>
     <Modal open={selected !== null} onOpenChange={open => { if (!open) setSelected(null); }} title={selected ? `订单 ${selected.id}` : "订单详情"}>
       {selected && <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-4 text-sm"><dt className="text-fg-grey-700">客户</dt><dd>{selected.customer} · {selected.company}</dd><dt className="text-fg-grey-700">金额</dt><dd className="font-semibold">{currency(selected.amount)}</dd><dt className="text-fg-grey-700">状态</dt><dd><StatusBadge {...orderStatuses[selected.status]} variant="soft" /></dd><dt className="text-fg-grey-700">日期</dt><dd>{selected.date}</dd></dl>}
     </Modal>

@@ -1,3 +1,5 @@
+import { branchMarkdown } from "../src/lib/branch-reference.mjs";
+import { componentContract } from "./component-branches.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -19,25 +21,19 @@ const flags = ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefin
 const relative = file => path.relative(root, file).split(path.sep).join("/");
 const previous = JSON.parse(fs.readFileSync(path.join(root, "docs/for-agents/inventory.json"), "utf8"));
 const defaults = new Set(previous.components.filter(item => item.oneShotDefault).map(item => item.name));
-const components = checker.getExportsOfModule(moduleSymbol).map(exported => {
+// Resolve values first. Exploring unrelated type aliases can reorder the
+// compiler's inherited JSX attributes, which affects short MCP responses.
+const exportsByKind = checker.getExportsOfModule(moduleSymbol).map(exported => {
   const symbol = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
   const declaration = symbol.valueDeclaration ?? symbol.declarations?.[0];
   if (!declaration) throw new Error(`No declaration for ${exported.name}`);
-  const source = declaration.getSourceFile();
   const kind = symbol.flags & ts.SymbolFlags.Value ? "value" : "type";
+  return { exported, symbol, declaration, kind };
+});
+const components = exportsByKind.sort((a, b) => Number(a.kind === "type") - Number(b.kind === "type")).map(({ exported, symbol, declaration, kind }) => {
+  const source = declaration.getSourceFile();
   const type = checker.getTypeOfSymbolAtLocation(symbol, declaration);
-  const signatures = type.getCallSignatures();
-  const propsSymbol = signatures[0]?.parameters[0];
-  const propsType = propsSymbol && checker.getTypeOfSymbolAtLocation(propsSymbol, declaration);
-  const props = propsType ? checker.getPropertiesOfType(propsType).map(property => {
-    const location = property.valueDeclaration ?? property.declarations?.[0] ?? declaration;
-    return {
-      name: property.name,
-      optional: Boolean(property.flags & ts.SymbolFlags.Optional),
-      type: checker.typeToString(checker.getTypeOfSymbolAtLocation(property, location), location, flags),
-      description: ts.displayPartsToString(property.getDocumentationComment(checker)),
-    };
-  }) : [];
+  const contract = componentContract(checker, symbol, declaration, kind);
   const sourcePath = relative(source.fileName);
   return {
     name: exported.name, kind, source: sourcePath,
@@ -45,7 +41,7 @@ const components = checker.getExportsOfModule(moduleSymbol).map(exported => {
     group: sourcePath.includes("/layouts/") ? "layouts" : "ui",
     oneShotDefault: defaults.has(exported.name),
     signature: kind === "value" ? checker.typeToString(type, declaration, flags) : undefined,
-    props,
+    ...contract,
   };
 }).sort((left, right) => left.name.localeCompare(right.name, "en"));
 if (!components.length) throw new Error("Empty core export inventory");
@@ -57,6 +53,9 @@ for (const item of components) {
   oldByModule.get(key).push(item);
 }
 const outputs = new Map();
+const branchData = Object.fromEntries(components.filter(item => item.kind === "value" && item.branches)
+  .map(({ name, props, branches }) => [name, { props, branches }]));
+outputs.set(path.join(root, "src/app/components/_api-branches.json"), JSON.stringify(branchData, null, 2) + "\n");
 for (const [moduleName, exports] of oldByModule) {
   const selectionPath = path.join(root, "skills/aideui-skill/references/component-selection", `${moduleName}.md`);
   const selection = fs.existsSync(selectionPath) ? fs.readFileSync(selectionPath, "utf8").trim() : "";
@@ -66,6 +65,7 @@ for (const [moduleName, exports] of oldByModule) {
     const resolved = symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
     const declaration = resolved.valueDeclaration ?? resolved.declarations[0];
     const definition = item.kind === "type" ? `\n\n\`\`\`ts\n${declaration.getText(source)}\n\`\`\`` : `\n\n\`\`\`ts\n${item.signature}\n\`\`\``;
+    if (item.branches) return `## ${item.name} (${item.kind})${definition}\n\n${branchMarkdown(item.branches)}`;
     const rows = item.props.map(prop => `| \`${prop.name}\` | ${prop.optional ? "否" : "是"} | \`${prop.type.replace(/\|/g, "\\|").replace(/\n/g, " ")}\` | ${prop.description.replace(/\|/g, "\\|").replace(/\n/g, " ")} |`).join("\n");
     return `## ${item.name} (${item.kind})${definition}${rows ? `\n\n| 属性 | 必填 | 类型 | 说明 |\n|---|---|---|---|\n${rows}` : ""}`;
   });

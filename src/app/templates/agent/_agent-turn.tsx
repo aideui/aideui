@@ -113,16 +113,18 @@ export function AgentTurn({
           steps={["理解目标与约束", "查阅项目材料", "整理建议与下一步"].map((label, index) => ({
             id: String(index),
             label,
-            status: running ? (index === 0 ? "running" : undefined) : "done",
+            status: complete ? "done" : running && index === 0 ? "running" : undefined,
           }))}
         />
         <ToolCallGroup
           count={turn.kind === "analysis" ? 3 : 2}
-          label={`已查阅 ${turn.kind === "analysis" ? 2 : 1} 项项目资料`}
+          label={complete ? `已查阅 ${turn.kind === "analysis" ? 2 : 1} 项项目资料` : "项目资料分析"}
           status={running ? "running" : phase === "stopped" ? "cancelled" : "success"}
           defaultOpen
         >
-          {[
+          {phase === "stopped" ? (
+            <p className="text-xs text-fg-grey-700">分析未完成，重新生成后可查看工具结果。</p>
+          ) : [
             { id: "read", name: "读取", summary: "项目简报.md", result: "品牌焕新：调研、视觉方向、首页设计与评审。" },
             ...(turn.kind === "analysis" ? [{ id: "tasks", name: "读取", summary: "任务导出.csv", result: "首页设计等待视觉方向确认，移动端布局尚未完成。" }] : []),
             { id: "plan", name: "分析", summary: "梳理任务依赖", result: "先确认视觉方向，再推进首页方案。", waits: true },
@@ -133,8 +135,8 @@ export function AgentTurn({
               size="sm"
               name={call.name}
               summary={call.summary}
-              status={running ? (call.waits ? "pending" : "running") : phase === "stopped" ? "pending" : "success"}
-              result={running ? undefined : call.result}
+              status={complete ? "success" : call.waits ? "pending" : "running"}
+              result={complete ? call.result : undefined}
             />
           ))}
         </ToolCallGroup>

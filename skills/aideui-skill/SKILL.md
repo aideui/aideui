@@ -32,15 +32,16 @@ description: 使用 AideUI（原 Forge UI）设计与实现看板、后台、管
 ## 模板和源码
 
 - 看板：analytics、ecommerce-1、ecommerce-2、finance-1、finance-2、finance-3、project-1、project-2、crm、ecommerce-3；以 [Screen 目录](references/screens.md) 的实际路径为准。
-- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](references/screens.md) 覆盖全部 85 个页面源码（10 个看板、看板入口、74 个其他页面），动态示例使用真实 mock ID；不把模板演示当后端能力。
+- 业务模板：ecommerce、project-template、crm-template、finance-template、micellaneous-template、task-board、agent、dashboard-builder；[Screen 目录](references/screens.md) 收录看板及业务页面源码，动态示例使用真实 mock ID；不把模板演示当后端能力。
 - 认证页使用 AideUI Starter 的实际路由，见 [认证模板](references/templates/auth.md)；不要引用不存在的 templates/auth；业务模板里的认证演示不提供真实会话能力。
 - 运行 `node skills/aideui-skill/scripts/list.mjs templates` 查看完整路由；`get-template.mjs dashboards/analytics` 同时输出 wrapper 和它引用的内容源；`get-component.mjs Button DataTable` 查询真实文档页。
+- 用 `node skills/aideui-skill/scripts/get-template.mjs --project crm-template` 查看独立交付清单。提取时追加 `--out-dir <空目录> --core-tarball <同一工作区打包的 tgz>`，参见[模板交付说明](references/template-project.md)。
 - 脚本优先本地 `AIDEUI_REPO_DIR` 或当前 checkout，再只读回退 aideui/aideui 的 main。离线缺源应报错，不能编造模板。
 
 ## 采用规则
 
 - [页面规范](references/page-recommended-standard.md) 定布局与看板几何，对应结构线稿见 [线稿图集](https://aideui.com/docs/design-atlas)；[Grid](references/layout-grid.md) 定 API 和固定/比例列边界；[多维图方法](references/page-design-dimensional.md) 可随包使用，不依赖本机其他 skill。
-- 组件来自 `@aideui/core`，图标来自 `@aideui/core/icons`。AppLayout 标识使用 `appName`；不要使用已弃用 teamName 或不存在的 FormField。
+- 组件来自 `@aideui/core`，图标来自 `@aideui/core/icons`。AppLayout 标识使用 `appName`，`teamName` 已弃用。表单中用 `FormField name="…"` 包裹单个支持该字段的控件，统一标签、描述和校验信息。
 - 默认 accent/focus 为 blue，purple/black 仅为可选主题。7 个色族加 grey/white；token `fg-violet` 对应组件颜色 `"purple"`，见 [Tokens](references/tokens.md)。
 - 状态默认 soft StatusBadge，分类/角色普通文字；一张表通常最多一个状态胶囊列，见 [状态表达](references/status-presentation.md)。
 - 核对 [内容契约](references/component-content-contracts.md)、[弹层焦点](references/overlay-focus.md)、[动效](references/motion.md)。技术检查不等于浏览器和面向使用者的 验收。

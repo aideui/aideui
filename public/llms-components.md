@@ -2,13 +2,13 @@
 
 Package: @aideui/core@0.15.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 6c90bc9474470ea677da9c5b8ec621c6f9692730292a4f32cbced40f53dffca6
+Source fingerprint: 5ec21a01dc84f3cfc8c308f762c869b6282d4c84f4b2ca6323067052bdc8e066
 
 ## Adopted rules / 采用规则
 
 Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
-## Public exports (767, values and types distinguished)
+## Public exports (769, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -450,6 +450,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - InsightSeries [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightTone [type] — core/src/components/ui/agent/insight-cards.tsx
 - isAgentChange [value] — core/src/lib/agent-control.ts
+- isEmailAddress [value] — core/src/lib/field-validation.ts
 - Kbd [value] — core/src/components/ui/data-display.tsx
 - KebabMenu [value] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuAccent [type] — core/src/components/ui/kebab-menu.tsx
@@ -770,6 +771,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - TypographySizeRow [value] — core/src/components/ui/style-guide.tsx
 - TypographyWeightSample [value] — core/src/components/ui/style-guide.tsx
 - useAgentControl [value] — core/src/lib/agent-control.ts
+- useLocalPage [value] — core/src/lib/use-local-page.ts
 - UserCard [value] — core/src/components/ui/user-card.tsx
 - useToast [value] — core/src/components/ui/toast.tsx
 - WalletGoalCard [value] — core/src/components/ui/wallet-goal-card.tsx
@@ -1056,6 +1058,42 @@ Source: skills/aideui-skill/references/components/agent-control.md
 export type AgentControl = AgentFieldControl | AgentTableControl;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="number" / "checkbox" / "radio" / "slider" / "switch" / "date" / "range" / "select" / "cascader" / "multiselect" / "checkboxes" / "transfer" / "rating" / "daterange" / "tags"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `AgentFieldKind` |  |
+| `label` | 选填 | `string \| undefined` | The field's name when the registered element has no accessible name of its own (aria-label, label). |
+| `value` | 必填 | `AgentControlValue \| null` |  |
+| `options` | 选填 | `AgentControlOption[] \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `min` | 选填 | `string \| number \| undefined` | Bounds: numbers for number kinds, values in `format` for dates. |
+| `max` | 选填 | `string \| number \| undefined` |  |
+| `step` | 选填 | `number \| undefined` |  |
+| `format` | 选填 | `AgentDateFormat \| undefined` | Date kinds: the text format of `value` and of what `set` receives. |
+| `maxCount` | 选填 | `number \| undefined` | Tags: how many values it holds at most. |
+| `clearable` | 选填 | `boolean \| undefined` | False when the field cannot be emptied; empty values are then refused. |
+| `normalize` | 选填 | `((value: AgentControlValue) => AgentControlValue \| null) \| undefined` | What `set(value)` would end up storing, when the component rewrites it: a tree folding a full branch into its parent, tags trimmed or deduplicated. The agent compares its readback against this. |
+| `set` | 必填 | `(value: AgentControlValue) => void` |  |
+
+### `kind="table"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"table"` |  |
+| `columns` | 必填 | `AgentTableColumn[]` |  |
+| `rowCount` | 必填 | `number` | Rows the table holds right now (all of them, including ones a virtualized body has not rendered). |
+| `selected` | 选填 | `string[] \| undefined` | Selected row keys; omitted when rows cannot be selected. |
+| `sort` | 选填 | `{ column: string; direction?: "asc" \| "desc"; } \| undefined` |  |
+| `page` | 选填 | `{ current: number; total: number; } \| undefined` |  |
+| `loading` | 选填 | `boolean \| undefined` |  |
+| `select` | 选填 | `((keys: string[]) => void) \| undefined` | Replaces the selection with these row keys (rows on the current page). |
+| `selectable` | 选填 | `string[] \| undefined` | Keys of every row on the current page that can be selected, rendered or not (a virtualized body mounts only some; index-based selection skips child rows). "Select all" means these. |
+| `sortBy` | 选填 | `((column: string) => void) \| undefined` | Same as pressing the column's sort button once. |
+| `goToPage` | 选填 | `((page: number) => void) \| undefined` |  |
+
 ## AgentControlEntry (type)
 
 ```ts
@@ -1176,61 +1214,6 @@ export type AgentTableControl = {
 ```ts
 (text: string, format: AgentDateFormat) => Date | null
 ```
-
-| 属性 | 必填 | 类型 | 说明 |
-|---|---|---|---|
-| `toString` | 是 | `() => string` | Returns a string representation of a string. |
-| `charAt` | 是 | `(pos: number) => string` | Returns the character at the specified index. |
-| `charCodeAt` | 是 | `(index: number) => number` | Returns the Unicode value of the character at the specified location. |
-| `concat` | 是 | `(...strings: string[]) => string` | Returns a string that contains the concatenation of two or more strings. |
-| `indexOf` | 是 | `(searchString: string, position?: number) => number` | Returns the position of the first occurrence of a substring. |
-| `lastIndexOf` | 是 | `(searchString: string, position?: number) => number` | Returns the last occurrence of a substring in the string. |
-| `localeCompare` | 是 | `{ (that: string): number; (that: string, locales?: string \| string[], options?: Intl.CollatorOptions): number; (that: string, locales?: Intl.LocalesArgument, options?: Intl.CollatorOptions): number; }` | Determines whether two strings are equivalent in the current locale. Determines whether two strings are equivalent in the current or specified locale. |
-| `match` | 是 | `{ (regexp: string \| RegExp): RegExpMatchArray \| null; (matcher: { [Symbol.match](string: string): RegExpMatchArray \| null; }): RegExpMatchArray \| null; }` | Matches a string with a regular expression, and returns an array containing the results of that search. Matches a string or an object that supports being matched against, and returns an array containing the results of that search, or null if no matches are found. |
-| `replace` | 是 | `{ (searchValue: string \| RegExp, replaceValue: string): string; (searchValue: string \| RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { [Symbol.replace](string: string, replaceValue: string): string; }, replaceValue: string): string; (searchValue: { [Symbol.replace](string: string, replacer: (substring: string, ...args: any[]) => string): string; }, replacer: (substring: string, ...args: any[]) => string): string; }` | Replaces text in a string, using a regular expression or search string. Passes a string and {@linkcode replaceValue} to the `[Symbol.replace]` method on {@linkcode searchValue}. This method is expected to implement its own replacement algorithm. Replaces text in a string, using an object that supports replacement within a string. |
-| `search` | 是 | `{ (regexp: string \| RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }` | Finds the first substring match in a regular expression search. |
-| `slice` | 是 | `(start?: number, end?: number) => string` | Returns a section of a string. |
-| `split` | 是 | `{ (separator: string \| RegExp, limit?: number): string[]; (splitter: { [Symbol.split](string: string, limit?: number): string[]; }, limit?: number): string[]; }` | Split a string into substrings using the specified separator and return them as an array. |
-| `substring` | 是 | `(start: number, end?: number) => string` | Returns the substring at the specified location within a String object. |
-| `toLowerCase` | 是 | `() => string` | Converts all the alphabetic characters in a string to lowercase. |
-| `toLocaleLowerCase` | 是 | `{ (locales?: string \| string[]): string; (locales?: Intl.LocalesArgument): string; }` | Converts all alphabetic characters to lowercase, taking into account the host environment's current locale. |
-| `toUpperCase` | 是 | `() => string` | Converts all the alphabetic characters in a string to uppercase. |
-| `toLocaleUpperCase` | 是 | `{ (locales?: string \| string[]): string; (locales?: Intl.LocalesArgument): string; }` | Returns a string where all alphabetic characters have been converted to uppercase, taking into account the host environment's current locale. |
-| `trim` | 是 | `() => string` | Removes the leading and trailing white space and line terminator characters from a string. |
-| `length` | 是 | `number` | Returns the length of a String object. |
-| `substr` | 是 | `(from: number, length?: number) => string` | Gets a substring beginning at the specified location and having the specified length. |
-| `valueOf` | 是 | `() => string` | Returns the primitive value of the specified object. |
-| `codePointAt` | 是 | `(pos: number) => number \| undefined` | Returns a nonnegative integer Number less than 1114112 (0x110000) that is the code point value of the UTF-16 encoded code point starting at the string element at position pos in the String resulting from converting this object to a String. If there is no element at that position, the result is undefined. If a valid UTF-16 surrogate pair does not begin at pos, the result is the code unit at pos. |
-| `includes` | 是 | `(searchString: string, position?: number) => boolean` | Returns true if searchString appears as a substring of the result of converting this object to a String, at one or more positions that are greater than or equal to position; otherwise, returns false. |
-| `endsWith` | 是 | `(searchString: string, endPosition?: number) => boolean` | Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) starting at endPosition – length(this). Otherwise returns false. |
-| `normalize` | 是 | `{ (form: "NFC" \| "NFD" \| "NFKC" \| "NFKD"): string; (form?: string): string; }` | Returns the String value result of normalizing the string into the normalization form named by form as specified in Unicode Standard Annex #15, Unicode Normalization Forms. |
-| `repeat` | 是 | `(count: number) => string` | Returns a String value that is made from count copies appended together. If count is 0, the empty string is returned. |
-| `startsWith` | 是 | `(searchString: string, position?: number) => boolean` | Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) starting at position. Otherwise returns false. |
-| `anchor` | 是 | `(name: string) => string` | Returns an `<a>` HTML anchor element and sets the name attribute to the text value |
-| `big` | 是 | `() => string` | Returns a `<big>` HTML element |
-| `blink` | 是 | `() => string` | Returns a `<blink>` HTML element |
-| `bold` | 是 | `() => string` | Returns a `<b>` HTML element |
-| `fixed` | 是 | `() => string` | Returns a `<tt>` HTML element |
-| `fontcolor` | 是 | `(color: string) => string` | Returns a `<font>` HTML element and sets the color attribute value |
-| `fontsize` | 是 | `{ (size: number): string; (size: string): string; }` | Returns a `<font>` HTML element and sets the size attribute value |
-| `italics` | 是 | `() => string` | Returns an `<i>` HTML element |
-| `link` | 是 | `(url: string) => string` | Returns an `<a>` HTML element and sets the href attribute value |
-| `small` | 是 | `() => string` | Returns a `<small>` HTML element |
-| `strike` | 是 | `() => string` | Returns a `<strike>` HTML element |
-| `sub` | 是 | `() => string` | Returns a `<sub>` HTML element |
-| `sup` | 是 | `() => string` | Returns a `<sup>` HTML element |
-| `padStart` | 是 | `(maxLength: number, fillString?: string) => string` | Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the start (left) of the current string. |
-| `padEnd` | 是 | `(maxLength: number, fillString?: string) => string` | Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the end (right) of the current string. |
-| `trimEnd` | 是 | `() => string` | Removes the trailing white space and line terminator characters from a string. |
-| `trimStart` | 是 | `() => string` | Removes the leading white space and line terminator characters from a string. |
-| `trimLeft` | 是 | `() => string` | Removes the leading white space and line terminator characters from a string. |
-| `trimRight` | 是 | `() => string` | Removes the trailing white space and line terminator characters from a string. |
-| `matchAll` | 是 | `(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>` | Matches a string with a regular expression, and returns an iterable of matches containing the results of that search. |
-| `replaceAll` | 是 | `{ (searchValue: string \| RegExp, replaceValue: string): string; (searchValue: string \| RegExp, replacer: (substring: string, ...args: any[]) => string): string; }` | Replace all instances of a substring in a string, using a regular expression or search string. |
-| `at` | 是 | `(index: number) => string \| undefined` | Returns a new String consisting of the single UTF-16 code unit located at the specified index. |
-| `isWellFormed` | 是 | `() => boolean` | Returns true if all leading surrogates and trailing surrogates appear paired and in order. |
-| `toWellFormed` | 是 | `() => string` | Returns a string where all lone or out-of-order surrogates have been replaced by the Unicode replacement character (U+FFFD). |
-| `__@iterator@34` | 是 | `() => StringIterator<string>` | Iterator |
 
 ## useAgentControl (value)
 
@@ -2196,6 +2179,76 @@ export type AgentMessagePart =
   | { type: string; [key: string]: unknown };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1（text）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"text"` |  |
+| `text` | 必填 | `string` |  |
+| `state` | 选填 | `"done" \| "streaming" \| undefined` |  |
+
+### `分支 2（text）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"reasoning"` |  |
+| `text` | 必填 | `string` |  |
+| `state` | 选填 | `"done" \| "streaming" \| undefined` |  |
+
+### `分支 3（toolCallId、state）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `` `tool-${string}` \| "dynamic-tool" `` |  |
+| `toolCallId` | 必填 | `string` |  |
+| `toolName` | 选填 | `string \| undefined` |  |
+| `state` | 必填 | `AgentToolState` |  |
+| `input` | 选填 | `unknown` |  |
+| `output` | 选填 | `unknown` |  |
+| `errorText` | 选填 | `string \| undefined` |  |
+| `approval` | 选填 | `AgentToolApproval \| undefined` |  |
+
+### `分支 4（sourceId、url）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"source-url"` |  |
+| `sourceId` | 必填 | `string` |  |
+| `url` | 必填 | `string` |  |
+| `title` | 选填 | `string \| undefined` |  |
+
+### `分支 5（sourceId、title）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"source-document"` |  |
+| `sourceId` | 必填 | `string` |  |
+| `title` | 必填 | `string` |  |
+| `filename` | 选填 | `string \| undefined` |  |
+
+### `分支 6（mediaType、url）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"file"` |  |
+| `mediaType` | 必填 | `string` |  |
+| `url` | 必填 | `string` |  |
+| `filename` | 选填 | `string \| undefined` |  |
+
+### `分支 7`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"step-start"` |  |
+
+### `分支 8`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `string` |  |
+
 ## AgentParts (value)
 
 ```ts
@@ -2632,6 +2685,28 @@ export type AppLayoutMenuItem =
       children: AppLayoutMenuItem[];
     });
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `icon` | 选填 | `ReactNode` |  |
+| `label` | 必填 | `string` |  |
+| `badge` | 选填 | `number \| undefined` |  |
+| `href` | 必填 | `string` |  |
+| `children` | 选填 | `AppLayoutMenuItem[] \| undefined` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `icon` | 选填 | `ReactNode` |  |
+| `label` | 必填 | `string` |  |
+| `badge` | 选填 | `number \| undefined` |  |
+| `href` | 选填 | `undefined` |  |
+| `children` | 必填 | `AppLayoutMenuItem[]` |  |
 
 ## AppLayoutMenuSection (type)
 
@@ -3747,7 +3822,7 @@ Source: skills/aideui-skill/references/components/button.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -4374,61 +4449,6 @@ export type LegacyCardTheme = "dark" | "orange";
 (t: CardTheme | LegacyCardTheme) => CardTheme
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
-|---|---|---|---|
-| `toString` | 是 | `() => string` | Returns a string representation of a string. |
-| `charAt` | 是 | `(pos: number) => string` | Returns the character at the specified index. |
-| `charCodeAt` | 是 | `(index: number) => number` | Returns the Unicode value of the character at the specified location. |
-| `concat` | 是 | `(...strings: string[]) => string` | Returns a string that contains the concatenation of two or more strings. |
-| `indexOf` | 是 | `(searchString: string, position?: number) => number` | Returns the position of the first occurrence of a substring. |
-| `lastIndexOf` | 是 | `(searchString: string, position?: number) => number` | Returns the last occurrence of a substring in the string. |
-| `localeCompare` | 是 | `{ (that: string): number; (that: string, locales?: string \| string[], options?: Intl.CollatorOptions): number; (that: string, locales?: Intl.LocalesArgument, options?: Intl.CollatorOptions): number; }` | Determines whether two strings are equivalent in the current locale. Determines whether two strings are equivalent in the current or specified locale. |
-| `match` | 是 | `{ (regexp: string \| RegExp): RegExpMatchArray \| null; (matcher: { [Symbol.match](string: string): RegExpMatchArray \| null; }): RegExpMatchArray \| null; }` | Matches a string with a regular expression, and returns an array containing the results of that search. Matches a string or an object that supports being matched against, and returns an array containing the results of that search, or null if no matches are found. |
-| `replace` | 是 | `{ (searchValue: string \| RegExp, replaceValue: string): string; (searchValue: string \| RegExp, replacer: (substring: string, ...args: any[]) => string): string; (searchValue: { [Symbol.replace](string: string, replaceValue: string): string; }, replaceValue: string): string; (searchValue: { [Symbol.replace](string: string, replacer: (substring: string, ...args: any[]) => string): string; }, replacer: (substring: string, ...args: any[]) => string): string; }` | Replaces text in a string, using a regular expression or search string. Passes a string and {@linkcode replaceValue} to the `[Symbol.replace]` method on {@linkcode searchValue}. This method is expected to implement its own replacement algorithm. Replaces text in a string, using an object that supports replacement within a string. |
-| `search` | 是 | `{ (regexp: string \| RegExp): number; (searcher: { [Symbol.search](string: string): number; }): number; }` | Finds the first substring match in a regular expression search. |
-| `slice` | 是 | `(start?: number, end?: number) => string` | Returns a section of a string. |
-| `split` | 是 | `{ (separator: string \| RegExp, limit?: number): string[]; (splitter: { [Symbol.split](string: string, limit?: number): string[]; }, limit?: number): string[]; }` | Split a string into substrings using the specified separator and return them as an array. |
-| `substring` | 是 | `(start: number, end?: number) => string` | Returns the substring at the specified location within a String object. |
-| `toLowerCase` | 是 | `() => string` | Converts all the alphabetic characters in a string to lowercase. |
-| `toLocaleLowerCase` | 是 | `{ (locales?: string \| string[]): string; (locales?: Intl.LocalesArgument): string; }` | Converts all alphabetic characters to lowercase, taking into account the host environment's current locale. |
-| `toUpperCase` | 是 | `() => string` | Converts all the alphabetic characters in a string to uppercase. |
-| `toLocaleUpperCase` | 是 | `{ (locales?: string \| string[]): string; (locales?: Intl.LocalesArgument): string; }` | Returns a string where all alphabetic characters have been converted to uppercase, taking into account the host environment's current locale. |
-| `trim` | 是 | `() => string` | Removes the leading and trailing white space and line terminator characters from a string. |
-| `length` | 是 | `number` | Returns the length of a String object. |
-| `substr` | 是 | `(from: number, length?: number) => string` | Gets a substring beginning at the specified location and having the specified length. |
-| `valueOf` | 是 | `() => string` | Returns the primitive value of the specified object. |
-| `codePointAt` | 是 | `(pos: number) => number \| undefined` | Returns a nonnegative integer Number less than 1114112 (0x110000) that is the code point value of the UTF-16 encoded code point starting at the string element at position pos in the String resulting from converting this object to a String. If there is no element at that position, the result is undefined. If a valid UTF-16 surrogate pair does not begin at pos, the result is the code unit at pos. |
-| `includes` | 是 | `(searchString: string, position?: number) => boolean` | Returns true if searchString appears as a substring of the result of converting this object to a String, at one or more positions that are greater than or equal to position; otherwise, returns false. |
-| `endsWith` | 是 | `(searchString: string, endPosition?: number) => boolean` | Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) starting at endPosition – length(this). Otherwise returns false. |
-| `normalize` | 是 | `{ (form: "NFC" \| "NFD" \| "NFKC" \| "NFKD"): string; (form?: string): string; }` | Returns the String value result of normalizing the string into the normalization form named by form as specified in Unicode Standard Annex #15, Unicode Normalization Forms. |
-| `repeat` | 是 | `(count: number) => string` | Returns a String value that is made from count copies appended together. If count is 0, the empty string is returned. |
-| `startsWith` | 是 | `(searchString: string, position?: number) => boolean` | Returns true if the sequence of elements of searchString converted to a String is the same as the corresponding elements of this object (converted to a String) starting at position. Otherwise returns false. |
-| `anchor` | 是 | `(name: string) => string` | Returns an `<a>` HTML anchor element and sets the name attribute to the text value |
-| `big` | 是 | `() => string` | Returns a `<big>` HTML element |
-| `blink` | 是 | `() => string` | Returns a `<blink>` HTML element |
-| `bold` | 是 | `() => string` | Returns a `<b>` HTML element |
-| `fixed` | 是 | `() => string` | Returns a `<tt>` HTML element |
-| `fontcolor` | 是 | `(color: string) => string` | Returns a `<font>` HTML element and sets the color attribute value |
-| `fontsize` | 是 | `{ (size: number): string; (size: string): string; }` | Returns a `<font>` HTML element and sets the size attribute value |
-| `italics` | 是 | `() => string` | Returns an `<i>` HTML element |
-| `link` | 是 | `(url: string) => string` | Returns an `<a>` HTML element and sets the href attribute value |
-| `small` | 是 | `() => string` | Returns a `<small>` HTML element |
-| `strike` | 是 | `() => string` | Returns a `<strike>` HTML element |
-| `sub` | 是 | `() => string` | Returns a `<sub>` HTML element |
-| `sup` | 是 | `() => string` | Returns a `<sup>` HTML element |
-| `padStart` | 是 | `(maxLength: number, fillString?: string) => string` | Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the start (left) of the current string. |
-| `padEnd` | 是 | `(maxLength: number, fillString?: string) => string` | Pads the current string with a given string (possibly repeated) so that the resulting string reaches a given length. The padding is applied from the end (right) of the current string. |
-| `trimEnd` | 是 | `() => string` | Removes the trailing white space and line terminator characters from a string. |
-| `trimStart` | 是 | `() => string` | Removes the leading white space and line terminator characters from a string. |
-| `trimLeft` | 是 | `() => string` | Removes the leading white space and line terminator characters from a string. |
-| `trimRight` | 是 | `() => string` | Removes the trailing white space and line terminator characters from a string. |
-| `matchAll` | 是 | `(regexp: RegExp) => RegExpStringIterator<RegExpExecArray>` | Matches a string with a regular expression, and returns an iterable of matches containing the results of that search. |
-| `replaceAll` | 是 | `{ (searchValue: string \| RegExp, replaceValue: string): string; (searchValue: string \| RegExp, replacer: (substring: string, ...args: any[]) => string): string; }` | Replace all instances of a substring in a string, using a regular expression or search string. |
-| `at` | 是 | `(index: number) => string \| undefined` | Returns a new String consisting of the single UTF-16 code unit located at the specified index. |
-| `isWellFormed` | 是 | `() => boolean` | Returns true if all leading surrogates and trailing surrogates appear paired and in order. |
-| `toWellFormed` | 是 | `() => string` | Returns a string where all lone or out-of-order surrogates have been replaced by the Unicode replacement character (U+FFFD). |
-| `__@iterator@34` | 是 | `() => StringIterator<string>` | Iterator |
-
 ## StatCardShell (value)
 
 ```ts
@@ -4925,7 +4945,7 @@ Source: skills/aideui-skill/references/components/checkbox.md
 ## Checkbox (value)
 
 ```ts
-({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
+({ checked, indeterminate, color, onChange, disabled: ownDisabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -5012,7 +5032,7 @@ Source: skills/aideui-skill/references/components/checkbox.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -5232,7 +5252,7 @@ export type CheckboxColor = keyof typeof checkboxColors;
 ## CheckboxControl (value)
 
 ```ts
-({ checked, indeterminate, color, onChange, disabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
+({ checked, indeterminate, color, onChange, disabled: ownDisabled, motion, name, value, required, className, onClick, "aria-label": ariaLabel, ref, ...props }: { checked?: boolean; indeterminate?: boolean; color?: CheckboxColor; onChange?: (checked: boolean) => void; motion?: MotionPreference; name?: string; value?: string; required?: boolean; ref?: Ref<HTMLButtonElement>; } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "onChange" | "type" | "value" | "name">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -5319,7 +5339,7 @@ export type CheckboxColor = keyof typeof checkboxColors;
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -5616,7 +5636,7 @@ Source: skills/aideui-skill/references/components/choice-groups.md
 ## CheckboxGroup (value)
 
 ```ts
-({ options, value, defaultValue, onChange, selectAllLabel, name, disabled, color, orientation, ariaLabel, motion, className }: CheckboxGroupProps) => JSX.Element
+({ options, value, defaultValue, onChange, selectAllLabel, name, disabled: ownDisabled, color, orientation, ariaLabel, motion, className }: CheckboxGroupProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -5681,7 +5701,7 @@ export type ChoiceGroupOrientation = "vertical" | "horizontal";
 ## RadioGroup (value)
 
 ```ts
-({ options, value, defaultValue, onChange, name, required, disabled, color, orientation, ariaLabel, className }: RadioGroupProps) => JSX.Element
+({ options, value, defaultValue, onChange, name, required, disabled: ownDisabled, color, orientation, ariaLabel, className }: RadioGroupProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -5724,17 +5744,35 @@ export interface RadioGroupProps {
 (props: ToggleGroupProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `options` | 是 | `ToggleGroupOption[]` |  |
-| `size` | 否 | `"md" \| "sm" \| undefined` |  |
-| `disabled` | 否 | `boolean \| undefined` |  |
-| `ariaLabel` | 否 | `string \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
-| `multiple` | 否 | `boolean \| undefined` |  |
-| `value` | 否 | `string \| string[] \| null \| undefined` |  |
-| `defaultValue` | 否 | `string \| string[] \| undefined` |  |
-| `onChange` | 否 | `((value: string \| null) => void) \| ((value: string[]) => void) \| undefined` |  |
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## ToggleGroupOption (type)
 
@@ -5757,6 +5795,36 @@ export type ToggleGroupProps = ToggleGroupBase & (
   | { multiple: true; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void }
 );
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ToggleGroupOption[]` |  |
+| `size` | 选填 | `"md" \| "sm" \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `ariaLabel` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ---
 
@@ -5908,26 +5976,53 @@ Source: skills/aideui-skill/references/components/combobox.md
 (props: ComboboxProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `options` | 是 | `ComboboxOption[]` |  |
-| `label` | 否 | `string \| undefined` |  |
-| `placeholder` | 否 | `string \| undefined` |  |
-| `emptyText` | 否 | `ReactNode` | Shown when the query matches nothing. |
-| `errorMessage` | 否 | `string \| undefined` |  |
-| `state` | 否 | `FloatingFieldState \| undefined` |  |
-| `shape` | 否 | `FloatingFieldShape \| undefined` |  |
-| `color` | 否 | `FormAccentColor \| undefined` |  |
-| `width` | 否 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
-| `headerAction` | 否 | `ReactNode` |  |
-| `name` | 否 | `string \| undefined` | Form field name; submits the selected value(s). |
-| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
-| `motion` | 否 | `MotionPreference \| undefined` |  |
-| `multiple` | 否 | `boolean \| undefined` |  |
-| `value` | 否 | `string \| string[] \| null \| undefined` |  |
-| `defaultValue` | 否 | `string \| string[] \| null \| undefined` |  |
-| `onChange` | 否 | `((value: string \| null) => void) \| ((value: string[]) => void) \| undefined` |  |
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| null \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## ComboboxColor (type)
 
@@ -5952,6 +6047,54 @@ export interface ComboboxOption {
 ```ts
 export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| null \| undefined` |  |
+| `onChange` | 选填 | `((value: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `ComboboxOption[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `FloatingFieldState \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Field width, any CSS width. Defaults to 100% of the parent. |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `name` | 选填 | `string \| undefined` | Form field name; submits the selected value(s). |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## ComboboxShape (type)
 
@@ -6883,7 +7026,7 @@ export type DivergingBarChartProps = Parameters<typeof DivergingBarChart>[0];
 | `series` | 是 | `ChartMetricSeries[]` |  |
 | `activeIndex` | 否 | `number \| undefined` | Highlighted category. While `showTooltip` is on, the hovered or focused category takes over. |
 | `tooltipItems` | 否 | `GroupedBarTooltipItem[] \| undefined` | Static tooltip pinned above the chart. Prefer `showTooltip` for values that follow the pointer. |
-| `yAxisLabels` | 否 | `string[] \| "auto" \| undefined` | Axis labels from top to bottom. `"auto"` derives round ticks from the visible series, formats them with `formatValue` and draws bars from a zero baseline. |
+| `yAxisLabels` | 否 | `"auto" \| string[] \| undefined` | Axis labels from top to bottom. `"auto"` derives round ticks from the visible series, formats them with `formatValue` and draws bars from a zero baseline. |
 | `heightClass` | 否 | `string \| undefined` |  |
 | `layout` | 否 | `GroupedBarLayout \| undefined` | `grouped` (default) places series side by side; `stacked` piles positive values up and negative values down from zero. |
 | `showLegend` | 否 | `boolean \| undefined` | Renders the series as toggle buttons above the chart. |
@@ -7351,7 +7494,7 @@ export type CellLinkColor = keyof typeof cellLinkColors;
 ## DataTable (value)
 
 ```ts
-<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages, onPageChange, paginationLabel, tableMinWidth, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, className, }: DataTableProps<T>) => JSX.Element
+<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages, onPageChange, paginationLabel, tableMinWidth, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, locale, className, }: DataTableProps<T>) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -7399,6 +7542,7 @@ export type CellLinkColor = keyof typeof cellLinkColors;
 | `pageSizeOptions` | 否 | `number[] \| undefined` |  |
 | `onPageSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `showQuickJumper` | 否 | `boolean \| undefined` | Adds a "go to page" field next to the pagination. |
+| `locale` | 否 | `PagingLocale \| undefined` | Control labels language, defaults to Chinese. Caller-provided text (headers, emptyState) is not translated. |
 | `className` | 否 | `string \| undefined` |  |
 
 ## DataTableColor (type)
@@ -7471,6 +7615,8 @@ export type DataTableProps<T> = {
   onPageSizeChange?: (size: number) => void;
   /** Adds a "go to page" field next to the pagination. */
   showQuickJumper?: boolean;
+  /** Control labels language, defaults to Chinese. Caller-provided text (headers, emptyState) is not translated. */
+  locale?: PagingLocale;
   className?: string;
 };
 ```
@@ -7478,7 +7624,7 @@ export type DataTableProps<T> = {
 ## FullWidthTable (value)
 
 ```ts
-<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages, onPageChange, paginationLabel, tableMinWidth, showRowCount, rowCountOptions, currentRowCount, onRowCountChange, totalRows, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, className, }: FullWidthTableProps<T>) => JSX.Element
+<T>({ title, subtitle, badge, columns, rows, headerActions, color, showCheckbox, checkboxColor, selectedRowKeys, onSelectedRowKeysChange, selectedRows, onSelectRow, onSelectAll, onSort, sortColumnKey, sortDirection, getRowKey, emptyState, footerLeft, footerRight, showPagination, currentPage, totalPages: explicitTotalPages, onPageChange, paginationLabel, tableMinWidth, showRowCount, rowCountOptions, currentRowCount, onRowCountChange, totalRows, loading, maxHeight, expandable, getRowChildren, expandedRowKeys, defaultExpandedRowKeys, onExpandedRowKeysChange, columnSettings, hiddenColumnKeys, onHiddenColumnKeysChange, bulkActions, virtualized, pageSize, pageSizeOptions, onPageSizeChange, showQuickJumper, locale, className, }: FullWidthTableProps<T>) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -7526,6 +7672,7 @@ export type DataTableProps<T> = {
 | `pageSizeOptions` | 否 | `number[] \| undefined` |  |
 | `onPageSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `showQuickJumper` | 否 | `boolean \| undefined` | Adds a "go to page" field next to the pagination. |
+| `locale` | 否 | `PagingLocale \| undefined` | Control labels language, defaults to Chinese. Caller-provided text (headers, emptyState) is not translated. |
 | `className` | 否 | `string \| undefined` |  |
 | `showRowCount` | 否 | `boolean \| undefined` |  |
 | `rowCountOptions` | 否 | `number[] \| undefined` |  |
@@ -7738,7 +7885,7 @@ Source: skills/aideui-skill/references/components/datepicker.md
 ## Datepicker (value)
 
 ```ts
-({ value, rangeStart, rangeEnd, locale, placeholder, confirmSelection, rangeLabels, inline, calendarOnly, minDate, maxDate, state, shape, color, mode, label, onChange, onRangeChange, className, }: { value?: Date; locale?: "zh" | "en"; confirmSelection?: boolean; rangeLabels?: [string, string]; inline?: boolean; calendarOnly?: boolean; minDate?: Date; maxDate?: Date; rangeStart?: Date; rangeEnd?: Date; placeholder?: string; state?: DatepickerState; shape?: DatepickerShape; color?: DatepickerColor; mode?: DatepickerMode; label?: string; onChange?: (date: Date) => void; onRangeChange?: (start: Date, end: Date | null) => void; className?: string; }) => JSX.Element
+({ value, rangeStart, rangeEnd, locale, placeholder, confirmSelection, rangeLabels, inline, calendarOnly, minDate, maxDate, state: ownState, shape, color, mode, label, onChange, onRangeChange, className, }: { value?: Date; locale?: "zh" | "en"; confirmSelection?: boolean; rangeLabels?: [string, string]; inline?: boolean; calendarOnly?: boolean; minDate?: Date; maxDate?: Date; rangeStart?: Date; rangeEnd?: Date; placeholder?: string; state?: DatepickerState; shape?: DatepickerShape; color?: DatepickerColor; mode?: DatepickerMode; label?: string; onChange?: (date: Date) => void; onRangeChange?: (start: Date, end: Date | null) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -7832,13 +7979,14 @@ Source: skills/aideui-skill/references/components/donut-chart.md
 ## DonutChart (value)
 
 ```ts
-({ segments, interactive, activeIndex, onActiveIndexChange, onSegmentToggle, motion, ariaLabel, accent, centerValue, trend, trendDirection, subtitle, size, trackColor, }: DonutChartProps) => JSX.Element
+({ segments, mode, interactive, activeIndex, onActiveIndexChange, onSegmentToggle, motion, ariaLabel, accent, centerValue, trend, trendDirection, subtitle, size, trackColor, }: DonutChartProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `segments` | 是 | `DonutSegment[]` |  |
-| `interactive` | 否 | `boolean \| undefined` | Individually focusable segments normalized to the included total. |
+| `mode` | 否 | `"progress" \| "composition" \| undefined` | How values map onto the ring. `progress` reads each value as a percent of 100 and leaves the rest as track (totals above 100 are normalized to a full ring). `composition` divides by the sum of enabled values so they always fill the ring. Defaults to `progress` for a single segment and `composition` for several. Static and interactive rendering share the same ratios. |
+| `interactive` | 否 | `boolean \| undefined` | Renders individually focusable segments. Ratios still follow `mode`; this does not change the denominator. |
 | `activeIndex` | 否 | `number \| undefined` |  |
 | `onActiveIndexChange` | 否 | `((index: number \| undefined) => void) \| undefined` |  |
 | `onSegmentToggle` | 否 | `((index: number) => void) \| undefined` |  |
@@ -7923,6 +8071,62 @@ Source: skills/aideui-skill/references/components/dropdown-menu.md
 ```ts
 export type ContextMenuEntry = DropdownMenuEntry;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="item"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 选填 | `"item" \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `description` | 选填 | `ReactNode` |  |
+| `shortcut` | 选填 | `string \| undefined` | Shortcut hint shown on the right, e.g. "⌘K". Display only. |
+| `danger` | 选填 | `boolean \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Renders the item as a link. |
+| `onSelect` | 选填 | `(() => void) \| undefined` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"checkbox"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `checked` | 必填 | `boolean` |  |
+| `onCheckedChange` | 必填 | `(checked: boolean) => void` |  |
+
+### `type="submenu"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"submenu"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="group"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"group"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="divider"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"divider"` |  |
+| `key` | 选填 | `string \| undefined` |  |
 
 ## ContextMenuProps (type)
 
@@ -8013,6 +8217,62 @@ export type DropdownMenuEntry =
   | DropdownMenuDividerEntry;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="item"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 选填 | `"item" \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `description` | 选填 | `ReactNode` |  |
+| `shortcut` | 选填 | `string \| undefined` | Shortcut hint shown on the right, e.g. "⌘K". Display only. |
+| `danger` | 选填 | `boolean \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Renders the item as a link. |
+| `onSelect` | 选填 | `(() => void) \| undefined` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"checkbox"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `checked` | 必填 | `boolean` |  |
+| `onCheckedChange` | 必填 | `(checked: boolean) => void` |  |
+
+### `type="submenu"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"submenu"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="group"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"group"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="divider"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"divider"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+
 ## DropdownMenuGroupEntry (type)
 
 ```ts
@@ -8059,6 +8319,62 @@ export type DropdownMenuEntry =
   | DropdownMenuGroupEntry
   | DropdownMenuDividerEntry;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="item"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 选填 | `"item" \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `description` | 选填 | `ReactNode` |  |
+| `shortcut` | 选填 | `string \| undefined` | Shortcut hint shown on the right, e.g. "⌘K". Display only. |
+| `danger` | 选填 | `boolean \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Renders the item as a link. |
+| `onSelect` | 选填 | `(() => void) \| undefined` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"checkbox"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `checked` | 必填 | `boolean` |  |
+| `onCheckedChange` | 必填 | `(checked: boolean) => void` |  |
+
+### `type="submenu"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 选填 | `string \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `type` | 必填 | `"submenu"` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="group"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"group"` |  |
+| `key` | 选填 | `string \| undefined` |  |
+| `label` | 必填 | `ReactNode` |  |
+| `items` | 必填 | `DropdownMenuEntry[]` |  |
+
+### `type="divider"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"divider"` |  |
+| `key` | 选填 | `string \| undefined` |  |
 
 ---
 
@@ -8359,6 +8675,21 @@ export type SpinnerSize = "sm" | "md" | "lg";
 
 ---
 
+Source: skills/aideui-skill/references/components/field-validation.md
+
+# field-validation
+
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/field-validation.ts`；core **0.15.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## isEmailAddress (value)
+
+```ts
+(value: string) => boolean
+```
+
+---
+
 Source: skills/aideui-skill/references/components/file-input.md
 
 # file-input
@@ -8374,6 +8705,7 @@ ForwardRefExoticComponent<FileInputProps & RefAttributes<HTMLInputElement>>
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `size` | 否 | `number \| undefined` |  |
 | `color` | 否 | `string \| undefined` |  |
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `form` | 否 | `string \| undefined` |  |
@@ -8448,7 +8780,7 @@ ForwardRefExoticComponent<FileInputProps & RefAttributes<HTMLInputElement>>
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -8662,7 +8994,6 @@ ForwardRefExoticComponent<FileInputProps & RefAttributes<HTMLInputElement>>
 | `list` | 否 | `string \| undefined` |  |
 | `step` | 否 | `string \| number \| undefined` |  |
 | `src` | 否 | `string \| undefined` |  |
-| `size` | 否 | `number \| undefined` |  |
 | `accept` | 否 | `string \| undefined` |  |
 | `alt` | 否 | `string \| undefined` |  |
 | `autoComplete` | 否 | `HTMLInputAutoCompleteAttribute \| undefined` |  |
@@ -8836,6 +9167,44 @@ export type FilterGroupContent =
       onMaxChange?: (value: string) => void;
     };
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="empty"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"empty"` |  |
+
+### `type="checkbox"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"checkbox"` |  |
+| `options` | 必填 | `FilterGroupCheckboxOption[]` |  |
+| `onToggle` | 选填 | `((value: string, checked: boolean) => void) \| undefined` |  |
+
+### `type="radio"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"radio"` |  |
+| `options` | 必填 | `FilterGroupRadioOption[]` |  |
+| `onSelect` | 选填 | `((value: string) => void) \| undefined` |  |
+
+### `type="range"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"range"` |  |
+| `minLabel` | 选填 | `string \| undefined` |  |
+| `maxLabel` | 选填 | `string \| undefined` |  |
+| `minPlaceholder` | 选填 | `string \| undefined` |  |
+| `maxPlaceholder` | 选填 | `string \| undefined` |  |
+| `minValue` | 选填 | `string \| undefined` |  |
+| `maxValue` | 选填 | `string \| undefined` |  |
+| `onMinChange` | 选填 | `((value: string) => void) \| undefined` |  |
+| `onMaxChange` | 选填 | `((value: string) => void) \| undefined` |  |
 
 ## FilterGroupRadioOption (type)
 
@@ -9155,9 +9524,14 @@ Source: skills/aideui-skill/references/components/full-calendar.md
 ```ts
 export interface CalendarEvent {
   day: number;
+  /** Full year. Defaults to the calendar's source year (`year` prop or the initial year). */
+  year?: number;
+  /** Zero-based month, same as FullCalendar `month`. Defaults to the source month. */
+  month?: number;
   label: string;
   color: EventTagColor;
   avatar?: string;
+  /** Local hour 0–23. Omit for an all-day event. */
   hour?: number;
 }
 ```
@@ -9278,7 +9652,7 @@ Source: skills/aideui-skill/references/components/grid.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -9588,7 +9962,7 @@ export type GridGap = 0 | 4 | 8 | 12 | 16 | 20 | 24 | 32 | 48;
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -10110,7 +10484,7 @@ Source: skills/aideui-skill/references/components/icon-button.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -10647,55 +11021,30 @@ export type InlineDiffSegment =
   | { type: "change"; id: string; before: string; after: string; /** Why the agent changed it; shown on hover. */ reason?: string };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="same"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"same"` |  |
+| `text` | 必填 | `string` |  |
+
+### `type="change"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `type` | 必填 | `"change"` |  |
+| `id` | 必填 | `string` |  |
+| `before` | 必填 | `string` |  |
+| `after` | 必填 | `string` |  |
+| `reason` | 选填 | `string \| undefined` |  |
+
 ## resolveInlineDiff (value)
 
 ```ts
 (segments: InlineDiffSegment[], decisions: Record<string, InlineDiffDecision>) => string
 ```
-
-| 属性 | 必填 | 类型 | 说明 |
-|---|---|---|---|
-| `length` | 是 | `number` | Gets or sets the length of the array. This is a number one higher than the highest index in the array. |
-| `toString` | 是 | `() => string` | Returns a string representation of an array. |
-| `toLocaleString` | 是 | `{ (): string; (locales: string \| string[], options?: Intl.NumberFormatOptions & Intl.DateTimeFormatOptions): string; }` | Returns a string representation of an array. The elements are converted to string using their toLocaleString methods. |
-| `pop` | 是 | `() => InlineDiffSegment \| undefined` | Removes the last element from an array and returns it. If the array is empty, undefined is returned and the array is not modified. |
-| `push` | 是 | `(...items: InlineDiffSegment[]) => number` | Appends new elements to the end of an array, and returns the new length of the array. |
-| `concat` | 是 | `{ (...items: ConcatArray<InlineDiffSegment>[]): InlineDiffSegment[]; (...items: (InlineDiffSegment \| ConcatArray<InlineDiffSegment>)[]): InlineDiffSegment[]; }` | Combines two or more arrays. This method returns a new array without modifying any existing arrays. |
-| `join` | 是 | `(separator?: string) => string` | Adds all the elements of an array into a string, separated by the specified separator string. |
-| `reverse` | 是 | `() => InlineDiffSegment[]` | Reverses the elements in an array in place. This method mutates the array and returns a reference to the same array. |
-| `shift` | 是 | `() => InlineDiffSegment \| undefined` | Removes the first element from an array and returns it. If the array is empty, undefined is returned and the array is not modified. |
-| `slice` | 是 | `(start?: number, end?: number) => InlineDiffSegment[]` | Returns a copy of a section of an array. For both start and end, a negative index can be used to indicate an offset from the end of the array. For example, -2 refers to the second to last element of the array. |
-| `sort` | 是 | `(compareFn?: ((a: InlineDiffSegment, b: InlineDiffSegment) => number) \| undefined) => InlineDiffSegment[]` | Sorts an array in place. This method mutates the array and returns a reference to the same array. |
-| `splice` | 是 | `{ (start: number, deleteCount?: number): InlineDiffSegment[]; (start: number, deleteCount: number, ...items: InlineDiffSegment[]): InlineDiffSegment[]; }` | Removes elements from an array and, if necessary, inserts new elements in their place, returning the deleted elements. |
-| `unshift` | 是 | `(...items: InlineDiffSegment[]) => number` | Inserts new elements at the start of an array, and returns the new length of the array. |
-| `indexOf` | 是 | `(searchElement: InlineDiffSegment, fromIndex?: number) => number` | Returns the index of the first occurrence of a value in an array, or -1 if it is not present. |
-| `lastIndexOf` | 是 | `(searchElement: InlineDiffSegment, fromIndex?: number) => number` | Returns the index of the last occurrence of a specified value in an array, or -1 if it is not present. |
-| `every` | 是 | `{ <S extends InlineDiffSegment>(predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => unknown, thisArg?: any): boolean; }` | Determines whether all the members of an array satisfy the specified test. |
-| `some` | 是 | `(predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => unknown, thisArg?: any) => boolean` | Determines whether the specified callback function returns true for any element of an array. |
-| `forEach` | 是 | `(callbackfn: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => void, thisArg?: any) => void` | Performs the specified action for each element in an array. |
-| `map` | 是 | `<U>(callbackfn: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => U, thisArg?: any) => U[]` | Calls a defined callback function on each element of an array, and returns an array that contains the results. |
-| `filter` | 是 | `{ <S extends InlineDiffSegment>(predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => value is S, thisArg?: any): S[]; (predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => unknown, thisArg?: any): InlineDiffSegment[]; }` | Returns the elements of an array that meet the condition specified in a callback function. |
-| `reduce` | 是 | `{ (callbackfn: (previousValue: InlineDiffSegment, currentValue: InlineDiffSegment, currentIndex: number, array: InlineDiffSegment[]) => InlineDiffSegment): InlineDiffSegment; (callbackfn: (previousValue: InlineDiffSegment, currentValue: InlineDiffSegment, currentIndex: number, array: InlineDiffSegment[]) => InlineDiffSegment, initialValue: InlineDiffSegment): InlineDiffSegment; <U>(callbackfn: (previousValue: U, currentValue: InlineDiffSegment, currentIndex: number, array: InlineDiffSegment[]) => U, initialValue: U): U; }` | Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function. |
-| `reduceRight` | 是 | `{ (callbackfn: (previousValue: InlineDiffSegment, currentValue: InlineDiffSegment, currentIndex: number, array: InlineDiffSegment[]) => InlineDiffSegment): InlineDiffSegment; (callbackfn: (previousValue: InlineDiffSegment, currentValue: InlineDiffSegment, currentIndex: number, array: InlineDiffSegment[]) => InlineDiffSegment, initialValue: InlineDiffSegment): InlineDiffSegment; <U>(callbackfn: (previousValue: U, currentValue: InlineDiffSegment, currentIndex: number, array: InlineDiffSegment[]) => U, initialValue: U): U; }` | Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function. |
-| `find` | 是 | `{ <S extends InlineDiffSegment>(predicate: (value: InlineDiffSegment, index: number, obj: InlineDiffSegment[]) => value is S, thisArg?: any): S \| undefined; (predicate: (value: InlineDiffSegment, index: number, obj: InlineDiffSegment[]) => unknown, thisArg?: any): InlineDiffSegment \| undefined; }` | Returns the value of the first element in the array where predicate is true, and undefined otherwise. |
-| `findIndex` | 是 | `(predicate: (value: InlineDiffSegment, index: number, obj: InlineDiffSegment[]) => unknown, thisArg?: any) => number` | Returns the index of the first element in the array where predicate is true, and -1 otherwise. |
-| `fill` | 是 | `(value: InlineDiffSegment, start?: number, end?: number) => InlineDiffSegment[]` | Changes all array elements from `start` to `end` index to a static `value` and returns the modified array |
-| `copyWithin` | 是 | `(target: number, start: number, end?: number) => InlineDiffSegment[]` | Returns the this object after copying a section of the array identified by start and end to the same array starting at position target |
-| `entries` | 是 | `() => ArrayIterator<[number, InlineDiffSegment]>` | Returns an iterable of key, value pairs for every entry in the array |
-| `keys` | 是 | `() => ArrayIterator<number>` | Returns an iterable of keys in the array |
-| `values` | 是 | `() => ArrayIterator<InlineDiffSegment>` | Returns an iterable of values in the array |
-| `includes` | 是 | `(searchElement: InlineDiffSegment, fromIndex?: number) => boolean` | Determines whether an array includes a certain element, returning true or false as appropriate. |
-| `flatMap` | 是 | `<U, This = undefined>(callback: (this: This, value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => U \| readonly U[], thisArg?: This \| undefined) => U[]` | Calls a defined callback function on each element of an array. Then, flattens the result into a new array. This is identical to a map followed by flat with depth 1. |
-| `flat` | 是 | `<A, D extends number = 1>(this: A, depth?: D \| undefined) => FlatArray<A, D>[]` | Returns a new array with all sub-array elements concatenated into it recursively up to the specified depth. |
-| `at` | 是 | `(index: number) => InlineDiffSegment \| undefined` | Returns the item located at the specified index. |
-| `findLast` | 是 | `{ <S extends InlineDiffSegment>(predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => value is S, thisArg?: any): S \| undefined; (predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => unknown, thisArg?: any): InlineDiffSegment \| undefined; }` | Returns the value of the last element in the array where predicate is true, and undefined otherwise. |
-| `findLastIndex` | 是 | `(predicate: (value: InlineDiffSegment, index: number, array: InlineDiffSegment[]) => unknown, thisArg?: any) => number` | Returns the index of the last element in the array where predicate is true, and -1 otherwise. |
-| `toReversed` | 是 | `() => InlineDiffSegment[]` | Returns a copy of an array with its elements reversed. |
-| `toSorted` | 是 | `(compareFn?: ((a: InlineDiffSegment, b: InlineDiffSegment) => number) \| undefined) => InlineDiffSegment[]` | Returns a copy of an array with its elements sorted. |
-| `toSpliced` | 是 | `{ (start: number, deleteCount: number, ...items: InlineDiffSegment[]): InlineDiffSegment[]; (start: number, deleteCount?: number): InlineDiffSegment[]; }` | Copies an array and removes elements and, if necessary, inserts new elements in their place. Returns the copied array. Copies an array and removes elements while returning the remaining elements. |
-| `with` | 是 | `(index: number, value: InlineDiffSegment) => InlineDiffSegment[]` | Copies an array, then overwrites the value at the provided index with the given value. If the index is negative, then it replaces from the end of the array. |
-| `__@iterator@34` | 是 | `() => ArrayIterator<InlineDiffSegment>` | Iterator |
-| `__@unscopables@36` | 是 | `{ [x: number]: boolean \| undefined; length?: boolean \| undefined; toString?: boolean \| undefined; toLocaleString?: boolean \| undefined; pop?: boolean \| undefined; push?: boolean \| undefined; concat?: boolean \| undefined; join?: boolean \| undefined; reverse?: boolean \| undefined; shift?: boolean \| undefined; slice?: boolean \| undefined; sort?: boolean \| undefined; splice?: boolean \| undefined; unshift?: boolean \| undefined; indexOf?: boolean \| undefined; lastIndexOf?: boolean \| undefined; every?: boolean \| undefined; some?: boolean \| undefined; forEach?: boolean \| undefined; map?: boolean \| undefined; filter?: boolean \| undefined; reduce?: boolean \| undefined; reduceRight?: boolean \| undefined; find?: boolean \| undefined; findIndex?: boolean \| undefined; fill?: boolean \| undefined; copyWithin?: boolean \| undefined; entries?: boolean \| undefined; keys?: boolean \| undefined; values?: boolean \| undefined; includes?: boolean \| undefined; flatMap?: boolean \| undefined; flat?: boolean \| undefined; at?: boolean \| undefined; findLast?: boolean \| undefined; findLastIndex?: boolean \| undefined; toReversed?: boolean \| undefined; toSorted?: boolean \| undefined; toSpliced?: boolean \| undefined; with?: boolean \| undefined; [Symbol.iterator]?: boolean \| undefined; readonly [Symbol.unscopables]?: boolean \| undefined; }` | Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement. |
 
 ## 选型
 
@@ -10752,6 +11101,29 @@ export type InsightChart =
   | { kind: "bars"; values: number[] }
   | { kind: "segments"; items: { label: string; pct: number; tone?: InsightTone }[] };
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="spark"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"spark"` |  |
+| `series` | 必填 | `InsightSeries[]` |  |
+
+### `kind="bars"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"bars"` |  |
+| `values` | 必填 | `number[]` |  |
+
+### `kind="segments"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"segments"` |  |
+| `items` | 必填 | `{ label: string; pct: number; tone?: InsightTone; }[]` |  |
 
 ## InsightSeries (type)
 
@@ -11062,6 +11434,26 @@ Source: skills/aideui-skill/references/components/list-item.md
 export type DescriptionItemLead = ListItemIconLead | ListItemImageLead;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="icon"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"icon"` |  |
+| `icon` | 必填 | `ReactNode` |  |
+| `color` | 选填 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| "black" \| "red" \| undefined` |  |
+| `variant` | 选填 | `"solid" \| "light" \| "neutral" \| undefined` |  |
+| `size` | 选填 | `"lg" \| "md" \| "sm" \| "xs" \| undefined` |  |
+
+### `kind="image"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"image"` |  |
+| `src` | 必填 | `string` |  |
+| `alt` | 选填 | `string \| undefined` |  |
+
 ## ListItem (value)
 
 ```ts
@@ -11126,6 +11518,37 @@ export type ListItemLead =
   | ListItemAvatarLead
   | ListItemImageLead;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="icon"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"icon"` |  |
+| `icon` | 必填 | `ReactNode` |  |
+| `color` | 选填 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| "black" \| "red" \| undefined` |  |
+| `variant` | 选填 | `"solid" \| "light" \| "neutral" \| undefined` |  |
+| `size` | 选填 | `"lg" \| "md" \| "sm" \| "xs" \| undefined` |  |
+
+### `kind="avatar"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"avatar"` |  |
+| `src` | 选填 | `string \| undefined` |  |
+| `initials` | 选填 | `string \| undefined` |  |
+| `alt` | 选填 | `string \| undefined` |  |
+| `online` | 选填 | `boolean \| undefined` |  |
+| `size` | 选填 | `"lg" \| "md" \| "sm" \| "xs" \| "2xl" \| "xl" \| undefined` |  |
+
+### `kind="image"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"image"` |  |
+| `src` | 必填 | `string` |  |
+| `alt` | 选填 | `string \| undefined` |  |
 
 ## 选型
 
@@ -11315,6 +11738,23 @@ export type MenuItemLead =
   | { kind: "icon"; icon: ReactNode }
   | { kind: "image"; src: string; alt?: string };
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="icon"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"icon"` |  |
+| `icon` | 必填 | `ReactNode` |  |
+
+### `kind="image"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"image"` |  |
+| `src` | 必填 | `string` |  |
+| `alt` | 选填 | `string \| undefined` |  |
 
 ## MenuItemState (type)
 
@@ -11528,6 +11968,25 @@ export type NavigationMenuItem =
   | { label: string; links?: NavigationMenuLink[]; content?: ReactNode; columns?: 1 | 2 };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1（href）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `label` | 必填 | `string` |  |
+| `href` | 必填 | `string` |  |
+| `active` | 选填 | `boolean \| undefined` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `label` | 必填 | `string` |  |
+| `links` | 选填 | `NavigationMenuLink[] \| undefined` |  |
+| `content` | 选填 | `ReactNode` |  |
+| `columns` | 选填 | `2 \| 1 \| undefined` |  |
+
 ## NavigationMenuLink (type)
 
 ```ts
@@ -11602,7 +12061,7 @@ Source: skills/aideui-skill/references/components/number-field.md
 ## NumberField (value)
 
 ```ts
-({ value, defaultValue, onChange, min, max, step, format, label, placeholder, suffix, errorMessage, state, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
+({ value, defaultValue, onChange, min, max, step, format, label, placeholder, suffix, errorMessage, state: ownState, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11970,7 +12429,7 @@ Source: skills/aideui-skill/references/components/pagination.md
 ## Pagination (value)
 
 ```ts
-({ totalPages, currentPage, onPageChange, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
+({ totalPages: rawTotalPages, currentPage: rawCurrentPage, onPageChange, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -12086,7 +12545,7 @@ Source: skills/aideui-skill/references/components/panel.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -12915,6 +13374,26 @@ Source: skills/aideui-skill/references/components/question.md
 export type ChoiceAnswer = { optionId: string } | { optionIds: string[] } | { text: string };
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1（optionId）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `optionId` | 必填 | `string` |  |
+
+### `分支 2（optionIds）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `optionIds` | 必填 | `string[]` |  |
+
+### `分支 3（text）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `text` | 必填 | `string` |  |
+
 ## ChoiceCard (value)
 
 ```ts
@@ -13067,7 +13546,7 @@ Source: skills/aideui-skill/references/components/rating-stars.md
 ## RatingStars (value)
 
 ```ts
-({ value, total, showValue, size, className, onChange, readOnly, disabled, locale, ariaLabel, motion }: { value: number; total?: number; showValue?: boolean; size?: RatingStarsSize; className?: string; onChange?: (value: number) => void; readOnly?: boolean; disabled?: boolean; locale?: "zh" | "en"; ariaLabel?: string; motion?: MotionPreference; }) => JSX.Element
+({ value, total, showValue, size, className, onChange, readOnly, disabled: ownDisabled, locale, ariaLabel, motion }: { value: number; total?: number; showValue?: boolean; size?: RatingStarsSize; className?: string; onChange?: (value: number) => void; readOnly?: boolean; disabled?: boolean; locale?: "zh" | "en"; ariaLabel?: string; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13164,18 +13643,41 @@ Source: skills/aideui-skill/references/components/review-item.md
 (props: ReviewItemRegular | ReviewItemCard) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="regular"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `variant` | 否 | `"regular" \| "card" \| undefined` |  |
-| `avatar` | 是 | `string` |  |
-| `name` | 是 | `string` |  |
-| `date` | 是 | `string` |  |
-| `rating` | 是 | `number` |  |
-| `content` | 是 | `string` |  |
-| `ratingLabel` | 否 | `string \| undefined` |  |
-| `images` | 否 | `string[] \| undefined` |  |
-| `overflowImageCount` | 否 | `number \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
+| `variant` | 选填 | `"regular" \| undefined` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `avatar` | 必填 | `string` |  |
+| `name` | 必填 | `string` |  |
+| `date` | 必填 | `string` |  |
+| `rating` | 必填 | `number` |  |
+| `content` | 必填 | `string` |  |
+| `ratingLabel` | 选填 | `string \| undefined` |  |
+| `images` | 选填 | `string[] \| undefined` |  |
+| `overflowImageCount` | 选填 | `number \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+
+### `variant="card"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"card"` |  |
+| `onMenuClick` | 选填 | `(() => void) \| undefined` |  |
+| `menuLabel` | 选填 | `string \| undefined` |  |
+| `width` | 选填 | `CardWidth \| undefined` | Use full to fill dashboard/grid columns. Use fixed only for Figma-size showcases. |
+| `avatar` | 必填 | `string` |  |
+| `name` | 必填 | `string` |  |
+| `date` | 必填 | `string` |  |
+| `rating` | 必填 | `number` |  |
+| `content` | 必填 | `string` |  |
+| `ratingLabel` | 选填 | `string \| undefined` |  |
+| `images` | 选填 | `string[] \| undefined` |  |
+| `overflowImageCount` | 选填 | `number \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## 选型
 
@@ -13248,24 +13750,49 @@ Source: skills/aideui-skill/references/components/select-option.md
 (props: SelectOptionProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="image" / "single" / "general"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `options` | 是 | `SelectOptionItem[]` |  |
-| `motion` | 否 | `MotionPreference \| undefined` |  |
-| `placeholder` | 否 | `string \| undefined` |  |
-| `label` | 否 | `string \| undefined` |  |
-| `errorMessage` | 否 | `string \| undefined` |  |
-| `state` | 否 | `SelectOptionState \| undefined` |  |
-| `shape` | 否 | `SelectOptionShape \| undefined` |  |
-| `color` | 否 | `FormAccentColor \| undefined` |  |
-| `type` | 否 | `"image" \| "single" \| "multiple" \| "general" \| undefined` |  |
-| `bgVariant` | 否 | `SelectOptionBgVariant \| undefined` |  |
-| `width` | 否 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
-| `className` | 否 | `string \| undefined` |  |
-| `headerAction` | 否 | `ReactNode` |  |
-| `emptyLabel` | 否 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
-| `value` | 否 | `string \| string[] \| undefined` |  |
-| `onChange` | 否 | `((value: string) => void) \| ((value: string[]) => void) \| undefined` |  |
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 选填 | `"image" \| "single" \| "general" \| undefined` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string) => void) \| undefined` |  |
+
+### `type="multiple"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 必填 | `"multiple"` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
 
 ## SelectOptionBgVariant (type)
 
@@ -13299,6 +13826,50 @@ export interface SelectOptionItem {
 export type SelectOptionProps = SingleProps | MultipleProps;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `type="image" / "single" / "general"（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 选填 | `"image" \| "single" \| "general" \| undefined` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string \| undefined` |  |
+| `onChange` | 选填 | `((value: string) => void) \| undefined` |  |
+
+### `type="multiple"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `options` | 必填 | `SelectOptionItem[]` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `state` | 选填 | `SelectOptionState \| undefined` |  |
+| `shape` | 选填 | `SelectOptionShape \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `type` | 必填 | `"multiple"` |  |
+| `bgVariant` | 选填 | `SelectOptionBgVariant \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Trigger width. Defaults: single=200px, multiple=248px. Accepts any CSS width (e.g. "320px", "100%"). |
+| `className` | 选填 | `string \| undefined` |  |
+| `headerAction` | 选填 | `ReactNode` |  |
+| `emptyLabel` | 选填 | `string \| undefined` | Shown in the open list when there are no options yet (e.g. a field that depends on another). |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((value: string[]) => void) \| undefined` |  |
+
 ## SelectOptionShape (type)
 
 ```ts
@@ -13329,7 +13900,7 @@ Source: skills/aideui-skill/references/components/selection-control.md
 ## CheckboxWithLabel (value)
 
 ```ts
-({ checked, motion, onChange, label, color, checkboxPosition, icon, avatar, dotColor, disabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
+({ checked, motion, onChange, label, color, checkboxPosition, icon, avatar, dotColor, disabled: ownDisabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13357,7 +13928,7 @@ export type ControlColor = FormAccentColor;
 ## RadioButton (value)
 
 ```ts
-({ checked, onChange, color, disabled, ariaLabel, }: { checked?: boolean; onChange?: (checked: boolean) => void; color?: ControlColor; disabled?: boolean; ariaLabel?: string; }) => JSX.Element
+({ checked, onChange, color, disabled: ownDisabled, ariaLabel, }: { checked?: boolean; onChange?: (checked: boolean) => void; color?: ControlColor; disabled?: boolean; ariaLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13371,7 +13942,7 @@ export type ControlColor = FormAccentColor;
 ## RadioWithLabel (value)
 
 ```ts
-({ checked, onChange, label, color, radioPosition, dotColor, disabled, className, tabIndex, }: { checked?: boolean; onChange?: (checked: boolean) => void; label: string; color?: ControlColor; radioPosition?: "left" | "right"; dotColor?: string; disabled?: boolean; className?: string; tabIndex?: number; }) => JSX.Element
+({ checked, onChange, label, color, radioPosition, dotColor, disabled: ownDisabled, className, tabIndex, }: { checked?: boolean; onChange?: (checked: boolean) => void; label: string; color?: ControlColor; radioPosition?: "left" | "right"; dotColor?: string; disabled?: boolean; className?: string; tabIndex?: number; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13389,7 +13960,7 @@ export type ControlColor = FormAccentColor;
 ## Toggle (value)
 
 ```ts
-({ checked, defaultChecked, motion, onChange, color, disabled, size, ariaLabel, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
+({ checked, defaultChecked, motion, onChange, color, disabled: ownDisabled, size, ariaLabel, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13851,7 +14422,7 @@ Source: skills/aideui-skill/references/components/split-button.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -14535,7 +15106,7 @@ Source: skills/aideui-skill/references/components/surface-card.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -14830,6 +15401,65 @@ Source: skills/aideui-skill/references/components/table-columns.md
 export type ColumnDef<T> = ColumnDefBase<T> & ColumnDefAlign;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 必填 | `string` |  |
+| `header` | 必填 | `string` |  |
+| `sortable` | 选填 | `boolean \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Tailwind width class for compact columns, e.g. `w-[120px]`. |
+| `minWidth` | 选填 | `number \| undefined` |  |
+| `flex` | 选填 | `boolean \| undefined` | Readable name column, capped at 280px. Does not absorb leftover table width. |
+| `render` | 必填 | `(row: T, rowIndex: number) => ReactNode` |  |
+| `pinned` | 选填 | `"left" \| "right" \| undefined` | Keep the column visible while scrolling sideways. |
+| `resizable` | 选填 | `boolean \| undefined` | Lets the user drag the header edge to change the width. |
+| `hideable` | 选填 | `boolean \| undefined` | Set false to keep the column out of the column settings menu. |
+| `edit` | 选填 | `TableCellEdit<T> \| undefined` | Inline editing: click the cell (or press Enter on it) to edit; Enter or blur saves, Escape cancels. |
+| `valueKind` | 选填 | `"identifier" \| undefined` | 省略或 identifier：标识与普通文本，默认左对齐。列头与内容同向。 |
+| `align` | 选填 | `TableColumnAlign \| undefined` |  |
+| `alignOverrideReason` | 选填 | `string \| undefined` | 标识列一般不需要。数字列禁止用这个字段代替 `valueKind: "number"`。 |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 必填 | `string` |  |
+| `header` | 必填 | `string` |  |
+| `sortable` | 选填 | `boolean \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Tailwind width class for compact columns, e.g. `w-[120px]`. |
+| `minWidth` | 选填 | `number \| undefined` |  |
+| `flex` | 选填 | `boolean \| undefined` | Readable name column, capped at 280px. Does not absorb leftover table width. |
+| `render` | 必填 | `(row: T, rowIndex: number) => ReactNode` |  |
+| `pinned` | 选填 | `"left" \| "right" \| undefined` | Keep the column visible while scrolling sideways. |
+| `resizable` | 选填 | `boolean \| undefined` | Lets the user drag the header edge to change the width. |
+| `hideable` | 选填 | `boolean \| undefined` | Set false to keep the column out of the column settings menu. |
+| `edit` | 选填 | `TableCellEdit<T> \| undefined` | Inline editing: click the cell (or press Enter on it) to edit; Enter or blur saves, Escape cancels. |
+| `valueKind` | 必填 | `"number"` | 金额、数量、单价、百分比及同类可比较数值。省略 align 即右对齐。 |
+| `align` | 选填 | `"right" \| undefined` |  |
+| `alignOverrideReason` | 不传 | `never` |  |
+
+### `分支 3`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `key` | 必填 | `string` |  |
+| `header` | 必填 | `string` |  |
+| `sortable` | 选填 | `boolean \| undefined` |  |
+| `width` | 选填 | `string \| undefined` | Tailwind width class for compact columns, e.g. `w-[120px]`. |
+| `minWidth` | 选填 | `number \| undefined` |  |
+| `flex` | 选填 | `boolean \| undefined` | Readable name column, capped at 280px. Does not absorb leftover table width. |
+| `render` | 必填 | `(row: T, rowIndex: number) => ReactNode` |  |
+| `pinned` | 选填 | `"left" \| "right" \| undefined` | Keep the column visible while scrolling sideways. |
+| `resizable` | 选填 | `boolean \| undefined` | Lets the user drag the header edge to change the width. |
+| `hideable` | 选填 | `boolean \| undefined` | Set false to keep the column out of the column settings menu. |
+| `edit` | 选填 | `TableCellEdit<T> \| undefined` | Inline editing: click the cell (or press Enter on it) to edit; Enter or blur saves, Escape cancels. |
+| `valueKind` | 必填 | `"number"` |  |
+| `align` | 必填 | `"left"` | 数字列离开默认右对齐。必须同时填写非空 `alignOverrideReason`。 漏写原因会在运行时警告，并标上 `data-forge-align-violation`。 |
+| `alignOverrideReason` | 必填 | `string` |  |
+
 ## resolveTableColumnAlign (value)
 
 ```ts
@@ -14934,7 +15564,7 @@ Source: skills/aideui-skill/references/components/tag-input.md
 ## TagInput (value)
 
 ```ts
-({ value, defaultValue, onChange, label, placeholder, max, validate, separators, disabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
+({ value, defaultValue, onChange, label, placeholder, max, validate, separators, disabled: ownDisabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15123,7 +15753,7 @@ ForwardRefExoticComponent<{ state?: TextAreaState; shape?: TextAreaShape; color?
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -15393,7 +16023,7 @@ Source: skills/aideui-skill/references/components/text-field.md
 ## TextField (value)
 
 ```ts
-ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; color?: TextFieldColor; label?: string; labelPlacement?: "outside" | "floating"; locale?: "zh" | "en"; activeTag?: string; errorMessage?: string; headerAction?: ReactNode; iconLeft?: ReactNode; iconRight?: ReactNode; suffix?: ReactNode; tags?: TextFieldTag[]; onRemoveTag?: (value: string) => void; onChange?: (value: string) => void; className?: string; inputClassName?: string; } & Omit<InputHTMLAttributes<HTMLInputElement>, "color" | "onChange" | "size"> & RefAttributes<HTMLInputElement>>
+ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; color?: TextFieldColor; label?: string; labelPlacement?: "outside" | "floating"; locale?: "zh" | "en"; activeTag?: string; errorMessage?: string; headerAction?: ReactNode; iconLeft?: ReactNode; iconRight?: ReactNode; suffix?: ReactNode; tags?: TextFieldTag[]; onRemoveTag?: (value: string) => void; onChange?: (value: string) => void; className?: string; inputClassName?: string; } & Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "onChange"> & RefAttributes<HTMLInputElement>>
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15490,7 +16120,7 @@ ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; colo
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -16296,12 +16926,79 @@ Source: skills/aideui-skill/references/components/toolbar.md
 (props: PageTitleToolbarProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="overview"`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `variant` | 否 | `"overview" \| "collection" \| "detail" \| "action" \| undefined` |  |
-| `subtitle` | 否 | `string \| undefined` |  |
-| `askAi` | 否 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
-| `title` | 是 | `string` |  |
+| `variant` | 必填 | `"overview"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `secondaryAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="collection"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"collection"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="detail"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"detail"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 选填 | `PageTitleToolbarMenuAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="action"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"action"` |  |
+| `subtitle` | 不传 | `never` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `secondaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `primaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `省略 variant`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `variant` | 不传 | `never` |  |
+| `title` | 必填 | `string` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `breadcrumbs` | 选填 | `ReactNode` |  |
+| `actions` | 选填 | `ReactNode` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## PageTitleToolbarAction (type)
 
@@ -16347,11 +17044,147 @@ export type PageTitleToolbarPresetProps =
   | PageTitleToolbarActionProps;
 ```
 
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="overview"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"overview"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `secondaryAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="collection"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"collection"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="detail"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"detail"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 选填 | `PageTitleToolbarMenuAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="action"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"action"` |  |
+| `subtitle` | 不传 | `never` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `secondaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `primaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
 ## PageTitleToolbarProps (type)
 
 ```ts
 export type PageTitleToolbarProps = PageTitleToolbarPresetProps | PageTitleToolbarLegacyProps;
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `variant="overview"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"overview"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `secondaryAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="collection"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"collection"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 选填 | `PageTitleToolbarDateAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `menuAction` | 不传 | `never` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="detail"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"detail"` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 选填 | `PageTitleToolbarMenuAction \| undefined` |  |
+| `secondaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `primaryAction` | 选填 | `PageTitleToolbarAction \| undefined` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `variant="action"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `variant` | 必填 | `"action"` |  |
+| `subtitle` | 不传 | `never` |  |
+| `dateAction` | 不传 | `never` |  |
+| `menuAction` | 不传 | `never` |  |
+| `secondaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `primaryAction` | 必填 | `PageTitleToolbarAction` |  |
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `title` | 必填 | `string` |  |
+| `breadcrumbItems` | 必填 | `BreadcrumbItem[]` |  |
+| `color` | 选填 | `ToolbarColor \| undefined` |  |
+
+### `省略 variant`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `askAi` | 选填 | `AskAiProps \| undefined` | Optional AideUI Agent entry, with the same configuration as PageHeader. |
+| `variant` | 不传 | `never` |  |
+| `title` | 必填 | `string` |  |
+| `subtitle` | 选填 | `string \| undefined` |  |
+| `breadcrumbs` | 选填 | `ReactNode` |  |
+| `actions` | 选填 | `ReactNode` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## PageTitleToolbarVariant (type)
 
@@ -16497,7 +17330,7 @@ export type ToolbarProps = {
 ## ToolbarSelectDropdown (value)
 
 ```ts
-({ placeholder, value, fixedWidth, onClick, options, onChange, className, motion, }: { placeholder?: string; value?: string; fixedWidth?: boolean; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; motion?: MotionPreference; }) => JSX.Element
+({ placeholder, value, fixedWidth, onClick, options, onChange, ariaLabel, className, motion, }: { placeholder?: string; value?: string; fixedWidth?: boolean; ariaLabel?: string; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16505,6 +17338,7 @@ export type ToolbarProps = {
 | `placeholder` | 否 | `string \| undefined` |  |
 | `value` | 否 | `string \| undefined` |  |
 | `fixedWidth` | 否 | `boolean \| undefined` |  |
+| `ariaLabel` | 否 | `string \| undefined` | Accessible name for the trigger when the visible text alone does not describe it. |
 | `onClick` | 否 | `(() => void) \| undefined` | External click handler. If set, takes over (no built-in dropdown). |
 | `options` | 否 | `ToolbarSelectOption[] \| undefined` | Data-driven options. When set (and `onClick` not set), clicking pops the list. |
 | `onChange` | 否 | `((value: string) => void) \| undefined` |  |
@@ -16527,7 +17361,7 @@ export type ToolbarSelectionOptions = {
 ## ToolbarShowSelect (value)
 
 ```ts
-({ value, onClick, options, onChange, className, }: { value?: string; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; }) => JSX.Element
+({ value, onClick, options, onChange, className, locale, }: { value?: string; onClick?: () => void; options?: ToolbarSelectOption[]; onChange?: (value: string) => void; className?: string; locale?: PagingLocale; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16537,6 +17371,7 @@ export type ToolbarSelectionOptions = {
 | `options` | 否 | `ToolbarSelectOption[] \| undefined` |  |
 | `onChange` | 否 | `((value: string) => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `PagingLocale \| undefined` | 标签语言，默认中文。 |
 
 ## 选型
 
@@ -16658,7 +17493,7 @@ Source: skills/aideui-skill/references/components/tooltip.md
 | `aria-colindextext` | 否 | `string \| undefined` | Defines a human readable text alternative of aria-colindex. |
 | `aria-colspan` | 否 | `number \| undefined` | Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid. |
 | `aria-controls` | 否 | `string \| undefined` | Identifies the element (or elements) whose contents or presence are controlled by the current element. |
-| `aria-current` | 否 | `boolean \| "true" \| "false" \| "page" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
+| `aria-current` | 否 | `boolean \| "page" \| "true" \| "false" \| "step" \| "location" \| "date" \| "time" \| undefined` | Indicates the element that represents the current item within a container or set of related elements. |
 | `aria-describedby` | 否 | `string \| undefined` | Identifies the element (or elements) that describes the object. |
 | `aria-description` | 否 | `string \| undefined` | Defines a string value that describes or annotates the current element. |
 | `aria-details` | 否 | `string \| undefined` | Identifies the element that provides a detailed, extended description for the object. |
@@ -17097,27 +17932,55 @@ Source: skills/aideui-skill/references/components/tree-select.md
 (props: TreeSelectProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `nodes` | 是 | `TreeNode[]` |  |
-| `label` | 否 | `string \| undefined` |  |
-| `placeholder` | 否 | `string \| undefined` |  |
-| `searchable` | 否 | `boolean \| undefined` |  |
-| `defaultExpandedIds` | 否 | `string[] \| undefined` |  |
-| `clearable` | 否 | `boolean \| undefined` |  |
-| `disabled` | 否 | `boolean \| undefined` |  |
-| `errorMessage` | 否 | `string \| undefined` |  |
-| `name` | 否 | `string \| undefined` |  |
-| `color` | 否 | `FormAccentColor \| undefined` |  |
-| `shape` | 否 | `FloatingFieldShape \| undefined` |  |
-| `motion` | 否 | `MotionPreference \| undefined` |  |
-| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
-| `width` | 否 | `string \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
-| `multiple` | 否 | `boolean \| undefined` |  |
-| `value` | 否 | `string \| string[] \| null \| undefined` |  |
-| `defaultValue` | 否 | `string \| string[] \| null \| undefined` |  |
-| `onChange` | 否 | `((id: string \| null) => void) \| ((ids: string[]) => void) \| undefined` |  |
+| `nodes` | 必填 | `TreeNode[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `searchable` | 选填 | `boolean \| undefined` |  |
+| `defaultExpandedIds` | 选填 | `string[] \| undefined` |  |
+| `clearable` | 选填 | `boolean \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `name` | 选填 | `string \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `width` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| null \| undefined` |  |
+| `onChange` | 选填 | `((id: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `nodes` | 必填 | `TreeNode[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `searchable` | 选填 | `boolean \| undefined` |  |
+| `defaultExpandedIds` | 选填 | `string[] \| undefined` |  |
+| `clearable` | 选填 | `boolean \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `name` | 选填 | `string \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `width` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((ids: string[]) => void) \| undefined` |  |
 
 ## TreeSelectProps (type)
 
@@ -17127,6 +17990,71 @@ export type TreeSelectProps = TreeSelectBase & (
   /** Multiple: checking a parent selects its whole branch; reported ids include fully checked parents. */
   | { multiple: true; value?: string[]; defaultValue?: string[]; onChange?: (ids: string[]) => void }
 );
+```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `multiple=false（可省略）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `nodes` | 必填 | `TreeNode[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `searchable` | 选填 | `boolean \| undefined` |  |
+| `defaultExpandedIds` | 选填 | `string[] \| undefined` |  |
+| `clearable` | 选填 | `boolean \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `name` | 选填 | `string \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `width` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 选填 | `false \| undefined` |  |
+| `value` | 选填 | `string \| null \| undefined` |  |
+| `defaultValue` | 选填 | `string \| null \| undefined` |  |
+| `onChange` | 选填 | `((id: string \| null) => void) \| undefined` |  |
+
+### `multiple=true`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `nodes` | 必填 | `TreeNode[]` |  |
+| `label` | 选填 | `string \| undefined` |  |
+| `placeholder` | 选填 | `string \| undefined` |  |
+| `searchable` | 选填 | `boolean \| undefined` |  |
+| `defaultExpandedIds` | 选填 | `string[] \| undefined` |  |
+| `clearable` | 选填 | `boolean \| undefined` |  |
+| `disabled` | 选填 | `boolean \| undefined` |  |
+| `errorMessage` | 选填 | `string \| undefined` |  |
+| `name` | 选填 | `string \| undefined` |  |
+| `color` | 选填 | `FormAccentColor \| undefined` |  |
+| `shape` | 选填 | `FloatingFieldShape \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `locale` | 选填 | `"zh" \| "en" \| undefined` |  |
+| `width` | 选填 | `string \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `multiple` | 必填 | `true` |  |
+| `value` | 选填 | `string[] \| undefined` |  |
+| `defaultValue` | 选填 | `string[] \| undefined` |  |
+| `onChange` | 选填 | `((ids: string[]) => void) \| undefined` |  |
+
+---
+
+Source: skills/aideui-skill/references/components/use-local-page.md
+
+# use-local-page
+
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/use-local-page.ts`；core **0.15.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## useLocalPage (value)
+
+```ts
+<T>(items: readonly T[], pageSize: number) => { rows: T[]; currentPage: number; totalPages: number; firstRow: number; lastRow: number; onPageChange(next: number): void; }
 ```
 
 ---
@@ -17178,50 +18106,6 @@ Source: skills/aideui-skill/references/components/utils.md
 ```ts
 (...classes: (string | undefined | null | false)[]) => string
 ```
-
-| 属性 | 必填 | 类型 | 说明 |
-|---|---|---|---|
-| `length` | 是 | `number` | Gets or sets the length of the array. This is a number one higher than the highest index in the array. |
-| `toString` | 是 | `() => string` | Returns a string representation of an array. |
-| `toLocaleString` | 是 | `{ (): string; (locales: string \| string[], options?: Intl.NumberFormatOptions & Intl.DateTimeFormatOptions): string; }` | Returns a string representation of an array. The elements are converted to string using their toLocaleString methods. |
-| `pop` | 是 | `() => string \| false \| null \| undefined` | Removes the last element from an array and returns it. If the array is empty, undefined is returned and the array is not modified. |
-| `push` | 是 | `(...items: (string \| false \| null \| undefined)[]) => number` | Appends new elements to the end of an array, and returns the new length of the array. |
-| `concat` | 是 | `{ (...items: ConcatArray<string \| false \| null \| undefined>[]): (string \| false \| null \| undefined)[]; (...items: (string \| false \| ConcatArray<string \| false \| null \| undefined> \| null \| undefined)[]): (string \| false \| null \| undefined)[]; }` | Combines two or more arrays. This method returns a new array without modifying any existing arrays. |
-| `join` | 是 | `(separator?: string) => string` | Adds all the elements of an array into a string, separated by the specified separator string. |
-| `reverse` | 是 | `() => (string \| false \| null \| undefined)[]` | Reverses the elements in an array in place. This method mutates the array and returns a reference to the same array. |
-| `shift` | 是 | `() => string \| false \| null \| undefined` | Removes the first element from an array and returns it. If the array is empty, undefined is returned and the array is not modified. |
-| `slice` | 是 | `(start?: number, end?: number) => (string \| false \| null \| undefined)[]` | Returns a copy of a section of an array. For both start and end, a negative index can be used to indicate an offset from the end of the array. For example, -2 refers to the second to last element of the array. |
-| `sort` | 是 | `(compareFn?: ((a: string \| false \| null \| undefined, b: string \| false \| null \| undefined) => number) \| undefined) => (string \| false \| null \| undefined)[]` | Sorts an array in place. This method mutates the array and returns a reference to the same array. |
-| `splice` | 是 | `{ (start: number, deleteCount?: number): (string \| false \| null \| undefined)[]; (start: number, deleteCount: number, ...items: (string \| false \| null \| undefined)[]): (string \| false \| null \| undefined)[]; }` | Removes elements from an array and, if necessary, inserts new elements in their place, returning the deleted elements. |
-| `unshift` | 是 | `(...items: (string \| false \| null \| undefined)[]) => number` | Inserts new elements at the start of an array, and returns the new length of the array. |
-| `indexOf` | 是 | `(searchElement: string \| false \| null \| undefined, fromIndex?: number) => number` | Returns the index of the first occurrence of a value in an array, or -1 if it is not present. |
-| `lastIndexOf` | 是 | `(searchElement: string \| false \| null \| undefined, fromIndex?: number) => number` | Returns the index of the last occurrence of a specified value in an array, or -1 if it is not present. |
-| `every` | 是 | `{ <S extends string \| false \| null \| undefined>(predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => unknown, thisArg?: any): boolean; }` | Determines whether all the members of an array satisfy the specified test. |
-| `some` | 是 | `(predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => unknown, thisArg?: any) => boolean` | Determines whether the specified callback function returns true for any element of an array. |
-| `forEach` | 是 | `(callbackfn: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => void, thisArg?: any) => void` | Performs the specified action for each element in an array. |
-| `map` | 是 | `<U>(callbackfn: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => U, thisArg?: any) => U[]` | Calls a defined callback function on each element of an array, and returns an array that contains the results. |
-| `filter` | 是 | `{ <S extends string \| false \| null \| undefined>(predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => value is S, thisArg?: any): S[]; (predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => unknown, thisArg?: any): (string \| false \| null \| undefined)[]; }` | Returns the elements of an array that meet the condition specified in a callback function. |
-| `reduce` | 是 | `{ (callbackfn: (previousValue: string \| false \| null \| undefined, currentValue: string \| false \| null \| undefined, currentIndex: number, array: (string \| false \| null \| undefined)[]) => string \| false \| null \| undefined): string \| false \| null \| undefined; (callbackfn: (previousValue: string \| false \| null \| undefined, currentValue: string \| false \| null \| undefined, currentIndex: number, array: (string \| false \| null \| undefined)[]) => string \| false \| null \| undefined, initialValue: string \| false \| null \| undefined): string \| false \| null \| undefined; <U>(callbackfn: (previousValue: U, currentValue: string \| false \| null \| undefined, currentIndex: number, array: (string \| false \| null \| undefined)[]) => U, initialValue: U): U; }` | Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function. |
-| `reduceRight` | 是 | `{ (callbackfn: (previousValue: string \| false \| null \| undefined, currentValue: string \| false \| null \| undefined, currentIndex: number, array: (string \| false \| null \| undefined)[]) => string \| false \| null \| undefined): string \| false \| null \| undefined; (callbackfn: (previousValue: string \| false \| null \| undefined, currentValue: string \| false \| null \| undefined, currentIndex: number, array: (string \| false \| null \| undefined)[]) => string \| false \| null \| undefined, initialValue: string \| false \| null \| undefined): string \| false \| null \| undefined; <U>(callbackfn: (previousValue: U, currentValue: string \| false \| null \| undefined, currentIndex: number, array: (string \| false \| null \| undefined)[]) => U, initialValue: U): U; }` | Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function. |
-| `find` | 是 | `{ <S extends string \| false \| null \| undefined>(predicate: (value: string \| false \| null \| undefined, index: number, obj: (string \| false \| null \| undefined)[]) => value is S, thisArg?: any): S \| undefined; (predicate: (value: string \| false \| null \| undefined, index: number, obj: (string \| false \| null \| undefined)[]) => unknown, thisArg?: any): string \| false \| null \| undefined; }` | Returns the value of the first element in the array where predicate is true, and undefined otherwise. |
-| `findIndex` | 是 | `(predicate: (value: string \| false \| null \| undefined, index: number, obj: (string \| false \| null \| undefined)[]) => unknown, thisArg?: any) => number` | Returns the index of the first element in the array where predicate is true, and -1 otherwise. |
-| `fill` | 是 | `(value: string \| false \| null \| undefined, start?: number, end?: number) => (string \| false \| null \| undefined)[]` | Changes all array elements from `start` to `end` index to a static `value` and returns the modified array |
-| `copyWithin` | 是 | `(target: number, start: number, end?: number) => (string \| false \| null \| undefined)[]` | Returns the this object after copying a section of the array identified by start and end to the same array starting at position target |
-| `entries` | 是 | `() => ArrayIterator<[number, string \| false \| null \| undefined]>` | Returns an iterable of key, value pairs for every entry in the array |
-| `keys` | 是 | `() => ArrayIterator<number>` | Returns an iterable of keys in the array |
-| `values` | 是 | `() => ArrayIterator<string \| false \| null \| undefined>` | Returns an iterable of values in the array |
-| `includes` | 是 | `(searchElement: string \| false \| null \| undefined, fromIndex?: number) => boolean` | Determines whether an array includes a certain element, returning true or false as appropriate. |
-| `flatMap` | 是 | `<U, This = undefined>(callback: (this: This, value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => U \| readonly U[], thisArg?: This \| undefined) => U[]` | Calls a defined callback function on each element of an array. Then, flattens the result into a new array. This is identical to a map followed by flat with depth 1. |
-| `flat` | 是 | `<A, D extends number = 1>(this: A, depth?: D \| undefined) => FlatArray<A, D>[]` | Returns a new array with all sub-array elements concatenated into it recursively up to the specified depth. |
-| `at` | 是 | `(index: number) => string \| false \| null \| undefined` | Returns the item located at the specified index. |
-| `findLast` | 是 | `{ <S extends string \| false \| null \| undefined>(predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => value is S, thisArg?: any): S \| undefined; (predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => unknown, thisArg?: any): string \| false \| null \| undefined; }` | Returns the value of the last element in the array where predicate is true, and undefined otherwise. |
-| `findLastIndex` | 是 | `(predicate: (value: string \| false \| null \| undefined, index: number, array: (string \| false \| null \| undefined)[]) => unknown, thisArg?: any) => number` | Returns the index of the last element in the array where predicate is true, and -1 otherwise. |
-| `toReversed` | 是 | `() => (string \| false \| null \| undefined)[]` | Returns a copy of an array with its elements reversed. |
-| `toSorted` | 是 | `(compareFn?: ((a: string \| false \| null \| undefined, b: string \| false \| null \| undefined) => number) \| undefined) => (string \| false \| null \| undefined)[]` | Returns a copy of an array with its elements sorted. |
-| `toSpliced` | 是 | `{ (start: number, deleteCount: number, ...items: (string \| false \| null \| undefined)[]): (string \| false \| null \| undefined)[]; (start: number, deleteCount?: number): (string \| false \| null \| undefined)[]; }` | Copies an array and removes elements and, if necessary, inserts new elements in their place. Returns the copied array. Copies an array and removes elements while returning the remaining elements. |
-| `with` | 是 | `(index: number, value: string \| false \| null \| undefined) => (string \| false \| null \| undefined)[]` | Copies an array, then overwrites the value at the provided index with the given value. If the index is negative, then it replaces from the end of the array. |
-| `__@iterator@34` | 是 | `() => ArrayIterator<string \| false \| null \| undefined>` | Iterator |
-| `__@unscopables@36` | 是 | `{ [x: number]: boolean \| undefined; length?: boolean \| undefined; toString?: boolean \| undefined; toLocaleString?: boolean \| undefined; pop?: boolean \| undefined; push?: boolean \| undefined; concat?: boolean \| undefined; join?: boolean \| undefined; reverse?: boolean \| undefined; shift?: boolean \| undefined; slice?: boolean \| undefined; sort?: boolean \| undefined; splice?: boolean \| undefined; unshift?: boolean \| undefined; indexOf?: boolean \| undefined; lastIndexOf?: boolean \| undefined; every?: boolean \| undefined; some?: boolean \| undefined; forEach?: boolean \| undefined; map?: boolean \| undefined; filter?: boolean \| undefined; reduce?: boolean \| undefined; reduceRight?: boolean \| undefined; find?: boolean \| undefined; findIndex?: boolean \| undefined; fill?: boolean \| undefined; copyWithin?: boolean \| undefined; entries?: boolean \| undefined; keys?: boolean \| undefined; values?: boolean \| undefined; includes?: boolean \| undefined; flatMap?: boolean \| undefined; flat?: boolean \| undefined; at?: boolean \| undefined; findLast?: boolean \| undefined; findLastIndex?: boolean \| undefined; toReversed?: boolean \| undefined; toSorted?: boolean \| undefined; toSpliced?: boolean \| undefined; with?: boolean \| undefined; [Symbol.iterator]?: boolean \| undefined; readonly [Symbol.unscopables]?: boolean \| undefined; }` | Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement. |
 
 ---
 

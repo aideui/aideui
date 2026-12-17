@@ -11,7 +11,7 @@ export default function DashboardBuilderGallery() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 lg:px-8">
         <header className="flex flex-col gap-3 mb-10">
-          <h1 className="text-4xl font-bold tracking-fg text-fg-black">Dashboard Builder</h1>
+          <h1 className="wrap-anywhere text-4xl font-bold tracking-fg text-fg-black">Dashboard Builder</h1>
           <p className="max-w-2xl text-base leading-7 text-fg-grey-700">
             8 种后台模板外壳，颜色和布局搭配好的。挑一个顺眼的开搞，往里面填业务内容就行。
           </p>
@@ -36,7 +36,7 @@ export default function DashboardBuilderGallery() {
                 />
               </div>
               <div className="flex flex-col gap-3 p-6">
-                <h2 className="text-lg font-bold tracking-fg text-fg-black">{v.title}</h2>
+                <h2 className="wrap-anywhere text-lg font-bold tracking-fg text-fg-black">{v.title}</h2>
                 <p className="text-sm leading-6 text-fg-grey-700">{v.subtitle}</p>
                 <div className="mt-2 flex items-center gap-1 text-sm font-medium text-fg-violet">
                   打开模板
