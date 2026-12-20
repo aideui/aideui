@@ -8,6 +8,24 @@
         "description": ""
       },
       {
+        "name": "onCreate",
+        "optional": true,
+        "type": "((label: string) => ComboboxOption | null) | undefined",
+        "description": "Add the returned item to options in this callback. Return null to cancel."
+      },
+      {
+        "name": "highlightMatches",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "footer",
+        "optional": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
         "name": "label",
         "optional": true,
         "type": "string | undefined",
@@ -118,6 +136,24 @@
             "name": "options",
             "optional": false,
             "type": "ComboboxOption[]",
+            "description": ""
+          },
+          {
+            "name": "onCreate",
+            "optional": true,
+            "type": "((label: string) => ComboboxOption | null) | undefined",
+            "description": "Add the returned item to options in this callback. Return null to cancel."
+          },
+          {
+            "name": "highlightMatches",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "footer",
+            "optional": true,
+            "type": "ReactNode",
             "description": ""
           },
           {
@@ -234,6 +270,24 @@
             "description": ""
           },
           {
+            "name": "onCreate",
+            "optional": true,
+            "type": "((label: string) => ComboboxOption | null) | undefined",
+            "description": "Add the returned item to options in this callback. Return null to cancel."
+          },
+          {
+            "name": "highlightMatches",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "footer",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
             "name": "label",
             "optional": true,
             "type": "string | undefined",
@@ -333,6 +387,387 @@
             "name": "onChange",
             "optional": true,
             "type": "((value: string[]) => void) | undefined",
+            "description": ""
+          }
+        ]
+      }
+    ]
+  },
+  "FullCalendar": {
+    "props": [
+      {
+        "name": "enableYearView",
+        "optional": true,
+        "type": "false | undefined | true",
+        "description": ""
+      },
+      {
+        "name": "view",
+        "optional": true,
+        "type": "CalendarView | undefined | ScheduleView",
+        "description": ""
+      },
+      {
+        "name": "onViewChange",
+        "optional": true,
+        "type": "((view: CalendarView) => void) | undefined | ((view: ScheduleView) => void)",
+        "description": ""
+      },
+      {
+        "name": "color",
+        "optional": true,
+        "type": "AccentColor | undefined",
+        "description": ""
+      },
+      {
+        "name": "year",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Shown until the user moves the calendar."
+      },
+      {
+        "name": "month",
+        "optional": true,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "day",
+        "optional": true,
+        "type": "number | undefined",
+        "description": ""
+      },
+      {
+        "name": "events",
+        "optional": true,
+        "type": "CalendarEvent[] | undefined",
+        "description": ""
+      },
+      {
+        "name": "schedule",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "now",
+        "optional": true,
+        "type": "Date | undefined",
+        "description": "Override the local clock for demonstrations and replay."
+      },
+      {
+        "name": "detailPanel",
+        "optional": true,
+        "type": "ReactNode",
+        "description": "Floating detail overlay. Pass ReactNode to show, omit to hide."
+      },
+      {
+        "name": "onCloseDetail",
+        "optional": true,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onEdit",
+        "optional": true,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "onMore",
+        "optional": true,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      }
+    ],
+    "branches": [
+      {
+        "label": "分支 1",
+        "props": [
+          {
+            "name": "enableYearView",
+            "optional": true,
+            "type": "false | undefined",
+            "description": ""
+          },
+          {
+            "name": "view",
+            "optional": true,
+            "type": "CalendarView | undefined",
+            "description": ""
+          },
+          {
+            "name": "onViewChange",
+            "optional": true,
+            "type": "((view: CalendarView) => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "AccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "year",
+            "optional": true,
+            "type": "number | undefined",
+            "description": "Shown until the user moves the calendar."
+          },
+          {
+            "name": "month",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "day",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "events",
+            "optional": true,
+            "type": "CalendarEvent[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "schedule",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "now",
+            "optional": true,
+            "type": "Date | undefined",
+            "description": "Override the local clock for demonstrations and replay."
+          },
+          {
+            "name": "detailPanel",
+            "optional": true,
+            "type": "ReactNode",
+            "description": "Floating detail overlay. Pass ReactNode to show, omit to hide."
+          },
+          {
+            "name": "onCloseDetail",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "onEdit",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "onMore",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "分支 2",
+        "props": [
+          {
+            "name": "enableYearView",
+            "optional": false,
+            "type": "true",
+            "description": ""
+          },
+          {
+            "name": "view",
+            "optional": true,
+            "type": "ScheduleView | undefined",
+            "description": ""
+          },
+          {
+            "name": "onViewChange",
+            "optional": true,
+            "type": "((view: ScheduleView) => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "AccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "year",
+            "optional": true,
+            "type": "number | undefined",
+            "description": "Shown until the user moves the calendar."
+          },
+          {
+            "name": "month",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "day",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "events",
+            "optional": true,
+            "type": "CalendarEvent[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "schedule",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "now",
+            "optional": true,
+            "type": "Date | undefined",
+            "description": "Override the local clock for demonstrations and replay."
+          },
+          {
+            "name": "detailPanel",
+            "optional": true,
+            "type": "ReactNode",
+            "description": "Floating detail overlay. Pass ReactNode to show, omit to hide."
+          },
+          {
+            "name": "onCloseDetail",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "onEdit",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "onMore",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "label": "分支 3",
+        "props": [
+          {
+            "name": "enableYearView",
+            "optional": true,
+            "type": "undefined",
+            "description": ""
+          },
+          {
+            "name": "view",
+            "optional": true,
+            "type": "ScheduleView | undefined",
+            "description": ""
+          },
+          {
+            "name": "onViewChange",
+            "optional": true,
+            "type": "undefined",
+            "description": ""
+          },
+          {
+            "name": "color",
+            "optional": true,
+            "type": "AccentColor | undefined",
+            "description": ""
+          },
+          {
+            "name": "year",
+            "optional": true,
+            "type": "number | undefined",
+            "description": "Shown until the user moves the calendar."
+          },
+          {
+            "name": "month",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "day",
+            "optional": true,
+            "type": "number | undefined",
+            "description": ""
+          },
+          {
+            "name": "events",
+            "optional": true,
+            "type": "CalendarEvent[] | undefined",
+            "description": ""
+          },
+          {
+            "name": "schedule",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "now",
+            "optional": true,
+            "type": "Date | undefined",
+            "description": "Override the local clock for demonstrations and replay."
+          },
+          {
+            "name": "detailPanel",
+            "optional": true,
+            "type": "ReactNode",
+            "description": "Floating detail overlay. Pass ReactNode to show, omit to hide."
+          },
+          {
+            "name": "onCloseDetail",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "onEdit",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "onMore",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
             "description": ""
           }
         ]
@@ -1289,6 +1724,12 @@
   "ToggleGroup": {
     "props": [
       {
+        "name": "variant",
+        "optional": true,
+        "type": "\"tray\" | \"chips\" | undefined",
+        "description": ""
+      },
+      {
         "name": "options",
         "optional": false,
         "type": "ToggleGroupOption[]",
@@ -1348,6 +1789,12 @@
         "label": "multiple=false（可省略）",
         "props": [
           {
+            "name": "variant",
+            "optional": true,
+            "type": "\"tray\" | \"chips\" | undefined",
+            "description": ""
+          },
+          {
             "name": "options",
             "optional": false,
             "type": "ToggleGroupOption[]",
@@ -1406,6 +1853,12 @@
       {
         "label": "multiple=true",
         "props": [
+          {
+            "name": "variant",
+            "optional": true,
+            "type": "\"tray\" | \"chips\" | undefined",
+            "description": ""
+          },
           {
             "name": "options",
             "optional": false,

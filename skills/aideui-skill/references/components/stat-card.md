@@ -1,12 +1,12 @@
 # stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stat-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stat-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## StatCard (value)
 
 ```ts
-({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
+({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, lowerIsBetter, chart, chartPosition, href, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" | "beside"; href?: string; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -19,6 +19,10 @@
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `trend` | 否 | `string \| undefined` |  |
 | `trendDirection` | 否 | `TrendDirection \| undefined` |  |
+| `lowerIsBetter` | 否 | `boolean \| undefined` | Invert the trend colors without changing the direction arrow. |
+| `chart` | 否 | `ReactNode` |  |
+| `chartPosition` | 否 | `"below" \| "beside" \| undefined` |  |
+| `href` | 否 | `string \| undefined` | Link the card title and surface to the metric detail. |
 | `subtitle` | 否 | `string \| undefined` |  |
 | `theme` | 否 | `StatCardTheme \| undefined` |  |
 | `size` | 否 | `"lg" \| "sm" \| "wide" \| undefined` |  |
@@ -47,3 +51,7 @@ export type StatCardProps = Parameters<typeof StatCard>[0];
 ## 看板密度
 
 看板使用 `density="compact"`，不要复制私有 `!important` 覆盖。省略 density 保持默认外观；完整九类卡片对照见 `/cases/dashboard-kit`。公开类型 `CardDensity` 与对应 `*Props` 可从 core 导入。
+
+## 用量趋势
+
+- lowerIsBetter 翻转趋势颜色，方向仍表示实际变化。自定义图表可传 chart，chartPosition 可设为 beside，href 可链接至明细。

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metrics-dashboard",
+  "type": "registry:block",
+  "title": "销售指标分析",
+  "description": "切换销售指标和统计周期，对比趋势、查看产品和渠道排名并导出数据。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "看板首屏",
+    "screens": [
+      {
+        "href": "/templates/dashboards/analytics",
+        "title": "经营分析看板"
+      }
+    ],
+    "example": "import { MetricsDashboard } from \"@/components/blocks/metrics-dashboard\";\n\nexport default function Example() {\n  return (<MetricsDashboard />);\n}\n",
+    "props": [
+      {
+        "component": "MetricsDashboard",
+        "properties": [
+          {
+            "name": "entries",
+            "required": false,
+            "type": "SalesEntry[] | undefined"
+          },
+          {
+            "name": "onExport",
+            "required": false,
+            "type": "((rows: SalesEntry[]) => void) | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "Button",
+        "StatCard",
+        "TrendChart",
+        "cn"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/metrics-dashboard/metrics-dashboard.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/metrics-dashboard.tsx",
+      "content": "\"use client\";\nimport { useEffect, useState } from \"react\";\nimport { Button, StatCard, TrendChart, cn } from \"@aideui/core\";\n\nexport interface SalesEntry {\n  date: string;\n  product: string;\n  channel: string;\n  revenue: number;\n  orders: number;\n  refunds: number;\n}\nexport interface MetricsDashboardProps {\n  entries?: SalesEntry[];\n  onExport?: (rows: SalesEntry[]) => void;\n}\nconst sample = Array.from({ length: 180 }, (_, i) =>\n  Array.from({ length: 4 }, (_, j) => {\n    const orders = 10 + ((i * 7 + j * 13) % 35) + Math.floor(i / 13);\n    return {\n      date: new Date(Date.UTC(2026, 5, 21 + i)).toISOString().slice(0, 10),\n      product: [\"轻量背包\", \"运动水杯\", \"旅行套装\", \"便携雨伞\"][j],\n      channel: [\"线上商店\", \"门店\", \"合作渠道\"][(i + j) % 3],\n      orders,\n      revenue: orders * [129, 49, 219, 59][j],\n      refunds: (i + j) % 3,\n    };\n  }),\n).flat();\nconst labels = [\"销售收入\", \"订单数\", \"客单价\", \"退款率\"];\nfunction value(rows: SalesEntry[], i: number) {\n  const revenue = rows.reduce((n, r) => n + r.revenue, 0);\n  const orders = rows.reduce((n, r) => n + r.orders, 0);\n  return [\n    revenue,\n    orders,\n    orders ? revenue / orders : 0,\n    orders ? rows.reduce((n, r) => n + r.refunds, 0) / orders : 0,\n  ][i];\n}\nfunction format(i: number): Intl.NumberFormatOptions {\n  if (i === 1) return {};\n  if (i === 3) return { style: \"percent\", maximumFractionDigits: 1 };\n  return {\n    style: \"currency\",\n    currency: \"CNY\",\n    maximumFractionDigits: i === 0 ? 0 : 2,\n    minimumFractionDigits: i === 0 ? 0 : 2,\n  };\n}\nfunction csv(rows: SalesEntry[]) {\n  const escape = (v: string | number) =>\n    '\"' +\n    String(v)\n      .replace(/^[=+@\\-\\t\\r]/, \"'$&\")\n      .replace(/\"/g, '\"\"') +\n    '\"';\n  const content = [\n    \"日期,产品,渠道,收入,订单,退款\",\n    ...rows.map((r) => [r.date, r.product, r.channel, r.revenue, r.orders, r.refunds].map(escape).join(\",\")),\n  ].join(\"\\r\\n\");\n  const a = document.createElement(\"a\");\n  a.href = URL.createObjectURL(new Blob([\"\\ufeff\" + content], { type: \"text/csv;charset=utf-8\" }));\n  a.download = \"销售明细.csv\";\n  a.click();\n  setTimeout(() => URL.revokeObjectURL(a.href), 1000);\n}\nexport function MetricsDashboard({ entries = sample, onExport = csv }: MetricsDashboardProps) {\n  const [days, range] = useState(30);\n  const [selected, choose] = useState(0);\n  const [compare, toggle] = useState(false);\n  const [bars, switchChart] = useState(false);\n  const [ready, start] = useState(false);\n  const [point, inspect] = useState<number | null>(null);\n  useEffect(() => {\n    const timer = setTimeout(() => start(true), 40);\n    return () => clearTimeout(timer);\n  }, []);\n  const grouped = new Map<string, SalesEntry[]>();\n  for (const r of entries) {\n    const list = grouped.get(r.date) ?? [];\n    list.push(r);\n    grouped.set(r.date, list);\n  }\n  const dates = [...grouped.keys()].sort();\n  const period = dates.slice(-days),\n    previous = dates.slice(-2 * days, -days);\n  const current = period.flatMap((day) => grouped.get(day) ?? []);\n  const prior = previous.flatMap((day) => grouped.get(day) ?? []);\n  const enough = previous.length === period.length && period.length > 0;\n  function ranking(field: \"product\" | \"channel\") {\n    const groups = new Map<string, SalesEntry[]>();\n    for (const r of current) {\n      const list = groups.get(r[field]) ?? [];\n      list.push(r);\n      groups.set(r[field], list);\n    }\n    const rows = [...groups]\n      .map(([name, items]) => ({ name, n: value(items, selected) }))\n      .sort((a, b) => b.n - a.n)\n      .slice(0, 5);\n    return (\n      <article className=\"min-w-0 rounded-xl bg-background p-4\">\n        <h3 className=\"mb-3 flex justify-between gap-2 font-semibold\">\n          {field === \"product\" ? \"热门产品\" : \"渠道排名\"}\n          <span className=\"text-xs font-normal text-fg-grey-600\">{labels[selected]}</span>\n        </h3>\n        <ol className=\"space-y-2\">\n          {rows.map(({ name, n }) => (\n            <li key={name} className=\"relative flex items-center justify-between gap-2 px-2 py-1.5\">\n              <span\n                aria-hidden\n                className=\"absolute inset-y-0 left-0 rounded bg-fg-blue/10 motion-safe:transition-[width] motion-safe:duration-500\"\n                style={{ width: (rows[0].n ? Math.max(0, n / rows[0].n) * 100 : 0) + \"%\" }}\n              />\n              <span className=\"relative truncate\">{name}</span>\n              <strong className=\"relative tabular-nums\">{n.toLocaleString(\"zh-CN\", format(selected))}</strong>\n            </li>\n          ))}\n        </ol>\n      </article>\n    );\n  }\n  return (\n    <section aria-label=\"销售指标分析\" className=\"mx-auto max-w-6xl space-y-4 text-sm\">\n      <header className=\"flex flex-wrap items-center justify-between gap-2\">\n        <h2 className=\"text-lg font-semibold\">销售概览</h2>\n        <div className=\"flex flex-wrap items-center gap-1\">\n          {[7, 30, 90].map((n) => (\n            <button\n              key={n}\n              type=\"button\"\n              className=\"cursor-pointer rounded-lg px-2 py-1 aria-pressed:bg-background aria-pressed:text-fg-blue\"\n              aria-pressed={days === n}\n              onClick={() => {\n                range(n);\n                inspect(null);\n              }}\n            >\n              近 {n} 天\n            </button>\n          ))}\n          <Button variant=\"secondary\" size=\"sm\" disabled={!current.length} onClick={() => onExport(current)}>\n            导出\n          </Button>\n        </div>\n      </header>\n      <div className=\"grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4\">\n        {labels.map((label, i) => {\n          const n = value(current, i),\n            last = value(prior, i);\n          return (\n            <div\n              key={label}\n              className={cn(\"relative min-w-0 rounded-card\", selected === i && \"ring-2 ring-fg-blue\")}\n            >\n              <StatCard\n                title={label}\n                density=\"compact\"\n                width=\"full\"\n                value={ready ? n : 0}\n                animateValue\n                numberFormat={format(i)}\n                lowerIsBetter={i === 3}\n                trend={enough && last ? Math.abs((n / last - 1) * 100).toFixed(1) + \"%\" : undefined}\n                trendDirection={n >= last ? \"up\" : \"down\"}\n                subtitle={enough ? \"较上期\" : \"上期数据不足\"}\n              />\n              <button\n                type=\"button\"\n                aria-label={label}\n                aria-pressed={selected === i}\n                className=\"absolute inset-0 z-20 cursor-pointer rounded-card\"\n                onClick={() => {\n                  choose(i);\n                  inspect(null);\n                }}\n              />\n            </div>\n          );\n        })}\n      </div>\n      <article className=\"min-w-0 space-y-4 rounded-xl bg-background p-4\">\n        <div className=\"flex flex-wrap items-center gap-2\">\n          <strong className=\"mr-auto\">{labels[selected]}</strong>\n          {[\"面积图\", \"柱状图\"].map((name, i) => (\n            <button\n              type=\"button\"\n              key={name}\n              className=\"cursor-pointer rounded-md px-2 py-1 aria-pressed:bg-fg-grey-100\"\n              aria-pressed={bars === !!i}\n              onClick={() => switchChart(!!i)}\n            >\n              {name}\n            </button>\n          ))}\n          <label className=\"flex items-center gap-1\">\n            <input\n              type=\"checkbox\"\n              checked={compare && enough}\n              disabled={!enough}\n              onChange={(e) => toggle(e.target.checked)}\n            />\n            对比上期\n          </label>\n        </div>\n        <TrendChart\n          label={labels[selected]}\n          formatOptions={format(selected)}\n          variant={bars ? \"bar\" : \"area\"}\n          activeIndex={point}\n          onActiveIndexChange={inspect}\n          className=\"motion-safe:animate-[forge-fade-up_450ms_ease-out]\"\n          points={period.map((day, i) => ({\n            label: day.slice(5),\n            value: ready ? value(grouped.get(day) ?? [], selected) : 0,\n            previous: compare && enough ? value(grouped.get(previous[i]) ?? [], selected) : undefined,\n          }))}\n        />\n      </article>\n      <div className=\"grid gap-4 md:grid-cols-2\">\n        {ranking(\"product\")}\n        {ranking(\"channel\")}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

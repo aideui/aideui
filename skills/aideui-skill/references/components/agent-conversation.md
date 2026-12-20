@@ -1,6 +1,6 @@
 # agent-conversation
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-conversation.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-conversation.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentMessage (value)
@@ -119,13 +119,17 @@ export type ConversationProps = {
 ## MessageActions (value)
 
 ```ts
-({ copyText, onRetry, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
+({ copyText, onRetry, retrying, reading, onReadChange, confirmReason, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `copyText` | 否 | `string \| undefined` | Text copied by the copy action; omit to hide copy. |
 | `onRetry` | 否 | `(() => void) \| undefined` |  |
+| `retrying` | 否 | `boolean \| undefined` |  |
+| `onReadChange` | 否 | `((reading: boolean) => void) \| undefined` | A controlled read-aloud action. The host owns playback. |
+| `reading` | 否 | `boolean \| undefined` |  |
+| `confirmReason` | 否 | `boolean \| undefined` | Wait for explicit submission instead of sending on first selection. |
 | `onFeedback` | 否 | `((value: MessageFeedback) => void) \| undefined` |  |
 | `feedback` | 否 | `MessageFeedback \| undefined` |  |
 | `versions` | 否 | `{ current: number; total: number; onChange: (index: number) => void; } \| undefined` | Regenerated replies: shows "2/3" with previous and next. `current` is 0-based. |
@@ -143,6 +147,12 @@ export type MessageActionsProps = {
   /** Text copied by the copy action; omit to hide copy. */
   copyText?: string;
   onRetry?: () => void;
+  retrying?: boolean;
+  /** A controlled read-aloud action. The host owns playback. */
+  onReadChange?: (reading: boolean) => void;
+  reading?: boolean;
+  /** Wait for explicit submission instead of sending on first selection. */
+  confirmReason?: boolean;
   onFeedback?: (value: MessageFeedback) => void;
   feedback?: MessageFeedback;
   /** Regenerated replies: shows "2/3" with previous and next. `current` is 0-based. */

@@ -1,6 +1,6 @@
 # agent-run
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-run.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-run.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentPlan (value)
@@ -117,6 +117,7 @@ export type ProgressStep = { id: string; title: string; status: "running" | "wai
 
 ```ts
 export type TrailStep = {
+  icon?: ReactNode;
   id: string;
   title: string;
   status: AgentStepStatus;
@@ -140,7 +141,7 @@ export type TrailSubstep = { id: string; title: string; status: AgentStepStatus;
 ## 选型
 
 - 执行前给用户改计划 → `AgentPlan`
-- 执行中看步骤、子步骤和等待确认 → `AgentTrail`
+- 执行中看步骤、子步骤和等待确认 → `AgentTrail`。用 icon 标记工具，waiting 承载审批操作。
 - AideUI Agent 运行时的步骤 → `RunProgress`
 
 不要用：

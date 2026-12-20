@@ -1,12 +1,12 @@
 # selection-control
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/selection-control.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/selection-control.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckboxWithLabel (value)
 
 ```ts
-({ checked, motion, onChange, label, color, checkboxPosition, icon, avatar, dotColor, disabled: ownDisabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
+({ checked, motion, onChange, label, description, errorMessage, card, color, checkboxPosition, icon, avatar, dotColor, disabled: ownDisabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; description?: string; errorMessage?: string; card?: boolean; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -17,6 +17,9 @@
 | `name` | 否 | `string \| undefined` | Form field name; submits `value` (default "on") when checked. |
 | `value` | 否 | `string \| undefined` |  |
 | `label` | 是 | `string` |  |
+| `description` | 否 | `string \| undefined` |  |
+| `errorMessage` | 否 | `string \| undefined` |  |
+| `card` | 否 | `boolean \| undefined` |  |
 | `color` | 否 | `FormAccentColor \| undefined` |  |
 | `checkboxPosition` | 否 | `"left" \| "right" \| undefined` |  |
 | `icon` | 否 | `ReactNode` |  |
@@ -66,7 +69,7 @@ export type ControlColor = FormAccentColor;
 ## Toggle (value)
 
 ```ts
-({ checked, defaultChecked, motion, onChange, color, disabled: ownDisabled, size, ariaLabel, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
+({ checked, defaultChecked, motion, onChange, color, disabled: ownDisabled, size, ariaLabel, descriptionId, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -79,6 +82,7 @@ export type ControlColor = FormAccentColor;
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `descriptionId` | 否 | `string \| undefined` |  |
 | `draggable` | 否 | `boolean \| undefined` | Allow dragging the thumb; clicking and keyboard activation remain available. |
 | `thumbIcon` | 否 | `ReactNode` |  |
 | `name` | 否 | `string \| undefined` | Form field name; submits `value` (default "on") when on. |
@@ -97,6 +101,7 @@ export type ToggleProps = {
   disabled?: boolean;
   size?: "sm" | "md";
   ariaLabel?: string;
+  descriptionId?: string;
   /** Allow dragging the thumb; clicking and keyboard activation remain available. */
   draggable?: boolean;
   thumbIcon?: ReactNode;

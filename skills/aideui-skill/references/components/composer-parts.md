@@ -1,6 +1,6 @@
 # composer-parts
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer-parts.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer-parts.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AttachmentItem (type)
@@ -97,7 +97,7 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 ## RunControls (value)
 
 ```ts
-({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, locale, motion, className }: RunControlsProps) => JSX.Element
+({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, onQueue, mode, onModeChange, locale, motion, className }: RunControlsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -111,7 +111,10 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 | `onResume` | 否 | `(() => void) \| undefined` | Continue a stopped run from where it stopped. |
 | `onRetry` | 否 | `(() => void) \| undefined` |  |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
-| `onSteer` | 否 | `((note: string) => void) \| undefined` | Steer while it works: the note is picked up at the agent's next step. |
+| `onQueue` | 否 | `((note: string) => void) \| undefined` | Enable the integrated composer. Alt/Option + Enter queues a later turn. |
+| `mode` | 否 | `"chat" \| "act" \| undefined` | Host-controlled run mode. Changing the UI alone never grants write permission. |
+| `onModeChange` | 否 | `((mode: "chat" \| "act") => void) \| undefined` |  |
+| `onSteer` | 否 | `((note: string) => void) \| undefined` | Provide additional instructions to the current run. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -132,7 +135,12 @@ export type RunControlsProps = {
   onResume?: () => void;
   onRetry?: () => void;
   onDismiss?: () => void;
-  /** Steer while it works: the note is picked up at the agent's next step. */
+  /** Enable the integrated composer. Alt/Option + Enter queues a later turn. */
+  onQueue?: (note: string) => void;
+  /** Host-controlled run mode. Changing the UI alone never grants write permission. */
+  mode?: "chat" | "act";
+  onModeChange?: (mode: "chat" | "act") => void;
+  /** Provide additional instructions to the current run. */
   onSteer?: (note: string) => void;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -151,6 +159,9 @@ export type RunStatus = "running" | "stopping" | "stopped" | "failed" | "done";
 - 运行中停止/继续/重试/插一句 → `RunControls`
 - 回答没结束时写的消息 → `PromptQueue`
 - 消息附件 → `AttachmentList`
+
+- 已有回答区，只需加入停止、继续、重试和指令输入时，使用 `RunControls`。传入 `onQueue` 可显示集成输入区。
+- `onSteer` 调整本轮，`onQueue` 保存下一问。执行模式只是用户意图，实际写入仍需宿主检查权限。
 
 不要用：
 - 文件上传表单 → `FileUpload`

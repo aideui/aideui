@@ -1,12 +1,12 @@
 # dropdown-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-menu.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-menu.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ContextMenu (value)
 
 ```ts
-({ children, items, accent, open: openProp, defaultOpen, onOpenChange, className, areaClassName, motion, }: ContextMenuProps) => JSX.Element
+({ children, items, accent, open: openProp, defaultOpen, onOpenChange, className, areaClassName, areaLabel, motion, }: ContextMenuProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,6 +20,7 @@
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `children` | 是 | `ReactNode` | Area that opens the menu on right click or long press. |
 | `areaClassName` | 否 | `string \| undefined` | Class for the trigger area. |
+| `areaLabel` | 否 | `string \| undefined` |  |
 
 ## ContextMenuEntry (type)
 
@@ -91,13 +92,14 @@ export type ContextMenuProps = SharedMenuProps & {
   children: ReactNode;
   /** Class for the trigger area. */
   areaClassName?: string;
+  areaLabel?: string;
 };
 ```
 
 ## DropdownMenu (value)
 
 ```ts
-({ trigger, items, accent, side, align, openOnHover, open: openProp, defaultOpen, onOpenChange, className, motion, }: DropdownMenuProps) => JSX.Element
+({ trigger, items, accent, side, align, openOnHover, glide, open: openProp, defaultOpen, onOpenChange, className, motion, }: DropdownMenuProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -113,6 +115,7 @@ export type ContextMenuProps = SharedMenuProps & {
 | `side` | 否 | `DropdownMenuSide \| undefined` |  |
 | `align` | 否 | `DropdownMenuAlign \| undefined` |  |
 | `openOnHover` | 否 | `boolean \| undefined` | Open on hover as well as click. |
+| `glide` | 否 | `boolean \| undefined` | Animate the active row between keyboard and pointer targets. |
 
 ## DropdownMenuAccent (type)
 
@@ -244,6 +247,8 @@ export type DropdownMenuProps = SharedMenuProps & {
   align?: DropdownMenuAlign;
   /** Open on hover as well as click. */
   openOnHover?: boolean;
+  /** Animate the active row between keyboard and pointer targets. */
+  glide?: boolean;
 };
 ```
 

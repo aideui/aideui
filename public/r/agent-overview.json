@@ -1,0 +1,89 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-overview",
+  "type": "registry:block",
+  "title": "智能体运行概览",
+  "description": "查看单个智能体的调用、工时、预算、响应速度、迁移进度和下次运行安排。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "AI 与智能体",
+    "screens": [
+      {
+        "href": "/templates/agent",
+        "title": "智能体工作台"
+      }
+    ],
+    "example": "import { AgentOverview } from \"@/components/blocks/agent-overview\";\n\nexport default function Example() {\n  return (<AgentOverview />);\n}\n",
+    "props": [
+      {
+        "component": "AgentOverview",
+        "properties": [
+          {
+            "name": "activity",
+            "required": false,
+            "type": "ActivityDay[] | undefined"
+          },
+          {
+            "name": "toolNames",
+            "required": false,
+            "type": "string[] | undefined"
+          },
+          {
+            "name": "budgetRuns",
+            "required": false,
+            "type": "BudgetRun[] | undefined"
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "type": "number | undefined"
+          },
+          {
+            "name": "latency",
+            "required": false,
+            "type": "LatencySample[] | undefined"
+          },
+          {
+            "name": "minutes",
+            "required": false,
+            "type": "{ working: number; tools: number; waiting: number; idle: number; } | undefined"
+          },
+          {
+            "name": "migration",
+            "required": false,
+            "type": "{ source: string; destination: string; completed: number; total: number; } | undefined"
+          },
+          {
+            "name": "next",
+            "required": false,
+            "type": "{ label: string; start: string; end: string; note: string; } | undefined"
+          },
+          {
+            "name": "onOpen",
+            "required": false,
+            "type": "((card: string) => void) | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "AgentTimeSplit",
+        "LatencyRange",
+        "TokenBudget",
+        "ToolActivity"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/agent-overview/agent-overview.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/agent-overview.tsx",
+      "content": "\"use client\";\n\nimport { useState, type KeyboardEvent } from \"react\";\nimport {\n  AgentTimeSplit,\n  LatencyRange,\n  TokenBudget,\n  ToolActivity,\n  type ActivityDay,\n  type BudgetRun,\n  type LatencySample,\n} from \"@aideui/core\";\n\nconst tools = [\"检索\", \"文档\", \"日历\", \"邮件\", \"代码\"];\nconst days = Array.from({ length: 14 }, (_, i) => ({\n  date: \"12-\" + String(i + 4).padStart(2, \"0\"),\n  counts: Object.fromEntries(tools.map((t, j) => [t, (i * 17 + j * 9) % 38])),\n}));\nconst runs = Array.from({ length: 24 }, (_, i) => ({\n  id: \"运行 \" + (i + 1),\n  model: [\"Orion\", \"Echo\", \"Nova\"][i % 3],\n  tokens: i === 16 ? 290000 : 82000 + ((i * 39000) % 150000),\n}));\nconst samples = Array.from({ length: 14 }, (_, i) => ({\n  id: String(i),\n  hour: i + 9 + \":00\",\n  p50: 420 + i * 47,\n  p95: 1200 + i * 68 + (i === 9 ? 860 : 0),\n}));\nconst titles = [\"工具调用\", \"本周时间分配\", \"每次运行用量\", \"响应时间\", \"客户数据迁移\", \"下次运行\"];\n\nexport interface AgentOverviewProps {\n  activity?: ActivityDay[];\n  toolNames?: string[];\n  budgetRuns?: BudgetRun[];\n  limit?: number;\n  latency?: LatencySample[];\n  minutes?: { working: number; tools: number; waiting: number; idle: number };\n  migration?: { source: string; destination: string; completed: number; total: number };\n  next?: { label: string; start: string; end: string; note: string };\n  onOpen?: (card: string) => void;\n}\n\nfunction navigate(e: KeyboardEvent<HTMLElement>) {\n  if (![\"ArrowLeft\", \"ArrowRight\"].includes(e.key)) return;\n  const points = Array.from(e.currentTarget.querySelectorAll(\"button[aria-pressed]\"));\n  const index = points.indexOf(e.target as Element);\n  if (index < 0) return;\n  e.preventDefault();\n  (points[index + (e.key === \"ArrowLeft\" ? -1 : 1)] as HTMLButtonElement | undefined)?.focus();\n}\n\nexport function AgentOverview({\n  activity = days,\n  toolNames = tools,\n  budgetRuns = runs,\n  limit = 250000,\n  latency = samples,\n  minutes = { working: 1482, tools: 378, waiting: 621, idle: 239 },\n  migration = { source: \"业务库\", destination: \"分析库\", completed: 18400, total: 32000 },\n  next = { label: \"更新客户索引\", start: \"09:00\", end: \"10:00\", note: \"每天运行 · 北京时间\" },\n  onOpen,\n}: AgentOverviewProps) {\n  const [detail, view] = useState<number>();\n  const open = (i: number) => () => (onOpen ? onOpen(titles[i]) : view(i));\n  const action = (i: number) => (\n    <button\n      type=\"button\"\n      className=\"cursor-pointer text-xs text-fg-blue\"\n      aria-label={\"打开\" + titles[i]}\n      onClick={open(i)}\n    >\n      打开 ↗\n    </button>\n  );\n  const ratio = migration.total ? Math.min(100, Math.round((100 * migration.completed) / migration.total)) : 0;\n  const summaries = [\n    activity.map((day) => day.date + \" · \" + toolNames.map((t) => t + \" \" + (day.counts[t] ?? 0)).join(\" · \")),\n    [\n      \"工作 \" + minutes.working + \" 分钟\",\n      \"工具 \" + minutes.tools + \" 分钟\",\n      \"等待 \" + minutes.waiting + \" 分钟\",\n      \"空闲 \" + minutes.idle + \" 分钟\",\n    ],\n    budgetRuns.map((r) => r.id + \" · \" + r.model + \" · \" + r.tokens + \" tokens\"),\n    latency.map((s) => s.hour + \" · P50 \" + s.p50 + \" ms · P95 \" + s.p95 + \" ms\"),\n    [\n      migration.source + \" → \" + migration.destination,\n      \"已迁移 \" + migration.completed + \" 条\",\n      \"剩余 \" + (migration.total - migration.completed) + \" 条\",\n    ],\n    [next.label, next.start + \" – \" + next.end, next.note],\n  ];\n  return (\n    <section aria-label=\"智能体运行概览\" className=\"mx-auto grid max-w-6xl min-w-0 gap-4 md:grid-cols-2\">\n      <ToolActivity className=\"min-w-0\" title={titles[0]} action={action(0)} days={activity} tools={toolNames} />\n      <div className=\"min-w-0\" onKeyDown={navigate}>\n        <AgentTimeSplit className=\"h-full\" title={titles[1]} onOpen={open(1)} minutes={minutes} />\n      </div>\n      <TokenBudget className=\"min-w-0\" title={titles[2]} action={action(2)} runs={budgetRuns} limit={limit} />\n      <LatencyRange className=\"min-w-0\" title={titles[3]} samples={latency} target={2000} onOpen={open(3)} />\n      {[4, 5].map((i) => (\n        <article key={i} className=\"rounded-xl border border-fg-grey-200 bg-background p-4 text-sm\">\n          <div className=\"mb-5 flex justify-between\">\n            <strong>{titles[i]}</strong>\n            {action(i)}\n          </div>\n          {i === 4 ? (\n            <>\n              <div className=\"mb-3 flex justify-between\">\n                <span>{migration.source}</span>\n                <span>{ratio}%</span>\n                <span>{migration.destination}</span>\n              </div>\n              <progress className=\"w-full accent-fg-blue\" max={100} value={ratio} aria-label=\"迁移进度\" />\n              <p className=\"mt-2 text-xs text-fg-grey-600\">\n                {migration.completed.toLocaleString(\"en-US\")} / {migration.total.toLocaleString(\"en-US\")} 条\n              </p>\n            </>\n          ) : (\n            <>\n              <div className=\"flex justify-between text-xs\">\n                <span>{next.start}</span>\n                <span>{next.end}</span>\n              </div>\n              <div className=\"my-2 rounded-lg border-l-4 border-fg-violet-400 bg-fg-grey-50 p-2\">{next.label}</div>\n              <p className=\"text-xs text-fg-grey-600\">{next.note}</p>\n            </>\n          )}\n        </article>\n      ))}\n      {detail !== undefined && (\n        <dialog\n          ref={(el) => {\n            if (el && !el.open) {\n              if (el.showModal) el.showModal();\n              else el.open = true;\n            }\n          }}\n          onCancel={() => view(undefined)}\n          aria-label={titles[detail]}\n          className=\"fixed inset-0 m-auto max-h-[75vh] w-96 max-w-[90vw] overflow-auto rounded-xl bg-background p-5 text-fg-black shadow-lg backdrop:bg-black/30\"\n        >\n          <div className=\"mb-3 flex justify-between\">\n            <strong>{titles[detail]}</strong>\n            <button type=\"button\" className=\"cursor-pointer text-fg-blue\" onClick={() => view(undefined)}>\n              关闭\n            </button>\n          </div>\n          {summaries[detail].map((line, i) => (\n            <p key={i} className=\"border-t border-fg-grey-200 py-2 text-sm\">\n              {line}\n            </p>\n          ))}\n        </dialog>\n      )}\n    </section>\n  );\n}\n"
+    }
+  ]
+}

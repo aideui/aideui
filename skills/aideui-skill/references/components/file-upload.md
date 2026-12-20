@@ -1,6 +1,6 @@
 # file-upload
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-upload.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-upload.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FileCard (value)
@@ -30,6 +30,9 @@ export interface FileItem {
   progress?: number;
   uploadedBytes?: number;
   totalBytes?: number;
+  /** Estimated seconds remaining, supplied by the transfer service. */
+  remainingSeconds?: number;
+  errorMessage?: string;
 }
 ```
 
@@ -54,12 +57,13 @@ export type FileState = "uploaded" | "success" | "uploading" | "error";
 ## FileUpload (value)
 
 ```ts
-({ files, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
+({ files, dropzone, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; dropzone?: boolean; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `files` | 否 | `FileItem[] \| undefined` |  |
+| `dropzone` | 否 | `boolean \| undefined` | Show a full-width drag target with a fan of file icons. |
 | `label` | 否 | `string \| undefined` |  |
 | `buttonLabel` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |

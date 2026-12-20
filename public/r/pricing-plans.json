@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-plans",
+  "type": "registry:block",
+  "title": "套餐对比",
+  "description": "切换按月或按年计费，展开三档套餐详情并选择方案。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "设置",
+    "screens": [
+      {
+        "href": "/templates/agent",
+        "title": "智能体工作台"
+      }
+    ],
+    "example": "import { PricingPlans } from \"@/components/blocks/pricing-plans\";\n\nexport default function Example() {\n  return (<PricingPlans />);\n}\n",
+    "props": [
+      {
+        "component": "PricingPlans",
+        "properties": [
+          {
+            "name": "plans",
+            "required": false,
+            "type": "PricingPlan[] | undefined"
+          },
+          {
+            "name": "onSelect",
+            "required": false,
+            "type": "((plan: PricingPlan, annual: boolean) => void) | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "Button",
+        "cn"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/pricing-plans/pricing-plans.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/pricing-plans.tsx",
+      "content": "\"use client\";\nimport { useId, useState } from \"react\";\nimport { Button, cn } from \"@aideui/core\";\nexport interface PricingPlan {\n  name: string;\n  monthly: number;\n  annual: number;\n  visitors: string;\n  seats: string;\n  spaces: number;\n  features: string[];\n  recommended?: boolean;\n}\nexport interface PricingPlansProps {\n  plans?: PricingPlan[];\n  onSelect?: (plan: PricingPlan, annual: boolean) => void;\n}\nconst samples: PricingPlan[] = [\n  {\n    name: \"起步版\",\n    monthly: 30,\n    annual: 288,\n    visitors: \"1 万\",\n    seats: \"2\",\n    spaces: 1,\n    features: [\"基础报表\", \"邮件支持\"],\n  },\n  {\n    name: \"成长版\",\n    monthly: 100,\n    annual: 960,\n    visitors: \"10 万\",\n    seats: \"10\",\n    spaces: 3,\n    features: [\"基础报表\", \"自定义域名\", \"接口访问\", \"优先支持\"],\n    recommended: true,\n  },\n  {\n    name: \"企业版\",\n    monthly: 250,\n    annual: 2400,\n    visitors: \"100 万\",\n    seats: \"不限\",\n    spaces: 10,\n    features: [\"自定义域名\", \"接口访问\", \"定时报表\", \"单点登录\", \"专属支持\"],\n  },\n];\nfunction Price({ amount }: { amount: number }) {\n  const digits = String(Number(amount.toFixed(2)))\n    .split(\"\")\n    .reverse();\n  return (\n    <span className=\"inline-flex items-baseline text-3xl font-semibold tabular-nums\">\n      <span className=\"sr-only\">¥{Number(amount.toFixed(2))}</span>\n      <span aria-hidden>¥</span>\n      <span aria-hidden className=\"flex h-9 flex-row-reverse overflow-hidden leading-9\">\n        {digits.map((digit, i) =>\n          digit === \".\" ? (\n            <span key={i}>.</span>\n          ) : (\n            <span\n              key={i}\n              className=\"flex h-9 flex-col motion-safe:transition-transform motion-safe:duration-500\"\n              style={{ transform: \"translateY(-\" + Number(digit) * 100 + \"%)\" }}\n            >\n              {Array.from(\"0123456789\", (n) => (\n                <span key={n} className=\"h-9 shrink-0\">\n                  {n}\n                </span>\n              ))}\n            </span>\n          ),\n        )}\n      </span>\n    </span>\n  );\n}\nexport function PricingPlans({ plans = samples, onSelect }: PricingPlansProps) {\n  const id = useId();\n  const [annual, bill] = useState(true);\n  const [open, expand] = useState<string[]>([]);\n  const [choice, choose] = useState(\"\");\n  return (\n    <section aria-label=\"套餐对比\" className=\"mx-auto max-w-5xl space-y-6 py-6 text-center text-sm\">\n      <h2 className=\"text-2xl font-semibold\">选择适合团队的套餐</h2>\n      <div className=\"relative inline-grid grid-cols-2 rounded-full bg-fg-grey-100 p-1\">\n        <span\n          aria-hidden\n          className={cn(\n            \"absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-background shadow-sm motion-safe:transition-transform\",\n            annual && \"translate-x-full\",\n          )}\n        />\n        {[\"按月\", \"按年\"].map((label, i) => (\n          <button\n            type=\"button\"\n            key={label}\n            className=\"relative cursor-pointer rounded-full px-6 py-1.5\"\n            aria-pressed={annual === !!i}\n            onClick={() => {\n              if (annual !== !!i) {\n                bill(!!i);\n                choose(\"\");\n              }\n            }}\n          >\n            {label}\n          </button>\n        ))}\n      </div>\n      <div className=\"grid items-start gap-3 text-left md:grid-cols-3\">\n        {plans.map((p, i) => {\n          const shown = open.includes(p.name);\n          return (\n            <article\n              key={p.name}\n              className={cn(\n                \"space-y-4 rounded-xl border bg-background p-4 shadow-sm\",\n                p.recommended ? \"border-fg-blue\" : \"border-fg-grey-200\",\n              )}\n            >\n              <h3 className=\"flex justify-between font-medium\">\n                {p.name}\n                {p.recommended && <span className=\"text-xs text-fg-blue\">推荐</span>}\n              </h3>\n              <div>\n                <div className=\"flex items-center gap-1\">\n                  <Price amount={annual ? p.annual / 12 : p.monthly} /> / 月\n                </div>\n                <p className=\"text-xs text-fg-grey-600\">\n                  {annual ? \"每年支付 ¥\" + p.annual : \"每月支付 ¥\" + p.monthly}\n                </p>\n              </div>\n              <Button\n                className=\"w-full\"\n                variant={p.recommended ? \"primary\" : \"secondary\"}\n                onClick={() => {\n                  choose(p.name);\n                  onSelect?.(p, annual);\n                }}\n              >\n                选择{p.name}\n              </Button>\n              <dl className=\"space-y-2 border-t border-fg-grey-100 pt-4\">\n                {[\n                  [\"每月访客\", p.visitors],\n                  [\"成员席位\", p.seats],\n                  [\"工作空间\", p.spaces],\n                ].map(([k, v]) => (\n                  <div key={k} className=\"flex justify-between\">\n                    <dt className=\"text-fg-grey-600\">{k}</dt>\n                    <dd>{v}</dd>\n                  </div>\n                ))}\n              </dl>\n              <button\n                type=\"button\"\n                className=\"w-full cursor-pointer text-fg-grey-600\"\n                aria-controls={id + i}\n                aria-expanded={shown}\n                onClick={() => expand(shown ? open.filter((x) => x !== p.name) : [...open, p.name])}\n              >\n                {shown ? \"收起详情\" : \"展开详情\"}\n              </button>\n              <div\n                id={id + i}\n                aria-hidden={!shown}\n                className={cn(\n                  \"grid motion-safe:transition-[grid-template-rows] motion-safe:duration-300\",\n                  shown ? \"grid-rows-[1fr]\" : \"grid-rows-[0fr]\",\n                )}\n              >\n                <ul className=\"min-h-0 space-y-2 overflow-hidden\">\n                  {p.features.map((feature) => (\n                    <li key={feature}>✓ {feature}</li>\n                  ))}\n                </ul>\n              </div>\n            </article>\n          );\n        })}\n      </div>\n      <output>{choice && \"已选\" + choice + (annual ? \" · 按年\" : \" · 按月\")}</output>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

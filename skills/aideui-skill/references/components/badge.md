@@ -1,6 +1,6 @@
 # badge
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/badge.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/badge.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ArtisticIcon (value)
@@ -61,7 +61,7 @@ export type CircleIconVariant = keyof typeof circleIconVariants;
 ## Label (value)
 
 ```ts
-({ children, color, size, variant, }: { children: ReactNode; color?: LabelColor; size?: LabelSize; variant?: LabelVariant; }) => JSX.Element
+({ children, color, size, variant, dot, icon, className, }: { children: ReactNode; color?: LabelColor; size?: LabelSize; variant?: LabelVariant; dot?: boolean | "live"; icon?: ReactNode; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -70,6 +70,9 @@ export type CircleIconVariant = keyof typeof circleIconVariants;
 | `color` | 否 | `"purple" \| "blue" \| "green" \| "yellow" \| "cyan" \| "red" \| "gray" \| undefined` |  |
 | `size` | 否 | `"lg" \| "md" \| "sm" \| undefined` |  |
 | `variant` | 否 | `LabelVariant \| undefined` |  |
+| `dot` | 否 | `boolean \| "live" \| undefined` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `className` | 否 | `string \| undefined` |  |
 
 ## LabelColor (type)
 
@@ -86,19 +89,21 @@ export type LabelSize = keyof typeof labelSizes;
 ## LabelVariant (type)
 
 ```ts
-export type LabelVariant = "outline" | "solid";
+export type LabelVariant = "outline" | "solid" | "soft";
 ```
 
 ## NotificationBadge (value)
 
 ```ts
-({ children, color, }: { children: ReactNode; color?: NotificationBadgeColor; }) => JSX.Element
+({ children, color, max, className, }: { children: ReactNode; color?: NotificationBadgeColor; max?: number; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `children` | 是 | `ReactNode` |  |
 | `color` | 否 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| "black" \| undefined` |  |
+| `max` | 否 | `number \| undefined` | Cap numeric children visually while retaining the full accessible count. |
+| `className` | 否 | `string \| undefined` |  |
 
 ## NotificationBadgeColor (type)
 

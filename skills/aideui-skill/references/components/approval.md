@@ -1,12 +1,12 @@
 # approval
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Approval (value)
 
 ```ts
-({ title, description, requester, risk, fields, preview, scopes, state, result, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
+({ title, description, requester, risk, fields, preview, scopes, state, result, onEdit, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,6 +20,7 @@
 | `scopes` | 否 | `ApprovalScope[] \| undefined` | Offer standing permission, e.g. ["once", "session", "always"]. Without it there is one approve button and `onApprove` receives "once". |
 | `state` | 否 | `ApprovalState \| undefined` |  |
 | `result` | 否 | `ReactNode` | Shown once approved, e.g. the saved record from the receipt. |
+| `onEdit` | 否 | `(() => void) \| undefined` | Open the host editor before a decision. |
 | `onApprove` | 否 | `((scope: ApprovalScope) => void) \| undefined` |  |
 | `onDeny` | 否 | `((reason?: string) => void) \| undefined` |  |
 | `askDenyReason` | 否 | `boolean \| undefined` | Lets the user say why when denying; the reason goes back to the agent. |
@@ -60,6 +61,8 @@ export type ApprovalProps = {
   state?: ApprovalState;
   /** Shown once approved, e.g. the saved record from the receipt. */
   result?: ReactNode;
+  /** Open the host editor before a decision. */
+  onEdit?: () => void;
   onApprove?: (scope: ApprovalScope) => void;
   onDeny?: (reason?: string) => void;
   /** Lets the user say why when denying; the reason goes back to the agent. */

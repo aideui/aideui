@@ -1,12 +1,12 @@
 # calendar-day-cell
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-day-cell.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-day-cell.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarDayCell (value)
 
 ```ts
-({ day, isToday, isSelected, isOtherMonth, events, maxVisible, moreAvatar, onMoreClick, className, }: { day: number; isToday?: boolean; isSelected?: boolean; isOtherMonth?: boolean; events?: { label: string; color: EventTagColor; avatar?: string; }[]; maxVisible?: number; moreAvatar?: string; onMoreClick?: () => void; className?: string; }) => JSX.Element
+({ day, isToday, isSelected, isOtherMonth, events, maxVisible, moreAvatar, onMoreClick, onDayClick, className, }: { day: number; isToday?: boolean; isSelected?: boolean; isOtherMonth?: boolean; events?: { label: string; color: EventTagColor; avatar?: string; }[]; maxVisible?: number; moreAvatar?: string; onMoreClick?: () => void; onDayClick?: () => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -19,6 +19,7 @@
 | `maxVisible` | 否 | `number \| undefined` | Max visible event tags before showing "+N More" (default 3) |
 | `moreAvatar` | 否 | `string \| undefined` | Avatar shown next to "+N More..." text |
 | `onMoreClick` | 否 | `(() => void) \| undefined` |  |
+| `onDayClick` | 否 | `(() => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## 选型建议

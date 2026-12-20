@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "invoice-credit",
+  "type": "registry:block",
+  "title": "发票与红字单据",
+  "description": "切换原发票和红字单据，选择冲销项目、调整金额，核对后确认。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "财务",
+    "screens": [
+      {
+        "href": "/templates/finance-template/invoices/inv302012-lisa-greg",
+        "title": "发票详情页"
+      }
+    ],
+    "example": "import { InvoiceCredit } from \"@/components/blocks/invoice-credit\";\n\nexport default function Example() {\n  return (<InvoiceCredit />);\n}\n",
+    "props": [
+      {
+        "component": "InvoiceCredit",
+        "properties": [
+          {
+            "name": "invoice",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "issuer",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "customer",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "date",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "lines",
+            "required": false,
+            "type": "CreditLine[] | undefined"
+          },
+          {
+            "name": "onIssue",
+            "required": false,
+            "type": "((invoice: string, credits: { id: string; cents: number; }[]) => void | Promise<void>) | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "Button",
+        "cn"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/invoice-credit/invoice-credit.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/invoice-credit.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button, cn } from \"@aideui/core\";\n\nexport interface CreditLine {\n  id: string;\n  label: string;\n  quantity: number;\n  unitCents: number;\n}\nexport interface InvoiceCreditProps {\n  invoice?: string;\n  issuer?: string;\n  customer?: string;\n  date?: string;\n  lines?: CreditLine[];\n  onIssue?: (invoice: string, credits: { id: string; cents: number }[]) => void | Promise<void>;\n}\nconst sample: CreditLine[] = [\n  { id: \"plan\", label: \"团队版订阅\", quantity: 1, unitCents: 125000 },\n  { id: \"seat\", label: \"新增席位\", quantity: 12, unitCents: 4000 },\n  { id: \"usage\", label: \"按量服务\", quantity: 32, unitCents: 1650 },\n];\nconst money = (n: number) => (n / 100).toLocaleString(\"zh-CN\", { style: \"currency\", currency: \"CNY\" });\nconst limit = (line: CreditLine) => line.quantity * line.unitCents;\nconst amount = (s: string) => {\n  if (!/^\\d+(?:\\.\\d{1,2})?$/.test(s)) return 0;\n  const [whole, part = \"\"] = s.split(\".\");\n  return Number(whole) * 100 + Number(part.padEnd(2, \"0\"));\n};\nexport function InvoiceCredit({\n  invoice = \"INV-2041\",\n  issuer = \"知行软件\",\n  customer = \"远航物流\",\n  date = \"2026-12-01\",\n  lines = sample,\n  onIssue,\n}: InvoiceCreditProps) {\n  const [credit, flip] = useState(false);\n  const [picked, select] = useState<Record<string, number>>({});\n  const [editing, edit] = useState<string>();\n  const [draft, type] = useState(\"\");\n  const [state, status] = useState<\"ready\" | \"pending\" | \"issued\" | \"error\">(\"ready\");\n  const locked = state === \"pending\" || state === \"issued\";\n  const selected = lines.filter((l) => picked[l.id] > 0);\n  const total = lines.reduce((n, l) => n + limit(l), 0);\n  const sum = selected.reduce((n, l) => n + picked[l.id], 0);\n  const valid = selected.every((l) => Number.isSafeInteger(picked[l.id]) && picked[l.id] <= limit(l));\n  function finish(l: CreditLine) {\n    const n = amount(draft);\n    if (n > 0 && Number.isSafeInteger(n) && n <= limit(l)) {\n      select({ ...picked, [l.id]: n });\n      edit(undefined);\n    }\n  }\n  async function issue() {\n    if (locked || !sum || editing || !valid) return;\n    status(\"pending\");\n    try {\n      await onIssue?.(\n        invoice,\n        selected.map((l) => ({ id: l.id, cents: picked[l.id] })),\n      );\n      status(\"issued\");\n    } catch {\n      status(\"error\");\n    }\n  }\n  return (\n    <section aria-label=\"发票与红字单据\" className=\"mx-auto max-w-3xl space-y-5 pb-5 text-sm\">\n      <header className=\"flex flex-wrap items-center justify-between gap-2\">\n        <div className=\"flex rounded-lg bg-fg-grey-100 p-1\">\n          {[\"发票\", \"红字单据\"].map((name, i) => (\n            <button\n              type=\"button\"\n              key={name}\n              aria-pressed={credit === !!i}\n              className=\"cursor-pointer rounded-md px-3 py-1 aria-pressed:bg-background\"\n              onClick={() => {\n                flip(!!i);\n                edit(undefined);\n              }}\n            >\n              {name}\n            </button>\n          ))}\n        </div>\n        {!credit && (\n          <Button size=\"sm\" variant=\"secondary\" onClick={() => flip(true)}>\n            {state === \"issued\" ? \"查看冲销结果\" : \"冲销发票\"}\n          </Button>\n        )}\n      </header>\n      <div className=\"isolate grid px-4\">\n        {[false, true].map((red) => (\n          <article\n            key={String(red)}\n            inert={credit !== red}\n            aria-hidden={credit !== red}\n            className={cn(\n              \"col-start-1 row-start-1 min-w-0 rounded-xl border border-fg-grey-200 bg-background p-4 shadow-sm motion-safe:transition-all motion-safe:duration-500 sm:p-8\",\n              credit === red ? \"relative z-10\" : \"pointer-events-none -translate-y-3 scale-[.97] opacity-65\",\n              credit !== red && (red ? \"translate-x-3 rotate-1\" : \"-translate-x-3 -rotate-1\"),\n            )}\n          >\n            <div className=\"flex flex-wrap items-start justify-between gap-2\">\n              <div>\n                <h2 className=\"text-xs text-fg-grey-600\">{red ? \"冲销金额\" : \"发票金额\"}</h2>\n                <strong className={cn(\"text-2xl tabular-nums\", red && \"text-fg-red\")}>\n                  {money(red && sum ? -sum : red ? 0 : total)}\n                </strong>\n              </div>\n              <div className=\"text-right text-xs\">\n                {red ? \"关联发票 \" : \"发票编号 \"}\n                {invoice}\n                <p className=\"text-fg-grey-600\">{date}</p>\n              </div>\n            </div>\n            <dl className=\"my-6 grid grid-cols-2 gap-4\">\n              <div>\n                <dt className=\"text-xs text-fg-grey-600\">开票方</dt>\n                <dd>{issuer}</dd>\n              </div>\n              <div>\n                <dt className=\"text-xs text-fg-grey-600\">购买方</dt>\n                <dd>{customer}</dd>\n              </div>\n            </dl>\n            <div className=\"overflow-x-auto\">\n              <table className=\"w-full whitespace-nowrap text-left text-xs tabular-nums\">\n                <thead>\n                  <tr className=\"border-b border-fg-grey-200\">\n                    <th className=\"py-3 pr-3\">项目</th>\n                    <th>{red ? \"可冲销\" : \"数量\"}</th>\n                    <th className=\"text-right\">{red ? \"冲销金额\" : \"含税金额\"}</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  {lines.map((l) => {\n                    const chosen = !!picked[l.id];\n                    const invalid = !amount(draft) || amount(draft) > limit(l);\n                    return (\n                      <tr key={l.id} className=\"border-b border-fg-grey-100\">\n                        <td className=\"py-4 pr-3\">\n                          {red ? (\n                            <label className=\"flex cursor-pointer items-center gap-2\">\n                              <input\n                                type=\"checkbox\"\n                                aria-label={l.label}\n                                disabled={locked}\n                                checked={chosen}\n                                className=\"size-4 accent-fg-blue motion-safe:checked:animate-[forge-checklist-pop_360ms_ease-out]\"\n                                onChange={(e) => {\n                                  select({ ...picked, [l.id]: e.target.checked ? limit(l) : 0 });\n                                  if (editing === l.id) edit(undefined);\n                                }}\n                              />\n                              {l.label}\n                            </label>\n                          ) : (\n                            l.label\n                          )}\n                        </td>\n                        <td>{red ? money(limit(l)) : l.quantity}</td>\n                        <td className=\"pl-3 text-right\">\n                          {!red ? (\n                            money(limit(l))\n                          ) : !chosen ? (\n                            \"—\"\n                          ) : editing === l.id ? (\n                            <div className=\"flex items-center justify-end gap-1\">\n                              <input\n                                autoFocus\n                                inputMode=\"decimal\"\n                                aria-label={\"调整\" + l.label}\n                                aria-invalid={invalid}\n                                className=\"w-20 rounded border border-fg-grey-200 p-1 text-right aria-invalid:border-fg-red\"\n                                value={draft}\n                                onChange={(e) => type(e.target.value)}\n                                onKeyDown={(e) => {\n                                  if (e.key === \"Enter\" && !e.nativeEvent.isComposing) finish(l);\n                                  if (e.key === \"Escape\") edit(undefined);\n                                }}\n                              />\n                              <button\n                                type=\"button\"\n                                className=\"cursor-pointer text-fg-blue disabled:text-fg-grey-500\"\n                                disabled={invalid}\n                                onClick={() => finish(l)}\n                              >\n                                确认\n                              </button>\n                              <button type=\"button\" className=\"cursor-pointer\" onClick={() => edit(undefined)}>\n                                取消\n                              </button>\n                            </div>\n                          ) : (\n                            <button\n                              type=\"button\"\n                              aria-label={\"编辑\" + l.label}\n                              disabled={locked || !!editing}\n                              className=\"cursor-pointer text-fg-blue disabled:text-fg-grey-600\"\n                              onClick={() => {\n                                type((picked[l.id] / 100).toFixed(2));\n                                edit(l.id);\n                              }}\n                            >\n                              {money(picked[l.id])}\n                            </button>\n                          )}\n                        </td>\n                      </tr>\n                    );\n                  })}\n                </tbody>\n              </table>\n            </div>\n            {red && editing && (\n              <p className=\"mt-3 text-xs text-fg-grey-600\">\n                金额须大于零，不超过该行可冲销金额，最多保留两位小数。按 Enter 确认，Esc 取消。\n              </p>\n            )}\n            <div className=\"mt-6 flex flex-wrap items-center justify-between gap-3\">\n              <span>{red ? \"已选 \" + selected.length + \" 项\" : \"共 \" + lines.length + \" 项\"}</span>\n              <strong>\n                {red ? \"冲销后余额\" : \"剩余金额\"} {money(total - (red || state === \"issued\" ? sum : 0))}\n              </strong>\n            </div>\n            {red && (\n              <div className=\"mt-5 flex flex-wrap items-center justify-between gap-2\">\n                <output>\n                  {state === \"issued\"\n                    ? onIssue\n                      ? \"已确认冲销\"\n                      : \"已生成本地红字单据\"\n                    : onIssue\n                      ? \"核对后确认冲销\"\n                      : \"仅在本地预览\"}\n                </output>\n                <Button\n                  color=\"blue\"\n                  loading={state === \"pending\"}\n                  disabled={locked || !!editing || !sum || !valid}\n                  onClick={issue}\n                >\n                  {onIssue ? \"确认冲销\" : \"生成红字单据\"}\n                </Button>\n              </div>\n            )}\n            {red && state === \"error\" && (\n              <p role=\"alert\" className=\"mt-2 text-fg-red\">\n                未能完成冲销，请重试。\n              </p>\n            )}\n          </article>\n        ))}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

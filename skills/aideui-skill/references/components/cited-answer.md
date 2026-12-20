@@ -1,18 +1,20 @@
 # cited-answer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cited-answer.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cited-answer.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Citation (value)
 
 ```ts
-({ source, active, onActiveChange, locale }: CitationProps) => JSX.Element
+({ source, active, expanded, onExpand, onActiveChange, locale }: CitationProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `source` | 是 | `CitationSource` |  |
 | `active` | 否 | `boolean \| undefined` |  |
+| `expanded` | 否 | `boolean \| undefined` |  |
+| `onExpand` | 否 | `(() => void) \| undefined` |  |
 | `onActiveChange` | 否 | `((active: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 
@@ -22,6 +24,8 @@
 export type CitationProps = {
   source: CitationSource;
   active?: boolean;
+  expanded?: boolean;
+  onExpand?: () => void;
   onActiveChange?: (active: boolean) => void;
   locale?: AgentLocale;
 };
@@ -39,6 +43,8 @@ export type CitationSource = {
   domain?: string;
   /** The passage the claim rests on, shown in the preview. */
   quote?: string;
+  /** Literal phrases to mark in the expanded passage. Defaults to shared words and numbers. */
+  matches?: string[];
 };
 ```
 

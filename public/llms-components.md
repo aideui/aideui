@@ -1,27 +1,40 @@
 # AideUI Kit
 
-Package: @aideui/core@0.15.0
+Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 5ec21a01dc84f3cfc8c308f762c869b6282d4c84f4b2ca6323067052bdc8e066
+Source fingerprint: e3609daff7edfcf762728e5406957c77d820e2b25386b442040e6e7c43ec24a3
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
-## Public exports (769, values and types distinguished)
+## Public exports (1181, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
 - AccentConfig [type] — core/src/components/ui/accent-utils.ts
+- AccessCall [type] — core/src/components/ui/agent/tool-access-map.tsx
+- AccessTool [type] — core/src/components/ui/agent/tool-access-map.tsx
 - Accordion [value] — core/src/components/ui/accordion.tsx
 - AccordionItem [type] — core/src/components/ui/accordion.tsx
 - AccordionProps [type] — core/src/components/ui/accordion.tsx
 - ActivityCard [value] — core/src/components/ui/activity-card.tsx
+- ActivityDay [type] — core/src/components/ui/agent/tool-activity.tsx
 - AddMember [value] — core/src/components/ui/add-member.tsx
 - AddMemberItem [type] — core/src/components/ui/add-member.tsx
 - AddMemberLabels [type] — core/src/components/ui/add-member.tsx
 - AddMemberProps [type] — core/src/components/ui/add-member.tsx
 - AGENT_PANEL_WIDTH [value] — core/src/components/ui/agent/agent-panel.tsx
+- AgentActivityLog [value] — core/src/components/ui/agent/agent-activity-log.tsx
+- AgentActivityLogProps [type] — core/src/components/ui/agent/agent-activity-log.tsx
+- AgentBoard [value] — core/src/components/ui/agent/agent-board.tsx
+- AgentBoardCard [type] — core/src/components/ui/agent/agent-board.tsx
+- AgentBoardProject [type] — core/src/components/ui/agent/agent-board.tsx
+- AgentBoardProps [type] — core/src/components/ui/agent/agent-board.tsx
+- AgentBranch [type] — core/src/components/ui/agent/agent-branches.tsx
+- AgentBranches [value] — core/src/components/ui/agent/agent-branches.tsx
+- AgentBranchesProps [type] — core/src/components/ui/agent/agent-branches.tsx
+- AgentCheck [type] — core/src/components/ui/agent/agent-findings.tsx
 - AgentCheckpoints [value] — core/src/components/ui/agent/agent-governance.tsx
 - AgentCheckpointsProps [type] — core/src/components/ui/agent/agent-governance.tsx
 - AgentCodeBlock [value] — core/src/components/ui/agent/agent-code-block.tsx
@@ -29,11 +42,18 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - AgentCodeDiffType [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodeFoldRange [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodePiece [type] — core/src/components/ui/agent/agent-code-block.tsx
+- AgentConflict [type] — core/src/components/ui/agent/agent-overlap-map.tsx
+- AgentConsensus [value] — core/src/components/ui/agent/agent-consensus.tsx
+- AgentConsensusProps [type] — core/src/components/ui/agent/agent-consensus.tsx
 - AgentControl [type] — core/src/lib/agent-control.ts
 - AgentControlEntry [type] — core/src/lib/agent-control.ts
 - AgentControlOption [type] — core/src/lib/agent-control.ts
 - agentControls [value] — core/src/lib/agent-control.ts
 - AgentControlValue [type] — core/src/lib/agent-control.ts
+- AgentCrew [value] — core/src/components/ui/agent/agent-crew.tsx
+- AgentCrewProps [type] — core/src/components/ui/agent/agent-crew.tsx
+- AgentCursors [value] — core/src/components/ui/agent/agent-cursors.tsx
+- AgentCursorsProps [type] — core/src/components/ui/agent/agent-cursors.tsx
 - AgentDateFormat [type] — core/src/lib/agent-control.ts
 - AgentDiffChange [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffColumn [type] — core/src/components/ui/agent/agent-diff-table.tsx
@@ -41,43 +61,100 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - AgentDiffTable [value] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentFieldControl [type] — core/src/lib/agent-control.ts
 - AgentFieldKind [type] — core/src/lib/agent-control.ts
+- AgentFinder [value] — core/src/components/ui/agent/agent-finder.tsx
+- AgentFinderProps [type] — core/src/components/ui/agent/agent-finder.tsx
+- AgentFinding [type] — core/src/components/ui/agent/agent-findings.tsx
+- AgentFindings [value] — core/src/components/ui/agent/agent-findings.tsx
+- AgentFindingsProps [type] — core/src/components/ui/agent/agent-findings.tsx
+- AgentFlameGraph [value] — core/src/components/ui/agent/agent-flame-graph.tsx
+- AgentFlameGraphProps [type] — core/src/components/ui/agent/agent-flame-graph.tsx
+- AgentFleet [value] — core/src/components/ui/agent/agent-fleet.tsx
+- AgentFleetProps [type] — core/src/components/ui/agent/agent-fleet.tsx
 - AgentFlowchart [value] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowEdge [type] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowKind [type] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowNode [type] — core/src/components/ui/agent/agent-flowchart.tsx
+- AgentGraph [value] — core/src/components/ui/agent/agent-graph.tsx
+- AgentGraphNode [type] — core/src/components/ui/agent/agent-graph.tsx
+- AgentGraphProps [type] — core/src/components/ui/agent/agent-graph.tsx
+- AgentHandoff [value] — core/src/components/ui/agent/agent-handoff.tsx
+- AgentHandoffProps [type] — core/src/components/ui/agent/agent-handoff.tsx
 - AgentInbox [value] — core/src/components/ui/agent/agent-ops.tsx
 - AgentInboxProps [type] — core/src/components/ui/agent/agent-ops.tsx
+- AgentIssue [type] — core/src/components/ui/agent/agent-issue-stack.tsx
+- AgentIssueStack [value] — core/src/components/ui/agent/agent-issue-stack.tsx
+- AgentIssueStackProps [type] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentLanes [value] — core/src/components/ui/agent/agent-observe.tsx
 - AgentLanesProps [type] — core/src/components/ui/agent/agent-observe.tsx
+- AgentLogEntry [type] — core/src/components/ui/agent/agent-activity-log.tsx
+- AgentLoop [value] — core/src/components/ui/agent/agent-loop.tsx
+- AgentLoopProps [type] — core/src/components/ui/agent/agent-loop.tsx
+- AgentMailroom [value] — core/src/components/ui/agent/agent-mailroom.tsx
+- AgentMailroomProps [type] — core/src/components/ui/agent/agent-mailroom.tsx
 - AgentMessage [value] — core/src/components/ui/agent/agent-conversation.tsx
 - AgentMessagePart [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentMessageProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - AgentMessageRole [type] — core/src/components/ui/agent/agent-conversation.tsx
+- AgentMetroMap [value] — core/src/components/ui/agent/agent-metro-map.tsx
+- AgentMetroMapProps [type] — core/src/components/ui/agent/agent-metro-map.tsx
+- AgentMonitor [value] — core/src/components/ui/agent/agent-monitor.tsx
+- AgentMonitorProps [type] — core/src/components/ui/agent/agent-monitor.tsx
+- AgentOrgChart [value] — core/src/components/ui/agent/agent-org-chart.tsx
+- AgentOrgChartProps [type] — core/src/components/ui/agent/agent-org-chart.tsx
+- AgentOverlapMap [value] — core/src/components/ui/agent/agent-overlap-map.tsx
+- AgentOverlapMapProps [type] — core/src/components/ui/agent/agent-overlap-map.tsx
 - AgentPanel [value] — core/src/components/ui/agent/agent-panel.tsx
 - AgentPanelProps [type] — core/src/components/ui/agent/agent-panel.tsx
 - AgentParts [value] — core/src/components/ui/agent/agent-parts.tsx
 - AgentPartsProps [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentPlan [value] — core/src/components/ui/agent/agent-run.tsx
 - AgentPlanProps [type] — core/src/components/ui/agent/agent-run.tsx
+- AgentQueue [value] — core/src/components/ui/agent/agent-queue.tsx
+- AgentQueueJob [type] — core/src/components/ui/agent/agent-queue.tsx
+- AgentQueueProps [type] — core/src/components/ui/agent/agent-queue.tsx
+- AgentRecap [value] — core/src/components/ui/agent/agent-recap.tsx
+- AgentRecapProps [type] — core/src/components/ui/agent/agent-recap.tsx
+- AgentRoadmap [value] — core/src/components/ui/agent/agent-roadmap.tsx
+- AgentRoadmapProps [type] — core/src/components/ui/agent/agent-roadmap.tsx
+- AgentRouter [value] — core/src/components/ui/agent/agent-router.tsx
+- AgentRouterProps [type] — core/src/components/ui/agent/agent-router.tsx
+- AgentSequence [value] — core/src/components/ui/agent/agent-sequence.tsx
+- AgentSequenceProps [type] — core/src/components/ui/agent/agent-sequence.tsx
 - AgentSession [type] — core/src/components/ui/agent/agent-panel.tsx
+- AgentStateMachine [value] — core/src/components/ui/agent/agent-state-machine.tsx
+- AgentStateMachineProps [type] — core/src/components/ui/agent/agent-state-machine.tsx
+- AgentStateNode [type] — core/src/components/ui/agent/agent-state-machine.tsx
+- AgentSteering [value] — core/src/components/ui/agent/agent-steering.tsx
+- AgentSteeringProps [type] — core/src/components/ui/agent/agent-steering.tsx
 - AgentStepStatus [type] — core/src/components/ui/agent/agent-run.tsx
 - AgentTableColumn [type] — core/src/lib/agent-control.ts
 - AgentTableControl [type] — core/src/lib/agent-control.ts
 - AgentTask [type] — core/src/components/ui/agent/agent-task-rows.tsx
 - AgentTaskChild [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskQueue [value] — core/src/components/ui/agent/agent-task-queue.tsx
+- AgentTaskQueueProps [type] — core/src/components/ui/agent/agent-task-queue.tsx
 - AgentTaskRows [value] — core/src/components/ui/agent/agent-task-rows.tsx
 - AgentTaskState [type] — core/src/components/ui/agent/agent-ops.tsx
 - AgentTaskStatus [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTimeSplit [value] — core/src/components/ui/agent/agent-time-split.tsx
+- AgentTimeSplitProps [type] — core/src/components/ui/agent/agent-time-split.tsx
+- AgentTiming [value] — core/src/components/ui/agent/agent-timing.tsx
+- AgentTimingProps [type] — core/src/components/ui/agent/agent-timing.tsx
 - AgentToolApproval [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentToolApprovalResponse [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentToolPart [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentToolState [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentTrail [value] — core/src/components/ui/agent/agent-run.tsx
 - AgentTrailProps [type] — core/src/components/ui/agent/agent-run.tsx
+- AgentTransition [type] — core/src/components/ui/agent/agent-state-machine.tsx
 - AgentTree [value] — core/src/components/ui/agent/agent-observe.tsx
 - AgentTreeProps [type] — core/src/components/ui/agent/agent-observe.tsx
 - AgentWelcome [value] — core/src/components/ui/agent/agent-welcome.tsx
 - AgentWelcomeProps [type] — core/src/components/ui/agent/agent-welcome.tsx
+- AgentWorkbench [value] — core/src/components/ui/agent/agent-workbench.tsx
+- AgentWorkbenchProps [type] — core/src/components/ui/agent/agent-workbench.tsx
+- AIAnswer [value] — core/src/components/ui/agent/ai-answer.tsx
+- AIAnswerProps [type] — core/src/components/ui/agent/ai-answer.tsx
 - Alert [value] — core/src/components/ui/feedback.tsx
 - AlertProps [type] — core/src/components/ui/feedback.tsx
 - AlertTone [type] — core/src/components/ui/feedback.tsx
@@ -97,6 +174,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - Approval [value] — core/src/components/ui/agent/approval.tsx
 - ApprovalCard [value] — core/src/components/ui/agent/approval-card.tsx
 - ApprovalField [type] — core/src/components/ui/agent/approval.tsx
+- ApprovalGates [value] — core/src/components/ui/agent/approval-gates.tsx
+- ApprovalGatesProps [type] — core/src/components/ui/agent/approval-gates.tsx
 - ApprovalProps [type] — core/src/components/ui/agent/approval.tsx
 - ApprovalQuestion [type] — core/src/components/ui/agent/approval-card.tsx
 - ApprovalRisk [type] — core/src/components/ui/agent/approval.tsx
@@ -147,10 +226,26 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - BarColor [type] — core/src/components/ui/bar-chart-stat-card.tsx
 - BarHorizontalChart [value] — core/src/components/ui/charts/bar-horizontal-chart.tsx
 - BarUpsideDownChart [value] — core/src/components/ui/charts/bar-upside-down-chart.tsx
+- BeliefSource [type] — core/src/components/ui/agent/belief-trail.tsx
+- BeliefTrail [value] — core/src/components/ui/agent/belief-trail.tsx
+- BeliefTrailProps [type] — core/src/components/ui/agent/belief-trail.tsx
+- BillingItem [type] — core/src/components/ui/agent/billing-schedule.tsx
+- BillingPhase [type] — core/src/components/ui/agent/billing-schedule.tsx
+- BillingSchedule [value] — core/src/components/ui/agent/billing-schedule.tsx
+- BillingScheduleProps [type] — core/src/components/ui/agent/billing-schedule.tsx
+- BlockedOnYou [value] — core/src/components/ui/agent/blocked-on-you.tsx
+- BlockedOnYouProps [type] — core/src/components/ui/agent/blocked-on-you.tsx
 - BreadcrumbColor [type] — core/src/components/ui/breadcrumbs.tsx
 - BreadcrumbItem [type] — core/src/components/ui/breadcrumbs.tsx
 - Breadcrumbs [value] — core/src/components/ui/breadcrumbs.tsx
+- BreakdownChart [value] — core/src/components/ui/agent/breakdown-chart.tsx
+- BreakdownChartProps [type] — core/src/components/ui/agent/breakdown-chart.tsx
+- BreakdownPeriod [type] — core/src/components/ui/agent/compact-breakdown.tsx
+- BreakdownRecord [type] — core/src/components/ui/agent/breakdown-chart.tsx
 - BubbleChart [value] — core/src/components/ui/charts/bubble-chart.tsx
+- BudgetRun [type] — core/src/components/ui/agent/token-budget.tsx
+- BuilderPath [type] — core/src/components/ui/agent/flow-builder.tsx
+- BuilderStep [type] — core/src/components/ui/agent/flow-builder.tsx
 - Button [value] — core/src/components/ui/button.tsx
 - ButtonColor [type] — core/src/components/ui/button.tsx
 - ButtonEffect [type] — core/src/components/ui/button.tsx
@@ -167,6 +262,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - CalendarCardProps [type] — core/src/components/ui/calendar-card.tsx
 - CalendarDayCell [value] — core/src/components/ui/calendar-day-cell.tsx
 - CalendarEvent [type] — core/src/components/ui/full-calendar.tsx
+- CalendarView [type] — core/src/components/ui/full-calendar.tsx
 - CalendarWeekRow [value] — core/src/components/ui/calendar-week-row.tsx
 - CardAvatarGroup [value] — core/src/components/ui/card-utils.tsx
 - CardBadgeVariant [type] — core/src/components/ui/card-utils.tsx
@@ -182,6 +278,11 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - Cascader [value] — core/src/components/ui/forms/cascader.tsx
 - CascaderOption [type] — core/src/components/ui/forms/cascader.tsx
 - CascaderProps [type] — core/src/components/ui/forms/cascader.tsx
+- CaseModel [value] — core/src/components/ui/agent/case-model.tsx
+- CaseModelProps [type] — core/src/components/ui/agent/case-model.tsx
+- CaseStage [type] — core/src/components/ui/agent/case-model.tsx
+- CaseTask [type] — core/src/components/ui/agent/case-model.tsx
+- CauseNode [type] — core/src/components/ui/agent/root-cause-tree.tsx
 - CellActionKey [type] — core/src/components/ui/data-table.tsx
 - CellActions [value] — core/src/components/ui/data-table.tsx
 - CellCode [value] — core/src/components/ui/data-table.tsx
@@ -201,6 +302,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - CellTextSubtitle [value] — core/src/components/ui/data-table.tsx
 - ChangeLedger [value] — core/src/components/ui/agent/agent-governance.tsx
 - ChangeLedgerProps [type] — core/src/components/ui/agent/agent-governance.tsx
+- ChangeSummary [value] — core/src/components/ui/agent/decision-summary.tsx
+- ChangeSummaryProps [type] — core/src/components/ui/agent/decision-summary.tsx
 - ChartCard [value] — core/src/components/ui/charts/chart-card.tsx
 - ChartHeader [value] — core/src/components/ui/charts/dashboard-charts.tsx
 - ChartHeaderProps [type] — core/src/components/ui/charts/dashboard-charts.tsx
@@ -251,9 +354,14 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - CitedAnswerProps [type] — core/src/components/ui/agent/cited-answer.tsx
 - CloseIcon [value] — core/src/components/ui/plain-icons.tsx
 - cn [value] — core/src/lib/utils.ts
+- CollaborationMessage [type] — core/src/components/ui/agent/collaboration-stream.tsx
+- CollaborationStream [value] — core/src/components/ui/agent/collaboration-stream.tsx
+- CollaborationStreamProps [type] — core/src/components/ui/agent/collaboration-stream.tsx
 - Collapsible [value] — core/src/components/ui/collapsible.tsx
 - CollapsibleProps [type] — core/src/components/ui/collapsible.tsx
 - ColorPicker [value] — core/src/components/ui/forms/icon-selector.tsx
+- ColorPopover [value] — core/src/components/ui/color-popover.tsx
+- ColorPopoverProps [type] — core/src/components/ui/color-popover.tsx
 - ColorScaleStop [type] — core/src/components/ui/style-guide.tsx
 - ColorSection [value] — core/src/components/ui/style-guide.tsx
 - ColorSwatch [value] — core/src/components/ui/style-guide.tsx
@@ -270,6 +378,15 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - CommentData [type] — core/src/components/ui/comment-item.tsx
 - CommentItem [value] — core/src/components/ui/comment-item.tsx
 - CommentReply [type] — core/src/components/ui/comment-item.tsx
+- CommentsPanel [value] — core/src/components/ui/agent/comment-thread.tsx
+- CommentsPanelProps [type] — core/src/components/ui/agent/comment-thread.tsx
+- CommentThread [value] — core/src/components/ui/agent/comment-thread.tsx
+- CommentThreadProps [type] — core/src/components/ui/agent/comment-thread.tsx
+- CommitEntry [type] — core/src/components/ui/agent/commit-trail.tsx
+- CommitTrail [value] — core/src/components/ui/agent/commit-trail.tsx
+- CommitTrailProps [type] — core/src/components/ui/agent/commit-trail.tsx
+- CompactBreakdown [value] — core/src/components/ui/agent/compact-breakdown.tsx
+- CompactBreakdownProps [type] — core/src/components/ui/agent/compact-breakdown.tsx
 - Composer [value] — core/src/components/ui/agent/composer.tsx
 - ComposerAction [value] — core/src/components/ui/agent/composer.tsx
 - ComposerActionProps [type] — core/src/components/ui/agent/composer.tsx
@@ -289,20 +406,35 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ComposerStatus [type] — core/src/components/ui/composer-types.ts
 - ComposerToolbar [value] — core/src/components/ui/agent/composer.tsx
 - ComposerVoiceState [type] — core/src/components/ui/composer-types.ts
+- ComputerField [type] — core/src/components/ui/agent/computer-use.tsx
+- ComputerUse [value] — core/src/components/ui/agent/computer-use.tsx
+- ComputerUseProps [type] — core/src/components/ui/agent/computer-use.tsx
 - ConfirmationDialog [value] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogColor [type] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogLayout [type] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmCard [value] — core/src/components/ui/agent/approval.tsx
 - ConfirmCardProps [type] — core/src/components/ui/agent/approval.tsx
 - ConfirmField [type] — core/src/components/ui/agent/approval.tsx
+- ConflictFile [type] — core/src/components/ui/agent/conflict-radar.tsx
+- ConflictRadar [value] — core/src/components/ui/agent/conflict-radar.tsx
+- ConflictRadarProps [type] — core/src/components/ui/agent/conflict-radar.tsx
+- ConsensusVote [type] — core/src/components/ui/agent/agent-consensus.tsx
 - ContactItem [value] — core/src/components/ui/contact-item.tsx
 - ContextCards [value] — core/src/components/ui/agent/context-cards.tsx
 - ContextChunk [type] — core/src/components/ui/agent/context-cards.tsx
+- ContextCompaction [value] — core/src/components/ui/agent/context-window.tsx
+- ContextCompactionProps [type] — core/src/components/ui/agent/context-window.tsx
+- ContextMap [value] — core/src/components/ui/agent/context-window.tsx
+- ContextMapAgent [type] — core/src/components/ui/agent/context-window.tsx
+- ContextMapProps [type] — core/src/components/ui/agent/context-window.tsx
 - ContextMenu [value] — core/src/components/ui/dropdown-menu.tsx
 - ContextMenuEntry [type] — core/src/components/ui/dropdown-menu.tsx
 - ContextMenuProps [type] — core/src/components/ui/dropdown-menu.tsx
+- ContextRelay [value] — core/src/components/ui/agent/context-relay.tsx
+- ContextRelayProps [type] — core/src/components/ui/agent/context-relay.tsx
 - ContextSegment [type] — core/src/components/ui/agent/agent-observe.tsx
 - ContextSegmentKind [type] — core/src/components/ui/agent/agent-observe.tsx
+- ContextSlice [type] — core/src/components/ui/agent/context-window.tsx
 - ContextUsage [value] — core/src/components/ui/agent/agent-observe.tsx
 - ContextUsageProps [type] — core/src/components/ui/agent/agent-observe.tsx
 - ControlColor [type] — core/src/components/ui/forms/selection-control.tsx
@@ -313,9 +445,19 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ConversationProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - CopyButton [value] — core/src/components/ui/data-display.tsx
 - CopyButtonProps [type] — core/src/components/ui/data-display.tsx
+- CostStep [type] — core/src/components/ui/agent/cost-waterfall.tsx
+- CostWaterfall [value] — core/src/components/ui/agent/cost-waterfall.tsx
+- CostWaterfallProps [type] — core/src/components/ui/agent/cost-waterfall.tsx
 - CreditCard [value] — core/src/components/ui/credit-card.tsx
+- CrewInstruction [type] — core/src/components/ui/agent/agent-crew.tsx
+- CrewMember [type] — core/src/components/ui/agent/agent-crew.tsx
+- CrewProject [type] — core/src/components/ui/agent/agent-crew.tsx
+- CriticalPath [value] — core/src/components/ui/agent/critical-path.tsx
+- CriticalPathProps [type] — core/src/components/ui/agent/critical-path.tsx
+- CriticalSpan [type] — core/src/components/ui/agent/critical-path.tsx
 - CurrencyConverter [value] — core/src/components/ui/currency-converter.tsx
 - CurrencyConverterColor [type] — core/src/components/ui/currency-converter.tsx
+- CursorSuggestion [type] — core/src/components/ui/agent/agent-cursors.tsx
 - DailyEvent [type] — core/src/components/ui/small-daily-calendar.tsx
 - DashedHalfDonutChart [value] — core/src/components/ui/charts/dashed-half-donut-chart.tsx
 - DataTable [value] — core/src/components/ui/data-table.tsx
@@ -329,14 +471,45 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - DateTimePicker [value] — core/src/components/ui/forms/date-time-picker.tsx
 - DateTimePickerProps [type] — core/src/components/ui/forms/date-time-picker.tsx
 - DebitCard [value] — core/src/components/ui/debit-card.tsx
+- DecisionBranch [type] — core/src/components/ui/agent/decision-tree.tsx
+- DecisionCall [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCard [value] — core/src/components/ui/agent/decision-card.tsx
+- DecisionCardProps [type] — core/src/components/ui/agent/decision-card.tsx
+- DecisionChoice [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCondition [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionInbox [value] — core/src/components/ui/agent/decision-summary.tsx
+- DecisionInboxProps [type] — core/src/components/ui/agent/decision-summary.tsx
+- DecisionLoop [value] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionLoopProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionNode [type] — core/src/components/ui/agent/decision-tree.tsx
+- DecisionPipeline [value] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionPipelineProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionPrompt [type] — core/src/components/ui/agent/decision-card.tsx
+- DecisionRule [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionRun [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionTable [value] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionTableProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionTree [value] — core/src/components/ui/agent/decision-tree.tsx
+- DecisionTreeProps [type] — core/src/components/ui/agent/decision-tree.tsx
+- DeepResearchProgress [value] — core/src/components/ui/agent/deep-research-progress.tsx
+- DeepResearchProgressProps [type] — core/src/components/ui/agent/deep-research-progress.tsx
+- DelegateBoard [value] — core/src/components/ui/agent/delegate-board.tsx
+- DelegateBoardProps [type] — core/src/components/ui/agent/delegate-board.tsx
+- DelegateTask [type] — core/src/components/ui/agent/delegate-board.tsx
 - DescriptionItem [value] — core/src/components/ui/list-item.tsx
 - DescriptionItemLead [type] — core/src/components/ui/list-item.tsx
 - Descriptions [value] — core/src/components/ui/data-display.tsx
 - DescriptionsItem [type] — core/src/components/ui/data-display.tsx
 - DescriptionsProps [type] — core/src/components/ui/data-display.tsx
+- DiffTimeline [value] — core/src/components/ui/agent/diff-timeline.tsx
+- DiffTimelineProps [type] — core/src/components/ui/agent/diff-timeline.tsx
+- DiscussionComment [type] — core/src/components/ui/agent/comment-thread.tsx
 - DivergingBarChart [value] — core/src/components/ui/charts/dashboard-charts.tsx
 - DivergingBarChartProps [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - DonutChart [value] — core/src/components/ui/charts/donut-chart.tsx
+- DraftMessage [type] — core/src/components/ui/agent/email-draft.tsx
+- DraftRecipient [type] — core/src/components/ui/agent/email-draft.tsx
+- DraftTone [type] — core/src/components/ui/agent/email-draft.tsx
 - Drawer [value] — core/src/components/ui/drawer.tsx
 - DrawerProps [type] — core/src/components/ui/drawer.tsx
 - DropdownDivider [value] — core/src/components/ui/dropdown-panel.tsx
@@ -352,6 +525,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - DropdownMenuSide [type] — core/src/components/ui/dropdown-menu.tsx
 - DropdownMenuSubmenuEntry [type] — core/src/components/ui/dropdown-menu.tsx
 - DropdownPanel [value] — core/src/components/ui/dropdown-panel.tsx
+- EmailDraft [value] — core/src/components/ui/agent/email-draft.tsx
+- EmailDraftProps [type] — core/src/components/ui/agent/email-draft.tsx
 - EmptyState [value] — core/src/components/ui/feedback.tsx
 - EmptyStateProps [type] — core/src/components/ui/feedback.tsx
 - EventCard [value] — core/src/components/ui/event-card.tsx
@@ -360,6 +535,22 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - EventTagColor [type] — core/src/components/ui/event-tag.tsx
 - EventTagSize [type] — core/src/components/ui/event-tag.tsx
 - EventTagVariant [type] — core/src/components/ui/event-tag.tsx
+- ExperimentCard [value] — core/src/components/ui/agent/experiment-card.tsx
+- ExperimentCardProps [type] — core/src/components/ui/agent/experiment-card.tsx
+- ExperimentMetric [type] — core/src/components/ui/agent/experiment-card.tsx
+- ExperimentVariant [type] — core/src/components/ui/agent/experiment-card.tsx
+- ExtractionDocument [type] — core/src/components/ui/agent/extraction-review.tsx
+- ExtractionField [type] — core/src/components/ui/agent/extraction-review.tsx
+- ExtractionReview [value] — core/src/components/ui/agent/extraction-review.tsx
+- ExtractionReviewProps [type] — core/src/components/ui/agent/extraction-review.tsx
+- FallbackAttempt [type] — core/src/components/ui/agent/fallback-chain.tsx
+- FallbackChain [value] — core/src/components/ui/agent/fallback-chain.tsx
+- FallbackChainProps [type] — core/src/components/ui/agent/fallback-chain.tsx
+- FanOutGrid [value] — core/src/components/ui/agent/fan-out-grid.tsx
+- FanOutGridProps [type] — core/src/components/ui/agent/fan-out-grid.tsx
+- FeedbackMemory [value] — core/src/components/ui/agent/feedback-memory.tsx
+- FeedbackMemoryProps [type] — core/src/components/ui/agent/feedback-memory.tsx
+- FeedbackRule [type] — core/src/components/ui/agent/feedback-memory.tsx
 - Fieldset [value] — core/src/components/ui/forms/form.tsx
 - FieldsetProps [type] — core/src/components/ui/forms/form.tsx
 - FileCard [value] — core/src/components/ui/forms/file-upload.tsx
@@ -375,6 +566,9 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - FilterGroupColor [type] — core/src/components/ui/filter-group.tsx
 - FilterGroupContent [type] — core/src/components/ui/filter-group.tsx
 - FilterGroupRadioOption [type] — core/src/components/ui/filter-group.tsx
+- FilterMenu [value] — core/src/components/ui/filter-menu.tsx
+- FilterMenuGroup [type] — core/src/components/ui/filter-menu.tsx
+- FilterMenuProps [type] — core/src/components/ui/filter-menu.tsx
 - FilterPanel [value] — core/src/components/ui/filter-panel.tsx
 - FilterTrigger [value] — core/src/components/ui/filter-trigger.tsx
 - FinancialOrbs [value] — core/src/components/ui/card-utils.tsx
@@ -382,11 +576,18 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - FinancialThemeConfig [type] — core/src/components/ui/card-utils.tsx
 - financialThemes [value] — core/src/components/ui/card-utils.tsx
 - FinancialVariant [type] — core/src/components/ui/card-utils.tsx
+- FinderEntry [type] — core/src/components/ui/agent/agent-finder.tsx
+- FlameSpan [type] — core/src/components/ui/agent/agent-flame-graph.tsx
+- FleetAgent [type] — core/src/components/ui/agent/agent-fleet.tsx
+- FlowBuilder [value] — core/src/components/ui/agent/flow-builder.tsx
+- FlowBuilderProps [type] — core/src/components/ui/agent/flow-builder.tsx
+- FlowMessage [type] — core/src/components/ui/agent/taint-flow.tsx
 - Folder [value] — core/src/components/ui/folder.tsx
 - FolderFloat [value] — core/src/components/ui/folder-float.tsx
 - FolderFloatProps [type] — core/src/components/ui/folder-float.tsx
 - FolderItem [type] — core/src/components/ui/folder.tsx
 - FolderProps [type] — core/src/components/ui/folder.tsx
+- ForecastWeek [type] — core/src/components/ui/agent/token-forecast.tsx
 - Form [value] — core/src/components/ui/forms/form.tsx
 - formatAgentDate [value] — core/src/lib/agent-control.ts
 - FormField [value] — core/src/components/ui/forms/form.tsx
@@ -397,6 +598,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - FullCalendar [value] — core/src/components/ui/full-calendar.tsx
 - FullWidthTable [value] — core/src/components/ui/data-table.tsx
 - FullWidthTableProps [type] — core/src/components/ui/data-table.tsx
+- GateRequest [type] — core/src/components/ui/agent/approval-gates.tsx
 - Grid [value] — core/src/components/layouts/grid.tsx
 - GridBreakpoint [type] — core/src/components/layouts/grid.tsx
 - GridColumns [type] — core/src/components/layouts/grid.tsx
@@ -411,7 +613,18 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - GroupedBarLayout [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarPoint [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarTooltipItem [type] — core/src/components/ui/charts/dashboard-charts.tsx
+- GuardrailFunnel [value] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailFunnelProps [type] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailRange [type] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailSample [type] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailStage [type] — core/src/components/ui/agent/guardrail-funnel.tsx
 - HalfDonutChart [value] — core/src/components/ui/charts/half-donut-chart.tsx
+- HandoffPacket [type] — core/src/components/ui/agent/agent-handoff.tsx
+- HandoffRelay [value] — core/src/components/ui/agent/handoff-relay.tsx
+- HandoffRelayProps [type] — core/src/components/ui/agent/handoff-relay.tsx
+- HandoffStep [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
+- HandoffSwimlanes [value] — core/src/components/ui/agent/handoff-swimlanes.tsx
+- HandoffSwimlanesProps [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
 - HighlightCard [value] — core/src/components/ui/highlight-card.tsx
 - HighlightCardProps [type] — core/src/components/ui/highlight-card.tsx
 - HistoryGrouped [value] — core/src/components/ui/history-grouped.tsx
@@ -420,6 +633,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - HistoryItemProps [type] — core/src/components/ui/history-item.tsx
 - HistoryItemShowDatetime [type] — core/src/components/ui/history-item.tsx
 - HistoryItemVariant [type] — core/src/components/ui/history-item.tsx
+- HoverCard [value] — core/src/components/ui/hover-card.tsx
+- HoverCardProps [type] — core/src/components/ui/hover-card.tsx
 - IconButton [value] — core/src/components/ui/icon-button.tsx
 - IconButtonColor [type] — core/src/components/ui/icon-button.tsx
 - IconButtonEffect [type] — core/src/components/ui/icon-button.tsx
@@ -437,7 +652,11 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ImageGridSize [type] — core/src/components/ui/image-grid.tsx
 - ImageStatCard [value] — core/src/components/ui/image-stat-card.tsx
 - ImageStatCardProps [type] — core/src/components/ui/image-stat-card.tsx
+- InboxDecision [type] — core/src/components/ui/agent/decision-summary.tsx
 - InboxTask [type] — core/src/components/ui/agent/agent-ops.tsx
+- InferenceStage [type] — core/src/components/ui/agent/inference-trace.tsx
+- InferenceTrace [value] — core/src/components/ui/agent/inference-trace.tsx
+- InferenceTraceProps [type] — core/src/components/ui/agent/inference-trace.tsx
 - InfoRow [value] — core/src/components/ui/info-row.tsx
 - InfoRowProps [type] — core/src/components/ui/info-row.tsx
 - InlineDiff [value] — core/src/components/ui/agent/inline-diff.tsx
@@ -449,17 +668,34 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - InsightChart [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightSeries [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightTone [type] — core/src/components/ui/agent/insight-cards.tsx
+- IntegrationConfig [type] — core/src/components/ui/agent/integrations.tsx
+- IntegrationPicker [value] — core/src/components/ui/agent/integrations.tsx
+- IntegrationPickerProps [type] — core/src/components/ui/agent/integrations.tsx
+- IntegrationService [type] — core/src/components/ui/agent/integrations.tsx
+- IntegrationSettings [value] — core/src/components/ui/agent/integrations.tsx
+- IntegrationSettingsProps [type] — core/src/components/ui/agent/integrations.tsx
 - isAgentChange [value] — core/src/lib/agent-control.ts
 - isEmailAddress [value] — core/src/lib/field-validation.ts
+- JudgeAnswer [type] — core/src/components/ui/agent/judge-bracket.tsx
+- JudgeBracket [value] — core/src/components/ui/agent/judge-bracket.tsx
+- JudgeBracketProps [type] — core/src/components/ui/agent/judge-bracket.tsx
+- JudgeVerdict [type] — core/src/components/ui/agent/judge-bracket.tsx
 - Kbd [value] — core/src/components/ui/data-display.tsx
+- KbdProps [type] — core/src/components/ui/data-display.tsx
 - KebabMenu [value] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuAccent [type] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuItem [type] — core/src/components/ui/kebab-menu.tsx
+- KpiChart [value] — core/src/components/ui/agent/kpi-chart.tsx
+- KpiChartProps [type] — core/src/components/ui/agent/kpi-chart.tsx
+- KpiSeries [type] — core/src/components/ui/agent/kpi-chart.tsx
 - Label [value] — core/src/components/ui/badge.tsx
 - LabelColor [type] — core/src/components/ui/badge.tsx
 - LabelSize [type] — core/src/components/ui/badge.tsx
 - LabelVariant [type] — core/src/components/ui/badge.tsx
 - LaneBlock [type] — core/src/components/ui/agent/agent-observe.tsx
+- LatencyRange [value] — core/src/components/ui/agent/latency-range.tsx
+- LatencyRangeProps [type] — core/src/components/ui/agent/latency-range.tsx
+- LatencySample [type] — core/src/components/ui/agent/latency-range.tsx
 - LedgerEntry [type] — core/src/components/ui/agent/agent-governance.tsx
 - LedgerField [type] — core/src/components/ui/agent/agent-governance.tsx
 - LegacyCardTheme [type] — core/src/components/ui/card-utils.tsx
@@ -479,7 +715,11 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ListItemIconLead [type] — core/src/components/ui/list-item.tsx
 - ListItemImageLead [type] — core/src/components/ui/list-item.tsx
 - ListItemLead [type] — core/src/components/ui/list-item.tsx
+- Loading [value] — core/src/components/ui/feedback.tsx
 - LoadingOverlay [value] — core/src/components/ui/feedback.tsx
+- LoadingProps [type] — core/src/components/ui/feedback.tsx
+- LoopVisit [type] — core/src/components/ui/agent/agent-loop.tsx
+- MailroomItem [type] — core/src/components/ui/agent/agent-mailroom.tsx
 - MapCard [value] — core/src/components/ui/map-card.tsx
 - MapContinent [type] — core/src/components/ui/map-card.tsx
 - MapRegion [type] — core/src/components/ui/map-card.tsx
@@ -488,6 +728,14 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - MediaItem [type] — core/src/components/ui/forms/media-upload.tsx
 - MediaUpload [value] — core/src/components/ui/forms/media-upload.tsx
 - MediaUploadColor [type] — core/src/components/ui/forms/media-upload.tsx
+- MemoryFeedback [type] — core/src/components/ui/agent/feedback-memory.tsx
+- MemoryGraph [value] — core/src/components/ui/agent/memory-graph.tsx
+- MemoryGraphProps [type] — core/src/components/ui/agent/memory-graph.tsx
+- MemoryItem [type] — core/src/components/ui/agent/memory-panel.tsx
+- MemoryPanel [value] — core/src/components/ui/agent/memory-panel.tsx
+- MemoryPanelProps [type] — core/src/components/ui/agent/memory-panel.tsx
+- MemorySource [type] — core/src/components/ui/agent/memory-graph.tsx
+- MemoryTool [type] — core/src/components/ui/agent/memory-graph.tsx
 - Menubar [value] — core/src/components/ui/menubar.tsx
 - MenubarMenu [type] — core/src/components/ui/menubar.tsx
 - MenubarProps [type] — core/src/components/ui/menubar.tsx
@@ -502,25 +750,54 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - MessageActionsProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - MessageFeedback [type] — core/src/components/ui/agent/agent-conversation.tsx
 - MeterChart [value] — core/src/components/ui/charts/meter-chart.tsx
+- MeteringChart [value] — core/src/components/ui/agent/metering-chart.tsx
+- MeteringChartProps [type] — core/src/components/ui/agent/metering-chart.tsx
+- MeteringDay [type] — core/src/components/ui/agent/metering-chart.tsx
+- MetricChange [type] — core/src/components/ui/agent/decision-summary.tsx
+- MetroLine [type] — core/src/components/ui/agent/agent-metro-map.tsx
+- MetroStop [type] — core/src/components/ui/agent/agent-metro-map.tsx
 - Modal [value] — core/src/components/ui/modal.tsx
 - ModalProps [type] — core/src/components/ui/modal.tsx
+- ModelChoice [type] — core/src/components/ui/agent/model-picker.tsx
+- ModelEffort [type] — core/src/components/ui/agent/model-picker.tsx
+- ModelFit [value] — core/src/components/ui/agent/model-fit.tsx
+- ModelFitProps [type] — core/src/components/ui/agent/model-fit.tsx
+- ModelLayer [type] — core/src/components/ui/agent/model-pull.tsx
+- ModelPicker [value] — core/src/components/ui/agent/model-picker.tsx
+- ModelPickerProps [type] — core/src/components/ui/agent/model-picker.tsx
+- ModelProfile [type] — core/src/components/ui/agent/model-fit.tsx
+- ModelPull [value] — core/src/components/ui/agent/model-pull.tsx
+- ModelPullProps [type] — core/src/components/ui/agent/model-pull.tsx
+- ModelRoute [type] — core/src/components/ui/agent/model-router.tsx
+- ModelRouter [value] — core/src/components/ui/agent/model-router.tsx
+- ModelRouterProps [type] — core/src/components/ui/agent/model-router.tsx
+- ModelUsage [value] — core/src/components/ui/agent/model-usage.tsx
+- ModelUsageProps [type] — core/src/components/ui/agent/model-usage.tsx
+- ModelUsageRecord [type] — core/src/components/ui/agent/model-usage.tsx
+- MonitorStep [type] — core/src/components/ui/agent/agent-monitor.tsx
 - MotionPreference [type] — core/src/lib/motion.ts
 - MultilayerDonutChart [value] — core/src/components/ui/charts/multilayer-donut-chart.tsx
 - NavigationMenu [value] — core/src/components/ui/navigation-menu.tsx
 - NavigationMenuItem [type] — core/src/components/ui/navigation-menu.tsx
 - NavigationMenuLink [type] — core/src/components/ui/navigation-menu.tsx
 - NavigationMenuProps [type] — core/src/components/ui/navigation-menu.tsx
+- NetworkCall [type] — core/src/components/ui/agent/tool-calls-network.tsx
 - NotificationBadge [value] — core/src/components/ui/badge.tsx
 - NotificationBadgeColor [type] — core/src/components/ui/badge.tsx
 - NotificationItem [value] — core/src/components/ui/notification-item.tsx
 - NotificationItemColor [type] — core/src/components/ui/notification-item.tsx
+- NotificationStack [value] — core/src/components/ui/notification-stack.tsx
+- NotificationStackProps [type] — core/src/components/ui/notification-stack.tsx
 - NumberField [value] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldColor [type] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldProps [type] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldShape [type] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldState [type] — core/src/components/ui/forms/number-field.tsx
+- OrgAssistant [type] — core/src/components/ui/agent/agent-org-chart.tsx
+- OrgPerson [type] — core/src/components/ui/agent/agent-org-chart.tsx
 - OtpInput [value] — core/src/components/ui/otp-input.tsx
 - OtpInputProps [type] — core/src/components/ui/otp-input.tsx
+- OverlapAgent [type] — core/src/components/ui/agent/agent-overlap-map.tsx
 - PageDot [value] — core/src/components/ui/page-dot.tsx
 - PageDotColor [type] — core/src/components/ui/page-dot.tsx
 - PageHeader [value] — core/src/components/ui/page-header.tsx
@@ -540,12 +817,27 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - PaginationColor [type] — core/src/components/ui/pagination.tsx
 - Panel [value] — core/src/components/ui/panel.tsx
 - PanelProps [type] — core/src/components/ui/panel.tsx
+- PanelTip [type] — core/src/components/ui/agent/onboarding.tsx
+- ParallelAttempt [type] — core/src/components/ui/agent/parallel-attempts.tsx
+- ParallelAttempts [value] — core/src/components/ui/agent/parallel-attempts.tsx
+- ParallelAttemptsProps [type] — core/src/components/ui/agent/parallel-attempts.tsx
 - parseAgentDate [value] — core/src/lib/agent-control.ts
 - PeriodGranularity [type] — core/src/components/ui/forms/period-picker.tsx
 - PeriodPicker [value] — core/src/components/ui/forms/period-picker.tsx
 - PeriodPickerProps [type] — core/src/components/ui/forms/period-picker.tsx
+- PermissionDuration [type] — core/src/components/ui/agent/permission-request.tsx
+- PermissionOutcome [type] — core/src/components/ui/agent/permission-request.tsx
+- PermissionRequest [value] — core/src/components/ui/agent/permission-request.tsx
+- PermissionRequestProps [type] — core/src/components/ui/agent/permission-request.tsx
+- PetriNet [value] — core/src/components/ui/agent/petri-net.tsx
+- PetriNetProps [type] — core/src/components/ui/agent/petri-net.tsx
+- PetriPlace [type] — core/src/components/ui/agent/petri-net.tsx
+- PetriStep [type] — core/src/components/ui/agent/petri-net.tsx
 - PieChart [value] — core/src/components/ui/charts/pie-chart.tsx
+- PlannedRun [type] — core/src/components/ui/agent/rate-limit-planner.tsx
 - PlanStep [type] — core/src/components/ui/agent/agent-run.tsx
+- PlanVsActual [value] — core/src/components/ui/agent/plan-vs-actual.tsx
+- PlanVsActualProps [type] — core/src/components/ui/agent/plan-vs-actual.tsx
 - PlusIcon [value] — core/src/components/ui/plain-icons.tsx
 - Popconfirm [value] — core/src/components/ui/popconfirm.tsx
 - PopconfirmProps [type] — core/src/components/ui/popconfirm.tsx
@@ -562,6 +854,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ProfileCardState [type] — core/src/components/ui/profile-card.tsx
 - ProfileCardSurface [type] — core/src/components/ui/profile-card.tsx
 - ProfileImgUpload [value] — core/src/components/ui/forms/media-upload.tsx
+- ProfileMenu [value] — core/src/components/ui/profile-menu.tsx
+- ProfileMenuProps [type] — core/src/components/ui/profile-menu.tsx
 - ProgressBadge [value] — core/src/components/ui/data-table.tsx
 - ProgressBadgeColor [type] — core/src/components/ui/data-table.tsx
 - ProgressBar [value] — core/src/components/ui/progress-bar.tsx
@@ -574,10 +868,21 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ProgressStatCard [value] — core/src/components/ui/progress-stat-card.tsx
 - ProgressStatCardProps [type] — core/src/components/ui/progress-stat-card.tsx
 - ProgressStep [type] — core/src/components/ui/agent/agent-run.tsx
+- ProgressTracker [value] — core/src/components/ui/agent/progress-tracker.tsx
+- ProgressTrackerProps [type] — core/src/components/ui/agent/progress-tracker.tsx
 - ProjectCard [value] — core/src/components/ui/project-card.tsx
 - ProjectCardColor [type] — core/src/components/ui/project-card.tsx
+- ProjectTask [type] — core/src/components/ui/agent/project-task-card.tsx
+- ProjectTaskCard [value] — core/src/components/ui/agent/project-task-card.tsx
+- ProjectTaskCardProps [type] — core/src/components/ui/agent/project-task-card.tsx
+- PromptHistory [value] — core/src/components/ui/agent/prompt-history.tsx
+- PromptHistoryItem [type] — core/src/components/ui/agent/prompt-history.tsx
+- PromptHistoryProps [type] — core/src/components/ui/agent/prompt-history.tsx
+- PromptLibrary [value] — core/src/components/ui/agent/prompt-library.tsx
+- PromptLibraryProps [type] — core/src/components/ui/agent/prompt-library.tsx
 - PromptQueue [value] — core/src/components/ui/agent/composer-parts.tsx
 - PromptQueueProps [type] — core/src/components/ui/agent/composer-parts.tsx
+- PromptRevision [type] — core/src/components/ui/agent/prompt-history.tsx
 - PromptSuggestions [value] — core/src/components/ui/agent/agent-conversation.tsx
 - PromptSuggestionsProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - Question [value] — core/src/components/ui/agent/question.tsx
@@ -587,33 +892,78 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - QuestionOption [type] — core/src/components/ui/agent/question.tsx
 - QuestionProps [type] — core/src/components/ui/agent/question.tsx
 - QueuedPrompt [type] — core/src/components/ui/agent/composer-parts.tsx
+- QueueJob [type] — core/src/components/ui/agent/agent-task-queue.tsx
 - RadioButton [value] — core/src/components/ui/forms/selection-control.tsx
 - RadioGroup [value] — core/src/components/ui/forms/choice-groups.tsx
 - RadioGroupProps [type] — core/src/components/ui/forms/choice-groups.tsx
 - RadioWithLabel [value] — core/src/components/ui/forms/selection-control.tsx
+- RateLimitPlanner [value] — core/src/components/ui/agent/rate-limit-planner.tsx
+- RateLimitPlannerProps [type] — core/src/components/ui/agent/rate-limit-planner.tsx
 - RatingStars [value] — core/src/components/ui/rating-stars.tsx
 - RatingStarsSize [type] — core/src/components/ui/rating-stars.tsx
+- RatingThumbs [value] — core/src/components/ui/rating-stars.tsx
+- ReactionBar [value] — core/src/components/ui/agent/reaction-bar.tsx
+- ReactionBarProps [type] — core/src/components/ui/agent/reaction-bar.tsx
+- ReactionKind [type] — core/src/components/ui/agent/reaction-bar.tsx
 - Reasoning [value] — core/src/components/ui/agent/thinking.tsx
+- ReasoningActivity [type] — core/src/components/ui/agent/reasoning-summary.tsx
 - ReasoningProps [type] — core/src/components/ui/agent/thinking.tsx
 - ReasoningSource [type] — core/src/components/ui/agent/thinking.tsx
 - ReasoningStatus [type] — core/src/components/ui/agent/thinking.tsx
 - ReasoningStep [type] — core/src/components/ui/agent/thinking.tsx
+- ReasoningSummary [value] — core/src/components/ui/agent/reasoning-summary.tsx
+- ReasoningSummaryProps [type] — core/src/components/ui/agent/reasoning-summary.tsx
+- RecapEvent [type] — core/src/components/ui/agent/agent-recap.tsx
 - RecommendationCard [value] — core/src/components/ui/agent/recommendation-card.tsx
 - RecommendationConfidence [type] — core/src/components/ui/agent/recommendation-card.tsx
 - RecommendationOption [type] — core/src/components/ui/agent/recommendation-card.tsx
+- RelayTask [type] — core/src/components/ui/agent/context-relay.tsx
+- RepoAgent [type] — core/src/components/ui/agent/repo-map.tsx
+- RepoFile [type] — core/src/components/ui/agent/repo-map.tsx
+- RepoMap [value] — core/src/components/ui/agent/repo-map.tsx
+- RepoMapProps [type] — core/src/components/ui/agent/repo-map.tsx
+- RerankChunk [type] — core/src/components/ui/agent/rerank-list.tsx
+- RerankList [value] — core/src/components/ui/agent/rerank-list.tsx
+- RerankListProps [type] — core/src/components/ui/agent/rerank-list.tsx
+- ResearchSection [type] — core/src/components/ui/agent/deep-research-progress.tsx
+- ResearchSource [type] — core/src/components/ui/agent/deep-research-progress.tsx
 - resolveCardTheme [value] — core/src/components/ui/card-utils.tsx
 - resolveInlineDiff [value] — core/src/components/ui/agent/inline-diff.tsx
 - resolveTableColumnAlign [value] — core/src/internal/table-columns.tsx
+- ResponseStream [value] — core/src/components/ui/agent/response-stream.tsx
+- ResponseStreamProps [type] — core/src/components/ui/agent/response-stream.tsx
 - Result [value] — core/src/components/ui/feedback.tsx
 - ResultProps [type] — core/src/components/ui/feedback.tsx
 - ResultStatus [type] — core/src/components/ui/feedback.tsx
+- ReviewCenter [value] — core/src/components/ui/agent/review-center.tsx
+- ReviewCenterProps [type] — core/src/components/ui/agent/review-center.tsx
 - ReviewItem [value] — core/src/components/ui/review-item.tsx
+- ReviewRequest [type] — core/src/components/ui/agent/review-center.tsx
+- ReviewResult [type] — core/src/components/ui/agent/review-center.tsx
+- ReviewRound [type] — core/src/components/ui/agent/self-review-loop.tsx
+- RewindAttempt [type] — core/src/components/ui/agent/rewind-branches.tsx
+- RewindBranches [value] — core/src/components/ui/agent/rewind-branches.tsx
+- RewindBranchesProps [type] — core/src/components/ui/agent/rewind-branches.tsx
+- RoadmapTask [type] — core/src/components/ui/agent/agent-roadmap.tsx
+- RootCauseTree [value] — core/src/components/ui/agent/root-cause-tree.tsx
+- RootCauseTreeProps [type] — core/src/components/ui/agent/root-cause-tree.tsx
+- RoutingPolicy [type] — core/src/components/ui/agent/model-router.tsx
+- RunAllocation [type] — core/src/components/ui/agent/scheduled-runs.tsx
 - RunControls [value] — core/src/components/ui/agent/composer-parts.tsx
 - RunControlsProps [type] — core/src/components/ui/agent/composer-parts.tsx
+- RunInterval [type] — core/src/components/ui/agent/run-window.tsx
 - RunningNow [value] — core/src/components/ui/agent/agent-ops.tsx
 - RunningNowProps [type] — core/src/components/ui/agent/agent-ops.tsx
 - RunProgress [value] — core/src/components/ui/agent/agent-run.tsx
 - RunStatus [type] — core/src/components/ui/agent/composer-parts.tsx
+- RunTransit [value] — core/src/components/ui/agent/run-transit.tsx
+- RunTransitProps [type] — core/src/components/ui/agent/run-transit.tsx
+- RunWindow [value] — core/src/components/ui/agent/run-window.tsx
+- RunWindowProps [type] — core/src/components/ui/agent/run-window.tsx
+- SavedPrompt [type] — core/src/components/ui/agent/prompt-library.tsx
+- ScheduledRuns [value] — core/src/components/ui/agent/scheduled-runs.tsx
+- ScheduledRunsProps [type] — core/src/components/ui/agent/scheduled-runs.tsx
+- ScheduledTask [type] — core/src/components/ui/agent/scheduled-runs.tsx
 - ScrollArea [value] — core/src/components/ui/scroll-area.tsx
 - ScrollAreaOrientation [type] — core/src/components/ui/scroll-area.tsx
 - ScrollAreaProps [type] — core/src/components/ui/scroll-area.tsx
@@ -625,7 +975,14 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - SelectOptionShape [type] — core/src/components/ui/forms/select-option.tsx
 - SelectOptionState [type] — core/src/components/ui/forms/select-option.tsx
 - SelectOptionType [type] — core/src/components/ui/forms/select-option.tsx
+- SelfReviewLoop [value] — core/src/components/ui/agent/self-review-loop.tsx
+- SelfReviewLoopProps [type] — core/src/components/ui/agent/self-review-loop.tsx
 - Separator [value] — core/src/components/ui/data-display.tsx
+- SequenceMessage [type] — core/src/components/ui/agent/agent-sequence.tsx
+- SequenceParticipant [type] — core/src/components/ui/agent/agent-sequence.tsx
+- SetupGroup [type] — core/src/components/ui/agent/onboarding.tsx
+- SetupGuide [value] — core/src/components/ui/agent/onboarding.tsx
+- SetupGuideProps [type] — core/src/components/ui/agent/onboarding.tsx
 - SidebarMenu [value] — core/src/components/ui/sidebar-menu.tsx
 - SidebarMenuAccent [type] — core/src/components/ui/sidebar-menu.tsx
 - SidebarMenuBgMode [type] — core/src/components/ui/sidebar-menu.tsx
@@ -641,6 +998,9 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - SmallCalendarEvent [type] — core/src/components/ui/small-calendar.tsx
 - SmallDailyCalendar [value] — core/src/components/ui/small-daily-calendar.tsx
 - SmoothLineChart [value] — core/src/components/ui/charts/smooth-line-chart.tsx
+- SourceMap [value] — core/src/components/ui/agent/source-map.tsx
+- SourceMapField [type] — core/src/components/ui/agent/source-map.tsx
+- SourceMapProps [type] — core/src/components/ui/agent/source-map.tsx
 - Spinner [value] — core/src/components/ui/feedback.tsx
 - SpinnerSize [type] — core/src/components/ui/feedback.tsx
 - SplitButton [value] — core/src/components/ui/split-button.tsx
@@ -649,6 +1009,9 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - SplitButtonVariant [type] — core/src/components/ui/split-button.tsx
 - Splitter [value] — core/src/components/ui/splitter.tsx
 - SplitterProps [type] — core/src/components/ui/splitter.tsx
+- SpreadsheetTable [value] — core/src/components/ui/spreadsheet-table.tsx
+- SpreadsheetTableProps [type] — core/src/components/ui/spreadsheet-table.tsx
+- StackNotice [type] — core/src/components/ui/notification-stack.tsx
 - StatCard [value] — core/src/components/ui/stat-card.tsx
 - StatCardProps [type] — core/src/components/ui/stat-card.tsx
 - StatCardShell [value] — core/src/components/ui/card-utils.tsx
@@ -658,8 +1021,12 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - StatusBadgeColor [type] — core/src/components/ui/data-table.tsx
 - StatusBadgeVariant [type] — core/src/components/ui/data-table.tsx
 - StatusDotColor [type] — core/src/components/ui/data-table.tsx
+- SteeringNote [type] — core/src/components/ui/agent/agent-steering.tsx
+- SteeringStep [type] — core/src/components/ui/agent/agent-steering.tsx
 - Stepper [value] — core/src/components/ui/stepper.tsx
 - StepperColor [type] — core/src/components/ui/stepper.tsx
+- StepperForm [value] — core/src/components/ui/stepper-form.tsx
+- StepperFormProps [type] — core/src/components/ui/stepper-form.tsx
 - StepperItem [type] — core/src/components/ui/stepper.tsx
 - StreamingAnswer [value] — core/src/components/ui/agent/streaming-answer.tsx
 - StreamingAnswerProps [type] — core/src/components/ui/agent/streaming-answer.tsx
@@ -685,6 +1052,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - TagInput [value] — core/src/components/ui/forms/tag-input.tsx
 - TagInputProps [type] — core/src/components/ui/forms/tag-input.tsx
 - TagProps [type] — core/src/components/ui/data-display.tsx
+- TaintFlow [value] — core/src/components/ui/agent/taint-flow.tsx
+- TaintFlowProps [type] — core/src/components/ui/agent/taint-flow.tsx
 - TaskCard [value] — core/src/components/ui/task-card.tsx
 - TaskCardColor [type] — core/src/components/ui/task-card.tsx
 - Team [type] — core/src/components/layouts/sidebar-popovers.tsx
@@ -705,11 +1074,22 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ThinkingRow [type] — core/src/components/ui/agent/thinking-trace.tsx
 - ThinkingTrace [value] — core/src/components/ui/agent/thinking-trace.tsx
 - ThinkingVariant [type] — core/src/components/ui/agent/thinking-trace.tsx
+- ThreatFlow [type] — core/src/components/ui/agent/threat-model.tsx
+- ThreatModel [value] — core/src/components/ui/agent/threat-model.tsx
+- ThreatModelProps [type] — core/src/components/ui/agent/threat-model.tsx
+- TimeCombobox [value] — core/src/components/ui/forms/time-combobox.tsx
+- TimeComboboxProps [type] — core/src/components/ui/forms/time-combobox.tsx
+- TimedPlanStep [type] — core/src/components/ui/agent/plan-vs-actual.tsx
 - Timeline [value] — core/src/components/ui/data-display.tsx
+- TimelineEdit [type] — core/src/components/ui/agent/diff-timeline.tsx
 - TimelineItem [type] — core/src/components/ui/data-display.tsx
 - TimelineTone [type] — core/src/components/ui/data-display.tsx
 - TimePicker [value] — core/src/components/ui/forms/time-picker.tsx
 - TimePickerProps [type] — core/src/components/ui/forms/time-picker.tsx
+- TimingHandoff [type] — core/src/components/ui/agent/agent-timing.tsx
+- TimingLane [type] — core/src/components/ui/agent/agent-timing.tsx
+- TipsPanel [value] — core/src/components/ui/agent/onboarding.tsx
+- TipsPanelProps [type] — core/src/components/ui/agent/onboarding.tsx
 - ToastApi [type] — core/src/components/ui/toast.tsx
 - ToastOptions [type] — core/src/components/ui/toast.tsx
 - ToastProvider [value] — core/src/components/ui/toast.tsx
@@ -718,6 +1098,18 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ToggleGroupOption [type] — core/src/components/ui/forms/choice-groups.tsx
 - ToggleGroupProps [type] — core/src/components/ui/forms/choice-groups.tsx
 - ToggleProps [type] — core/src/components/ui/forms/selection-control.tsx
+- TokenBudget [value] — core/src/components/ui/agent/token-budget.tsx
+- TokenBudgetProps [type] — core/src/components/ui/agent/token-budget.tsx
+- TokenFlow [value] — core/src/components/ui/agent/token-flow.tsx
+- TokenFlowProps [type] — core/src/components/ui/agent/token-flow.tsx
+- TokenForecast [value] — core/src/components/ui/agent/token-forecast.tsx
+- TokenForecastProps [type] — core/src/components/ui/agent/token-forecast.tsx
+- TokenRoute [type] — core/src/components/ui/agent/token-flow.tsx
+- TokenWeek [type] — core/src/components/ui/agent/token-forecast.tsx
+- ToolAccessMap [value] — core/src/components/ui/agent/tool-access-map.tsx
+- ToolAccessMapProps [type] — core/src/components/ui/agent/tool-access-map.tsx
+- ToolActivity [value] — core/src/components/ui/agent/tool-activity.tsx
+- ToolActivityProps [type] — core/src/components/ui/agent/tool-activity.tsx
 - Toolbar [value] — core/src/components/ui/toolbar.tsx
 - ToolbarActions [value] — core/src/components/ui/toolbar.tsx
 - ToolbarColor [type] — core/src/components/ui/toolbar.tsx
@@ -736,6 +1128,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - ToolCallGroup [value] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallGroupProps [type] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallProps [type] — core/src/components/ui/agent/tool-call.tsx
+- ToolCallsNetwork [value] — core/src/components/ui/agent/tool-calls-network.tsx
+- ToolCallsNetworkProps [type] — core/src/components/ui/agent/tool-calls-network.tsx
 - ToolCallStatus [type] — core/src/components/ui/agent/tool-call.tsx
 - ToolChipDetail [type] — core/src/components/ui/agent/tool-chips.tsx
 - ToolChipItem [type] — core/src/components/ui/agent/tool-chips.tsx
@@ -766,19 +1160,37 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks
 - TreeProps [type] — core/src/components/ui/tree.tsx
 - TreeSelect [value] — core/src/components/ui/forms/tree-select.tsx
 - TreeSelectProps [type] — core/src/components/ui/forms/tree-select.tsx
+- TrendChart [value] — core/src/components/ui/agent/trend-chart.tsx
+- TrendChartProps [type] — core/src/components/ui/agent/trend-chart.tsx
 - TrendDirection [type] — core/src/components/ui/card-utils.tsx
+- TrendPoint [type] — core/src/components/ui/agent/trend-chart.tsx
+- TrustZone [type] — core/src/components/ui/agent/threat-model.tsx
 - TypefaceBlock [value] — core/src/components/ui/style-guide.tsx
 - TypographySizeRow [value] — core/src/components/ui/style-guide.tsx
 - TypographyWeightSample [value] — core/src/components/ui/style-guide.tsx
+- UsageMeter [value] — core/src/components/ui/agent/usage-meter.tsx
+- UsageMeterProps [type] — core/src/components/ui/agent/usage-meter.tsx
+- UsagePeriod [type] — core/src/components/ui/agent/usage-meter.tsx
 - useAgentControl [value] — core/src/lib/agent-control.ts
 - useLocalPage [value] — core/src/lib/use-local-page.ts
 - UserCard [value] — core/src/components/ui/user-card.tsx
 - useToast [value] — core/src/components/ui/toast.tsx
+- VoiceSession [value] — core/src/components/ui/agent/voice-session.tsx
+- VoiceSessionProps [type] — core/src/components/ui/agent/voice-session.tsx
+- VoiceTrack [type] — core/src/components/ui/agent/voice-session.tsx
 - WalletGoalCard [value] — core/src/components/ui/wallet-goal-card.tsx
 - WalletGoalCardProps [type] — core/src/components/ui/wallet-goal-card.tsx
 - WheelChartStatCard [value] — core/src/components/ui/wheel-chart-stat-card.tsx
 - WheelChartStatCardProps [type] — core/src/components/ui/wheel-chart-stat-card.tsx
 - WheelColor [type] — core/src/components/ui/wheel-chart-stat-card.tsx
+- WorkflowPhase [type] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WorkflowRunTimeline [value] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WorkflowRunTimelineProps [type] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WorkflowTrack [type] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WritingAssistant [value] — core/src/components/ui/agent/writing-assistant.tsx
+- WritingAssistantProps [type] — core/src/components/ui/agent/writing-assistant.tsx
+- WritingDictation [type] — core/src/components/ui/agent/writing-assistant.tsx
+- WritingTurn [type] — core/src/components/ui/agent/writing-assistant.tsx
 
 ---
 
@@ -786,7 +1198,7 @@ Source: skills/aideui-skill/references/components/accent-utils.md
 
 # accent-utils
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accent-utils.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accent-utils.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AccentColor (type)
@@ -832,7 +1244,7 @@ Source: skills/aideui-skill/references/components/accordion.md
 
 # accordion
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accordion.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/accordion.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Accordion (value)
@@ -871,7 +1283,7 @@ Source: skills/aideui-skill/references/components/activity-card.md
 
 # activity-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/activity-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/activity-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ActivityCard (value)
@@ -903,7 +1315,7 @@ Source: skills/aideui-skill/references/components/add-member.md
 
 # add-member
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/add-member.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/add-member.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AddMember (value)
@@ -973,23 +1385,213 @@ export type AddMemberProps = {
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-activity-log.md
+
+# agent-activity-log
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-activity-log.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentActivityLog (value)
+
+```ts
+({ title, entries, onDecision, locale, className }: AgentActivityLogProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `entries` | 是 | `AgentLogEntry[]` |  |
+| `onDecision` | 否 | `((id: string, choice: "approved" \| "deferred") => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentActivityLogProps (type)
+
+```ts
+export type AgentActivityLogProps = {
+  title: string;
+  entries: AgentLogEntry[];
+  onDecision?: (id: string, choice: "approved" | "deferred") => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## AgentLogEntry (type)
+
+```ts
+export type AgentLogEntry = {
+  id: string;
+  /** Earlier event IDs. Use multiple parents to merge branches. Defaults to the preceding entry. */
+  parents?: string[];
+  lane: number;
+  phase?: string;
+  agent: string;
+  text: string;
+  time: string;
+  chip?: { label: string; href?: string };
+  decision?: "pending" | "approved" | "deferred";
+};
+```
+
+## 选型
+
+- 在日志中展示并行任务的分叉、汇合与等待确认的步骤。
+- 按时间传入记录，lane 从 0 开始。分支指向同一父记录，合并时在 parents 中列出多个来源。仅在业务确认后更新 decision。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-board.md
+
+# agent-board
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-board.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentBoard (value)
+
+```ts
+({ agents, projects, outputs, onOpen, onReview, locale, className }: AgentBoardProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agents` | 是 | `AgentBoardCard[]` |  |
+| `projects` | 是 | `AgentBoardProject[]` |  |
+| `outputs` | 是 | `AgentBoardCard[]` |  |
+| `onOpen` | 否 | `((kind: "agent" \| "project" \| "output", id: string) => void) \| undefined` |  |
+| `onReview` | 否 | `((projectId: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentBoardCard (type)
+
+```ts
+export type AgentBoardCard = {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon?: ReactNode;
+};
+```
+
+## AgentBoardProject (type)
+
+```ts
+export type AgentBoardProject = AgentBoardCard & {
+  agentIds: string[];
+  outputIds: string[];
+  update: string;
+  /** Change to replay the project's connector animation. */
+  revision?: string | number;
+  needsReview?: boolean;
+};
+```
+
+## AgentBoardProps (type)
+
+```ts
+export type AgentBoardProps = {
+  agents: AgentBoardCard[];
+  projects: AgentBoardProject[];
+  outputs: AgentBoardCard[];
+  onOpen?: (kind: "agent" | "project" | "output", id: string) => void;
+  onReview?: (projectId: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 查看助手参与的项目、交付物和待确认事项。
+- 用 agentIds 与 outputIds 建立项目关联。悬停或聚焦卡片可追踪路径，点击审阅只打开确认入口。项目更新时更换 revision。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-branches.md
+
+# agent-branches
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-branches.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentBranch (type)
+
+```ts
+export type AgentBranch = {
+  id: string;
+  name: string;
+  task: string;
+  /** Start and finish in seconds relative to the beginning of the run. */
+  start: number;
+  end: number;
+  tokens: number;
+};
+```
+
+## AgentBranches (value)
+
+```ts
+({ title, lead, leadTokens, contextLimit, duration, elapsed, groups, locale, className }: AgentBranchesProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `lead` | 是 | `string` |  |
+| `leadTokens` | 是 | `number` |  |
+| `contextLimit` | 是 | `number` |  |
+| `duration` | 是 | `number` |  |
+| `elapsed` | 是 | `number` |  |
+| `groups` | 是 | `AgentBranch[][]` | Each group forks together and rejoins when its last agent finishes. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentBranchesProps (type)
+
+```ts
+export type AgentBranchesProps = {
+  title: string;
+  lead: string;
+  leadTokens: number;
+  contextLimit: number;
+  duration: number;
+  elapsed: number;
+  /** Each group forks together and rejoins when its last agent finishes. */
+  groups: AgentBranch[][];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 查看主线分派任务、等待子助手和重新汇合的时间。
+- 每组同时开始，最晚完成的分支确定汇合点。按秒传入回放进度，分支用量按已运行时长占比估算。
+
+---
+
 Source: skills/aideui-skill/references/components/agent-code-block.md
 
 # agent-code-block
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-code-block.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-code-block.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentCodeBlock (value)
 
 ```ts
-({ filename, lines, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, className, }: { filename: string; lines?: string[]; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; className?: string; }) => JSX.Element
+({ filename, lines, highlightLines, lineNumbers, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, className, }: { filename: string; lines?: string[]; highlightLines?: readonly number[]; lineNumbers?: boolean; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `filename` | 是 | `string` |  |
 | `lines` | 否 | `string[] \| undefined` |  |
+| `highlightLines` | 否 | `readonly number[] \| undefined` | One-based line numbers in the original listing. |
+| `lineNumbers` | 否 | `boolean \| undefined` |  |
 | `diff` | 否 | `AgentCodeDiffRow[] \| undefined` |  |
 | `view` | 否 | `"code" \| "diff" \| undefined` |  |
 | `onViewChange` | 否 | `((view: "code" \| "diff") => void) \| undefined` |  |
@@ -1045,11 +1647,59 @@ export type AgentCodePiece = {
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-consensus.md
+
+# agent-consensus
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-consensus.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentConsensus (value)
+
+```ts
+({ question, agents, options, rounds, locale, className }: AgentConsensusProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `question` | 是 | `string` |  |
+| `agents` | 是 | `{ id: string; name: string; }[]` |  |
+| `options` | 是 | `{ id: string; name: string; hint?: string; }[]` |  |
+| `rounds` | 是 | `ConsensusVote[][]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentConsensusProps (type)
+
+```ts
+export type AgentConsensusProps = {
+  question: string;
+  agents: { id: string; name: string }[];
+  options: { id: string; name: string; hint?: string }[];
+  rounds: ConsensusVote[][];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ConsensusVote (type)
+
+```ts
+export type ConsensusVote = { agentId: string; optionId: string; reason: string };
+```
+
+## 选型
+
+- 比较多个助手的逐轮投票，查看改票与异议理由。
+- 票数超过全部助手一半才算多数，未投票的助手单独标出。点击助手查看理由。
+
+---
+
 Source: skills/aideui-skill/references/components/agent-control.md
 
 # agent-control
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/agent-control.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/agent-control.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentControl (type)
@@ -1231,7 +1881,7 @@ Source: skills/aideui-skill/references/components/agent-conversation.md
 
 # agent-conversation
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-conversation.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-conversation.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentMessage (value)
@@ -1350,13 +2000,17 @@ export type ConversationProps = {
 ## MessageActions (value)
 
 ```ts
-({ copyText, onRetry, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
+({ copyText, onRetry, retrying, reading, onReadChange, confirmReason, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `copyText` | 否 | `string \| undefined` | Text copied by the copy action; omit to hide copy. |
 | `onRetry` | 否 | `(() => void) \| undefined` |  |
+| `retrying` | 否 | `boolean \| undefined` |  |
+| `onReadChange` | 否 | `((reading: boolean) => void) \| undefined` | A controlled read-aloud action. The host owns playback. |
+| `reading` | 否 | `boolean \| undefined` |  |
+| `confirmReason` | 否 | `boolean \| undefined` | Wait for explicit submission instead of sending on first selection. |
 | `onFeedback` | 否 | `((value: MessageFeedback) => void) \| undefined` |  |
 | `feedback` | 否 | `MessageFeedback \| undefined` |  |
 | `versions` | 否 | `{ current: number; total: number; onChange: (index: number) => void; } \| undefined` | Regenerated replies: shows "2/3" with previous and next. `current` is 0-based. |
@@ -1374,6 +2028,12 @@ export type MessageActionsProps = {
   /** Text copied by the copy action; omit to hide copy. */
   copyText?: string;
   onRetry?: () => void;
+  retrying?: boolean;
+  /** A controlled read-aloud action. The host owns playback. */
+  onReadChange?: (reading: boolean) => void;
+  reading?: boolean;
+  /** Wait for explicit submission instead of sending on first selection. */
+  confirmReason?: boolean;
   onFeedback?: (value: MessageFeedback) => void;
   feedback?: MessageFeedback;
   /** Regenerated replies: shows "2/3" with previous and next. `current` is 0-based. */
@@ -1430,11 +2090,155 @@ export type PromptSuggestionsProps = {
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-crew.md
+
+# agent-crew
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-crew.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentCrew (value)
+
+```ts
+({ projects, value, onChange, onSteer, handoff, locale, className }: AgentCrewProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `projects` | 是 | `CrewProject[]` |  |
+| `value` | 是 | `string` |  |
+| `onChange` | 是 | `(projectId: string) => void` |  |
+| `onSteer` | 否 | `((projectId: string, memberId: string, instruction: CrewInstruction) => void) \| undefined` |  |
+| `handoff` | 否 | `{ id: string; target: string; } \| undefined` | A new ID replays the handoff along the target member's incoming edge. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentCrewProps (type)
+
+```ts
+export type AgentCrewProps = {
+  projects: CrewProject[];
+  value: string;
+  onChange: (projectId: string) => void;
+  onSteer?: (projectId: string, memberId: string, instruction: CrewInstruction) => void;
+  /** A new ID replays the handoff along the target member's incoming edge. */
+  handoff?: { id: string; target: string };
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## CrewInstruction (type)
+
+```ts
+export type CrewInstruction = { kind: "message"; text: string } | { kind: "pause" | "resume" };
+```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="message"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"message"` |  |
+| `text` | 必填 | `string` |  |
+
+### `kind="pause" / "resume"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `kind` | 必填 | `"pause" \| "resume"` |  |
+
+## CrewMember (type)
+
+```ts
+export type CrewMember = Omit<TreeAgent, "children"> & {
+  used: number;
+  limit: number;
+  tools: string[];
+  paused?: boolean;
+  detail?: string;
+  children?: CrewMember[];
+};
+```
+
+## CrewProject (type)
+
+```ts
+export type CrewProject = { id: string; title: string; root: CrewMember };
+```
+
+## 选型
+
+- 切换项目查看任务分工、占用与工具，在成员详情中补充指令或暂停任务。
+- 项目内成员 ID 唯一。收到交接事件时传入新事件 ID 与目标成员 ID。处理指令时同时核对项目与成员，暂停和继续由调用方回填。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-cursors.md
+
+# agent-cursors
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-cursors.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentCursors (value)
+
+```ts
+({ title, suggestions, layout, preview, onAccept, locale, className }: AgentCursorsProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `suggestions` | 是 | `CursorSuggestion[]` |  |
+| `layout` | 否 | `"document" \| "table" \| undefined` |  |
+| `preview` | 否 | `ReactNode` |  |
+| `onAccept` | 否 | `((ids: string[]) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentCursorsProps (type)
+
+```ts
+export type AgentCursorsProps = {
+  title: string;
+  suggestions: CursorSuggestion[];
+  layout?: "document" | "table";
+  preview?: ReactNode;
+  onAccept?: (ids: string[]) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## CursorSuggestion (type)
+
+```ts
+export type CursorSuggestion = {
+  id: string;
+  agent: string;
+  cost: number;
+  comment: string;
+  label: string;
+  before: string;
+  after: string;
+  accepted?: boolean;
+};
+```
+
+## 选型
+
+- 在文档或表格中展示多位助手的逐字建议、费用和批注。
+- 按建议 ID 采纳，切换布局时由调用方保留采纳结果。
+
+---
+
 Source: skills/aideui-skill/references/components/agent-diff-table.md
 
 # agent-diff-table
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-diff-table.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-diff-table.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentDiffChange (type)
@@ -1484,11 +2288,260 @@ export type AgentDiffRow = {
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-finder.md
+
+# agent-finder
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-finder.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentFinder (value)
+
+```ts
+({ title, entries, onAction, description, locale, className }: AgentFinderProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `entries` | 是 | `FinderEntry[]` |  |
+| `onAction` | 否 | `((entry: FinderEntry, action: "pause" \| "restart" \| "retry" \| "remove") => void) \| undefined` |  |
+| `description` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentFinderProps (type)
+
+```ts
+export type AgentFinderProps = {
+  title: string;
+  entries: FinderEntry[];
+  onAction?: (entry: FinderEntry, action: "pause" | "restart" | "retry" | "remove") => void;
+  description?: string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## FinderEntry (type)
+
+```ts
+export type FinderEntry = {
+  id: string;
+  name: string;
+  tokens: number;
+  status: "done" | "running" | "failed" | "paused";
+} & ({ kind: "agent"; children: FinderEntry[] } | { kind: "call"; input: string; output: string });
+```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `kind="agent"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `id` | 必填 | `string` |  |
+| `name` | 必填 | `string` |  |
+| `tokens` | 必填 | `number` |  |
+| `status` | 必填 | `"done" \| "failed" \| "running" \| "paused"` |  |
+| `kind` | 必填 | `"agent"` |  |
+| `children` | 必填 | `FinderEntry[]` |  |
+
+### `kind="call"`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `id` | 必填 | `string` |  |
+| `name` | 必填 | `string` |  |
+| `tokens` | 必填 | `number` |  |
+| `status` | 必填 | `"done" \| "failed" \| "running" \| "paused"` |  |
+| `kind` | 必填 | `"call"` |  |
+| `input` | 必填 | `string` |  |
+| `output` | 必填 | `string` |  |
+
+## 选型
+
+- 像浏览文件夹一样查找子助手和工具调用，快速查看请求与返回内容。
+- 名称筛选限当前目录，统计包含后代。条目 ID 全局唯一，令牌用量传自身消耗，避免重复计算。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-findings.md
+
+# agent-findings
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-findings.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentCheck (type)
+
+```ts
+export type AgentCheck = { id: string; name: string; task: string; completed: number; total: number };
+```
+
+## AgentFinding (type)
+
+```ts
+export type AgentFinding = {
+  id: string;
+  agentId: string;
+  severity: "critical" | "warning" | "info";
+  title: string;
+  source: string;
+  time: string;
+};
+```
+
+## AgentFindings (value)
+
+```ts
+({ agents, findings, limit, locale, className }: AgentFindingsProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agents` | 是 | `AgentCheck[]` |  |
+| `findings` | 是 | `AgentFinding[]` | Newest first. Counts include findings outside the visible feed. |
+| `limit` | 否 | `number \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentFindingsProps (type)
+
+```ts
+export type AgentFindingsProps = {
+  agents: AgentCheck[];
+  /** Newest first. Counts include findings outside the visible feed. */
+  findings: AgentFinding[];
+  limit?: number;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 汇总多位助手的检查进度、告警和最新发现。
+- 按时间倒序传入发现，列表显示上限不影响告警总数。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-flame-graph.md
+
+# agent-flame-graph
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-flame-graph.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentFlameGraph (value)
+
+```ts
+({ title, root, onRetry, locale, className }: AgentFlameGraphProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `root` | 是 | `FlameSpan` |  |
+| `onRetry` | 否 | `((span: FlameSpan) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentFlameGraphProps (type)
+
+```ts
+export type AgentFlameGraphProps = {
+  title: ReactNode;
+  root: FlameSpan;
+  onRetry?: (span: FlameSpan) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## FlameSpan (type)
+
+```ts
+export type FlameSpan = {
+  id: string;
+  label: string;
+  ms: number;
+  tokens: number;
+  cost: number;
+  failed?: boolean;
+  children?: FlameSpan[];
+};
+```
+
+## 选型
+
+- 用 `AgentFlameGraph` 查看调用树。`root` 的每个节点使用唯一 id，ms、tokens、cost 均包含子调用。
+- 点击色块放大，点击路径返回上层。搜索的占比按当前视图宽度计算，命中父子节点只算一次。失败节点由 `onRetry` 请求重试。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-fleet.md
+
+# agent-fleet
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-fleet.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentFleet (value)
+
+```ts
+({ agents, onAnswer, onTaskAction, locale, className }: AgentFleetProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agents` | 是 | `FleetAgent[]` |  |
+| `onTaskAction` | 否 | `((id: string, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` |  |
+| `onAnswer` | 否 | `((id: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentFleetProps (type)
+
+```ts
+export type AgentFleetProps = {
+  agents: FleetAgent[];
+  onTaskAction?: (id: string, action: "approve" | "reject" | "retry" | "dismiss") => void;
+  onAnswer?: (id: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## FleetAgent (type)
+
+```ts
+export type FleetAgent = {
+  /** Unique across the fleet. Metrics exclude descendants. */
+  id: string;
+  name: string;
+  model: string;
+  task: string;
+  status: "running" | "needs-you" | "done" | "failed";
+  cost: number;
+  duration: number;
+  taskCount?: number;
+  children?: FleetAgent[];
+};
+```
+
+## 选型
+
+- 按负责人汇总团队状态与费用，切换查看子助手分工并回复待处理问题。
+- 每个节点使用全局唯一 ID，费用只传本节点消耗，避免重复汇总。
+
+---
+
 Source: skills/aideui-skill/references/components/agent-flowchart.md
 
 # agent-flowchart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-flowchart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-flowchart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentFlowchart (value)
@@ -1545,7 +2598,7 @@ Source: skills/aideui-skill/references/components/agent-governance.md
 
 # agent-governance
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-governance.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-governance.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentCheckpoints (value)
@@ -1582,7 +2635,7 @@ export type AgentCheckpointsProps = {
 ## AutonomyAction (type)
 
 ```ts
-export type AutonomyAction = { id: string; label: string; risk: "low" | "medium" | "high" };
+export type AutonomyAction = { id: string; label: string; icon?: ReactNode; risk: "low" | "medium" | "high" };
 ```
 
 ## AutonomyLevel (type)
@@ -1625,14 +2678,15 @@ export type AutonomySelectorProps = {
 ## ChangeLedger (value)
 
 ```ts
-({ entries, title, onUndo, locale, motion, size, className }: ChangeLedgerProps) => JSX.Element
+({ entries, title, onUndo, onRedo, locale, motion, size, className }: ChangeLedgerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `entries` | 是 | `LedgerEntry[]` |  |
 | `title` | 否 | `ReactNode` |  |
-| `onUndo` | 否 | `((id: string, alsoUndone: string[]) => void) \| undefined` | Undo one entry; entries that depend on it are listed in the confirmation and undone with it. |
+| `onRedo` | 否 | `((id: string) => void) \| undefined` | Undo one entry; only reversible dependents are passed to the callback. |
+| `onUndo` | 否 | `((id: string, alsoUndone: string[]) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
@@ -1644,7 +2698,8 @@ export type AutonomySelectorProps = {
 export type ChangeLedgerProps = {
   entries: LedgerEntry[];
   title?: ReactNode;
-  /** Undo one entry; entries that depend on it are listed in the confirmation and undone with it. */
+  /** Undo one entry; only reversible dependents are passed to the callback. */
+  onRedo?: (id: string) => void;
   onUndo?: (id: string, alsoUndone: string[]) => void;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -1661,6 +2716,8 @@ export type Checkpoint = {
   label: string;
   detail?: string;
   time?: string;
+  /** Earlier checkpoint this attempt starts from. Omit for a linear run. */
+  parentId?: string;
   /** An attempt the run moved away from after a rewind; shown faded beside the line. */
   abandoned?: boolean;
 };
@@ -1680,7 +2737,7 @@ export type LedgerEntry = {
   /** Who made it, e.g. the agent's name. */
   actor?: string;
   status?: "applied" | "undone" | "irreversible";
-  /** Entries this one builds on; undoing those undoes this one too. */
+  /** Entries this one builds on; irreversible changes remain in the ledger. */
   dependsOn?: string[];
 };
 ```
@@ -1693,12 +2750,421 @@ export type LedgerField = { label: string; before?: string; after: string };
 
 ## 选型
 
-- 智能体改过的数据和撤销 → `ChangeLedger`
+- 智能体改过的数据和撤销 → `ChangeLedger`。用 `dependsOn` 描述依赖，标记为 `irreversible` 的记录会保留，撤销回调只接收可撤销项。
 - 回到某一步重来 → `AgentCheckpoints`
-- 智能体能自己做多少 → `AutonomySelector`
+- 智能体能自己做多少 → `AutonomySelector`。高风险动作在三档中都需要确认。
 
 不要用：
 - 单次确认 → `Approval`
+
+---
+
+Source: skills/aideui-skill/references/components/agent-graph.md
+
+# agent-graph
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-graph.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentGraph (value)
+
+```ts
+({ nodes, connections, event, callsPerMinute, cost, onReview, locale, className }: AgentGraphProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `nodes` | 是 | `AgentGraphNode[]` |  |
+| `connections` | 是 | `{ from: string; to: string; }[]` |  |
+| `event` | 否 | `{ id: string \| number; from: string; to: string; label: string; } \| undefined` | Change id for each request or response, including consecutive calls to the same tool. |
+| `callsPerMinute` | 否 | `number \| undefined` |  |
+| `cost` | 否 | `string \| undefined` |  |
+| `onReview` | 否 | `((id: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentGraphNode (type)
+
+```ts
+export type AgentGraphNode = {
+  id: string;
+  name: string;
+  kind: "agent" | "tool" | "user";
+  icon: ReactNode;
+  detail?: string;
+  /** Center of the node as percentages of the canvas. */
+  x: number;
+  y: number;
+  needsYou?: boolean;
+};
+```
+
+## AgentGraphProps (type)
+
+```ts
+export type AgentGraphProps = {
+  nodes: AgentGraphNode[];
+  connections: { from: string; to: string }[];
+  /** Change id for each request or response, including consecutive calls to the same tool. */
+  event?: { id: string | number; from: string; to: string; label: string };
+  callsPerMinute?: number;
+  cost?: string;
+  onReview?: (id: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 查看助手、工具和用户之间的调用与返回，定位等待确认的助手。
+- 坐标用百分比表示。每次请求或返回传入新的事件编号和方向，确认操作由调用方处理。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-handoff.md
+
+# agent-handoff
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-handoff.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentHandoff (value)
+
+```ts
+({ agents, transfers, waiting, onAssign, locale, className }: AgentHandoffProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agents` | 是 | `{ id: string; name: string; model: string; role: string; task?: string; cost?: string; }[]` |  |
+| `waiting` | 否 | `{ id: string; title: string; }[] \| undefined` |  |
+| `onAssign` | 否 | `((taskId: string, agentId: string) => void) \| undefined` |  |
+| `transfers` | 是 | `{ from: string; to: string; packets: HandoffPacket[]; }[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentHandoffProps (type)
+
+```ts
+export type AgentHandoffProps = {
+  agents: { id: string; name: string; model: string; role: string; task?: string; cost?: string }[];
+  waiting?: { id: string; title: string }[];
+  onAssign?: (taskId: string, agentId: string) => void;
+  transfers: { from: string; to: string; packets: HandoffPacket[] }[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## HandoffPacket (type)
+
+```ts
+export type HandoffPacket = {
+  id: string;
+  title: string;
+  /** Content offered and actually received by the next agent. */
+  sent: string[];
+  received: string[];
+};
+```
+
+## 选型
+
+- 对照相邻助手发出的材料和实际收到的材料，展开查看缺失项。
+- 每个交接包使用唯一编号。以条目名称逐项核对，不推断内容含义。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-issue-stack.md
+
+# agent-issue-stack
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-issue-stack.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentIssue (type)
+
+```ts
+export type AgentIssue = {
+  id: string;
+  kind: string;
+  title: string;
+  description: string;
+  priority: string;
+  users: number;
+  agent: string;
+  status: string;
+  time: string;
+  pullRequest?: { label: string; href: string };
+};
+```
+
+## AgentIssueStack (value)
+
+```ts
+({ issues, variant, onChange, locale, className }: AgentIssueStackProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `issues` | 是 | `AgentIssue[]` |  |
+| `variant` | 否 | `"stack" \| "cycle" \| undefined` |  |
+| `onChange` | 否 | `((id: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentIssueStackProps (type)
+
+```ts
+export type AgentIssueStackProps = {
+  issues: AgentIssue[];
+  variant?: "stack" | "cycle";
+  onChange?: (id: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用堆叠或循环视图逐条核对问题、影响人数、关联变更和处理进度。
+- 适合逐条浏览。需要筛选、批量操作时选用表格。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-loop.md
+
+# agent-loop
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-loop.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentLoop (value)
+
+```ts
+({ title, stages, visits, returns, artifacts, complete, locale, className }: AgentLoopProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `stages` | 是 | `{ id: string; name: string; icon?: ReactNode; }[]` |  |
+| `visits` | 是 | `LoopVisit[]` | Ordered visits through the current stage, including repeated visits. |
+| `returns` | 是 | `{ from: string; to: string; reason: string; }[]` |  |
+| `artifacts` | 是 | `{ id: string; name: string; stageId: string; preview: ReactNode; detail: string; }[]` |  |
+| `complete` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentLoopProps (type)
+
+```ts
+export type AgentLoopProps = {
+  title: string;
+  stages: { id: string; name: string; icon?: ReactNode }[];
+  /** Ordered visits through the current stage, including repeated visits. */
+  visits: LoopVisit[];
+  returns: { from: string; to: string; reason: string }[];
+  artifacts: { id: string; name: string; stageId: string; preview: ReactNode; detail: string }[];
+  complete?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## LoopVisit (type)
+
+```ts
+export type LoopVisit = {
+  stageId: string;
+  task: string;
+  tokens: number;
+  seconds: number;
+};
+```
+
+## 选型
+
+- 展示每一步的执行与返工次数，查看各阶段产生的交付物。
+- 按执行顺序传入每次访问，回退到前序阶段会增加轮次。交付物预览应使用非交互内容。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-mailroom.md
+
+# agent-mailroom
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-mailroom.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentMailroom (value)
+
+```ts
+({ items, teams, movedId, onAssign, locale, className }: AgentMailroomProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `items` | 是 | `MailroomItem[]` |  |
+| `teams` | 是 | `{ id: string; name: string; }[]` |  |
+| `movedId` | 否 | `string \| undefined` | Most recently moved item, used to animate the delivery path. |
+| `onAssign` | 否 | `((itemId: string, teamId: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentMailroomProps (type)
+
+```ts
+export type AgentMailroomProps = {
+  items: MailroomItem[];
+  teams: { id: string; name: string }[];
+  /** Most recently moved item, used to animate the delivery path. */
+  movedId?: string;
+  onAssign?: (itemId: string, teamId: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## MailroomItem (type)
+
+```ts
+export type MailroomItem = {
+  id: string;
+  subject: string;
+  sender: string;
+  channel: "mail" | "chat" | "ticket";
+  status: "inbox" | "reading" | "review" | "assigned";
+  teamId?: string;
+  reason?: string;
+};
+```
+
+## 选型
+
+- 将邮件、聊天和工单分到对应团队，无法判断的消息交给你选择。
+- 由调用方提供分类结果和队列状态。选择待判断的消息后可手动分派，未找到接收团队的消息仍保留在待判断区。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-metro-map.md
+
+# agent-metro-map
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-metro-map.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentMetroMap (value)
+
+```ts
+({ title, stops, lines, onDecision, locale, motion, className }: AgentMetroMapProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `stops` | 是 | `MetroStop[]` |  |
+| `lines` | 是 | `MetroLine[]` |  |
+| `onDecision` | 否 | `((stop: MetroStop, approved: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentMetroMapProps (type)
+
+```ts
+export type AgentMetroMapProps = {
+  title: ReactNode;
+  stops: MetroStop[];
+  lines: MetroLine[];
+  onDecision?: (stop: MetroStop, approved: boolean) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## MetroLine (type)
+
+```ts
+export type MetroLine = { id: string; label: string; stops: string[]; running?: boolean };
+```
+
+## MetroStop (type)
+
+```ts
+export type MetroStop = {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  below?: boolean;
+  detail?: string;
+  status?: "waiting" | "approved" | "rejected";
+};
+```
+
+## 选型
+
+- 用 `AgentMetroMap` 展示智能体交接。站点坐标按百分比传入，线路按先后顺序引用站点 id，多个线路共享的站点代表交接。
+- `running` 控制列车动画。待审批站点通过 `onDecision` 通知宿主，审批结果以宿主返回的状态为准。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-monitor.md
+
+# agent-monitor
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-monitor.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentMonitor (value)
+
+```ts
+({ name, model, cost, completed, total, run, onAction, locale, className }: AgentMonitorProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `name` | 是 | `string` |  |
+| `model` | 是 | `string` |  |
+| `cost` | 是 | `number` |  |
+| `completed` | 是 | `MonitorStep[]` |  |
+| `total` | 是 | `number` |  |
+| `run` | 是 | `{ status: "running" \| "paused"; step: MonitorStep; } \| { status: "approval"; step: MonitorStep; command: string; } \| { status: "done" \| "cancelled"; }` |  |
+| `onAction` | 否 | `((action: "pause" \| "resume" \| "cancel" \| "approve" \| "reject") => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentMonitorProps (type)
+
+```ts
+export type AgentMonitorProps = {
+  name: string;
+  model: string;
+  cost: number;
+  completed: MonitorStep[];
+  total: number;
+  run: { status: "running" | "paused"; step: MonitorStep }
+    | { status: "approval"; step: MonitorStep; command: string }
+    | { status: "done" | "cancelled" };
+  onAction?: (action: "pause" | "resume" | "cancel" | "approve" | "reject") => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## MonitorStep (type)
+
+```ts
+export type MonitorStep = { id: string; title: string; icon?: ReactNode; duration: number };
+```
+
+## 选型
+
+- 查看助手当前步骤、用时和费用，展开工具日志，在执行前核准具体命令。
+- 由宿主维护毫秒耗时和运行状态，批准回调只表示用户意图，执行前由宿主核验命令与权限。
 
 ---
 
@@ -1706,20 +3172,22 @@ Source: skills/aideui-skill/references/components/agent-observe.md
 
 # agent-observe
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-observe.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-observe.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentLanes (value)
 
 ```ts
-({ lanes, blocks, now, onSelect, title, locale, size, className }: AgentLanesProps) => JSX.Element
+({ lanes, blocks, now, duration, onDecision, onSelect, title, locale, size, className }: AgentLanesProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `lanes` | 是 | `{ id: string; name: string; icon?: ReactNode; }[]` |  |
+| `lanes` | 是 | `{ id: string; name: string; model?: string; icon?: ReactNode; }[]` |  |
 | `blocks` | 是 | `LaneBlock[]` |  |
 | `now` | 是 | `number` | Milliseconds since the start of the window. |
+| `duration` | 否 | `number \| undefined` | Optional fixed timeline window in milliseconds. |
+| `onDecision` | 否 | `((id: string, approved: boolean) => void) \| undefined` |  |
 | `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
 | `title` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -1730,10 +3198,13 @@ Source: skills/aideui-skill/references/components/agent-observe.md
 
 ```ts
 export type AgentLanesProps = {
-  lanes: { id: string; name: string; icon?: ReactNode }[];
+  lanes: { id: string; name: string; model?: string; icon?: ReactNode }[];
   blocks: LaneBlock[];
   /** Milliseconds since the start of the window. */
   now: number;
+  /** Optional fixed timeline window in milliseconds. */
+  duration?: number;
+  onDecision?: (id: string, approved: boolean) => void;
   onSelect?: (id: string) => void;
   title?: ReactNode;
   locale?: AgentLocale;
@@ -1745,12 +3216,14 @@ export type AgentLanesProps = {
 ## AgentTree (value)
 
 ```ts
-({ root, selectedId, onSelect, currency, locale, className }: AgentTreeProps) => JSX.Element
+({ root, selectedId, onSelect, onAction, layout, currency, locale, className }: AgentTreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `root` | 是 | `TreeAgent` |  |
+| `layout` | 否 | `"list" \| "tree" \| undefined` |  |
+| `onAction` | 否 | `((agent: TreeAgent, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` |  |
 | `selectedId` | 否 | `string \| undefined` |  |
 | `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
 | `currency` | 否 | `string \| undefined` |  |
@@ -1762,6 +3235,8 @@ export type AgentLanesProps = {
 ```ts
 export type AgentTreeProps = {
   root: TreeAgent;
+  layout?: "list" | "tree";
+  onAction?: (agent: TreeAgent, action: "approve" | "reject" | "retry" | "dismiss") => void;
   selectedId?: string;
   onSelect?: (id: string) => void;
   currency?: string;
@@ -1803,7 +3278,10 @@ export type ContextSegmentKind = "system" | "tools" | "memory" | "files" | "chat
 | `currency` | 否 | `string \| undefined` |  |
 | `onRemove` | 否 | `((id: string) => void) \| undefined` |  |
 | `onCompact` | 否 | `(() => void) \| undefined` | Summarise older turns to free room. |
-| `variant` | 否 | `"inline" \| "card" \| undefined` | inline: a small ring for the composer toolbar that opens the breakdown. |
+| `variant` | 否 | `"inline" \| "card" \| "matrix" \| undefined` | inline: a small ring for the composer toolbar that opens the breakdown. |
+| `compacting` | 否 | `boolean \| undefined` | Highlight the conversation during asynchronous compaction. |
+| `model` | 否 | `string \| undefined` |  |
+| `onNewChat` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -1822,7 +3300,11 @@ export type ContextUsageProps = {
   /** Summarise older turns to free room. */
   onCompact?: () => void;
   /** inline: a small ring for the composer toolbar that opens the breakdown. */
-  variant?: "card" | "inline";
+  variant?: "card" | "inline" | "matrix";
+  /** Highlight the conversation during asynchronous compaction. */
+  compacting?: boolean;
+  model?: string;
+  onNewChat?: () => void;
   locale?: AgentLocale;
   size?: "md" | "sm";
   className?: string;
@@ -1835,6 +3317,8 @@ export type ContextUsageProps = {
 export type LaneBlock = {
   id: string;
   laneId: string;
+  /** Id of the upstream block that handed this task over. */
+  fromId?: string;
   title: string;
   /** Milliseconds from the start of the window. */
   start: number;
@@ -1865,12 +3349,13 @@ export type TraceSpan = {
 ## TraceWaterfall (value)
 
 ```ts
-({ spans, now, selectedId, onSelect, title, currency, locale, size, className }: TraceWaterfallProps) => JSX.Element
+({ spans, windowMs, now, selectedId, onSelect, title, currency, locale, size, className }: TraceWaterfallProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `spans` | 是 | `TraceSpan[]` |  |
+| `windowMs` | 否 | `number \| undefined` | Optional sliding time window in milliseconds. |
 | `now` | 否 | `number \| undefined` | Milliseconds since the start, for spans still running. |
 | `selectedId` | 否 | `string \| undefined` |  |
 | `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
@@ -1885,6 +3370,8 @@ export type TraceSpan = {
 ```ts
 export type TraceWaterfallProps = {
   spans: TraceSpan[];
+  /** Optional sliding time window in milliseconds. */
+  windowMs?: number;
   /** Milliseconds since the start, for spans still running. */
   now?: number;
   selectedId?: string;
@@ -1904,6 +3391,8 @@ export type TreeAgent = {
   id: string;
   name: string;
   role?: string;
+  model?: string;
+  detail?: string;
   status: TreeAgentStatus;
   /** What it is doing right now. */
   activity?: string;
@@ -1921,12 +3410,20 @@ export type TreeAgentStatus = "running" | "waiting" | "done" | "failed" | "idle"
 
 ## 选型
 
-- 上下文占用和压缩 → `ContextUsage`
+- 上下文占用和压缩 → `ContextUsage`。用 `variant="matrix"` 查看各类占用格，逐个移出文件。压缩期间传入 `compacting`，完成后更新对话的 tokens。
 - 一次运行的耗时和花费 → `TraceWaterfall`
 - 多智能体分工 → `AgentTree`；时间线 → `AgentLanes`
 
 不要用：
 - 业务指标 → `StatCard` / 图表
+
+## 调用明细
+
+按深度优先顺序提供 `TraceWaterfall` 的调用，`depth` 表示层级。使用 `windowMs` 限制可见时间跨度，`now` 驱动运行中条形。方向键切换或折叠调用，Enter 通过 `onSelect` 通知宿主更新 `selectedId`。
+
+## 智能体分工
+
+`AgentTree` 默认用列表展示。使用 `layout="tree"` 查看横向分支，费用包含后代节点。传入 `detail` 展示详情，使用 `onAction` 处理待确认节点的批准与拒绝、失败节点的重试与忽略。业务状态由宿主回传。
 
 ---
 
@@ -1934,17 +3431,18 @@ Source: skills/aideui-skill/references/components/agent-ops.md
 
 # agent-ops
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-ops.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-ops.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentInbox (value)
 
 ```ts
-({ tasks, title, onApprove, onReject, onRetry, onOpen, locale, motion, size, className }: AgentInboxProps) => JSX.Element
+({ view, tasks, title, onApprove, onReject, onRetry, onOpen, locale, motion, size, className }: AgentInboxProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `view` | 否 | `"list" \| "board" \| undefined` | Board groups tasks by state. List keeps the status filters. |
 | `tasks` | 是 | `InboxTask[]` |  |
 | `title` | 否 | `ReactNode` |  |
 | `onApprove` | 否 | `((id: string) => void) \| undefined` |  |
@@ -1960,6 +3458,8 @@ Source: skills/aideui-skill/references/components/agent-ops.md
 
 ```ts
 export type AgentInboxProps = {
+  /** Board groups tasks by state. List keeps the status filters. */
+  view?: "list" | "board";
   tasks: InboxTask[];
   title?: ReactNode;
   onApprove?: (id: string) => void;
@@ -1995,13 +3495,14 @@ export type AwayItem = {
 ## AwaySummary (value)
 
 ```ts
-({ awayFor, items, onDismiss, locale, size, className }: AwaySummaryProps) => JSX.Element
+({ awayFor, items, limit, onDismiss, locale, size, className }: AwaySummaryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `awayFor` | 是 | `number` | How long the user was away, in milliseconds. |
 | `items` | 是 | `AwayItem[]` |  |
+| `limit` | 否 | `number \| undefined` | Initially show this many items in priority order. |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
@@ -2014,6 +3515,8 @@ export type AwaySummaryProps = {
   /** How long the user was away, in milliseconds. */
   awayFor: number;
   items: AwayItem[];
+  /** Initially show this many items in priority order. */
+  limit?: number;
   onDismiss?: () => void;
   locale?: AgentLocale;
   size?: "md" | "sm";
@@ -2042,12 +3545,14 @@ export type InboxTask = {
 ## RunningNow (value)
 
 ```ts
-({ tasks, onOpen, locale, className }: RunningNowProps) => JSX.Element | null
+({ tasks, onOpen, onPausedChange, onOpenTasks, locale, className }: RunningNowProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `tasks` | 是 | `InboxTask[]` |  |
+| `tasks` | 是 | `(InboxTask & { paused?: boolean; step?: number; total?: number; })[]` |  |
+| `onPausedChange` | 否 | `((id: string, paused: boolean) => void) \| undefined` |  |
+| `onOpenTasks` | 否 | `(() => void) \| undefined` |  |
 | `onOpen` | 否 | `((id: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -2056,7 +3561,9 @@ export type InboxTask = {
 
 ```ts
 export type RunningNowProps = {
-  tasks: InboxTask[];
+  tasks: (InboxTask & { paused?: boolean; step?: number; total?: number })[];
+  onPausedChange?: (id: string, paused: boolean) => void;
+  onOpenTasks?: () => void;
   onOpen?: (id: string) => void;
   locale?: AgentLocale;
   className?: string;
@@ -2065,12 +3572,124 @@ export type RunningNowProps = {
 
 ## 选型
 
-- 后台任务列表（批准、驳回、重试）→ `AgentInbox`
+- 后台任务列表或按状态分栏的看板（`view="board"`）（批准、驳回、重试）→ `AgentInbox`
 - 顶栏的运行状态 → `RunningNow`
-- 用户回来时的摘要 → `AwaySummary`
+- 用户回来时的摘要 → `AwaySummary`。limit 控制初始条数，优先显示待确认和失败记录。
 
 不要用：
 - 一次对话里的步骤 → `AgentTrail`
+
+---
+
+Source: skills/aideui-skill/references/components/agent-org-chart.md
+
+# agent-org-chart
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-org-chart.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentOrgChart (value)
+
+```ts
+({ title, root, onEscalate, onResolve, locale, className }: AgentOrgChartProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `root` | 是 | `OrgPerson` |  |
+| `onResolve` | 否 | `((agentId: string, reply?: string) => void) \| undefined` |  |
+| `onEscalate` | 否 | `((agentId: string, ownerId: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentOrgChartProps (type)
+
+```ts
+export type AgentOrgChartProps = {
+  title: string;
+  root: OrgPerson;
+  onResolve?: (agentId: string, reply?: string) => void;
+  onEscalate?: (agentId: string, ownerId: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## OrgAssistant (type)
+
+```ts
+export type OrgAssistant = { id: string; name: string; model: string; status: "working" | "idle" | "waiting"; request?: string };
+```
+
+## OrgPerson (type)
+
+```ts
+export type OrgPerson = { id: string; name: string; role: string; avatar?: string; reports?: OrgPerson[]; agents?: OrgAssistant[] };
+```
+
+## 选型
+
+- 查看团队汇报关系和助手归属，将等待处理的事项转交给负责人。
+- 每个助手挂在直接负责人的 agents 下。转交时回传助手和负责人的编号，由业务端处理通知。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-overlap-map.md
+
+# agent-overlap-map
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-overlap-map.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentConflict (type)
+
+```ts
+export type AgentConflict = {
+  id: string;
+  label: string;
+  agents: string[];
+  severity: "decision" | "warning" | "info";
+  detail: string;
+};
+```
+
+## AgentOverlapMap (value)
+
+```ts
+({ title, agents, conflicts, locale, className }: AgentOverlapMapProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `agents` | 是 | `OverlapAgent[]` |  |
+| `conflicts` | 是 | `AgentConflict[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentOverlapMapProps (type)
+
+```ts
+export type AgentOverlapMapProps = {
+  title: ReactNode;
+  agents: OverlapAgent[];
+  conflicts: AgentConflict[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## OverlapAgent (type)
+
+```ts
+export type OverlapAgent = { id: string; name: string; model: string; side: "left" | "right" };
+```
+
+## 选型
+
+- 用 `AgentOverlapMap` 排查多人协作冲突。`agents` 按 side 分列，`conflicts` 通过成员 id 建立关联。
+- 决策、提醒、提示按紧急程度排列。聚焦或悬停查看关联，点击查看详情，Esc 关闭。无冲突的成员单独列出。
 
 ---
 
@@ -2078,7 +3697,7 @@ Source: skills/aideui-skill/references/components/agent-panel.md
 
 # agent-panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-panel.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-panel.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AGENT_PANEL_WIDTH (value)
@@ -2162,7 +3781,7 @@ Source: skills/aideui-skill/references/components/agent-parts.md
 
 # agent-parts
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-parts.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-parts.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentMessagePart (type)
@@ -2327,11 +3946,250 @@ export type AgentToolState = "input-streaming" | "input-available" | "approval-r
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-queue.md
+
+# agent-queue
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-queue.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentQueue (value)
+
+```ts
+({ title, jobs, workers, maxWorkers, paused, onReplay, onPausedChange, onWorkersChange, depth, throughput, waitP95, locale, motion, className }: AgentQueueProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `jobs` | 是 | `AgentQueueJob[]` |  |
+| `workers` | 是 | `number` |  |
+| `maxWorkers` | 否 | `number \| undefined` |  |
+| `paused` | 是 | `boolean` |  |
+| `onReplay` | 否 | `(() => void) \| undefined` |  |
+| `onPausedChange` | 是 | `(paused: boolean) => void` |  |
+| `onWorkersChange` | 是 | `(workers: number) => void` |  |
+| `depth` | 是 | `number[]` |  |
+| `throughput` | 是 | `number` |  |
+| `waitP95` | 是 | `number` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentQueueJob (type)
+
+```ts
+export type AgentQueueJob = {
+  id: string;
+  title: string;
+  status: "waiting" | "running" | "done" | "failed";
+  high?: boolean;
+  worker?: number;
+  progress?: number;
+  detail?: string;
+};
+```
+
+## AgentQueueProps (type)
+
+```ts
+export type AgentQueueProps = {
+  title: ReactNode;
+  jobs: AgentQueueJob[];
+  workers: number;
+  maxWorkers?: number;
+  paused: boolean;
+  onReplay?: () => void;
+  onPausedChange: (paused: boolean) => void;
+  onWorkersChange: (workers: number) => void;
+  depth: number[];
+  throughput: number;
+  waitP95: number;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `AgentQueue` 展示并发作业，单个智能体的待办排序可用 `AgentTaskQueue`。
+- 使用稳定的作业 id，工作位编号从 1 开始，progress 范围为 0 到 100。throughput 为每分钟作业数，waitP95 以秒为单位。
+- 高优先级作业在排队列优先显示。暂停和并发调整由宿主执行，点击作业可跟踪其最终状态。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-recap.md
+
+# agent-recap
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-recap.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentRecap (value)
+
+```ts
+({ start, end, events, onAction, locale, className }: AgentRecapProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `start` | 是 | `string` |  |
+| `end` | 是 | `string` |  |
+| `events` | 是 | `RecapEvent[]` |  |
+| `onAction` | 否 | `((id: string, action: "approve" \| "retry" \| "undo") => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentRecapProps (type)
+
+```ts
+export type AgentRecapProps = {
+  start: string;
+  end: string;
+  events: RecapEvent[];
+  onAction?: (id: string, action: "approve" | "retry" | "undo") => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## RecapEvent (type)
+
+```ts
+export type RecapEvent = {
+  id: string;
+  title: string;
+  detail: string;
+  icon?: ReactNode;
+  time: string;
+  /** Relative position in the displayed period, from 0 to 1. */
+  position: number;
+  status: "needs-you" | "failed" | "done";
+  actionLabel?: string;
+  canUndo?: boolean;
+};
+```
+
+## 选型
+
+- 在时间曲线上定位事件，按待处理、失败和已完成分组审阅、重试或撤销。
+- position 表示事件在时间范围内的相对位置。仅可逆的完成项传入 canUndo。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-roadmap.md
+
+# agent-roadmap
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-roadmap.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentRoadmap (value)
+
+```ts
+({ tasks, today, title, locale, className }: AgentRoadmapProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `tasks` | 是 | `RoadmapTask[]` |  |
+| `today` | 是 | `string` | Reference date in YYYY-MM-DD format. |
+| `title` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentRoadmapProps (type)
+
+```ts
+export type AgentRoadmapProps = {
+  tasks: RoadmapTask[];
+  /** Reference date in YYYY-MM-DD format. */
+  today: string;
+  title?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## RoadmapTask (type)
+
+```ts
+export type RoadmapTask = {
+  id: string;
+  label: string;
+  /** Inclusive calendar dates, YYYY-MM-DD. */
+  start: string;
+  due: string;
+  /** Expected completion, including any delay beyond the planned end. */
+  forecast?: string;
+  /** Percentage completed, 0–100. */
+  progress: number;
+  waitingFor?: string;
+  /** IDs of earlier rows. */
+  dependsOn?: string[];
+  milestones?: string[];
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/agent-router.md
+
+# agent-router
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-router.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentRouter (value)
+
+```ts
+({ title, count, request, model, confidence, threshold, destination, agents, locale, className }: AgentRouterProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `count` | 是 | `number` |  |
+| `request` | 是 | `{ id: string; subject: string; sender: string; body: string; }` |  |
+| `model` | 是 | `string` |  |
+| `confidence` | 是 | `number` | Confidence between 0 and 1. Uncertain or unknown destinations go to review. |
+| `threshold` | 否 | `number \| undefined` |  |
+| `destination` | 否 | `string \| undefined` |  |
+| `agents` | 是 | `{ id: string; name: string; model: string; queue: number; activity: string; score?: number; reason?: string; }[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentRouterProps (type)
+
+```ts
+export type AgentRouterProps = {
+  title: string;
+  count: number;
+  request: { id: string; subject: string; sender: string; body: string };
+  model: string;
+  /** Confidence between 0 and 1. Uncertain or unknown destinations go to review. */
+  confidence: number;
+  threshold?: number;
+  destination?: string;
+  agents: { id: string; name: string; model: string; queue: number; activity: string; score?: number; reason?: string }[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 按置信度展示请求去向、人工复核和各助手队列。
+- 低于阈值或目标失效时转到人工复核。由业务侧传入实际队列。
+
+---
+
 Source: skills/aideui-skill/references/components/agent-run.md
 
 # agent-run
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-run.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-run.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentPlan (value)
@@ -2448,6 +4306,7 @@ export type ProgressStep = { id: string; title: string; status: "running" | "wai
 
 ```ts
 export type TrailStep = {
+  icon?: ReactNode;
   id: string;
   title: string;
   status: AgentStepStatus;
@@ -2471,7 +4330,7 @@ export type TrailSubstep = { id: string; title: string; status: AgentStepStatus;
 ## 选型
 
 - 执行前给用户改计划 → `AgentPlan`
-- 执行中看步骤、子步骤和等待确认 → `AgentTrail`
+- 执行中看步骤、子步骤和等待确认 → `AgentTrail`。用 icon 标记工具，waiting 承载审批操作。
 - AideUI Agent 运行时的步骤 → `RunProgress`
 
 不要用：
@@ -2479,11 +4338,259 @@ export type TrailSubstep = { id: string; title: string; status: AgentStepStatus;
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-sequence.md
+
+# agent-sequence
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-sequence.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentSequence (value)
+
+```ts
+({ title, participants, messages, locale, className }: AgentSequenceProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `participants` | 是 | `SequenceParticipant[]` |  |
+| `messages` | 是 | `SequenceMessage[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentSequenceProps (type)
+
+```ts
+export type AgentSequenceProps = {
+  title: ReactNode;
+  participants: SequenceParticipant[];
+  messages: SequenceMessage[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## SequenceMessage (type)
+
+```ts
+export type SequenceMessage = {
+  id: string;
+  from: string;
+  to: string;
+  label: string;
+  at: number;
+  duration?: number;
+  detail?: string;
+  reply?: boolean;
+  failed?: boolean;
+  frame?: "parallel" | "retry";
+};
+```
+
+## SequenceParticipant (type)
+
+```ts
+export type SequenceParticipant = { id: string; name: string; model?: string; detail?: string };
+```
+
+## 选型
+
+- 用 `AgentSequence` 按消息顺序查看智能体和工具之间的调用。参与者 id 需与 from、to 对应。at 和 duration 使用毫秒。
+- 追加消息驱动回放。reply 表示回复，failed 表示失败，连续相同的 frame 将并行或重试消息分组。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-state-machine.md
+
+# agent-state-machine
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-state-machine.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentStateMachine (value)
+
+```ts
+({ title, states, transitions, current, onDecision, locale, className }: AgentStateMachineProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `states` | 是 | `AgentStateNode[]` |  |
+| `transitions` | 是 | `AgentTransition[]` |  |
+| `current` | 是 | `string` |  |
+| `onDecision` | 否 | `((state: AgentStateNode, approved: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentStateMachineProps (type)
+
+```ts
+export type AgentStateMachineProps = {
+  title: ReactNode;
+  states: AgentStateNode[];
+  transitions: AgentTransition[];
+  current: string;
+  onDecision?: (state: AgentStateNode, approved: boolean) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## AgentStateNode (type)
+
+```ts
+export type AgentStateNode = {
+  id: string;
+  label: string;
+  column: number;
+  row: number;
+  visits: number;
+  duration: number;
+  tool?: string;
+  waiting?: boolean;
+  detail?: string;
+};
+```
+
+## AgentTransition (type)
+
+```ts
+export type AgentTransition = { id: string; from: string; to: string; count: number; detail?: string };
+```
+
+## 选型
+
+- 用 `AgentStateMachine` 展示状态和转移计数。列与行从零开始，优先将相邻状态排在同行或同列。
+- 点击计数查看转移说明。只有 current 指向的 waiting 节点可通过 onDecision 提交审批结果，宿主负责更新状态。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-steering.md
+
+# agent-steering
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-steering.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentSteering (value)
+
+```ts
+({ steps, current, paused, queue, onPauseChange, onQueue, onInterrupt, onRemove, title, locale, className }: AgentSteeringProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `steps` | 是 | `SteeringStep[]` |  |
+| `current` | 是 | `number` | Zero-based active step. Use steps.length for a finished run. |
+| `paused` | 是 | `boolean` |  |
+| `queue` | 是 | `SteeringNote[]` |  |
+| `onPauseChange` | 是 | `(paused: boolean) => void` |  |
+| `onQueue` | 是 | `(text: string) => void` |  |
+| `onInterrupt` | 是 | `(text: string, queuedId?: string) => void` | A queued note carries its ID so the host can remove it atomically. |
+| `onRemove` | 是 | `(id: string) => void` |  |
+| `title` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentSteeringProps (type)
+
+```ts
+export type AgentSteeringProps = {
+  steps: SteeringStep[];
+  /** Zero-based active step. Use steps.length for a finished run. */
+  current: number;
+  paused: boolean;
+  queue: SteeringNote[];
+  onPauseChange: (paused: boolean) => void;
+  onQueue: (text: string) => void;
+  /** A queued note carries its ID so the host can remove it atomically. */
+  onInterrupt: (text: string, queuedId?: string) => void;
+  onRemove: (id: string) => void;
+  title?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## SteeringNote (type)
+
+```ts
+export type SteeringNote = { id: string; text: string };
+```
+
+## SteeringStep (type)
+
+```ts
+export type SteeringStep = {
+  id: string;
+  label: string;
+  durationMs?: number;
+  applied?: SteeringNote[];
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/agent-task-queue.md
+
+# agent-task-queue
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-task-queue.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentTaskQueue (value)
+
+```ts
+({ agent, current, waiting, completedToday, onRemove, onReorder, locale, className }: AgentTaskQueueProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agent` | 是 | `string` |  |
+| `current` | 否 | `QueueJob \| undefined` | Duration is elapsed time for the current job and estimated time for waiting jobs. |
+| `waiting` | 是 | `QueueJob[]` |  |
+| `completedToday` | 是 | `number` |  |
+| `onRemove` | 否 | `((id: string) => void) \| undefined` |  |
+| `onReorder` | 否 | `((jobs: QueueJob[]) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentTaskQueueProps (type)
+
+```ts
+export type AgentTaskQueueProps = {
+  agent: string;
+  /** Duration is elapsed time for the current job and estimated time for waiting jobs. */
+  current?: QueueJob;
+  waiting: QueueJob[];
+  completedToday: number;
+  onRemove?: (id: string) => void;
+  onReorder?: (jobs: QueueJob[]) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## QueueJob (type)
+
+```ts
+export type QueueJob = { id: string; title: string; description: string; duration: number; tools?: number };
+```
+
+## 选型
+
+- 展示单个助手正在执行的任务，展开查看等待时长并拖动调整顺序。
+- 当前任务和待执行数组分开传入。等待项可用按钮、拖动或 Alt 加上下方向键调整顺序。
+
+---
+
 Source: skills/aideui-skill/references/components/agent-task-rows.md
 
 # agent-task-rows
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-task-rows.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-task-rows.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentTask (type)
@@ -2540,11 +4647,118 @@ export type AgentTaskStatus = "running" | "failed" | "completed";
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-time-split.md
+
+# agent-time-split
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-time-split.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentTimeSplit (value)
+
+```ts
+({ title, minutes, href, onOpen, locale, motion, className }: AgentTimeSplitProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `minutes` | 是 | `{ working: number; tools: number; waiting: number; idle: number; }` | Non-negative minutes in each activity. |
+| `href` | 否 | `string \| undefined` | Navigation destination. Takes precedence over onOpen. |
+| `onOpen` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentTimeSplitProps (type)
+
+```ts
+export type AgentTimeSplitProps = {
+  title: ReactNode;
+  /** Non-negative minutes in each activity. */
+  minutes: { working: number; tools: number; waiting: number; idle: number };
+  /** Navigation destination. Takes precedence over onOpen. */
+  href?: string;
+  onOpen?: () => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `AgentTimeSplit` 查看一天或一周里工作、工具调用、等待确认和空闲各占多久。
+- 传入同一统计周期内互不重叠的分钟数。刻度按比例取整，短时段的准确时长可看下方数字。
+- 用 `href` 或 `onOpen` 打开运行明细。需要比较每一步的实际耗时与计划时，用 `PlanVsActual`。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-timing.md
+
+# agent-timing
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-timing.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentTiming (value)
+
+```ts
+({ title, lanes, handoffs, now, duration, locale, className }: AgentTimingProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `lanes` | 是 | `TimingLane[]` |  |
+| `handoffs` | 是 | `TimingHandoff[]` |  |
+| `now` | 是 | `number` |  |
+| `duration` | 是 | `number` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentTimingProps (type)
+
+```ts
+export type AgentTimingProps = {
+  title: ReactNode;
+  lanes: TimingLane[];
+  handoffs: TimingHandoff[];
+  now: number;
+  duration: number;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## TimingHandoff (type)
+
+```ts
+export type TimingHandoff = { id: string; from: string; to: string; at: number };
+```
+
+## TimingLane (type)
+
+```ts
+export type TimingLane = {
+  id: string;
+  name: string;
+  intervals: { id: string; start: number; end: number; kind: "thinking" | "tool" | "waiting"; label: string; detail?: string }[];
+};
+```
+
+## 选型
+
+- 用 `AgentTiming` 对照多个智能体的活动时间和交接时刻。所有时间使用毫秒，每条泳道按顺序提供不重叠的时间段。
+- now 控制已展示的波形与交接。悬停或聚焦时间段可查看当前累计时长，Esc 关闭详情。
+
+---
+
 Source: skills/aideui-skill/references/components/agent-welcome.md
 
 # agent-welcome
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-welcome.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-welcome.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentWelcome (value)
@@ -2585,11 +4799,114 @@ export type AgentWelcomeProps = {
 
 ---
 
+Source: skills/aideui-skill/references/components/agent-workbench.md
+
+# agent-workbench
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-workbench.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentWorkbench (value)
+
+```ts
+({ requester, avatar, prompt, assistant, files, tools, steps, complete, locale, className }: AgentWorkbenchProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `requester` | 是 | `string` |  |
+| `avatar` | 否 | `ReactNode` |  |
+| `prompt` | 是 | `string` |  |
+| `assistant` | 是 | `string` |  |
+| `files` | 是 | `{ name: string; detail: string; }[]` |  |
+| `tools` | 是 | `{ id: string; icon?: ReactNode; name: string; scope: string; activity: string; }[]` |  |
+| `steps` | 是 | `{ label: string; toolId?: string; file?: string; }[]` | Chronological history. The last step is current until complete. |
+| `complete` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentWorkbenchProps (type)
+
+```ts
+export type AgentWorkbenchProps = {
+  requester: string;
+  avatar?: ReactNode;
+  prompt: string;
+  assistant: string;
+  files: { name: string; detail: string }[];
+  tools: { id: string; icon?: ReactNode; name: string; scope: string; activity: string }[];
+  /** Chronological history. The last step is current until complete. */
+  steps: { label: string; toolId?: string; file?: string }[];
+  complete?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 展示委托人、文件、处理步骤和当前调用的工具。
+- 按时间顺序传入步骤，完成时传 complete 结束调用提示。
+
+---
+
+Source: skills/aideui-skill/references/components/ai-answer.md
+
+# ai-answer
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/ai-answer.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AIAnswer (value)
+
+```ts
+(props: AIAnswerProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `question` | 是 | `string` |  |
+| `text` | 是 | `string` | Plain answer with numbered references such as [1]. |
+| `sources` | 是 | `CitationSource[]` |  |
+| `wordsPerSecond` | 否 | `number \| undefined` | Words per second during replay. Set to zero to show the full text. |
+| `followUps` | 否 | `string[] \| undefined` |  |
+| `onFollowUp` | 否 | `((question: string) => void) \| undefined` |  |
+| `onFeedback` | 否 | `((rating: "up" \| "down" \| null) => void) \| undefined` |  |
+| `onRegenerate` | 否 | `(() => void) \| undefined` |  |
+| `onCopy` | 否 | `((content: string) => void \| Promise<void>) \| undefined` | Override clipboard handling with the full answer and numbered bibliography. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AIAnswerProps (type)
+
+```ts
+export type AIAnswerProps = {
+  question: string;
+  /** Plain answer with numbered references such as [1]. */
+  text: string;
+  sources: CitationSource[];
+  /** Words per second during replay. Set to zero to show the full text. */
+  wordsPerSecond?: number;
+  followUps?: string[];
+  onFollowUp?: (question: string) => void;
+  onFeedback?: (rating: "up" | "down" | null) => void;
+  onRegenerate?: () => void;
+  /** Override clipboard handling with the full answer and numbered bibliography. */
+  onCopy?: (content: string) => void | Promise<void>;
+  motion?: MotionPreference;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/app-layout.md
 
 # app-layout
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/app-layout.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/app-layout.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AppLayout (value)
@@ -2848,13 +5165,13 @@ Source: skills/aideui-skill/references/components/approval.md
 
 # approval
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Approval (value)
 
 ```ts
-({ title, description, requester, risk, fields, preview, scopes, state, result, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
+({ title, description, requester, risk, fields, preview, scopes, state, result, onEdit, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2868,6 +5185,7 @@ Source: skills/aideui-skill/references/components/approval.md
 | `scopes` | 否 | `ApprovalScope[] \| undefined` | Offer standing permission, e.g. ["once", "session", "always"]. Without it there is one approve button and `onApprove` receives "once". |
 | `state` | 否 | `ApprovalState \| undefined` |  |
 | `result` | 否 | `ReactNode` | Shown once approved, e.g. the saved record from the receipt. |
+| `onEdit` | 否 | `(() => void) \| undefined` | Open the host editor before a decision. |
 | `onApprove` | 否 | `((scope: ApprovalScope) => void) \| undefined` |  |
 | `onDeny` | 否 | `((reason?: string) => void) \| undefined` |  |
 | `askDenyReason` | 否 | `boolean \| undefined` | Lets the user say why when denying; the reason goes back to the agent. |
@@ -2908,6 +5226,8 @@ export type ApprovalProps = {
   state?: ApprovalState;
   /** Shown once approved, e.g. the saved record from the receipt. */
   result?: ReactNode;
+  /** Open the host editor before a decision. */
+  onEdit?: () => void;
   onApprove?: (scope: ApprovalScope) => void;
   onDeny?: (reason?: string) => void;
   /** Lets the user say why when denying; the reason goes back to the agent. */
@@ -2999,7 +5319,7 @@ Source: skills/aideui-skill/references/components/approval-card.md
 
 # approval-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ApprovalCard (value)
@@ -3044,11 +5364,69 @@ export type ApprovalQuestion = {
 
 ---
 
+Source: skills/aideui-skill/references/components/approval-gates.md
+
+# approval-gates
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/approval-gates.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ApprovalGates (value)
+
+```ts
+({ title, requests, onDecide, busy, locale, className }: ApprovalGatesProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `requests` | 是 | `GateRequest[]` | Host-owned requests. Keep decided entries in the list for review. |
+| `onDecide` | 是 | `(id: string, decision: "approved" \| "denied", message?: string) => void` | The host records the decision and the exact content reviewed. |
+| `busy` | 否 | `boolean \| undefined` | Lock the queue while a decision is being saved. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ApprovalGatesProps (type)
+
+```ts
+export type ApprovalGatesProps = {
+  title: ReactNode;
+  /** Host-owned requests. Keep decided entries in the list for review. */
+  requests: GateRequest[];
+  /** The host records the decision and the exact content reviewed. */
+  onDecide: (id: string, decision: "approved" | "denied", message?: string) => void;
+  /** Lock the queue while a decision is being saved. */
+  busy?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## GateRequest (type)
+
+```ts
+export type GateRequest = {
+  /** Stable and unique within a run. */
+  id: string;
+  title: string;
+  requester?: string;
+  risk?: ApprovalRisk;
+  context?: string;
+  fields?: ApprovalField[];
+  /** Editable content. Omit for a read-only change set. */
+  message?: string;
+  blockedStep?: string;
+  decision?: "approved" | "denied";
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/ask-ai.md
 
 # ask-ai
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/ask-ai.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/ask-ai.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AskAi (value)
@@ -3117,7 +5495,7 @@ Source: skills/aideui-skill/references/components/ask-ai-types.md
 
 # ask-ai-types
 
-自动生成；请勿编辑 API 部分。来源：`core/src/internal/ask-ai-types.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/ask-ai-types.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AskAiLink (type)
@@ -3172,7 +5550,7 @@ Source: skills/aideui-skill/references/components/autocomplete.md
 
 # autocomplete
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/autocomplete.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/autocomplete.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Autocomplete (value)
@@ -3270,13 +5648,13 @@ Source: skills/aideui-skill/references/components/avatar.md
 
 # avatar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/avatar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/avatar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Avatar (value)
 
 ```ts
-({ src, initials, size, color, alt, online, }: { src?: string; initials?: string; size?: AvatarSize; color?: AvatarInitialColor; alt?: string; online?: boolean; }) => JSX.Element
+({ src, initials, size, color, alt, online, status, shape, mark, }: { src?: string; initials?: string; size?: AvatarSize; color?: AvatarInitialColor; alt?: string; online?: boolean; status?: "online" | "away" | "busy" | "offline"; shape?: "circle" | "square"; mark?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3284,20 +5662,24 @@ Source: skills/aideui-skill/references/components/avatar.md
 | `src` | 否 | `string \| undefined` |  |
 | `initials` | 否 | `string \| undefined` |  |
 | `size` | 否 | `"lg" \| "md" \| "sm" \| "xs" \| "2xl" \| "xl" \| undefined` |  |
-| `color` | 否 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| undefined` |  |
+| `color` | 否 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| "red" \| undefined` |  |
 | `alt` | 否 | `string \| undefined` |  |
 | `online` | 否 | `boolean \| undefined` |  |
+| `status` | 否 | `"online" \| "away" \| "busy" \| "offline" \| undefined` |  |
+| `shape` | 否 | `"circle" \| "square" \| undefined` |  |
+| `mark` | 否 | `string \| undefined` | Nine binary digits for an agent's 3 by 3 fallback mark. |
 
 ## AvatarGroup (value)
 
 ```ts
-({ children, overflowCount, }: { children: ReactNode; overflowCount?: number; }) => JSX.Element
+({ children, max, overflowCount, }: { children: ReactNode; max?: number; overflowCount?: number; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `children` | 是 | `ReactNode` |  |
-| `overflowCount` | 否 | `number \| undefined` |  |
+| `max` | 否 | `number \| undefined` | Maximum visible avatars, excluding the overflow badge. |
+| `overflowCount` | 否 | `number \| undefined` | Additional members not supplied as children. |
 
 ## AvatarInitialColor (type)
 
@@ -3323,7 +5705,7 @@ Source: skills/aideui-skill/references/components/badge.md
 
 # badge
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/badge.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/badge.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ArtisticIcon (value)
@@ -3384,7 +5766,7 @@ export type CircleIconVariant = keyof typeof circleIconVariants;
 ## Label (value)
 
 ```ts
-({ children, color, size, variant, }: { children: ReactNode; color?: LabelColor; size?: LabelSize; variant?: LabelVariant; }) => JSX.Element
+({ children, color, size, variant, dot, icon, className, }: { children: ReactNode; color?: LabelColor; size?: LabelSize; variant?: LabelVariant; dot?: boolean | "live"; icon?: ReactNode; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3393,6 +5775,9 @@ export type CircleIconVariant = keyof typeof circleIconVariants;
 | `color` | 否 | `"purple" \| "blue" \| "green" \| "yellow" \| "cyan" \| "red" \| "gray" \| undefined` |  |
 | `size` | 否 | `"lg" \| "md" \| "sm" \| undefined` |  |
 | `variant` | 否 | `LabelVariant \| undefined` |  |
+| `dot` | 否 | `boolean \| "live" \| undefined` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `className` | 否 | `string \| undefined` |  |
 
 ## LabelColor (type)
 
@@ -3409,19 +5794,21 @@ export type LabelSize = keyof typeof labelSizes;
 ## LabelVariant (type)
 
 ```ts
-export type LabelVariant = "outline" | "solid";
+export type LabelVariant = "outline" | "solid" | "soft";
 ```
 
 ## NotificationBadge (value)
 
 ```ts
-({ children, color, }: { children: ReactNode; color?: NotificationBadgeColor; }) => JSX.Element
+({ children, color, max, className, }: { children: ReactNode; color?: NotificationBadgeColor; max?: number; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `children` | 是 | `ReactNode` |  |
 | `color` | 否 | `"purple" \| "blue" \| "orange" \| "green" \| "yellow" \| "cyan" \| "black" \| undefined` |  |
+| `max` | 否 | `number \| undefined` | Cap numeric children visually while retaining the full accessible count. |
+| `className` | 否 | `string \| undefined` |  |
 
 ## NotificationBadgeColor (type)
 
@@ -3447,7 +5834,7 @@ Source: skills/aideui-skill/references/components/balance-card.md
 
 # balance-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/balance-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/balance-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BalanceCard (value)
@@ -3495,7 +5882,7 @@ Source: skills/aideui-skill/references/components/bar-chart.md
 
 # bar-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarChart (value)
@@ -3532,7 +5919,7 @@ Source: skills/aideui-skill/references/components/bar-chart-stat-card.md
 
 # bar-chart-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/bar-chart-stat-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/bar-chart-stat-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarChartStatCard (value)
@@ -3585,7 +5972,7 @@ Source: skills/aideui-skill/references/components/bar-horizontal-chart.md
 
 # bar-horizontal-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-horizontal-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-horizontal-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarHorizontalChart (value)
@@ -3618,7 +6005,7 @@ Source: skills/aideui-skill/references/components/bar-upside-down-chart.md
 
 # bar-upside-down-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-upside-down-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bar-upside-down-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BarUpsideDownChart (value)
@@ -3644,11 +6031,185 @@ Source: skills/aideui-skill/references/components/bar-upside-down-chart.md
 
 ---
 
+Source: skills/aideui-skill/references/components/belief-trail.md
+
+# belief-trail
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/belief-trail.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## BeliefSource (type)
+
+```ts
+export type BeliefSource = {
+  id: string;
+  title: string;
+  domain: string;
+  reason: string;
+  /** Probability of a yes answer, from zero to one. */
+  probability: number;
+  href?: string;
+};
+```
+
+## BeliefTrail (value)
+
+```ts
+({ question, sources, read, locale, motion, className }: BeliefTrailProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `question` | 是 | `ReactNode` |  |
+| `sources` | 是 | `BeliefSource[]` |  |
+| `read` | 否 | `number \| undefined` | Number of sources already read. Omit to show the final conclusion. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## BeliefTrailProps (type)
+
+```ts
+export type BeliefTrailProps = {
+  question: ReactNode;
+  sources: BeliefSource[];
+  /** Number of sources already read. Omit to show the final conclusion. */
+  read?: number;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `BeliefTrail` 回看每一条来源如何改变对同一个问题的判断。
+- 按阅读顺序传入来源。`probability` 表示读完这一条后支持“是”的概率，取值从 0 到 1。每行显示相对上一步的百分点变化，起点为 50%。
+- 由宿主更新 `read`，只给可访问的来源提供 `href`。没有概率数据时，可用 `SourceMap` 展示字段和出处。
+
+---
+
+Source: skills/aideui-skill/references/components/billing-schedule.md
+
+# billing-schedule
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/billing-schedule.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## BillingItem (type)
+
+```ts
+export type BillingItem = {
+  id: string;
+  name: string;
+  price: number;
+  repeat: "once" | "monthly";
+  timing: "advance" | "arrears";
+};
+```
+
+## BillingPhase (type)
+
+```ts
+export type BillingPhase = {
+  start: string;
+  months: number | "milestone";
+  items: BillingItem[];
+  discount?: number;
+  minimum?: number;
+};
+```
+
+## BillingSchedule (value)
+
+```ts
+({ title, value, onChange, currency, locale, className }: BillingScheduleProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `value` | 是 | `BillingPhase` |  |
+| `onChange` | 是 | `(value: BillingPhase) => void` |  |
+| `currency` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## BillingScheduleProps (type)
+
+```ts
+export type BillingScheduleProps = {
+  title: ReactNode;
+  value: BillingPhase;
+  onChange: (value: BillingPhase) => void;
+  currency?: string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `BillingSchedule` 编辑单个阶段。`start` 为本地 YYYY-MM-DD，`months` 接受 1 到 120 或 milestone。`onChange` 每次返回完整计划。
+- 金额以主币种单位输入，保留两位小数。一次性项目在阶段开始或结束收取，月付项目在月初或月末收取。折扣为百分数，逐笔取整，期末补足最低承诺。首张发票取第一个有费用的结算时点。仅供预览，不处理税费或实际扣款。
+
+---
+
+Source: skills/aideui-skill/references/components/blocked-on-you.md
+
+# blocked-on-you
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/blocked-on-you.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## BlockedOnYou (value)
+
+```ts
+({ title, lanes, blocks, now, windowMs, startMinute, onApprove, busy, locale, className }: BlockedOnYouProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `lanes` | 是 | `{ id: string; name: string; model?: string; icon?: ReactNode; }[]` |  |
+| `blocks` | 是 | `LaneBlock[]` | Non-overlapping intervals per lane. A waiting interval without an end needs a decision. |
+| `now` | 是 | `number` | Elapsed milliseconds, updated by the host. |
+| `windowMs` | 否 | `number \| undefined` | Visible range in milliseconds, including future space. |
+| `startMinute` | 否 | `number \| undefined` | Minute of day at the left edge, e.g. 540 for 09:00. |
+| `onApprove` | 是 | `(id: string) => void` | Record the end time on the matching waiting block after approval succeeds. |
+| `busy` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## BlockedOnYouProps (type)
+
+```ts
+export type BlockedOnYouProps = {
+  title?: ReactNode;
+  lanes: AgentLanesProps["lanes"];
+  /** Non-overlapping intervals per lane. A waiting interval without an end needs a decision. */
+  blocks: LaneBlock[];
+  /** Elapsed milliseconds, updated by the host. */
+  now: number;
+  /** Visible range in milliseconds, including future space. */
+  windowMs?: number;
+  /** Minute of day at the left edge, e.g. 540 for 09:00. */
+  startMinute?: number;
+  /** Record the end time on the matching waiting block after approval succeeds. */
+  onApprove: (id: string) => void;
+  busy?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/breadcrumbs.md
 
 # breadcrumbs
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/breadcrumbs.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/breadcrumbs.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BreadcrumbColor (type)
@@ -3670,7 +6231,7 @@ export interface BreadcrumbItem {
 ## Breadcrumbs (value)
 
 ```ts
-({ items, color, className, ariaLabel, maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; expandLabel?: string; }) => JSX.Element
+({ items, color, className, ariaLabel, maxItemWidth, maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; maxItemWidth?: number; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; expandLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3679,6 +6240,7 @@ export interface BreadcrumbItem {
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `maxItemWidth` | 否 | `number \| undefined` | Truncate visible labels in pixels, retaining the complete accessible text. |
 | `maxItems` | 否 | `number \| undefined` | Folding threshold, not a cap on visible crumbs: once there are more items than this, the middle folds into a "…" menu and itemsBeforeCollapse + "…" + itemsAfterCollapse are shown. |
 | `itemsBeforeCollapse` | 否 | `number \| undefined` | Items kept before the "…" when collapsed. Default 1; invalid values fall back to 1, negatives to 0. |
 | `itemsAfterCollapse` | 否 | `number \| undefined` | Items kept after the "…" when collapsed. Default 1 and at least 1, so the current page stays visible. |
@@ -3691,11 +6253,62 @@ export interface BreadcrumbItem {
 
 ---
 
+Source: skills/aideui-skill/references/components/breakdown-chart.md
+
+# breakdown-chart
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/breakdown-chart.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## BreakdownChart (value)
+
+```ts
+({ title, records, locale, motion, className }: BreakdownChartProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `records` | 是 | `BreakdownRecord[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## BreakdownChartProps (type)
+
+```ts
+export type BreakdownChartProps = {
+  title: ReactNode;
+  records: BreakdownRecord[];
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## BreakdownRecord (type)
+
+```ts
+export type BreakdownRecord = {
+  dimensions: Record<string, string>;
+  /** Non-negative measures keyed by their display labels. */
+  measures: Record<string, number>;
+};
+```
+
+## 选型
+
+- 用 `BreakdownChart` 查看任务、工时等可相加指标在不同分组中的构成。
+- 每条记录提供至少两个维度和一个非负指标。维度名和指标名会直接显示在选择器中。相同分组、分段的值相加。
+- 关闭图例会同时移除对应的柱段、表格列及其对总数的贡献。
+
+---
+
 Source: skills/aideui-skill/references/components/bubble-chart.md
 
 # bubble-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bubble-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/bubble-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BubbleChart (value)
@@ -3716,7 +6329,7 @@ Source: skills/aideui-skill/references/components/button.md
 
 # button
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Button (value)
@@ -4075,7 +6688,7 @@ export type ButtonSize = keyof typeof buttonSizes;
 ## ButtonVariant (type)
 
 ```ts
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "hold" | "unstyled";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "hold" | "unstyled";
 ```
 
 ## 选型建议
@@ -4094,13 +6707,13 @@ Source: skills/aideui-skill/references/components/button-group.md
 
 # button-group
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button-group.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button-group.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ButtonGroup (value)
 
 ```ts
-({ items, activeIndex, color, shape, onChange, className, motion, ariaLabel, }: { items: ButtonGroupItem[]; activeIndex?: number; color?: ButtonGroupColor; shape?: ButtonGroupShape; onChange?: (index: number) => void; className?: string; motion?: MotionPreference; ariaLabel?: string; }) => JSX.Element
+({ items, activeIndex, color, shape, onChange, draggable, variant, className, motion, ariaLabel, }: { items: ButtonGroupItem[]; activeIndex?: number; color?: ButtonGroupColor; shape?: ButtonGroupShape; draggable?: boolean; variant?: "default" | "raised" | "underline"; onChange?: (index: number) => void; className?: string; motion?: MotionPreference; ariaLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4109,6 +6722,8 @@ Source: skills/aideui-skill/references/components/button-group.md
 | `activeIndex` | 否 | `number \| undefined` |  |
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `shape` | 否 | `ButtonGroupShape \| undefined` |  |
+| `draggable` | 否 | `boolean \| undefined` |  |
+| `variant` | 否 | `"default" \| "underline" \| "raised" \| undefined` |  |
 | `onChange` | 否 | `((index: number) => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -4125,6 +6740,9 @@ export type ButtonGroupColor = keyof typeof activeItemColors;
 ```ts
 export interface ButtonGroupItem {
   label: string;
+  icon?: ReactNode;
+  count?: number;
+  badge?: string;
 }
 ```
 
@@ -4147,7 +6765,7 @@ Source: skills/aideui-skill/references/components/calendar-card.md
 
 # calendar-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarCard (value)
@@ -4202,13 +6820,13 @@ Source: skills/aideui-skill/references/components/calendar-day-cell.md
 
 # calendar-day-cell
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-day-cell.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-day-cell.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarDayCell (value)
 
 ```ts
-({ day, isToday, isSelected, isOtherMonth, events, maxVisible, moreAvatar, onMoreClick, className, }: { day: number; isToday?: boolean; isSelected?: boolean; isOtherMonth?: boolean; events?: { label: string; color: EventTagColor; avatar?: string; }[]; maxVisible?: number; moreAvatar?: string; onMoreClick?: () => void; className?: string; }) => JSX.Element
+({ day, isToday, isSelected, isOtherMonth, events, maxVisible, moreAvatar, onMoreClick, onDayClick, className, }: { day: number; isToday?: boolean; isSelected?: boolean; isOtherMonth?: boolean; events?: { label: string; color: EventTagColor; avatar?: string; }[]; maxVisible?: number; moreAvatar?: string; onMoreClick?: () => void; onDayClick?: () => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4221,6 +6839,7 @@ Source: skills/aideui-skill/references/components/calendar-day-cell.md
 | `maxVisible` | 否 | `number \| undefined` | Max visible event tags before showing "+N More" (default 3) |
 | `moreAvatar` | 否 | `string \| undefined` | Avatar shown next to "+N More..." text |
 | `onMoreClick` | 否 | `(() => void) \| undefined` |  |
+| `onDayClick` | 否 | `(() => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## 选型建议
@@ -4233,7 +6852,7 @@ Source: skills/aideui-skill/references/components/calendar-week-row.md
 
 # calendar-week-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-week-row.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/calendar-week-row.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarWeekRow (value)
@@ -4258,7 +6877,7 @@ Source: skills/aideui-skill/references/components/card-utils.md
 
 # card-utils
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/card-utils.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/card-utils.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ALL_CARD_THEMES (value)
@@ -4519,7 +7138,7 @@ Source: skills/aideui-skill/references/components/cascader.md
 
 # cascader
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/cascader.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/cascader.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Cascader (value)
@@ -4589,11 +7208,77 @@ export interface CascaderProps {
 
 ---
 
+Source: skills/aideui-skill/references/components/case-model.md
+
+# case-model
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/case-model.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CaseModel (value)
+
+```ts
+({ stages, completed, planned, onAction, locale, className }: CaseModelProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `stages` | 是 | `CaseStage[]` |  |
+| `completed` | 是 | `string[]` |  |
+| `planned` | 是 | `string[]` |  |
+| `onAction` | 否 | `((id: string, action: "plan" \| "complete") => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## CaseModelProps (type)
+
+```ts
+export type CaseModelProps = {
+  stages: CaseStage[];
+  completed: string[];
+  planned: string[];
+  onAction?: (id: string, action: "plan" | "complete") => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## CaseStage (type)
+
+```ts
+export type CaseStage = {
+  title: string;
+  tasks: CaseTask[];
+  milestone: { id: string; title: string };
+};
+```
+
+## CaseTask (type)
+
+```ts
+export type CaseTask = {
+  id: string;
+  title: string;
+  owner: string;
+  /** Task or milestone IDs. A missing prerequisite keeps the task blocked. */
+  requires?: string[];
+  optional?: boolean;
+  manual?: boolean;
+};
+```
+
+## 选型
+
+- 按前置条件推进多阶段案例，安排可选任务，查看人工确认和里程碑。
+- 任务和里程碑使用全局唯一的编号。已计划的可选任务也要完成，阶段才能结束。
+
+---
+
 Source: skills/aideui-skill/references/components/chart-card.md
 
 # chart-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartCard (value)
@@ -4621,7 +7306,7 @@ Source: skills/aideui-skill/references/components/chart-legend-item.md
 
 # chart-legend-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-legend-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-legend-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartLegendItem (value)
@@ -4644,7 +7329,7 @@ Source: skills/aideui-skill/references/components/chart-list-item.md
 
 # chart-list-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-list-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-list-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartListItem (value)
@@ -4669,7 +7354,7 @@ Source: skills/aideui-skill/references/components/chart-stat-footer.md
 
 # chart-stat-footer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-stat-footer.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-stat-footer.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartStatFooter (value)
@@ -4689,7 +7374,7 @@ Source: skills/aideui-skill/references/components/chart-tooltip.md
 
 # chart-tooltip
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-tooltip.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-tooltip.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartTooltip (value)
@@ -4709,7 +7394,7 @@ Source: skills/aideui-skill/references/components/chart-value-row.md
 
 # chart-value-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-value-row.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/chart-value-row.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartValueRow (value)
@@ -4732,7 +7417,7 @@ Source: skills/aideui-skill/references/components/chat-bubble.md
 
 # chat-bubble
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-bubble.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-bubble.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChatBubble (value)
@@ -4778,7 +7463,7 @@ Source: skills/aideui-skill/references/components/chat-input-bar.md
 
 # chat-input-bar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-input-bar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/chat-input-bar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChatInputBar (value)
@@ -4918,7 +7603,7 @@ Source: skills/aideui-skill/references/components/chat-interactions.md
 
 # chat-interactions
 
-自动生成；请勿编辑 API 部分。来源：`core/src/internal/chat-interactions.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/chat-interactions.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChatReaction (type)
@@ -4939,7 +7624,7 @@ Source: skills/aideui-skill/references/components/checkbox.md
 
 # checkbox
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checkbox.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checkbox.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Checkbox (value)
@@ -5563,7 +8248,7 @@ Source: skills/aideui-skill/references/components/checklist.md
 
 # checklist
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checklist.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/checklist.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Checklist (value)
@@ -5630,7 +8315,7 @@ Source: skills/aideui-skill/references/components/choice-groups.md
 
 # choice-groups
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/choice-groups.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/choice-groups.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckboxGroup (value)
@@ -5750,6 +8435,7 @@ export interface RadioGroupProps {
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |
@@ -5764,6 +8450,7 @@ export interface RadioGroupProps {
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |
@@ -5802,6 +8489,7 @@ export type ToggleGroupProps = ToggleGroupBase & (
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |
@@ -5816,6 +8504,7 @@ export type ToggleGroupProps = ToggleGroupBase & (
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |
@@ -5832,19 +8521,21 @@ Source: skills/aideui-skill/references/components/cited-answer.md
 
 # cited-answer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cited-answer.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cited-answer.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Citation (value)
 
 ```ts
-({ source, active, onActiveChange, locale }: CitationProps) => JSX.Element
+({ source, active, expanded, onExpand, onActiveChange, locale }: CitationProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `source` | 是 | `CitationSource` |  |
 | `active` | 否 | `boolean \| undefined` |  |
+| `expanded` | 否 | `boolean \| undefined` |  |
+| `onExpand` | 否 | `(() => void) \| undefined` |  |
 | `onActiveChange` | 否 | `((active: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 
@@ -5854,6 +8545,8 @@ Source: skills/aideui-skill/references/components/cited-answer.md
 export type CitationProps = {
   source: CitationSource;
   active?: boolean;
+  expanded?: boolean;
+  onExpand?: () => void;
   onActiveChange?: (active: boolean) => void;
   locale?: AgentLocale;
 };
@@ -5871,6 +8564,8 @@ export type CitationSource = {
   domain?: string;
   /** The passage the claim rests on, shown in the preview. */
   quote?: string;
+  /** Literal phrases to mark in the expanded passage. Defaults to shared words and numbers. */
+  matches?: string[];
 };
 ```
 
@@ -5921,11 +8616,68 @@ export type CitedAnswerProps = {
 
 ---
 
+Source: skills/aideui-skill/references/components/collaboration-stream.md
+
+# collaboration-stream
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/collaboration-stream.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CollaborationMessage (type)
+
+```ts
+export type CollaborationMessage = {
+  id: string;
+  from: string;
+  to: string;
+  time: string;
+  body: string;
+  kind?: "question" | "handoff";
+  quote?: string;
+  files?: string[];
+};
+```
+
+## CollaborationStream (value)
+
+```ts
+({ members, messages, live, onSend, locale, className }: CollaborationStreamProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `members` | 是 | `{ id: string; name: string; icon?: ReactNode; }[]` |  |
+| `messages` | 是 | `CollaborationMessage[]` |  |
+| `live` | 否 | `boolean \| undefined` |  |
+| `onSend` | 否 | `((recipient: string, body: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## CollaborationStreamProps (type)
+
+```ts
+export type CollaborationStreamProps = {
+  members: { id: string; name: string; icon?: ReactNode }[];
+  messages: CollaborationMessage[];
+  live?: boolean;
+  onSend?: (recipient: string, body: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 按成员筛选双向消息，区分交接、提问和文件。
+- 提供 onSend 开启定向回复，由业务侧维护消息列表。
+
+---
+
 Source: skills/aideui-skill/references/components/collapsible.md
 
 # collapsible
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/collapsible.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/collapsible.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Collapsible (value)
@@ -5963,11 +8715,58 @@ export interface CollapsibleProps {
 
 ---
 
+Source: skills/aideui-skill/references/components/color-popover.md
+
+# color-popover
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/color-popover.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ColorPopover (value)
+
+```ts
+({ label, value, defaultValue, alpha, presets, onPreview, onChange, disabled: ownDisabled, locale, className }: ColorPopoverProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `label` | 是 | `string` |  |
+| `value` | 否 | `string \| undefined` |  |
+| `defaultValue` | 否 | `string \| undefined` |  |
+| `alpha` | 否 | `boolean \| undefined` |  |
+| `presets` | 否 | `readonly { label: string; color: string; }[] \| undefined` |  |
+| `onPreview` | 否 | `((color: string) => void) \| undefined` | Called while editing, with #RRGGBB or #RRGGBBAA. |
+| `onChange` | 否 | `((color: string) => void) \| undefined` | Called on close if a different valid color was chosen. |
+| `disabled` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ColorPopoverProps (type)
+
+```ts
+export interface ColorPopoverProps {
+  label: string;
+  value?: string;
+  defaultValue?: string;
+  alpha?: boolean;
+  presets?: readonly { label: string; color: string }[];
+  /** Called while editing, with #RRGGBB or #RRGGBBAA. */
+  onPreview?: (color: string) => void;
+  /** Called on close if a different valid color was chosen. */
+  onChange?: (color: string) => void;
+  disabled?: boolean;
+  locale?: "zh" | "en";
+  className?: string;
+}
+```
+
+---
+
 Source: skills/aideui-skill/references/components/combobox.md
 
 # combobox
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/combobox.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/combobox.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Combobox (value)
@@ -5983,6 +8782,9 @@ Source: skills/aideui-skill/references/components/combobox.md
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
@@ -6006,6 +8808,9 @@ Source: skills/aideui-skill/references/components/combobox.md
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
@@ -6037,6 +8842,7 @@ export interface ComboboxOption {
   value: string;
   label: string;
   description?: string;
+  group?: string;
   icon?: ReactNode;
   disabled?: boolean;
 }
@@ -6055,6 +8861,9 @@ export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
@@ -6078,6 +8887,9 @@ export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
@@ -6114,13 +8926,13 @@ Source: skills/aideui-skill/references/components/command-search.md
 
 # command-search
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/command-search.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/command-search.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CommandSearch (value)
 
 ```ts
-({ items, placeholder, emptyLabel, query: controlledQuery, onQueryChange, onSelect, groupLabel, locale, color, motion, autoFocus, className, }: { items: CommandSearchItem[]; placeholder?: string; emptyLabel?: string; query?: string; onQueryChange?: (query: string) => void; onSelect?: (item: CommandSearchItem) => void; groupLabel?: string; locale?: "zh" | "en"; color?: AccentColor; motion?: MotionPreference; autoFocus?: boolean; className?: string; }) => JSX.Element
+({ items, placeholder, emptyLabel, query: controlledQuery, onQueryChange, onSelect, menuShortcuts, onDismiss, groupLabel, locale, color, motion, autoFocus, className, }: { items: CommandSearchItem[]; placeholder?: string; emptyLabel?: string; query?: string; onQueryChange?: (query: string) => void; menuShortcuts?: boolean; onDismiss?: () => void; onSelect?: (item: CommandSearchItem) => void; groupLabel?: string; locale?: "zh" | "en"; color?: AccentColor; motion?: MotionPreference; autoFocus?: boolean; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -6130,6 +8942,8 @@ Source: skills/aideui-skill/references/components/command-search.md
 | `emptyLabel` | 否 | `string \| undefined` |  |
 | `query` | 否 | `string \| undefined` |  |
 | `onQueryChange` | 否 | `((query: string) => void) \| undefined` |  |
+| `menuShortcuts` | 否 | `boolean \| undefined` | While focused, Tab moves between groups and Cmd/Ctrl+1…5 runs a first-group suggestion. |
+| `onDismiss` | 否 | `(() => void) \| undefined` | Escape clears the query first, then requests dismissal. |
 | `onSelect` | 否 | `((item: CommandSearchItem) => void) \| undefined` |  |
 | `groupLabel` | 否 | `string \| undefined` | Heading for items without an explicit group. |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
@@ -6160,7 +8974,7 @@ Source: skills/aideui-skill/references/components/comment-item.md
 
 # comment-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/comment-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/comment-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CommentData (type)
@@ -6212,11 +9026,209 @@ export type CommentReply = {
 
 ---
 
+Source: skills/aideui-skill/references/components/comment-thread.md
+
+# comment-thread
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/comment-thread.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CommentsPanel (value)
+
+```ts
+({ comments, onClose, onComment, onResolve, onRunEdit, locale, className }: CommentsPanelProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `comments` | 是 | `DiscussionComment[]` |  |
+| `onClose` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `onComment` | 是 | `(text: string) => void` |  |
+| `onResolve` | 是 | `(id: string, resolved: boolean) => void` |  |
+| `onRunEdit` | 是 | `(id: string, instruction: string) => void` | Only invoked on an explicit click, never on submission of a comment. |
+
+## CommentsPanelProps (type)
+
+```ts
+export type CommentsPanelProps = DiscussionProps & {
+  onComment: (text: string) => void;
+  onResolve: (id: string, resolved: boolean) => void;
+  /** Only invoked on an explicit click, never on submission of a comment. */
+  onRunEdit: (id: string, instruction: string) => void;
+};
+```
+
+## CommentThread (value)
+
+```ts
+({ comments, assistant, onReply, onClose, locale, className }: CommentThreadProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `comments` | 是 | `DiscussionComment[]` |  |
+| `onClose` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `assistant` | 否 | `string \| undefined` | Mention handle without the leading |
+| `onReply` | 是 | `(text: string, mentioned: boolean) => void` |  |
+
+## CommentThreadProps (type)
+
+```ts
+export type CommentThreadProps = DiscussionProps & {
+  /** Mention handle without the leading @. */
+  assistant?: string;
+  onReply: (text: string, mentioned: boolean) => void;
+};
+```
+
+## DiscussionComment (type)
+
+```ts
+export type DiscussionComment = {
+  id: string;
+  author: string;
+  text: string;
+  time?: string;
+  assistant?: boolean;
+  details?: string;
+  resolved?: boolean;
+  editState?: "running" | "applied" | "failed";
+};
+```
+
+## 选型
+
+- 展开助手的操作详情，回复时提及 @Atlas 可获得本地示例答复。
+- 使用 `onReply` 的第二个参数判断是否提及助手。由宿主保留回复和操作记录。
+
+---
+
+Source: skills/aideui-skill/references/components/commit-trail.md
+
+# commit-trail
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/commit-trail.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CommitEntry (type)
+
+```ts
+export type CommitEntry = {
+  id: string;
+  message: string;
+  author: string;
+  time: string;
+  kind?: "fix" | "release" | "feature" | "merge";
+  details?: ReactNode;
+  children?: CommitEntry[];
+};
+```
+
+## CommitTrail (value)
+
+```ts
+({ branch, commits, committing, defaultExpanded, locale, motion, className }: CommitTrailProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `branch` | 是 | `string` |  |
+| `commits` | 是 | `CommitEntry[]` |  |
+| `committing` | 否 | `boolean \| undefined` |  |
+| `defaultExpanded` | 否 | `string[] \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## CommitTrailProps (type)
+
+```ts
+export type CommitTrailProps = {
+  branch: string;
+  commits: CommitEntry[];
+  committing?: boolean;
+  defaultExpanded?: string[];
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `CommitTrail` 查看分支的提交历史。按从新到旧排列，用 `children` 表示合并带来的提交。
+- 整棵历史使用唯一提交 ID。`defaultExpanded` 决定首次展开的提交，`committing` 表示有新提交正在写入。
+- 展开后显示作者和补充说明。需要逐行审查代码改动时，用 `InlineDiff`。
+
+---
+
+Source: skills/aideui-skill/references/components/compact-breakdown.md
+
+# compact-breakdown
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/compact-breakdown.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## BreakdownPeriod (type)
+
+```ts
+export type BreakdownPeriod = {
+  label: string;
+  /** Percentage change relative to the previous period. */
+  change?: number;
+  items: { id: string; label: string; value: number }[];
+};
+```
+
+## CompactBreakdown (value)
+
+```ts
+({ title, periods, defaultPeriod, formatOptions, onPeriodChange, locale, motion, className }: CompactBreakdownProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `periods` | 是 | `BreakdownPeriod[]` |  |
+| `defaultPeriod` | 否 | `string \| undefined` |  |
+| `formatOptions` | 否 | `Intl.NumberFormatOptions \| undefined` |  |
+| `onPeriodChange` | 否 | `((label: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## CompactBreakdownProps (type)
+
+```ts
+export type CompactBreakdownProps = {
+  title: ReactNode;
+  periods: BreakdownPeriod[];
+  defaultPeriod?: string;
+  formatOptions?: Intl.NumberFormatOptions;
+  onPeriodChange?: (label: string) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `CompactBreakdown` 展示同一指标在不同周期的构成。每个周期内的数值应为可相加的非负数。
+- 各周期用同一 ID 指向同一个渠道，确保换位时颜色和数字能连续过渡。
+- `change` 使用百分数，传 8.1 表示增长 8.1%。
+
+---
+
 Source: skills/aideui-skill/references/components/composer.md
 
 # composer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Composer (value)
@@ -6453,7 +9465,7 @@ Source: skills/aideui-skill/references/components/composer-parts.md
 
 # composer-parts
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer-parts.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/composer-parts.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AttachmentItem (type)
@@ -6550,7 +9562,7 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 ## RunControls (value)
 
 ```ts
-({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, locale, motion, className }: RunControlsProps) => JSX.Element
+({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, onQueue, mode, onModeChange, locale, motion, className }: RunControlsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -6564,7 +9576,10 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 | `onResume` | 否 | `(() => void) \| undefined` | Continue a stopped run from where it stopped. |
 | `onRetry` | 否 | `(() => void) \| undefined` |  |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
-| `onSteer` | 否 | `((note: string) => void) \| undefined` | Steer while it works: the note is picked up at the agent's next step. |
+| `onQueue` | 否 | `((note: string) => void) \| undefined` | Enable the integrated composer. Alt/Option + Enter queues a later turn. |
+| `mode` | 否 | `"chat" \| "act" \| undefined` | Host-controlled run mode. Changing the UI alone never grants write permission. |
+| `onModeChange` | 否 | `((mode: "chat" \| "act") => void) \| undefined` |  |
+| `onSteer` | 否 | `((note: string) => void) \| undefined` | Provide additional instructions to the current run. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -6585,7 +9600,12 @@ export type RunControlsProps = {
   onResume?: () => void;
   onRetry?: () => void;
   onDismiss?: () => void;
-  /** Steer while it works: the note is picked up at the agent's next step. */
+  /** Enable the integrated composer. Alt/Option + Enter queues a later turn. */
+  onQueue?: (note: string) => void;
+  /** Host-controlled run mode. Changing the UI alone never grants write permission. */
+  mode?: "chat" | "act";
+  onModeChange?: (mode: "chat" | "act") => void;
+  /** Provide additional instructions to the current run. */
   onSteer?: (note: string) => void;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -6605,6 +9625,9 @@ export type RunStatus = "running" | "stopping" | "stopped" | "failed" | "done";
 - 回答没结束时写的消息 → `PromptQueue`
 - 消息附件 → `AttachmentList`
 
+- 已有回答区，只需加入停止、继续、重试和指令输入时，使用 `RunControls`。传入 `onQueue` 可显示集成输入区。
+- `onSteer` 调整本轮，`onQueue` 保存下一问。执行模式只是用户意图，实际写入仍需宿主检查权限。
+
 不要用：
 - 文件上传表单 → `FileUpload`
 
@@ -6614,7 +9637,7 @@ Source: skills/aideui-skill/references/components/composer-types.md
 
 # composer-types
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/composer-types.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/composer-types.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ComposerModel (type)
@@ -6643,11 +9666,66 @@ export type ComposerVoiceState = "idle" | "recording" | "processing";
 
 ---
 
+Source: skills/aideui-skill/references/components/computer-use.md
+
+# computer-use
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/computer-use.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ComputerField (type)
+
+```ts
+export type ComputerField = { id: string; label: string; value: string; action: string };
+```
+
+## ComputerUse (value)
+
+```ts
+({ title, location, fields, current, manual, onManualChange, onChange, locale, className }: ComputerUseProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `location` | 是 | `string` |  |
+| `fields` | 是 | `ComputerField[]` |  |
+| `current` | 是 | `number` | Index of the current target. Pass fields.length when finished. |
+| `manual` | 是 | `boolean` |  |
+| `onManualChange` | 是 | `(manual: boolean) => void` |  |
+| `onChange` | 是 | `(field: string, value: string) => void` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ComputerUseProps (type)
+
+```ts
+export type ComputerUseProps = {
+  title: string;
+  location: string;
+  fields: ComputerField[];
+  /** Index of the current target. Pass fields.length when finished. */
+  current: number;
+  manual: boolean;
+  onManualChange: (manual: boolean) => void;
+  onChange: (field: string, value: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 观察助手逐项填写表单，随时接管修改，再交还助手继续。演示不会打开外部网站。
+- 用 `current` 标出当前目标。接管后暂停自动操作并允许人工编辑，交还时沿用已填内容。
+
+---
+
 Source: skills/aideui-skill/references/components/confirmation-dialog.md
 
 # confirmation-dialog
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/confirmation-dialog.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/confirmation-dialog.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ConfirmationDialog (value)
@@ -6695,11 +9773,73 @@ export type ConfirmationDialogLayout = "spread" | "right";
 
 ---
 
+Source: skills/aideui-skill/references/components/conflict-radar.md
+
+# conflict-radar
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/conflict-radar.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ConflictFile (type)
+
+```ts
+export type ConflictFile = {
+  path: string;
+  /** One proposed change per agent. */
+  changes: { agent: string; summary: string }[];
+};
+```
+
+## ConflictRadar (value)
+
+```ts
+({ title, agents, files, pending, choices, onChoose, onMerge, disabled, locale, className }: ConflictRadarProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `agents` | 是 | `string[]` |  |
+| `files` | 是 | `ConflictFile[]` |  |
+| `pending` | 否 | `string[] \| undefined` | Agents still working. Merge stays unavailable until they finish. |
+| `choices` | 是 | `Record<string, string>` |  |
+| `onChoose` | 是 | `(path: string, agent: string) => void` |  |
+| `onMerge` | 是 | `(resolved: Record<string, string>) => void` |  |
+| `disabled` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ConflictRadarProps (type)
+
+```ts
+export type ConflictRadarProps = {
+  title: ReactNode;
+  agents: string[];
+  files: ConflictFile[];
+  /** Agents still working. Merge stays unavailable until they finish. */
+  pending?: string[];
+  choices: Record<string, string>;
+  onChoose: (path: string, agent: string) => void;
+  onMerge: (resolved: Record<string, string>) => void;
+  disabled?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `ConflictRadar` 检查并行分支改动。每个文件只列一次，每个智能体提供一个方案。
+- `choices` 用文件路径映射到选中的智能体。工作尚未结束时传入 `pending`，提交期间传入 `disabled`。
+- `onMerge` 只回传当前冲突文件的选择。实际写入由宿主处理，收到新版本时应重新核对选择。
+
+---
+
 Source: skills/aideui-skill/references/components/contact-item.md
 
 # contact-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/contact-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/contact-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ContactItem (value)
@@ -6734,7 +9874,7 @@ Source: skills/aideui-skill/references/components/context-cards.md
 
 # context-cards
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/context-cards.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/context-cards.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ContextCards (value)
@@ -6767,11 +9907,151 @@ export type ContextChunk = {
 
 ---
 
+Source: skills/aideui-skill/references/components/context-relay.md
+
+# context-relay
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/context-relay.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ContextRelay (value)
+
+```ts
+({ tasks, completed, splitAt, limit, note, transferred, agent, locale, className }: ContextRelayProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `tasks` | 是 | `RelayTask[]` |  |
+| `completed` | 是 | `number` |  |
+| `splitAt` | 是 | `number` | Index of the first task transferred to the next instance. |
+| `limit` | 是 | `number` |  |
+| `note` | 是 | `string` |  |
+| `transferred` | 是 | `boolean` | Only true once the receiving instance has accepted the handoff. |
+| `agent` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ContextRelayProps (type)
+
+```ts
+export type ContextRelayProps = {
+  tasks: RelayTask[];
+  completed: number;
+  /** Index of the first task transferred to the next instance. */
+  splitAt: number;
+  limit: number;
+  note: string;
+  /** Only true once the receiving instance has accepted the handoff. */
+  transferred: boolean;
+  agent?: string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## RelayTask (type)
+
+```ts
+export type RelayTask = { id: string; label: string; tokens: number; source?: string };
+```
+
+## 选型
+
+- 上下文用满后，未完成的任务连同交接说明转入下一个实例。
+- 传入有序队列和第一项待转移任务的位置 `splitAt`。收到新实例的确认后再将 `transferred` 设为真。
+
+---
+
+Source: skills/aideui-skill/references/components/context-window.md
+
+# context-window
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/context-window.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ContextCompaction (value)
+
+```ts
+({ title, items, limit, threshold, compacting, onCompact, locale, className }: ContextCompactionProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `items` | 是 | `ContextSlice[]` |  |
+| `limit` | 是 | `number` |  |
+| `threshold` | 是 | `number` | Token count at which the host starts automatic compaction. |
+| `compacting` | 否 | `boolean \| undefined` |  |
+| `onCompact` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ContextCompactionProps (type)
+
+```ts
+export type ContextCompactionProps = {
+  title: string;
+  items: ContextSlice[];
+  limit: number;
+  /** Token count at which the host starts automatic compaction. */
+  threshold: number;
+  compacting?: boolean;
+  onCompact?: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ContextMap (value)
+
+```ts
+({ agents, value, onChange, onRemove, locale, className }: ContextMapProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agents` | 是 | `ContextMapAgent[]` |  |
+| `value` | 是 | `string` |  |
+| `onChange` | 是 | `(agentId: string) => void` |  |
+| `onRemove` | 否 | `((agentId: string, segmentId: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ContextMapAgent (type)
+
+```ts
+export type ContextMapAgent = { id: string; name: string; limit: number; segments: ContextSegment[] };
+```
+
+## ContextMapProps (type)
+
+```ts
+export type ContextMapProps = {
+  agents: ContextMapAgent[];
+  value: string;
+  onChange: (agentId: string) => void;
+  onRemove?: (agentId: string, segmentId: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ContextSlice (type)
+
+```ts
+export type ContextSlice = Omit<ContextSegment, "kind"> & {
+  kind: ContextSegmentKind | "user" | "assistant" | "summary";
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/conversation-list.md
 
 # conversation-list
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/conversation-list.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/conversation-list.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ConversationItem (type)
@@ -6843,11 +10123,67 @@ export type ConversationListProps = {
 
 ---
 
+Source: skills/aideui-skill/references/components/cost-waterfall.md
+
+# cost-waterfall
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cost-waterfall.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CostStep (type)
+
+```ts
+export type CostStep = {
+  id: string;
+  name: string;
+  kind: "model" | "tool" | "agent";
+  cost: number;
+  input: number;
+  output: number;
+  duration: number;
+  running?: boolean;
+  children?: CostStep[];
+};
+```
+
+## CostWaterfall (value)
+
+```ts
+({ title, steps, locale, className, motion }: CostWaterfallProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `steps` | 是 | `CostStep[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+
+## CostWaterfallProps (type)
+
+```ts
+export type CostWaterfallProps = {
+  title: ReactNode;
+  steps: CostStep[];
+  locale?: AgentLocale;
+  className?: string;
+  motion?: MotionPreference;
+};
+```
+
+## 选型
+
+- 用 `CostWaterfall` 按费用或 Token 用量排序。`cost` 以美元为单位，`duration` 为毫秒。父项包含子项费用与用量，避免重复统计。
+- 运行时更新 steps，完成后允许折叠子调用。长记录在卡片内滚动。
+
+---
+
 Source: skills/aideui-skill/references/components/credit-card.md
 
 # credit-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/credit-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/credit-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CreditCard (value)
@@ -6877,11 +10213,57 @@ Source: skills/aideui-skill/references/components/credit-card.md
 
 ---
 
+Source: skills/aideui-skill/references/components/critical-path.md
+
+# critical-path
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/critical-path.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CriticalPath (value)
+
+```ts
+({ title, spans, step, locale, className }: CriticalPathProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `spans` | 是 | `CriticalSpan[]` |  |
+| `step` | 否 | `number \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## CriticalPathProps (type)
+
+```ts
+export type CriticalPathProps = {
+  title: ReactNode;
+  spans: CriticalSpan[];
+  step?: number;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## CriticalSpan (type)
+
+```ts
+export type CriticalSpan = { id: string; agent: string; label: string; duration: number; after?: string[] };
+```
+
+## 选型
+
+- 用 `CriticalPath` 预演依赖变动。`after` 是前置任务 id 列表，时长和步长均为毫秒。任务在全部前置完成后立即开始，同一智能体串行作业也需显式传入依赖。
+- 拖动末端或用方向键调整，Home 和 End 到达上下限。并列最长路径同时高亮，重置恢复原始时长。切换运行时使用不同的 React key。
+
+---
+
 Source: skills/aideui-skill/references/components/currency-converter.md
 
 # currency-converter
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/currency-converter.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/currency-converter.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CurrencyConverter (value)
@@ -6929,7 +10311,7 @@ Source: skills/aideui-skill/references/components/dashboard-charts.md
 
 # dashboard-charts
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashboard-charts.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashboard-charts.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChartHeader (value)
@@ -7084,7 +10466,7 @@ Source: skills/aideui-skill/references/components/dashed-half-donut-chart.md
 
 # dashed-half-donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashed-half-donut-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/dashed-half-donut-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DashedHalfDonutChart (value)
@@ -7109,7 +10491,7 @@ Source: skills/aideui-skill/references/components/data-display.md
 
 # data-display
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-display.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-display.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CopyButton (value)
@@ -7190,24 +10572,42 @@ export interface DescriptionsProps {
 ## Kbd (value)
 
 ```ts
-({ keys, children, className }: { keys?: string[]; children?: ReactNode; className?: string; }) => JSX.Element
+({ keys, children, platform, combined, ariaLabel, className }: KbdProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `keys` | 否 | `string[] \| undefined` |  |
+| `keys` | 否 | `readonly string[] \| undefined` | Use "mod" for Command on Apple devices or Control elsewhere. |
 | `children` | 否 | `ReactNode` |  |
+| `platform` | 否 | `"auto" \| "mac" \| "windows" \| undefined` |  |
+| `combined` | 否 | `boolean \| undefined` |  |
+| `ariaLabel` | 否 | `string \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+
+## KbdProps (type)
+
+```ts
+export interface KbdProps {
+  /** Use "mod" for Command on Apple devices or Control elsewhere. */
+  keys?: readonly string[];
+  children?: ReactNode;
+  platform?: "auto" | "mac" | "windows";
+  combined?: boolean;
+  ariaLabel?: string;
+  className?: string;
+}
+```
 
 ## Separator (value)
 
 ```ts
-({ orientation, label, className }: { orientation?: "horizontal" | "vertical"; label?: ReactNode; className?: string; }) => JSX.Element
+({ orientation, label, decorative, className }: { orientation?: "horizontal" | "vertical"; decorative?: boolean; label?: ReactNode; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `orientation` | 否 | `"horizontal" \| "vertical" \| undefined` |  |
+| `decorative` | 否 | `boolean \| undefined` |  |
 | `label` | 否 | `ReactNode` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -7286,7 +10686,7 @@ Source: skills/aideui-skill/references/components/data-table.md
 
 # data-table
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-table.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-table.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CellActionKey (type)
@@ -7814,7 +11214,7 @@ Source: skills/aideui-skill/references/components/date-time-picker.md
 
 # date-time-picker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/date-time-picker.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/date-time-picker.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DateTimePicker (value)
@@ -7879,13 +11279,13 @@ Source: skills/aideui-skill/references/components/datepicker.md
 
 # datepicker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/datepicker.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/datepicker.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Datepicker (value)
 
 ```ts
-({ value, rangeStart, rangeEnd, locale, placeholder, confirmSelection, rangeLabels, inline, calendarOnly, minDate, maxDate, state: ownState, shape, color, mode, label, onChange, onRangeChange, className, }: { value?: Date; locale?: "zh" | "en"; confirmSelection?: boolean; rangeLabels?: [string, string]; inline?: boolean; calendarOnly?: boolean; minDate?: Date; maxDate?: Date; rangeStart?: Date; rangeEnd?: Date; placeholder?: string; state?: DatepickerState; shape?: DatepickerShape; color?: DatepickerColor; mode?: DatepickerMode; label?: string; onChange?: (date: Date) => void; onRangeChange?: (start: Date, end: Date | null) => void; className?: string; }) => JSX.Element
+({ value, rangeStart, rangeEnd, locale, placeholder, confirmSelection: requireConfirmation, disabledDate, weekStartsOn, periodComparison, onComparisonChange, rangeLabels, inline, calendarOnly, minDate, maxDate, state: ownState, shape, color, mode, label, onChange, onRangeChange, className, }: { value?: Date; locale?: "zh" | "en"; confirmSelection?: boolean; disabledDate?: (date: Date) => boolean; weekStartsOn?: 0 | 1; periodComparison?: PeriodComparison; onComparisonChange?: (mode: PeriodComparison, dates: { start: Date; end: Date; } | null) => void; rangeLabels?: [string, string]; inline?: boolean; calendarOnly?: boolean; minDate?: Date; maxDate?: Date; rangeStart?: Date; rangeEnd?: Date; placeholder?: string; state?: DatepickerState; shape?: DatepickerShape; color?: DatepickerColor; mode?: DatepickerMode; label?: string; onChange?: (date: Date) => void; onRangeChange?: (start: Date, end: Date | null) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -7893,6 +11293,10 @@ Source: skills/aideui-skill/references/components/datepicker.md
 | `value` | 否 | `Date \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `confirmSelection` | 否 | `boolean \| undefined` | Keep the range in a draft until the user applies it. |
+| `disabledDate` | 否 | `((date: Date) => boolean) \| undefined` | Disable individual dates in addition to the inclusive bounds. |
+| `weekStartsOn` | 否 | `0 \| 1 \| undefined` |  |
+| `periodComparison` | 否 | `PeriodComparison \| undefined` | Enable two months, presets and an explicit Apply step for ranges. |
+| `onComparisonChange` | 否 | `((mode: PeriodComparison, dates: { start: Date; end: Date; } \| null) => void) \| undefined` |  |
 | `rangeLabels` | 否 | `[string, string] \| undefined` | Optional separate start/end triggers. |
 | `inline` | 否 | `boolean \| undefined` |  |
 | `calendarOnly` | 否 | `boolean \| undefined` | Render only the calendar panel (no field), to embed it in your own layout. |
@@ -7940,7 +11344,7 @@ Source: skills/aideui-skill/references/components/debit-card.md
 
 # debit-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/debit-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/debit-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DebitCard (value)
@@ -7969,11 +11373,511 @@ Source: skills/aideui-skill/references/components/debit-card.md
 
 ---
 
+Source: skills/aideui-skill/references/components/decision-card.md
+
+# decision-card
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/decision-card.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DecisionCard (value)
+
+```ts
+({ pending, onAnswer, onLater, reveal, locale, className }: DecisionCardProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `pending` | 是 | `DecisionPrompt[]` | Keep a prompt here until the host has accepted its answer. Use unique IDs. |
+| `onAnswer` | 是 | `(id: string, answer: QuestionAnswer) => void` |  |
+| `onLater` | 否 | `((id: string) => void) \| undefined` |  |
+| `reveal` | 否 | `number \| undefined` | Increment to restore and focus the current question from the composer. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## DecisionCardProps (type)
+
+```ts
+export type DecisionCardProps = {
+  /** Keep a prompt here until the host has accepted its answer. Use unique IDs. */
+  pending: DecisionPrompt[];
+  onAnswer: (id: string, answer: QuestionAnswer) => void;
+  onLater?: (id: string) => void;
+  /** Increment to restore and focus the current question from the composer. */
+  reveal?: number;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## DecisionPrompt (type)
+
+```ts
+export type DecisionPrompt = {
+  id: string;
+  title: string;
+  context?: string;
+  preview?: ReactNode;
+  /** Shortcuts 1–5 select the first five options while focus is inside the card. */
+  options: (QuestionOption & { preview?: ReactNode })[];
+  allowText?: boolean;
+  busy?: boolean;
+  error?: string;
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/decision-playback.md
+
+# decision-playback
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/decision-playback.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DecisionCall (type)
+
+```ts
+export type DecisionCall = { label: string; question: string; value: string; durationMs: number; costUsd: number };
+```
+
+## DecisionChoice (type)
+
+```ts
+export type DecisionChoice = { label: string; score: number; action: string; count?: number };
+```
+
+## DecisionCondition (type)
+
+```ts
+export type DecisionCondition = null | string[] | {
+  min?: number;
+  max?: number;
+  excludeMin?: boolean;
+  excludeMax?: boolean;
+};
+```
+
+## DecisionLoop (value)
+
+```ts
+({ event, model, choices, threshold, checks, review, feedback, locale, title, ...options }: DecisionLoopProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `autoPlay` | 否 | `boolean \| undefined` | Start the demonstration on mount. Reduced motion uses manual stepping. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `event` | 是 | `string` |  |
+| `model` | 是 | `string` |  |
+| `choices` | 是 | `DecisionChoice[]` | Highest score wins. Ties preserve input order. |
+| `threshold` | 是 | `number` | Minimum automatic score, from 0 to 1. |
+| `checks` | 否 | `{ label: string; passed: boolean; }[] \| undefined` |  |
+| `review` | 是 | `string` |  |
+| `feedback` | 是 | `string` |  |
+
+## DecisionLoopProps (type)
+
+```ts
+export type DecisionLoopProps = PlaybackOptions & {
+  event: string;
+  model: string;
+  /** Highest score wins. Ties preserve input order. */
+  choices: DecisionChoice[];
+  /** Minimum automatic score, from 0 to 1. */
+  threshold: number;
+  checks?: { label: string; passed: boolean }[];
+  review: string;
+  feedback: string;
+};
+```
+
+## DecisionPipeline (value)
+
+```ts
+({ runs, locale, title, ...options }: DecisionPipelineProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `autoPlay` | 否 | `boolean \| undefined` | Start the demonstration on mount. Reduced motion uses manual stepping. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `runs` | 是 | `DecisionRun[]` |  |
+
+## DecisionPipelineProps (type)
+
+```ts
+export type DecisionPipelineProps = PlaybackOptions & { runs: DecisionRun[] };
+```
+
+## DecisionRule (type)
+
+```ts
+export type DecisionRule = { conditions: DecisionCondition[]; output: string; next: string };
+```
+
+## DecisionRun (type)
+
+```ts
+export type DecisionRun = { input: string; calls: DecisionCall[]; result: string };
+```
+
+## DecisionTable (value)
+
+```ts
+({ request, inputs, rules, locale, title, ...options }: DecisionTableProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `autoPlay` | 否 | `boolean \| undefined` | Start the demonstration on mount. Reduced motion uses manual stepping. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `request` | 是 | `string` |  |
+| `inputs` | 是 | `{ label: string; value: string \| number; }[]` |  |
+| `rules` | 是 | `DecisionRule[]` | First matching rule wins. Conditions follow the order of inputs. |
+
+## DecisionTableProps (type)
+
+```ts
+export type DecisionTableProps = PlaybackOptions & {
+  request: string;
+  inputs: { label: string; value: string | number }[];
+  /** First matching rule wins. Conditions follow the order of inputs. */
+  rules: DecisionRule[];
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/decision-summary.md
+
+# decision-summary
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/decision-summary.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ChangeSummary (value)
+
+```ts
+({ items, title, period, locale, motion, className }: ChangeSummaryProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `items` | 是 | `MetricChange[]` |  |
+| `title` | 否 | `ReactNode` |  |
+| `period` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ChangeSummaryProps (type)
+
+```ts
+export type ChangeSummaryProps = {
+  items: MetricChange[];
+  title?: ReactNode;
+  period?: ReactNode;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## DecisionInbox (value)
+
+```ts
+({ items, onAnswer, locale, motion, className }: DecisionInboxProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `items` | 是 | `InboxDecision[]` |  |
+| `onAnswer` | 是 | `(id: string, choice: 0 \| 1) => void` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## DecisionInboxProps (type)
+
+```ts
+export type DecisionInboxProps = {
+  items: InboxDecision[];
+  onAnswer: (id: string, choice: 0 | 1) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## InboxDecision (type)
+
+```ts
+export type InboxDecision = {
+  id: string;
+  question: string;
+  context?: string;
+  options: [string, string];
+  /** Set only after the host accepts the choice. */
+  answer?: 0 | 1;
+  busy?: boolean;
+  error?: string;
+};
+```
+
+## MetricChange (type)
+
+```ts
+export type MetricChange = {
+  id: string;
+  label: string;
+  /** Readable without the decorative arrow, e.g. "Down from 3% to 2%". */
+  description: string;
+  direction: "up" | "down" | "flat";
+  /** A falling error rate is positive. Direction does not imply impact. */
+  impact?: "positive" | "negative" | "neutral";
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/decision-tree.md
+
+# decision-tree
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/decision-tree.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DecisionBranch (type)
+
+```ts
+export type DecisionBranch = {
+  id: string;
+  label: string;
+  consequence: string;
+  risk?: ApprovalRisk;
+  recommended?: boolean;
+  /** ID of the next question. Omit to finish this path. */
+  next?: string;
+};
+```
+
+## DecisionNode (type)
+
+```ts
+export type DecisionNode = {
+  id: string;
+  question: string;
+  detail?: string;
+  branches: DecisionBranch[];
+};
+```
+
+## DecisionTree (value)
+
+```ts
+({ title, nodes, onConfirm, busy, locale, className }: DecisionTreeProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `nodes` | 是 | `DecisionNode[]` | The first node is the root. Node IDs must be unique. |
+| `onConfirm` | 是 | `(path: string[], custom?: string) => void` | Receives the selected branch IDs in order, or an empty path with a custom plan. |
+| `busy` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## DecisionTreeProps (type)
+
+```ts
+export type DecisionTreeProps = {
+  title?: ReactNode;
+  /** The first node is the root. Node IDs must be unique. */
+  nodes: DecisionNode[];
+  /** Receives the selected branch IDs in order, or an empty path with a custom plan. */
+  onConfirm: (path: string[], custom?: string) => void;
+  busy?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/deep-research-progress.md
+
+# deep-research-progress
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/deep-research-progress.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DeepResearchProgress (value)
+
+```ts
+({ sources, sections, completed, stopped, onStop, title, locale, className }: DeepResearchProgressProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `sources` | 是 | `ResearchSource[]` |  |
+| `sections` | 是 | `ResearchSection[]` |  |
+| `completed` | 是 | `number` | Number of sources already processed, in reading order. |
+| `stopped` | 否 | `boolean \| undefined` |  |
+| `onStop` | 否 | `(() => void) \| undefined` |  |
+| `title` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## DeepResearchProgressProps (type)
+
+```ts
+export type DeepResearchProgressProps = {
+  sources: ResearchSource[];
+  sections: ResearchSection[];
+  /** Number of sources already processed, in reading order. */
+  completed: number;
+  stopped?: boolean;
+  onStop?: () => void;
+  title?: string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ResearchSection (type)
+
+```ts
+export type ResearchSection = { id: string; title: string; summary?: string };
+```
+
+## ResearchSource (type)
+
+```ts
+export type ResearchSource = { id: string; title: string; domain?: string; sectionId: string };
+```
+
+## 选型
+
+- 需要解释某份资料正在支撑报告的哪个章节时，使用 `DeepResearchProgress`。
+- 按实际读取顺序传入来源，每项的 `sectionId` 指向一个章节。该章节的全部来源读完后才展示摘要。
+- 将 `completed` 绑定到已读数量。收到停止请求后，由宿主暂停任务并传入 `stopped`，保留当前进度。
+
+---
+
+Source: skills/aideui-skill/references/components/delegate-board.md
+
+# delegate-board
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/delegate-board.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DelegateBoard (value)
+
+```ts
+({ tasks, agents, startMinute, onChange, locale, className }: DelegateBoardProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `tasks` | 是 | `DelegateTask[]` |  |
+| `agents` | 是 | `{ id: string; name: string; model: string; perMinute: number; icon?: ReactNode; }[]` |  |
+| `startMinute` | 是 | `number` | Minutes since midnight at the start of the queue. |
+| `onChange` | 是 | `(tasks: DelegateTask[]) => void` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## DelegateBoardProps (type)
+
+```ts
+export type DelegateBoardProps = {
+  tasks: DelegateTask[];
+  agents: { id: string; name: string; model: string; perMinute: number; icon?: ReactNode }[];
+  /** Minutes since midnight at the start of the queue. */
+  startMinute: number;
+  onChange: (tasks: DelegateTask[]) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## DelegateTask (type)
+
+```ts
+export type DelegateTask = { id: string; name: string; minutes: number; agentId?: string };
+```
+
+## 选型
+
+- 拖动或点击分派任务，预览忙碌时间和队列费用。
+- 开启自动分派后，新任务依次交给最早空闲的助手。用受控列表接收分派结果。
+
+---
+
+Source: skills/aideui-skill/references/components/diff-timeline.md
+
+# diff-timeline
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/diff-timeline.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DiffTimeline (value)
+
+```ts
+({ edits, title, autoPlay, motion, locale, className }: DiffTimelineProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `edits` | 是 | `TimelineEdit[]` |  |
+| `title` | 否 | `ReactNode` |  |
+| `autoPlay` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## DiffTimelineProps (type)
+
+```ts
+export type DiffTimelineProps = {
+  edits: TimelineEdit[];
+  title?: ReactNode;
+  autoPlay?: boolean;
+  motion?: MotionPreference;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## TimelineEdit (type)
+
+```ts
+export type TimelineEdit = {
+  file: string;
+  /** Elapsed seconds since the run started, in chronological order. */
+  at: number;
+  /** Each entry represents one line, without a diff prefix. */
+  added: string[];
+  removed: string[];
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/donut-chart.md
 
 # donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/donut-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/donut-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DonutChart (value)
@@ -8006,7 +11910,7 @@ Source: skills/aideui-skill/references/components/drawer.md
 
 # drawer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/drawer.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/drawer.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Drawer (value)
@@ -8024,6 +11928,7 @@ Source: skills/aideui-skill/references/components/drawer.md
 | `onOpenChange` | 是 | `(open: boolean) => void` |  |
 | `title` | 是 | `string` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `mobileSheet` | 否 | `boolean \| undefined` | Dock the standard dialog to the bottom on small screens. |
 | `variant` | 否 | `"default" \| "template" \| undefined` |  |
 | `width` | 否 | `string \| undefined` |  |
 | `children` | 是 | `ReactNode` |  |
@@ -8045,13 +11950,13 @@ Source: skills/aideui-skill/references/components/dropdown-menu.md
 
 # dropdown-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-menu.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-menu.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ContextMenu (value)
 
 ```ts
-({ children, items, accent, open: openProp, defaultOpen, onOpenChange, className, areaClassName, motion, }: ContextMenuProps) => JSX.Element
+({ children, items, accent, open: openProp, defaultOpen, onOpenChange, className, areaClassName, areaLabel, motion, }: ContextMenuProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -8065,6 +11970,7 @@ Source: skills/aideui-skill/references/components/dropdown-menu.md
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `children` | 是 | `ReactNode` | Area that opens the menu on right click or long press. |
 | `areaClassName` | 否 | `string \| undefined` | Class for the trigger area. |
+| `areaLabel` | 否 | `string \| undefined` |  |
 
 ## ContextMenuEntry (type)
 
@@ -8136,13 +12042,14 @@ export type ContextMenuProps = SharedMenuProps & {
   children: ReactNode;
   /** Class for the trigger area. */
   areaClassName?: string;
+  areaLabel?: string;
 };
 ```
 
 ## DropdownMenu (value)
 
 ```ts
-({ trigger, items, accent, side, align, openOnHover, open: openProp, defaultOpen, onOpenChange, className, motion, }: DropdownMenuProps) => JSX.Element
+({ trigger, items, accent, side, align, openOnHover, glide, open: openProp, defaultOpen, onOpenChange, className, motion, }: DropdownMenuProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -8158,6 +12065,7 @@ export type ContextMenuProps = SharedMenuProps & {
 | `side` | 否 | `DropdownMenuSide \| undefined` |  |
 | `align` | 否 | `DropdownMenuAlign \| undefined` |  |
 | `openOnHover` | 否 | `boolean \| undefined` | Open on hover as well as click. |
+| `glide` | 否 | `boolean \| undefined` | Animate the active row between keyboard and pointer targets. |
 
 ## DropdownMenuAccent (type)
 
@@ -8289,6 +12197,8 @@ export type DropdownMenuProps = SharedMenuProps & {
   align?: DropdownMenuAlign;
   /** Open on hover as well as click. */
   openOnHover?: boolean;
+  /** Animate the active row between keyboard and pointer targets. */
+  glide?: boolean;
 };
 ```
 
@@ -8382,7 +12292,7 @@ Source: skills/aideui-skill/references/components/dropdown-panel.md
 
 # dropdown-panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-panel.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/dropdown-panel.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DropdownDivider (value)
@@ -8413,11 +12323,77 @@ Source: skills/aideui-skill/references/components/dropdown-panel.md
 
 ---
 
+Source: skills/aideui-skill/references/components/email-draft.md
+
+# email-draft
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/email-draft.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DraftMessage (type)
+
+```ts
+export type DraftMessage = { recipient: DraftRecipient; tone: DraftTone; body: string; subject: string; attachments: string[] };
+```
+
+## DraftRecipient (type)
+
+```ts
+export type DraftRecipient = { id: string; name: string; email: string };
+```
+
+## DraftTone (type)
+
+```ts
+export type DraftTone = { id: string; label: string };
+```
+
+## EmailDraft (value)
+
+```ts
+({ subject, recipients, tones, compose, attachments, onSend, locale, className }: EmailDraftProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `subject` | 是 | `string` |  |
+| `recipients` | 是 | `DraftRecipient[]` |  |
+| `tones` | 是 | `DraftTone[]` |  |
+| `compose` | 是 | `(recipient: DraftRecipient, tone: DraftTone) => string` | Generate the initial body for a pairing. Switching back restores its edits. |
+| `attachments` | 否 | `string[] \| undefined` |  |
+| `onSend` | 是 | `(message: DraftMessage) => void \| Promise<void>` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## EmailDraftProps (type)
+
+```ts
+export type EmailDraftProps = {
+  subject: string;
+  recipients: DraftRecipient[];
+  tones: DraftTone[];
+  /** Generate the initial body for a pairing. Switching back restores its edits. */
+  compose: (recipient: DraftRecipient, tone: DraftTone) => string;
+  attachments?: string[];
+  onSend: (message: DraftMessage) => void | Promise<void>;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 需要先审阅收件人、语气、正文和附件再发送时，使用 `EmailDraft`。
+- `compose` 为收件人和语气生成初稿。修改按组合保存，切换到另一封邮件时使用新的 `key`。
+- 仅在用户点击发送或按下快捷键时调用 `onSend`。发送服务应在确认成功后完成请求，失败时抛出错误以保留草稿。
+
+---
+
 Source: skills/aideui-skill/references/components/event-card.md
 
 # event-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## EventCard (value)
@@ -8452,7 +12428,7 @@ Source: skills/aideui-skill/references/components/event-tag.md
 
 # event-tag
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-tag.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/event-tag.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## EventTag (value)
@@ -8495,11 +12471,228 @@ export type EventTagVariant = "solid" | "outline";
 
 ---
 
+Source: skills/aideui-skill/references/components/experiment-card.md
+
+# experiment-card
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/experiment-card.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ExperimentCard (value)
+
+```ts
+({ title, subtitle, metrics, variants, winner, onWinnerChange, locale, motion, className }: ExperimentCardProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `subtitle` | 否 | `ReactNode` |  |
+| `metrics` | 是 | `ExperimentMetric[]` |  |
+| `variants` | 是 | `ExperimentVariant[]` |  |
+| `winner` | 否 | `string \| undefined` |  |
+| `onWinnerChange` | 否 | `((id: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ExperimentCardProps (type)
+
+```ts
+export type ExperimentCardProps = {
+  title: ReactNode;
+  subtitle?: ReactNode;
+  metrics: ExperimentMetric[];
+  variants: ExperimentVariant[];
+  winner?: string;
+  onWinnerChange?: (id: string) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## ExperimentMetric (type)
+
+```ts
+export type ExperimentMetric = { id: string; label: string; lowerIsBetter?: boolean; format?: Intl.NumberFormatOptions };
+```
+
+## ExperimentVariant (type)
+
+```ts
+export type ExperimentVariant = { id: string; label: string; values: Record<string, number> };
+```
+
+## 选型
+
+- 用 `ExperimentCard` 对比多个实验方案，首项为基准，`lowerIsBetter` 标记数值较低更佳的指标。
+- 悬停或点击标题展开，切换指标后点击方案触发 `onWinnerChange`。是否采纳由宿主决定。基准为零时不计算相对变化。
+
+---
+
+Source: skills/aideui-skill/references/components/extraction-review.md
+
+# extraction-review
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/extraction-review.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ExtractionDocument (type)
+
+```ts
+export type ExtractionDocument = { id: string; title: string; text: string; fields: ExtractionField[] };
+```
+
+## ExtractionField (type)
+
+```ts
+export type ExtractionField = {
+  id: string;
+  label: string;
+  value: string;
+  /** Unique passage in the source text. */
+  quote: string;
+  type: string;
+  status?: "verified" | "wrong";
+  correction?: string;
+};
+```
+
+## ExtractionReview (value)
+
+```ts
+({ documents, onReview, locale, className }: ExtractionReviewProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `documents` | 是 | `ExtractionDocument[]` |  |
+| `onReview` | 否 | `((documentId: string, fieldId: string, correction: string \| null) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ExtractionReviewProps (type)
+
+```ts
+export type ExtractionReviewProps = {
+  documents: ExtractionDocument[];
+  onReview?: (documentId: string, fieldId: string, correction: string | null) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 对照文档原文审阅提取字段，确认原值或保存更正，回看错误样例。
+- 用不重叠的原文片段定位字段。回调的更正值为 null 时表示原值正确。
+
+---
+
+Source: skills/aideui-skill/references/components/fallback-chain.md
+
+# fallback-chain
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/fallback-chain.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## FallbackAttempt (type)
+
+```ts
+export type FallbackAttempt = {
+  id: string;
+  model: string;
+  provider?: string;
+  status: "pending" | "running" | "failed" | "success";
+  duration?: number;
+  cost?: number;
+  reason?: string;
+};
+```
+
+## FallbackChain (value)
+
+```ts
+({ title, attempts, response, locale, className }: FallbackChainProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `attempts` | 是 | `FallbackAttempt[]` |  |
+| `response` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## FallbackChainProps (type)
+
+```ts
+export type FallbackChainProps = {
+  title: ReactNode;
+  attempts: FallbackAttempt[];
+  response?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- `FallbackChain` 展示按优先级依次尝试的模型。`attempts` 按调用顺序传入，duration 用毫秒，cost 用美元。只累计已尝试的分支。
+- 成功时展示 response，后续分支标记为跳过。模型请求和重试由宿主负责。
+
+---
+
+Source: skills/aideui-skill/references/components/fan-out-grid.md
+
+# fan-out-grid
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/fan-out-grid.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## FanOutGrid (value)
+
+```ts
+({ title, tasks, cost, secondsLeft, onRetry, locale, className }: FanOutGridProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `tasks` | 是 | `{ id: string; label: string; state: keyof typeof colors; }[]` |  |
+| `cost` | 是 | `number` |  |
+| `secondsLeft` | 否 | `number \| undefined` |  |
+| `onRetry` | 否 | `((id: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## FanOutGridProps (type)
+
+```ts
+export type FanOutGridProps = {
+  title: string;
+  tasks: { id: string; label: string; state: keyof typeof colors }[];
+  cost: number;
+  secondsLeft?: number;
+  onRetry?: (id: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用单元格跟踪每条任务的执行、重试和失败状态。
+- 传入最新任务状态、费用和预计剩余秒数。失败条目可以单独重试。
+
+---
+
 Source: skills/aideui-skill/references/components/feedback.md
 
 # feedback
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/feedback.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/feedback.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Alert (value)
@@ -8551,11 +12744,12 @@ export type AlertTone = "info" | "success" | "warning" | "error";
 ## EmptyState (value)
 
 ```ts
-({ title, description, icon, action, size, className }: EmptyStateProps) => JSX.Element
+({ framed, title, description, icon, action, size, className }: EmptyStateProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `framed` | 否 | `boolean \| undefined` | Add a tinted frame when used outside a card. |
 | `title` | 是 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
 | `icon` | 否 | `ReactNode` |  |
@@ -8567,6 +12761,8 @@ export type AlertTone = "info" | "success" | "warning" | "error";
 
 ```ts
 export interface EmptyStateProps {
+  /** Add a tinted frame when used outside a card. */
+  framed?: boolean;
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
@@ -8577,6 +12773,21 @@ export interface EmptyStateProps {
   className?: string;
 }
 ```
+
+## Loading (value)
+
+```ts
+({ loading, children, fallback, delay, label, className }: LoadingProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `loading` | 是 | `boolean` |  |
+| `children` | 是 | `ReactNode` |  |
+| `fallback` | 是 | `ReactNode` |  |
+| `delay` | 否 | `number \| undefined` |  |
+| `label` | 否 | `string \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
 
 ## LoadingOverlay (value)
 
@@ -8590,6 +12801,19 @@ export interface EmptyStateProps {
 | `label` | 否 | `string \| undefined` |  |
 | `children` | 是 | `ReactNode` |  |
 | `className` | 否 | `string \| undefined` |  |
+
+## LoadingProps (type)
+
+```ts
+export interface LoadingProps {
+  loading: boolean;
+  children: ReactNode;
+  fallback: ReactNode;
+  delay?: number;
+  label?: string;
+  className?: string;
+}
+```
 
 ## Result (value)
 
@@ -8658,12 +12882,12 @@ export interface SkeletonProps {
 ## Spinner (value)
 
 ```ts
-({ size, label, className }: { size?: SpinnerSize; label?: string; className?: string; }) => JSX.Element
+({ size, label, className }: { size?: SpinnerSize | number; label?: string; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `size` | 否 | `SpinnerSize \| undefined` |  |
+| `size` | 否 | `number \| SpinnerSize \| undefined` |  |
 | `label` | 否 | `string \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -8675,11 +12899,66 @@ export type SpinnerSize = "sm" | "md" | "lg";
 
 ---
 
+Source: skills/aideui-skill/references/components/feedback-memory.md
+
+# feedback-memory
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/feedback-memory.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## FeedbackMemory (value)
+
+```ts
+({ feedback, rules, limit, onDecide, locale, className }: FeedbackMemoryProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `feedback` | 是 | `MemoryFeedback[]` | Oldest first. Multiple corrections can contribute to the same rule. |
+| `rules` | 是 | `FeedbackRule[]` |  |
+| `limit` | 否 | `number \| undefined` |  |
+| `onDecide` | 是 | `(ruleId: string, decision: "kept" \| "forgotten") => void` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## FeedbackMemoryProps (type)
+
+```ts
+export type FeedbackMemoryProps = {
+  /** Oldest first. Multiple corrections can contribute to the same rule. */
+  feedback: MemoryFeedback[];
+  rules: FeedbackRule[];
+  limit?: number;
+  onDecide: (ruleId: string, decision: "kept" | "forgotten") => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## FeedbackRule (type)
+
+```ts
+export type FeedbackRule = { id: string; text: string; category?: string; uses?: number; state: "pending" | "kept" | "forgotten" };
+```
+
+## MemoryFeedback (type)
+
+```ts
+export type MemoryFeedback = { id: string; ruleId: string; author: string; text: string; time?: string };
+```
+
+## 选型
+
+- 需要追溯偏好规则来自哪些纠正意见时，使用 `FeedbackMemory`。按时间从早到晚传入反馈，多条反馈可以指向同一个 `ruleId`。
+- 将新规则标为 `pending`。用户选择记住或忽略后，由宿主在保存成功时更新规则状态。
+
+---
+
 Source: skills/aideui-skill/references/components/field-validation.md
 
 # field-validation
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/field-validation.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/field-validation.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## isEmailAddress (value)
@@ -8694,7 +12973,7 @@ Source: skills/aideui-skill/references/components/file-input.md
 
 # file-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-input.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-input.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FileInput (value)
@@ -9025,7 +13304,7 @@ Source: skills/aideui-skill/references/components/file-upload.md
 
 # file-upload
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-upload.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/file-upload.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FileCard (value)
@@ -9055,6 +13334,9 @@ export interface FileItem {
   progress?: number;
   uploadedBytes?: number;
   totalBytes?: number;
+  /** Estimated seconds remaining, supplied by the transfer service. */
+  remainingSeconds?: number;
+  errorMessage?: string;
 }
 ```
 
@@ -9079,12 +13361,13 @@ export type FileState = "uploaded" | "success" | "uploading" | "error";
 ## FileUpload (value)
 
 ```ts
-({ files, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
+({ files, dropzone, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; dropzone?: boolean; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `files` | 否 | `FileItem[] \| undefined` |  |
+| `dropzone` | 否 | `boolean \| undefined` | Show a full-width drag target with a fan of file icons. |
 | `label` | 否 | `string \| undefined` |  |
 | `buttonLabel` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
@@ -9106,7 +13389,7 @@ Source: skills/aideui-skill/references/components/filter-group.md
 
 # filter-group
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-group.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-group.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FilterGroup (value)
@@ -9224,11 +13507,61 @@ export type FilterGroupRadioOption = {
 
 ---
 
+Source: skills/aideui-skill/references/components/filter-menu.md
+
+# filter-menu
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-menu.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## FilterMenu (value)
+
+```ts
+({ groups, value, onChange, defaultExpanded, disabled, locale, className }: FilterMenuProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `groups` | 是 | `readonly FilterMenuGroup[]` |  |
+| `value` | 是 | `readonly string[]` |  |
+| `onChange` | 是 | `(selected: string[]) => void` |  |
+| `defaultExpanded` | 否 | `readonly string[] \| undefined` |  |
+| `disabled` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## FilterMenuGroup (type)
+
+```ts
+export type FilterMenuGroup = {
+  id: string;
+  label: string;
+  /** Option values must be unique across all groups. */
+  options: readonly { value: string; label: string; chipLabel?: string; disabled?: boolean }[];
+};
+```
+
+## FilterMenuProps (type)
+
+```ts
+export type FilterMenuProps = {
+  groups: readonly FilterMenuGroup[];
+  value: readonly string[];
+  onChange: (selected: string[]) => void;
+  defaultExpanded?: readonly string[];
+  disabled?: boolean;
+  locale?: "zh" | "en";
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/filter-panel.md
 
 # filter-panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-panel.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-panel.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FilterPanel (value)
@@ -9260,7 +13593,7 @@ Source: skills/aideui-skill/references/components/filter-trigger.md
 
 # filter-trigger
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-trigger.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/filter-trigger.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FilterTrigger (value)
@@ -9284,11 +13617,72 @@ Source: skills/aideui-skill/references/components/filter-trigger.md
 
 ---
 
+Source: skills/aideui-skill/references/components/flow-builder.md
+
+# flow-builder
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/flow-builder.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## BuilderPath (type)
+
+```ts
+export type BuilderPath = { name: string; steps: BuilderStep[] };
+```
+
+## BuilderStep (type)
+
+```ts
+export type BuilderStep = {
+  id: string;
+  title: string;
+  detail?: string;
+  branches?: [BuilderPath, BuilderPath];
+};
+```
+
+## FlowBuilder (value)
+
+```ts
+({ title, trigger, steps, onChange, onTestStep, locale, className }: FlowBuilderProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `trigger` | 是 | `BuilderStep` |  |
+| `steps` | 是 | `BuilderStep[]` |  |
+| `onChange` | 否 | `((steps: BuilderStep[]) => void) \| undefined` |  |
+| `onTestStep` | 否 | `((step: BuilderStep) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## FlowBuilderProps (type)
+
+```ts
+export type FlowBuilderProps = {
+  title: string;
+  trigger: BuilderStep;
+  steps: BuilderStep[];
+  onChange?: (steps: BuilderStep[]) => void;
+  onTestStep?: (step: BuilderStep) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 在连线上插入操作或条件，命名两条路径并试运行选中分支。
+- 每个步骤使用唯一编号。试运行只演示顺序，onTestStep 用于观察进度。
+
+---
+
 Source: skills/aideui-skill/references/components/folder.md
 
 # folder
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Folder (value)
@@ -9369,7 +13763,7 @@ Source: skills/aideui-skill/references/components/folder-float.md
 
 # folder-float
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder-float.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/folder-float.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## FolderFloat (value)
@@ -9406,7 +13800,7 @@ Source: skills/aideui-skill/references/components/form.md
 
 # form
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/form.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/form.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Fieldset (value)
@@ -9450,7 +13844,7 @@ export interface FieldsetProps {
 ## FormField (value)
 
 ```ts
-({ name, children, label, description, validate, messages, disabled, className }: FormFieldProps) => JSX.Element
+({ name, children, label, description, marker, count, validate, messages, disabled, className }: FormFieldProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -9459,6 +13853,8 @@ export interface FieldsetProps {
 | `children` | 是 | `ReactNode` | One field-aware control (see list above). |
 | `label` | 否 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
+| `marker` | 否 | `"required" \| "optional" \| undefined` | Visual marker only. Set required on the actual control for validation. |
+| `count` | 否 | `{ current: number; max: number; } \| undefined` |  |
 | `validate` | 否 | `((value: unknown, values: FormValues) => string \| string[] \| null \| void \| Promise<string \| string[] \| null \| void>) \| undefined` | Custom rule; return an error message (or messages) to mark the field invalid. May be async. |
 | `messages` | 否 | `Partial<Record<ValidityKey, string>> \| undefined` | Replace the browser's built-in messages, e.g. `{ valueMissing: "请填写邮箱" }`. |
 | `disabled` | 否 | `boolean \| undefined` |  |
@@ -9474,6 +13870,9 @@ export interface FormFieldProps {
   children: ReactNode;
   label?: ReactNode;
   description?: ReactNode;
+  /** Visual marker only. Set required on the actual control for validation. */
+  marker?: "required" | "optional";
+  count?: { current: number; max: number };
   /** Custom rule; return an error message (or messages) to mark the field invalid. May be async. */
   validate?: (value: unknown, values: FormValues) => string | string[] | null | void | Promise<string | string[] | null | void>;
   /** Replace the browser's built-in messages, e.g. `{ valueMissing: "请填写邮箱" }`. */
@@ -9516,7 +13915,7 @@ Source: skills/aideui-skill/references/components/full-calendar.md
 
 # full-calendar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/full-calendar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/full-calendar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarEvent (type)
@@ -9533,29 +13932,88 @@ export interface CalendarEvent {
   avatar?: string;
   /** Local hour 0–23. Omit for an all-day event. */
   hour?: number;
+  minute?: number;
+  /** Duration within the local day. Defaults to 60. */
+  durationMinutes?: number;
+  attendees?: { name: string; src?: string }[];
+  joinUrl?: string;
+  onJoin?: () => void;
 }
+```
+
+## CalendarView (type)
+
+```ts
+export type CalendarView = "month" | "week" | "day";
 ```
 
 ## FullCalendar (value)
 
 ```ts
-({ view, color, year: yearProp, month: monthProp, day: dayProp, events, detailPanel, onCloseDetail, onViewChange, onEdit, onMore, className, }: { view?: CalendarView; color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; detailPanel?: ReactNode; onCloseDetail?: () => void; onViewChange?: (view: CalendarView) => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
+({ view, color, year: yearProp, month: monthProp, day: dayProp, events, schedule, now, detailPanel, onCloseDetail, onViewChange, enableYearView, onEdit, onMore, className, }: ViewOptions & { color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; schedule?: boolean; now?: Date; detailPanel?: ReactNode; onCloseDetail?: () => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `view` | 否 | `CalendarView \| undefined` | Controlled when onViewChange is set; otherwise the select keeps its own view after the first change. |
-| `color` | 否 | `AccentColor \| undefined` |  |
-| `year` | 否 | `number \| undefined` | Shown until the user moves the calendar. |
-| `month` | 否 | `number \| undefined` |  |
-| `day` | 否 | `number \| undefined` |  |
-| `events` | 否 | `CalendarEvent[] \| undefined` |  |
-| `detailPanel` | 否 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
-| `onCloseDetail` | 否 | `(() => void) \| undefined` |  |
-| `onViewChange` | 否 | `((view: CalendarView) => void) \| undefined` |  |
-| `onEdit` | 否 | `(() => void) \| undefined` |  |
-| `onMore` | 否 | `(() => void) \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
+| `enableYearView` | 选填 | `false \| undefined` |  |
+| `view` | 选填 | `CalendarView \| undefined` |  |
+| `onViewChange` | 选填 | `((view: CalendarView) => void) \| undefined` |  |
+| `color` | 选填 | `AccentColor \| undefined` |  |
+| `year` | 选填 | `number \| undefined` | Shown until the user moves the calendar. |
+| `month` | 选填 | `number \| undefined` |  |
+| `day` | 选填 | `number \| undefined` |  |
+| `events` | 选填 | `CalendarEvent[] \| undefined` |  |
+| `schedule` | 选填 | `boolean \| undefined` |  |
+| `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
+| `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
+| `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
+| `onEdit` | 选填 | `(() => void) \| undefined` |  |
+| `onMore` | 选填 | `(() => void) \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `enableYearView` | 必填 | `true` |  |
+| `view` | 选填 | `ScheduleView \| undefined` |  |
+| `onViewChange` | 选填 | `((view: ScheduleView) => void) \| undefined` |  |
+| `color` | 选填 | `AccentColor \| undefined` |  |
+| `year` | 选填 | `number \| undefined` | Shown until the user moves the calendar. |
+| `month` | 选填 | `number \| undefined` |  |
+| `day` | 选填 | `number \| undefined` |  |
+| `events` | 选填 | `CalendarEvent[] \| undefined` |  |
+| `schedule` | 选填 | `boolean \| undefined` |  |
+| `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
+| `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
+| `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
+| `onEdit` | 选填 | `(() => void) \| undefined` |  |
+| `onMore` | 选填 | `(() => void) \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+
+### `分支 3`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `enableYearView` | 选填 | `undefined` |  |
+| `view` | 选填 | `ScheduleView \| undefined` |  |
+| `onViewChange` | 选填 | `undefined` |  |
+| `color` | 选填 | `AccentColor \| undefined` |  |
+| `year` | 选填 | `number \| undefined` | Shown until the user moves the calendar. |
+| `month` | 选填 | `number \| undefined` |  |
+| `day` | 选填 | `number \| undefined` |  |
+| `events` | 选填 | `CalendarEvent[] \| undefined` |  |
+| `schedule` | 选填 | `boolean \| undefined` |  |
+| `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
+| `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
+| `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
+| `onEdit` | 选填 | `(() => void) \| undefined` |  |
+| `onMore` | 选填 | `(() => void) \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## 选型建议
 
@@ -9567,7 +14025,7 @@ Source: skills/aideui-skill/references/components/grid.md
 
 # grid
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/grid.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/grid.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Grid (value)
@@ -10211,11 +14669,83 @@ export type GridSpan = GridColumns | "full";
 
 ---
 
+Source: skills/aideui-skill/references/components/guardrail-funnel.md
+
+# guardrail-funnel
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/guardrail-funnel.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## GuardrailFunnel (value)
+
+```ts
+({ ranges, onAllowOnce, title, locale, className }: GuardrailFunnelProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `ranges` | 是 | `GuardrailRange[]` |  |
+| `onAllowOnce` | 否 | `((requestId: string) => Promise<void>) \| undefined` | Only exposed for eligible denied tool calls. The host authorizes and consumes the grant. |
+| `title` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## GuardrailFunnelProps (type)
+
+```ts
+export type GuardrailFunnelProps = {
+  ranges: GuardrailRange[];
+  /** Only exposed for eligible denied tool calls. The host authorizes and consumes the grant. */
+  onAllowOnce?: (requestId: string) => Promise<void>;
+  title?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## GuardrailRange (type)
+
+```ts
+export type GuardrailRange = {
+  id: string;
+  label: string;
+  requests: number;
+  stages: GuardrailStage[];
+};
+```
+
+## GuardrailSample (type)
+
+```ts
+export type GuardrailSample = {
+  /** Stable request ID shared by overlapping time ranges. */
+  id: string;
+  summary: string;
+  reason: string;
+  allowOnce?: boolean;
+};
+```
+
+## GuardrailStage (type)
+
+```ts
+export type GuardrailStage = {
+  id: string;
+  label: string;
+  kind: "block" | "redact" | "tool";
+  /** Redacted requests continue through the funnel. */
+  affected: number;
+  samples: GuardrailSample[];
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/half-donut-chart.md
 
 # half-donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/half-donut-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/half-donut-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HalfDonutChart (value)
@@ -10236,11 +14766,111 @@ Source: skills/aideui-skill/references/components/half-donut-chart.md
 
 ---
 
+Source: skills/aideui-skill/references/components/handoff-relay.md
+
+# handoff-relay
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/handoff-relay.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## HandoffRelay (value)
+
+```ts
+({ title, agents, events, intervalMs, locale, className }: HandoffRelayProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `agents` | 是 | `{ id: string; name: string; role: string; mark: string; }[]` |  |
+| `events` | 是 | `{ agentId: string; label: string; seconds: number; cost: number; }[]` | Ordered events, each with the cumulative elapsed time and cost. |
+| `intervalMs` | 否 | `number \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## HandoffRelayProps (type)
+
+```ts
+export type HandoffRelayProps = {
+  title: string;
+  agents: { id: string; name: string; role: string; mark: string }[];
+  /** Ordered events, each with the cumulative elapsed time and cost. */
+  events: { agentId: string; label: string; seconds: number; cost: number }[];
+  intervalMs?: number;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 按时间顺序回放助手之间的交接和执行日志。
+- 按接力顺序排列助手。传入累计时间、费用和九位二进制图案，切换任务时更换 key。
+
+---
+
+Source: skills/aideui-skill/references/components/handoff-swimlanes.md
+
+# handoff-swimlanes
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/handoff-swimlanes.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## HandoffStep (type)
+
+```ts
+export type HandoffStep = {
+  id: string;
+  lane: string;
+  /** Zero-based column. Dependencies must occupy earlier columns. */
+  column: number;
+  label: string;
+  after?: string[];
+  approval?: boolean;
+  state: "pending" | "running" | "done" | "rejected";
+};
+```
+
+## HandoffSwimlanes (value)
+
+```ts
+({ title, lanes, steps, onDecision, locale, className }: HandoffSwimlanesProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `lanes` | 是 | `{ id: string; name: string; role: string; }[]` |  |
+| `steps` | 是 | `HandoffStep[]` |  |
+| `onDecision` | 否 | `((id: string, approve: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## HandoffSwimlanesProps (type)
+
+```ts
+export type HandoffSwimlanesProps = {
+  title: string;
+  lanes: { id: string; name: string; role: string }[];
+  steps: HandoffStep[];
+  onDecision?: (id: string, approve: boolean) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 按参与者展示并行任务、依赖关系和审批节点。
+- 审批节点需处于运行中且前置步骤全部完成。由业务侧校验权限和推进状态。
+
+---
+
 Source: skills/aideui-skill/references/components/highlight-card.md
 
 # highlight-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/highlight-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/highlight-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HighlightCard (value)
@@ -10282,7 +14912,7 @@ Source: skills/aideui-skill/references/components/history-grouped.md
 
 # history-grouped
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-grouped.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-grouped.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HistoryGrouped (value)
@@ -10314,7 +14944,7 @@ Source: skills/aideui-skill/references/components/history-item.md
 
 # history-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/history-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## HistoryItem (value)
@@ -10382,11 +15012,55 @@ export type HistoryItemVariant = "regular" | "badge" | "profile";
 
 ---
 
+Source: skills/aideui-skill/references/components/hover-card.md
+
+# hover-card
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/hover-card.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## HoverCard (value)
+
+```ts
+({ trigger, children, delay, closeDelay, side, align, onOpenChange, className, motion }: HoverCardProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `trigger` | 是 | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | A focusable link that forwards its ref and DOM props. |
+| `children` | 是 | `ReactNode` |  |
+| `delay` | 否 | `number \| undefined` |  |
+| `closeDelay` | 否 | `number \| undefined` |  |
+| `side` | 否 | `"bottom" \| "top" \| "left" \| "right" \| undefined` |  |
+| `align` | 否 | `"start" \| "center" \| "end" \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+
+## HoverCardProps (type)
+
+```ts
+export interface HoverCardProps {
+  /** A focusable link that forwards its ref and DOM props. */
+  trigger: ReactElement;
+  children: ReactNode;
+  delay?: number;
+  closeDelay?: number;
+  side?: "top" | "bottom" | "left" | "right";
+  align?: "start" | "center" | "end";
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+  motion?: MotionPreference;
+}
+```
+
+---
+
 Source: skills/aideui-skill/references/components/icon-button.md
 
 # icon-button
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-button.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-button.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## IconButton (value)
@@ -10740,7 +15414,7 @@ Source: skills/aideui-skill/references/components/icon-selector.md
 
 # icon-selector
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/icon-selector.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/icon-selector.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ColorPicker (value)
@@ -10800,7 +15474,7 @@ Source: skills/aideui-skill/references/components/icon-trigger.md
 
 # icon-trigger
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-trigger.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/icon-trigger.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## IconTrigger (value)
@@ -10857,7 +15531,7 @@ Source: skills/aideui-skill/references/components/image-grid.md
 
 # image-grid
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-grid.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-grid.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ImageGrid (value)
@@ -10890,7 +15564,7 @@ Source: skills/aideui-skill/references/components/image-stat-card.md
 
 # image-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-stat-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/image-stat-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ImageStatCard (value)
@@ -10936,11 +15610,75 @@ export type ImageStatCardProps = Parameters<typeof ImageStatCard>[0];
 
 ---
 
+Source: skills/aideui-skill/references/components/inference-trace.md
+
+# inference-trace
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/inference-trace.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## InferenceStage (type)
+
+```ts
+export type InferenceStage = {
+  id: string;
+  kind: "load" | "tokenize" | "prefill" | "cache" | "decode" | "stream";
+  start: number;
+  end?: number;
+  detail?: string;
+};
+```
+
+## InferenceTrace (value)
+
+```ts
+({ title, subtitle, stages, elapsed, firstToken, tokens, duration, finished, motion, locale, className }: InferenceTraceProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `subtitle` | 否 | `ReactNode` |  |
+| `stages` | 是 | `InferenceStage[]` |  |
+| `elapsed` | 是 | `number` |  |
+| `firstToken` | 否 | `number \| undefined` |  |
+| `tokens` | 是 | `number` |  |
+| `duration` | 否 | `number \| undefined` |  |
+| `finished` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## InferenceTraceProps (type)
+
+```ts
+export type InferenceTraceProps = {
+  title: ReactNode;
+  subtitle?: ReactNode;
+  stages: InferenceStage[];
+  elapsed: number;
+  firstToken?: number;
+  tokens: number;
+  duration?: number;
+  finished?: boolean;
+  motion?: MotionPreference;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- `InferenceTrace` 将加载、分词、预填充、缓存、解码和流式输出按请求起点对齐。所有时间为毫秒。elapsed 驱动当前进度，duration 预留时间轴宽度。
+- firstToken 为首个输出出现的时间。速率按首个输出后增加的 Token 数除以这段解码时间，流式传输尾段不计入。
+
+---
+
 Source: skills/aideui-skill/references/components/info-row.md
 
 # info-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/info-row.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/info-row.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## InfoRow (value)
@@ -10971,7 +15709,7 @@ Source: skills/aideui-skill/references/components/inline-diff.md
 
 # inline-diff
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/inline-diff.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/inline-diff.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## InlineDiff (value)
@@ -11061,7 +15799,7 @@ Source: skills/aideui-skill/references/components/insight-cards.md
 
 # insight-cards
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/insight-cards.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/insight-cards.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## InsightCard (type)
@@ -11143,11 +15881,154 @@ export type InsightTone = "violet" | "green" | "yellow" | "blue";
 
 ---
 
+Source: skills/aideui-skill/references/components/integrations.md
+
+# integrations
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/integrations.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## IntegrationConfig (type)
+
+```ts
+export type IntegrationConfig = { enabled: boolean; site: string; timezone: string };
+```
+
+## IntegrationPicker (value)
+
+```ts
+({ services, onToggle, onExplore, host, locale, className }: IntegrationPickerProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `services` | 是 | `IntegrationService[]` |  |
+| `onToggle` | 是 | `(id: string, connected: boolean) => void` |  |
+| `onExplore` | 否 | `((id: string) => void) \| undefined` |  |
+| `host` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## IntegrationPickerProps (type)
+
+```ts
+export type IntegrationPickerProps = {
+  services: IntegrationService[];
+  onToggle: (id: string, connected: boolean) => void;
+  onExplore?: (id: string) => void;
+  host?: string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## IntegrationService (type)
+
+```ts
+export type IntegrationService = {
+  id: string;
+  name: string;
+  category: string;
+  icon?: ReactNode;
+  connected: boolean;
+  description: string;
+  features: string[];
+};
+```
+
+## IntegrationSettings (value)
+
+```ts
+({ name, icon, connectedAt, saved, timezones, onSave, onGenerate, locale, className }: IntegrationSettingsProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `name` | 是 | `string` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `connectedAt` | 是 | `string` |  |
+| `saved` | 是 | `IntegrationConfig` |  |
+| `timezones` | 是 | `string[]` |  |
+| `onSave` | 是 | `(config: IntegrationConfig, replacementKey?: string) => void` |  |
+| `onGenerate` | 否 | `(() => string) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## IntegrationSettingsProps (type)
+
+```ts
+export type IntegrationSettingsProps = {
+  name: string;
+  icon?: ReactNode;
+  connectedAt: string;
+  saved: IntegrationConfig;
+  timezones: string[];
+  onSave: (config: IntegrationConfig, replacementKey?: string) => void;
+  onGenerate?: () => string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/judge-bracket.md
+
+# judge-bracket
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/judge-bracket.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## JudgeAnswer (type)
+
+```ts
+export type JudgeAnswer = { id: string; name: string; answer: string };
+```
+
+## JudgeBracket (value)
+
+```ts
+({ title, answers, verdicts, locale, className }: JudgeBracketProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `answers` | 是 | `JudgeAnswer[]` |  |
+| `verdicts` | 是 | `JudgeVerdict[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## JudgeBracketProps (type)
+
+```ts
+export type JudgeBracketProps = {
+  title: ReactNode;
+  answers: JudgeAnswer[];
+  verdicts: JudgeVerdict[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## JudgeVerdict (type)
+
+```ts
+export type JudgeVerdict = { round: number; match: number; winner: string; reason: string };
+```
+
+## 选型
+
+- `JudgeBracket` 按答案顺序两两配对，round 和 match 从 0 开始。winner 使用答案 id，只有已晋级的候选可以获胜。奇数轮最后一名轮空。
+- 点击场次查看答案和理由。上下切换同轮场次，左右切换轮次，Home 返回首场，End 到决赛，Esc 关闭详情。
+
+---
+
 Source: skills/aideui-skill/references/components/kebab-menu.md
 
 # kebab-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/kebab-menu.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/kebab-menu.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## KebabMenu (value)
@@ -11190,11 +16071,116 @@ export type KebabMenuItem = {
 
 ---
 
+Source: skills/aideui-skill/references/components/kpi-chart.md
+
+# kpi-chart
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/kpi-chart.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## KpiChart (value)
+
+```ts
+({ title, value, change, dates, series, formatOptions, locale, className }: KpiChartProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `value` | 是 | `number` |  |
+| `change` | 否 | `number \| undefined` |  |
+| `dates` | 是 | `string[]` |  |
+| `series` | 是 | `KpiSeries[]` |  |
+| `formatOptions` | 否 | `Intl.NumberFormatOptions \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## KpiChartProps (type)
+
+```ts
+export type KpiChartProps = {
+  title: ReactNode;
+  value: number;
+  change?: number;
+  dates: string[];
+  series: KpiSeries[];
+  formatOptions?: Intl.NumberFormatOptions;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## KpiSeries (type)
+
+```ts
+export type KpiSeries = { label: string; values: number[] };
+```
+
+## 选型
+
+- 用 `KpiChart` 对比同一指标的多条时间序列。各序列按 `dates` 的顺序对齐。
+- `value` 是当前指标，`change` 是相同单位的变化量。用 `formatOptions` 控制数字或货币格式。
+- 聚焦图表后可用方向键或 Home、End 查看单日值。
+
+---
+
+Source: skills/aideui-skill/references/components/latency-range.md
+
+# latency-range
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/latency-range.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## LatencyRange (value)
+
+```ts
+({ title, samples, target, windowSize, onOpen, locale, motion, className }: LatencyRangeProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `samples` | 是 | `LatencySample[]` |  |
+| `target` | 是 | `number` |  |
+| `windowSize` | 否 | `number \| undefined` |  |
+| `onOpen` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## LatencyRangeProps (type)
+
+```ts
+export type LatencyRangeProps = {
+  title: ReactNode;
+  samples: LatencySample[];
+  target: number;
+  windowSize?: number;
+  onOpen?: () => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## LatencySample (type)
+
+```ts
+export type LatencySample = { id: string; hour: string; p50: number; p95: number };
+```
+
+## 选型
+
+- `LatencyRange` 接收按时间升序排列的小时样本，p50、p95 和 target 均使用毫秒。追加样本时使用稳定且唯一的 id，默认显示最近 16 小时。
+- 悬停、点击或键盘聚焦查看区间。红色表示超过目标的部分，蓝色标记最新样本。
+
+---
+
 Source: skills/aideui-skill/references/components/line-chart-stat-card.md
 
 # line-chart-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/line-chart-stat-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/line-chart-stat-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## LineChartColor (type)
@@ -11254,7 +16240,7 @@ Source: skills/aideui-skill/references/components/link.md
 
 # link
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/link.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/link.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## LinkColor (type)
@@ -11293,7 +16279,7 @@ Source: skills/aideui-skill/references/components/liquid-tabs.md
 
 # liquid-tabs
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/liquid-tabs.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/liquid-tabs.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## LiquidTabs (value)
@@ -11358,7 +16344,7 @@ Source: skills/aideui-skill/references/components/list-group.md
 
 # list-group
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-group.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-group.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ListGroup (value)
@@ -11411,7 +16397,7 @@ Source: skills/aideui-skill/references/components/list-item.md
 
 # list-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/list-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DescriptionItem (value)
@@ -11563,7 +16549,7 @@ Source: skills/aideui-skill/references/components/map-card.md
 
 # map-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/map-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/map-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MapCard (value)
@@ -11628,7 +16614,7 @@ Source: skills/aideui-skill/references/components/media-upload.md
 
 # media-upload
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/media-upload.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/media-upload.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MediaItem (type)
@@ -11682,11 +16668,131 @@ export type MediaUploadColor = FormAccentColor;
 
 ---
 
+Source: skills/aideui-skill/references/components/memory-graph.md
+
+# memory-graph
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/memory-graph.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## MemoryGraph (value)
+
+```ts
+({ agent, memories, tools, activeTool, onSelectTool, disabledMemories, disabledTools, onToggleMemory, onToggleTool, onForget, onFiles, onConnect, locale, className }: MemoryGraphProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agent` | 是 | `string` |  |
+| `memories` | 是 | `MemorySource[]` |  |
+| `tools` | 是 | `MemoryTool[]` |  |
+| `activeTool` | 否 | `string \| undefined` |  |
+| `disabledMemories` | 否 | `string[] \| undefined` |  |
+| `disabledTools` | 否 | `string[] \| undefined` |  |
+| `onToggleMemory` | 否 | `((id: string) => void) \| undefined` |  |
+| `onToggleTool` | 否 | `((id: string) => void) \| undefined` |  |
+| `onForget` | 否 | `((id: string) => void) \| undefined` |  |
+| `onFiles` | 否 | `((files: File[]) => void) \| undefined` |  |
+| `onConnect` | 否 | `(() => void) \| undefined` |  |
+| `onSelectTool` | 否 | `((id: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## MemoryGraphProps (type)
+
+```ts
+export type MemoryGraphProps = {
+  agent: string;
+  memories: MemorySource[];
+  tools: MemoryTool[];
+  activeTool?: string;
+  disabledMemories?: string[];
+  disabledTools?: string[];
+  onToggleMemory?: (id: string) => void;
+  onToggleTool?: (id: string) => void;
+  onForget?: (id: string) => void;
+  onFiles?: (files: File[]) => void;
+  onConnect?: () => void;
+  onSelectTool?: (id: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## MemorySource (type)
+
+```ts
+export type MemorySource = { id: string; fact: string; context: string; source: string; icon?: ReactNode };
+```
+
+## MemoryTool (type)
+
+```ts
+export type MemoryTool = { id: string; name: string; access: string; activity: string; time: string; icon?: ReactNode };
+```
+
+## 选型
+
+- 围绕助手展示记忆来源、工具权限和使用记录，高亮当前工具的调用路径。
+- 工具选择回调仅表示选中，实际访问受宿主授权控制。
+
+---
+
+Source: skills/aideui-skill/references/components/memory-panel.md
+
+# memory-panel
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/memory-panel.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## MemoryItem (type)
+
+```ts
+export type MemoryItem = { id: string; text: string; category: string; source: string; paused?: boolean };
+```
+
+## MemoryPanel (value)
+
+```ts
+({ items, enabled, onEnabledChange, onChange, onAdd, locale, className }: MemoryPanelProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `items` | 是 | `MemoryItem[]` |  |
+| `enabled` | 是 | `boolean` |  |
+| `onEnabledChange` | 是 | `(enabled: boolean) => void` |  |
+| `onChange` | 是 | `(items: MemoryItem[]) => void` |  |
+| `onAdd` | 否 | `((text: string, category: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## MemoryPanelProps (type)
+
+```ts
+export type MemoryPanelProps = {
+  items: MemoryItem[];
+  enabled: boolean;
+  onEnabledChange: (enabled: boolean) => void;
+  onChange: (items: MemoryItem[]) => void;
+  onAdd?: (text: string, category: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 按分类和关键词管理记忆，逐条编辑、暂停、忘记或撤销最近一次忘记。
+- 关闭总开关时仍可管理条目。宿主负责持久化、暂停生效和忘记操作。
+
+---
+
 Source: skills/aideui-skill/references/components/menu-item.md
 
 # menu-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menu-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menu-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MenuItem (value)
@@ -11781,7 +16887,7 @@ Source: skills/aideui-skill/references/components/menubar.md
 
 # menubar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menubar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/menubar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Menubar (value)
@@ -11826,7 +16932,7 @@ Source: skills/aideui-skill/references/components/meter-chart.md
 
 # meter-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/meter-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/meter-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MeterChart (value)
@@ -11847,17 +16953,72 @@ Source: skills/aideui-skill/references/components/meter-chart.md
 
 ---
 
+Source: skills/aideui-skill/references/components/metering-chart.md
+
+# metering-chart
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/metering-chart.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## MeteringChart (value)
+
+```ts
+({ title, days, currency, live, motion, locale, className }: MeteringChartProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `days` | 是 | `MeteringDay[]` |  |
+| `currency` | 否 | `string \| undefined` |  |
+| `live` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## MeteringChartProps (type)
+
+```ts
+export type MeteringChartProps = {
+  title: ReactNode;
+  days: MeteringDay[];
+  currency?: string;
+  live?: boolean;
+  motion?: MotionPreference;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## MeteringDay (type)
+
+```ts
+export type MeteringDay = {
+  id: string;
+  date: string;
+  volume: number;
+  categories: { label: string; events: number }[];
+};
+```
+
+## 选型
+
+- `MeteringChart` 按时间顺序接收每天的金额与分类调用次数。柱高对应次数，悬停或聚焦查看构成，Esc 收起。
+- `live` 标记末日仍在更新，实际用量数据由宿主传入。非零用量的分类按最大余数法取整到 100%。
+
+---
+
 Source: skills/aideui-skill/references/components/modal.md
 
 # modal
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/modal.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/modal.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Modal (value)
 
 ```ts
-({ open, onOpenChange, title, ariaLabel, variant, width, children, footer, motion, locale, closeLabel, className }: ModalProps) => JSX.Element
+({ open, onOpenChange, title, ariaLabel, mobileSheet, variant, width, children, footer, motion, locale, closeLabel, className }: ModalProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11866,6 +17027,7 @@ Source: skills/aideui-skill/references/components/modal.md
 | `onOpenChange` | 是 | `(open: boolean) => void` |  |
 | `title` | 是 | `string` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `mobileSheet` | 否 | `boolean \| undefined` | Dock the standard dialog to the bottom on small screens. |
 | `variant` | 否 | `"default" \| "template" \| undefined` |  |
 | `width` | 否 | `string \| undefined` |  |
 | `children` | 是 | `ReactNode` |  |
@@ -11883,6 +17045,8 @@ export interface ModalProps {
   onOpenChange: (open: boolean) => void;
   title: string;
   ariaLabel?: string;
+  /** Dock the standard dialog to the bottom on small screens. */
+  mobileSheet?: boolean;
   variant?: "default" | "template";
   width?: string;
   children: ReactNode;
@@ -11896,11 +17060,311 @@ export interface ModalProps {
 
 ---
 
+Source: skills/aideui-skill/references/components/model-fit.md
+
+# model-fit
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/model-fit.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ModelFit (value)
+
+```ts
+({ title, total, available, models, quantizations, initialQuantization, onQuantizationChange, locale, className }: ModelFitProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `total` | 是 | `number` |  |
+| `available` | 是 | `number` |  |
+| `models` | 是 | `ModelProfile[]` |  |
+| `quantizations` | 是 | `string[]` |  |
+| `initialQuantization` | 否 | `string \| undefined` |  |
+| `onQuantizationChange` | 否 | `((value: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ModelFitProps (type)
+
+```ts
+export type ModelFitProps = {
+  title: ReactNode;
+  total: number;
+  available: number;
+  models: ModelProfile[];
+  quantizations: string[];
+  initialQuantization?: string;
+  onQuantizationChange?: (value: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ModelProfile (type)
+
+```ts
+export type ModelProfile = {
+  id: string;
+  name: string;
+  /** Estimated total runtime memory in GB by quantization. */
+  requirements: Partial<Record<string, number>>;
+};
+```
+
+## 选型
+
+- `ModelFit` 以 GB 比较可用内存 available 与各精度下的估算值 requirements。竖线表示可用容量，条长以总内存为基准。
+- 缺失估算单独标注。该组件不读取设备信息，内存满足要求不保证硬件与运行时兼容。
+
+---
+
+Source: skills/aideui-skill/references/components/model-picker.md
+
+# model-picker
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/model-picker.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ModelChoice (type)
+
+```ts
+export type ModelChoice = {
+  id: string;
+  name: string;
+  description: string;
+  /** Speed, quality and cost on a one-to-five scale. Omit for automatic routing. */
+  ratings?: { speed: number; quality: number; cost: number };
+  firstToken?: string;
+  price?: string;
+};
+```
+
+## ModelEffort (type)
+
+```ts
+export type ModelEffort = "low" | "medium" | "high";
+```
+
+## ModelPicker (value)
+
+```ts
+({ models, value, onChange, effort, onEffortChange, webSearch, onWebSearchChange, locale, className }: ModelPickerProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `models` | 是 | `ModelChoice[]` |  |
+| `value` | 是 | `string` |  |
+| `onChange` | 是 | `(id: string) => void` |  |
+| `effort` | 否 | `ModelEffort \| null \| undefined` |  |
+| `onEffortChange` | 否 | `((value: ModelEffort \| null) => void) \| undefined` |  |
+| `webSearch` | 否 | `boolean \| undefined` |  |
+| `onWebSearchChange` | 否 | `((enabled: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ModelPickerProps (type)
+
+```ts
+export type ModelPickerProps = {
+  models: ModelChoice[];
+  value: string;
+  onChange: (id: string) => void;
+  effort?: ModelEffort | null;
+  onEffortChange?: (value: ModelEffort | null) => void;
+  webSearch?: boolean;
+  onWebSearchChange?: (enabled: boolean) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 比较速度、质量、成本和首个词元耗时，设置思考强度和联网搜索。
+- 悬停或用方向键预览，点击或回车确认。评分范围为 1 到 5，自动路由可省略评分。仅需名称时使用 ComposerModelMenu。
+
+---
+
+Source: skills/aideui-skill/references/components/model-pull.md
+
+# model-pull
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/model-pull.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ModelLayer (type)
+
+```ts
+export type ModelLayer = { id: string; name: string; size: number; received: number };
+```
+
+## ModelPull (value)
+
+```ts
+({ title, layers, stage, bytesPerSecond, error, onRun, onRetry, locale, className }: ModelPullProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `layers` | 是 | `ModelLayer[]` |  |
+| `stage` | 是 | `"idle" \| "failed" \| "ready" \| "pull" \| "verify" \| "load"` |  |
+| `bytesPerSecond` | 否 | `number \| undefined` |  |
+| `error` | 否 | `string \| undefined` |  |
+| `onRun` | 否 | `(() => void) \| undefined` |  |
+| `onRetry` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ModelPullProps (type)
+
+```ts
+export type ModelPullProps = {
+  title: ReactNode;
+  layers: ModelLayer[];
+  stage: "idle" | "pull" | "verify" | "load" | "ready" | "failed";
+  bytesPerSecond?: number;
+  error?: string;
+  onRun?: () => void;
+  onRetry?: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- `ModelPull` 由宿主提供下载阶段和每层已接收字节数，速度单位为字节每秒。计算总进度时按字节计权。
+- 失败时调用 onRetry，就绪时调用 onRun。组件只展示进度和操作入口，不访问网络或执行模型。
+
+---
+
+Source: skills/aideui-skill/references/components/model-router.md
+
+# model-router
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/model-router.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ModelRoute (type)
+
+```ts
+export type ModelRoute = { id: string; name: string; price: number; p95: number };
+```
+
+## ModelRouter (value)
+
+```ts
+({ title, routes, policies, initialPolicy, initialFallback, onDeploy, locale, motion, className }: ModelRouterProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `routes` | 是 | `ModelRoute[]` |  |
+| `policies` | 是 | `RoutingPolicy[]` |  |
+| `initialPolicy` | 否 | `string \| undefined` |  |
+| `initialFallback` | 否 | `string \| undefined` |  |
+| `onDeploy` | 否 | `((config: { policy: string; fallback: string; shares: Record<string, number>; }) => Promise<void>) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ModelRouterProps (type)
+
+```ts
+export type ModelRouterProps = {
+  title: ReactNode;
+  routes: ModelRoute[];
+  policies: RoutingPolicy[];
+  initialPolicy?: string;
+  initialFallback?: string;
+  onDeploy?: (config: { policy: string; fallback: string; shares: Record<string, number> }) => Promise<void>;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## RoutingPolicy (type)
+
+```ts
+export type RoutingPolicy = { id: string; label: string; weights: Record<string, number> };
+```
+
+## 选型
+
+- `ModelRouter` 将策略权重正规化为流量比例。每千 Token 的美元价格按未取整比例加权，延迟 p95 单位为毫秒。
+- 更换回退模型后通过 onDeploy 提交策略、备用模型和 0 到 1 之间的份额。提交中锁定配置，失败允许重试。演示使用本地计时器。
+
+---
+
+Source: skills/aideui-skill/references/components/model-usage.md
+
+# model-usage
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/model-usage.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ModelUsage (value)
+
+```ts
+({ title, records, previous, currency, locale, motion, className }: ModelUsageProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `records` | 是 | `ModelUsageRecord[]` |  |
+| `currency` | 否 | `string \| undefined` |  |
+| `previous` | 否 | `Partial<Record<Metric, number>> \| undefined` | Previous totals for the same reporting interval. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ModelUsageProps (type)
+
+```ts
+export type ModelUsageProps = {
+  title: ReactNode;
+  records: ModelUsageRecord[];
+  currency?: string;
+  /** Previous totals for the same reporting interval. */
+  previous?: Partial<Record<Metric, number>>;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## ModelUsageRecord (type)
+
+```ts
+export type ModelUsageRecord = {
+  provider: string;
+  model: string;
+  task: string;
+  tokens: number;
+  cost: number;
+  requests: number;
+};
+```
+
+## 选型
+
+- 用 `ModelUsage` 对比不同厂商的模型用量。按厂商、模型和任务类型传入记录，确保费用使用同一币种。
+- 每根柱子按模型堆叠。选择厂商后显示其模型明细和任务类型占比。
+- 方向键切换厂商，按 Esc 或再次点击选中的厂商返回全部模型。
+
+---
+
 Source: skills/aideui-skill/references/components/motion.md
 
 # motion
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/motion.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/motion.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MotionPreference (type)
@@ -11915,7 +17379,7 @@ Source: skills/aideui-skill/references/components/multilayer-donut-chart.md
 
 # multilayer-donut-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/multilayer-donut-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/multilayer-donut-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## MultilayerDonutChart (value)
@@ -11943,7 +17407,7 @@ Source: skills/aideui-skill/references/components/navigation-menu.md
 
 # navigation-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/navigation-menu.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/navigation-menu.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## NavigationMenu (value)
@@ -12015,7 +17479,7 @@ Source: skills/aideui-skill/references/components/notification-item.md
 
 # notification-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/notification-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/notification-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## NotificationItem (value)
@@ -12051,17 +17515,67 @@ export type NotificationItemColor = AccentColor;
 
 ---
 
+Source: skills/aideui-skill/references/components/notification-stack.md
+
+# notification-stack
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/notification-stack.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## NotificationStack (value)
+
+```ts
+({ items, onDismiss, empty, locale, motion, className }: NotificationStackProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `items` | 是 | `readonly StackNotice[]` | The first item is the current notification. |
+| `onDismiss` | 是 | `(id: string) => void` |  |
+| `empty` | 否 | `ReactNode` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## NotificationStackProps (type)
+
+```ts
+export interface NotificationStackProps {
+  /** The first item is the current notification. */
+  items: readonly StackNotice[];
+  onDismiss: (id: string) => void;
+  empty?: ReactNode;
+  locale?: "zh" | "en";
+  motion?: MotionPreference;
+  className?: string;
+}
+```
+
+## StackNotice (type)
+
+```ts
+export type StackNotice = {
+  id: string;
+  title: string;
+  description: ReactNode;
+  badge?: ReactNode;
+  action?: ReactNode;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/number-field.md
 
 # number-field
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/number-field.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/number-field.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## NumberField (value)
 
 ```ts
-({ value, defaultValue, onChange, min, max, step, format, label, placeholder, suffix, errorMessage, state: ownState, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
+({ value, defaultValue, onChange, min, max, step, largeStep, controls, format, label, placeholder, suffix, errorMessage, state: ownState, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -12072,6 +17586,8 @@ Source: skills/aideui-skill/references/components/number-field.md
 | `min` | 否 | `number \| undefined` |  |
 | `max` | 否 | `number \| undefined` |  |
 | `step` | 否 | `number \| undefined` |  |
+| `largeStep` | 否 | `number \| undefined` | Page Up/Down and Shift + Arrow step. Defaults to ten regular steps. |
+| `controls` | 否 | `"end" \| "split" \| undefined` | Group both controls at the end of the input. |
 | `format` | 否 | `Intl.NumberFormatOptions \| undefined` | Display format, e.g. `{ style: "currency", currency: "CNY" }` or `{ style: "percent" }`. |
 | `label` | 否 | `string \| undefined` |  |
 | `placeholder` | 否 | `string \| undefined` |  |
@@ -12103,6 +17619,10 @@ export interface NumberFieldProps {
   min?: number;
   max?: number;
   step?: number;
+  /** Page Up/Down and Shift + Arrow step. Defaults to ten regular steps. */
+  largeStep?: number;
+  /** Group both controls at the end of the input. */
+  controls?: "split" | "end";
   /** Display format, e.g. `{ style: "currency", currency: "CNY" }` or `{ style: "percent" }`. */
   format?: Intl.NumberFormatOptions;
   label?: string;
@@ -12135,22 +17655,112 @@ export type NumberFieldState = FloatingFieldState;
 
 ---
 
+Source: skills/aideui-skill/references/components/onboarding.md
+
+# onboarding
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/onboarding.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## PanelTip (type)
+
+```ts
+export type PanelTip = {
+  id: string;
+  title: string;
+  description: string;
+  action: string;
+  done?: boolean;
+  primary?: boolean;
+};
+```
+
+## SetupGroup (type)
+
+```ts
+export type SetupGroup = {
+  id: string;
+  title: string;
+  tasks: { id: string; label: string; done: boolean }[];
+};
+```
+
+## SetupGuide (value)
+
+```ts
+({ groups, onToggle, title, onEdit, onClose, locale, className }: SetupGuideProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `groups` | 是 | `SetupGroup[]` |  |
+| `onToggle` | 是 | `(groupId: string, taskId: string, done: boolean) => void` |  |
+| `title` | 否 | `string \| undefined` |  |
+| `onEdit` | 否 | `(() => void) \| undefined` |  |
+| `onClose` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## SetupGuideProps (type)
+
+```ts
+export type SetupGuideProps = {
+  groups: SetupGroup[];
+  onToggle: (groupId: string, taskId: string, done: boolean) => void;
+  title?: string;
+  onEdit?: () => void;
+  onClose?: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## TipsPanel (value)
+
+```ts
+({ tips, onAction, onClose, locale, className }: TipsPanelProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `tips` | 是 | `PanelTip[]` |  |
+| `onAction` | 是 | `(id: string) => void` | Mark the tip complete in the parent after its action succeeds. |
+| `onClose` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## TipsPanelProps (type)
+
+```ts
+export type TipsPanelProps = {
+  tips: PanelTip[];
+  /** Mark the tip complete in the parent after its action succeeds. */
+  onAction: (id: string) => void;
+  onClose?: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/otp-input.md
 
 # otp-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/otp-input.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/otp-input.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## OtpInput (value)
 
 ```ts
-({ length, locale, value: controlled, defaultValue, onChange, onComplete, verify, onSuccess, disabled, autoFocus, name, inputLabel, hint, verifyingLabel, clearOnError, successLabel, errorLabel, motion: motionPreference, className }: OtpInputProps) => JSX.Element
+({ variant, length, locale, value: controlled, defaultValue, onChange, onComplete, verify, onSuccess, disabled, autoFocus, name, inputLabel, hint, verifyingLabel, clearOnError, successLabel, errorLabel, motion: motionPreference, className }: OtpInputProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `length` | 否 | `number \| undefined` |  |
+| `variant` | 否 | `"compact" \| "egg" \| undefined` | Compact slots keep errors editable and collapse to the success label after verification. |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `value` | 否 | `string \| undefined` |  |
 | `defaultValue` | 否 | `string \| undefined` |  |
@@ -12175,6 +17785,8 @@ Source: skills/aideui-skill/references/components/otp-input.md
 ```ts
 export type OtpInputProps = {
   length?: number;
+  /** Compact slots keep errors editable and collapse to the success label after verification. */
+  variant?: "egg" | "compact";
   locale?: "zh" | "en";
   value?: string;
   defaultValue?: string;
@@ -12204,7 +17816,7 @@ Source: skills/aideui-skill/references/components/page-dot.md
 
 # page-dot
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-dot.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-dot.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PageDot (value)
@@ -12238,7 +17850,7 @@ Source: skills/aideui-skill/references/components/page-header.md
 
 # page-header
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-header.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/page-header.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PageHeader (value)
@@ -12423,13 +18035,13 @@ Source: skills/aideui-skill/references/components/pagination.md
 
 # pagination
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/pagination.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/pagination.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Pagination (value)
 
 ```ts
-({ totalPages: rawTotalPages, currentPage: rawCurrentPage, onPageChange, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
+({ totalPages: rawTotalPages, currentPage: rawCurrentPage, onPageChange, boundaries, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; boundaries?: boolean; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -12437,6 +18049,7 @@ Source: skills/aideui-skill/references/components/pagination.md
 | `totalPages` | 是 | `number` |  |
 | `currentPage` | 是 | `number` |  |
 | `onPageChange` | 否 | `((page: number) => void) \| undefined` |  |
+| `boundaries` | 否 | `boolean \| undefined` | Keep first and last pages when space allows. |
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` | 无障碍标签的语言，默认中文。 |
@@ -12459,7 +18072,7 @@ Source: skills/aideui-skill/references/components/panel.md
 
 # panel
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/panel.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/panel.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Panel (value)
@@ -12780,11 +18393,73 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 
 ---
 
+Source: skills/aideui-skill/references/components/parallel-attempts.md
+
+# parallel-attempts
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/parallel-attempts.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ParallelAttempt (type)
+
+```ts
+export type ParallelAttempt = {
+  id: string;
+  model: string;
+  strategy: string;
+  status: string;
+  progress: number;
+  cost: number;
+  score?: number;
+  failed?: boolean;
+};
+```
+
+## ParallelAttempts (value)
+
+```ts
+({ task, attempts, selected, onSelect, currency, locale, motion, className }: ParallelAttemptsProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `task` | 是 | `ReactNode` |  |
+| `attempts` | 是 | `ParallelAttempt[]` |  |
+| `selected` | 否 | `string \| undefined` |  |
+| `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
+| `currency` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ParallelAttemptsProps (type)
+
+```ts
+export type ParallelAttemptsProps = {
+  task: ReactNode;
+  attempts: ParallelAttempt[];
+  selected?: string;
+  onSelect?: (id: string) => void;
+  currency?: string;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `ParallelAttempts` 比较同一任务的多个候选方案。进度按 0 到 100 传入，费用填写当前累计数。
+- 成功方案达到 100 且收到评分后参与排名。失败项计入费用，不能被采用。
+- 全部尝试结束后由用户选择，宿主通过 `onSelect` 接收 ID 并更新 `selected`。
+
+---
+
 Source: skills/aideui-skill/references/components/period-picker.md
 
 # period-picker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/period-picker.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/period-picker.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PeriodGranularity (type)
@@ -12848,11 +18523,163 @@ export interface PeriodPickerProps {
 
 ---
 
+Source: skills/aideui-skill/references/components/permission-request.md
+
+# permission-request
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/permission-request.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## PermissionDuration (type)
+
+```ts
+export type PermissionDuration = "once" | "hour" | "always";
+```
+
+## PermissionOutcome (type)
+
+```ts
+export type PermissionOutcome = { state: "pending" | "denied" | "revoked" | "expired" }
+  | { state: "allowed"; duration: "once" | "always" }
+  | { state: "allowed"; duration: "hour"; expiresAt: number };
+```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `state` | 必填 | `"pending" \| "denied" \| "expired" \| "revoked"` |  |
+
+### `分支 2（duration）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `state` | 必填 | `"allowed"` |  |
+| `duration` | 必填 | `"once" \| "always"` |  |
+
+### `分支 3（duration、expiresAt）`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `state` | 必填 | `"allowed"` |  |
+| `duration` | 必填 | `"hour"` |  |
+| `expiresAt` | 必填 | `number` |  |
+
+## PermissionRequest (value)
+
+```ts
+({ requester, action, reason, effect, outcome, onAllow, onDeny, onRevoke, busy, locale, className }: PermissionRequestProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `requester` | 是 | `string` |  |
+| `action` | 是 | `string` |  |
+| `reason` | 是 | `string` |  |
+| `effect` | 是 | `string` |  |
+| `outcome` | 是 | `PermissionOutcome` | The host owns the decision, access checks and expiry. Hourly grants use a Unix timestamp in milliseconds. |
+| `onAllow` | 是 | `(duration: PermissionDuration) => void` |  |
+| `onDeny` | 是 | `() => void` |  |
+| `onRevoke` | 是 | `() => void` |  |
+| `busy` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## PermissionRequestProps (type)
+
+```ts
+export type PermissionRequestProps = {
+  requester: string;
+  action: string;
+  reason: string;
+  effect: string;
+  /** The host owns the decision, access checks and expiry. Hourly grants use a Unix timestamp in milliseconds. */
+  outcome: PermissionOutcome;
+  onAllow: (duration: PermissionDuration) => void;
+  onDeny: () => void;
+  onRevoke: () => void;
+  busy?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 需要针对一项具体操作选择有效期时，使用 `PermissionRequest`。每次新请求使用不同的 `key`，默认仅允许一次。
+- 服务端负责授权、到期和撤销。将已确认的结果传入 `outcome`，小时授权使用毫秒时间戳 `expiresAt`。等待响应时传入 `busy`。
+
+---
+
+Source: skills/aideui-skill/references/components/petri-net.md
+
+# petri-net
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/petri-net.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## PetriNet (value)
+
+```ts
+({ title, places, steps, paused, intervalMs, onPauseChange, onReset, onFire, locale, className }: PetriNetProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `places` | 是 | `PetriPlace[]` |  |
+| `steps` | 是 | `PetriStep[]` |  |
+| `paused` | 是 | `boolean` |  |
+| `intervalMs` | 否 | `number \| undefined` |  |
+| `onPauseChange` | 是 | `(value: boolean) => void` |  |
+| `onReset` | 是 | `() => void` |  |
+| `onFire` | 是 | `(step: PetriStep, next: PetriPlace[]) => void` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## PetriNetProps (type)
+
+```ts
+export type PetriNetProps = {
+  title: ReactNode;
+  places: PetriPlace[];
+  steps: PetriStep[];
+  paused: boolean;
+  intervalMs?: number;
+  onPauseChange: (value: boolean) => void;
+  onReset: () => void;
+  onFire: (step: PetriStep, next: PetriPlace[]) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## PetriPlace (type)
+
+```ts
+export type PetriPlace = Position & { tokens: number };
+```
+
+## PetriStep (type)
+
+```ts
+export type PetriStep = Position & { agent: string; inputs: string[]; outputs: string[]; human?: boolean; fired?: number };
+```
+
+## 选型
+
+- 用 `PetriNet` 表达并行任务汇合。places 与 steps 通过行列定位，输入和输出通过位置 id 关联。重复输入需要相应数量的 Token。
+- onFire 返回步骤及新标记，宿主更新 places。intervalMs 控制自动触发间隔，暂停时可手动触发。human 步骤只允许人工批准。
+
+---
+
 Source: skills/aideui-skill/references/components/pie-chart.md
 
 # pie-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/pie-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/pie-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PieChart (value)
@@ -12874,7 +18701,7 @@ Source: skills/aideui-skill/references/components/plain-icons.md
 
 # plain-icons
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/plain-icons.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/plain-icons.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckIcon (value)
@@ -12909,11 +18736,66 @@ Source: skills/aideui-skill/references/components/plain-icons.md
 
 ---
 
+Source: skills/aideui-skill/references/components/plan-vs-actual.md
+
+# plan-vs-actual
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/plan-vs-actual.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## PlanVsActual (value)
+
+```ts
+({ title, steps, now, cost, locale, motion, className }: PlanVsActualProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `steps` | 是 | `TimedPlanStep[]` |  |
+| `now` | 是 | `number` | Milliseconds since the start of the run. |
+| `cost` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## PlanVsActualProps (type)
+
+```ts
+export type PlanVsActualProps = {
+  title?: ReactNode;
+  steps: TimedPlanStep[];
+  /** Milliseconds since the start of the run. */
+  now: number;
+  cost?: ReactNode;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## TimedPlanStep (type)
+
+```ts
+export type TimedPlanStep = {
+  id: string;
+  label: string;
+  /** Planned duration in milliseconds. List dependencies before their consumers. */
+  duration: number;
+  dependsOn?: string[];
+  /** Actual offsets in milliseconds since the run started. */
+  start?: number;
+  end?: number;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/popconfirm.md
 
 # popconfirm
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popconfirm.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popconfirm.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Popconfirm (value)
@@ -12969,7 +18851,7 @@ Source: skills/aideui-skill/references/components/popover.md
 
 # popover
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popover.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/popover.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Popover (value)
@@ -13039,7 +18921,7 @@ Source: skills/aideui-skill/references/components/preview-card.md
 
 # preview-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/preview-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/preview-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PreviewCard (value)
@@ -13103,7 +18985,7 @@ Source: skills/aideui-skill/references/components/product-row.md
 
 # product-row
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/product-row.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/product-row.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProductRow (value)
@@ -13130,7 +19012,7 @@ Source: skills/aideui-skill/references/components/profile-card.md
 
 # profile-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/profile-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/profile-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProfileCard (value)
@@ -13171,11 +19053,63 @@ export type ProfileCardSurface = "default" | "onColoredBg";
 
 ---
 
+Source: skills/aideui-skill/references/components/profile-menu.md
+
+# profile-menu
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/profile-menu.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ProfileMenu (value)
+
+```ts
+({ trigger, motion, name, email, avatar, items, setup, locale, className }: ProfileMenuProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `name` | 是 | `string` |  |
+| `email` | 是 | `string` |  |
+| `trigger` | 否 | `ReactElement<unknown, string \| JSXElementConstructor<any>> \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `avatar` | 否 | `ReactNode` |  |
+| `items` | 是 | `readonly { label: string; icon?: ReactNode; badge?: string; onSelect: () => void; }[]` |  |
+| `setup` | 否 | `{ completed: number; total: number; next?: { label: string; onSelect: () => void; }; } \| undefined` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ProfileMenuProps (type)
+
+```ts
+export interface ProfileMenuProps {
+  name: string;
+  email: string;
+  trigger?: ReactElement;
+  motion?: MotionPreference;
+  avatar?: ReactNode;
+  items: readonly {
+    label: string;
+    icon?: ReactNode;
+    badge?: string;
+    onSelect: () => void;
+  }[];
+  setup?: {
+    completed: number;
+    total: number;
+    next?: { label: string; onSelect: () => void };
+  };
+  locale?: "zh" | "en";
+  className?: string;
+}
+```
+
+---
+
 Source: skills/aideui-skill/references/components/progress-bar.md
 
 # progress-bar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-bar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-bar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProgressBar (value)
@@ -13238,7 +19172,7 @@ Source: skills/aideui-skill/references/components/progress-card.md
 
 # progress-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProgressCard (value)
@@ -13272,7 +19206,7 @@ Source: skills/aideui-skill/references/components/progress-stat-card.md
 
 # progress-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-stat-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/progress-stat-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProgressStatCard (value)
@@ -13317,11 +19251,54 @@ export type ProgressStatCardProps = Parameters<typeof ProgressStatCard>[0];
 
 ---
 
+Source: skills/aideui-skill/references/components/progress-tracker.md
+
+# progress-tracker
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/progress-tracker.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ProgressTracker (value)
+
+```ts
+({ items, defaultCompleted, autoPlay, onChange, title, locale, motion, className }: ProgressTrackerProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `items` | 是 | `{ id: string; label: string; }[]` |  |
+| `defaultCompleted` | 否 | `string[] \| undefined` |  |
+| `autoPlay` | 否 | `boolean \| undefined` | Demonstrate completion in order. Manual edits pause playback. |
+| `onChange` | 否 | `((completed: string[]) => void) \| undefined` | Called only for manual changes, never for animated previews. |
+| `title` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ProgressTrackerProps (type)
+
+```ts
+export type ProgressTrackerProps = {
+  items: { id: string; label: string }[];
+  defaultCompleted?: string[];
+  /** Demonstrate completion in order. Manual edits pause playback. */
+  autoPlay?: boolean;
+  /** Called only for manual changes, never for animated previews. */
+  onChange?: (completed: string[]) => void;
+  title?: ReactNode;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/project-card.md
 
 # project-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/project-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/project-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ProjectCard (value)
@@ -13361,11 +19338,184 @@ export type ProjectCardColor =
 
 ---
 
+Source: skills/aideui-skill/references/components/project-task-card.md
+
+# project-task-card
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/project-task-card.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ProjectTask (type)
+
+```ts
+export type ProjectTask = { id: string; title: string; member: string; done: boolean };
+```
+
+## ProjectTaskCard (value)
+
+```ts
+({ title, due, tasks, status, onStatusChange, onToggle, onOpen, locale, className }: ProjectTaskCardProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `due` | 是 | `string` |  |
+| `tasks` | 是 | `ProjectTask[]` |  |
+| `status` | 是 | `"done" \| "running" \| "planned"` |  |
+| `onStatusChange` | 是 | `(status: ProjectTaskCardProps["status"]) => void` |  |
+| `onToggle` | 是 | `(id: string) => void` |  |
+| `onOpen` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ProjectTaskCardProps (type)
+
+```ts
+export type ProjectTaskCardProps = {
+  title: string;
+  due: string;
+  tasks: ProjectTask[];
+  status: "planned" | "running" | "done";
+  onStatusChange: (status: ProjectTaskCardProps["status"]) => void;
+  onToggle: (id: string) => void;
+  onOpen?: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 悬停或点击展开任务，通过分段进度环、成员筛选和状态选择器核对项目进展。
+- 用于单项目任务交互。概览卡片继续用 ProjectCard。
+
+---
+
+Source: skills/aideui-skill/references/components/prompt-history.md
+
+# prompt-history
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/prompt-history.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## PromptHistory (value)
+
+```ts
+({ title, items, summary, onSelect, onResend, locale, className }: PromptHistoryProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `items` | 是 | `PromptHistoryItem[]` |  |
+| `summary` | 否 | `string \| undefined` |  |
+| `onSelect` | 是 | `(itemId: string, versionId: string) => void` |  |
+| `onResend` | 是 | `(itemId: string, sourceId: string, text: string) => void` | Append a new version to this prompt, keeping the source and its response. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## PromptHistoryItem (type)
+
+```ts
+export type PromptHistoryItem = {
+  id: string;
+  current: string;
+  versions: PromptRevision[];
+};
+```
+
+## PromptHistoryProps (type)
+
+```ts
+export type PromptHistoryProps = {
+  title: string;
+  items: PromptHistoryItem[];
+  summary?: string;
+  onSelect: (itemId: string, versionId: string) => void;
+  /** Append a new version to this prompt, keeping the source and its response. */
+  onResend: (itemId: string, sourceId: string, text: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## PromptRevision (type)
+
+```ts
+export type PromptRevision = {
+  id: string;
+  text: string;
+  file?: string;
+  cost?: string;
+  answer?: string;
+};
+```
+
+## 选型
+
+- 在原位置修改并重发提示词，保留历史版本和对应回答。
+- 重发回调接收条目 ID、源版本 ID 和新文本。追加版本并更新 current，保留旧版本供切回。
+
+---
+
+Source: skills/aideui-skill/references/components/prompt-library.md
+
+# prompt-library
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/prompt-library.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## PromptLibrary (value)
+
+```ts
+({ prompts, onUse, onCopy, locale, className }: PromptLibraryProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `prompts` | 是 | `SavedPrompt[]` |  |
+| `onUse` | 是 | `(text: string, prompt: SavedPrompt) => void` |  |
+| `onCopy` | 否 | `((text: string) => void \| Promise<void>) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## PromptLibraryProps (type)
+
+```ts
+export type PromptLibraryProps = {
+  prompts: SavedPrompt[];
+  onUse: (text: string, prompt: SavedPrompt) => void;
+  onCopy?: (text: string) => void | Promise<void>;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## SavedPrompt (type)
+
+```ts
+export type SavedPrompt = {
+  id: string;
+  title: string;
+  category?: string;
+  /** Single braces denote inline variables. Repeated names share one value. */
+  template: string;
+};
+```
+
+## 选型
+
+- 需要从常用模板生成完整指令时，使用 `PromptLibrary`。用单层花括号标记变量，如“整理{项目}的{季度}摘要”。
+- 同一模板中同名变量同步更新。全部填好才能复制或使用，宿主通过 `onUse` 接收文本和所选模板。
+
+---
+
 Source: skills/aideui-skill/references/components/question.md
 
 # question
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/question.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/question.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ChoiceAnswer (type)
@@ -13536,17 +19686,79 @@ export type QuestionProps = {
 
 ---
 
+Source: skills/aideui-skill/references/components/rate-limit-planner.md
+
+# rate-limit-planner
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/rate-limit-planner.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## PlannedRun (type)
+
+```ts
+export type PlannedRun = {
+  id: string;
+  label: string;
+  /** Minutes from midnight, snapped to the nearest quarter hour. */
+  start: number;
+  /** Minutes, rounded up to whole quarter hours. */
+  duration: number;
+  /** Constant tokens per minute while active. */
+  rate: number;
+};
+```
+
+## RateLimitPlanner (value)
+
+```ts
+({ title, runs, limit, onChange, onAdd, locale, motion, className }: RateLimitPlannerProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `runs` | 是 | `PlannedRun[]` |  |
+| `limit` | 是 | `number` |  |
+| `onChange` | 是 | `(runs: PlannedRun[]) => void` |  |
+| `onAdd` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## RateLimitPlannerProps (type)
+
+```ts
+export type RateLimitPlannerProps = {
+  title?: ReactNode;
+  runs: PlannedRun[];
+  limit: number;
+  onChange: (runs: PlannedRun[]) => void;
+  onAdd?: () => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `RateLimitPlanner` 预估一天内的并发负载。每个任务按恒定的每分钟用量计算，日内按 15 分钟对齐，跨日任务需先拆分。
+- 拖动或用方向键调整开始时间。自动错峰按用量从高到低安排任务，仅当预计峰值下降时改变排程，仍可能存在超限时段。
+- `onChange` 返回新排程，是否持久化由宿主决定。
+
+---
+
 Source: skills/aideui-skill/references/components/rating-stars.md
 
 # rating-stars
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/rating-stars.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/rating-stars.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## RatingStars (value)
 
 ```ts
-({ value, total, showValue, size, className, onChange, readOnly, disabled: ownDisabled, locale, ariaLabel, motion }: { value: number; total?: number; showValue?: boolean; size?: RatingStarsSize; className?: string; onChange?: (value: number) => void; readOnly?: boolean; disabled?: boolean; locale?: "zh" | "en"; ariaLabel?: string; motion?: MotionPreference; }) => JSX.Element
+({ value, total, showValue, size, className, onChange, readOnly, disabled: ownDisabled, locale, ariaLabel, clearable, motion }: { value: number; total?: number; showValue?: boolean; size?: RatingStarsSize; className?: string; onChange?: (value: number) => void; clearable?: boolean; readOnly?: boolean; disabled?: boolean; locale?: "zh" | "en"; ariaLabel?: string; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13557,6 +19769,7 @@ Source: skills/aideui-skill/references/components/rating-stars.md
 | `size` | 否 | `RatingStarsSize \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `onChange` | 否 | `((value: number) => void) \| undefined` | Omit to keep the original read-only rating. |
+| `clearable` | 否 | `boolean \| undefined` |  |
 | `readOnly` | 否 | `boolean \| undefined` |  |
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
@@ -13569,9 +19782,118 @@ Source: skills/aideui-skill/references/components/rating-stars.md
 export type RatingStarsSize = "sm" | "md" | "lg";
 ```
 
+## RatingThumbs (value)
+
+```ts
+({ value, onChange, disabled: ownDisabled, locale }: { value: "up" | "down" | null; onChange: (value: "up" | "down" | null) => void; disabled?: boolean; locale?: "zh" | "en"; }) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `value` | 是 | `"up" \| "down" \| null` |  |
+| `onChange` | 是 | `(value: "up" \| "down" \| null) => void` |  |
+| `disabled` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+
 ## 选型建议
 
 <!-- 待补：什么场景用这个 -->
+
+---
+
+Source: skills/aideui-skill/references/components/reaction-bar.md
+
+# reaction-bar
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/reaction-bar.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ReactionBar (value)
+
+```ts
+({ counts, active, onToggle, locale, className }: ReactionBarProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `counts` | 是 | `Partial<Record<ReactionKind, number>>` |  |
+| `active` | 是 | `ReactionKind[]` |  |
+| `onToggle` | 是 | `(kind: ReactionKind, next: boolean) => void` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ReactionBarProps (type)
+
+```ts
+export type ReactionBarProps = {
+  counts: Partial<Record<ReactionKind, number>>;
+  active: ReactionKind[];
+  onToggle: (kind: ReactionKind, next: boolean) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ReactionKind (type)
+
+```ts
+export type ReactionKind = "like" | "comment" | "repost" | "share";
+```
+
+## 选型
+
+- 在同一行展示点赞、评论、转发和分享，计数逐位滚动。
+- 由调用方控制 active 与 counts。省略某个计数时只显示图标。对外分享应先由业务页面确认对象和范围。
+
+---
+
+Source: skills/aideui-skill/references/components/reasoning-summary.md
+
+# reasoning-summary
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/reasoning-summary.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ReasoningActivity (type)
+
+```ts
+export type ReasoningActivity = {
+  id: string;
+  label: string;
+  category: string;
+  model: string;
+  durationMs: number;
+  sources?: ReasoningSource[];
+};
+```
+
+## ReasoningSummary (value)
+
+```ts
+({ steps, locale, className }: ReasoningSummaryProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `steps` | 是 | `ReasoningActivity[]` | Chronological public activity records, one per segment. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ReasoningSummaryProps (type)
+
+```ts
+export type ReasoningSummaryProps = {
+  /** Chronological public activity records, one per segment. */
+  steps: ReasoningActivity[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 回答结束后，需要解释各类工作花了多久、查过哪些资料时，使用 `ReasoningSummary`。按顺序传入用户可见的步骤和耗时。
+- 总时长按步骤累加。并发任务应先在宿主中处理时间重叠，避免把累计工时误读为实际等待时间。
 
 ---
 
@@ -13579,13 +19901,13 @@ Source: skills/aideui-skill/references/components/recommendation-card.md
 
 # recommendation-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/recommendation-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/recommendation-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## RecommendationCard (value)
 
 ```ts
-({ title, locale, body, confidence, confidenceLabel, alternatives, acceptLabel, onAccept, onSelectAlternative, confidenceLabels, alternativesLabel, className, }: { title: string; locale?: "zh" | "en"; body: string; confidence?: RecommendationConfidence; confidenceLabel?: string; alternatives?: RecommendationOption[]; acceptLabel?: string; onAccept?: () => void; onSelectAlternative?: (id: string) => void; confidenceLabels?: Partial<Record<RecommendationConfidence, string>>; alternativesLabel?: string; className?: string; }) => JSX.Element
+({ title, locale, body, confidence, confidenceLabel, alternatives, selectedAlternativeId, acceptLabel, onAccept, accepted, onUndo, compact, onSelectAlternative, confidenceLabels, alternativesLabel, className, }: { title: string; locale?: "zh" | "en"; body: string; confidence?: RecommendationConfidence; confidenceLabel?: string; alternatives?: RecommendationOption[]; selectedAlternativeId?: string; acceptLabel?: string; accepted?: boolean; onUndo?: () => void; compact?: boolean; onAccept?: () => void; onSelectAlternative?: (id: string) => void; confidenceLabels?: Partial<Record<RecommendationConfidence, string>>; alternativesLabel?: string; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13596,7 +19918,11 @@ Source: skills/aideui-skill/references/components/recommendation-card.md
 | `confidence` | 否 | `RecommendationConfidence \| undefined` |  |
 | `confidenceLabel` | 否 | `string \| undefined` |  |
 | `alternatives` | 否 | `RecommendationOption[] \| undefined` |  |
+| `selectedAlternativeId` | 否 | `string \| undefined` |  |
 | `acceptLabel` | 否 | `string \| undefined` |  |
+| `accepted` | 否 | `boolean \| undefined` |  |
+| `onUndo` | 否 | `(() => void) \| undefined` |  |
+| `compact` | 否 | `boolean \| undefined` |  |
 | `onAccept` | 否 | `(() => void) \| undefined` |  |
 | `onSelectAlternative` | 否 | `((id: string) => void) \| undefined` |  |
 | `confidenceLabels` | 否 | `Partial<Record<RecommendationConfidence, string>> \| undefined` |  |
@@ -13628,13 +19954,242 @@ export type RecommendationOption = {
 - 要用户确认执行 → `Approval`
 - 几个平级选项让用户挑 → `Question`
 
+使用 compact 收起备选，切换后同步更新正文和置信度。由调用方保存 accepted 并通过 onUndo 恢复选择。
+
+---
+
+Source: skills/aideui-skill/references/components/repo-map.md
+
+# repo-map
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/repo-map.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## RepoAgent (type)
+
+```ts
+export type RepoAgent = { id: string; name: string; path?: string };
+```
+
+## RepoFile (type)
+
+```ts
+export type RepoFile = { path: string; lines: number; additions?: number; deletions?: number; editors?: string[] };
+```
+
+## RepoMap (value)
+
+```ts
+({ title, files, agents, locale, className }: RepoMapProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `files` | 是 | `RepoFile[]` |  |
+| `agents` | 是 | `RepoAgent[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## RepoMapProps (type)
+
+```ts
+export type RepoMapProps = { title: ReactNode; files: RepoFile[]; agents: RepoAgent[]; locale?: AgentLocale; className?: string };
+```
+
+## 选型
+
+- 用 `RepoMap` 展示文件行数和改动。文件 path 唯一，editors 保留修改者，智能体 path 表示当前所在文件。
+- 点击智能体淡化无关文件，使用方向键切换文件，Home 和 End 到首尾，Esc 关闭详情。
+
+---
+
+Source: skills/aideui-skill/references/components/rerank-list.md
+
+# rerank-list
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/rerank-list.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## RerankChunk (type)
+
+```ts
+export type RerankChunk = {
+  id: string;
+  title: string;
+  excerpt: string;
+  similarity: number;
+  relevance: number;
+};
+```
+
+## RerankList (value)
+
+```ts
+({ query, chunks, keep, evaluated, paused, onPauseChange, locale, motion, className }: RerankListProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `query` | 是 | `ReactNode` |  |
+| `chunks` | 是 | `RerankChunk[]` |  |
+| `keep` | 是 | `number` | Top results included in the prompt. |
+| `evaluated` | 否 | `number \| undefined` | Number of chunks evaluated in retrieval order. Defaults to all. |
+| `paused` | 否 | `boolean \| undefined` |  |
+| `onPauseChange` | 否 | `((paused: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## RerankListProps (type)
+
+```ts
+export type RerankListProps = {
+  query: ReactNode;
+  chunks: RerankChunk[];
+  /** Top results included in the prompt. */
+  keep: number;
+  /** Number of chunks evaluated in retrieval order. Defaults to all. */
+  evaluated?: number;
+  paused?: boolean;
+  onPauseChange?: (paused: boolean) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `RerankList` 比较检索结果的初始相似度和重排相关度。两种分数均按 0 到 1 传入。
+- `evaluated` 表示按原始检索顺序已完成打分的片段数。未完成的片段暂按相似度排列。
+- 暂停或完成后可展开片段，用上下键逐条检查。`keep` 控制提示词选取数量。
+
+---
+
+Source: skills/aideui-skill/references/components/response-stream.md
+
+# response-stream
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/response-stream.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ResponseStream (value)
+
+```ts
+({ question, text, queue, onRemove, className, locale, ...controls }: ResponseStreamProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `status` | 是 | `RunStatus` |  |
+| `activity` | 否 | `string \| undefined` | What the agent is doing now, e.g. "正在核对 3 张发票". |
+| `startedAt` | 否 | `number \| Date \| undefined` |  |
+| `duration` | 否 | `number \| undefined` |  |
+| `error` | 否 | `string \| undefined` | Shown when failed. |
+| `onStop` | 否 | `(() => void) \| undefined` |  |
+| `onResume` | 否 | `(() => void) \| undefined` | Continue a stopped run from where it stopped. |
+| `onRetry` | 否 | `(() => void) \| undefined` |  |
+| `onDismiss` | 否 | `(() => void) \| undefined` |  |
+| `onQueue` | 否 | `((note: string) => void) \| undefined` | Enable the integrated composer. Alt/Option + Enter queues a later turn. |
+| `mode` | 否 | `"chat" \| "act" \| undefined` | Host-controlled run mode. Changing the UI alone never grants write permission. |
+| `onModeChange` | 否 | `((mode: "chat" \| "act") => void) \| undefined` |  |
+| `onSteer` | 否 | `((note: string) => void) \| undefined` | Provide additional instructions to the current run. |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `question` | 是 | `string` |  |
+| `text` | 是 | `string` | Exact prefix delivered by the transport. Retain this value on interruption and append on resume. |
+| `queue` | 否 | `QueuedPrompt[] \| undefined` |  |
+| `onRemove` | 否 | `((id: string) => void) \| undefined` |  |
+
+## ResponseStreamProps (type)
+
+```ts
+export type ResponseStreamProps = RunControlsProps & {
+  question: string;
+  /** Exact prefix delivered by the transport. Retain this value on interruption and append on resume. */
+  text: string;
+  queue?: QueuedPrompt[];
+  onRemove?: (id: string) => void;
+};
+```
+
+## 选型
+
+- 需要把问题、逐步接收的回答、运行控制与下一问队列放在一起时，使用 `ResponseStream`。
+- 停止和失败时保留当前文本和断点。继续或重试时从已确认位置追加，完成后按顺序取出下一问。由宿主维护每轮记录。
+
+---
+
+Source: skills/aideui-skill/references/components/review-center.md
+
+# review-center
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/review-center.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ReviewCenter (value)
+
+```ts
+({ title, pending, reviewed, onReview, onUndo, busy, locale, className }: ReviewCenterProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 否 | `ReactNode` |  |
+| `pending` | 是 | `ReviewRequest[]` | Host removes an item only after the decision is recorded. |
+| `reviewed` | 是 | `number` |  |
+| `onReview` | 是 | `(result: ReviewResult) => void` |  |
+| `onUndo` | 否 | `(() => void) \| undefined` | Supply only when undo is available. |
+| `busy` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ReviewCenterProps (type)
+
+```ts
+export type ReviewCenterProps = {
+  title?: ReactNode;
+  /** Host removes an item only after the decision is recorded. */
+  pending: ReviewRequest[];
+  reviewed: number;
+  onReview: (result: ReviewResult) => void;
+  /** Supply only when undo is available. */
+  onUndo?: () => void;
+  busy?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ReviewRequest (type)
+
+```ts
+export type ReviewRequest = {
+  id: string;
+  title: string;
+  source?: string;
+  risk: ApprovalRisk;
+  content: string;
+  /** First exact match in content is highlighted. */
+  flag?: { excerpt: string; note: string };
+};
+```
+
+## ReviewResult (type)
+
+```ts
+export type ReviewResult = { id: string; action: "approve" | "reject"; content: string; reason?: string };
+```
+
 ---
 
 Source: skills/aideui-skill/references/components/review-item.md
 
 # review-item
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/review-item.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/review-item.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ReviewItem (value)
@@ -13687,17 +20242,303 @@ Source: skills/aideui-skill/references/components/review-item.md
 
 ---
 
+Source: skills/aideui-skill/references/components/rewind-branches.md
+
+# rewind-branches
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/rewind-branches.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## RewindAttempt (type)
+
+```ts
+export type RewindAttempt = {
+  id: string;
+  name: string;
+  start: number;
+  from?: { attempt: string; checkpoint: string };
+  checkpoints: { id: string; label: string; at: number; tokens: number }[];
+};
+```
+
+## RewindBranches (value)
+
+```ts
+({ title, attempts, now, duration, capacity, locale, className }: RewindBranchesProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `attempts` | 是 | `RewindAttempt[]` |  |
+| `now` | 是 | `number` |  |
+| `duration` | 是 | `number` |  |
+| `capacity` | 是 | `number` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## RewindBranchesProps (type)
+
+```ts
+export type RewindBranchesProps = {
+  title: ReactNode;
+  attempts: RewindAttempt[];
+  now: number;
+  duration: number;
+  capacity: number;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `RewindBranches` 展示检查点回退。尝试按开始时间排序，检查点时间均从运行起点算起，单位为毫秒，tokens 为每个检查点的增量。
+- from 指向父尝试和检查点。回退后仅保留祖先分支至对应检查点的上下文，聚焦尝试名查看祖先。
+
+---
+
+Source: skills/aideui-skill/references/components/root-cause-tree.md
+
+# root-cause-tree
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/root-cause-tree.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CauseNode (type)
+
+```ts
+export type CauseNode = {
+  id: string;
+  label: string;
+  source?: string;
+  state: "failure" | "pending" | "checking" | "excluded" | "confirmed";
+  evidence?: ReactNode;
+  operator?: "AND" | "OR";
+  children?: CauseNode[];
+};
+```
+
+## RootCauseTree (value)
+
+```ts
+({ title, root, locale, className }: RootCauseTreeProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `root` | 是 | `CauseNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## RootCauseTreeProps (type)
+
+```ts
+export type RootCauseTreeProps = {
+  title: ReactNode;
+  root: CauseNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `RootCauseTree` 展示故障与假设的关系。状态由宿主检查结果驱动，AND 和 OR 描述子假设关系。
+- 上下键访问父子节点，左右键切换同层节点。按 Enter 展开证据，Esc 收起。未检查或检查中不会展示结论。
+
+---
+
+Source: skills/aideui-skill/references/components/run-transit.md
+
+# run-transit
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/run-transit.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## RunTransit (value)
+
+```ts
+({ title, from, to, progress, remaining, state, href, locale, motion, className }: RunTransitProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `from` | 是 | `{ name: string; region?: string; }` |  |
+| `to` | 是 | `{ name: string; region?: string; }` |  |
+| `progress` | 是 | `number` |  |
+| `remaining` | 否 | `number \| undefined` | Host updates the estimate in seconds. |
+| `state` | 否 | `"failed" \| "running" \| "completed" \| undefined` |  |
+| `href` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## RunTransitProps (type)
+
+```ts
+export type RunTransitProps = {
+  title: ReactNode;
+  from: { name: string; region?: string };
+  to: { name: string; region?: string };
+  progress: number;
+  /** Host updates the estimate in seconds. */
+  remaining?: number;
+  state?: "running" | "completed" | "failed";
+  href?: string;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `RunTransit` 展示跨系统迁移、批量导入等有明确起点和终点的任务。
+- 宿主更新百分比和剩余秒数。失败时保留最后的进度并停止光带，完成时填满。
+- 可提供 `href` 跳转至运行明细。
+
+---
+
+Source: skills/aideui-skill/references/components/run-window.md
+
+# run-window
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/run-window.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## RunInterval (type)
+
+```ts
+export type RunInterval = { start: number; end: number };
+```
+
+## RunWindow (value)
+
+```ts
+({ title, label, range, value, step, now, onChange, href, locale, motion, className }: RunWindowProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `label` | 是 | `string` |  |
+| `range` | 是 | `RunInterval` | Minute offsets, within one day. |
+| `value` | 是 | `RunInterval` |  |
+| `step` | 否 | `number \| undefined` |  |
+| `now` | 否 | `number \| undefined` |  |
+| `onChange` | 是 | `(interval: RunInterval) => void` |  |
+| `href` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## RunWindowProps (type)
+
+```ts
+export type RunWindowProps = {
+  title: ReactNode;
+  label: string;
+  /** Minute offsets, within one day. */
+  range: RunInterval;
+  value: RunInterval;
+  step?: number;
+  now?: number;
+  onChange: (interval: RunInterval) => void;
+  href?: string;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `RunWindow` 设置一天内单个任务允许运行的时段。所有时间都按从零点起算的分钟数传入。
+- `range` 指定可选区间，`step` 从区间起点开始对齐。中间手柄移动整个时段，左右手柄分别调整开始和结束时间。
+- 可用左右键按步长移动，Home 和 End 到达边界，拖动途中按 Esc 取消。
+
+---
+
+Source: skills/aideui-skill/references/components/scheduled-runs.md
+
+# scheduled-runs
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/scheduled-runs.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## RunAllocation (type)
+
+```ts
+export type RunAllocation = {
+  taskId: string;
+  usage: number;
+  /** Zero-based session in day order. -1 denotes the backlog. */
+  session: number;
+};
+```
+
+## ScheduledRuns (value)
+
+```ts
+({ days, hours, tasks, initial, onChange, title, locale, className }: ScheduledRunsProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `days` | 是 | `string[]` |  |
+| `hours` | 否 | `number[] \| undefined` | Starting hours in local time, in ascending order. |
+| `tasks` | 是 | `ScheduledTask[]` |  |
+| `initial` | 否 | `RunAllocation[] \| undefined` | Initial placement. Remount with a new key for a different task set. |
+| `onChange` | 否 | `((schedule: RunAllocation[]) => void) \| undefined` |  |
+| `title` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ScheduledRunsProps (type)
+
+```ts
+export type ScheduledRunsProps = {
+  days: string[];
+  /** Starting hours in local time, in ascending order. */
+  hours?: number[];
+  tasks: ScheduledTask[];
+  /** Initial placement. Remount with a new key for a different task set. */
+  initial?: RunAllocation[];
+  onChange?: (schedule: RunAllocation[]) => void;
+  title?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## ScheduledTask (type)
+
+```ts
+export type ScheduledTask = {
+  id: string;
+  label: string;
+  detail?: string;
+  /** Positive integer usage points. Each five-hour session holds 100 points. */
+  usage: number;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/scroll-area.md
 
 # scroll-area
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/scroll-area.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/scroll-area.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ScrollArea (value)
 
 ```ts
-({ children, orientation, maxHeight, height, className, contentClassName, ariaLabel, }: ScrollAreaProps) => JSX.Element
+({ children, orientation, maxHeight, height, className, contentClassName, ariaLabel, fadeEdges, focusOnOverflow, }: ScrollAreaProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13709,6 +20550,8 @@ Source: skills/aideui-skill/references/components/scroll-area.md
 | `className` | 否 | `string \| undefined` |  |
 | `contentClassName` | 否 | `string \| undefined` | Class for the inner content wrapper. |
 | `ariaLabel` | 否 | `string \| undefined` | Accessible name; set it when the area holds important content (it becomes focusable). |
+| `fadeEdges` | 否 | `boolean \| undefined` | Fade only edges that have more content in that direction. |
+| `focusOnOverflow` | 否 | `boolean \| undefined` | Limit tab stops to overflowing viewports, even when labelled. |
 
 ## ScrollAreaOrientation (type)
 
@@ -13732,6 +20575,10 @@ export interface ScrollAreaProps {
   contentClassName?: string;
   /** Accessible name; set it when the area holds important content (it becomes focusable). */
   ariaLabel?: string;
+  /** Fade only edges that have more content in that direction. */
+  fadeEdges?: boolean;
+  /** Limit tab stops to overflowing viewports, even when labelled. */
+  focusOnOverflow?: boolean;
 }
 ```
 
@@ -13741,7 +20588,7 @@ Source: skills/aideui-skill/references/components/select-option.md
 
 # select-option
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/select-option.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/select-option.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SelectOption (value)
@@ -13894,13 +20741,13 @@ Source: skills/aideui-skill/references/components/selection-control.md
 
 # selection-control
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/selection-control.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/selection-control.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckboxWithLabel (value)
 
 ```ts
-({ checked, motion, onChange, label, color, checkboxPosition, icon, avatar, dotColor, disabled: ownDisabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
+({ checked, motion, onChange, label, description, errorMessage, card, color, checkboxPosition, icon, avatar, dotColor, disabled: ownDisabled, name, value, className, }: { checked?: boolean; motion?: MotionPreference; onChange?: (checked: boolean) => void; name?: string; value?: string; label: string; description?: string; errorMessage?: string; card?: boolean; color?: ControlColor; checkboxPosition?: "left" | "right"; icon?: ReactNode; avatar?: string; dotColor?: string; disabled?: boolean; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13911,6 +20758,9 @@ Source: skills/aideui-skill/references/components/selection-control.md
 | `name` | 否 | `string \| undefined` | Form field name; submits `value` (default "on") when checked. |
 | `value` | 否 | `string \| undefined` |  |
 | `label` | 是 | `string` |  |
+| `description` | 否 | `string \| undefined` |  |
+| `errorMessage` | 否 | `string \| undefined` |  |
+| `card` | 否 | `boolean \| undefined` |  |
 | `color` | 否 | `FormAccentColor \| undefined` |  |
 | `checkboxPosition` | 否 | `"left" \| "right" \| undefined` |  |
 | `icon` | 否 | `ReactNode` |  |
@@ -13960,7 +20810,7 @@ export type ControlColor = FormAccentColor;
 ## Toggle (value)
 
 ```ts
-({ checked, defaultChecked, motion, onChange, color, disabled: ownDisabled, size, ariaLabel, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
+({ checked, defaultChecked, motion, onChange, color, disabled: ownDisabled, size, ariaLabel, descriptionId, draggable, thumbIcon, name, value, }: ToggleProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13973,6 +20823,7 @@ export type ControlColor = FormAccentColor;
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `descriptionId` | 否 | `string \| undefined` |  |
 | `draggable` | 否 | `boolean \| undefined` | Allow dragging the thumb; clicking and keyboard activation remain available. |
 | `thumbIcon` | 否 | `ReactNode` |  |
 | `name` | 否 | `string \| undefined` | Form field name; submits `value` (default "on") when on. |
@@ -13991,6 +20842,7 @@ export type ToggleProps = {
   disabled?: boolean;
   size?: "sm" | "md";
   ariaLabel?: string;
+  descriptionId?: string;
   /** Allow dragging the thumb; clicking and keyboard activation remain available. */
   draggable?: boolean;
   thumbIcon?: ReactNode;
@@ -14002,11 +20854,58 @@ export type ToggleProps = {
 
 ---
 
+Source: skills/aideui-skill/references/components/self-review-loop.md
+
+# self-review-loop
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/self-review-loop.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ReviewRound (type)
+
+```ts
+export type ReviewRound = { draft: string; critique: string; score: number };
+```
+
+## SelfReviewLoop (value)
+
+```ts
+({ rounds, threshold, limit, title, motion, locale, className }: SelfReviewLoopProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `rounds` | 是 | `ReviewRound[]` |  |
+| `threshold` | 是 | `number` | First score at or above this value ends the review. |
+| `limit` | 否 | `number \| undefined` | Defaults to the number of supplied rounds. |
+| `title` | 否 | `ReactNode` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## SelfReviewLoopProps (type)
+
+```ts
+export type SelfReviewLoopProps = {
+  rounds: ReviewRound[];
+  /** First score at or above this value ends the review. */
+  threshold: number;
+  /** Defaults to the number of supplied rounds. */
+  limit?: number;
+  title?: ReactNode;
+  motion?: MotionPreference;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/sidebar-menu.md
 
 # sidebar-menu
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/sidebar-menu.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/sidebar-menu.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SidebarMenu (value)
@@ -14081,7 +20980,7 @@ Source: skills/aideui-skill/references/components/sidebar-popovers.md
 
 # sidebar-popovers
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/sidebar-popovers.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/layouts/sidebar-popovers.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AppSwitcherDropdown (value)
@@ -14132,7 +21031,7 @@ Source: skills/aideui-skill/references/components/slider.md
 
 # slider
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/slider.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/slider.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Slider (value)
@@ -14191,7 +21090,7 @@ Source: skills/aideui-skill/references/components/small-calendar.md
 
 # small-calendar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-calendar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-calendar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SmallCalendar (value)
@@ -14233,7 +21132,7 @@ Source: skills/aideui-skill/references/components/small-daily-calendar.md
 
 # small-daily-calendar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-daily-calendar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/small-daily-calendar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## DailyEvent (type)
@@ -14279,7 +21178,7 @@ Source: skills/aideui-skill/references/components/smooth-line-chart.md
 
 # smooth-line-chart
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/smooth-line-chart.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/charts/smooth-line-chart.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SmoothLineChart (value)
@@ -14311,11 +21210,65 @@ Source: skills/aideui-skill/references/components/smooth-line-chart.md
 
 ---
 
+Source: skills/aideui-skill/references/components/source-map.md
+
+# source-map
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/source-map.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## SourceMap (value)
+
+```ts
+({ title, text, fields, locale, className }: SourceMapProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `text` | 是 | `string` |  |
+| `fields` | 是 | `SourceMapField[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## SourceMapField (type)
+
+```ts
+export type SourceMapField = {
+  id: string;
+  type: string;
+  value?: string | number;
+  quote?: string;
+  /** Required when the quote occurs more than once. */
+  offset?: number;
+  pending?: boolean;
+};
+```
+
+## SourceMapProps (type)
+
+```ts
+export type SourceMapProps = {
+  title: ReactNode;
+  text: string;
+  fields: SourceMapField[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 从结构化字段回看原文，缺少依据时保留空值。
+- quote 必须与原文一致，重复引文请传 offset。需要逐项更正时使用 ExtractionReview。
+
+---
+
 Source: skills/aideui-skill/references/components/split-button.md
 
 # split-button
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/split-button.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/split-button.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SplitButton (value)
@@ -14689,7 +21642,7 @@ Source: skills/aideui-skill/references/components/splitter.md
 
 # splitter
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/splitter.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/splitter.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Splitter (value)
@@ -14740,17 +21693,56 @@ export interface SplitterProps {
 
 ---
 
+Source: skills/aideui-skill/references/components/spreadsheet-table.md
+
+# spreadsheet-table
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/spreadsheet-table.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## SpreadsheetTable (value)
+
+```ts
+({ title, headers, defaultRows, onChange, renderCell, locale }: SpreadsheetTableProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `headers` | 是 | `readonly string[]` | Keep the column order fixed for this sheet. |
+| `defaultRows` | 是 | `readonly (readonly string[])[]` | Initial text values, one array per row. Remount to replace the dataset. |
+| `onChange` | 否 | `((rows: string[][]) => void) \| undefined` |  |
+| `renderCell` | 否 | `((value: string, column: number) => ReactNode) \| undefined` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+
+## SpreadsheetTableProps (type)
+
+```ts
+export type SpreadsheetTableProps = {
+  title: string;
+  /** Keep the column order fixed for this sheet. */
+  headers: readonly string[];
+  /** Initial text values, one array per row. Remount to replace the dataset. */
+  defaultRows: readonly (readonly string[])[];
+  onChange?: (rows: string[][]) => void;
+  renderCell?: (value: string, column: number) => ReactNode;
+  locale?: "zh" | "en";
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/stat-card.md
 
 # stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stat-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stat-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## StatCard (value)
 
 ```ts
-({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
+({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, lowerIsBetter, chart, chartPosition, href, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" | "beside"; href?: string; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14763,6 +21755,10 @@ Source: skills/aideui-skill/references/components/stat-card.md
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `trend` | 否 | `string \| undefined` |  |
 | `trendDirection` | 否 | `TrendDirection \| undefined` |  |
+| `lowerIsBetter` | 否 | `boolean \| undefined` | Invert the trend colors without changing the direction arrow. |
+| `chart` | 否 | `ReactNode` |  |
+| `chartPosition` | 否 | `"below" \| "beside" \| undefined` |  |
+| `href` | 否 | `string \| undefined` | Link the card title and surface to the metric detail. |
 | `subtitle` | 否 | `string \| undefined` |  |
 | `theme` | 否 | `StatCardTheme \| undefined` |  |
 | `size` | 否 | `"lg" \| "sm" \| "wide" \| undefined` |  |
@@ -14792,13 +21788,17 @@ export type StatCardProps = Parameters<typeof StatCard>[0];
 
 看板使用 `density="compact"`，不要复制私有 `!important` 覆盖。省略 density 保持默认外观；完整九类卡片对照见 `/cases/dashboard-kit`。公开类型 `CardDensity` 与对应 `*Props` 可从 core 导入。
 
+## 用量趋势
+
+- lowerIsBetter 翻转趋势颜色，方向仍表示实际变化。自定义图表可传 chart，chartPosition 可设为 beside，href 可链接至明细。
+
 ---
 
 Source: skills/aideui-skill/references/components/stepper.md
 
 # stepper
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stepper.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stepper.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Stepper (value)
@@ -14839,11 +21839,56 @@ export type StepperItem = { id: string; label: string; description?: string; ico
 
 ---
 
+Source: skills/aideui-skill/references/components/stepper-form.md
+
+# stepper-form
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/stepper-form.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## StepperForm (value)
+
+```ts
+({ steps, onComplete, success, locale, motion: preference, className }: StepperFormProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `steps` | 是 | `readonly { id: string; label: string; title: string; description?: string; content: ReactNode \| ((edit: (id: string) => void) => ReactNode); validate?: () => string \| undefined; }[]` |  |
+| `onComplete` | 是 | `() => void` |  |
+| `success` | 是 | `ReactNode` |  |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## StepperFormProps (type)
+
+```ts
+export interface StepperFormProps {
+  steps: readonly {
+    id: string;
+    label: string;
+    title: string;
+    description?: string;
+    content: ReactNode | ((edit: (id: string) => void) => ReactNode);
+    /** Return an inline error to stay on this step. */
+    validate?: () => string | undefined;
+  }[];
+  onComplete: () => void;
+  success: ReactNode;
+  locale?: "zh" | "en";
+  motion?: MotionPreference;
+  className?: string;
+}
+```
+
+---
+
 Source: skills/aideui-skill/references/components/streaming-answer.md
 
 # streaming-answer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/streaming-answer.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/streaming-answer.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## StreamingAnswer (value)
@@ -14929,7 +21974,7 @@ Source: skills/aideui-skill/references/components/style-guide.md
 
 # style-guide
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/style-guide.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/style-guide.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ColorScaleStop (type)
@@ -15018,17 +22063,18 @@ Source: skills/aideui-skill/references/components/surface-card.md
 
 # surface-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SurfaceCard (value)
 
 ```ts
-({ title, subtitle, action, children, footer, padding, className, headerClassName, contentClassName, footerClassName, effect, motion, ...props }: { title?: ReactNode; subtitle?: ReactNode; action?: ReactNode; children: ReactNode; footer?: ReactNode; padding?: SurfaceCardPadding; className?: string; headerClassName?: string; contentClassName?: string; footerClassName?: string; effect?: "tilt" | "layered"; motion?: MotionPreference; } & Omit<HTMLAttributes<HTMLElement>, "title">) => JSX.Element
+({ activation, title, subtitle, action, children, footer, padding, className, headerClassName, contentClassName, footerClassName, effect, motion, ...props }: { activation?: { label: string; onPress: () => void; selected?: boolean; }; title?: ReactNode; subtitle?: ReactNode; action?: ReactNode; children: ReactNode; footer?: ReactNode; padding?: SurfaceCardPadding; className?: string; headerClassName?: string; contentClassName?: string; footerClassName?: string; effect?: "tilt" | "layered"; motion?: MotionPreference; } & Omit<HTMLAttributes<HTMLElement>, "title">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `activation` | 否 | `{ label: string; onPress: () => void; selected?: boolean; } \| undefined` | Whole-card action. Set selected for a toggle, omit for a one-off action. |
 | `title` | 否 | `ReactNode` |  |
 | `subtitle` | 否 | `ReactNode` |  |
 | `action` | 否 | `ReactNode` |  |
@@ -15333,7 +22379,7 @@ Source: skills/aideui-skill/references/components/tab-bar.md
 
 # tab-bar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tab-bar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tab-bar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TabBar (value)
@@ -15392,7 +22438,7 @@ Source: skills/aideui-skill/references/components/table-columns.md
 
 # table-columns
 
-自动生成；请勿编辑 API 部分。来源：`core/src/internal/table-columns.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/table-columns.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ColumnDef (type)
@@ -15505,7 +22551,7 @@ Source: skills/aideui-skill/references/components/tabs-content.md
 
 # tabs-content
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tabs-content.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tabs-content.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TabsContent (value)
@@ -15558,13 +22604,13 @@ Source: skills/aideui-skill/references/components/tag-input.md
 
 # tag-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tag-input.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tag-input.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TagInput (value)
 
 ```ts
-({ value, defaultValue, onChange, label, placeholder, max, validate, separators, disabled: ownDisabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
+({ value, defaultValue, onChange, label, placeholder, max, validate, separators, pasteWhitespace, keyboardSelection, disabled: ownDisabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15577,6 +22623,8 @@ Source: skills/aideui-skill/references/components/tag-input.md
 | `max` | 否 | `number \| undefined` | Upper limit; the input disables when reached. |
 | `validate` | 否 | `((tag: string) => string \| null \| undefined) \| undefined` | Return an error message to reject a tag, e.g. an invalid email. |
 | `separators` | 否 | `string[] \| undefined` | Keys that commit the typed text, besides Enter. |
+| `pasteWhitespace` | 否 | `boolean \| undefined` | Split a pasted address list on whitespace without splitting typed labels. |
+| `keyboardSelection` | 否 | `boolean \| undefined` | Navigate tags with arrow keys. Backspace selects before removing. |
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `errorMessage` | 否 | `string \| undefined` |  |
 | `name` | 否 | `string \| undefined` |  |
@@ -15600,6 +22648,10 @@ export interface TagInputProps {
   validate?: (tag: string) => string | null | undefined;
   /** Keys that commit the typed text, besides Enter. */
   separators?: string[];
+  /** Split a pasted address list on whitespace without splitting typed labels. */
+  pasteWhitespace?: boolean;
+  /** Navigate tags with arrow keys. Backspace selects before removing. */
+  keyboardSelection?: boolean;
   disabled?: boolean;
   errorMessage?: string;
   name?: string;
@@ -15612,11 +22664,65 @@ export interface TagInputProps {
 
 ---
 
+Source: skills/aideui-skill/references/components/taint-flow.md
+
+# taint-flow
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/taint-flow.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## FlowMessage (type)
+
+```ts
+export type FlowMessage = {
+  id: string;
+  from: string;
+  to: string;
+  label: string;
+  detail: ReactNode;
+  untrusted?: boolean;
+  blocked?: boolean;
+};
+```
+
+## TaintFlow (value)
+
+```ts
+({ title, actors, messages, locale, className }: TaintFlowProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `actors` | 是 | `string[]` |  |
+| `messages` | 是 | `FlowMessage[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## TaintFlowProps (type)
+
+```ts
+export type TaintFlowProps = {
+  title: ReactNode;
+  actors: string[];
+  messages: FlowMessage[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `TaintFlow` 沿时序检查不可信消息怎样传播，以及护栏在哪里阻止写入。
+- 参与者名称唯一，消息按发生顺序追加。untrusted 标记来源，blocked 阻止传播到接收端。用 Enter 展开消息，详情应预先脱敏。
+
+---
+
 Source: skills/aideui-skill/references/components/task-card.md
 
 # task-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/task-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/task-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TaskCard (value)
@@ -15663,7 +22769,7 @@ Source: skills/aideui-skill/references/components/text-area.md
 
 # text-area
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-area.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-area.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TextArea (value)
@@ -16017,13 +23123,13 @@ Source: skills/aideui-skill/references/components/text-field.md
 
 # text-field
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TextField (value)
 
 ```ts
-ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; color?: TextFieldColor; label?: string; labelPlacement?: "outside" | "floating"; locale?: "zh" | "en"; activeTag?: string; errorMessage?: string; headerAction?: ReactNode; iconLeft?: ReactNode; iconRight?: ReactNode; suffix?: ReactNode; tags?: TextFieldTag[]; onRemoveTag?: (value: string) => void; onChange?: (value: string) => void; className?: string; inputClassName?: string; } & Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "onChange"> & RefAttributes<HTMLInputElement>>
+ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; color?: TextFieldColor; label?: string; labelPlacement?: "outside" | "floating"; locale?: "zh" | "en"; activeTag?: string; height?: 28 | 32 | 36; errorMessage?: string; headerAction?: ReactNode; iconLeft?: ReactNode; iconRight?: ReactNode; suffix?: ReactNode; tags?: TextFieldTag[]; onRemoveTag?: (value: string) => void; onChange?: (value: string) => void; className?: string; inputClassName?: string; } & Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "onChange"> & RefAttributes<HTMLInputElement>>
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16035,6 +23141,7 @@ ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; colo
 | `labelPlacement` | 否 | `"outside" \| "floating" \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `activeTag` | 否 | `string \| undefined` | Tag highlighted before removal, controlled by the caller. |
+| `height` | 否 | `28 \| 32 \| 36 \| undefined` | Compact height for single-line fields without chips or a floating label. |
 | `errorMessage` | 否 | `string \| undefined` |  |
 | `headerAction` | 否 | `ReactNode` |  |
 | `iconLeft` | 否 | `ReactNode` |  |
@@ -16338,7 +23445,6 @@ ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; colo
 | `autoComplete` | 否 | `HTMLInputAutoCompleteAttribute \| undefined` |  |
 | `capture` | 否 | `boolean \| "user" \| "environment" \| undefined` |  |
 | `checked` | 否 | `boolean \| undefined` |  |
-| `height` | 否 | `string \| number \| undefined` |  |
 | `max` | 否 | `string \| number \| undefined` |  |
 | `maxLength` | 否 | `number \| undefined` |  |
 | `min` | 否 | `string \| number \| undefined` |  |
@@ -16370,6 +23476,8 @@ export type TextFieldProps = {
   locale?: "zh" | "en";
   /** Tag highlighted before removal, controlled by the caller. */
   activeTag?: string;
+  /** Compact height for single-line fields without chips or a floating label. */
+  height?: 28 | 32 | 36;
   errorMessage?: string;
   headerAction?: ReactNode;
   iconLeft?: ReactNode;
@@ -16401,7 +23509,7 @@ Source: skills/aideui-skill/references/components/text-field-select.md
 
 # text-field-select
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field-select.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field-select.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TextFieldSelectSuffix (value)
@@ -16424,13 +23532,13 @@ Source: skills/aideui-skill/references/components/thinking.md
 
 # thinking
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Reasoning (value)
 
 ```ts
-({ status, text, steps, startedAt, duration, label, doneLabel, open: controlledOpen, onOpenChange, locale, motion, size, className }: ReasoningProps) => JSX.Element
+({ status, text, steps, startedAt, duration, label, doneLabel, collapseOnDone, open: controlledOpen, onOpenChange, locale, motion, size, className }: ReasoningProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16442,7 +23550,8 @@ Source: skills/aideui-skill/references/components/thinking.md
 | `duration` | 否 | `number \| undefined` | Final duration in milliseconds, shown once done. |
 | `label` | 否 | `ReactNode` | Header while thinking. |
 | `doneLabel` | 否 | `ReactNode` | Header once done; defaults to "思考了 4.2 秒". |
-| `open` | 否 | `boolean \| undefined` | Controlled open state. Uncontrolled, it is open while thinking and folds when done. |
+| `collapseOnDone` | 否 | `boolean \| undefined` | Whether an uncontrolled panel folds when work finishes. |
+| `open` | 否 | `boolean \| undefined` | Controlled open state. |
 | `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -16466,7 +23575,9 @@ export type ReasoningProps = {
   label?: ReactNode;
   /** Header once done; defaults to "思考了 4.2 秒". */
   doneLabel?: ReactNode;
-  /** Controlled open state. Uncontrolled, it is open while thinking and folds when done. */
+  /** Whether an uncontrolled panel folds when work finishes. */
+  collapseOnDone?: boolean;
+  /** Controlled open state. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   locale?: AgentLocale;
@@ -16504,13 +23615,17 @@ export type ReasoningStep = {
 ## ThinkingIndicator (value)
 
 ```ts
-({ label, phases, phaseDuration, startedAt, locale, size, className }: ThinkingIndicatorProps) => JSX.Element
+({ label, phases, phase: controlledPhase, phaseDuration, loop, done, doneLabel, startedAt, locale, size, className, }: ThinkingIndicatorProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `label` | 否 | `string \| undefined` | Fixed label; ignored when `phases` is given. |
 | `phases` | 否 | `string[] \| undefined` | Labels shown in turn while waiting, e.g. ["读取页面", "查询订单", "整理回答"]; stays on the last one. |
+| `phase` | 否 | `number \| undefined` | Zero-based stage controlled by the host. Disables automatic changes. |
+| `loop` | 否 | `boolean \| undefined` | Restart the automatic sequence after its last label. |
+| `done` | 否 | `boolean \| undefined` | Stop the sequence and announce completion. |
+| `doneLabel` | 否 | `string \| undefined` | Text announced on completion. |
 | `phaseDuration` | 否 | `number \| undefined` | Milliseconds per phase. |
 | `startedAt` | 否 | `number \| Date \| undefined` | Shows a live timer from this moment. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -16525,6 +23640,14 @@ export type ThinkingIndicatorProps = {
   label?: string;
   /** Labels shown in turn while waiting, e.g. ["读取页面", "查询订单", "整理回答"]; stays on the last one. */
   phases?: string[];
+  /** Zero-based stage controlled by the host. Disables automatic changes. */
+  phase?: number;
+  /** Restart the automatic sequence after its last label. */
+  loop?: boolean;
+  /** Stop the sequence and announce completion. */
+  done?: boolean;
+  /** Text announced on completion. */
+  doneLabel?: string;
   /** Milliseconds per phase. */
   phaseDuration?: number;
   /** Shows a live timer from this moment. */
@@ -16550,7 +23673,7 @@ Source: skills/aideui-skill/references/components/thinking-trace.md
 
 # thinking-trace
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking-trace.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking-trace.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ThinkingRow (type)
@@ -16603,11 +23726,129 @@ export type ThinkingVariant = "steps" | "reasoning" | "search" | "coding";
 
 ---
 
+Source: skills/aideui-skill/references/components/threat-model.md
+
+# threat-model
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/threat-model.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ThreatFlow (type)
+
+```ts
+export type ThreatFlow = {
+  id: string;
+  from: string;
+  to: string;
+  data: string;
+  encrypted: boolean;
+  personalData: "none" | "redacted" | "raw";
+  mitigation?: string;
+  /** Host-reported remediation status. The original flow remains visible. */
+  fixed?: boolean;
+};
+```
+
+## ThreatModel (value)
+
+```ts
+({ zones, flows, onMarkFixed, title, locale, className }: ThreatModelProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `zones` | 是 | `TrustZone[]` |  |
+| `flows` | 是 | `ThreatFlow[]` |  |
+| `onMarkFixed` | 否 | `((id: string) => void) \| undefined` |  |
+| `title` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ThreatModelProps (type)
+
+```ts
+export type ThreatModelProps = {
+  zones: TrustZone[];
+  flows: ThreatFlow[];
+  onMarkFixed?: (id: string) => void;
+  title?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## TrustZone (type)
+
+```ts
+export type TrustZone = {
+  id: string;
+  label: string;
+  nodes: { id: string; label: string; detail?: string }[];
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/time-combobox.md
+
+# time-combobox
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/time-combobox.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## TimeCombobox (value)
+
+```ts
+({ label, value, defaultValue, onChange, min, max, step, locale, hour12, placeholder, disabled, name, motion, className }: TimeComboboxProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `label` | 是 | `string` |  |
+| `value` | 否 | `string \| null \| undefined` |  |
+| `defaultValue` | 否 | `string \| null \| undefined` |  |
+| `onChange` | 否 | `((value: string \| null) => void) \| undefined` |  |
+| `min` | 否 | `string \| undefined` | Earliest and latest allowed time, inclusive. |
+| `max` | 否 | `string \| undefined` |  |
+| `step` | 否 | `number \| undefined` | Minutes between suggestions. Typed times can use any minute in range. |
+| `locale` | 否 | `"zh" \| "en" \| undefined` |  |
+| `hour12` | 否 | `boolean \| undefined` |  |
+| `placeholder` | 否 | `string \| undefined` |  |
+| `name` | 否 | `string \| undefined` |  |
+| `disabled` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## TimeComboboxProps (type)
+
+```ts
+export interface TimeComboboxProps {
+  label: string;
+  value?: string | null;
+  defaultValue?: string | null;
+  onChange?: (value: string | null) => void;
+  /** Earliest and latest allowed time, inclusive. */
+  min?: string;
+  max?: string;
+  /** Minutes between suggestions. Typed times can use any minute in range. */
+  step?: number;
+  locale?: "zh" | "en";
+  hour12?: boolean;
+  placeholder?: string;
+  name?: string;
+  disabled?: boolean;
+  motion?: MotionPreference;
+  className?: string;
+}
+```
+
+---
+
 Source: skills/aideui-skill/references/components/time-picker.md
 
 # time-picker
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/time-picker.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/time-picker.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TimePicker (value)
@@ -16668,13 +23909,15 @@ Source: skills/aideui-skill/references/components/toast.md
 
 # toast
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toast.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toast.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ToastApi (type)
 
 ```ts
-export interface ToastApi { toast: (options: ToastOptions) => string; dismiss: (id: string) => void; update: (id: string, options: Partial<ToastOptions>) => void }
+export interface ToastApi {
+  toast: (options: ToastOptions) => string; dismiss: (id: string) => void; update: (id: string, options: Partial<ToastOptions>) => void;
+}
 ```
 
 ## ToastOptions (type)
@@ -16699,8 +23942,262 @@ export interface ToastOptions { title: string; description?: string; /** Millise
 ## useToast (value)
 
 ```ts
-() => ToastApi
+() => ToastController
 ```
+
+---
+
+Source: skills/aideui-skill/references/components/token-budget.md
+
+# token-budget
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/token-budget.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## BudgetRun (type)
+
+```ts
+export type BudgetRun = { id: string; model: string; tokens: number };
+```
+
+## TokenBudget (value)
+
+```ts
+({ title, runs, limit, action, locale, className }: TokenBudgetProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `runs` | 是 | `BudgetRun[]` |  |
+| `limit` | 是 | `number` |  |
+| `action` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## TokenBudgetProps (type)
+
+```ts
+export type TokenBudgetProps = {
+  title: ReactNode;
+  runs: BudgetRun[];
+  limit: number;
+  action?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `TokenBudget` 比较每次模型调用的用量与限额，用方向键逐次查看超出量。
+- 每次运行使用稳定 id 和非负 Token 数。限额和用量单位相同，超限部分单独着色，Home 和 End 跳到首尾。
+
+---
+
+Source: skills/aideui-skill/references/components/token-flow.md
+
+# token-flow
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/token-flow.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## TokenFlow (value)
+
+```ts
+({ title, routes, locale, className }: TokenFlowProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `routes` | 是 | `TokenRoute[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## TokenFlowProps (type)
+
+```ts
+export type TokenFlowProps = { title: ReactNode; routes: TokenRoute[]; locale?: AgentLocale; className?: string };
+```
+
+## TokenRoute (type)
+
+```ts
+export type TokenRoute = { source: string; model: string; outcome: string; tokens: number; pricePerK: number };
+```
+
+## 选型
+
+- 用 `TokenFlow` 按来源、模型和结果追踪 Token 与费用，聚焦卡片查看关联路径。
+- 每条路径只计一次，pricePerK 为每千 Token 的美元单价。切换 USD 改变流带宽度，Enter 展开费用明细。
+
+---
+
+Source: skills/aideui-skill/references/components/token-forecast.md
+
+# token-forecast
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/token-forecast.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ForecastWeek (type)
+
+```ts
+export type ForecastWeek = { date: string; value: number; likely: [number, number]; possible: [number, number] };
+```
+
+## TokenForecast (value)
+
+```ts
+({ title, history, forecast, locale, className }: TokenForecastProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `history` | 是 | `TokenWeek[]` |  |
+| `forecast` | 是 | `ForecastWeek[]` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## TokenForecastProps (type)
+
+```ts
+export type TokenForecastProps = {
+  title: ReactNode;
+  history: TokenWeek[];
+  forecast: ForecastWeek[];
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## TokenWeek (type)
+
+```ts
+export type TokenWeek = {
+  date: string;
+  value: number;
+  event?: { icon: ReactNode; label: string; highlight?: boolean };
+};
+```
+
+## 选型
+
+- 用 `TokenForecast` 切换半年和全年趋势，逐周查看模型事件、历史用量和预测区间。
+- 按周升序传入历史与预测。预测周数少于 26，likely 在 possible 内。首个 highlight 事件改变线色，使用左右键读取每周数值。
+
+---
+
+Source: skills/aideui-skill/references/components/tool-access-map.md
+
+# tool-access-map
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-access-map.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AccessCall (type)
+
+```ts
+export type AccessCall = {
+  id: string;
+  label: string;
+  input?: string;
+  status: "running" | "success" | "failed";
+  durationMs?: number;
+  result?: string;
+};
+```
+
+## AccessTool (type)
+
+```ts
+export type AccessTool = {
+  id: string;
+  name: string;
+  icon?: ReactNode;
+  allowed: boolean;
+  calls: AccessCall[];
+};
+```
+
+## ToolAccessMap (value)
+
+```ts
+({ agents, onReplay, locale, className }: ToolAccessMapProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `agents` | 是 | `{ id: string; name: string; model: string; task: string; tools: AccessTool[]; }[]` |  |
+| `onReplay` | 否 | `((agentId: string, toolId: string, callId: string, input?: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ToolAccessMapProps (type)
+
+```ts
+export type ToolAccessMapProps = {
+  agents: { id: string; name: string; model: string; task: string; tools: AccessTool[] }[];
+  onReplay?: (agentId: string, toolId: string, callId: string, input?: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 切换助手查看可用工具、使用记录和当前调用。
+- 只允许重放有权限的已结束调用，重放由调用方实现。示例仅修改本地状态。
+
+---
+
+Source: skills/aideui-skill/references/components/tool-activity.md
+
+# tool-activity
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-activity.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ActivityDay (type)
+
+```ts
+export type ActivityDay = { date: string; counts: Record<string, number> };
+```
+
+## ToolActivity (value)
+
+```ts
+({ title, days, tools, action, locale, className }: ToolActivityProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `days` | 是 | `ActivityDay[]` |  |
+| `tools` | 是 | `string[]` |  |
+| `action` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ToolActivityProps (type)
+
+```ts
+export type ToolActivityProps = {
+  title: ReactNode;
+  days: ActivityDay[];
+  tools: string[];
+  action?: ReactNode;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `ToolActivity` 用点阵展示每日调用次数，方向键切换日期与工具。
+- 最后一天作为今日，counts 以工具名称为键。颜色按工具区分，深浅按该工具的峰值归一。
 
 ---
 
@@ -16708,7 +24205,7 @@ Source: skills/aideui-skill/references/components/tool-call.md
 
 # tool-call
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-call.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-call.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ToolCall (value)
@@ -16836,11 +24333,69 @@ export type ToolCallStatus = "pending" | "running" | "awaiting-approval" | "succ
 
 ---
 
+Source: skills/aideui-skill/references/components/tool-calls-network.md
+
+# tool-calls-network
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-calls-network.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## NetworkCall (type)
+
+```ts
+export type NetworkCall = {
+  id: string;
+  name: string;
+  agent: string;
+  kind: "llm" | "tool";
+  startMs: number;
+  durationMs: number;
+  bytes: number;
+  request: unknown;
+  response: unknown;
+  error?: boolean;
+  retries?: unknown[];
+};
+```
+
+## ToolCallsNetwork (value)
+
+```ts
+({ title, calls, live, locale, className }: ToolCallsNetworkProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `calls` | 是 | `NetworkCall[]` |  |
+| `live` | 否 | `boolean \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ToolCallsNetworkProps (type)
+
+```ts
+export type ToolCallsNetworkProps = {
+  title: ReactNode;
+  calls: NetworkCall[];
+  live?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `ToolCallsNetwork` 按时间范围、状态或名称过滤调用，排序并查看请求、响应和重试。
+- startMs 为相对起点的毫秒数。live 按开始时间排序时跟随最新调用。仅传入已脱敏、可序列化的请求和响应。
+
+---
+
 Source: skills/aideui-skill/references/components/tool-chips.md
 
 # tool-chips
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-chips.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/tool-chips.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ToolChipDetail (type)
@@ -16917,7 +24472,7 @@ Source: skills/aideui-skill/references/components/toolbar.md
 
 # toolbar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toolbar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/toolbar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## PageTitleToolbar (value)
@@ -17388,18 +24943,19 @@ Source: skills/aideui-skill/references/components/tooltip.md
 
 # tooltip
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tooltip.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tooltip.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Tooltip (value)
 
 ```ts
-({ content, position, size, open, children, motion, delay, followCursor, }: { content: string; position?: TooltipPosition; size?: TooltipSize; open?: boolean; children: ReactNode; motion?: MotionPreference; delay?: number; followCursor?: boolean; }) => JSX.Element
+({ content, shortcut, position, size, open, children, motion, delay, followCursor, }: { content: string; shortcut?: string; position?: TooltipPosition; size?: TooltipSize; open?: boolean; children: ReactNode; motion?: MotionPreference; delay?: number; followCursor?: boolean; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `content` | 是 | `string` |  |
+| `shortcut` | 否 | `string \| undefined` |  |
 | `position` | 否 | `TooltipPosition \| undefined` |  |
 | `size` | 否 | `TooltipSize \| undefined` |  |
 | `open` | 否 | `boolean \| undefined` |  |
@@ -17764,7 +25320,7 @@ Source: skills/aideui-skill/references/components/topbar.md
 
 # topbar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/topbar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/topbar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TopBar (value)
@@ -17797,7 +25353,7 @@ Source: skills/aideui-skill/references/components/transfer.md
 
 # transfer
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/transfer.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/transfer.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Transfer (value)
@@ -17854,19 +25410,20 @@ Source: skills/aideui-skill/references/components/tree.md
 
 # tree
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tree.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tree.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Tree (value)
 
 ```ts
-({ nodes, ariaLabel, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
+({ nodes, ariaLabel, guides, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `nodes` | 是 | `TreeNode[]` |  |
 | `ariaLabel` | 是 | `string` | Accessible name, e.g. "组织架构". |
+| `guides` | 否 | `boolean \| undefined` | Draw indentation guides for expanded groups. |
 | `expandedIds` | 否 | `string[] \| undefined` |  |
 | `defaultExpandedIds` | 否 | `string[] \| undefined` |  |
 | `onExpandedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
@@ -17885,6 +25442,8 @@ Source: skills/aideui-skill/references/components/tree.md
 export interface TreeNode {
   id: string;
   label: ReactNode;
+  /** Searchable label for custom node content. */
+  textValue?: string;
   icon?: ReactNode;
   /** Extra text on the right, e.g. a count. */
   meta?: ReactNode;
@@ -17900,6 +25459,8 @@ export interface TreeProps {
   nodes: TreeNode[];
   /** Accessible name, e.g. "组织架构". */
   ariaLabel: string;
+  /** Draw indentation guides for expanded groups. */
+  guides?: boolean;
   expandedIds?: string[];
   defaultExpandedIds?: string[];
   onExpandedChange?: (ids: string[]) => void;
@@ -17923,7 +25484,7 @@ Source: skills/aideui-skill/references/components/tree-select.md
 
 # tree-select
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tree-select.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tree-select.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TreeSelect (value)
@@ -18044,11 +25605,127 @@ export type TreeSelectProps = TreeSelectBase & (
 
 ---
 
+Source: skills/aideui-skill/references/components/trend-chart.md
+
+# trend-chart
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/trend-chart.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## TrendChart (value)
+
+```ts
+({ label, points, variant, activeIndex, onActiveIndexChange, formatOptions, locale, motion, className }: TrendChartProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `label` | 是 | `string` |  |
+| `points` | 是 | `TrendPoint[]` |  |
+| `variant` | 否 | `"line" \| "area" \| "bar" \| "sparkline" \| undefined` |  |
+| `activeIndex` | 否 | `number \| null \| undefined` | Pass null when no point is active in a synchronized group. |
+| `onActiveIndexChange` | 否 | `((index: number \| null) => void) \| undefined` |  |
+| `formatOptions` | 否 | `Intl.NumberFormatOptions \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## TrendChartProps (type)
+
+```ts
+export type TrendChartProps = {
+  label: string;
+  points: TrendPoint[];
+  variant?: "line" | "area" | "bar" | "sparkline";
+  /** Pass null when no point is active in a synchronized group. */
+  activeIndex?: number | null;
+  onActiveIndexChange?: (index: number | null) => void;
+  formatOptions?: Intl.NumberFormatOptions;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## TrendPoint (type)
+
+```ts
+export type TrendPoint = { label: string; value: number; previous?: number };
+```
+
+## 选型
+
+- 用 `TrendChart` 比较本期和上期。每个点的 `previous` 对应上期同一天的值。
+- 折线、面积和柱状图可共用数据。小卡片使用 `sparkline` 隐藏日期轴。
+- 多图联动时，把同一份 `activeIndex` 和更新回调传给日期对齐的图表。切换范围时清空索引。
+
+---
+
+Source: skills/aideui-skill/references/components/usage-meter.md
+
+# usage-meter
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/usage-meter.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## UsageMeter (value)
+
+```ts
+({ title, subtitle, periods, threshold, onPeriodChange, onUpgrade, locale, motion, className }: UsageMeterProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `ReactNode` |  |
+| `subtitle` | 否 | `ReactNode` |  |
+| `periods` | 是 | `UsagePeriod[]` |  |
+| `threshold` | 否 | `number \| undefined` |  |
+| `onPeriodChange` | 否 | `((period: UsagePeriod) => void) \| undefined` |  |
+| `onUpgrade` | 否 | `((period: UsagePeriod) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## UsageMeterProps (type)
+
+```ts
+export type UsageMeterProps = {
+  title: ReactNode;
+  subtitle?: ReactNode;
+  periods: UsagePeriod[];
+  threshold?: number;
+  onPeriodChange?: (period: UsagePeriod) => void;
+  onUpgrade?: (period: UsagePeriod) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## UsagePeriod (type)
+
+```ts
+export type UsagePeriod = {
+  label: string;
+  credits: number;
+  categories: { name: string; used: number }[];
+  daily: TrendPoint[];
+  limits: { name: string; used: number; max: number }[];
+};
+```
+
+## 选型
+
+- 用 `UsageMeter` 展示套餐用量。类别百分比按已使用积分计算，堆叠条按总额度填充。
+- 任一限额达到 `threshold` 时显示提示，默认值为 0.9。由宿主提供 `onUpgrade` 展示套餐选项。
+
+---
+
 Source: skills/aideui-skill/references/components/use-local-page.md
 
 # use-local-page
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/use-local-page.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/use-local-page.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## useLocalPage (value)
@@ -18063,7 +25740,7 @@ Source: skills/aideui-skill/references/components/user-card.md
 
 # user-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/user-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/user-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## UserCard (value)
@@ -18098,7 +25775,7 @@ Source: skills/aideui-skill/references/components/utils.md
 
 # utils
 
-自动生成；请勿编辑 API 部分。来源：`core/src/lib/utils.ts`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/lib/utils.ts`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## cn (value)
@@ -18109,11 +25786,79 @@ Source: skills/aideui-skill/references/components/utils.md
 
 ---
 
+Source: skills/aideui-skill/references/components/voice-session.md
+
+# voice-session
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/voice-session.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## VoiceSession (value)
+
+```ts
+({ title, turn, phase, user, assistant, pauseMs, latency, budgetMs, paused, onPauseChange, onInterrupt, locale, className }: VoiceSessionProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `turn` | 是 | `number` |  |
+| `phase` | 是 | `"complete" \| "thinking" \| "listening" \| "speaking" \| "interrupted"` |  |
+| `user` | 是 | `VoiceTrack` |  |
+| `assistant` | 是 | `VoiceTrack` |  |
+| `pauseMs` | 是 | `number` |  |
+| `latency` | 是 | `{ label: string; ms: number; }[]` | Ordered latency measurements in milliseconds. |
+| `budgetMs` | 是 | `number` |  |
+| `paused` | 是 | `boolean` |  |
+| `onPauseChange` | 是 | `(paused: boolean) => void` |  |
+| `onInterrupt` | 是 | `() => void` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## VoiceSessionProps (type)
+
+```ts
+export type VoiceSessionProps = {
+  title: string;
+  turn: number;
+  phase: "listening" | "thinking" | "speaking" | "complete" | "interrupted";
+  user: VoiceTrack;
+  assistant: VoiceTrack;
+  pauseMs: number;
+  /** Ordered latency measurements in milliseconds. */
+  latency: { label: string; ms: number }[];
+  budgetMs: number;
+  paused: boolean;
+  onPauseChange: (paused: boolean) => void;
+  onInterrupt: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## VoiceTrack (type)
+
+```ts
+export type VoiceTrack = {
+  name: string;
+  transcript: string;
+  /** Normalized amplitudes from 0 to 1, one per time slot. */
+  samples: number[];
+};
+```
+
+## 选型
+
+- 对齐双方波形与逐字转写，展示停顿时间和各环节延迟。
+- 两条波形使用相同的采样间隔和起点，振幅取 0 到 1。暂停时同步停止采样和转写。组件展示会话数据，示例使用本地回放。
+
+---
+
 Source: skills/aideui-skill/references/components/wallet-goal-card.md
 
 # wallet-goal-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wallet-goal-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wallet-goal-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## WalletGoalCard (value)
@@ -18172,7 +25917,7 @@ Source: skills/aideui-skill/references/components/wheel-chart-stat-card.md
 
 # wheel-chart-stat-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wheel-chart-stat-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/wheel-chart-stat-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## WheelChartStatCard (value)
@@ -18218,3 +25963,136 @@ export type WheelColor = "purple" | "blue" | "green" | "red" | "orange" | "yello
 ## 看板密度
 
 看板使用 `density="compact"`，不要复制私有 `!important` 覆盖。省略 density 保持默认外观；完整九类卡片对照见 `/cases/dashboard-kit`。公开类型 `CardDensity` 与对应 `*Props` 可从 core 导入。
+
+---
+
+Source: skills/aideui-skill/references/components/workflow-run-timeline.md
+
+# workflow-run-timeline
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/workflow-run-timeline.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## WorkflowPhase (type)
+
+```ts
+export type WorkflowPhase = {
+  id: string;
+  label: string;
+  start: number;
+  end: number;
+  kind: "lookup" | "agent" | "approval" | "send" | "waiting" | "crm";
+  needsReview?: boolean;
+};
+```
+
+## WorkflowRunTimeline (value)
+
+```ts
+({ start, end, now, tracks, onReview, locale, className }: WorkflowRunTimelineProps) => JSX.Element | null
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `start` | 是 | `number` | UTC timestamps in milliseconds. |
+| `end` | 是 | `number` |  |
+| `now` | 是 | `number` |  |
+| `tracks` | 是 | `WorkflowTrack[]` |  |
+| `onReview` | 否 | `((trackId: string, phaseId: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## WorkflowRunTimelineProps (type)
+
+```ts
+export type WorkflowRunTimelineProps = {
+  /** UTC timestamps in milliseconds. */
+  start: number;
+  end: number;
+  now: number;
+  tracks: WorkflowTrack[];
+  onReview?: (trackId: string, phaseId: string) => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## WorkflowTrack (type)
+
+```ts
+export type WorkflowTrack = { id: string; title: string; phases: WorkflowPhase[]; upcoming?: boolean };
+```
+
+## 选型
+
+- 用同一时间轴比较多次执行，查看阶段持续时间和待审批事项。
+- 时间使用毫秒时间戳，刻度采用 UTC。每条轨道按开始时间提供阶段，查看审批仅打开预览。
+
+---
+
+Source: skills/aideui-skill/references/components/writing-assistant.md
+
+# writing-assistant
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/writing-assistant.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## WritingAssistant (value)
+
+```ts
+({ turns, suggestions, onSend, onDictate, title, welcome, locale, className }: WritingAssistantProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `turns` | 是 | `WritingTurn[]` |  |
+| `suggestions` | 是 | `string[]` |  |
+| `onSend` | 是 | `(prompt: string) => void` |  |
+| `onDictate` | 否 | `((events: WritingDictation) => { stop: () => void; abort: () => void; }) \| undefined` | Start recognition only on user request. Return controls to finish or abort. |
+| `title` | 否 | `string \| undefined` |  |
+| `welcome` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## WritingAssistantProps (type)
+
+```ts
+export type WritingAssistantProps = {
+  turns: WritingTurn[];
+  suggestions: string[];
+  onSend: (prompt: string) => void;
+  /** Start recognition only on user request. Return controls to finish or abort. */
+  onDictate?: (events: WritingDictation) => { stop: () => void; abort: () => void };
+  title?: string;
+  welcome?: string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## WritingDictation (type)
+
+```ts
+export type WritingDictation = {
+  /** Each partial transcript replaces the previous partial text. */
+  update: (transcript: string) => void;
+  finish: (transcript: string) => void;
+  fail: (message: string) => void;
+};
+```
+
+## WritingTurn (type)
+
+```ts
+export type WritingTurn = {
+  id: string;
+  prompt: string;
+  answer: string;
+  status?: StreamingAnswerStatus;
+};
+```
+
+## 选型
+
+- 从建议开始写作，支持键盘输入、语音听写和逐字回复。
+- 听写的 update 传入完整临时文本，finish 交付最终文本并发送。失败时调用 fail。逐步更新最后一条回答并将 status 从 streaming 切换为 complete。

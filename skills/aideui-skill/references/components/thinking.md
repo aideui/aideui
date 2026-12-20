@@ -1,12 +1,12 @@
 # thinking
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/thinking.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Reasoning (value)
 
 ```ts
-({ status, text, steps, startedAt, duration, label, doneLabel, open: controlledOpen, onOpenChange, locale, motion, size, className }: ReasoningProps) => JSX.Element
+({ status, text, steps, startedAt, duration, label, doneLabel, collapseOnDone, open: controlledOpen, onOpenChange, locale, motion, size, className }: ReasoningProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -18,7 +18,8 @@
 | `duration` | 否 | `number \| undefined` | Final duration in milliseconds, shown once done. |
 | `label` | 否 | `ReactNode` | Header while thinking. |
 | `doneLabel` | 否 | `ReactNode` | Header once done; defaults to "思考了 4.2 秒". |
-| `open` | 否 | `boolean \| undefined` | Controlled open state. Uncontrolled, it is open while thinking and folds when done. |
+| `collapseOnDone` | 否 | `boolean \| undefined` | Whether an uncontrolled panel folds when work finishes. |
+| `open` | 否 | `boolean \| undefined` | Controlled open state. |
 | `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -42,7 +43,9 @@ export type ReasoningProps = {
   label?: ReactNode;
   /** Header once done; defaults to "思考了 4.2 秒". */
   doneLabel?: ReactNode;
-  /** Controlled open state. Uncontrolled, it is open while thinking and folds when done. */
+  /** Whether an uncontrolled panel folds when work finishes. */
+  collapseOnDone?: boolean;
+  /** Controlled open state. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   locale?: AgentLocale;
@@ -80,13 +83,17 @@ export type ReasoningStep = {
 ## ThinkingIndicator (value)
 
 ```ts
-({ label, phases, phaseDuration, startedAt, locale, size, className }: ThinkingIndicatorProps) => JSX.Element
+({ label, phases, phase: controlledPhase, phaseDuration, loop, done, doneLabel, startedAt, locale, size, className, }: ThinkingIndicatorProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `label` | 否 | `string \| undefined` | Fixed label; ignored when `phases` is given. |
 | `phases` | 否 | `string[] \| undefined` | Labels shown in turn while waiting, e.g. ["读取页面", "查询订单", "整理回答"]; stays on the last one. |
+| `phase` | 否 | `number \| undefined` | Zero-based stage controlled by the host. Disables automatic changes. |
+| `loop` | 否 | `boolean \| undefined` | Restart the automatic sequence after its last label. |
+| `done` | 否 | `boolean \| undefined` | Stop the sequence and announce completion. |
+| `doneLabel` | 否 | `string \| undefined` | Text announced on completion. |
 | `phaseDuration` | 否 | `number \| undefined` | Milliseconds per phase. |
 | `startedAt` | 否 | `number \| Date \| undefined` | Shows a live timer from this moment. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -101,6 +108,14 @@ export type ThinkingIndicatorProps = {
   label?: string;
   /** Labels shown in turn while waiting, e.g. ["读取页面", "查询订单", "整理回答"]; stays on the last one. */
   phases?: string[];
+  /** Zero-based stage controlled by the host. Disables automatic changes. */
+  phase?: number;
+  /** Restart the automatic sequence after its last label. */
+  loop?: boolean;
+  /** Stop the sequence and announce completion. */
+  done?: boolean;
+  /** Text announced on completion. */
+  doneLabel?: string;
   /** Milliseconds per phase. */
   phaseDuration?: number;
   /** Shows a live timer from this moment. */

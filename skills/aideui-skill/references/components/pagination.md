@@ -1,12 +1,12 @@
 # pagination
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/pagination.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/pagination.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Pagination (value)
 
 ```ts
-({ totalPages: rawTotalPages, currentPage: rawCurrentPage, onPageChange, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
+({ totalPages: rawTotalPages, currentPage: rawCurrentPage, onPageChange, boundaries, color, className, locale, motion, }: { totalPages: number; currentPage: number; onPageChange?: (page: number) => void; boundaries?: boolean; color?: PaginationColor; className?: string; locale?: "zh" | "en"; motion?: MotionPreference; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,6 +14,7 @@
 | `totalPages` | 是 | `number` |  |
 | `currentPage` | 是 | `number` |  |
 | `onPageChange` | 否 | `((page: number) => void) \| undefined` |  |
+| `boundaries` | 否 | `boolean \| undefined` | Keep first and last pages when space allows. |
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` | 无障碍标签的语言，默认中文。 |

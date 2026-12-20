@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-marquee",
+  "type": "registry:block",
+  "title": "品牌滚动条",
+  "description": "双向展示合作品牌，支持悬停减速、拖动和键盘聚焦。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "页面结构",
+    "screens": [
+      {
+        "href": "/templates/finance-template",
+        "title": "财务登录页"
+      }
+    ],
+    "example": "import { LogoMarquee } from \"@/components/blocks/logo-marquee\";\n\nexport default function Example() {\n  return (<LogoMarquee />);\n}\n",
+    "props": [
+      {
+        "component": "LogoMarquee",
+        "properties": [
+          {
+            "name": "title",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "logos",
+            "required": false,
+            "type": "ReactNode[] | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "Button",
+        "cn"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/logo-marquee/logo-marquee.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/logo-marquee.tsx",
+      "content": "\"use client\";\nimport { useRef, useState, useEffect, type ReactNode } from \"react\";\nimport { Button, cn } from \"@aideui/core\";\n\nexport interface LogoMarqueeProps {\n  title?: string;\n  logos?: ReactNode[];\n}\nconst logosDefault = [\n  \"云栖\",\n  \"栖木\",\n  \"山澜\",\n  \"知行\",\n  \"远航\",\n  \"北杉\",\n  \"岛屿\",\n  \"无界\",\n  \"观星\",\n  \"森野\",\n  \"轻舟\",\n  \"溪石\",\n].map((name, i) => (\n  <span\n    key={name}\n    className={cn(\n      \"flex items-center gap-2 whitespace-nowrap text-xl font-semibold\",\n      [\"text-fg-blue\", \"text-fg-violet-500\", \"text-fg-green-500\"][i % 3],\n    )}\n  >\n    <svg aria-hidden className=\"size-7\" viewBox=\"0 0 24 24\" fill=\"currentColor\">\n      <g transform={\"rotate(\" + i * 30 + \" 12 12)\"}>\n        {Array.from({ length: 3 + (i % 4) }, (_, j) => (\n          <rect\n            key={j}\n            transform={\"rotate(\" + (j * 360) / (3 + (i % 4)) + \" 12 12)\"}\n            x=\"9\"\n            y=\"1\"\n            width=\"6\"\n            height=\"10\"\n            rx={i % 4}\n          />\n        ))}\n      </g>\n    </svg>\n    {name}\n  </span>\n));\nexport function LogoMarquee({ title = \"合作团队\", logos = logosDefault }: LogoMarqueeProps) {\n  const [paused, pause] = useState(false);\n  const mid = Math.ceil(logos.length / 2);\n  return (\n    <section aria-label=\"品牌滚动条\" className=\"mx-auto max-w-5xl py-12 text-center\">\n      <h2 className=\"mb-4 text-sm text-fg-grey-600\">{title}</h2>\n      <Rail items={logos.slice(0, mid)} speed={32} paused={paused} />\n      {mid < logos.length && <Rail items={logos.slice(mid)} speed={-28} offset={0.16} paused={paused} />}\n      <Button size=\"sm\" variant=\"secondary\" className=\"mt-6\" onClick={() => pause(!paused)}>\n        {paused ? \"继续滚动\" : \"暂停滚动\"}\n      </Button>\n    </section>\n  );\n}\nfunction Rail({\n  items,\n  vertical = false,\n  speed,\n  offset = 0,\n  paused,\n}: {\n  items: ReactNode[];\n  vertical?: boolean;\n  speed: number;\n  offset?: number;\n  paused: boolean;\n}) {\n  const track = useRef<HTMLDivElement>(null);\n  const position = useRef<number | null>(null);\n  useEffect(() => {\n    const node = track.current;\n    if (!node || !node.firstElementChild) return;\n    const group = node.firstElementChild as HTMLElement;\n    const motion = window.matchMedia?.(\"(prefers-reduced-motion: reduce)\");\n    let length = 0,\n      frame = 0,\n      last = 0,\n      velocity = 0,\n      hover = false,\n      focused = false,\n      visible = true;\n    let drag: { id: number; x: number; t: number } | undefined;\n    function draw() {\n      if (!length) return;\n      const p = position.current ?? 0;\n      position.current = ((p % length) + length) % length;\n      node!.style.transform = vertical\n        ? \"translateY(\" + -position.current + \"px)\"\n        : \"translateX(\" + -position.current + \"px)\";\n    }\n    function measure() {\n      const size = vertical ? group.offsetHeight : group.offsetWidth;\n      position.current = length ? ((position.current ?? 0) * size) / length : (position.current ?? size * offset);\n      length = size;\n      draw();\n    }\n    function tick(t: number) {\n      frame = 0;\n      const dt = Math.min(50, t - (last || t));\n      last = t;\n      const target = hover ? 0 : speed;\n      velocity += (target - velocity) * (1 - Math.exp(-dt / 135));\n      position.current = (position.current ?? 0) + (velocity * dt) / 1000;\n      draw();\n      if (!hover || Math.abs(velocity) > 0.3) frame = window.requestAnimationFrame(tick);\n    }\n    function resume() {\n      if (frame) window.cancelAnimationFrame(frame);\n      last = 0;\n      frame = 0;\n      if (!paused && !motion?.matches && visible && !document.hidden && !focused && !drag)\n        frame = window.requestAnimationFrame(tick);\n    }\n    function enter() {\n      hover = true;\n      resume();\n    }\n    function leave() {\n      hover = false;\n      resume();\n    }\n    function focus(e: FocusEvent) {\n      const card = e.target as HTMLElement;\n      focused = true;\n      resume();\n      position.current = vertical ? card.offsetTop : card.offsetLeft;\n      draw();\n    }\n    function blur() {\n      focused = false;\n      resume();\n    }\n    const point = (e: PointerEvent) => (vertical ? e.clientY : e.clientX);\n    function down(e: PointerEvent) {\n      if (!e.isPrimary || e.button !== 0) return;\n      e.preventDefault();\n      if (e.isTrusted) node!.setPointerCapture(e.pointerId);\n      drag = { id: e.pointerId, x: point(e), t: e.timeStamp };\n      velocity = 0;\n      resume();\n    }\n    function move(e: PointerEvent) {\n      if (!drag || drag.id !== e.pointerId) return;\n      const delta = drag.x - point(e);\n      velocity = Math.max(-800, Math.min(800, (delta * 1000) / Math.max(16, e.timeStamp - drag.t)));\n      position.current = (position.current ?? 0) + delta;\n      drag.x = point(e);\n      drag.t = e.timeStamp;\n      draw();\n    }\n    function up(e: PointerEvent) {\n      if (!drag || drag.id !== e.pointerId) return;\n      if (e.timeStamp - drag.t > 100 || e.type === \"pointercancel\") velocity = 0;\n      drag = undefined;\n      resume();\n    }\n    const observer = typeof ResizeObserver === \"undefined\" ? null : new ResizeObserver(measure);\n    const view =\n      typeof IntersectionObserver === \"undefined\"\n        ? null\n        : new IntersectionObserver(([entry]) => {\n            visible = entry.isIntersecting;\n            resume();\n          });\n    observer?.observe(group);\n    view?.observe(node.parentElement!);\n    measure();\n    resume();\n    node.addEventListener(\"pointerenter\", enter);\n    node.addEventListener(\"pointerleave\", leave);\n    node.addEventListener(\"focusin\", focus);\n    node.addEventListener(\"focusout\", blur);\n    node.addEventListener(\"pointerdown\", down);\n    node.addEventListener(\"pointermove\", move);\n    node.addEventListener(\"pointerup\", up);\n    node.addEventListener(\"pointercancel\", up);\n    node.addEventListener(\"lostpointercapture\", up);\n    motion?.addEventListener?.(\"change\", resume);\n    document.addEventListener(\"visibilitychange\", resume);\n    return () => {\n      observer?.disconnect();\n      view?.disconnect();\n      if (frame) window.cancelAnimationFrame(frame);\n      node.removeEventListener(\"pointerenter\", enter);\n      node.removeEventListener(\"pointerleave\", leave);\n      node.removeEventListener(\"focusin\", focus);\n      node.removeEventListener(\"focusout\", blur);\n      node.removeEventListener(\"pointerdown\", down);\n      node.removeEventListener(\"pointermove\", move);\n      node.removeEventListener(\"pointerup\", up);\n      node.removeEventListener(\"pointercancel\", up);\n      node.removeEventListener(\"lostpointercapture\", up);\n      motion?.removeEventListener?.(\"change\", resume);\n      document.removeEventListener(\"visibilitychange\", resume);\n    };\n  }, [vertical, offset, speed, paused, items.length]);\n  return (\n    <div\n      className={cn(\n        \"min-w-0 overflow-clip\",\n        vertical\n          ? \"h-[28rem] [mask-image:linear-gradient(transparent,black_10%,black_90%,transparent)]\"\n          : \"[mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)]\",\n        \"focus-within:[mask-image:none]\",\n      )}\n    >\n      <div\n        ref={track}\n        className={cn(\n          \"relative flex cursor-grab select-none active:cursor-grabbing\",\n          vertical ? \"touch-pan-x flex-col\" : \"touch-pan-y\",\n        )}\n      >\n        {[0, 1].map((copy) => (\n          <div\n            key={copy}\n            aria-hidden={copy ? true : undefined}\n            className={cn(\n              \"flex shrink-0 justify-around\",\n              vertical ? \"min-h-[28rem] flex-col gap-3 pb-3\" : \"min-w-full items-center gap-12 py-4 pr-12\",\n            )}\n          >\n            {items.map((item, i) => (\n              <div\n                key={i}\n                tabIndex={copy ? -1 : 0}\n                className={cn(\n                  \"rounded-xl outline-offset-[-2px]\",\n                  !vertical &&\n                    \"opacity-65 grayscale hover:opacity-100 hover:grayscale-0 focus-visible:opacity-100 focus-visible:grayscale-0 motion-safe:transition-all motion-safe:hover:-translate-y-1\",\n                )}\n              >\n                {item}\n              </div>\n            ))}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

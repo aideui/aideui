@@ -1,12 +1,12 @@
 # button-group
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button-group.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/button-group.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## ButtonGroup (value)
 
 ```ts
-({ items, activeIndex, color, shape, onChange, className, motion, ariaLabel, }: { items: ButtonGroupItem[]; activeIndex?: number; color?: ButtonGroupColor; shape?: ButtonGroupShape; onChange?: (index: number) => void; className?: string; motion?: MotionPreference; ariaLabel?: string; }) => JSX.Element
+({ items, activeIndex, color, shape, onChange, draggable, variant, className, motion, ariaLabel, }: { items: ButtonGroupItem[]; activeIndex?: number; color?: ButtonGroupColor; shape?: ButtonGroupShape; draggable?: boolean; variant?: "default" | "raised" | "underline"; onChange?: (index: number) => void; className?: string; motion?: MotionPreference; ariaLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,6 +15,8 @@
 | `activeIndex` | 否 | `number \| undefined` |  |
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `shape` | 否 | `ButtonGroupShape \| undefined` |  |
+| `draggable` | 否 | `boolean \| undefined` |  |
+| `variant` | 否 | `"default" \| "underline" \| "raised" \| undefined` |  |
 | `onChange` | 否 | `((index: number) => void) \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -31,6 +33,9 @@ export type ButtonGroupColor = keyof typeof activeItemColors;
 ```ts
 export interface ButtonGroupItem {
   label: string;
+  icon?: ReactNode;
+  count?: number;
+  badge?: string;
 }
 ```
 

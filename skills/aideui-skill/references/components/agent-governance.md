@@ -1,6 +1,6 @@
 # agent-governance
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-governance.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-governance.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentCheckpoints (value)
@@ -37,7 +37,7 @@ export type AgentCheckpointsProps = {
 ## AutonomyAction (type)
 
 ```ts
-export type AutonomyAction = { id: string; label: string; risk: "low" | "medium" | "high" };
+export type AutonomyAction = { id: string; label: string; icon?: ReactNode; risk: "low" | "medium" | "high" };
 ```
 
 ## AutonomyLevel (type)
@@ -80,14 +80,15 @@ export type AutonomySelectorProps = {
 ## ChangeLedger (value)
 
 ```ts
-({ entries, title, onUndo, locale, motion, size, className }: ChangeLedgerProps) => JSX.Element
+({ entries, title, onUndo, onRedo, locale, motion, size, className }: ChangeLedgerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `entries` | 是 | `LedgerEntry[]` |  |
 | `title` | 否 | `ReactNode` |  |
-| `onUndo` | 否 | `((id: string, alsoUndone: string[]) => void) \| undefined` | Undo one entry; entries that depend on it are listed in the confirmation and undone with it. |
+| `onRedo` | 否 | `((id: string) => void) \| undefined` | Undo one entry; only reversible dependents are passed to the callback. |
+| `onUndo` | 否 | `((id: string, alsoUndone: string[]) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
@@ -99,7 +100,8 @@ export type AutonomySelectorProps = {
 export type ChangeLedgerProps = {
   entries: LedgerEntry[];
   title?: ReactNode;
-  /** Undo one entry; entries that depend on it are listed in the confirmation and undone with it. */
+  /** Undo one entry; only reversible dependents are passed to the callback. */
+  onRedo?: (id: string) => void;
   onUndo?: (id: string, alsoUndone: string[]) => void;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -116,6 +118,8 @@ export type Checkpoint = {
   label: string;
   detail?: string;
   time?: string;
+  /** Earlier checkpoint this attempt starts from. Omit for a linear run. */
+  parentId?: string;
   /** An attempt the run moved away from after a rewind; shown faded beside the line. */
   abandoned?: boolean;
 };
@@ -135,7 +139,7 @@ export type LedgerEntry = {
   /** Who made it, e.g. the agent's name. */
   actor?: string;
   status?: "applied" | "undone" | "irreversible";
-  /** Entries this one builds on; undoing those undoes this one too. */
+  /** Entries this one builds on; irreversible changes remain in the ledger. */
   dependsOn?: string[];
 };
 ```
@@ -148,9 +152,9 @@ export type LedgerField = { label: string; before?: string; after: string };
 
 ## 选型
 
-- 智能体改过的数据和撤销 → `ChangeLedger`
+- 智能体改过的数据和撤销 → `ChangeLedger`。用 `dependsOn` 描述依赖，标记为 `irreversible` 的记录会保留，撤销回调只接收可撤销项。
 - 回到某一步重来 → `AgentCheckpoints`
-- 智能体能自己做多少 → `AutonomySelector`
+- 智能体能自己做多少 → `AutonomySelector`。高风险动作在三档中都需要确认。
 
 不要用：
 - 单次确认 → `Approval`

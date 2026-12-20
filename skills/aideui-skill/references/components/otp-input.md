@@ -1,17 +1,18 @@
 # otp-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/otp-input.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/otp-input.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## OtpInput (value)
 
 ```ts
-({ length, locale, value: controlled, defaultValue, onChange, onComplete, verify, onSuccess, disabled, autoFocus, name, inputLabel, hint, verifyingLabel, clearOnError, successLabel, errorLabel, motion: motionPreference, className }: OtpInputProps) => JSX.Element
+({ variant, length, locale, value: controlled, defaultValue, onChange, onComplete, verify, onSuccess, disabled, autoFocus, name, inputLabel, hint, verifyingLabel, clearOnError, successLabel, errorLabel, motion: motionPreference, className }: OtpInputProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `length` | 否 | `number \| undefined` |  |
+| `variant` | 否 | `"compact" \| "egg" \| undefined` | Compact slots keep errors editable and collapse to the success label after verification. |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `value` | 否 | `string \| undefined` |  |
 | `defaultValue` | 否 | `string \| undefined` |  |
@@ -36,6 +37,8 @@
 ```ts
 export type OtpInputProps = {
   length?: number;
+  /** Compact slots keep errors editable and collapse to the success label after verification. */
+  variant?: "egg" | "compact";
   locale?: "zh" | "en";
   value?: string;
   defaultValue?: string;

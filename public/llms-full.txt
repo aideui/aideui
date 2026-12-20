@@ -1,12 +1,12 @@
 # AideUI Kit
 
-Package: @aideui/core@0.15.0
+Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 5ec21a01dc84f3cfc8c308f762c869b6282d4c84f4b2ca6323067052bdc8e066
+Source fingerprint: e3609daff7edfcf762728e5406957c77d820e2b25386b442040e6e7c43ec24a3
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
 ## 使用指南与 MCP
 
@@ -288,20 +288,33 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
-## Public exports (769, values and types distinguished)
+## Public exports (1181, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
 - AccentConfig [type] — core/src/components/ui/accent-utils.ts
+- AccessCall [type] — core/src/components/ui/agent/tool-access-map.tsx
+- AccessTool [type] — core/src/components/ui/agent/tool-access-map.tsx
 - Accordion [value] — core/src/components/ui/accordion.tsx
 - AccordionItem [type] — core/src/components/ui/accordion.tsx
 - AccordionProps [type] — core/src/components/ui/accordion.tsx
 - ActivityCard [value] — core/src/components/ui/activity-card.tsx
+- ActivityDay [type] — core/src/components/ui/agent/tool-activity.tsx
 - AddMember [value] — core/src/components/ui/add-member.tsx
 - AddMemberItem [type] — core/src/components/ui/add-member.tsx
 - AddMemberLabels [type] — core/src/components/ui/add-member.tsx
 - AddMemberProps [type] — core/src/components/ui/add-member.tsx
 - AGENT_PANEL_WIDTH [value] — core/src/components/ui/agent/agent-panel.tsx
+- AgentActivityLog [value] — core/src/components/ui/agent/agent-activity-log.tsx
+- AgentActivityLogProps [type] — core/src/components/ui/agent/agent-activity-log.tsx
+- AgentBoard [value] — core/src/components/ui/agent/agent-board.tsx
+- AgentBoardCard [type] — core/src/components/ui/agent/agent-board.tsx
+- AgentBoardProject [type] — core/src/components/ui/agent/agent-board.tsx
+- AgentBoardProps [type] — core/src/components/ui/agent/agent-board.tsx
+- AgentBranch [type] — core/src/components/ui/agent/agent-branches.tsx
+- AgentBranches [value] — core/src/components/ui/agent/agent-branches.tsx
+- AgentBranchesProps [type] — core/src/components/ui/agent/agent-branches.tsx
+- AgentCheck [type] — core/src/components/ui/agent/agent-findings.tsx
 - AgentCheckpoints [value] — core/src/components/ui/agent/agent-governance.tsx
 - AgentCheckpointsProps [type] — core/src/components/ui/agent/agent-governance.tsx
 - AgentCodeBlock [value] — core/src/components/ui/agent/agent-code-block.tsx
@@ -309,11 +322,18 @@ export function ModuleOverview() {
 - AgentCodeDiffType [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodeFoldRange [type] — core/src/components/ui/agent/agent-code-block.tsx
 - AgentCodePiece [type] — core/src/components/ui/agent/agent-code-block.tsx
+- AgentConflict [type] — core/src/components/ui/agent/agent-overlap-map.tsx
+- AgentConsensus [value] — core/src/components/ui/agent/agent-consensus.tsx
+- AgentConsensusProps [type] — core/src/components/ui/agent/agent-consensus.tsx
 - AgentControl [type] — core/src/lib/agent-control.ts
 - AgentControlEntry [type] — core/src/lib/agent-control.ts
 - AgentControlOption [type] — core/src/lib/agent-control.ts
 - agentControls [value] — core/src/lib/agent-control.ts
 - AgentControlValue [type] — core/src/lib/agent-control.ts
+- AgentCrew [value] — core/src/components/ui/agent/agent-crew.tsx
+- AgentCrewProps [type] — core/src/components/ui/agent/agent-crew.tsx
+- AgentCursors [value] — core/src/components/ui/agent/agent-cursors.tsx
+- AgentCursorsProps [type] — core/src/components/ui/agent/agent-cursors.tsx
 - AgentDateFormat [type] — core/src/lib/agent-control.ts
 - AgentDiffChange [type] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentDiffColumn [type] — core/src/components/ui/agent/agent-diff-table.tsx
@@ -321,43 +341,100 @@ export function ModuleOverview() {
 - AgentDiffTable [value] — core/src/components/ui/agent/agent-diff-table.tsx
 - AgentFieldControl [type] — core/src/lib/agent-control.ts
 - AgentFieldKind [type] — core/src/lib/agent-control.ts
+- AgentFinder [value] — core/src/components/ui/agent/agent-finder.tsx
+- AgentFinderProps [type] — core/src/components/ui/agent/agent-finder.tsx
+- AgentFinding [type] — core/src/components/ui/agent/agent-findings.tsx
+- AgentFindings [value] — core/src/components/ui/agent/agent-findings.tsx
+- AgentFindingsProps [type] — core/src/components/ui/agent/agent-findings.tsx
+- AgentFlameGraph [value] — core/src/components/ui/agent/agent-flame-graph.tsx
+- AgentFlameGraphProps [type] — core/src/components/ui/agent/agent-flame-graph.tsx
+- AgentFleet [value] — core/src/components/ui/agent/agent-fleet.tsx
+- AgentFleetProps [type] — core/src/components/ui/agent/agent-fleet.tsx
 - AgentFlowchart [value] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowEdge [type] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowKind [type] — core/src/components/ui/agent/agent-flowchart.tsx
 - AgentFlowNode [type] — core/src/components/ui/agent/agent-flowchart.tsx
+- AgentGraph [value] — core/src/components/ui/agent/agent-graph.tsx
+- AgentGraphNode [type] — core/src/components/ui/agent/agent-graph.tsx
+- AgentGraphProps [type] — core/src/components/ui/agent/agent-graph.tsx
+- AgentHandoff [value] — core/src/components/ui/agent/agent-handoff.tsx
+- AgentHandoffProps [type] — core/src/components/ui/agent/agent-handoff.tsx
 - AgentInbox [value] — core/src/components/ui/agent/agent-ops.tsx
 - AgentInboxProps [type] — core/src/components/ui/agent/agent-ops.tsx
+- AgentIssue [type] — core/src/components/ui/agent/agent-issue-stack.tsx
+- AgentIssueStack [value] — core/src/components/ui/agent/agent-issue-stack.tsx
+- AgentIssueStackProps [type] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentLanes [value] — core/src/components/ui/agent/agent-observe.tsx
 - AgentLanesProps [type] — core/src/components/ui/agent/agent-observe.tsx
+- AgentLogEntry [type] — core/src/components/ui/agent/agent-activity-log.tsx
+- AgentLoop [value] — core/src/components/ui/agent/agent-loop.tsx
+- AgentLoopProps [type] — core/src/components/ui/agent/agent-loop.tsx
+- AgentMailroom [value] — core/src/components/ui/agent/agent-mailroom.tsx
+- AgentMailroomProps [type] — core/src/components/ui/agent/agent-mailroom.tsx
 - AgentMessage [value] — core/src/components/ui/agent/agent-conversation.tsx
 - AgentMessagePart [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentMessageProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - AgentMessageRole [type] — core/src/components/ui/agent/agent-conversation.tsx
+- AgentMetroMap [value] — core/src/components/ui/agent/agent-metro-map.tsx
+- AgentMetroMapProps [type] — core/src/components/ui/agent/agent-metro-map.tsx
+- AgentMonitor [value] — core/src/components/ui/agent/agent-monitor.tsx
+- AgentMonitorProps [type] — core/src/components/ui/agent/agent-monitor.tsx
+- AgentOrgChart [value] — core/src/components/ui/agent/agent-org-chart.tsx
+- AgentOrgChartProps [type] — core/src/components/ui/agent/agent-org-chart.tsx
+- AgentOverlapMap [value] — core/src/components/ui/agent/agent-overlap-map.tsx
+- AgentOverlapMapProps [type] — core/src/components/ui/agent/agent-overlap-map.tsx
 - AgentPanel [value] — core/src/components/ui/agent/agent-panel.tsx
 - AgentPanelProps [type] — core/src/components/ui/agent/agent-panel.tsx
 - AgentParts [value] — core/src/components/ui/agent/agent-parts.tsx
 - AgentPartsProps [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentPlan [value] — core/src/components/ui/agent/agent-run.tsx
 - AgentPlanProps [type] — core/src/components/ui/agent/agent-run.tsx
+- AgentQueue [value] — core/src/components/ui/agent/agent-queue.tsx
+- AgentQueueJob [type] — core/src/components/ui/agent/agent-queue.tsx
+- AgentQueueProps [type] — core/src/components/ui/agent/agent-queue.tsx
+- AgentRecap [value] — core/src/components/ui/agent/agent-recap.tsx
+- AgentRecapProps [type] — core/src/components/ui/agent/agent-recap.tsx
+- AgentRoadmap [value] — core/src/components/ui/agent/agent-roadmap.tsx
+- AgentRoadmapProps [type] — core/src/components/ui/agent/agent-roadmap.tsx
+- AgentRouter [value] — core/src/components/ui/agent/agent-router.tsx
+- AgentRouterProps [type] — core/src/components/ui/agent/agent-router.tsx
+- AgentSequence [value] — core/src/components/ui/agent/agent-sequence.tsx
+- AgentSequenceProps [type] — core/src/components/ui/agent/agent-sequence.tsx
 - AgentSession [type] — core/src/components/ui/agent/agent-panel.tsx
+- AgentStateMachine [value] — core/src/components/ui/agent/agent-state-machine.tsx
+- AgentStateMachineProps [type] — core/src/components/ui/agent/agent-state-machine.tsx
+- AgentStateNode [type] — core/src/components/ui/agent/agent-state-machine.tsx
+- AgentSteering [value] — core/src/components/ui/agent/agent-steering.tsx
+- AgentSteeringProps [type] — core/src/components/ui/agent/agent-steering.tsx
 - AgentStepStatus [type] — core/src/components/ui/agent/agent-run.tsx
 - AgentTableColumn [type] — core/src/lib/agent-control.ts
 - AgentTableControl [type] — core/src/lib/agent-control.ts
 - AgentTask [type] — core/src/components/ui/agent/agent-task-rows.tsx
 - AgentTaskChild [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskQueue [value] — core/src/components/ui/agent/agent-task-queue.tsx
+- AgentTaskQueueProps [type] — core/src/components/ui/agent/agent-task-queue.tsx
 - AgentTaskRows [value] — core/src/components/ui/agent/agent-task-rows.tsx
 - AgentTaskState [type] — core/src/components/ui/agent/agent-ops.tsx
 - AgentTaskStatus [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTimeSplit [value] — core/src/components/ui/agent/agent-time-split.tsx
+- AgentTimeSplitProps [type] — core/src/components/ui/agent/agent-time-split.tsx
+- AgentTiming [value] — core/src/components/ui/agent/agent-timing.tsx
+- AgentTimingProps [type] — core/src/components/ui/agent/agent-timing.tsx
 - AgentToolApproval [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentToolApprovalResponse [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentToolPart [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentToolState [type] — core/src/components/ui/agent/agent-parts.tsx
 - AgentTrail [value] — core/src/components/ui/agent/agent-run.tsx
 - AgentTrailProps [type] — core/src/components/ui/agent/agent-run.tsx
+- AgentTransition [type] — core/src/components/ui/agent/agent-state-machine.tsx
 - AgentTree [value] — core/src/components/ui/agent/agent-observe.tsx
 - AgentTreeProps [type] — core/src/components/ui/agent/agent-observe.tsx
 - AgentWelcome [value] — core/src/components/ui/agent/agent-welcome.tsx
 - AgentWelcomeProps [type] — core/src/components/ui/agent/agent-welcome.tsx
+- AgentWorkbench [value] — core/src/components/ui/agent/agent-workbench.tsx
+- AgentWorkbenchProps [type] — core/src/components/ui/agent/agent-workbench.tsx
+- AIAnswer [value] — core/src/components/ui/agent/ai-answer.tsx
+- AIAnswerProps [type] — core/src/components/ui/agent/ai-answer.tsx
 - Alert [value] — core/src/components/ui/feedback.tsx
 - AlertProps [type] — core/src/components/ui/feedback.tsx
 - AlertTone [type] — core/src/components/ui/feedback.tsx
@@ -377,6 +454,8 @@ export function ModuleOverview() {
 - Approval [value] — core/src/components/ui/agent/approval.tsx
 - ApprovalCard [value] — core/src/components/ui/agent/approval-card.tsx
 - ApprovalField [type] — core/src/components/ui/agent/approval.tsx
+- ApprovalGates [value] — core/src/components/ui/agent/approval-gates.tsx
+- ApprovalGatesProps [type] — core/src/components/ui/agent/approval-gates.tsx
 - ApprovalProps [type] — core/src/components/ui/agent/approval.tsx
 - ApprovalQuestion [type] — core/src/components/ui/agent/approval-card.tsx
 - ApprovalRisk [type] — core/src/components/ui/agent/approval.tsx
@@ -427,10 +506,26 @@ export function ModuleOverview() {
 - BarColor [type] — core/src/components/ui/bar-chart-stat-card.tsx
 - BarHorizontalChart [value] — core/src/components/ui/charts/bar-horizontal-chart.tsx
 - BarUpsideDownChart [value] — core/src/components/ui/charts/bar-upside-down-chart.tsx
+- BeliefSource [type] — core/src/components/ui/agent/belief-trail.tsx
+- BeliefTrail [value] — core/src/components/ui/agent/belief-trail.tsx
+- BeliefTrailProps [type] — core/src/components/ui/agent/belief-trail.tsx
+- BillingItem [type] — core/src/components/ui/agent/billing-schedule.tsx
+- BillingPhase [type] — core/src/components/ui/agent/billing-schedule.tsx
+- BillingSchedule [value] — core/src/components/ui/agent/billing-schedule.tsx
+- BillingScheduleProps [type] — core/src/components/ui/agent/billing-schedule.tsx
+- BlockedOnYou [value] — core/src/components/ui/agent/blocked-on-you.tsx
+- BlockedOnYouProps [type] — core/src/components/ui/agent/blocked-on-you.tsx
 - BreadcrumbColor [type] — core/src/components/ui/breadcrumbs.tsx
 - BreadcrumbItem [type] — core/src/components/ui/breadcrumbs.tsx
 - Breadcrumbs [value] — core/src/components/ui/breadcrumbs.tsx
+- BreakdownChart [value] — core/src/components/ui/agent/breakdown-chart.tsx
+- BreakdownChartProps [type] — core/src/components/ui/agent/breakdown-chart.tsx
+- BreakdownPeriod [type] — core/src/components/ui/agent/compact-breakdown.tsx
+- BreakdownRecord [type] — core/src/components/ui/agent/breakdown-chart.tsx
 - BubbleChart [value] — core/src/components/ui/charts/bubble-chart.tsx
+- BudgetRun [type] — core/src/components/ui/agent/token-budget.tsx
+- BuilderPath [type] — core/src/components/ui/agent/flow-builder.tsx
+- BuilderStep [type] — core/src/components/ui/agent/flow-builder.tsx
 - Button [value] — core/src/components/ui/button.tsx
 - ButtonColor [type] — core/src/components/ui/button.tsx
 - ButtonEffect [type] — core/src/components/ui/button.tsx
@@ -447,6 +542,7 @@ export function ModuleOverview() {
 - CalendarCardProps [type] — core/src/components/ui/calendar-card.tsx
 - CalendarDayCell [value] — core/src/components/ui/calendar-day-cell.tsx
 - CalendarEvent [type] — core/src/components/ui/full-calendar.tsx
+- CalendarView [type] — core/src/components/ui/full-calendar.tsx
 - CalendarWeekRow [value] — core/src/components/ui/calendar-week-row.tsx
 - CardAvatarGroup [value] — core/src/components/ui/card-utils.tsx
 - CardBadgeVariant [type] — core/src/components/ui/card-utils.tsx
@@ -462,6 +558,11 @@ export function ModuleOverview() {
 - Cascader [value] — core/src/components/ui/forms/cascader.tsx
 - CascaderOption [type] — core/src/components/ui/forms/cascader.tsx
 - CascaderProps [type] — core/src/components/ui/forms/cascader.tsx
+- CaseModel [value] — core/src/components/ui/agent/case-model.tsx
+- CaseModelProps [type] — core/src/components/ui/agent/case-model.tsx
+- CaseStage [type] — core/src/components/ui/agent/case-model.tsx
+- CaseTask [type] — core/src/components/ui/agent/case-model.tsx
+- CauseNode [type] — core/src/components/ui/agent/root-cause-tree.tsx
 - CellActionKey [type] — core/src/components/ui/data-table.tsx
 - CellActions [value] — core/src/components/ui/data-table.tsx
 - CellCode [value] — core/src/components/ui/data-table.tsx
@@ -481,6 +582,8 @@ export function ModuleOverview() {
 - CellTextSubtitle [value] — core/src/components/ui/data-table.tsx
 - ChangeLedger [value] — core/src/components/ui/agent/agent-governance.tsx
 - ChangeLedgerProps [type] — core/src/components/ui/agent/agent-governance.tsx
+- ChangeSummary [value] — core/src/components/ui/agent/decision-summary.tsx
+- ChangeSummaryProps [type] — core/src/components/ui/agent/decision-summary.tsx
 - ChartCard [value] — core/src/components/ui/charts/chart-card.tsx
 - ChartHeader [value] — core/src/components/ui/charts/dashboard-charts.tsx
 - ChartHeaderProps [type] — core/src/components/ui/charts/dashboard-charts.tsx
@@ -531,9 +634,14 @@ export function ModuleOverview() {
 - CitedAnswerProps [type] — core/src/components/ui/agent/cited-answer.tsx
 - CloseIcon [value] — core/src/components/ui/plain-icons.tsx
 - cn [value] — core/src/lib/utils.ts
+- CollaborationMessage [type] — core/src/components/ui/agent/collaboration-stream.tsx
+- CollaborationStream [value] — core/src/components/ui/agent/collaboration-stream.tsx
+- CollaborationStreamProps [type] — core/src/components/ui/agent/collaboration-stream.tsx
 - Collapsible [value] — core/src/components/ui/collapsible.tsx
 - CollapsibleProps [type] — core/src/components/ui/collapsible.tsx
 - ColorPicker [value] — core/src/components/ui/forms/icon-selector.tsx
+- ColorPopover [value] — core/src/components/ui/color-popover.tsx
+- ColorPopoverProps [type] — core/src/components/ui/color-popover.tsx
 - ColorScaleStop [type] — core/src/components/ui/style-guide.tsx
 - ColorSection [value] — core/src/components/ui/style-guide.tsx
 - ColorSwatch [value] — core/src/components/ui/style-guide.tsx
@@ -550,6 +658,15 @@ export function ModuleOverview() {
 - CommentData [type] — core/src/components/ui/comment-item.tsx
 - CommentItem [value] — core/src/components/ui/comment-item.tsx
 - CommentReply [type] — core/src/components/ui/comment-item.tsx
+- CommentsPanel [value] — core/src/components/ui/agent/comment-thread.tsx
+- CommentsPanelProps [type] — core/src/components/ui/agent/comment-thread.tsx
+- CommentThread [value] — core/src/components/ui/agent/comment-thread.tsx
+- CommentThreadProps [type] — core/src/components/ui/agent/comment-thread.tsx
+- CommitEntry [type] — core/src/components/ui/agent/commit-trail.tsx
+- CommitTrail [value] — core/src/components/ui/agent/commit-trail.tsx
+- CommitTrailProps [type] — core/src/components/ui/agent/commit-trail.tsx
+- CompactBreakdown [value] — core/src/components/ui/agent/compact-breakdown.tsx
+- CompactBreakdownProps [type] — core/src/components/ui/agent/compact-breakdown.tsx
 - Composer [value] — core/src/components/ui/agent/composer.tsx
 - ComposerAction [value] — core/src/components/ui/agent/composer.tsx
 - ComposerActionProps [type] — core/src/components/ui/agent/composer.tsx
@@ -569,20 +686,35 @@ export function ModuleOverview() {
 - ComposerStatus [type] — core/src/components/ui/composer-types.ts
 - ComposerToolbar [value] — core/src/components/ui/agent/composer.tsx
 - ComposerVoiceState [type] — core/src/components/ui/composer-types.ts
+- ComputerField [type] — core/src/components/ui/agent/computer-use.tsx
+- ComputerUse [value] — core/src/components/ui/agent/computer-use.tsx
+- ComputerUseProps [type] — core/src/components/ui/agent/computer-use.tsx
 - ConfirmationDialog [value] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogColor [type] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogLayout [type] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmCard [value] — core/src/components/ui/agent/approval.tsx
 - ConfirmCardProps [type] — core/src/components/ui/agent/approval.tsx
 - ConfirmField [type] — core/src/components/ui/agent/approval.tsx
+- ConflictFile [type] — core/src/components/ui/agent/conflict-radar.tsx
+- ConflictRadar [value] — core/src/components/ui/agent/conflict-radar.tsx
+- ConflictRadarProps [type] — core/src/components/ui/agent/conflict-radar.tsx
+- ConsensusVote [type] — core/src/components/ui/agent/agent-consensus.tsx
 - ContactItem [value] — core/src/components/ui/contact-item.tsx
 - ContextCards [value] — core/src/components/ui/agent/context-cards.tsx
 - ContextChunk [type] — core/src/components/ui/agent/context-cards.tsx
+- ContextCompaction [value] — core/src/components/ui/agent/context-window.tsx
+- ContextCompactionProps [type] — core/src/components/ui/agent/context-window.tsx
+- ContextMap [value] — core/src/components/ui/agent/context-window.tsx
+- ContextMapAgent [type] — core/src/components/ui/agent/context-window.tsx
+- ContextMapProps [type] — core/src/components/ui/agent/context-window.tsx
 - ContextMenu [value] — core/src/components/ui/dropdown-menu.tsx
 - ContextMenuEntry [type] — core/src/components/ui/dropdown-menu.tsx
 - ContextMenuProps [type] — core/src/components/ui/dropdown-menu.tsx
+- ContextRelay [value] — core/src/components/ui/agent/context-relay.tsx
+- ContextRelayProps [type] — core/src/components/ui/agent/context-relay.tsx
 - ContextSegment [type] — core/src/components/ui/agent/agent-observe.tsx
 - ContextSegmentKind [type] — core/src/components/ui/agent/agent-observe.tsx
+- ContextSlice [type] — core/src/components/ui/agent/context-window.tsx
 - ContextUsage [value] — core/src/components/ui/agent/agent-observe.tsx
 - ContextUsageProps [type] — core/src/components/ui/agent/agent-observe.tsx
 - ControlColor [type] — core/src/components/ui/forms/selection-control.tsx
@@ -593,9 +725,19 @@ export function ModuleOverview() {
 - ConversationProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - CopyButton [value] — core/src/components/ui/data-display.tsx
 - CopyButtonProps [type] — core/src/components/ui/data-display.tsx
+- CostStep [type] — core/src/components/ui/agent/cost-waterfall.tsx
+- CostWaterfall [value] — core/src/components/ui/agent/cost-waterfall.tsx
+- CostWaterfallProps [type] — core/src/components/ui/agent/cost-waterfall.tsx
 - CreditCard [value] — core/src/components/ui/credit-card.tsx
+- CrewInstruction [type] — core/src/components/ui/agent/agent-crew.tsx
+- CrewMember [type] — core/src/components/ui/agent/agent-crew.tsx
+- CrewProject [type] — core/src/components/ui/agent/agent-crew.tsx
+- CriticalPath [value] — core/src/components/ui/agent/critical-path.tsx
+- CriticalPathProps [type] — core/src/components/ui/agent/critical-path.tsx
+- CriticalSpan [type] — core/src/components/ui/agent/critical-path.tsx
 - CurrencyConverter [value] — core/src/components/ui/currency-converter.tsx
 - CurrencyConverterColor [type] — core/src/components/ui/currency-converter.tsx
+- CursorSuggestion [type] — core/src/components/ui/agent/agent-cursors.tsx
 - DailyEvent [type] — core/src/components/ui/small-daily-calendar.tsx
 - DashedHalfDonutChart [value] — core/src/components/ui/charts/dashed-half-donut-chart.tsx
 - DataTable [value] — core/src/components/ui/data-table.tsx
@@ -609,14 +751,45 @@ export function ModuleOverview() {
 - DateTimePicker [value] — core/src/components/ui/forms/date-time-picker.tsx
 - DateTimePickerProps [type] — core/src/components/ui/forms/date-time-picker.tsx
 - DebitCard [value] — core/src/components/ui/debit-card.tsx
+- DecisionBranch [type] — core/src/components/ui/agent/decision-tree.tsx
+- DecisionCall [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCard [value] — core/src/components/ui/agent/decision-card.tsx
+- DecisionCardProps [type] — core/src/components/ui/agent/decision-card.tsx
+- DecisionChoice [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCondition [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionInbox [value] — core/src/components/ui/agent/decision-summary.tsx
+- DecisionInboxProps [type] — core/src/components/ui/agent/decision-summary.tsx
+- DecisionLoop [value] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionLoopProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionNode [type] — core/src/components/ui/agent/decision-tree.tsx
+- DecisionPipeline [value] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionPipelineProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionPrompt [type] — core/src/components/ui/agent/decision-card.tsx
+- DecisionRule [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionRun [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionTable [value] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionTableProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionTree [value] — core/src/components/ui/agent/decision-tree.tsx
+- DecisionTreeProps [type] — core/src/components/ui/agent/decision-tree.tsx
+- DeepResearchProgress [value] — core/src/components/ui/agent/deep-research-progress.tsx
+- DeepResearchProgressProps [type] — core/src/components/ui/agent/deep-research-progress.tsx
+- DelegateBoard [value] — core/src/components/ui/agent/delegate-board.tsx
+- DelegateBoardProps [type] — core/src/components/ui/agent/delegate-board.tsx
+- DelegateTask [type] — core/src/components/ui/agent/delegate-board.tsx
 - DescriptionItem [value] — core/src/components/ui/list-item.tsx
 - DescriptionItemLead [type] — core/src/components/ui/list-item.tsx
 - Descriptions [value] — core/src/components/ui/data-display.tsx
 - DescriptionsItem [type] — core/src/components/ui/data-display.tsx
 - DescriptionsProps [type] — core/src/components/ui/data-display.tsx
+- DiffTimeline [value] — core/src/components/ui/agent/diff-timeline.tsx
+- DiffTimelineProps [type] — core/src/components/ui/agent/diff-timeline.tsx
+- DiscussionComment [type] — core/src/components/ui/agent/comment-thread.tsx
 - DivergingBarChart [value] — core/src/components/ui/charts/dashboard-charts.tsx
 - DivergingBarChartProps [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - DonutChart [value] — core/src/components/ui/charts/donut-chart.tsx
+- DraftMessage [type] — core/src/components/ui/agent/email-draft.tsx
+- DraftRecipient [type] — core/src/components/ui/agent/email-draft.tsx
+- DraftTone [type] — core/src/components/ui/agent/email-draft.tsx
 - Drawer [value] — core/src/components/ui/drawer.tsx
 - DrawerProps [type] — core/src/components/ui/drawer.tsx
 - DropdownDivider [value] — core/src/components/ui/dropdown-panel.tsx
@@ -632,6 +805,8 @@ export function ModuleOverview() {
 - DropdownMenuSide [type] — core/src/components/ui/dropdown-menu.tsx
 - DropdownMenuSubmenuEntry [type] — core/src/components/ui/dropdown-menu.tsx
 - DropdownPanel [value] — core/src/components/ui/dropdown-panel.tsx
+- EmailDraft [value] — core/src/components/ui/agent/email-draft.tsx
+- EmailDraftProps [type] — core/src/components/ui/agent/email-draft.tsx
 - EmptyState [value] — core/src/components/ui/feedback.tsx
 - EmptyStateProps [type] — core/src/components/ui/feedback.tsx
 - EventCard [value] — core/src/components/ui/event-card.tsx
@@ -640,6 +815,22 @@ export function ModuleOverview() {
 - EventTagColor [type] — core/src/components/ui/event-tag.tsx
 - EventTagSize [type] — core/src/components/ui/event-tag.tsx
 - EventTagVariant [type] — core/src/components/ui/event-tag.tsx
+- ExperimentCard [value] — core/src/components/ui/agent/experiment-card.tsx
+- ExperimentCardProps [type] — core/src/components/ui/agent/experiment-card.tsx
+- ExperimentMetric [type] — core/src/components/ui/agent/experiment-card.tsx
+- ExperimentVariant [type] — core/src/components/ui/agent/experiment-card.tsx
+- ExtractionDocument [type] — core/src/components/ui/agent/extraction-review.tsx
+- ExtractionField [type] — core/src/components/ui/agent/extraction-review.tsx
+- ExtractionReview [value] — core/src/components/ui/agent/extraction-review.tsx
+- ExtractionReviewProps [type] — core/src/components/ui/agent/extraction-review.tsx
+- FallbackAttempt [type] — core/src/components/ui/agent/fallback-chain.tsx
+- FallbackChain [value] — core/src/components/ui/agent/fallback-chain.tsx
+- FallbackChainProps [type] — core/src/components/ui/agent/fallback-chain.tsx
+- FanOutGrid [value] — core/src/components/ui/agent/fan-out-grid.tsx
+- FanOutGridProps [type] — core/src/components/ui/agent/fan-out-grid.tsx
+- FeedbackMemory [value] — core/src/components/ui/agent/feedback-memory.tsx
+- FeedbackMemoryProps [type] — core/src/components/ui/agent/feedback-memory.tsx
+- FeedbackRule [type] — core/src/components/ui/agent/feedback-memory.tsx
 - Fieldset [value] — core/src/components/ui/forms/form.tsx
 - FieldsetProps [type] — core/src/components/ui/forms/form.tsx
 - FileCard [value] — core/src/components/ui/forms/file-upload.tsx
@@ -655,6 +846,9 @@ export function ModuleOverview() {
 - FilterGroupColor [type] — core/src/components/ui/filter-group.tsx
 - FilterGroupContent [type] — core/src/components/ui/filter-group.tsx
 - FilterGroupRadioOption [type] — core/src/components/ui/filter-group.tsx
+- FilterMenu [value] — core/src/components/ui/filter-menu.tsx
+- FilterMenuGroup [type] — core/src/components/ui/filter-menu.tsx
+- FilterMenuProps [type] — core/src/components/ui/filter-menu.tsx
 - FilterPanel [value] — core/src/components/ui/filter-panel.tsx
 - FilterTrigger [value] — core/src/components/ui/filter-trigger.tsx
 - FinancialOrbs [value] — core/src/components/ui/card-utils.tsx
@@ -662,11 +856,18 @@ export function ModuleOverview() {
 - FinancialThemeConfig [type] — core/src/components/ui/card-utils.tsx
 - financialThemes [value] — core/src/components/ui/card-utils.tsx
 - FinancialVariant [type] — core/src/components/ui/card-utils.tsx
+- FinderEntry [type] — core/src/components/ui/agent/agent-finder.tsx
+- FlameSpan [type] — core/src/components/ui/agent/agent-flame-graph.tsx
+- FleetAgent [type] — core/src/components/ui/agent/agent-fleet.tsx
+- FlowBuilder [value] — core/src/components/ui/agent/flow-builder.tsx
+- FlowBuilderProps [type] — core/src/components/ui/agent/flow-builder.tsx
+- FlowMessage [type] — core/src/components/ui/agent/taint-flow.tsx
 - Folder [value] — core/src/components/ui/folder.tsx
 - FolderFloat [value] — core/src/components/ui/folder-float.tsx
 - FolderFloatProps [type] — core/src/components/ui/folder-float.tsx
 - FolderItem [type] — core/src/components/ui/folder.tsx
 - FolderProps [type] — core/src/components/ui/folder.tsx
+- ForecastWeek [type] — core/src/components/ui/agent/token-forecast.tsx
 - Form [value] — core/src/components/ui/forms/form.tsx
 - formatAgentDate [value] — core/src/lib/agent-control.ts
 - FormField [value] — core/src/components/ui/forms/form.tsx
@@ -677,6 +878,7 @@ export function ModuleOverview() {
 - FullCalendar [value] — core/src/components/ui/full-calendar.tsx
 - FullWidthTable [value] — core/src/components/ui/data-table.tsx
 - FullWidthTableProps [type] — core/src/components/ui/data-table.tsx
+- GateRequest [type] — core/src/components/ui/agent/approval-gates.tsx
 - Grid [value] — core/src/components/layouts/grid.tsx
 - GridBreakpoint [type] — core/src/components/layouts/grid.tsx
 - GridColumns [type] — core/src/components/layouts/grid.tsx
@@ -691,7 +893,18 @@ export function ModuleOverview() {
 - GroupedBarLayout [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarPoint [type] — core/src/components/ui/charts/dashboard-charts.tsx
 - GroupedBarTooltipItem [type] — core/src/components/ui/charts/dashboard-charts.tsx
+- GuardrailFunnel [value] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailFunnelProps [type] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailRange [type] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailSample [type] — core/src/components/ui/agent/guardrail-funnel.tsx
+- GuardrailStage [type] — core/src/components/ui/agent/guardrail-funnel.tsx
 - HalfDonutChart [value] — core/src/components/ui/charts/half-donut-chart.tsx
+- HandoffPacket [type] — core/src/components/ui/agent/agent-handoff.tsx
+- HandoffRelay [value] — core/src/components/ui/agent/handoff-relay.tsx
+- HandoffRelayProps [type] — core/src/components/ui/agent/handoff-relay.tsx
+- HandoffStep [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
+- HandoffSwimlanes [value] — core/src/components/ui/agent/handoff-swimlanes.tsx
+- HandoffSwimlanesProps [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
 - HighlightCard [value] — core/src/components/ui/highlight-card.tsx
 - HighlightCardProps [type] — core/src/components/ui/highlight-card.tsx
 - HistoryGrouped [value] — core/src/components/ui/history-grouped.tsx
@@ -700,6 +913,8 @@ export function ModuleOverview() {
 - HistoryItemProps [type] — core/src/components/ui/history-item.tsx
 - HistoryItemShowDatetime [type] — core/src/components/ui/history-item.tsx
 - HistoryItemVariant [type] — core/src/components/ui/history-item.tsx
+- HoverCard [value] — core/src/components/ui/hover-card.tsx
+- HoverCardProps [type] — core/src/components/ui/hover-card.tsx
 - IconButton [value] — core/src/components/ui/icon-button.tsx
 - IconButtonColor [type] — core/src/components/ui/icon-button.tsx
 - IconButtonEffect [type] — core/src/components/ui/icon-button.tsx
@@ -717,7 +932,11 @@ export function ModuleOverview() {
 - ImageGridSize [type] — core/src/components/ui/image-grid.tsx
 - ImageStatCard [value] — core/src/components/ui/image-stat-card.tsx
 - ImageStatCardProps [type] — core/src/components/ui/image-stat-card.tsx
+- InboxDecision [type] — core/src/components/ui/agent/decision-summary.tsx
 - InboxTask [type] — core/src/components/ui/agent/agent-ops.tsx
+- InferenceStage [type] — core/src/components/ui/agent/inference-trace.tsx
+- InferenceTrace [value] — core/src/components/ui/agent/inference-trace.tsx
+- InferenceTraceProps [type] — core/src/components/ui/agent/inference-trace.tsx
 - InfoRow [value] — core/src/components/ui/info-row.tsx
 - InfoRowProps [type] — core/src/components/ui/info-row.tsx
 - InlineDiff [value] — core/src/components/ui/agent/inline-diff.tsx
@@ -729,17 +948,34 @@ export function ModuleOverview() {
 - InsightChart [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightSeries [type] — core/src/components/ui/agent/insight-cards.tsx
 - InsightTone [type] — core/src/components/ui/agent/insight-cards.tsx
+- IntegrationConfig [type] — core/src/components/ui/agent/integrations.tsx
+- IntegrationPicker [value] — core/src/components/ui/agent/integrations.tsx
+- IntegrationPickerProps [type] — core/src/components/ui/agent/integrations.tsx
+- IntegrationService [type] — core/src/components/ui/agent/integrations.tsx
+- IntegrationSettings [value] — core/src/components/ui/agent/integrations.tsx
+- IntegrationSettingsProps [type] — core/src/components/ui/agent/integrations.tsx
 - isAgentChange [value] — core/src/lib/agent-control.ts
 - isEmailAddress [value] — core/src/lib/field-validation.ts
+- JudgeAnswer [type] — core/src/components/ui/agent/judge-bracket.tsx
+- JudgeBracket [value] — core/src/components/ui/agent/judge-bracket.tsx
+- JudgeBracketProps [type] — core/src/components/ui/agent/judge-bracket.tsx
+- JudgeVerdict [type] — core/src/components/ui/agent/judge-bracket.tsx
 - Kbd [value] — core/src/components/ui/data-display.tsx
+- KbdProps [type] — core/src/components/ui/data-display.tsx
 - KebabMenu [value] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuAccent [type] — core/src/components/ui/kebab-menu.tsx
 - KebabMenuItem [type] — core/src/components/ui/kebab-menu.tsx
+- KpiChart [value] — core/src/components/ui/agent/kpi-chart.tsx
+- KpiChartProps [type] — core/src/components/ui/agent/kpi-chart.tsx
+- KpiSeries [type] — core/src/components/ui/agent/kpi-chart.tsx
 - Label [value] — core/src/components/ui/badge.tsx
 - LabelColor [type] — core/src/components/ui/badge.tsx
 - LabelSize [type] — core/src/components/ui/badge.tsx
 - LabelVariant [type] — core/src/components/ui/badge.tsx
 - LaneBlock [type] — core/src/components/ui/agent/agent-observe.tsx
+- LatencyRange [value] — core/src/components/ui/agent/latency-range.tsx
+- LatencyRangeProps [type] — core/src/components/ui/agent/latency-range.tsx
+- LatencySample [type] — core/src/components/ui/agent/latency-range.tsx
 - LedgerEntry [type] — core/src/components/ui/agent/agent-governance.tsx
 - LedgerField [type] — core/src/components/ui/agent/agent-governance.tsx
 - LegacyCardTheme [type] — core/src/components/ui/card-utils.tsx
@@ -759,7 +995,11 @@ export function ModuleOverview() {
 - ListItemIconLead [type] — core/src/components/ui/list-item.tsx
 - ListItemImageLead [type] — core/src/components/ui/list-item.tsx
 - ListItemLead [type] — core/src/components/ui/list-item.tsx
+- Loading [value] — core/src/components/ui/feedback.tsx
 - LoadingOverlay [value] — core/src/components/ui/feedback.tsx
+- LoadingProps [type] — core/src/components/ui/feedback.tsx
+- LoopVisit [type] — core/src/components/ui/agent/agent-loop.tsx
+- MailroomItem [type] — core/src/components/ui/agent/agent-mailroom.tsx
 - MapCard [value] — core/src/components/ui/map-card.tsx
 - MapContinent [type] — core/src/components/ui/map-card.tsx
 - MapRegion [type] — core/src/components/ui/map-card.tsx
@@ -768,6 +1008,14 @@ export function ModuleOverview() {
 - MediaItem [type] — core/src/components/ui/forms/media-upload.tsx
 - MediaUpload [value] — core/src/components/ui/forms/media-upload.tsx
 - MediaUploadColor [type] — core/src/components/ui/forms/media-upload.tsx
+- MemoryFeedback [type] — core/src/components/ui/agent/feedback-memory.tsx
+- MemoryGraph [value] — core/src/components/ui/agent/memory-graph.tsx
+- MemoryGraphProps [type] — core/src/components/ui/agent/memory-graph.tsx
+- MemoryItem [type] — core/src/components/ui/agent/memory-panel.tsx
+- MemoryPanel [value] — core/src/components/ui/agent/memory-panel.tsx
+- MemoryPanelProps [type] — core/src/components/ui/agent/memory-panel.tsx
+- MemorySource [type] — core/src/components/ui/agent/memory-graph.tsx
+- MemoryTool [type] — core/src/components/ui/agent/memory-graph.tsx
 - Menubar [value] — core/src/components/ui/menubar.tsx
 - MenubarMenu [type] — core/src/components/ui/menubar.tsx
 - MenubarProps [type] — core/src/components/ui/menubar.tsx
@@ -782,25 +1030,54 @@ export function ModuleOverview() {
 - MessageActionsProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - MessageFeedback [type] — core/src/components/ui/agent/agent-conversation.tsx
 - MeterChart [value] — core/src/components/ui/charts/meter-chart.tsx
+- MeteringChart [value] — core/src/components/ui/agent/metering-chart.tsx
+- MeteringChartProps [type] — core/src/components/ui/agent/metering-chart.tsx
+- MeteringDay [type] — core/src/components/ui/agent/metering-chart.tsx
+- MetricChange [type] — core/src/components/ui/agent/decision-summary.tsx
+- MetroLine [type] — core/src/components/ui/agent/agent-metro-map.tsx
+- MetroStop [type] — core/src/components/ui/agent/agent-metro-map.tsx
 - Modal [value] — core/src/components/ui/modal.tsx
 - ModalProps [type] — core/src/components/ui/modal.tsx
+- ModelChoice [type] — core/src/components/ui/agent/model-picker.tsx
+- ModelEffort [type] — core/src/components/ui/agent/model-picker.tsx
+- ModelFit [value] — core/src/components/ui/agent/model-fit.tsx
+- ModelFitProps [type] — core/src/components/ui/agent/model-fit.tsx
+- ModelLayer [type] — core/src/components/ui/agent/model-pull.tsx
+- ModelPicker [value] — core/src/components/ui/agent/model-picker.tsx
+- ModelPickerProps [type] — core/src/components/ui/agent/model-picker.tsx
+- ModelProfile [type] — core/src/components/ui/agent/model-fit.tsx
+- ModelPull [value] — core/src/components/ui/agent/model-pull.tsx
+- ModelPullProps [type] — core/src/components/ui/agent/model-pull.tsx
+- ModelRoute [type] — core/src/components/ui/agent/model-router.tsx
+- ModelRouter [value] — core/src/components/ui/agent/model-router.tsx
+- ModelRouterProps [type] — core/src/components/ui/agent/model-router.tsx
+- ModelUsage [value] — core/src/components/ui/agent/model-usage.tsx
+- ModelUsageProps [type] — core/src/components/ui/agent/model-usage.tsx
+- ModelUsageRecord [type] — core/src/components/ui/agent/model-usage.tsx
+- MonitorStep [type] — core/src/components/ui/agent/agent-monitor.tsx
 - MotionPreference [type] — core/src/lib/motion.ts
 - MultilayerDonutChart [value] — core/src/components/ui/charts/multilayer-donut-chart.tsx
 - NavigationMenu [value] — core/src/components/ui/navigation-menu.tsx
 - NavigationMenuItem [type] — core/src/components/ui/navigation-menu.tsx
 - NavigationMenuLink [type] — core/src/components/ui/navigation-menu.tsx
 - NavigationMenuProps [type] — core/src/components/ui/navigation-menu.tsx
+- NetworkCall [type] — core/src/components/ui/agent/tool-calls-network.tsx
 - NotificationBadge [value] — core/src/components/ui/badge.tsx
 - NotificationBadgeColor [type] — core/src/components/ui/badge.tsx
 - NotificationItem [value] — core/src/components/ui/notification-item.tsx
 - NotificationItemColor [type] — core/src/components/ui/notification-item.tsx
+- NotificationStack [value] — core/src/components/ui/notification-stack.tsx
+- NotificationStackProps [type] — core/src/components/ui/notification-stack.tsx
 - NumberField [value] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldColor [type] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldProps [type] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldShape [type] — core/src/components/ui/forms/number-field.tsx
 - NumberFieldState [type] — core/src/components/ui/forms/number-field.tsx
+- OrgAssistant [type] — core/src/components/ui/agent/agent-org-chart.tsx
+- OrgPerson [type] — core/src/components/ui/agent/agent-org-chart.tsx
 - OtpInput [value] — core/src/components/ui/otp-input.tsx
 - OtpInputProps [type] — core/src/components/ui/otp-input.tsx
+- OverlapAgent [type] — core/src/components/ui/agent/agent-overlap-map.tsx
 - PageDot [value] — core/src/components/ui/page-dot.tsx
 - PageDotColor [type] — core/src/components/ui/page-dot.tsx
 - PageHeader [value] — core/src/components/ui/page-header.tsx
@@ -820,12 +1097,27 @@ export function ModuleOverview() {
 - PaginationColor [type] — core/src/components/ui/pagination.tsx
 - Panel [value] — core/src/components/ui/panel.tsx
 - PanelProps [type] — core/src/components/ui/panel.tsx
+- PanelTip [type] — core/src/components/ui/agent/onboarding.tsx
+- ParallelAttempt [type] — core/src/components/ui/agent/parallel-attempts.tsx
+- ParallelAttempts [value] — core/src/components/ui/agent/parallel-attempts.tsx
+- ParallelAttemptsProps [type] — core/src/components/ui/agent/parallel-attempts.tsx
 - parseAgentDate [value] — core/src/lib/agent-control.ts
 - PeriodGranularity [type] — core/src/components/ui/forms/period-picker.tsx
 - PeriodPicker [value] — core/src/components/ui/forms/period-picker.tsx
 - PeriodPickerProps [type] — core/src/components/ui/forms/period-picker.tsx
+- PermissionDuration [type] — core/src/components/ui/agent/permission-request.tsx
+- PermissionOutcome [type] — core/src/components/ui/agent/permission-request.tsx
+- PermissionRequest [value] — core/src/components/ui/agent/permission-request.tsx
+- PermissionRequestProps [type] — core/src/components/ui/agent/permission-request.tsx
+- PetriNet [value] — core/src/components/ui/agent/petri-net.tsx
+- PetriNetProps [type] — core/src/components/ui/agent/petri-net.tsx
+- PetriPlace [type] — core/src/components/ui/agent/petri-net.tsx
+- PetriStep [type] — core/src/components/ui/agent/petri-net.tsx
 - PieChart [value] — core/src/components/ui/charts/pie-chart.tsx
+- PlannedRun [type] — core/src/components/ui/agent/rate-limit-planner.tsx
 - PlanStep [type] — core/src/components/ui/agent/agent-run.tsx
+- PlanVsActual [value] — core/src/components/ui/agent/plan-vs-actual.tsx
+- PlanVsActualProps [type] — core/src/components/ui/agent/plan-vs-actual.tsx
 - PlusIcon [value] — core/src/components/ui/plain-icons.tsx
 - Popconfirm [value] — core/src/components/ui/popconfirm.tsx
 - PopconfirmProps [type] — core/src/components/ui/popconfirm.tsx
@@ -842,6 +1134,8 @@ export function ModuleOverview() {
 - ProfileCardState [type] — core/src/components/ui/profile-card.tsx
 - ProfileCardSurface [type] — core/src/components/ui/profile-card.tsx
 - ProfileImgUpload [value] — core/src/components/ui/forms/media-upload.tsx
+- ProfileMenu [value] — core/src/components/ui/profile-menu.tsx
+- ProfileMenuProps [type] — core/src/components/ui/profile-menu.tsx
 - ProgressBadge [value] — core/src/components/ui/data-table.tsx
 - ProgressBadgeColor [type] — core/src/components/ui/data-table.tsx
 - ProgressBar [value] — core/src/components/ui/progress-bar.tsx
@@ -854,10 +1148,21 @@ export function ModuleOverview() {
 - ProgressStatCard [value] — core/src/components/ui/progress-stat-card.tsx
 - ProgressStatCardProps [type] — core/src/components/ui/progress-stat-card.tsx
 - ProgressStep [type] — core/src/components/ui/agent/agent-run.tsx
+- ProgressTracker [value] — core/src/components/ui/agent/progress-tracker.tsx
+- ProgressTrackerProps [type] — core/src/components/ui/agent/progress-tracker.tsx
 - ProjectCard [value] — core/src/components/ui/project-card.tsx
 - ProjectCardColor [type] — core/src/components/ui/project-card.tsx
+- ProjectTask [type] — core/src/components/ui/agent/project-task-card.tsx
+- ProjectTaskCard [value] — core/src/components/ui/agent/project-task-card.tsx
+- ProjectTaskCardProps [type] — core/src/components/ui/agent/project-task-card.tsx
+- PromptHistory [value] — core/src/components/ui/agent/prompt-history.tsx
+- PromptHistoryItem [type] — core/src/components/ui/agent/prompt-history.tsx
+- PromptHistoryProps [type] — core/src/components/ui/agent/prompt-history.tsx
+- PromptLibrary [value] — core/src/components/ui/agent/prompt-library.tsx
+- PromptLibraryProps [type] — core/src/components/ui/agent/prompt-library.tsx
 - PromptQueue [value] — core/src/components/ui/agent/composer-parts.tsx
 - PromptQueueProps [type] — core/src/components/ui/agent/composer-parts.tsx
+- PromptRevision [type] — core/src/components/ui/agent/prompt-history.tsx
 - PromptSuggestions [value] — core/src/components/ui/agent/agent-conversation.tsx
 - PromptSuggestionsProps [type] — core/src/components/ui/agent/agent-conversation.tsx
 - Question [value] — core/src/components/ui/agent/question.tsx
@@ -867,33 +1172,78 @@ export function ModuleOverview() {
 - QuestionOption [type] — core/src/components/ui/agent/question.tsx
 - QuestionProps [type] — core/src/components/ui/agent/question.tsx
 - QueuedPrompt [type] — core/src/components/ui/agent/composer-parts.tsx
+- QueueJob [type] — core/src/components/ui/agent/agent-task-queue.tsx
 - RadioButton [value] — core/src/components/ui/forms/selection-control.tsx
 - RadioGroup [value] — core/src/components/ui/forms/choice-groups.tsx
 - RadioGroupProps [type] — core/src/components/ui/forms/choice-groups.tsx
 - RadioWithLabel [value] — core/src/components/ui/forms/selection-control.tsx
+- RateLimitPlanner [value] — core/src/components/ui/agent/rate-limit-planner.tsx
+- RateLimitPlannerProps [type] — core/src/components/ui/agent/rate-limit-planner.tsx
 - RatingStars [value] — core/src/components/ui/rating-stars.tsx
 - RatingStarsSize [type] — core/src/components/ui/rating-stars.tsx
+- RatingThumbs [value] — core/src/components/ui/rating-stars.tsx
+- ReactionBar [value] — core/src/components/ui/agent/reaction-bar.tsx
+- ReactionBarProps [type] — core/src/components/ui/agent/reaction-bar.tsx
+- ReactionKind [type] — core/src/components/ui/agent/reaction-bar.tsx
 - Reasoning [value] — core/src/components/ui/agent/thinking.tsx
+- ReasoningActivity [type] — core/src/components/ui/agent/reasoning-summary.tsx
 - ReasoningProps [type] — core/src/components/ui/agent/thinking.tsx
 - ReasoningSource [type] — core/src/components/ui/agent/thinking.tsx
 - ReasoningStatus [type] — core/src/components/ui/agent/thinking.tsx
 - ReasoningStep [type] — core/src/components/ui/agent/thinking.tsx
+- ReasoningSummary [value] — core/src/components/ui/agent/reasoning-summary.tsx
+- ReasoningSummaryProps [type] — core/src/components/ui/agent/reasoning-summary.tsx
+- RecapEvent [type] — core/src/components/ui/agent/agent-recap.tsx
 - RecommendationCard [value] — core/src/components/ui/agent/recommendation-card.tsx
 - RecommendationConfidence [type] — core/src/components/ui/agent/recommendation-card.tsx
 - RecommendationOption [type] — core/src/components/ui/agent/recommendation-card.tsx
+- RelayTask [type] — core/src/components/ui/agent/context-relay.tsx
+- RepoAgent [type] — core/src/components/ui/agent/repo-map.tsx
+- RepoFile [type] — core/src/components/ui/agent/repo-map.tsx
+- RepoMap [value] — core/src/components/ui/agent/repo-map.tsx
+- RepoMapProps [type] — core/src/components/ui/agent/repo-map.tsx
+- RerankChunk [type] — core/src/components/ui/agent/rerank-list.tsx
+- RerankList [value] — core/src/components/ui/agent/rerank-list.tsx
+- RerankListProps [type] — core/src/components/ui/agent/rerank-list.tsx
+- ResearchSection [type] — core/src/components/ui/agent/deep-research-progress.tsx
+- ResearchSource [type] — core/src/components/ui/agent/deep-research-progress.tsx
 - resolveCardTheme [value] — core/src/components/ui/card-utils.tsx
 - resolveInlineDiff [value] — core/src/components/ui/agent/inline-diff.tsx
 - resolveTableColumnAlign [value] — core/src/internal/table-columns.tsx
+- ResponseStream [value] — core/src/components/ui/agent/response-stream.tsx
+- ResponseStreamProps [type] — core/src/components/ui/agent/response-stream.tsx
 - Result [value] — core/src/components/ui/feedback.tsx
 - ResultProps [type] — core/src/components/ui/feedback.tsx
 - ResultStatus [type] — core/src/components/ui/feedback.tsx
+- ReviewCenter [value] — core/src/components/ui/agent/review-center.tsx
+- ReviewCenterProps [type] — core/src/components/ui/agent/review-center.tsx
 - ReviewItem [value] — core/src/components/ui/review-item.tsx
+- ReviewRequest [type] — core/src/components/ui/agent/review-center.tsx
+- ReviewResult [type] — core/src/components/ui/agent/review-center.tsx
+- ReviewRound [type] — core/src/components/ui/agent/self-review-loop.tsx
+- RewindAttempt [type] — core/src/components/ui/agent/rewind-branches.tsx
+- RewindBranches [value] — core/src/components/ui/agent/rewind-branches.tsx
+- RewindBranchesProps [type] — core/src/components/ui/agent/rewind-branches.tsx
+- RoadmapTask [type] — core/src/components/ui/agent/agent-roadmap.tsx
+- RootCauseTree [value] — core/src/components/ui/agent/root-cause-tree.tsx
+- RootCauseTreeProps [type] — core/src/components/ui/agent/root-cause-tree.tsx
+- RoutingPolicy [type] — core/src/components/ui/agent/model-router.tsx
+- RunAllocation [type] — core/src/components/ui/agent/scheduled-runs.tsx
 - RunControls [value] — core/src/components/ui/agent/composer-parts.tsx
 - RunControlsProps [type] — core/src/components/ui/agent/composer-parts.tsx
+- RunInterval [type] — core/src/components/ui/agent/run-window.tsx
 - RunningNow [value] — core/src/components/ui/agent/agent-ops.tsx
 - RunningNowProps [type] — core/src/components/ui/agent/agent-ops.tsx
 - RunProgress [value] — core/src/components/ui/agent/agent-run.tsx
 - RunStatus [type] — core/src/components/ui/agent/composer-parts.tsx
+- RunTransit [value] — core/src/components/ui/agent/run-transit.tsx
+- RunTransitProps [type] — core/src/components/ui/agent/run-transit.tsx
+- RunWindow [value] — core/src/components/ui/agent/run-window.tsx
+- RunWindowProps [type] — core/src/components/ui/agent/run-window.tsx
+- SavedPrompt [type] — core/src/components/ui/agent/prompt-library.tsx
+- ScheduledRuns [value] — core/src/components/ui/agent/scheduled-runs.tsx
+- ScheduledRunsProps [type] — core/src/components/ui/agent/scheduled-runs.tsx
+- ScheduledTask [type] — core/src/components/ui/agent/scheduled-runs.tsx
 - ScrollArea [value] — core/src/components/ui/scroll-area.tsx
 - ScrollAreaOrientation [type] — core/src/components/ui/scroll-area.tsx
 - ScrollAreaProps [type] — core/src/components/ui/scroll-area.tsx
@@ -905,7 +1255,14 @@ export function ModuleOverview() {
 - SelectOptionShape [type] — core/src/components/ui/forms/select-option.tsx
 - SelectOptionState [type] — core/src/components/ui/forms/select-option.tsx
 - SelectOptionType [type] — core/src/components/ui/forms/select-option.tsx
+- SelfReviewLoop [value] — core/src/components/ui/agent/self-review-loop.tsx
+- SelfReviewLoopProps [type] — core/src/components/ui/agent/self-review-loop.tsx
 - Separator [value] — core/src/components/ui/data-display.tsx
+- SequenceMessage [type] — core/src/components/ui/agent/agent-sequence.tsx
+- SequenceParticipant [type] — core/src/components/ui/agent/agent-sequence.tsx
+- SetupGroup [type] — core/src/components/ui/agent/onboarding.tsx
+- SetupGuide [value] — core/src/components/ui/agent/onboarding.tsx
+- SetupGuideProps [type] — core/src/components/ui/agent/onboarding.tsx
 - SidebarMenu [value] — core/src/components/ui/sidebar-menu.tsx
 - SidebarMenuAccent [type] — core/src/components/ui/sidebar-menu.tsx
 - SidebarMenuBgMode [type] — core/src/components/ui/sidebar-menu.tsx
@@ -921,6 +1278,9 @@ export function ModuleOverview() {
 - SmallCalendarEvent [type] — core/src/components/ui/small-calendar.tsx
 - SmallDailyCalendar [value] — core/src/components/ui/small-daily-calendar.tsx
 - SmoothLineChart [value] — core/src/components/ui/charts/smooth-line-chart.tsx
+- SourceMap [value] — core/src/components/ui/agent/source-map.tsx
+- SourceMapField [type] — core/src/components/ui/agent/source-map.tsx
+- SourceMapProps [type] — core/src/components/ui/agent/source-map.tsx
 - Spinner [value] — core/src/components/ui/feedback.tsx
 - SpinnerSize [type] — core/src/components/ui/feedback.tsx
 - SplitButton [value] — core/src/components/ui/split-button.tsx
@@ -929,6 +1289,9 @@ export function ModuleOverview() {
 - SplitButtonVariant [type] — core/src/components/ui/split-button.tsx
 - Splitter [value] — core/src/components/ui/splitter.tsx
 - SplitterProps [type] — core/src/components/ui/splitter.tsx
+- SpreadsheetTable [value] — core/src/components/ui/spreadsheet-table.tsx
+- SpreadsheetTableProps [type] — core/src/components/ui/spreadsheet-table.tsx
+- StackNotice [type] — core/src/components/ui/notification-stack.tsx
 - StatCard [value] — core/src/components/ui/stat-card.tsx
 - StatCardProps [type] — core/src/components/ui/stat-card.tsx
 - StatCardShell [value] — core/src/components/ui/card-utils.tsx
@@ -938,8 +1301,12 @@ export function ModuleOverview() {
 - StatusBadgeColor [type] — core/src/components/ui/data-table.tsx
 - StatusBadgeVariant [type] — core/src/components/ui/data-table.tsx
 - StatusDotColor [type] — core/src/components/ui/data-table.tsx
+- SteeringNote [type] — core/src/components/ui/agent/agent-steering.tsx
+- SteeringStep [type] — core/src/components/ui/agent/agent-steering.tsx
 - Stepper [value] — core/src/components/ui/stepper.tsx
 - StepperColor [type] — core/src/components/ui/stepper.tsx
+- StepperForm [value] — core/src/components/ui/stepper-form.tsx
+- StepperFormProps [type] — core/src/components/ui/stepper-form.tsx
 - StepperItem [type] — core/src/components/ui/stepper.tsx
 - StreamingAnswer [value] — core/src/components/ui/agent/streaming-answer.tsx
 - StreamingAnswerProps [type] — core/src/components/ui/agent/streaming-answer.tsx
@@ -965,6 +1332,8 @@ export function ModuleOverview() {
 - TagInput [value] — core/src/components/ui/forms/tag-input.tsx
 - TagInputProps [type] — core/src/components/ui/forms/tag-input.tsx
 - TagProps [type] — core/src/components/ui/data-display.tsx
+- TaintFlow [value] — core/src/components/ui/agent/taint-flow.tsx
+- TaintFlowProps [type] — core/src/components/ui/agent/taint-flow.tsx
 - TaskCard [value] — core/src/components/ui/task-card.tsx
 - TaskCardColor [type] — core/src/components/ui/task-card.tsx
 - Team [type] — core/src/components/layouts/sidebar-popovers.tsx
@@ -985,11 +1354,22 @@ export function ModuleOverview() {
 - ThinkingRow [type] — core/src/components/ui/agent/thinking-trace.tsx
 - ThinkingTrace [value] — core/src/components/ui/agent/thinking-trace.tsx
 - ThinkingVariant [type] — core/src/components/ui/agent/thinking-trace.tsx
+- ThreatFlow [type] — core/src/components/ui/agent/threat-model.tsx
+- ThreatModel [value] — core/src/components/ui/agent/threat-model.tsx
+- ThreatModelProps [type] — core/src/components/ui/agent/threat-model.tsx
+- TimeCombobox [value] — core/src/components/ui/forms/time-combobox.tsx
+- TimeComboboxProps [type] — core/src/components/ui/forms/time-combobox.tsx
+- TimedPlanStep [type] — core/src/components/ui/agent/plan-vs-actual.tsx
 - Timeline [value] — core/src/components/ui/data-display.tsx
+- TimelineEdit [type] — core/src/components/ui/agent/diff-timeline.tsx
 - TimelineItem [type] — core/src/components/ui/data-display.tsx
 - TimelineTone [type] — core/src/components/ui/data-display.tsx
 - TimePicker [value] — core/src/components/ui/forms/time-picker.tsx
 - TimePickerProps [type] — core/src/components/ui/forms/time-picker.tsx
+- TimingHandoff [type] — core/src/components/ui/agent/agent-timing.tsx
+- TimingLane [type] — core/src/components/ui/agent/agent-timing.tsx
+- TipsPanel [value] — core/src/components/ui/agent/onboarding.tsx
+- TipsPanelProps [type] — core/src/components/ui/agent/onboarding.tsx
 - ToastApi [type] — core/src/components/ui/toast.tsx
 - ToastOptions [type] — core/src/components/ui/toast.tsx
 - ToastProvider [value] — core/src/components/ui/toast.tsx
@@ -998,6 +1378,18 @@ export function ModuleOverview() {
 - ToggleGroupOption [type] — core/src/components/ui/forms/choice-groups.tsx
 - ToggleGroupProps [type] — core/src/components/ui/forms/choice-groups.tsx
 - ToggleProps [type] — core/src/components/ui/forms/selection-control.tsx
+- TokenBudget [value] — core/src/components/ui/agent/token-budget.tsx
+- TokenBudgetProps [type] — core/src/components/ui/agent/token-budget.tsx
+- TokenFlow [value] — core/src/components/ui/agent/token-flow.tsx
+- TokenFlowProps [type] — core/src/components/ui/agent/token-flow.tsx
+- TokenForecast [value] — core/src/components/ui/agent/token-forecast.tsx
+- TokenForecastProps [type] — core/src/components/ui/agent/token-forecast.tsx
+- TokenRoute [type] — core/src/components/ui/agent/token-flow.tsx
+- TokenWeek [type] — core/src/components/ui/agent/token-forecast.tsx
+- ToolAccessMap [value] — core/src/components/ui/agent/tool-access-map.tsx
+- ToolAccessMapProps [type] — core/src/components/ui/agent/tool-access-map.tsx
+- ToolActivity [value] — core/src/components/ui/agent/tool-activity.tsx
+- ToolActivityProps [type] — core/src/components/ui/agent/tool-activity.tsx
 - Toolbar [value] — core/src/components/ui/toolbar.tsx
 - ToolbarActions [value] — core/src/components/ui/toolbar.tsx
 - ToolbarColor [type] — core/src/components/ui/toolbar.tsx
@@ -1016,6 +1408,8 @@ export function ModuleOverview() {
 - ToolCallGroup [value] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallGroupProps [type] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallProps [type] — core/src/components/ui/agent/tool-call.tsx
+- ToolCallsNetwork [value] — core/src/components/ui/agent/tool-calls-network.tsx
+- ToolCallsNetworkProps [type] — core/src/components/ui/agent/tool-calls-network.tsx
 - ToolCallStatus [type] — core/src/components/ui/agent/tool-call.tsx
 - ToolChipDetail [type] — core/src/components/ui/agent/tool-chips.tsx
 - ToolChipItem [type] — core/src/components/ui/agent/tool-chips.tsx
@@ -1046,23 +1440,41 @@ export function ModuleOverview() {
 - TreeProps [type] — core/src/components/ui/tree.tsx
 - TreeSelect [value] — core/src/components/ui/forms/tree-select.tsx
 - TreeSelectProps [type] — core/src/components/ui/forms/tree-select.tsx
+- TrendChart [value] — core/src/components/ui/agent/trend-chart.tsx
+- TrendChartProps [type] — core/src/components/ui/agent/trend-chart.tsx
 - TrendDirection [type] — core/src/components/ui/card-utils.tsx
+- TrendPoint [type] — core/src/components/ui/agent/trend-chart.tsx
+- TrustZone [type] — core/src/components/ui/agent/threat-model.tsx
 - TypefaceBlock [value] — core/src/components/ui/style-guide.tsx
 - TypographySizeRow [value] — core/src/components/ui/style-guide.tsx
 - TypographyWeightSample [value] — core/src/components/ui/style-guide.tsx
+- UsageMeter [value] — core/src/components/ui/agent/usage-meter.tsx
+- UsageMeterProps [type] — core/src/components/ui/agent/usage-meter.tsx
+- UsagePeriod [type] — core/src/components/ui/agent/usage-meter.tsx
 - useAgentControl [value] — core/src/lib/agent-control.ts
 - useLocalPage [value] — core/src/lib/use-local-page.ts
 - UserCard [value] — core/src/components/ui/user-card.tsx
 - useToast [value] — core/src/components/ui/toast.tsx
+- VoiceSession [value] — core/src/components/ui/agent/voice-session.tsx
+- VoiceSessionProps [type] — core/src/components/ui/agent/voice-session.tsx
+- VoiceTrack [type] — core/src/components/ui/agent/voice-session.tsx
 - WalletGoalCard [value] — core/src/components/ui/wallet-goal-card.tsx
 - WalletGoalCardProps [type] — core/src/components/ui/wallet-goal-card.tsx
 - WheelChartStatCard [value] — core/src/components/ui/wheel-chart-stat-card.tsx
 - WheelChartStatCardProps [type] — core/src/components/ui/wheel-chart-stat-card.tsx
 - WheelColor [type] — core/src/components/ui/wheel-chart-stat-card.tsx
+- WorkflowPhase [type] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WorkflowRunTimeline [value] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WorkflowRunTimelineProps [type] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WorkflowTrack [type] — core/src/components/ui/agent/workflow-run-timeline.tsx
+- WritingAssistant [value] — core/src/components/ui/agent/writing-assistant.tsx
+- WritingAssistantProps [type] — core/src/components/ui/agent/writing-assistant.tsx
+- WritingDictation [type] — core/src/components/ui/agent/writing-assistant.tsx
+- WritingTurn [type] — core/src/components/ui/agent/writing-assistant.tsx
 
 ## Block gallery and detail routes
 
-- /blocks — category-filtered gallery of 70 copyable Blocks
+- /blocks — category-filtered gallery of 86 copyable Blocks
 - /blocks/kpi-metrics — 图表与指标 / KPI 指标行; /r/kpi-metrics.json
 - /blocks/recent-records — 数据列表 / 最近记录表卡; /r/recent-records.json
 - /blocks/trend-chart — 图表与指标 / 趋势图表卡; /r/trend-chart.json
@@ -1133,15 +1545,94 @@ export function ModuleOverview() {
 - /blocks/layout-immersive — 页面结构 / 沉浸式布局; /r/layout-immersive.json
 - /blocks/provider-settings-form — 表单 / 服务配置表单; /r/provider-settings-form.json
 - /blocks/dialog-form — 表单 / 弹窗表单; /r/dialog-form.json
+- /blocks/agent-overview — AI 与智能体 / 智能体运行概览; /r/agent-overview.json
+- /blocks/client-context — AI 与智能体 / 客户协作记录; /r/client-context.json
+- /blocks/live-session — AI 与智能体 / 智能体协作会话; /r/live-session.json
+- /blocks/mission-control — AI 与智能体 / 智能体调度台; /r/mission-control.json
+- /blocks/mission-timeline — AI 与智能体 / 智能体任务时间轴; /r/mission-timeline.json
+- /blocks/revenue-chat — AI 与智能体 / 营收分析对话; /r/revenue-chat.json
+- /blocks/agent-gallery — AI 与智能体 / 智能体展廊; /r/agent-gallery.json
+- /blocks/kpi-board — 看板首屏 / 关键指标看板; /r/kpi-board.json
+- /blocks/metrics-dashboard — 看板首屏 / 销售指标分析; /r/metrics-dashboard.json
+- /blocks/run-inspector — AI 与智能体 / 智能体运行检查器; /r/run-inspector.json
+- /blocks/task-board — 协作与项目 / 团队任务板; /r/task-board.json
+- /blocks/workflow-monitor — AI 与智能体 / 工作流监视器; /r/workflow-monitor.json
+- /blocks/invoice-credit — 财务 / 发票与红字单据; /r/invoice-credit.json
+- /blocks/logo-marquee — 页面结构 / 品牌滚动条; /r/logo-marquee.json
+- /blocks/pricing-plans — 设置 / 套餐对比; /r/pricing-plans.json
+- /blocks/testimonial-wall — 页面结构 / 用户评价墙; /r/testimonial-wall.json
 
 ## Template routes
 
 - /templates — src/app/templates/page.tsx
 - /templates/agent — src/app/templates/agent/page.tsx
+- /templates/agent/activity — src/app/templates/agent/activity/page.tsx
+- /templates/agent/agents — src/app/templates/agent/agents/page.tsx
+- /templates/agent/analytics — src/app/templates/agent/analytics/page.tsx
+- /templates/agent/app-shell — src/app/templates/agent/app-shell/page.tsx
+- /templates/agent/app-shell-flat — src/app/templates/agent/app-shell-flat/page.tsx
+- /templates/agent/brand-regions — src/app/templates/agent/brand-regions/page.tsx
+- /templates/agent/crm — src/app/templates/agent/crm/page.tsx
+- /templates/agent/database — src/app/templates/agent/database/page.tsx
+- /templates/agent/evals — src/app/templates/agent/evals/page.tsx
+- /templates/agent/executions — src/app/templates/agent/executions/page.tsx
+- /templates/agent/files — src/app/templates/agent/files/page.tsx
+- /templates/agent/folder — src/app/templates/agent/folder/page.tsx
+- /templates/agent/guardrails — src/app/templates/agent/guardrails/page.tsx
+- /templates/agent/handoffs — src/app/templates/agent/handoffs/page.tsx
+- /templates/agent/hq — src/app/templates/agent/hq/page.tsx
+- /templates/agent/inbox — src/app/templates/agent/inbox/page.tsx
+- /templates/agent/inbox-board — src/app/templates/agent/inbox-board/page.tsx
+- /templates/agent/integrations — src/app/templates/agent/integrations/page.tsx
+- /templates/agent/investigation — src/app/templates/agent/investigation/page.tsx
+- /templates/agent/kanban — src/app/templates/agent/kanban/page.tsx
+- /templates/agent/memory — src/app/templates/agent/memory/page.tsx
+- /templates/agent/model-usage — src/app/templates/agent/model-usage/page.tsx
+- /templates/agent/notifications — src/app/templates/agent/notifications/page.tsx
+- /templates/agent/onboarding — src/app/templates/agent/onboarding/page.tsx
+- /templates/agent/onboarding-brand — src/app/templates/agent/onboarding-brand/page.tsx
+- /templates/agent/onboarding-ready — src/app/templates/agent/onboarding-ready/page.tsx
+- /templates/agent/onboarding-tone — src/app/templates/agent/onboarding-tone/page.tsx
+- /templates/agent/onboarding-website — src/app/templates/agent/onboarding-website/page.tsx
+- /templates/agent/orchestration — src/app/templates/agent/orchestration/page.tsx
+- /templates/agent/permissions — src/app/templates/agent/permissions/page.tsx
+- /templates/agent/preferences — src/app/templates/agent/preferences/page.tsx
+- /templates/agent/prompt-explorer — src/app/templates/agent/prompt-explorer/page.tsx
+- /templates/agent/releases — src/app/templates/agent/releases/page.tsx
+- /templates/agent/roadmap — src/app/templates/agent/roadmap/page.tsx
+- /templates/agent/run-detail — src/app/templates/agent/run-detail/page.tsx
+- /templates/agent/schedule — src/app/templates/agent/schedule/page.tsx
+- /templates/agent/schedules — src/app/templates/agent/schedules/page.tsx
+- /templates/agent/settings-general — src/app/templates/agent/settings-general/page.tsx
+- /templates/agent/settings-models — src/app/templates/agent/settings-models/page.tsx
+- /templates/agent/settings-privacy — src/app/templates/agent/settings-privacy/page.tsx
+- /templates/agent/settings-profile — src/app/templates/agent/settings-profile/page.tsx
+- /templates/agent/settings-security — src/app/templates/agent/settings-security/page.tsx
+- /templates/agent/settings-subscription — src/app/templates/agent/settings-subscription/page.tsx
+- /templates/agent/settings-teams — src/app/templates/agent/settings-teams/page.tsx
+- /templates/agent/skills — src/app/templates/agent/skills/page.tsx
+- /templates/agent/step-inspector — src/app/templates/agent/step-inspector/page.tsx
+- /templates/agent/tasks — src/app/templates/agent/tasks/page.tsx
+- /templates/agent/thread — src/app/templates/agent/thread/page.tsx
+- /templates/agent/tool-calls — src/app/templates/agent/tool-calls/page.tsx
+- /templates/agent/usage — src/app/templates/agent/usage/page.tsx
+- /templates/agent/workflow-builder — src/app/templates/agent/workflow-builder/page.tsx
+- /templates/agent/workload — src/app/templates/agent/workload/page.tsx
 - /templates/ai-chat — src/app/templates/ai-chat/page.tsx
+- /templates/ai-chat/agent-run — src/app/templates/ai-chat/agent-run/page.tsx
+- /templates/ai-chat/agents — src/app/templates/ai-chat/agents/page.tsx
 - /templates/ai-chat/automations — src/app/templates/ai-chat/automations/page.tsx
+- /templates/ai-chat/double-sidebar — src/app/templates/ai-chat/double-sidebar/page.tsx
+- /templates/ai-chat/fix-connection — src/app/templates/ai-chat/fix-connection/page.tsx
+- /templates/ai-chat/overview — src/app/templates/ai-chat/overview/page.tsx
 - /templates/ai-chat/plugins — src/app/templates/ai-chat/plugins/page.tsx
+- /templates/ai-chat/progress — src/app/templates/ai-chat/progress/page.tsx
 - /templates/ai-chat/projects/[id] — src/app/templates/ai-chat/projects/[id]/page.tsx (route pattern; use real IDs)
+- /templates/ai-chat/revenue-analyst — src/app/templates/ai-chat/revenue-analyst/page.tsx
+- /templates/ai-chat/run — src/app/templates/ai-chat/run/page.tsx
+- /templates/ai-chat/spend-planner — src/app/templates/ai-chat/spend-planner/page.tsx
+- /templates/ai-chat/start — src/app/templates/ai-chat/start/page.tsx
+- /templates/ai-chat/workflow-builder — src/app/templates/ai-chat/workflow-builder/page.tsx
 - /templates/business — src/app/templates/business/page.tsx
 - /templates/business/contracts — src/app/templates/business/contracts/page.tsx
 - /templates/business/contracts/[id] — src/app/templates/business/contracts/[id]/page.tsx (route pattern; use real IDs)
@@ -1299,7 +1790,7 @@ description: 使用 AideUI（原 Forge UI）设计与实现看板、后台、管
 ## Screen → Blocks → Components
 
 1. **Screen**：先选同角色、同业务密度的真实模板，记录源码路径与版本。看板必须从 [10 个 Screen](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 起步，不从四张指标卡自由拼页。
-2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 列出 70 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
+2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 列出 86 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
 3. **Components**：使用安装版本真实导出与 Props；查看 [生成 API](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/components/button.md) 和 [组件选型](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-recommended-standard.md)。不要猜测组件、图标、密度或交互参数。
 
 缺失能力记录 **AIDEUI-GAP**：业务用途、已查组件与版本、缺口、影响、候选方案。标记并询问用户，不自行手搓公共原语或改 core。
@@ -2580,14 +3071,25 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 
 最小配方见各单项生成文档与 `/r/index.json` 的 meta.example；结构化入口优先，其他 Screen 已验收的 children/items 插槽保持原输出。[表格列宽与数字对齐](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-selection/data-table.md) 适用于 RecentRecords。
 
-70 个页面组件分为 11 类，已实现为仓内源码与 registry-item；不是 core 包导出，也不意味着已发布或通过截图验收。画廊 `/blocks` 可按分类筛选；每个 `/blocks/<name>` 提供同源 iframe 预览、1280px 桌面 / 390px 移动视口切换、完整代码、安装、用法、Props 与相关模板。预览路由 `/blocks/<name>/preview` 使用站点内的 AppLayout 外壳，按 registry.json 的 shell.menu / shell.active / shell.title 选择业务菜单、高亮项与顶栏标题；shell 为 none 时不显示后台外壳（认证类页面）；shell 为 frame 时页面组件自带整页外壳（页面结构类布局），预览不再另套；shell.with 指定窄卡页面并排展示的相关页面组件，shell.below 指定在下方接着展示的相关页面组件。菜单定义集中在站点 _shell.tsx，不进入安装源码。预览路由禁止索引，不进入 sitemap 与站内搜索；缩略图进入视口附近后才挂载。
+86 个页面组件分为 11 类，已实现为仓内源码与 registry-item；不是 core 包导出，也不意味着已发布或通过截图验收。画廊 `/blocks` 可按分类筛选；每个 `/blocks/<name>` 提供同源 iframe 预览、1280px 桌面 / 390px 移动视口切换、完整代码、安装、用法、Props 与相关模板。预览路由 `/blocks/<name>/preview` 使用站点内的 AppLayout 外壳，按 registry.json 的 shell.menu / shell.active / shell.title 选择业务菜单、高亮项与顶栏标题；shell 为 none 时不显示后台外壳（认证与独立协作页面）；shell 为 frame 时页面组件自带整页外壳（页面结构类布局），预览不再另套；shell.with 指定窄卡页面并排展示的相关页面组件，shell.below 指定在下方接着展示的相关页面组件。菜单定义集中在站点 _shell.tsx，不进入安装源码。预览路由禁止索引，不进入 sitemap 与站内搜索；缩略图进入视口附近后才挂载。
 
 | 分类 | 页面组件 | 导出名 | 源码目录 | 适用场景 |
 |---|---|---|---|---|
+| 看板首屏 | 销售指标分析 | MetricsDashboard | blocks/metrics-dashboard/ | 切换销售指标和统计周期，对比趋势、查看产品和渠道排名并导出数据。 |
+| 看板首屏 | 关键指标看板 | KpiBoard | blocks/kpi-board/ | 联动切换统计区间，查看收入、邮件和退款趋势，对比本期与上期销售并聚焦单品。 |
 | 看板首屏 | 经营概览 | OverviewDashboard | blocks/overview-dashboard/ | 将关键指标、收支趋势与收入构成集中在一个完整的经营首屏。 |
 | 看板首屏 | 项目概览 | ProjectOverview | blocks/project-overview/ | 汇总项目进度、团队成员、里程碑与近期活动，掌握交付全貌。 |
 | 看板首屏 | 财务概览 | FinanceOverview | blocks/finance-overview/ | 结合账户余额、收支趋势和储蓄目标，构建完整的财务工作台。 |
 | 看板首屏 | 资产概览 | WealthOverview | blocks/wealth-overview/ | 总资产、现金与待收款趋势卡，配合企业卡与资金目标完成度。 |
+| AI 与智能体 | 工作流监视器 | WorkflowMonitor | blocks/workflow-monitor/ | 回放智能体在浏览器内的操作，按页面查看日志，接管表单并交还控制权。 |
+| AI 与智能体 | 智能体运行检查器 | RunInspector | blocks/run-inspector/ | 沿调用树回放每个智能体的执行过程，展开模型和工具调用查看结果与错误。 |
+| AI 与智能体 | 智能体运行概览 | AgentOverview | blocks/agent-overview/ | 查看单个智能体的调用、工时、预算、响应速度、迁移进度和下次运行安排。 |
+| AI 与智能体 | 客户协作记录 | ClientContext | blocks/client-context/ | 切换客户，查看财务指标，筛选共享记录，引用报告并添加笔记或文件。 |
+| AI 与智能体 | 智能体协作会话 | LiveSession | blocks/live-session/ | 联动查看团队对话、执行计划与上下文用量，点名智能体并发送消息。 |
+| AI 与智能体 | 智能体调度台 | MissionControl | blocks/mission-control/ | 按状态联动筛选活动曲线、团队层级和待办，处理审批与失败重试。 |
+| AI 与智能体 | 智能体任务时间轴 | MissionTimeline | blocks/mission-timeline/ | 在同一时间轴查看各智能体的任务，联动筛选活动曲线和待办，并处理审批与重试。 |
+| AI 与智能体 | 营收分析对话 | RevenueChat | blocks/revenue-chat/ | 对比每周营收和上年同期，框选时间段或选择区域追问，也可查看预测。 |
+| AI 与智能体 | 智能体展廊 | AgentGallery | blocks/agent-gallery/ | 展开渐变面板，查看各智能体的运行指标、工具和共享资料。 |
 | AI 与智能体 | 智能体工作台 | AiWorkspaceOverview | blocks/ai-workspace-overview/ | 工作台首页：应用智能体、知识库、工具与模型的资源汇总，按时间范围与智能体筛选的监控统计、趋势图和 TOP5 排行榜。 |
 | AI 与智能体 | 应用智能体目录 | AgentCatalog | blocks/agent-catalog/ | 左侧目录树，按发布状态与类型筛选、排序和搜索的应用智能体卡片，分页浏览，并可从模板库一键创建高级工作流智能体。 |
 | AI 与智能体 | 任务会话 | AgentRun | blocks/agent-run/ | 短会话模式的自主智能体任务：左侧对话记录与带快捷操作的追问输入框，回复逐字生成可停止；右侧概要、知识库授权与结果产物。 |
@@ -2623,10 +3125,12 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 | 表单 | 单卡表单 | InvoiceForm | blocks/invoice-form/ | 一张卡片从上到下填完：客户与日期两列排开，收费明细在表格里直接编辑，合计紧跟在明细下方，付款说明和操作按钮收在卡片底部。 |
 | 表单 | 服务配置表单 | ProviderSettingsForm | blocks/provider-settings-form/ | 设置类表单：顶部按登录、支付、邮件、存储分标签，每个服务一张卡片，开关启用后展开字段与回调地址，卡片底部单独测试连接与保存。 |
 | 表单 | 弹窗表单 | DialogForm | blocks/dialog-form/ | 列表页里的新建与编辑：树形部门列表，点新增、修改或新增下级弹出两列表单，带必填校验，确定后回写列表。 |
+| 协作与项目 | 团队任务板 | TaskBoard | blocks/task-board/ | 按标签和关键词筛选任务，快速添加、拖动跨列或在侧栏使用方向键更改状态。 |
 | 协作与项目 | 项目看板 | KanbanBoard | blocks/kanban-board/ | 项目详情页：按状态分栏的任务看板，可拖拽、勾选完成、展开子任务和快速添加；右侧项目属性、描述与资源，点任务卡片打开带动态、评论和属性的任务详情。 |
 | 协作与项目 | 月历日程 | CalendarMonth | blocks/calendar-month/ | 月视图日历标注团队日程，侧栏列出近期安排，点击查看时间、地点与参会人。 |
 | 协作与项目 | 文件管理 | FileManager | blocks/file-manager/ | 按类型筛选的文件夹与文件卡片墙，支持搜索、多选、上传与删除确认。 |
 | 协作与项目 | 项目总览 | ProjectPortfolio | blocks/project-portfolio/ | 整体进度、项目进展与需要关注三张统计卡，项目按状态筛选、搜索与归档切换，并可在可操作的卡片和表格之间切换。 |
+| 财务 | 发票与红字单据 | InvoiceCredit | blocks/invoice-credit/ | 切换原发票和红字单据，选择冲销项目、调整金额，核对后确认。 |
 | 财务 | 目标进度列表 | GoalProgressList / WalletProgressPanel | blocks/goal-progress-list/ | 跟踪储蓄与预算目标，查看已积累金额和完成进度。 |
 | 财务 | 卡片轮播 | CardCarousel | blocks/card-carousel/ | 以可切换的卡片展示多个账户，适用于钱包和财务首页。 |
 | 财务 | 财务工作区 | FinanceSurface / FieldLine / VisualCard / FinanceMetricCard / WalletProgressLine / FinanceGoalCell / FinanceTransactionCell / FinanceExpenseGauge / FinanceBudgetPanel | blocks/finance-workspace/ | 整合账户余额、预算与费用明细，集中查看财务状况。 |
@@ -2635,13 +3139,14 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 | 财务 | 储蓄目标表 | SavingsGoalsTable | blocks/savings-goals-table/ | 资金目标的目标金额、存入进度与截止日期，支持多选和新建目标。 |
 | 财务 | 目标进度列表 | GoalProgressList | blocks/goal-progress-list/ | 跟踪储蓄与预算目标，查看已积累金额和完成进度。 |
 | 财务 | 财务工作区 | FinanceSurface | blocks/finance-workspace/ | 整合账户余额、预算与费用明细，集中查看财务状况。 |
+| 设置 | 套餐对比 | PricingPlans | blocks/pricing-plans/ | 切换按月或按年计费，展开三档套餐详情并选择方案。 |
 | 设置 | 个人资料设置 | SettingsProfile | blocks/settings-profile/ | 头像上传、基本信息与地区语言，带校验和底部常驻的保存与撤销条。 |
 | 设置 | 成员与团队 | SettingsMembers | blocks/settings-members/ | 席位与管理员概况、按角色筛选的成员表、行内改角色、批量移除与邀请成员。 |
 | 设置 | 角色与权限 | SettingsRoles | blocks/settings-roles/ | 左侧角色列表，右侧按模块分组的菜单权限勾选树，支持整组勾选与撤销保存。 |
 | 设置 | 通知设置 | SettingsNotifications | blocks/settings-notifications/ | 按事件和渠道（站内、邮件、飞书）开关通知，配置邮件摘要与夜间免打扰。 |
 | 设置 | 安全设置 | SettingsSecurity | blocks/settings-security/ | 密码与强度提示、两步验证、单点登录、登录设备管理与 API 密钥。 |
 | 设置 | 账单与套餐 | SettingsBilling | blocks/settings-billing/ | 本期用量、付款方式、按月或按年对比的套餐卡片与历史账单下载。 |
-| 设置 | 集成目录 | IntegrationsDirectory | blocks/integrations-directory/ | 按分类浏览可连接的应用，支持搜索、连接中状态与断开连接。 |
+| 设置 | 集成目录 | IntegrationsDirectory | blocks/integrations-directory/ | 按分类和连接状态筛选应用，搜索名称或能力，连接、重试或断开应用。 |
 | 图表与指标 | KPI 指标行 | KpiMetrics / FinanceMetricCard | blocks/kpi-metrics/ | 集中展示收入、订单与客户等关键指标，适用于经营看板首屏。 |
 | 图表与指标 | 趋势图表卡 | TrendChart | blocks/trend-chart/ | 对比不同周期的业务走势，适用于收入、订单和流量分析。 |
 | 图表与指标 | 构成占比卡 | CompositionCard | blocks/composition-card/ | 用圆环图展示收入、渠道或费用的构成与占比。 |
@@ -2653,6 +3158,8 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 | 认证 | 找回密码 | PasswordRecovery | blocks/password-recovery/ | 邮箱验证、验证码与新密码三步找回流程，带进度提示与校验。 |
 | 认证 | 引导流程 | OnboardingFlow | blocks/onboarding-flow/ | 首次使用的四步引导：创建工作区、连接工具、邀请成员、从模板创建第一个智能体。 |
 | 认证 | 登录 | LoginForm | blocks/login-form/ | 邮箱密码与手机验证码两种登录方式，带记住登录、错误提示与企业单点登录入口。 |
+| 页面结构 | 用户评价墙 | TestimonialWall | blocks/testimonial-wall/ | 多列展示团队反馈，支持按列暂停、拖动和键盘浏览。 |
+| 页面结构 | 品牌滚动条 | LogoMarquee | blocks/logo-marquee/ | 双向展示合作品牌，支持悬停减速、拖动和键盘聚焦。 |
 | 页面结构 | 顶栏头像布局 | LayoutTopbarProfile | blocks/layout-topbar-profile/ | 侧栏展开并按业务分组，搜索在顶栏左侧，头像、通知与消息集中在顶栏右侧，页头带标题、面包屑和主操作。 |
 | 页面结构 | 侧栏头像布局 | LayoutSidebarProfile | blocks/layout-sidebar-profile/ | 头像、通知与语言收进侧栏底部，菜单按工作区、智能体、平台分组；顶部只保留页头的标题、面包屑与操作。 |
 | 页面结构 | 图标栏布局 | LayoutIconRail | blocks/layout-icon-rail/ | 侧栏默认收起为图标条，把宽度留给表格与筛选；顶栏左侧用汉堡按钮展开菜单，头像在右侧。 |
@@ -2727,7 +3234,7 @@ Source: skills/aideui-skill/references/blocks/agent-catalog.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：useLocalPage、Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
+依赖：core ^0.16.0；组件：useLocalPage、Breadcrumbs、Button、ButtonGroup、ConfirmationDialog、IconButton、Modal、PageTitleToolbar、PlusIcon、SelectOption、StatusBadge、TextField。
 
 ## 最小可用示例
 
@@ -2752,6 +3259,36 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/agent-gallery.md
+
+# 智能体展廊
+
+分类：AI 与智能体。展开渐变面板，查看各智能体的运行指标、工具和共享资料。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：cn。
+
+## 最小可用示例
+
+```tsx
+import { AgentGallery } from "@/components/blocks/agent-gallery";
+
+export default function Example() {
+  return (<AgentGallery />);
+}
+```
+
+## AgentGallery Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| agents | 否 | `GalleryAgent[] \| undefined` |
+| initialId | 否 | `string \| undefined` |
+| onSelect | 否 | `((id: string) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/agent-orchestration.md
 
 # 多智能体编排
@@ -2760,7 +3297,7 @@ Source: skills/aideui-skill/references/blocks/agent-orchestration.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Panel、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Button、Panel、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -2781,6 +3318,42 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/agent-overview.md
+
+# 智能体运行概览
+
+分类：AI 与智能体。查看单个智能体的调用、工时、预算、响应速度、迁移进度和下次运行安排。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：AgentTimeSplit、LatencyRange、TokenBudget、ToolActivity。
+
+## 最小可用示例
+
+```tsx
+import { AgentOverview } from "@/components/blocks/agent-overview";
+
+export default function Example() {
+  return (<AgentOverview />);
+}
+```
+
+## AgentOverview Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| activity | 否 | `ActivityDay[] \| undefined` |
+| toolNames | 否 | `string[] \| undefined` |
+| budgetRuns | 否 | `BudgetRun[] \| undefined` |
+| limit | 否 | `number \| undefined` |
+| latency | 否 | `LatencySample[] \| undefined` |
+| minutes | 否 | `{ working: number; tools: number; waiting: number; idle: number; } \| undefined` |
+| migration | 否 | `{ source: string; destination: string; completed: number; total: number; } \| undefined` |
+| next | 否 | `{ label: string; start: string; end: string; note: string; } \| undefined` |
+| onOpen | 否 | `((card: string) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/agent-run.md
 
 # 任务会话
@@ -2789,7 +3362,7 @@ Source: skills/aideui-skill/references/blocks/agent-run.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、ChatInputBar、ConfirmationDialog、Modal、PageTitleToolbar、StatusBadge。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、ChatInputBar、ConfirmationDialog、Modal、PageTitleToolbar、StatusBadge。
 
 ## 最小可用示例
 
@@ -2820,7 +3393,7 @@ Source: skills/aideui-skill/references/blocks/agent-usage.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：ButtonGroup、Panel、ProgressBar、SmoothLineChart、StatCard、StatusBadge、cn。
+依赖：core ^0.16.0；组件：ButtonGroup、Panel、ProgressBar、SmoothLineChart、StatCard、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -2849,7 +3422,7 @@ Source: skills/aideui-skill/references/blocks/ai-assistant-home.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：ChatBubble、ChatInputBar、IconButton、StreamingAnswer。
+依赖：core ^0.16.0；组件：ChatBubble、ChatInputBar、IconButton、StreamingAnswer。
 
 ## 最小可用示例
 
@@ -2879,7 +3452,7 @@ Source: skills/aideui-skill/references/blocks/ai-workspace-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、ButtonGroup、KebabMenu、LineChartStatCard、ListGroup、PageTitleToolbar、PlusIcon、ProgressStatCard、SelectOption、SmoothLineChart。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、ButtonGroup、KebabMenu、LineChartStatCard、ListGroup、PageTitleToolbar、PlusIcon、ProgressStatCard、SelectOption、SmoothLineChart。
 
 ## 最小可用示例
 
@@ -2914,7 +3487,7 @@ Source: skills/aideui-skill/references/blocks/autonomous-agents.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、Checkbox、ConfirmationDialog、Grid、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextArea、TextField。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、Checkbox、ConfirmationDialog、Grid、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -2948,7 +3521,7 @@ Source: skills/aideui-skill/references/blocks/calendar-month.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、Button、FullCalendar、Modal、SurfaceCard、cn。
+依赖：core ^0.16.0；组件：Avatar、Button、FullCalendar、Modal、SurfaceCard、cn。
 
 ## 最小可用示例
 
@@ -2983,7 +3556,7 @@ Source: skills/aideui-skill/references/blocks/card-carousel.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：CreditCard、PageDot。
+依赖：core ^0.16.0；组件：CreditCard、PageDot。
 
 ## 最小可用示例
 
@@ -3016,7 +3589,7 @@ Source: skills/aideui-skill/references/blocks/cards-management.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、CreditCard、Panel、PlusIcon、ProgressBar、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Button、CreditCard、Panel、PlusIcon、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -3049,7 +3622,7 @@ Source: skills/aideui-skill/references/blocks/categories-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、CellImageText、CellMuted、CellText、ConfirmationDialog、DataTable、IconButton、Modal、PlusIcon、TextArea、TextField、cn。
+依赖：core ^0.16.0；组件：Button、CellImageText、CellMuted、CellText、ConfirmationDialog、DataTable、IconButton、Modal、PlusIcon、TextArea、TextField、cn。
 
 ## 最小可用示例
 
@@ -3074,6 +3647,36 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/client-context.md
+
+# 客户协作记录
+
+分类：AI 与智能体。切换客户，查看财务指标，筛选共享记录，引用报告并添加笔记或文件。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button。
+
+## 最小可用示例
+
+```tsx
+import { ClientContext } from "@/components/blocks/client-context";
+
+export default function Example() {
+  return (<ClientContext />);
+}
+```
+
+## ClientContext Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| clients | 否 | `ContextClient[] \| undefined` |
+| onAdd | 否 | `((clientId: string, entry: ClientRecord) => void) \| undefined` |
+| onClientChange | 否 | `((id: string) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/client-directory.md
 
 # 客户名录
@@ -3082,7 +3685,7 @@ Source: skills/aideui-skill/references/blocks/client-directory.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：Avatar、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3117,7 +3720,7 @@ Source: skills/aideui-skill/references/blocks/composition-card.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：DonutChart、Panel。
+依赖：core ^0.16.0；组件：DonutChart、Panel。
 
 ## 最小可用示例
 
@@ -3430,7 +4033,7 @@ Source: skills/aideui-skill/references/blocks/crm-summary.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Panel、DescriptionItem、LineChartStatCard、SurfaceCard。
+依赖：core ^0.16.0；组件：Panel、DescriptionItem、LineChartStatCard、SurfaceCard。
 
 ## 最小可用示例
 
@@ -3492,7 +4095,7 @@ Source: skills/aideui-skill/references/blocks/customer-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、IconButton、Panel、ReviewItem、SmoothLineChart、StatCard、StatusBadge、TabBar、cn。
+依赖：core ^0.16.0；组件：Button、IconButton、Panel、ReviewItem、SmoothLineChart、StatCard、StatusBadge、TabBar、cn。
 
 ## 最小可用示例
 
@@ -3525,7 +4128,7 @@ Source: skills/aideui-skill/references/blocks/customers-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：useLocalPage、Avatar、Button、CellImageText、CellMuted、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、TextField、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：useLocalPage、Avatar、Button、CellImageText、CellMuted、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、TextField、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3560,7 +4163,7 @@ Source: skills/aideui-skill/references/blocks/deals-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、CellImageText、CellText、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：Button、CellImageText、CellText、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3595,7 +4198,7 @@ Source: skills/aideui-skill/references/blocks/dialog-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、ConfirmationDialog、DataTable、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、TextField、Toolbar、ToolbarSearchInput。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、ConfirmationDialog、DataTable、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、TextField、Toolbar、ToolbarSearchInput。
 
 ## 最小可用示例
 
@@ -3624,7 +4227,7 @@ Source: skills/aideui-skill/references/blocks/file-manager.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、CellActions、Checkbox、ConfirmationDialog、FileTypeIcon、Panel、PlusIcon、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：Button、ButtonGroup、CellActions、Checkbox、ConfirmationDialog、FileTypeIcon、Panel、PlusIcon、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -3658,7 +4261,7 @@ Source: skills/aideui-skill/references/blocks/finance-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：ChartMetricRow、CreditCard、GroupedBarChart、Panel、WalletGoalCard、cn。
+依赖：core ^0.16.0；组件：ChartMetricRow、CreditCard、GroupedBarChart、Panel、WalletGoalCard、cn。
 
 ## 最小可用示例
 
@@ -3692,7 +4295,7 @@ Source: skills/aideui-skill/references/blocks/finance-workspace.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Panel、DescriptionItem、SurfaceCard、ToolbarKebabButton。
+依赖：core ^0.16.0；组件：Panel、DescriptionItem、SurfaceCard、ToolbarKebabButton。
 
 ## 最小可用示例
 
@@ -3785,7 +4388,7 @@ Source: skills/aideui-skill/references/blocks/goal-progress-list.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、KebabMenu、PageDot、Panel、WalletGoalCard。
+依赖：core ^0.16.0；组件：Button、KebabMenu、PageDot、Panel、WalletGoalCard。
 
 ## 最小可用示例
 
@@ -4108,11 +4711,11 @@ Source: skills/aideui-skill/references/blocks/integrations-directory.md
 
 # 集成目录
 
-分类：设置。按分类浏览可连接的应用，支持搜索、连接中状态与断开连接。
+分类：设置。按分类和连接状态筛选应用，搜索名称或能力，连接、重试或断开应用。
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Panel、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：Button、Panel、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4136,6 +4739,39 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/invoice-credit.md
+
+# 发票与红字单据
+
+分类：财务。切换原发票和红字单据，选择冲销项目、调整金额，核对后确认。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { InvoiceCredit } from "@/components/blocks/invoice-credit";
+
+export default function Example() {
+  return (<InvoiceCredit />);
+}
+```
+
+## InvoiceCredit Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| invoice | 否 | `string \| undefined` |
+| issuer | 否 | `string \| undefined` |
+| customer | 否 | `string \| undefined` |
+| date | 否 | `string \| undefined` |
+| lines | 否 | `CreditLine[] \| undefined` |
+| onIssue | 否 | `((invoice: string, credits: { id: string; cents: number; }[]) => void \| Promise<void>) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/invoice-document.md
 
 # 发票单据
@@ -4144,7 +4780,7 @@ Source: skills/aideui-skill/references/blocks/invoice-document.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、HistoryItem、Label、Panel、ProgressBar、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Button、HistoryItem、Label、Panel、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -4178,7 +4814,7 @@ Source: skills/aideui-skill/references/blocks/invoice-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、IconButton、PageTitleToolbar、PlusIcon、SelectOption、TextArea、TextField。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、IconButton、PageTitleToolbar、PlusIcon、SelectOption、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -4212,7 +4848,7 @@ Source: skills/aideui-skill/references/blocks/invoices-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4246,7 +4882,7 @@ Source: skills/aideui-skill/references/blocks/kanban-board.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、Breadcrumbs、Button、IconButton、KebabMenu、PageTitleToolbar、PlusIcon、ProgressBar、TextField。
+依赖：core ^0.16.0；组件：Avatar、Breadcrumbs、Button、IconButton、KebabMenu、PageTitleToolbar、PlusIcon、ProgressBar、TextField。
 
 ## 最小可用示例
 
@@ -4271,6 +4907,36 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/kpi-board.md
+
+# 关键指标看板
+
+分类：看板首屏。联动切换统计区间，查看收入、邮件和退款趋势，对比本期与上期销售并聚焦单品。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：StatCard、TrendChart、Button。
+
+## 最小可用示例
+
+```tsx
+import { KpiBoard } from "@/components/blocks/kpi-board";
+
+export default function Example() {
+  return (<KpiBoard />);
+}
+```
+
+## KpiBoard Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| days | 否 | `KpiDay[] \| undefined` |
+| product | 否 | `string \| undefined` |
+| onRangeChange | 否 | `((days: number) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/kpi-metrics.md
 
 # KPI 指标行
@@ -4279,7 +4945,7 @@ Source: skills/aideui-skill/references/blocks/kpi-metrics.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：BarChartStatCard、LineChartStatCard、Panel、StatCard、cn。
+依赖：core ^0.16.0；组件：BarChartStatCard、LineChartStatCard、Panel、StatCard、cn。
 
 ## 最小可用示例
 
@@ -4295,7 +4961,7 @@ export default function Example() {
 
 | Prop | 必填 | Type |
 |---|---|---|
-| metrics | 否 | `({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import("@aideui/core").MotionPreference; trend?: string; trendDirection?: import("@aideui/core").TrendDirection; subtitle?: string; theme?: import("@aideui/core").CardTheme \| ("dark" \| "orange"); size?: import("@aideui/core").StatCardSize; icon?: ReactNode; badgeVariant?: import("@aideui/core").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import("@aideui/core").CardDensity; width?: import("@aideui/core").CardWidth; className?: string; } & { id: string; visualization?: "line" \| "bar"; data?: number[]; })[] \| undefined` |
+| metrics | 否 | `({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import("@aideui/core").MotionPreference; trend?: string; trendDirection?: import("@aideui/core").TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" \| "beside"; href?: string; subtitle?: string; theme?: import("@aideui/core").CardTheme \| ("dark" \| "orange"); size?: import("@aideui/core").StatCardSize; icon?: ReactNode; badgeVariant?: import("@aideui/core").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import("@aideui/core").CardDensity; width?: import("@aideui/core").CardWidth; className?: string; } & { id: string; visualization?: "line" \| "bar"; data?: number[]; })[] \| undefined` |
 | children | 否 | `ReactNode` |
 | className | 否 | `string \| undefined` |
 | variant | 否 | `"chart" \| "plain" \| undefined` |
@@ -4320,7 +4986,7 @@ Source: skills/aideui-skill/references/blocks/layout-icon-rail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、PlusIcon、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
+依赖：core ^0.16.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、PlusIcon、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
 
 ## 最小可用示例
 
@@ -4349,7 +5015,7 @@ Source: skills/aideui-skill/references/blocks/layout-immersive.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：AppLayout、ChatBubble、ChatInputBar。
+依赖：core ^0.16.0；组件：AppLayout、ChatBubble、ChatInputBar。
 
 ## 最小可用示例
 
@@ -4378,7 +5044,7 @@ Source: skills/aideui-skill/references/blocks/layout-settings.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：AppLayout、Avatar、Breadcrumbs、Button、PageTitleToolbar、SelectOption、TextArea、TextField、Toggle。
+依赖：core ^0.16.0；组件：AppLayout、Avatar、Breadcrumbs、Button、PageTitleToolbar、SelectOption、TextArea、TextField、Toggle。
 
 ## 最小可用示例
 
@@ -4407,7 +5073,7 @@ Source: skills/aideui-skill/references/blocks/layout-sidebar-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：AppLayout、ProgressBar、StatusBadge、SurfaceCard。
+依赖：core ^0.16.0；组件：AppLayout、ProgressBar、StatusBadge、SurfaceCard。
 
 ## 最小可用示例
 
@@ -4436,7 +5102,7 @@ Source: skills/aideui-skill/references/blocks/layout-topbar-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、StatCard、StatusBadge。
+依赖：core ^0.16.0；组件：AppLayout、Breadcrumbs、Button、DataTable、PageTitleToolbar、StatCard、StatusBadge。
 
 ## 最小可用示例
 
@@ -4465,7 +5131,7 @@ Source: skills/aideui-skill/references/blocks/lead-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Modal、Panel、PlusIcon、SelectOption、StatusBadge、TabBar、TextArea、cn。
+依赖：core ^0.16.0；组件：Button、Modal、Panel、PlusIcon、SelectOption、StatusBadge、TabBar、TextArea、cn。
 
 ## 最小可用示例
 
@@ -4497,7 +5163,7 @@ Source: skills/aideui-skill/references/blocks/leads-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：useLocalPage、Avatar、AvatarGroup、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、SmoothLineChart、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：useLocalPage、Avatar、AvatarGroup、Button、ButtonGroup、CellImageText、CellMuted、CellText、DataTable、IconButton、Panel、PlusIcon、SmoothLineChart、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4524,6 +5190,38 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/live-session.md
+
+# 智能体协作会话
+
+分类：AI 与智能体。联动查看团队对话、执行计划与上下文用量，点名智能体并发送消息。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button。
+
+## 最小可用示例
+
+```tsx
+import { LiveSession } from "@/components/blocks/live-session";
+
+export default function Example() {
+  return (<LiveSession />);
+}
+```
+
+## LiveSession Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| steps | 否 | `SessionStep[] \| undefined` |
+| initialCount | 否 | `number \| undefined` |
+| intervalMs | 否 | `number \| undefined` |
+| limit | 否 | `number \| undefined` |
+| onSend | 否 | `((message: string, recipient?: string) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/login-form.md
 
 # 登录
@@ -4532,7 +5230,7 @@ Source: skills/aideui-skill/references/blocks/login-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、Checkbox、OtpInput、TextField、cn、isEmailAddress。
+依赖：core ^0.16.0；组件：Button、ButtonGroup、Checkbox、OtpInput、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
@@ -4560,6 +5258,35 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/logo-marquee.md
+
+# 品牌滚动条
+
+分类：页面结构。双向展示合作品牌，支持悬停减速、拖动和键盘聚焦。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { LogoMarquee } from "@/components/blocks/logo-marquee";
+
+export default function Example() {
+  return (<LogoMarquee />);
+}
+```
+
+## LogoMarquee Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| title | 否 | `string \| undefined` |
+| logos | 否 | `ReactNode[] \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/member-profile.md
 
 # 成员详情
@@ -4568,7 +5295,7 @@ Source: skills/aideui-skill/references/blocks/member-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：DataTable、Panel、SmoothLineChart、StatusBadge、TabBar、cn。
+依赖：core ^0.16.0；组件：DataTable、Panel、SmoothLineChart、StatusBadge、TabBar、cn。
 
 ## 最小可用示例
 
@@ -4597,7 +5324,7 @@ Source: skills/aideui-skill/references/blocks/message-channels.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、CheckboxWithLabel、ConfirmationDialog、Grid、KebabMenu、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextField、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、CheckboxWithLabel、ConfirmationDialog、Grid、KebabMenu、Modal、PageTitleToolbar、PlusIcon、RadioWithLabel、SelectOption、StatusBadge、SurfaceCard、TextField、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown。
 
 ## 最小可用示例
 
@@ -4620,6 +5347,94 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/metrics-dashboard.md
+
+# 销售指标分析
+
+分类：看板首屏。切换销售指标和统计周期，对比趋势、查看产品和渠道排名并导出数据。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、StatCard、TrendChart、cn。
+
+## 最小可用示例
+
+```tsx
+import { MetricsDashboard } from "@/components/blocks/metrics-dashboard";
+
+export default function Example() {
+  return (<MetricsDashboard />);
+}
+```
+
+## MetricsDashboard Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| entries | 否 | `SalesEntry[] \| undefined` |
+| onExport | 否 | `((rows: SalesEntry[]) => void) \| undefined` |
+
+---
+
+Source: skills/aideui-skill/references/blocks/mission-control.md
+
+# 智能体调度台
+
+分类：AI 与智能体。按状态联动筛选活动曲线、团队层级和待办，处理审批与失败重试。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button。
+
+## 最小可用示例
+
+```tsx
+import { MissionControl } from "@/components/blocks/mission-control";
+
+export default function Example() {
+  return (<MissionControl />);
+}
+```
+
+## MissionControl Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| agents | 否 | `MissionAgent[] \| undefined` |
+| onAnswer | 否 | `((id: string, answer: "\u6279\u51C6" \| "\u9000\u56DE" \| "\u91CD\u8BD5") => void) \| undefined` |
+
+---
+
+Source: skills/aideui-skill/references/blocks/mission-timeline.md
+
+# 智能体任务时间轴
+
+分类：AI 与智能体。在同一时间轴查看各智能体的任务，联动筛选活动曲线和待办，并处理审批与重试。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { MissionTimeline } from "@/components/blocks/mission-timeline";
+
+export default function Example() {
+  return (<MissionTimeline />);
+}
+```
+
+## MissionTimeline Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| lanes | 否 | `MissionLane[] \| undefined` |
+| duration | 否 | `number \| undefined` |
+| onAnswer | 否 | `((id: string, answer: "\u6279\u51C6" \| "\u9000\u56DE" \| "\u91CD\u8BD5") => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/onboarding-flow.md
 
 # 引导流程
@@ -4628,7 +5443,7 @@ Source: skills/aideui-skill/references/blocks/onboarding-flow.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Checkbox、ProgressBar、SelectOption、TextField、Toggle、cn。
+依赖：core ^0.16.0；组件：Button、Checkbox、ProgressBar、SelectOption、TextField、Toggle、cn。
 
 ## 最小可用示例
 
@@ -4660,7 +5475,7 @@ Source: skills/aideui-skill/references/blocks/order-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、HistoryItem、InfoRow、Label、Modal、Panel、SelectOption、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Button、HistoryItem、InfoRow、Label、Modal、Panel、SelectOption、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -4693,7 +5508,7 @@ Source: skills/aideui-skill/references/blocks/order-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、PageTitleToolbar、RadioWithLabel、SelectOption、Stepper、TextArea、TextField。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、PageTitleToolbar、RadioWithLabel、SelectOption、Stepper、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -4726,7 +5541,7 @@ Source: skills/aideui-skill/references/blocks/orders-table-section.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：useLocalPage、Avatar、Button、DataTable、IconButton、Modal、Pagination、Panel、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown、cn。
+依赖：core ^0.16.0；组件：useLocalPage、Avatar、Button、DataTable、IconButton、Modal、Pagination、Panel、StatusBadge、Toolbar、ToolbarSearchInput、ToolbarSelectDropdown、cn。
 
 ## 最小可用示例
 
@@ -4760,7 +5575,7 @@ Source: skills/aideui-skill/references/blocks/overview-dashboard.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：BarChartStatCard、Button、ChartHeader、ChartMetricRow、DonutChart、GroupedBarChart、LineChartStatCard、Panel、cn。
+依赖：core ^0.16.0；组件：BarChartStatCard、Button、ChartHeader、ChartMetricRow、DonutChart、GroupedBarChart、LineChartStatCard、Panel、cn。
 
 ## 最小可用示例
 
@@ -4795,7 +5610,7 @@ Source: skills/aideui-skill/references/blocks/password-recovery.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、OtpInput、TextField、cn、isEmailAddress。
+依赖：core ^0.16.0；组件：Button、OtpInput、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
@@ -4822,6 +5637,35 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/pricing-plans.md
+
+# 套餐对比
+
+分类：设置。切换按月或按年计费，展开三档套餐详情并选择方案。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { PricingPlans } from "@/components/blocks/pricing-plans";
+
+export default function Example() {
+  return (<PricingPlans />);
+}
+```
+
+## PricingPlans Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| plans | 否 | `PricingPlan[] \| undefined` |
+| onSelect | 否 | `((plan: PricingPlan, annual: boolean) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/product-detail.md
 
 # 商品详情
@@ -4830,7 +5674,7 @@ Source: skills/aideui-skill/references/blocks/product-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Panel、StatusBadge、TabBar、cn。
+依赖：core ^0.16.0；组件：Button、Panel、StatusBadge、TabBar、cn。
 
 ## 最小可用示例
 
@@ -4862,7 +5706,7 @@ Source: skills/aideui-skill/references/blocks/product-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、MediaUpload、PageTitleToolbar、RadioWithLabel、SelectOption、TextArea、TextField。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、MediaUpload、PageTitleToolbar、RadioWithLabel、SelectOption、TextArea、TextField。
 
 ## 最小可用示例
 
@@ -4894,7 +5738,7 @@ Source: skills/aideui-skill/references/blocks/products-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：useLocalPage、Button、ButtonGroup、CellImageText、CellMuted、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：useLocalPage、Button、ButtonGroup、CellImageText、CellMuted、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、IconButton、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -4930,7 +5774,7 @@ Source: skills/aideui-skill/references/blocks/project-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、AvatarGroup、Panel、ProgressBar、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Avatar、AvatarGroup、Panel、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -4966,7 +5810,7 @@ Source: skills/aideui-skill/references/blocks/project-portfolio.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、Breadcrumbs、Button、ButtonGroup、CardIconChip、CellMuted、CellProgressBar、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、DonutChart、Grid、GridItem、IconButton、KebabMenu、PageTitleToolbar、ProgressBar、StatusBadge、SurfaceCard、Toolbar、ToolbarPillTabs、ToolbarSearchInput、ToolbarSelectDropdown、cardThemes。
+依赖：core ^0.16.0；组件：Avatar、Breadcrumbs、Button、ButtonGroup、CardIconChip、CellMuted、CellProgressBar、CellText、CellTextSubtitle、ConfirmationDialog、DataTable、DonutChart、Grid、GridItem、IconButton、KebabMenu、PageTitleToolbar、ProgressBar、StatusBadge、SurfaceCard、Toolbar、ToolbarPillTabs、ToolbarSearchInput、ToolbarSelectDropdown、cardThemes。
 
 ## 最小可用示例
 
@@ -4997,7 +5841,7 @@ Source: skills/aideui-skill/references/blocks/prompt-evals.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、DataTable、Panel、SmoothLineChart、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Button、ButtonGroup、DataTable、Panel、SmoothLineChart、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -5029,7 +5873,7 @@ Source: skills/aideui-skill/references/blocks/provider-settings-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、CopyButton、PageTitleToolbar、StatusBadge、TabBar、TextField、Toggle。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、CopyButton、PageTitleToolbar、StatusBadge、TabBar、TextField、Toggle。
 
 ## 最小可用示例
 
@@ -5058,7 +5902,7 @@ Source: skills/aideui-skill/references/blocks/ranking-list.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：ChartListItem、ListGroup、cn。
+依赖：core ^0.16.0；组件：ChartListItem、ListGroup、cn。
 
 ## 最小可用示例
 
@@ -5100,7 +5944,7 @@ Source: skills/aideui-skill/references/blocks/recent-records.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：DataTable、Panel。
+依赖：core ^0.16.0；组件：DataTable、Panel。
 
 ## 最小可用示例
 
@@ -5417,7 +6261,7 @@ Source: skills/aideui-skill/references/blocks/region-distribution.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：MapCard。
+依赖：core ^0.16.0；组件：MapCard。
 
 ## 最小可用示例
 
@@ -5453,7 +6297,7 @@ Source: skills/aideui-skill/references/blocks/register-form.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Checkbox、TextField、cn、isEmailAddress。
+依赖：core ^0.16.0；组件：Button、Checkbox、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
@@ -5481,6 +6325,69 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/revenue-chat.md
+
+# 营收分析对话
+
+分类：AI 与智能体。对比每周营收和上年同期，框选时间段或选择区域追问，也可查看预测。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { RevenueChat } from "@/components/blocks/revenue-chat";
+
+export default function Example() {
+  return (<RevenueChat />);
+}
+```
+
+## RevenueChat Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| showSuggestions | 否 | `boolean \| undefined` |
+| weeks | 否 | `RevenueWeek[] \| undefined` |
+| regions | 否 | `{ name: string; value: number; }[] \| undefined` |
+| onAsk | 否 | `((question: string, scope: string, mode: Mode) => Promise<string> \| string) \| undefined` |
+
+---
+
+Source: skills/aideui-skill/references/blocks/run-inspector.md
+
+# 智能体运行检查器
+
+分类：AI 与智能体。沿调用树回放每个智能体的执行过程，展开模型和工具调用查看结果与错误。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { RunInspector } from "@/components/blocks/run-inspector";
+
+export default function Example() {
+  return (<RunInspector />);
+}
+```
+
+## RunInspector Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| title | 否 | `string \| undefined` |
+| root | 否 | `RunNode \| undefined` |
+| initialSeconds | 否 | `number \| undefined` |
+| autoPlay | 否 | `boolean \| undefined` |
+| onInspect | 否 | `((agentId: string, callId: string) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/runtime-list.md
 
 # 运行时管理
@@ -5489,7 +6396,7 @@ Source: skills/aideui-skill/references/blocks/runtime-list.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、DataTable、PageTitleToolbar、StatusBadge、TextField。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、DataTable、PageTitleToolbar、StatusBadge、TextField。
 
 ## 最小可用示例
 
@@ -5520,7 +6427,7 @@ Source: skills/aideui-skill/references/blocks/savings-goals-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、DataTable、Modal、PlusIcon、ProgressBar、TextField、cn。
+依赖：core ^0.16.0；组件：Button、DataTable、Modal、PlusIcon、ProgressBar、TextField、cn。
 
 ## 最小可用示例
 
@@ -5552,7 +6459,7 @@ Source: skills/aideui-skill/references/blocks/sellers-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：useLocalPage、Button、CellImageText、CellRating、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：useLocalPage、Button、CellImageText、CellRating、CellText、DataTable、IconButton、Modal、PlusIcon、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -5587,7 +6494,7 @@ Source: skills/aideui-skill/references/blocks/settings-billing.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、CreditCard、Panel、ProgressBar、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Button、ButtonGroup、CreditCard、Panel、ProgressBar、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -5623,7 +6530,7 @@ Source: skills/aideui-skill/references/blocks/settings-members.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、ButtonGroup、CellImageText、DataTable、Modal、Panel、PlusIcon、ProgressBar、SelectOption、TabBar、TextField、ToolbarSearchInput、cn、isEmailAddress。
+依赖：core ^0.16.0；组件：Button、ButtonGroup、CellImageText、DataTable、Modal、Panel、PlusIcon、ProgressBar、SelectOption、TabBar、TextField、ToolbarSearchInput、cn、isEmailAddress。
 
 ## 最小可用示例
 
@@ -5656,7 +6563,7 @@ Source: skills/aideui-skill/references/blocks/settings-notifications.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、SelectOption、Toggle、cn。
+依赖：core ^0.16.0；组件：Button、SelectOption、Toggle、cn。
 
 ## 最小可用示例
 
@@ -5688,7 +6595,7 @@ Source: skills/aideui-skill/references/blocks/settings-profile.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、SelectOption、TextArea、TextField、cn、isEmailAddress。
+依赖：core ^0.16.0；组件：Button、SelectOption、TextArea、TextField、cn、isEmailAddress。
 
 ## 最小可用示例
 
@@ -5721,7 +6628,7 @@ Source: skills/aideui-skill/references/blocks/settings-roles.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Checkbox、Panel、PlusIcon、StatusBadge、cn。
+依赖：core ^0.16.0；组件：Button、Checkbox、Panel、PlusIcon、StatusBadge、cn。
 
 ## 最小可用示例
 
@@ -5755,7 +6662,7 @@ Source: skills/aideui-skill/references/blocks/settings-security.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、Modal、StatusBadge、TextField、Toggle、cn。
+依赖：core ^0.16.0；组件：Button、Modal、StatusBadge、TextField、Toggle、cn。
 
 ## 最小可用示例
 
@@ -5777,6 +6684,36 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/task-board.md
+
+# 团队任务板
+
+分类：协作与项目。按标签和关键词筛选任务，快速添加、拖动跨列或在侧栏使用方向键更改状态。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、Drawer、cn。
+
+## 最小可用示例
+
+```tsx
+import { TaskBoard } from "@/components/blocks/task-board";
+
+export default function Example() {
+  return (<TaskBoard />);
+}
+```
+
+## TaskBoard Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| title | 否 | `string \| undefined` |
+| initialTasks | 否 | `TeamTask[] \| undefined` |
+| onChange | 否 | `((items: TeamTask[]) => void) \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/task-detail.md
 
 # 任务详情
@@ -5785,7 +6722,7 @@ Source: skills/aideui-skill/references/blocks/task-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Avatar、AvatarGroup、Button、Checkbox、IconButton、Panel、PlusIcon、ProgressBar、StatusBadge、TextField、cn。
+依赖：core ^0.16.0；组件：Avatar、AvatarGroup、Button、Checkbox、IconButton、Panel、PlusIcon、ProgressBar、StatusBadge、TextField、cn。
 
 ## 最小可用示例
 
@@ -5818,7 +6755,7 @@ Source: skills/aideui-skill/references/blocks/task-run-detail.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、ConfirmationDialog、Modal、PageTitleToolbar、StatusBadge。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、ConfirmationDialog、Modal、PageTitleToolbar、StatusBadge。
 
 ## 最小可用示例
 
@@ -5841,6 +6778,35 @@ export default function Example() {
 
 ---
 
+Source: skills/aideui-skill/references/blocks/testimonial-wall.md
+
+# 用户评价墙
+
+分类：页面结构。多列展示团队反馈，支持按列暂停、拖动和键盘浏览。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { TestimonialWall } from "@/components/blocks/testimonial-wall";
+
+export default function Example() {
+  return (<TestimonialWall />);
+}
+```
+
+## TestimonialWall Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| title | 否 | `string \| undefined` |
+| reviews | 否 | `{ name: string; role: string; quote: string; stars?: number; }[] \| undefined` |
+
+---
+
 Source: skills/aideui-skill/references/blocks/transactions-table.md
 
 # 交易流水
@@ -5849,7 +6815,7 @@ Source: skills/aideui-skill/references/blocks/transactions-table.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：ButtonGroup、CellTextSubtitle、DataTable、DonutChart、IconButton、Modal、Panel、ProgressBar、StatusBadge、ToolbarSearchInput、cn。
+依赖：core ^0.16.0；组件：ButtonGroup、CellTextSubtitle、DataTable、DonutChart、IconButton、Modal、Panel、ProgressBar、StatusBadge、ToolbarSearchInput、cn。
 
 ## 最小可用示例
 
@@ -5880,7 +6846,7 @@ Source: skills/aideui-skill/references/blocks/trend-chart.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：ChartHeader、ChartMetricRow、GroupedBarChart、SmoothLineChart、Panel、cn。
+依赖：core ^0.16.0；组件：ChartHeader、ChartMetricRow、GroupedBarChart、SmoothLineChart、Panel、cn。
 
 ## 最小可用示例
 
@@ -6197,7 +7163,7 @@ Source: skills/aideui-skill/references/blocks/wealth-overview.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Button、CreditCard、LineChartStatCard、Panel、PlusIcon、ProgressBar、cn。
+依赖：core ^0.16.0；组件：Button、CreditCard、LineChartStatCard、Panel、PlusIcon、ProgressBar、cn。
 
 ## 最小可用示例
 
@@ -6231,7 +7197,7 @@ Source: skills/aideui-skill/references/blocks/workflow-builder.md
 
 由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
 
-依赖：core ^0.15.0；组件：Breadcrumbs、Button、CellText、StatusBadge、TabBar。
+依赖：core ^0.16.0；组件：Breadcrumbs、Button、CellText、StatusBadge、TabBar。
 
 ## 最小可用示例
 
@@ -6250,6 +7216,38 @@ export default function Example() {
 | nodes | 否 | `WorkflowNode[] \| undefined` |
 | edges | 否 | `WorkflowEdge[] \| undefined` |
 | className | 否 | `string \| undefined` |
+
+---
+
+Source: skills/aideui-skill/references/blocks/workflow-monitor.md
+
+# 工作流监视器
+
+分类：AI 与智能体。回放智能体在浏览器内的操作，按页面查看日志，接管表单并交还控制权。
+
+由源码类型生成；继承的 DOM 属性一并列出。默认值与插槽优先级见 registry 内源码。
+
+依赖：core ^0.16.0；组件：Button、cn。
+
+## 最小可用示例
+
+```tsx
+import { WorkflowMonitor } from "@/components/blocks/workflow-monitor";
+
+export default function Example() {
+  return (<WorkflowMonitor />);
+}
+```
+
+## WorkflowMonitor Props
+
+| Prop | 必填 | Type |
+|---|---|---|
+| agent | 否 | `string \| undefined` |
+| workspace | 否 | `string \| undefined` |
+| intervalMs | 否 | `number \| undefined` |
+| onControlChange | 否 | `((manual: boolean) => void) \| undefined` |
+| onComplete | 否 | `((data: { workspace: string; digest: boolean; }) => void) \| undefined` |
 
 ---
 
@@ -8207,12 +9205,75 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | 路由模式 | 可访问示例 | 源码 |
 |---|---|---|
 | `/templates/agent` | `/templates/agent` | src/app/templates/agent/page.tsx |
+| `/templates/agent/database` | `/templates/agent/database` | src/app/templates/agent/database/page.tsx |
+| `/templates/agent/activity` | `/templates/agent/activity` | src/app/templates/agent/activity/page.tsx |
+| `/templates/agent/agents` | `/templates/agent/agents` | src/app/templates/agent/agents/page.tsx |
+| `/templates/agent/hq` | `/templates/agent/hq` | src/app/templates/agent/hq/page.tsx |
+| `/templates/agent/inbox` | `/templates/agent/inbox` | src/app/templates/agent/inbox/page.tsx |
+| `/templates/agent/inbox-board` | `/templates/agent/inbox-board` | src/app/templates/agent/inbox-board/page.tsx |
+| `/templates/agent/memory` | `/templates/agent/memory` | src/app/templates/agent/memory/page.tsx |
+| `/templates/agent/permissions` | `/templates/agent/permissions` | src/app/templates/agent/permissions/page.tsx |
+| `/templates/agent/schedules` | `/templates/agent/schedules` | src/app/templates/agent/schedules/page.tsx |
+| `/templates/agent/skills` | `/templates/agent/skills` | src/app/templates/agent/skills/page.tsx |
+| `/templates/agent/handoffs` | `/templates/agent/handoffs` | src/app/templates/agent/handoffs/page.tsx |
+| `/templates/agent/analytics` | `/templates/agent/analytics` | src/app/templates/agent/analytics/page.tsx |
+| `/templates/agent/app-shell-flat` | `/templates/agent/app-shell-flat` | src/app/templates/agent/app-shell-flat/page.tsx |
+| `/templates/agent/crm` | `/templates/agent/crm` | src/app/templates/agent/crm/page.tsx |
+| `/templates/agent/evals` | `/templates/agent/evals` | src/app/templates/agent/evals/page.tsx |
+| `/templates/agent/workload` | `/templates/agent/workload` | src/app/templates/agent/workload/page.tsx |
+| `/templates/agent/releases` | `/templates/agent/releases` | src/app/templates/agent/releases/page.tsx |
+| `/templates/agent/model-usage` | `/templates/agent/model-usage` | src/app/templates/agent/model-usage/page.tsx |
+| `/templates/agent/brand-regions` | `/templates/agent/brand-regions` | src/app/templates/agent/brand-regions/page.tsx |
+| `/templates/agent/prompt-explorer` | `/templates/agent/prompt-explorer` | src/app/templates/agent/prompt-explorer/page.tsx |
+| `/templates/agent/settings-security` | `/templates/agent/settings-security` | src/app/templates/agent/settings-security/page.tsx |
+| `/templates/agent/settings-privacy` | `/templates/agent/settings-privacy` | src/app/templates/agent/settings-privacy/page.tsx |
+| `/templates/agent/settings-subscription` | `/templates/agent/settings-subscription` | src/app/templates/agent/settings-subscription/page.tsx |
+| `/templates/agent/settings-teams` | `/templates/agent/settings-teams` | src/app/templates/agent/settings-teams/page.tsx |
+| `/templates/agent/settings-profile` | `/templates/agent/settings-profile` | src/app/templates/agent/settings-profile/page.tsx |
+| `/templates/agent/settings-models` | `/templates/agent/settings-models` | src/app/templates/agent/settings-models/page.tsx |
+| `/templates/agent/settings-general` | `/templates/agent/settings-general` | src/app/templates/agent/settings-general/page.tsx |
+| `/templates/agent/schedule` | `/templates/agent/schedule` | src/app/templates/agent/schedule/page.tsx |
+| `/templates/agent/onboarding-website` | `/templates/agent/onboarding-website` | src/app/templates/agent/onboarding-website/page.tsx |
+| `/templates/agent/onboarding-ready` | `/templates/agent/onboarding-ready` | src/app/templates/agent/onboarding-ready/page.tsx |
+| `/templates/agent/onboarding-brand` | `/templates/agent/onboarding-brand` | src/app/templates/agent/onboarding-brand/page.tsx |
+| `/templates/agent/onboarding-tone` | `/templates/agent/onboarding-tone` | src/app/templates/agent/onboarding-tone/page.tsx |
+| `/templates/agent/onboarding` | `/templates/agent/onboarding` | src/app/templates/agent/onboarding/page.tsx |
+| `/templates/agent/kanban` | `/templates/agent/kanban` | src/app/templates/agent/kanban/page.tsx |
+| `/templates/agent/integrations` | `/templates/agent/integrations` | src/app/templates/agent/integrations/page.tsx |
+| `/templates/agent/files` | `/templates/agent/files` | src/app/templates/agent/files/page.tsx |
+| `/templates/agent/folder` | `/templates/agent/folder` | src/app/templates/agent/folder/page.tsx |
+| `/templates/agent/investigation` | `/templates/agent/investigation` | src/app/templates/agent/investigation/page.tsx |
+| `/templates/agent/roadmap` | `/templates/agent/roadmap` | src/app/templates/agent/roadmap/page.tsx |
+| `/templates/agent/run-detail` | `/templates/agent/run-detail` | src/app/templates/agent/run-detail/page.tsx |
+| `/templates/agent/step-inspector` | `/templates/agent/step-inspector` | src/app/templates/agent/step-inspector/page.tsx |
+| `/templates/agent/usage` | `/templates/agent/usage` | src/app/templates/agent/usage/page.tsx |
+| `/templates/agent/executions` | `/templates/agent/executions` | src/app/templates/agent/executions/page.tsx |
+| `/templates/agent/guardrails` | `/templates/agent/guardrails` | src/app/templates/agent/guardrails/page.tsx |
+| `/templates/agent/app-shell` | `/templates/agent/app-shell` | src/app/templates/agent/app-shell/page.tsx |
+| `/templates/agent/notifications` | `/templates/agent/notifications` | src/app/templates/agent/notifications/page.tsx |
+| `/templates/agent/preferences` | `/templates/agent/preferences` | src/app/templates/agent/preferences/page.tsx |
+| `/templates/agent/workflow-builder` | `/templates/agent/workflow-builder` | src/app/templates/agent/workflow-builder/page.tsx |
+| `/templates/agent/tasks` | `/templates/agent/tasks` | src/app/templates/agent/tasks/page.tsx |
+| `/templates/agent/thread` | `/templates/agent/thread` | src/app/templates/agent/thread/page.tsx |
+| `/templates/agent/tool-calls` | `/templates/agent/tool-calls` | src/app/templates/agent/tool-calls/page.tsx |
+| `/templates/agent/orchestration` | `/templates/agent/orchestration` | src/app/templates/agent/orchestration/page.tsx |
 
 ### ai-chat
 
 | 路由模式 | 可访问示例 | 源码 |
 |---|---|---|
 | `/templates/ai-chat` | `/templates/ai-chat?thread=hero` | src/app/templates/ai-chat/page.tsx |
+| `/templates/ai-chat/agent-run` | `/templates/ai-chat/agent-run` | src/app/templates/ai-chat/agent-run/page.tsx |
+| `/templates/ai-chat/progress` | `/templates/ai-chat/progress` | src/app/templates/ai-chat/progress/page.tsx |
+| `/templates/ai-chat/revenue-analyst` | `/templates/ai-chat/revenue-analyst` | src/app/templates/ai-chat/revenue-analyst/page.tsx |
+| `/templates/ai-chat/spend-planner` | `/templates/ai-chat/spend-planner` | src/app/templates/ai-chat/spend-planner/page.tsx |
+| `/templates/ai-chat/run` | `/templates/ai-chat/run` | src/app/templates/ai-chat/run/page.tsx |
+| `/templates/ai-chat/start` | `/templates/ai-chat/start` | src/app/templates/ai-chat/start/page.tsx |
+| `/templates/ai-chat/workflow-builder` | `/templates/ai-chat/workflow-builder` | src/app/templates/ai-chat/workflow-builder/page.tsx |
+| `/templates/ai-chat/agents` | `/templates/ai-chat/agents` | src/app/templates/ai-chat/agents/page.tsx |
+| `/templates/ai-chat/double-sidebar` | `/templates/ai-chat/double-sidebar` | src/app/templates/ai-chat/double-sidebar/page.tsx |
+| `/templates/ai-chat/fix-connection` | `/templates/ai-chat/fix-connection` | src/app/templates/ai-chat/fix-connection/page.tsx |
+| `/templates/ai-chat/overview` | `/templates/ai-chat/overview` | src/app/templates/ai-chat/overview/page.tsx |
 | `/templates/ai-chat/automations` | `/templates/ai-chat/automations` | src/app/templates/ai-chat/automations/page.tsx |
 | `/templates/ai-chat/plugins` | `/templates/ai-chat/plugins` | src/app/templates/ai-chat/plugins/page.tsx |
 | `/templates/ai-chat/projects/[id]` | `/templates/ai-chat/projects/website` | src/app/templates/ai-chat/projects/[id]/page.tsx |

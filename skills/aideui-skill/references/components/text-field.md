@@ -1,12 +1,12 @@
 # text-field
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/text-field.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TextField (value)
 
 ```ts
-ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; color?: TextFieldColor; label?: string; labelPlacement?: "outside" | "floating"; locale?: "zh" | "en"; activeTag?: string; errorMessage?: string; headerAction?: ReactNode; iconLeft?: ReactNode; iconRight?: ReactNode; suffix?: ReactNode; tags?: TextFieldTag[]; onRemoveTag?: (value: string) => void; onChange?: (value: string) => void; className?: string; inputClassName?: string; } & Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "onChange"> & RefAttributes<HTMLInputElement>>
+ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; color?: TextFieldColor; label?: string; labelPlacement?: "outside" | "floating"; locale?: "zh" | "en"; activeTag?: string; height?: 28 | 32 | 36; errorMessage?: string; headerAction?: ReactNode; iconLeft?: ReactNode; iconRight?: ReactNode; suffix?: ReactNode; tags?: TextFieldTag[]; onRemoveTag?: (value: string) => void; onChange?: (value: string) => void; className?: string; inputClassName?: string; } & Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "onChange"> & RefAttributes<HTMLInputElement>>
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -18,6 +18,7 @@ ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; colo
 | `labelPlacement` | 否 | `"outside" \| "floating" \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `activeTag` | 否 | `string \| undefined` | Tag highlighted before removal, controlled by the caller. |
+| `height` | 否 | `28 \| 32 \| 36 \| undefined` | Compact height for single-line fields without chips or a floating label. |
 | `errorMessage` | 否 | `string \| undefined` |  |
 | `headerAction` | 否 | `ReactNode` |  |
 | `iconLeft` | 否 | `ReactNode` |  |
@@ -321,7 +322,6 @@ ForwardRefExoticComponent<{ state?: TextFieldState; shape?: TextFieldShape; colo
 | `autoComplete` | 否 | `HTMLInputAutoCompleteAttribute \| undefined` |  |
 | `capture` | 否 | `boolean \| "user" \| "environment" \| undefined` |  |
 | `checked` | 否 | `boolean \| undefined` |  |
-| `height` | 否 | `string \| number \| undefined` |  |
 | `max` | 否 | `string \| number \| undefined` |  |
 | `maxLength` | 否 | `number \| undefined` |  |
 | `min` | 否 | `string \| number \| undefined` |  |
@@ -353,6 +353,8 @@ export type TextFieldProps = {
   locale?: "zh" | "en";
   /** Tag highlighted before removal, controlled by the caller. */
   activeTag?: string;
+  /** Compact height for single-line fields without chips or a floating label. */
+  height?: 28 | 32 | 36;
   errorMessage?: string;
   headerAction?: ReactNode;
   iconLeft?: ReactNode;

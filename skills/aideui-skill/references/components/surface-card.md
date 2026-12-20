@@ -1,16 +1,17 @@
 # surface-card
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/surface-card.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## SurfaceCard (value)
 
 ```ts
-({ title, subtitle, action, children, footer, padding, className, headerClassName, contentClassName, footerClassName, effect, motion, ...props }: { title?: ReactNode; subtitle?: ReactNode; action?: ReactNode; children: ReactNode; footer?: ReactNode; padding?: SurfaceCardPadding; className?: string; headerClassName?: string; contentClassName?: string; footerClassName?: string; effect?: "tilt" | "layered"; motion?: MotionPreference; } & Omit<HTMLAttributes<HTMLElement>, "title">) => JSX.Element
+({ activation, title, subtitle, action, children, footer, padding, className, headerClassName, contentClassName, footerClassName, effect, motion, ...props }: { activation?: { label: string; onPress: () => void; selected?: boolean; }; title?: ReactNode; subtitle?: ReactNode; action?: ReactNode; children: ReactNode; footer?: ReactNode; padding?: SurfaceCardPadding; className?: string; headerClassName?: string; contentClassName?: string; footerClassName?: string; effect?: "tilt" | "layered"; motion?: MotionPreference; } & Omit<HTMLAttributes<HTMLElement>, "title">) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `activation` | 否 | `{ label: string; onPress: () => void; selected?: boolean; } \| undefined` | Whole-card action. Set selected for a toggle, omit for a one-off action. |
 | `title` | 否 | `ReactNode` |  |
 | `subtitle` | 否 | `ReactNode` |  |
 | `action` | 否 | `ReactNode` |  |

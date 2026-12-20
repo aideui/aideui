@@ -896,7 +896,7 @@
   {
     "name": "integrations-directory",
     "title": "集成目录",
-    "description": "按分类浏览可连接的应用，支持搜索、连接中状态与断开连接。",
+    "description": "按分类和连接状态筛选应用，搜索名称或能力，连接、重试或断开应用。",
     "category": "设置",
     "component": "IntegrationsDirectory",
     "shell": {
@@ -1018,6 +1018,182 @@
     },
     "screens": [
       "/templates/project-template/clients"
+    ]
+  },
+  {
+    "name": "agent-overview",
+    "title": "智能体运行概览",
+    "description": "查看单个智能体的调用、工时、预算、响应速度、迁移进度和下次运行安排。",
+    "category": "AI 与智能体",
+    "component": "AgentOverview",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "client-context",
+    "title": "客户协作记录",
+    "description": "切换客户，查看财务指标，筛选共享记录，引用报告并添加笔记或文件。",
+    "category": "AI 与智能体",
+    "component": "ClientContext",
+    "shell": "none",
+    "screens": [
+      "/templates/crm-template/customers/john-bushmill"
+    ]
+  },
+  {
+    "name": "live-session",
+    "title": "智能体协作会话",
+    "description": "联动查看团队对话、执行计划与上下文用量，点名智能体并发送消息。",
+    "category": "AI 与智能体",
+    "component": "LiveSession",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "mission-control",
+    "title": "智能体调度台",
+    "description": "按状态联动筛选活动曲线、团队层级和待办，处理审批与失败重试。",
+    "category": "AI 与智能体",
+    "component": "MissionControl",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "mission-timeline",
+    "title": "智能体任务时间轴",
+    "description": "在同一时间轴查看各智能体的任务，联动筛选活动曲线和待办，并处理审批与重试。",
+    "category": "AI 与智能体",
+    "component": "MissionTimeline",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "revenue-chat",
+    "title": "营收分析对话",
+    "description": "对比每周营收和上年同期，框选时间段或选择区域追问，也可查看预测。",
+    "category": "AI 与智能体",
+    "component": "RevenueChat",
+    "shell": "none",
+    "screens": [
+      "/templates/dashboards/analytics"
+    ]
+  },
+  {
+    "name": "agent-gallery",
+    "title": "智能体展廊",
+    "description": "展开渐变面板，查看各智能体的运行指标、工具和共享资料。",
+    "category": "AI 与智能体",
+    "component": "AgentGallery",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "kpi-board",
+    "title": "关键指标看板",
+    "description": "联动切换统计区间，查看收入、邮件和退款趋势，对比本期与上期销售并聚焦单品。",
+    "category": "看板首屏",
+    "component": "KpiBoard",
+    "shell": "none",
+    "screens": [
+      "/templates/dashboards/analytics"
+    ]
+  },
+  {
+    "name": "metrics-dashboard",
+    "title": "销售指标分析",
+    "description": "切换销售指标和统计周期，对比趋势、查看产品和渠道排名并导出数据。",
+    "category": "看板首屏",
+    "component": "MetricsDashboard",
+    "shell": "none",
+    "screens": [
+      "/templates/dashboards/analytics"
+    ]
+  },
+  {
+    "name": "run-inspector",
+    "title": "智能体运行检查器",
+    "description": "沿调用树回放每个智能体的执行过程，展开模型和工具调用查看结果与错误。",
+    "category": "AI 与智能体",
+    "component": "RunInspector",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "task-board",
+    "title": "团队任务板",
+    "description": "按标签和关键词筛选任务，快速添加、拖动跨列或在侧栏使用方向键更改状态。",
+    "category": "协作与项目",
+    "component": "TaskBoard",
+    "shell": "none",
+    "screens": [
+      "/templates/task-board"
+    ]
+  },
+  {
+    "name": "workflow-monitor",
+    "title": "工作流监视器",
+    "description": "回放智能体在浏览器内的操作，按页面查看日志，接管表单并交还控制权。",
+    "category": "AI 与智能体",
+    "component": "WorkflowMonitor",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "invoice-credit",
+    "title": "发票与红字单据",
+    "description": "切换原发票和红字单据，选择冲销项目、调整金额，核对后确认。",
+    "category": "财务",
+    "component": "InvoiceCredit",
+    "shell": "none",
+    "screens": [
+      "/templates/finance-template/invoices/inv302012-lisa-greg"
+    ]
+  },
+  {
+    "name": "logo-marquee",
+    "title": "品牌滚动条",
+    "description": "双向展示合作品牌，支持悬停减速、拖动和键盘聚焦。",
+    "category": "页面结构",
+    "component": "LogoMarquee",
+    "shell": "none",
+    "screens": [
+      "/templates/finance-template"
+    ]
+  },
+  {
+    "name": "pricing-plans",
+    "title": "套餐对比",
+    "description": "切换按月或按年计费，展开三档套餐详情并选择方案。",
+    "category": "设置",
+    "component": "PricingPlans",
+    "shell": "none",
+    "screens": [
+      "/templates/agent"
+    ]
+  },
+  {
+    "name": "testimonial-wall",
+    "title": "用户评价墙",
+    "description": "多列展示团队反馈，支持按列暂停、拖动和键盘浏览。",
+    "category": "页面结构",
+    "component": "TestimonialWall",
+    "shell": "none",
+    "screens": [
+      "/templates/finance-template"
     ]
   }
 ]

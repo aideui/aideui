@@ -1,12 +1,12 @@
 # modal
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/modal.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/modal.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Modal (value)
 
 ```ts
-({ open, onOpenChange, title, ariaLabel, variant, width, children, footer, motion, locale, closeLabel, className }: ModalProps) => JSX.Element
+({ open, onOpenChange, title, ariaLabel, mobileSheet, variant, width, children, footer, motion, locale, closeLabel, className }: ModalProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,6 +15,7 @@
 | `onOpenChange` | 是 | `(open: boolean) => void` |  |
 | `title` | 是 | `string` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `mobileSheet` | 否 | `boolean \| undefined` | Dock the standard dialog to the bottom on small screens. |
 | `variant` | 否 | `"default" \| "template" \| undefined` |  |
 | `width` | 否 | `string \| undefined` |  |
 | `children` | 是 | `ReactNode` |  |
@@ -32,6 +33,8 @@ export interface ModalProps {
   onOpenChange: (open: boolean) => void;
   title: string;
   ariaLabel?: string;
+  /** Dock the standard dialog to the bottom on small screens. */
+  mobileSheet?: boolean;
   variant?: "default" | "template";
   width?: string;
   children: ReactNode;

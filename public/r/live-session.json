@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "live-session",
+  "type": "registry:block",
+  "title": "智能体协作会话",
+  "description": "联动查看团队对话、执行计划与上下文用量，点名智能体并发送消息。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "AI 与智能体",
+    "screens": [
+      {
+        "href": "/templates/agent",
+        "title": "智能体工作台"
+      }
+    ],
+    "example": "import { LiveSession } from \"@/components/blocks/live-session\";\n\nexport default function Example() {\n  return (<LiveSession />);\n}\n",
+    "props": [
+      {
+        "component": "LiveSession",
+        "properties": [
+          {
+            "name": "steps",
+            "required": false,
+            "type": "SessionStep[] | undefined"
+          },
+          {
+            "name": "initialCount",
+            "required": false,
+            "type": "number | undefined"
+          },
+          {
+            "name": "intervalMs",
+            "required": false,
+            "type": "number | undefined"
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "type": "number | undefined"
+          },
+          {
+            "name": "onSend",
+            "required": false,
+            "type": "((message: string, recipient?: string) => void) | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "Button"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/live-session/live-session.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/live-session.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { Button } from \"@aideui/core\";\n\nexport interface SessionStep {\n  id: string;\n  owner: string;\n  task: string;\n  message: string;\n  tokens: number;\n  time: string;\n}\nexport interface LiveSessionProps {\n  steps?: SessionStep[];\n  initialCount?: number;\n  intervalMs?: number;\n  limit?: number;\n  onSend?: (message: string, recipient?: string) => void;\n}\n\nconst sample: SessionStep[] = [\n  {\n    id: \"plan\",\n    owner: \"协调员\",\n    task: \"拆分调研任务\",\n    message: \"请研究员核对套餐价格，编辑整理公开说明。\",\n    tokens: 4300,\n    time: \"14:01\",\n  },\n  {\n    id: \"sources\",\n    owner: \"研究员\",\n    task: \"对比三种套餐\",\n    message: \"基础版按席位付费，团队版提供共享空间，企业版需询价。\",\n    tokens: 6500,\n    time: \"14:02\",\n  },\n  {\n    id: \"draft\",\n    owner: \"编辑\",\n    task: \"整理价格表\",\n    message: \"已按月付和年付分别列出价格，保留企业版询价入口。\",\n    tokens: 3700,\n    time: \"14:03\",\n  },\n  {\n    id: \"verify\",\n    owner: \"研究员\",\n    task: \"复核计费口径\",\n    message: \"年付折扣已核对，税费须另计。\",\n    tokens: 4100,\n    time: \"14:04\",\n  },\n  {\n    id: \"finish\",\n    owner: \"协调员\",\n    task: \"汇总交付\",\n    message: \"对比表和引用来源已整理完毕，可以复核。\",\n    tokens: 3000,\n    time: \"14:05\",\n  },\n];\n\nexport function LiveSession({\n  steps = sample,\n  initialCount = 2,\n  intervalMs = 5200,\n  limit = 200000,\n  onSend,\n}: LiveSessionProps) {\n  const [count, advance] = useState(Math.min(initialCount, steps.length));\n  const [paused, pause] = useState(false);\n  const [selected, choose] = useState(\"全部\");\n  const [draft, edit] = useState(\"\");\n  const [posts, save] = useState<{ text: string; recipient?: string; at: number }[]>([]);\n  const agents = [...new Set(steps.map((s) => s.owner))];\n  const done = count >= steps.length;\n  useEffect(() => {\n    if (done || paused || intervalMs <= 0) return;\n    const timer = setTimeout(() => advance((c) => c + 1), intervalMs);\n    return () => clearTimeout(timer);\n  }, [count, done, paused, intervalMs]);\n  const mention = draft.match(/@([^@\\s]*)$/);\n  function submit() {\n    const text = draft.trim();\n    if (!text) return;\n    const recipient = agents.find((a) => text.includes(\"@\" + a));\n    onSend?.(text, recipient);\n    save([...posts, { text, recipient, at: count }]);\n    edit(\"\");\n  }\n  const visible = steps.slice(0, count);\n  const parts = [\n    [\"系统提示\", 4200],\n    [\"工具\", 13200],\n    [\"文件\", 12800],\n    [\n      \"对话\",\n      visible.reduce((n, s) => n + s.tokens, 0) + posts.reduce((n, p) => n + Math.ceil(p.text.length / 2), 0),\n    ],\n    [\"记忆\", 3900],\n  ] as const;\n  const used = parts.reduce((n, p) => n + p[1], 0);\n  const colors = [\"bg-fg-blue-400\", \"bg-fg-violet-400\", \"bg-fg-green-500\", \"bg-fg-yellow-500\", \"bg-fg-red-400\"];\n  function user(at: number) {\n    return posts.map(\n      (p, i) =>\n        p.at === at && (\n          <li\n            key={\"post\" + i}\n            className=\"ml-auto max-w-[88%] rounded-xl bg-fg-grey-100 p-3\"\n            style={{ opacity: selected === \"全部\" || selected === \"我\" || p.recipient === selected ? 1 : 0.35 }}\n          >\n            <strong>我</strong>\n            <p className=\"break-all\">{p.text}</p>\n          </li>\n        ),\n    );\n  }\n  return (\n    <section\n      aria-label=\"智能体协作会话\"\n      className=\"mx-auto grid max-w-6xl min-w-0 gap-4 text-sm md:grid-cols-[minmax(0,1fr)_18rem]\"\n    >\n      <div className=\"flex min-w-0 flex-col rounded-xl bg-background p-4\">\n        <div className=\"flex flex-wrap items-center gap-1\">\n          {[\"全部\", \"我\", ...agents].map((a) => (\n            <button\n              key={a}\n              type=\"button\"\n              aria-pressed={selected === a}\n              className=\"cursor-pointer rounded-lg px-2 py-1 aria-pressed:bg-fg-grey-100\"\n              onClick={() => choose(a)}\n            >\n              {a}\n            </button>\n          ))}\n          <span className=\"ml-auto text-xs text-fg-blue\">{done ? \"已完成\" : paused ? \"已暂停\" : \"协作中\"}</span>\n        </div>\n        <ol\n          aria-live=\"polite\"\n          className=\"my-4 max-h-96 flex-1 space-y-3 overflow-y-auto pr-2\"\n          ref={(el) => {\n            if (el && el.dataset.total !== String(count + posts.length)) {\n              el.dataset.total = String(count + posts.length);\n              el.scrollTop = el.scrollHeight;\n            }\n          }}\n        >\n          {user(0)}\n          {visible.map((s, i) => [\n            <li\n              key={s.id}\n              className=\"rounded-xl border border-fg-grey-200 p-3 transition-opacity motion-safe:animate-[forge-fade-up_240ms_ease-out]\"\n              style={{ opacity: selected === \"全部\" || selected === s.owner ? 1 : 0.35 }}\n            >\n              <strong>{s.owner}</strong>\n              <time className=\"ml-2 text-xs text-fg-grey-600\">{s.time}</time>\n              <p className=\"mt-1 leading-6\">{s.message}</p>\n            </li>,\n            ...user(i + 1),\n          ])}\n        </ol>\n        {mention && (\n          <div className=\"mb-2 flex flex-wrap gap-2\">\n            {agents\n              .filter((a) => a.includes(mention[1]))\n              .map((a) => (\n                <button\n                  key={a}\n                  type=\"button\"\n                  className=\"cursor-pointer text-fg-blue\"\n                  onClick={(e) => {\n                    edit(draft.slice(0, mention.index) + \"@\" + a + \" \");\n                    e.currentTarget.closest(\"section\")?.querySelector(\"input\")?.focus();\n                  }}\n                >\n                  @{a}\n                </button>\n              ))}\n          </div>\n        )}\n        <div className=\"flex items-center gap-2\">\n          <input\n            aria-label=\"团队消息\"\n            placeholder=\"输入消息，@ 点名智能体\"\n            value={draft}\n            onChange={(e) => edit(e.target.value)}\n            className=\"min-w-0 flex-1 rounded-lg border border-fg-grey-200 p-2\"\n            onKeyDown={(e) => {\n              if (e.key === \"Enter\" && !e.nativeEvent.isComposing) {\n                e.preventDefault();\n                submit();\n              }\n            }}\n          />\n          <Button color=\"blue\" disabled={!draft.trim()} onClick={submit}>\n            发送\n          </Button>\n        </div>\n      </div>\n      <aside className=\"space-y-4\">\n        <article className=\"space-y-3 rounded-xl bg-background p-4\">\n          <div className=\"flex justify-between\">\n            <strong>\n              团队计划 · {count}/{steps.length}\n            </strong>\n            {!done && (\n              <button type=\"button\" className=\"cursor-pointer text-fg-blue\" onClick={() => pause(!paused)}>\n                {paused ? \"继续\" : \"暂停\"}\n              </button>\n            )}\n          </div>\n          {steps.map((s, i) => (\n            <p\n              key={s.id}\n              className=\"text-xs transition-opacity\"\n              style={{ opacity: selected === \"全部\" || selected === s.owner ? 1 : 0.35 }}\n            >\n              <span className={i < count ? \"text-fg-blue\" : \"text-fg-grey-600\"}>{i < count ? \"✓\" : \"○\"} </span>\n              {s.task} · {s.owner}\n            </p>\n          ))}\n          {!done && (\n            <button\n              type=\"button\"\n              onClick={() => advance(count + 1)}\n              className=\"cursor-pointer text-xs text-fg-blue\"\n            >\n              完成下一步\n            </button>\n          )}\n        </article>\n        <article className=\"space-y-2 rounded-xl bg-background p-4\">\n          <strong>共享上下文</strong>\n          <output className={used > limit ? \"block text-fg-red\" : \"block\"}>\n            {used.toLocaleString(\"en-US\")} / {limit.toLocaleString(\"en-US\")} ·{\" \"}\n            {Math.round((used * 100) / Math.max(limit, 1))}%\n          </output>\n          <div className=\"grid grid-cols-[repeat(25,minmax(0,1fr))] gap-0.5\" aria-hidden>\n            {Array.from({ length: 200 }, (_, i) => {\n              const k = parts.findIndex(\n                (_, j) => parts.slice(0, j + 1).reduce((n, p) => n + p[1], 0) > (i * limit) / 200,\n              );\n              return <i key={i} className={\"h-2 rounded-sm \" + (colors[k] ?? \"bg-fg-grey-100\")} />;\n            })}\n          </div>\n          {parts.map(([label, n], i) => (\n            <div key={label} className=\"flex items-center gap-2 text-xs\">\n              <i className={\"size-2 rounded-sm \" + colors[i]} />\n              {label}\n              <span className=\"ml-auto tabular-nums\">{n.toLocaleString(\"en-US\")}</span>\n            </div>\n          ))}\n        </article>\n      </aside>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

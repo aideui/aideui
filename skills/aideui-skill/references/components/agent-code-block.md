@@ -1,18 +1,20 @@
 # agent-code-block
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-code-block.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-code-block.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## AgentCodeBlock (value)
 
 ```ts
-({ filename, lines, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, className, }: { filename: string; lines?: string[]; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; className?: string; }) => JSX.Element
+({ filename, lines, highlightLines, lineNumbers, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, className, }: { filename: string; lines?: string[]; highlightLines?: readonly number[]; lineNumbers?: boolean; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `filename` | 是 | `string` |  |
 | `lines` | 否 | `string[] \| undefined` |  |
+| `highlightLines` | 否 | `readonly number[] \| undefined` | One-based line numbers in the original listing. |
+| `lineNumbers` | 否 | `boolean \| undefined` |  |
 | `diff` | 否 | `AgentCodeDiffRow[] \| undefined` |  |
 | `view` | 否 | `"code" \| "diff" \| undefined` |  |
 | `onViewChange` | 否 | `((view: "code" \| "diff") => void) \| undefined` |  |

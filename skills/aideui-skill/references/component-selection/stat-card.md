@@ -9,3 +9,7 @@
 ## 看板密度
 
 看板使用 `density="compact"`，不要复制私有 `!important` 覆盖。省略 density 保持默认外观；完整九类卡片对照见 `/cases/dashboard-kit`。公开类型 `CardDensity` 与对应 `*Props` 可从 core 导入。
+
+## 用量趋势
+
+- lowerIsBetter 翻转趋势颜色，方向仍表示实际变化。自定义图表可传 chart，chartPosition 可设为 beside，href 可链接至明细。

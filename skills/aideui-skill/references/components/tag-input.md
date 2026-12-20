@@ -1,12 +1,12 @@
 # tag-input
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tag-input.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/tag-input.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## TagInput (value)
 
 ```ts
-({ value, defaultValue, onChange, label, placeholder, max, validate, separators, disabled: ownDisabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
+({ value, defaultValue, onChange, label, placeholder, max, validate, separators, pasteWhitespace, keyboardSelection, disabled: ownDisabled, errorMessage, name, color, shape, locale, className }: TagInputProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -19,6 +19,8 @@
 | `max` | 否 | `number \| undefined` | Upper limit; the input disables when reached. |
 | `validate` | 否 | `((tag: string) => string \| null \| undefined) \| undefined` | Return an error message to reject a tag, e.g. an invalid email. |
 | `separators` | 否 | `string[] \| undefined` | Keys that commit the typed text, besides Enter. |
+| `pasteWhitespace` | 否 | `boolean \| undefined` | Split a pasted address list on whitespace without splitting typed labels. |
+| `keyboardSelection` | 否 | `boolean \| undefined` | Navigate tags with arrow keys. Backspace selects before removing. |
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `errorMessage` | 否 | `string \| undefined` |  |
 | `name` | 否 | `string \| undefined` |  |
@@ -42,6 +44,10 @@ export interface TagInputProps {
   validate?: (tag: string) => string | null | undefined;
   /** Keys that commit the typed text, besides Enter. */
   separators?: string[];
+  /** Split a pasted address list on whitespace without splitting typed labels. */
+  pasteWhitespace?: boolean;
+  /** Navigate tags with arrow keys. Backspace selects before removing. */
+  keyboardSelection?: boolean;
   disabled?: boolean;
   errorMessage?: string;
   name?: string;

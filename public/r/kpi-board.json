@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kpi-board",
+  "type": "registry:block",
+  "title": "关键指标看板",
+  "description": "联动切换统计区间，查看收入、邮件和退款趋势，对比本期与上期销售并聚焦单品。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "看板首屏",
+    "screens": [
+      {
+        "href": "/templates/dashboards/analytics",
+        "title": "经营分析看板"
+      }
+    ],
+    "example": "import { KpiBoard } from \"@/components/blocks/kpi-board\";\n\nexport default function Example() {\n  return (<KpiBoard />);\n}\n",
+    "props": [
+      {
+        "component": "KpiBoard",
+        "properties": [
+          {
+            "name": "days",
+            "required": false,
+            "type": "KpiDay[] | undefined"
+          },
+          {
+            "name": "product",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "onRangeChange",
+            "required": false,
+            "type": "((days: number) => void) | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "StatCard",
+        "TrendChart",
+        "Button"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/kpi-board/kpi-board.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/kpi-board.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { StatCard, TrendChart, Button } from \"@aideui/core\";\n\nexport interface KpiDay {\n  date: string;\n  revenue: number;\n  emails: number;\n  refunds: number;\n  sales: number;\n  licenses: number;\n}\nexport interface KpiBoardProps {\n  /** Ascending daily observations, including the prior period. */\n  days?: KpiDay[];\n  product?: string;\n  onRangeChange?: (days: number) => void;\n}\nconst example = Array.from({ length: 180 }, (_, i) => {\n  const licenses = 12 + (i % 9) + Math.floor(i / 15);\n  const sales = licenses * 5 + ((i * 31) % 66);\n  return {\n    date: new Date(Date.UTC(2026, 5, 21 + i)).toISOString().slice(0, 10),\n    revenue: sales + 12 + ((i * 13) % 46),\n    emails: 1100 + i * 3 + ((i * 137) % 500),\n    refunds: 1 + ((i * 3) % 7),\n    sales,\n    licenses,\n  };\n});\nconst metrics = [\"revenue\", \"emails\", \"refunds\", \"sales\", \"licenses\"] as const;\nconst labels = [\"总收入\", \"邮件发送量\", \"退款笔数\", \"销售总览\", \"授权销量\"];\nexport function KpiBoard({ days = example, product = \"专业版\", onRangeChange }: KpiBoardProps) {\n  const [range, setRange] = useState(30);\n  const [active, inspect] = useState<number | null>(null);\n  const [detail, expand] = useState(false);\n  const [scope, choose] = useState(\"全部产品\");\n  const current = days.slice(-range);\n  const prior = days.slice(-range * 2, -range);\n  const comparable = prior.length === current.length && prior.length > 0;\n  function metric(i: number) {\n    const key = metrics[i];\n    const value = (d: KpiDay) => (key === \"sales\" && scope !== \"全部产品\" ? d.licenses : d[key]);\n    const points = current.map((d, j) => ({\n      label: d.date.slice(5),\n      value: value(d),\n      previous: comparable ? value(prior[j]) : undefined,\n    }));\n    const total = points.reduce((s, p) => s + p.value, 0);\n    const base = points.reduce((s, p) => s + (p.previous ?? 0), 0);\n    const label =\n      i === 4 ? product + \" · \" + labels[i] : i === 3 && scope !== \"全部产品\" ? \"授权销量对比\" : labels[i];\n    const format: Intl.NumberFormatOptions =\n      key === \"revenue\" || (key === \"sales\" && scope === \"全部产品\")\n        ? { style: \"currency\", currency: \"CNY\", maximumFractionDigits: 2 }\n        : {};\n    return (\n      <StatCard\n        key={key}\n        title={label}\n        width=\"full\"\n        density=\"compact\"\n        value={total}\n        animateValue\n        numberFormat={format}\n        className={i === 3 ? \"min-w-0 md:col-span-2\" : \"min-w-0\"}\n        trend={base ? Math.abs((total / base - 1) * 100).toFixed(1) + \"%\" : undefined}\n        trendDirection={total >= base ? \"up\" : \"down\"}\n        lowerIsBetter={key === \"refunds\"}\n        subtitle={comparable ? \"较上期\" : \"上期数据不足\"}\n        action={\n          i === 3 ? (\n            <select\n              aria-label=\"销售范围\"\n              className=\"max-w-24 rounded-md bg-fg-grey-50 p-1 text-xs\"\n              value={scope}\n              onChange={(e) => choose(e.target.value)}\n            >\n              <option>全部产品</option>\n              <option>{product}</option>\n            </select>\n          ) : undefined\n        }\n        chart={\n          <div className=\"space-y-2\">\n            <TrendChart\n              label={label}\n              variant={i === 3 ? \"area\" : \"sparkline\"}\n              points={points}\n              activeIndex={active}\n              onActiveIndexChange={inspect}\n              formatOptions={format}\n            />\n            {i !== 3 && !!points.length && (\n              <div className=\"flex justify-between text-xs text-fg-grey-600\">\n                <span>{points[0].label}</span>\n                <span>{points.at(-1)?.label}</span>\n              </div>\n            )}\n            {i === 4 && (\n              <>\n                <p className=\"text-xs\">\n                  上期 {comparable ? base : \"—\"} · 本期 {total}\n                </p>\n                <Button variant=\"secondary\" size=\"sm\" aria-expanded={detail} onClick={() => expand(!detail)}>\n                  {detail ? \"收起明细\" : \"查看每日明细\"}\n                </Button>\n              </>\n            )}\n          </div>\n        }\n      />\n    );\n  }\n  return (\n    <section aria-label=\"关键指标看板\" className=\"mx-auto max-w-6xl space-y-4\">\n      <header className=\"flex items-center justify-between gap-2\">\n        <h2 className=\"text-lg font-semibold\">关键指标</h2>\n        <select\n          aria-label=\"统计区间\"\n          value={range}\n          className=\"rounded-lg border border-fg-grey-200 bg-background p-2 text-sm\"\n          onChange={(e) => {\n            const n = Number(e.target.value);\n            setRange(n);\n            inspect(null);\n            onRangeChange?.(n);\n          }}\n        >\n          {[7, 30, 90].map((n) => (\n            <option key={n} value={n}>\n              最近 {n} 天\n            </option>\n          ))}\n        </select>\n      </header>\n      <div className=\"grid min-w-0 gap-3 md:grid-cols-3\">{metrics.map((_, i) => metric(i))}</div>\n      {detail && (\n        <div className=\"max-h-72 overflow-auto rounded-xl bg-background p-3\">\n          <table className=\"w-full whitespace-nowrap text-left text-sm tabular-nums\">\n            <caption className=\"mb-3\">{product} · 授权销量</caption>\n            <thead className=\"sticky top-0 bg-background\">\n              <tr>\n                <th>日期</th>\n                <th>本期</th>\n                <th>上期</th>\n              </tr>\n            </thead>\n            <tbody>\n              {current.map((d, j) => (\n                <tr key={d.date} className=\"border-t border-fg-grey-100\">\n                  <td className=\"py-2\">{d.date}</td>\n                  <td>{d.licenses}</td>\n                  <td>{comparable ? prior[j].licenses : \"—\"}</td>\n                </tr>\n              ))}\n            </tbody>\n          </table>\n        </div>\n      )}\n    </section>\n  );\n}\n"
+    }
+  ]
+}

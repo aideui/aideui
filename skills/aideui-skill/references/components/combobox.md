@@ -1,6 +1,6 @@
 # combobox
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/combobox.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/combobox.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Combobox (value)
@@ -16,6 +16,9 @@
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
@@ -39,6 +42,9 @@
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
@@ -70,6 +76,7 @@ export interface ComboboxOption {
   value: string;
   label: string;
   description?: string;
+  group?: string;
   icon?: ReactNode;
   disabled?: boolean;
 }
@@ -88,6 +95,9 @@ export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |
@@ -111,6 +121,9 @@ export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
 | `options` | 必填 | `ComboboxOption[]` |  |
+| `onCreate` | 选填 | `((label: string) => ComboboxOption \| null) \| undefined` | Add the returned item to options in this callback. Return null to cancel. |
+| `highlightMatches` | 选填 | `boolean \| undefined` |  |
+| `footer` | 选填 | `ReactNode` |  |
 | `label` | 选填 | `string \| undefined` |  |
 | `placeholder` | 选填 | `string \| undefined` |  |
 | `emptyText` | 选填 | `ReactNode` | Shown when the query matches nothing. |

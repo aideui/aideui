@@ -1,6 +1,6 @@
 # full-calendar
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/full-calendar.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/full-calendar.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CalendarEvent (type)
@@ -17,29 +17,88 @@ export interface CalendarEvent {
   avatar?: string;
   /** Local hour 0–23. Omit for an all-day event. */
   hour?: number;
+  minute?: number;
+  /** Duration within the local day. Defaults to 60. */
+  durationMinutes?: number;
+  attendees?: { name: string; src?: string }[];
+  joinUrl?: string;
+  onJoin?: () => void;
 }
+```
+
+## CalendarView (type)
+
+```ts
+export type CalendarView = "month" | "week" | "day";
 ```
 
 ## FullCalendar (value)
 
 ```ts
-({ view, color, year: yearProp, month: monthProp, day: dayProp, events, detailPanel, onCloseDetail, onViewChange, onEdit, onMore, className, }: { view?: CalendarView; color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; detailPanel?: ReactNode; onCloseDetail?: () => void; onViewChange?: (view: CalendarView) => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
+({ view, color, year: yearProp, month: monthProp, day: dayProp, events, schedule, now, detailPanel, onCloseDetail, onViewChange, enableYearView, onEdit, onMore, className, }: ViewOptions & { color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; schedule?: boolean; now?: Date; detailPanel?: ReactNode; onCloseDetail?: () => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `view` | 否 | `CalendarView \| undefined` | Controlled when onViewChange is set; otherwise the select keeps its own view after the first change. |
-| `color` | 否 | `AccentColor \| undefined` |  |
-| `year` | 否 | `number \| undefined` | Shown until the user moves the calendar. |
-| `month` | 否 | `number \| undefined` |  |
-| `day` | 否 | `number \| undefined` |  |
-| `events` | 否 | `CalendarEvent[] \| undefined` |  |
-| `detailPanel` | 否 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
-| `onCloseDetail` | 否 | `(() => void) \| undefined` |  |
-| `onViewChange` | 否 | `((view: CalendarView) => void) \| undefined` |  |
-| `onEdit` | 否 | `(() => void) \| undefined` |  |
-| `onMore` | 否 | `(() => void) \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
+| `enableYearView` | 选填 | `false \| undefined` |  |
+| `view` | 选填 | `CalendarView \| undefined` |  |
+| `onViewChange` | 选填 | `((view: CalendarView) => void) \| undefined` |  |
+| `color` | 选填 | `AccentColor \| undefined` |  |
+| `year` | 选填 | `number \| undefined` | Shown until the user moves the calendar. |
+| `month` | 选填 | `number \| undefined` |  |
+| `day` | 选填 | `number \| undefined` |  |
+| `events` | 选填 | `CalendarEvent[] \| undefined` |  |
+| `schedule` | 选填 | `boolean \| undefined` |  |
+| `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
+| `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
+| `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
+| `onEdit` | 选填 | `(() => void) \| undefined` |  |
+| `onMore` | 选填 | `(() => void) \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `enableYearView` | 必填 | `true` |  |
+| `view` | 选填 | `ScheduleView \| undefined` |  |
+| `onViewChange` | 选填 | `((view: ScheduleView) => void) \| undefined` |  |
+| `color` | 选填 | `AccentColor \| undefined` |  |
+| `year` | 选填 | `number \| undefined` | Shown until the user moves the calendar. |
+| `month` | 选填 | `number \| undefined` |  |
+| `day` | 选填 | `number \| undefined` |  |
+| `events` | 选填 | `CalendarEvent[] \| undefined` |  |
+| `schedule` | 选填 | `boolean \| undefined` |  |
+| `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
+| `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
+| `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
+| `onEdit` | 选填 | `(() => void) \| undefined` |  |
+| `onMore` | 选填 | `(() => void) \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+
+### `分支 3`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `enableYearView` | 选填 | `undefined` |  |
+| `view` | 选填 | `ScheduleView \| undefined` |  |
+| `onViewChange` | 选填 | `undefined` |  |
+| `color` | 选填 | `AccentColor \| undefined` |  |
+| `year` | 选填 | `number \| undefined` | Shown until the user moves the calendar. |
+| `month` | 选填 | `number \| undefined` |  |
+| `day` | 选填 | `number \| undefined` |  |
+| `events` | 选填 | `CalendarEvent[] \| undefined` |  |
+| `schedule` | 选填 | `boolean \| undefined` |  |
+| `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
+| `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
+| `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
+| `onEdit` | 选填 | `(() => void) \| undefined` |  |
+| `onMore` | 选填 | `(() => void) \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
 
 ## 选型建议
 

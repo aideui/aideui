@@ -1,12 +1,12 @@
 # number-field
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/number-field.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/number-field.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## NumberField (value)
 
 ```ts
-({ value, defaultValue, onChange, min, max, step, format, label, placeholder, suffix, errorMessage, state: ownState, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
+({ value, defaultValue, onChange, min, max, step, largeStep, controls, format, label, placeholder, suffix, errorMessage, state: ownState, shape, color, width, headerAction, name, locale, className, }: NumberFieldProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -17,6 +17,8 @@
 | `min` | 否 | `number \| undefined` |  |
 | `max` | 否 | `number \| undefined` |  |
 | `step` | 否 | `number \| undefined` |  |
+| `largeStep` | 否 | `number \| undefined` | Page Up/Down and Shift + Arrow step. Defaults to ten regular steps. |
+| `controls` | 否 | `"end" \| "split" \| undefined` | Group both controls at the end of the input. |
 | `format` | 否 | `Intl.NumberFormatOptions \| undefined` | Display format, e.g. `{ style: "currency", currency: "CNY" }` or `{ style: "percent" }`. |
 | `label` | 否 | `string \| undefined` |  |
 | `placeholder` | 否 | `string \| undefined` |  |
@@ -48,6 +50,10 @@ export interface NumberFieldProps {
   min?: number;
   max?: number;
   step?: number;
+  /** Page Up/Down and Shift + Arrow step. Defaults to ten regular steps. */
+  largeStep?: number;
+  /** Group both controls at the end of the input. */
+  controls?: "split" | "end";
   /** Display format, e.g. `{ style: "currency", currency: "CNY" }` or `{ style: "percent" }`. */
   format?: Intl.NumberFormatOptions;
   label?: string;

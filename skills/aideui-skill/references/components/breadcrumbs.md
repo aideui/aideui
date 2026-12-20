@@ -1,6 +1,6 @@
 # breadcrumbs
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/breadcrumbs.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/breadcrumbs.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## BreadcrumbColor (type)
@@ -22,7 +22,7 @@ export interface BreadcrumbItem {
 ## Breadcrumbs (value)
 
 ```ts
-({ items, color, className, ariaLabel, maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; expandLabel?: string; }) => JSX.Element
+({ items, color, className, ariaLabel, maxItemWidth, maxItems, itemsBeforeCollapse, itemsAfterCollapse, expandLabel, }: { items: BreadcrumbItem[]; color?: BreadcrumbColor; className?: string; ariaLabel?: string; maxItemWidth?: number; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; expandLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -31,6 +31,7 @@ export interface BreadcrumbItem {
 | `color` | 否 | `"purple" \| "blue" \| "black" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `ariaLabel` | 否 | `string \| undefined` |  |
+| `maxItemWidth` | 否 | `number \| undefined` | Truncate visible labels in pixels, retaining the complete accessible text. |
 | `maxItems` | 否 | `number \| undefined` | Folding threshold, not a cap on visible crumbs: once there are more items than this, the middle folds into a "…" menu and itemsBeforeCollapse + "…" + itemsAfterCollapse are shown. |
 | `itemsBeforeCollapse` | 否 | `number \| undefined` | Items kept before the "…" when collapsed. Default 1; invalid values fall back to 1, negatives to 0. |
 | `itemsAfterCollapse` | 否 | `number \| undefined` | Items kept after the "…" when collapsed. Default 1 and at least 1, so the current page stays visible. |

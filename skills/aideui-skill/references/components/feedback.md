@@ -1,6 +1,6 @@
 # feedback
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/feedback.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/feedback.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Alert (value)
@@ -52,11 +52,12 @@ export type AlertTone = "info" | "success" | "warning" | "error";
 ## EmptyState (value)
 
 ```ts
-({ title, description, icon, action, size, className }: EmptyStateProps) => JSX.Element
+({ framed, title, description, icon, action, size, className }: EmptyStateProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `framed` | 否 | `boolean \| undefined` | Add a tinted frame when used outside a card. |
 | `title` | 是 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
 | `icon` | 否 | `ReactNode` |  |
@@ -68,6 +69,8 @@ export type AlertTone = "info" | "success" | "warning" | "error";
 
 ```ts
 export interface EmptyStateProps {
+  /** Add a tinted frame when used outside a card. */
+  framed?: boolean;
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
@@ -78,6 +81,21 @@ export interface EmptyStateProps {
   className?: string;
 }
 ```
+
+## Loading (value)
+
+```ts
+({ loading, children, fallback, delay, label, className }: LoadingProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `loading` | 是 | `boolean` |  |
+| `children` | 是 | `ReactNode` |  |
+| `fallback` | 是 | `ReactNode` |  |
+| `delay` | 否 | `number \| undefined` |  |
+| `label` | 否 | `string \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
 
 ## LoadingOverlay (value)
 
@@ -91,6 +109,19 @@ export interface EmptyStateProps {
 | `label` | 否 | `string \| undefined` |  |
 | `children` | 是 | `ReactNode` |  |
 | `className` | 否 | `string \| undefined` |  |
+
+## LoadingProps (type)
+
+```ts
+export interface LoadingProps {
+  loading: boolean;
+  children: ReactNode;
+  fallback: ReactNode;
+  delay?: number;
+  label?: string;
+  className?: string;
+}
+```
 
 ## Result (value)
 
@@ -159,12 +190,12 @@ export interface SkeletonProps {
 ## Spinner (value)
 
 ```ts
-({ size, label, className }: { size?: SpinnerSize; label?: string; className?: string; }) => JSX.Element
+({ size, label, className }: { size?: SpinnerSize | number; label?: string; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `size` | 否 | `SpinnerSize \| undefined` |  |
+| `size` | 否 | `number \| SpinnerSize \| undefined` |  |
 | `label` | 否 | `string \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 

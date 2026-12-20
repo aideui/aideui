@@ -1,6 +1,6 @@
 # AideUI
 
-> AideUI 是面向中文后台的 React 组件库 @aideui/core@0.15.0（Next.js、React 19、Tailwind v4）。包含组件、70 个可复制的页面组件（blocks）、多页业务模板和 Next.js 起点仓库，以及给编码助手用的 Skill、MCP 服务器和 DESIGN.md。
+> AideUI 是面向中文后台的 React 组件库 @aideui/core@0.16.0（Next.js、React 19、Tailwind v4）。包含组件、86 个可复制的页面组件（blocks）、多页业务模板和 Next.js 起点仓库，以及给编码助手用的 Skill、MCP 服务器和 DESIGN.md。
 
 使用要点：
 - 先找最接近的模板页面（Screen）或页面组件（Block），再查组件 API：Screen → Blocks → Components。
@@ -30,15 +30,15 @@
 ## 组件
 
 - [设计规范](https://aideui.com/components/style-guide.md): ColorSwatch、ColorSection、TypefaceBlock、TypographyWeightSample、TypographySizeRow
-- [按钮与链接](https://aideui.com/components/button-link.md): Button、IconButton、StyledLink、ButtonGroup、SplitButton
-- [表单与输入](https://aideui.com/components/input-field.md): TextField、TextArea、SelectOption、Combobox、Autocomplete
+- [按钮与链接](https://aideui.com/components/button-link.md): Button、Tooltip、IconButton、TooltipGroup、StyledLink
+- [表单与输入](https://aideui.com/components/input-field.md): TextField、TextArea、SelectOption、CopyButton、Toggle
 - [筛选](https://aideui.com/components/filter.md): FilterGroup、FilterTrigger、FilterPanel
 - [数据表格](https://aideui.com/components/table.md): DataTable、CellActions、StatusBadge、CellTextSubtitle、CellText
 - [图表](https://aideui.com/components/chart.md): DonutChart、ChartCard、ChartListItem、ChartTooltip、ChartLegendItem
 - [列表](https://aideui.com/components/list.md): ListItem、DescriptionItem、ListGroup、Label、ContactItem
-- [卡片](https://aideui.com/components/card.md): LineChartStatCard、StatCard、ProgressStatCard、ImageStatCard、WheelChartStatCard
+- [卡片](https://aideui.com/components/card.md): SurfaceCard、LineChartStatCard、StatCard、ProgressStatCard、ImageStatCard
 - [徽章与标签](https://aideui.com/components/badge.md): NotificationBadge、Label、CircleIcon、ArtisticIcon
-- [实用组件](https://aideui.com/components/other-widget.md): ScrollArea、CurrencyConverter、RatingStars、ImageGrid、ProductRow
+- [实用组件](https://aideui.com/components/other-widget.md): AgentCodeBlock、ScrollArea、CurrencyConverter、RatingThumbs、RatingStars
 - [日历与日程](https://aideui.com/components/calendar.md): CalendarCard、EventTag、CalendarDayCell、EventCard、SmallCalendar
 - [地图](https://aideui.com/components/map.md): MapCard
 - [文件展示](https://aideui.com/components/file-type.md): FileTypeIcon、FileCard
@@ -48,11 +48,11 @@
 - [待办清单](https://aideui.com/components/checklist.md): Checklist、ChecklistItem
 - [进度](https://aideui.com/components/progress.md): ProgressBar
 - [消息反馈](https://aideui.com/components/feedback.md)
-- [确认弹窗](https://aideui.com/components/modal.md): ConfirmationDialog
-- [提示气泡](https://aideui.com/components/tooltip.md): PreviewCard、Avatar、TooltipBubble、TooltipAnchor、Tooltip
+- [确认弹窗](https://aideui.com/components/modal.md): ConfirmationDialog、Modal、Button
+- [提示气泡](https://aideui.com/components/tooltip.md): Tooltip、TooltipGroup、PreviewCard、Avatar、TooltipBubble
 - [菜单](https://aideui.com/components/menu.md): MenuItem、DropdownPanel、DropdownDivider、IconTrigger、KebabMenu
 - [页签与切换](https://aideui.com/components/tab.md): TabBar、ToggleGroup
-- [分页与步骤](https://aideui.com/components/pagination-stepper.md): Pagination、Stepper、PageDot
+- [分页与步骤](https://aideui.com/components/pagination-stepper.md): Pagination、StepperForm、TextField、ButtonGroup、Stepper
 - [页面顶栏](https://aideui.com/components/page-header.md): AppLayout、PageHeader、Breadcrumbs、AskAi、ChatInputBar
 - [工具栏](https://aideui.com/components/toolbar.md): PageTitleToolbar、ToolbarSelectDropdown、ToolbarSearchInput、Toolbar、ToolbarShowSelect
 - [布局栅格](https://aideui.com/components/grid.md): Grid、GridItem、StatCard
@@ -122,7 +122,7 @@
 - [账单与套餐](https://aideui.com/blocks/settings-billing.md): 设置，本期用量、付款方式、按月或按年对比的套餐卡片与历史账单下载。
 - [项目总览](https://aideui.com/blocks/project-portfolio.md): 协作与项目，整体进度、项目进展与需要关注三张统计卡，项目按状态筛选、搜索与归档切换，并可在可操作的卡片和表…
 - [工作流编辑器](https://aideui.com/blocks/workflow-builder.md): AI 与智能体，高级工作流智能体的编排页：点阵画布上可拖动、展开收起、直接编辑表单的节点与分支连线，带撤销重做…
-- [集成目录](https://aideui.com/blocks/integrations-directory.md): 设置，按分类浏览可连接的应用，支持搜索、连接中状态与断开连接。
+- [集成目录](https://aideui.com/blocks/integrations-directory.md): 设置，按分类和连接状态筛选应用，搜索名称或能力，连接、重试或断开应用。
 - [引导流程](https://aideui.com/blocks/onboarding-flow.md): 认证，首次使用的四步引导：创建工作区、连接工具、邀请成员、从模板创建第一个智能体。
 - [登录](https://aideui.com/blocks/login-form.md): 认证，邮箱密码与手机验证码两种登录方式，带记住登录、错误提示与企业单点登录入口。
 - [顶栏头像布局](https://aideui.com/blocks/layout-topbar-profile.md): 页面结构，侧栏展开并按业务分组，搜索在顶栏左侧，头像、通知与消息集中在顶栏右侧，页头带标题、面包屑和主操…
@@ -132,6 +132,22 @@
 - [沉浸式布局](https://aideui.com/blocks/layout-immersive.md): 页面结构，去掉页头，侧栏收成图标条，内容区整块留给对话、画布或编辑器这类需要满屏的工作区。
 - [服务配置表单](https://aideui.com/blocks/provider-settings-form.md): 表单，设置类表单：顶部按登录、支付、邮件、存储分标签，每个服务一张卡片，开关启用后展开字段与回调地址…
 - [弹窗表单](https://aideui.com/blocks/dialog-form.md): 表单，列表页里的新建与编辑：树形部门列表，点新增、修改或新增下级弹出两列表单，带必填校验，确定后回写…
+- [智能体运行概览](https://aideui.com/blocks/agent-overview.md): AI 与智能体，查看单个智能体的调用、工时、预算、响应速度、迁移进度和下次运行安排。
+- [客户协作记录](https://aideui.com/blocks/client-context.md): AI 与智能体，切换客户，查看财务指标，筛选共享记录，引用报告并添加笔记或文件。
+- [智能体协作会话](https://aideui.com/blocks/live-session.md): AI 与智能体，联动查看团队对话、执行计划与上下文用量，点名智能体并发送消息。
+- [智能体调度台](https://aideui.com/blocks/mission-control.md): AI 与智能体，按状态联动筛选活动曲线、团队层级和待办，处理审批与失败重试。
+- [智能体任务时间轴](https://aideui.com/blocks/mission-timeline.md): AI 与智能体，在同一时间轴查看各智能体的任务，联动筛选活动曲线和待办，并处理审批与重试。
+- [营收分析对话](https://aideui.com/blocks/revenue-chat.md): AI 与智能体，对比每周营收和上年同期，框选时间段或选择区域追问，也可查看预测。
+- [智能体展廊](https://aideui.com/blocks/agent-gallery.md): AI 与智能体，展开渐变面板，查看各智能体的运行指标、工具和共享资料。
+- [关键指标看板](https://aideui.com/blocks/kpi-board.md): 看板首屏，联动切换统计区间，查看收入、邮件和退款趋势，对比本期与上期销售并聚焦单品。
+- [销售指标分析](https://aideui.com/blocks/metrics-dashboard.md): 看板首屏，切换销售指标和统计周期，对比趋势、查看产品和渠道排名并导出数据。
+- [智能体运行检查器](https://aideui.com/blocks/run-inspector.md): AI 与智能体，沿调用树回放每个智能体的执行过程，展开模型和工具调用查看结果与错误。
+- [团队任务板](https://aideui.com/blocks/task-board.md): 协作与项目，按标签和关键词筛选任务，快速添加、拖动跨列或在侧栏使用方向键更改状态。
+- [工作流监视器](https://aideui.com/blocks/workflow-monitor.md): AI 与智能体，回放智能体在浏览器内的操作，按页面查看日志，接管表单并交还控制权。
+- [发票与红字单据](https://aideui.com/blocks/invoice-credit.md): 财务，切换原发票和红字单据，选择冲销项目、调整金额，核对后确认。
+- [品牌滚动条](https://aideui.com/blocks/logo-marquee.md): 页面结构，双向展示合作品牌，支持悬停减速、拖动和键盘聚焦。
+- [套餐对比](https://aideui.com/blocks/pricing-plans.md): 设置，切换按月或按年计费，展开三档套餐详情并选择方案。
+- [用户评价墙](https://aideui.com/blocks/testimonial-wall.md): 页面结构，多列展示团队反馈，支持按列暂停、拖动和键盘浏览。
 
 ## 模板
 

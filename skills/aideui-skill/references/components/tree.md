@@ -1,18 +1,19 @@
 # tree
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tree.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/tree.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Tree (value)
 
 ```ts
-({ nodes, ariaLabel, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
+({ nodes, ariaLabel, guides, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `nodes` | 是 | `TreeNode[]` |  |
 | `ariaLabel` | 是 | `string` | Accessible name, e.g. "组织架构". |
+| `guides` | 否 | `boolean \| undefined` | Draw indentation guides for expanded groups. |
 | `expandedIds` | 否 | `string[] \| undefined` |  |
 | `defaultExpandedIds` | 否 | `string[] \| undefined` |  |
 | `onExpandedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
@@ -31,6 +32,8 @@
 export interface TreeNode {
   id: string;
   label: ReactNode;
+  /** Searchable label for custom node content. */
+  textValue?: string;
   icon?: ReactNode;
   /** Extra text on the right, e.g. a count. */
   meta?: ReactNode;
@@ -46,6 +49,8 @@ export interface TreeProps {
   nodes: TreeNode[];
   /** Accessible name, e.g. "组织架构". */
   ariaLabel: string;
+  /** Draw indentation guides for expanded groups. */
+  guides?: boolean;
   expandedIds?: string[];
   defaultExpandedIds?: string[];
   onExpandedChange?: (ids: string[]) => void;

@@ -1,6 +1,6 @@
 # choice-groups
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/choice-groups.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/choice-groups.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CheckboxGroup (value)
@@ -120,6 +120,7 @@ export interface RadioGroupProps {
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |
@@ -134,6 +135,7 @@ export interface RadioGroupProps {
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |
@@ -172,6 +174,7 @@ export type ToggleGroupProps = ToggleGroupBase & (
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |
@@ -186,6 +189,7 @@ export type ToggleGroupProps = ToggleGroupBase & (
 
 | 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
+| `variant` | 选填 | `"tray" \| "chips" \| undefined` |  |
 | `options` | 必填 | `ToggleGroupOption[]` |  |
 | `size` | 选填 | `"md" \| "sm" \| undefined` |  |
 | `disabled` | 选填 | `boolean \| undefined` |  |

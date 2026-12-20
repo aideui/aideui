@@ -1,6 +1,6 @@
 # form
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/form.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/forms/form.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## Fieldset (value)
@@ -44,7 +44,7 @@ export interface FieldsetProps {
 ## FormField (value)
 
 ```ts
-({ name, children, label, description, validate, messages, disabled, className }: FormFieldProps) => JSX.Element
+({ name, children, label, description, marker, count, validate, messages, disabled, className }: FormFieldProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -53,6 +53,8 @@ export interface FieldsetProps {
 | `children` | 是 | `ReactNode` | One field-aware control (see list above). |
 | `label` | 否 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
+| `marker` | 否 | `"required" \| "optional" \| undefined` | Visual marker only. Set required on the actual control for validation. |
+| `count` | 否 | `{ current: number; max: number; } \| undefined` |  |
 | `validate` | 否 | `((value: unknown, values: FormValues) => string \| string[] \| null \| void \| Promise<string \| string[] \| null \| void>) \| undefined` | Custom rule; return an error message (or messages) to mark the field invalid. May be async. |
 | `messages` | 否 | `Partial<Record<ValidityKey, string>> \| undefined` | Replace the browser's built-in messages, e.g. `{ valueMissing: "请填写邮箱" }`. |
 | `disabled` | 否 | `boolean \| undefined` |  |
@@ -68,6 +70,9 @@ export interface FormFieldProps {
   children: ReactNode;
   label?: ReactNode;
   description?: ReactNode;
+  /** Visual marker only. Set required on the actual control for validation. */
+  marker?: "required" | "optional";
+  count?: { current: number; max: number };
   /** Custom rule; return an error message (or messages) to mark the field invalid. May be async. */
   validate?: (value: unknown, values: FormValues) => string | string[] | null | void | Promise<string | string[] | null | void>;
   /** Replace the browser's built-in messages, e.g. `{ valueMissing: "请填写邮箱" }`. */

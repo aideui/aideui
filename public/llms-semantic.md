@@ -1,12 +1,12 @@
 # AideUI Kit
 
-Package: @aideui/core@0.15.0
+Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 5ec21a01dc84f3cfc8c308f762c869b6282d4c84f4b2ca6323067052bdc8e066
+Source fingerprint: e3609daff7edfcf762728e5406957c77d820e2b25386b442040e6e7c43ec24a3
 
 ## Adopted rules / 采用规则
 
-Screen → Blocks → Components. Start dashboards from a real Screen; 70 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
+Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
 ---
 
@@ -38,7 +38,7 @@ description: 使用 AideUI（原 Forge UI）设计与实现看板、后台、管
 ## Screen → Blocks → Components
 
 1. **Screen**：先选同角色、同业务密度的真实模板，记录源码路径与版本。看板必须从 [10 个 Screen](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/screens.md) 起步，不从四张指标卡自由拼页。
-2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 列出 70 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
+2. **Blocks**：复用模板中职责明确的页面组件；[页面组件目录](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/blocks.md) 列出 86 个可复制源码（blocks/ 与 public/r/），覆盖看板首屏、AI 与智能体、数据列表、详情页、表单、协作、财务、设置与认证；不是 core 导出，按需复制进项目后自行维护。
 3. **Components**：使用安装版本真实导出与 Props；查看 [生成 API](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/components/button.md) 和 [组件选型](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-recommended-standard.md)。不要猜测组件、图标、密度或交互参数。
 
 缺失能力记录 **AIDEUI-GAP**：业务用途、已查组件与版本、缺口、影响、候选方案。标记并询问用户，不自行手搓公共原语或改 core。
@@ -216,14 +216,25 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 
 最小配方见各单项生成文档与 `/r/index.json` 的 meta.example；结构化入口优先，其他 Screen 已验收的 children/items 插槽保持原输出。[表格列宽与数字对齐](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/component-selection/data-table.md) 适用于 RecentRecords。
 
-70 个页面组件分为 11 类，已实现为仓内源码与 registry-item；不是 core 包导出，也不意味着已发布或通过截图验收。画廊 `/blocks` 可按分类筛选；每个 `/blocks/<name>` 提供同源 iframe 预览、1280px 桌面 / 390px 移动视口切换、完整代码、安装、用法、Props 与相关模板。预览路由 `/blocks/<name>/preview` 使用站点内的 AppLayout 外壳，按 registry.json 的 shell.menu / shell.active / shell.title 选择业务菜单、高亮项与顶栏标题；shell 为 none 时不显示后台外壳（认证类页面）；shell 为 frame 时页面组件自带整页外壳（页面结构类布局），预览不再另套；shell.with 指定窄卡页面并排展示的相关页面组件，shell.below 指定在下方接着展示的相关页面组件。菜单定义集中在站点 _shell.tsx，不进入安装源码。预览路由禁止索引，不进入 sitemap 与站内搜索；缩略图进入视口附近后才挂载。
+86 个页面组件分为 11 类，已实现为仓内源码与 registry-item；不是 core 包导出，也不意味着已发布或通过截图验收。画廊 `/blocks` 可按分类筛选；每个 `/blocks/<name>` 提供同源 iframe 预览、1280px 桌面 / 390px 移动视口切换、完整代码、安装、用法、Props 与相关模板。预览路由 `/blocks/<name>/preview` 使用站点内的 AppLayout 外壳，按 registry.json 的 shell.menu / shell.active / shell.title 选择业务菜单、高亮项与顶栏标题；shell 为 none 时不显示后台外壳（认证与独立协作页面）；shell 为 frame 时页面组件自带整页外壳（页面结构类布局），预览不再另套；shell.with 指定窄卡页面并排展示的相关页面组件，shell.below 指定在下方接着展示的相关页面组件。菜单定义集中在站点 _shell.tsx，不进入安装源码。预览路由禁止索引，不进入 sitemap 与站内搜索；缩略图进入视口附近后才挂载。
 
 | 分类 | 页面组件 | 导出名 | 源码目录 | 适用场景 |
 |---|---|---|---|---|
+| 看板首屏 | 销售指标分析 | MetricsDashboard | blocks/metrics-dashboard/ | 切换销售指标和统计周期，对比趋势、查看产品和渠道排名并导出数据。 |
+| 看板首屏 | 关键指标看板 | KpiBoard | blocks/kpi-board/ | 联动切换统计区间，查看收入、邮件和退款趋势，对比本期与上期销售并聚焦单品。 |
 | 看板首屏 | 经营概览 | OverviewDashboard | blocks/overview-dashboard/ | 将关键指标、收支趋势与收入构成集中在一个完整的经营首屏。 |
 | 看板首屏 | 项目概览 | ProjectOverview | blocks/project-overview/ | 汇总项目进度、团队成员、里程碑与近期活动，掌握交付全貌。 |
 | 看板首屏 | 财务概览 | FinanceOverview | blocks/finance-overview/ | 结合账户余额、收支趋势和储蓄目标，构建完整的财务工作台。 |
 | 看板首屏 | 资产概览 | WealthOverview | blocks/wealth-overview/ | 总资产、现金与待收款趋势卡，配合企业卡与资金目标完成度。 |
+| AI 与智能体 | 工作流监视器 | WorkflowMonitor | blocks/workflow-monitor/ | 回放智能体在浏览器内的操作，按页面查看日志，接管表单并交还控制权。 |
+| AI 与智能体 | 智能体运行检查器 | RunInspector | blocks/run-inspector/ | 沿调用树回放每个智能体的执行过程，展开模型和工具调用查看结果与错误。 |
+| AI 与智能体 | 智能体运行概览 | AgentOverview | blocks/agent-overview/ | 查看单个智能体的调用、工时、预算、响应速度、迁移进度和下次运行安排。 |
+| AI 与智能体 | 客户协作记录 | ClientContext | blocks/client-context/ | 切换客户，查看财务指标，筛选共享记录，引用报告并添加笔记或文件。 |
+| AI 与智能体 | 智能体协作会话 | LiveSession | blocks/live-session/ | 联动查看团队对话、执行计划与上下文用量，点名智能体并发送消息。 |
+| AI 与智能体 | 智能体调度台 | MissionControl | blocks/mission-control/ | 按状态联动筛选活动曲线、团队层级和待办，处理审批与失败重试。 |
+| AI 与智能体 | 智能体任务时间轴 | MissionTimeline | blocks/mission-timeline/ | 在同一时间轴查看各智能体的任务，联动筛选活动曲线和待办，并处理审批与重试。 |
+| AI 与智能体 | 营收分析对话 | RevenueChat | blocks/revenue-chat/ | 对比每周营收和上年同期，框选时间段或选择区域追问，也可查看预测。 |
+| AI 与智能体 | 智能体展廊 | AgentGallery | blocks/agent-gallery/ | 展开渐变面板，查看各智能体的运行指标、工具和共享资料。 |
 | AI 与智能体 | 智能体工作台 | AiWorkspaceOverview | blocks/ai-workspace-overview/ | 工作台首页：应用智能体、知识库、工具与模型的资源汇总，按时间范围与智能体筛选的监控统计、趋势图和 TOP5 排行榜。 |
 | AI 与智能体 | 应用智能体目录 | AgentCatalog | blocks/agent-catalog/ | 左侧目录树，按发布状态与类型筛选、排序和搜索的应用智能体卡片，分页浏览，并可从模板库一键创建高级工作流智能体。 |
 | AI 与智能体 | 任务会话 | AgentRun | blocks/agent-run/ | 短会话模式的自主智能体任务：左侧对话记录与带快捷操作的追问输入框，回复逐字生成可停止；右侧概要、知识库授权与结果产物。 |
@@ -259,10 +270,12 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 | 表单 | 单卡表单 | InvoiceForm | blocks/invoice-form/ | 一张卡片从上到下填完：客户与日期两列排开，收费明细在表格里直接编辑，合计紧跟在明细下方，付款说明和操作按钮收在卡片底部。 |
 | 表单 | 服务配置表单 | ProviderSettingsForm | blocks/provider-settings-form/ | 设置类表单：顶部按登录、支付、邮件、存储分标签，每个服务一张卡片，开关启用后展开字段与回调地址，卡片底部单独测试连接与保存。 |
 | 表单 | 弹窗表单 | DialogForm | blocks/dialog-form/ | 列表页里的新建与编辑：树形部门列表，点新增、修改或新增下级弹出两列表单，带必填校验，确定后回写列表。 |
+| 协作与项目 | 团队任务板 | TaskBoard | blocks/task-board/ | 按标签和关键词筛选任务，快速添加、拖动跨列或在侧栏使用方向键更改状态。 |
 | 协作与项目 | 项目看板 | KanbanBoard | blocks/kanban-board/ | 项目详情页：按状态分栏的任务看板，可拖拽、勾选完成、展开子任务和快速添加；右侧项目属性、描述与资源，点任务卡片打开带动态、评论和属性的任务详情。 |
 | 协作与项目 | 月历日程 | CalendarMonth | blocks/calendar-month/ | 月视图日历标注团队日程，侧栏列出近期安排，点击查看时间、地点与参会人。 |
 | 协作与项目 | 文件管理 | FileManager | blocks/file-manager/ | 按类型筛选的文件夹与文件卡片墙，支持搜索、多选、上传与删除确认。 |
 | 协作与项目 | 项目总览 | ProjectPortfolio | blocks/project-portfolio/ | 整体进度、项目进展与需要关注三张统计卡，项目按状态筛选、搜索与归档切换，并可在可操作的卡片和表格之间切换。 |
+| 财务 | 发票与红字单据 | InvoiceCredit | blocks/invoice-credit/ | 切换原发票和红字单据，选择冲销项目、调整金额，核对后确认。 |
 | 财务 | 目标进度列表 | GoalProgressList / WalletProgressPanel | blocks/goal-progress-list/ | 跟踪储蓄与预算目标，查看已积累金额和完成进度。 |
 | 财务 | 卡片轮播 | CardCarousel | blocks/card-carousel/ | 以可切换的卡片展示多个账户，适用于钱包和财务首页。 |
 | 财务 | 财务工作区 | FinanceSurface / FieldLine / VisualCard / FinanceMetricCard / WalletProgressLine / FinanceGoalCell / FinanceTransactionCell / FinanceExpenseGauge / FinanceBudgetPanel | blocks/finance-workspace/ | 整合账户余额、预算与费用明细，集中查看财务状况。 |
@@ -271,13 +284,14 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 | 财务 | 储蓄目标表 | SavingsGoalsTable | blocks/savings-goals-table/ | 资金目标的目标金额、存入进度与截止日期，支持多选和新建目标。 |
 | 财务 | 目标进度列表 | GoalProgressList | blocks/goal-progress-list/ | 跟踪储蓄与预算目标，查看已积累金额和完成进度。 |
 | 财务 | 财务工作区 | FinanceSurface | blocks/finance-workspace/ | 整合账户余额、预算与费用明细，集中查看财务状况。 |
+| 设置 | 套餐对比 | PricingPlans | blocks/pricing-plans/ | 切换按月或按年计费，展开三档套餐详情并选择方案。 |
 | 设置 | 个人资料设置 | SettingsProfile | blocks/settings-profile/ | 头像上传、基本信息与地区语言，带校验和底部常驻的保存与撤销条。 |
 | 设置 | 成员与团队 | SettingsMembers | blocks/settings-members/ | 席位与管理员概况、按角色筛选的成员表、行内改角色、批量移除与邀请成员。 |
 | 设置 | 角色与权限 | SettingsRoles | blocks/settings-roles/ | 左侧角色列表，右侧按模块分组的菜单权限勾选树，支持整组勾选与撤销保存。 |
 | 设置 | 通知设置 | SettingsNotifications | blocks/settings-notifications/ | 按事件和渠道（站内、邮件、飞书）开关通知，配置邮件摘要与夜间免打扰。 |
 | 设置 | 安全设置 | SettingsSecurity | blocks/settings-security/ | 密码与强度提示、两步验证、单点登录、登录设备管理与 API 密钥。 |
 | 设置 | 账单与套餐 | SettingsBilling | blocks/settings-billing/ | 本期用量、付款方式、按月或按年对比的套餐卡片与历史账单下载。 |
-| 设置 | 集成目录 | IntegrationsDirectory | blocks/integrations-directory/ | 按分类浏览可连接的应用，支持搜索、连接中状态与断开连接。 |
+| 设置 | 集成目录 | IntegrationsDirectory | blocks/integrations-directory/ | 按分类和连接状态筛选应用，搜索名称或能力，连接、重试或断开应用。 |
 | 图表与指标 | KPI 指标行 | KpiMetrics / FinanceMetricCard | blocks/kpi-metrics/ | 集中展示收入、订单与客户等关键指标，适用于经营看板首屏。 |
 | 图表与指标 | 趋势图表卡 | TrendChart | blocks/trend-chart/ | 对比不同周期的业务走势，适用于收入、订单和流量分析。 |
 | 图表与指标 | 构成占比卡 | CompositionCard | blocks/composition-card/ | 用圆环图展示收入、渠道或费用的构成与占比。 |
@@ -289,6 +303,8 @@ CompositionCard 默认紫色起始配色与图例，segments 含 label/value，�
 | 认证 | 找回密码 | PasswordRecovery | blocks/password-recovery/ | 邮箱验证、验证码与新密码三步找回流程，带进度提示与校验。 |
 | 认证 | 引导流程 | OnboardingFlow | blocks/onboarding-flow/ | 首次使用的四步引导：创建工作区、连接工具、邀请成员、从模板创建第一个智能体。 |
 | 认证 | 登录 | LoginForm | blocks/login-form/ | 邮箱密码与手机验证码两种登录方式，带记住登录、错误提示与企业单点登录入口。 |
+| 页面结构 | 用户评价墙 | TestimonialWall | blocks/testimonial-wall/ | 多列展示团队反馈，支持按列暂停、拖动和键盘浏览。 |
+| 页面结构 | 品牌滚动条 | LogoMarquee | blocks/logo-marquee/ | 双向展示合作品牌，支持悬停减速、拖动和键盘聚焦。 |
 | 页面结构 | 顶栏头像布局 | LayoutTopbarProfile | blocks/layout-topbar-profile/ | 侧栏展开并按业务分组，搜索在顶栏左侧，头像、通知与消息集中在顶栏右侧，页头带标题、面包屑和主操作。 |
 | 页面结构 | 侧栏头像布局 | LayoutSidebarProfile | blocks/layout-sidebar-profile/ | 头像、通知与语言收进侧栏底部，菜单按工作区、智能体、平台分组；顶部只保留页头的标题、面包屑与操作。 |
 | 页面结构 | 图标栏布局 | LayoutIconRail | blocks/layout-icon-rail/ | 侧栏默认收起为图标条，把宽度留给表格与筛选；顶栏左侧用汉堡按钮展开菜单，头像在右侧。 |
@@ -652,12 +668,75 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | 路由模式 | 可访问示例 | 源码 |
 |---|---|---|
 | `/templates/agent` | `/templates/agent` | src/app/templates/agent/page.tsx |
+| `/templates/agent/database` | `/templates/agent/database` | src/app/templates/agent/database/page.tsx |
+| `/templates/agent/activity` | `/templates/agent/activity` | src/app/templates/agent/activity/page.tsx |
+| `/templates/agent/agents` | `/templates/agent/agents` | src/app/templates/agent/agents/page.tsx |
+| `/templates/agent/hq` | `/templates/agent/hq` | src/app/templates/agent/hq/page.tsx |
+| `/templates/agent/inbox` | `/templates/agent/inbox` | src/app/templates/agent/inbox/page.tsx |
+| `/templates/agent/inbox-board` | `/templates/agent/inbox-board` | src/app/templates/agent/inbox-board/page.tsx |
+| `/templates/agent/memory` | `/templates/agent/memory` | src/app/templates/agent/memory/page.tsx |
+| `/templates/agent/permissions` | `/templates/agent/permissions` | src/app/templates/agent/permissions/page.tsx |
+| `/templates/agent/schedules` | `/templates/agent/schedules` | src/app/templates/agent/schedules/page.tsx |
+| `/templates/agent/skills` | `/templates/agent/skills` | src/app/templates/agent/skills/page.tsx |
+| `/templates/agent/handoffs` | `/templates/agent/handoffs` | src/app/templates/agent/handoffs/page.tsx |
+| `/templates/agent/analytics` | `/templates/agent/analytics` | src/app/templates/agent/analytics/page.tsx |
+| `/templates/agent/app-shell-flat` | `/templates/agent/app-shell-flat` | src/app/templates/agent/app-shell-flat/page.tsx |
+| `/templates/agent/crm` | `/templates/agent/crm` | src/app/templates/agent/crm/page.tsx |
+| `/templates/agent/evals` | `/templates/agent/evals` | src/app/templates/agent/evals/page.tsx |
+| `/templates/agent/workload` | `/templates/agent/workload` | src/app/templates/agent/workload/page.tsx |
+| `/templates/agent/releases` | `/templates/agent/releases` | src/app/templates/agent/releases/page.tsx |
+| `/templates/agent/model-usage` | `/templates/agent/model-usage` | src/app/templates/agent/model-usage/page.tsx |
+| `/templates/agent/brand-regions` | `/templates/agent/brand-regions` | src/app/templates/agent/brand-regions/page.tsx |
+| `/templates/agent/prompt-explorer` | `/templates/agent/prompt-explorer` | src/app/templates/agent/prompt-explorer/page.tsx |
+| `/templates/agent/settings-security` | `/templates/agent/settings-security` | src/app/templates/agent/settings-security/page.tsx |
+| `/templates/agent/settings-privacy` | `/templates/agent/settings-privacy` | src/app/templates/agent/settings-privacy/page.tsx |
+| `/templates/agent/settings-subscription` | `/templates/agent/settings-subscription` | src/app/templates/agent/settings-subscription/page.tsx |
+| `/templates/agent/settings-teams` | `/templates/agent/settings-teams` | src/app/templates/agent/settings-teams/page.tsx |
+| `/templates/agent/settings-profile` | `/templates/agent/settings-profile` | src/app/templates/agent/settings-profile/page.tsx |
+| `/templates/agent/settings-models` | `/templates/agent/settings-models` | src/app/templates/agent/settings-models/page.tsx |
+| `/templates/agent/settings-general` | `/templates/agent/settings-general` | src/app/templates/agent/settings-general/page.tsx |
+| `/templates/agent/schedule` | `/templates/agent/schedule` | src/app/templates/agent/schedule/page.tsx |
+| `/templates/agent/onboarding-website` | `/templates/agent/onboarding-website` | src/app/templates/agent/onboarding-website/page.tsx |
+| `/templates/agent/onboarding-ready` | `/templates/agent/onboarding-ready` | src/app/templates/agent/onboarding-ready/page.tsx |
+| `/templates/agent/onboarding-brand` | `/templates/agent/onboarding-brand` | src/app/templates/agent/onboarding-brand/page.tsx |
+| `/templates/agent/onboarding-tone` | `/templates/agent/onboarding-tone` | src/app/templates/agent/onboarding-tone/page.tsx |
+| `/templates/agent/onboarding` | `/templates/agent/onboarding` | src/app/templates/agent/onboarding/page.tsx |
+| `/templates/agent/kanban` | `/templates/agent/kanban` | src/app/templates/agent/kanban/page.tsx |
+| `/templates/agent/integrations` | `/templates/agent/integrations` | src/app/templates/agent/integrations/page.tsx |
+| `/templates/agent/files` | `/templates/agent/files` | src/app/templates/agent/files/page.tsx |
+| `/templates/agent/folder` | `/templates/agent/folder` | src/app/templates/agent/folder/page.tsx |
+| `/templates/agent/investigation` | `/templates/agent/investigation` | src/app/templates/agent/investigation/page.tsx |
+| `/templates/agent/roadmap` | `/templates/agent/roadmap` | src/app/templates/agent/roadmap/page.tsx |
+| `/templates/agent/run-detail` | `/templates/agent/run-detail` | src/app/templates/agent/run-detail/page.tsx |
+| `/templates/agent/step-inspector` | `/templates/agent/step-inspector` | src/app/templates/agent/step-inspector/page.tsx |
+| `/templates/agent/usage` | `/templates/agent/usage` | src/app/templates/agent/usage/page.tsx |
+| `/templates/agent/executions` | `/templates/agent/executions` | src/app/templates/agent/executions/page.tsx |
+| `/templates/agent/guardrails` | `/templates/agent/guardrails` | src/app/templates/agent/guardrails/page.tsx |
+| `/templates/agent/app-shell` | `/templates/agent/app-shell` | src/app/templates/agent/app-shell/page.tsx |
+| `/templates/agent/notifications` | `/templates/agent/notifications` | src/app/templates/agent/notifications/page.tsx |
+| `/templates/agent/preferences` | `/templates/agent/preferences` | src/app/templates/agent/preferences/page.tsx |
+| `/templates/agent/workflow-builder` | `/templates/agent/workflow-builder` | src/app/templates/agent/workflow-builder/page.tsx |
+| `/templates/agent/tasks` | `/templates/agent/tasks` | src/app/templates/agent/tasks/page.tsx |
+| `/templates/agent/thread` | `/templates/agent/thread` | src/app/templates/agent/thread/page.tsx |
+| `/templates/agent/tool-calls` | `/templates/agent/tool-calls` | src/app/templates/agent/tool-calls/page.tsx |
+| `/templates/agent/orchestration` | `/templates/agent/orchestration` | src/app/templates/agent/orchestration/page.tsx |
 
 ### ai-chat
 
 | 路由模式 | 可访问示例 | 源码 |
 |---|---|---|
 | `/templates/ai-chat` | `/templates/ai-chat?thread=hero` | src/app/templates/ai-chat/page.tsx |
+| `/templates/ai-chat/agent-run` | `/templates/ai-chat/agent-run` | src/app/templates/ai-chat/agent-run/page.tsx |
+| `/templates/ai-chat/progress` | `/templates/ai-chat/progress` | src/app/templates/ai-chat/progress/page.tsx |
+| `/templates/ai-chat/revenue-analyst` | `/templates/ai-chat/revenue-analyst` | src/app/templates/ai-chat/revenue-analyst/page.tsx |
+| `/templates/ai-chat/spend-planner` | `/templates/ai-chat/spend-planner` | src/app/templates/ai-chat/spend-planner/page.tsx |
+| `/templates/ai-chat/run` | `/templates/ai-chat/run` | src/app/templates/ai-chat/run/page.tsx |
+| `/templates/ai-chat/start` | `/templates/ai-chat/start` | src/app/templates/ai-chat/start/page.tsx |
+| `/templates/ai-chat/workflow-builder` | `/templates/ai-chat/workflow-builder` | src/app/templates/ai-chat/workflow-builder/page.tsx |
+| `/templates/ai-chat/agents` | `/templates/ai-chat/agents` | src/app/templates/ai-chat/agents/page.tsx |
+| `/templates/ai-chat/double-sidebar` | `/templates/ai-chat/double-sidebar` | src/app/templates/ai-chat/double-sidebar/page.tsx |
+| `/templates/ai-chat/fix-connection` | `/templates/ai-chat/fix-connection` | src/app/templates/ai-chat/fix-connection/page.tsx |
+| `/templates/ai-chat/overview` | `/templates/ai-chat/overview` | src/app/templates/ai-chat/overview/page.tsx |
 | `/templates/ai-chat/automations` | `/templates/ai-chat/automations` | src/app/templates/ai-chat/automations/page.tsx |
 | `/templates/ai-chat/plugins` | `/templates/ai-chat/plugins` | src/app/templates/ai-chat/plugins/page.tsx |
 | `/templates/ai-chat/projects/[id]` | `/templates/ai-chat/projects/website` | src/app/templates/ai-chat/projects/[id]/page.tsx |

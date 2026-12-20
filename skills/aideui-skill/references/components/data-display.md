@@ -1,6 +1,6 @@
 # data-display
 
-自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-display.tsx`；core **0.15.0**。
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/data-display.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
 ## CopyButton (value)
@@ -81,24 +81,42 @@ export interface DescriptionsProps {
 ## Kbd (value)
 
 ```ts
-({ keys, children, className }: { keys?: string[]; children?: ReactNode; className?: string; }) => JSX.Element
+({ keys, children, platform, combined, ariaLabel, className }: KbdProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `keys` | 否 | `string[] \| undefined` |  |
+| `keys` | 否 | `readonly string[] \| undefined` | Use "mod" for Command on Apple devices or Control elsewhere. |
 | `children` | 否 | `ReactNode` |  |
+| `platform` | 否 | `"auto" \| "mac" \| "windows" \| undefined` |  |
+| `combined` | 否 | `boolean \| undefined` |  |
+| `ariaLabel` | 否 | `string \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+
+## KbdProps (type)
+
+```ts
+export interface KbdProps {
+  /** Use "mod" for Command on Apple devices or Control elsewhere. */
+  keys?: readonly string[];
+  children?: ReactNode;
+  platform?: "auto" | "mac" | "windows";
+  combined?: boolean;
+  ariaLabel?: string;
+  className?: string;
+}
+```
 
 ## Separator (value)
 
 ```ts
-({ orientation, label, className }: { orientation?: "horizontal" | "vertical"; label?: ReactNode; className?: string; }) => JSX.Element
+({ orientation, label, decorative, className }: { orientation?: "horizontal" | "vertical"; decorative?: boolean; label?: ReactNode; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `orientation` | 否 | `"horizontal" \| "vertical" \| undefined` |  |
+| `decorative` | 否 | `boolean \| undefined` |  |
 | `label` | 否 | `ReactNode` |  |
 | `className` | 否 | `string \| undefined` |  |
 

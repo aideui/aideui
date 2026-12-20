@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workflow-monitor",
+  "type": "registry:block",
+  "title": "工作流监视器",
+  "description": "回放智能体在浏览器内的操作，按页面查看日志，接管表单并交还控制权。",
+  "dependencies": [
+    "@aideui/core@^0.16.0"
+  ],
+  "meta": {
+    "category": "AI 与智能体",
+    "screens": [
+      {
+        "href": "/templates/agent",
+        "title": "智能体工作台"
+      }
+    ],
+    "example": "import { WorkflowMonitor } from \"@/components/blocks/workflow-monitor\";\n\nexport default function Example() {\n  return (<WorkflowMonitor />);\n}\n",
+    "props": [
+      {
+        "component": "WorkflowMonitor",
+        "properties": [
+          {
+            "name": "agent",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "workspace",
+            "required": false,
+            "type": "string | undefined"
+          },
+          {
+            "name": "intervalMs",
+            "required": false,
+            "type": "number | undefined"
+          },
+          {
+            "name": "onControlChange",
+            "required": false,
+            "type": "((manual: boolean) => void) | undefined"
+          },
+          {
+            "name": "onComplete",
+            "required": false,
+            "type": "((data: { workspace: string; digest: boolean; }) => void) | undefined"
+          }
+        ]
+      }
+    ],
+    "core": {
+      "version": "^0.16.0",
+      "components": [
+        "Button",
+        "cn"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "blocks/workflow-monitor/workflow-monitor.tsx",
+      "type": "registry:component",
+      "target": "@components/blocks/workflow-monitor.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { Button, cn } from \"@aideui/core\";\n\nexport interface WorkflowMonitorProps {\n  agent?: string;\n  workspace?: string;\n  intervalMs?: number;\n  onControlChange?: (manual: boolean) => void;\n  onComplete?: (data: { workspace: string; digest: boolean }) => void;\n}\nconst pages = [\"空间设置\", \"通知偏好\", \"确认设置\", \"设置结果\"];\nconst steps = [\n  { page: 0, label: \"填写空间名称\", x: 37, y: 46 },\n  { page: 0, label: \"进入通知偏好\", x: 76, y: 77 },\n  { page: 1, label: \"开启每周摘要\", x: 29, y: 46 },\n  { page: 1, label: \"检查设置\", x: 76, y: 77 },\n  { page: 2, label: \"保存设置\", x: 76, y: 77 },\n];\ntype Entry = { page: number; owner: string; label: string };\n\nexport function WorkflowMonitor({\n  agent = \"配置助手\",\n  workspace = \"研究工作室\",\n  intervalMs = 1800,\n  onControlChange,\n  onComplete,\n}: WorkflowMonitorProps) {\n  const [index, advance] = useState(0);\n  const [manual, control] = useState(false);\n  const [press, click] = useState(false);\n  const [name, edit] = useState(\"\");\n  const [digest, toggle] = useState(false);\n  const [log, record] = useState<Entry[]>([]);\n  const step = steps[index];\n  const page = step?.page ?? 3;\n  function add(label: string) {\n    record((prev) => [...prev, { page, owner: manual ? \"我\" : agent, label }]);\n  }\n  function transfer() {\n    if (manual) {\n      // Resume after any input the person already completed.\n      if (index === 1 && !name.trim()) advance(0);\n      if (index === 0 && name.trim()) advance(1);\n      if (index === 2 && log.some((e) => e.page === 1 && e.owner === \"我\")) advance(3);\n    }\n    click(false);\n    control(!manual);\n    onControlChange?.(!manual);\n  }\n  useEffect(() => {\n    if (manual || !step) return;\n    const delay = Math.max(600, intervalMs);\n    const down = setTimeout(() => click(true), delay - 200);\n    const timer = setTimeout(() => {\n      if (index === 0) edit(workspace);\n      if (index === 2) toggle(true);\n      if (index === 4) onComplete?.({ workspace: name, digest });\n      record((prev) => [...prev, { page: step.page, owner: agent, label: step.label }]);\n      click(false);\n      advance(index + 1);\n    }, delay);\n    return () => {\n      clearTimeout(timer);\n      clearTimeout(down);\n    };\n  }, [manual, index, step, workspace, intervalMs, agent, onComplete, name, digest]);\n  function next() {\n    if (!manual || !name.trim()) return;\n    const i = page === 0 ? 1 : page === 1 ? 3 : 4;\n    if (i === 4) onComplete?.({ workspace: name.trim(), digest });\n    add(steps[i].label);\n    advance(i + 1);\n  }\n  function reset() {\n    advance(0);\n    edit(\"\");\n    toggle(false);\n    record([]);\n    click(false);\n    control(false);\n    if (manual) onControlChange?.(false);\n  }\n  return (\n    <section\n      aria-label=\"工作流监视器\"\n      className=\"mx-auto max-w-4xl space-y-3 rounded-xl bg-background p-4 text-sm\"\n    >\n      <header className=\"flex flex-wrap items-center justify-between gap-2\">\n        <strong>{agent}</strong>\n        <output className=\"text-fg-blue\">{!step ? \"已完成\" : manual ? \"由你操作\" : \"执行中\"}</output>\n      </header>\n      <div className=\"overflow-hidden rounded-xl border border-fg-grey-200\">\n        <div className=\"flex items-center gap-1 bg-fg-grey-50 p-2 text-xs text-fg-grey-600\">\n          {[1, 2, 3].map((i) => (\n            <i className=\"size-2 rounded-full bg-fg-grey-300\" key={i} />\n          ))}\n          <span className=\"flex-1 text-center\">workspace.example / {pages[page]}</span>\n        </div>\n        <div className=\"relative mx-auto h-72 max-w-lg\">\n          <div\n            key={page}\n            className=\"absolute inset-x-4 top-12 space-y-5 rounded-xl border border-fg-grey-200 bg-background p-5 motion-safe:animate-[forge-fade-up_240ms_ease-out] sm:inset-x-16\"\n          >\n            <h3 className=\"font-semibold\">{pages[page]}</h3>\n            {page === 0 ? (\n              <input\n                aria-label=\"空间名称\"\n                className=\"w-full rounded-lg border border-fg-grey-200 p-2\"\n                placeholder=\"输入空间名称\"\n                readOnly={!manual}\n                value={name}\n                onChange={(e) => edit(e.target.value)}\n                onBlur={() => {\n                  if (manual && name.trim()) add(\"填写空间名称\");\n                }}\n              />\n            ) : page === 1 ? (\n              <label className=\"flex h-10 items-center gap-2\">\n                <input\n                  type=\"checkbox\"\n                  disabled={!manual}\n                  checked={digest}\n                  onChange={(e) => {\n                    toggle(e.target.checked);\n                    add(e.target.checked ? \"开启每周摘要\" : \"关闭每周摘要\");\n                  }}\n                />\n                接收每周摘要\n              </label>\n            ) : (\n              <p className=\"min-h-10 break-words\">\n                {name} · 每周摘要{digest ? \"已开启\" : \"已关闭\"}\n              </p>\n            )}\n            {step ? (\n              <div className=\"flex justify-end\">\n                <Button color=\"blue\" disabled={!manual || !name.trim()} onClick={next}>\n                  {page === 2 ? \"保存设置\" : \"下一步\"}\n                </Button>\n              </div>\n            ) : (\n              <p className=\"text-fg-green-500\">配置已完成</p>\n            )}\n          </div>\n          {!manual && step && (\n            <div\n              aria-hidden\n              className=\"pointer-events-none absolute z-10 motion-safe:transition-all motion-safe:duration-500\"\n              style={{ left: step.x + \"%\", top: step.y + \"%\", transform: press ? \"scale(.82)\" : \"scale(1)\" }}\n            >\n              <svg viewBox=\"0 0 20 24\" className=\"size-5 text-fg-black\">\n                <path d=\"M1 1L18 14H10L6 22Z\" fill=\"currentColor\" stroke=\"var(--background)\" />\n              </svg>\n              <span className=\"absolute top-4 right-0 whitespace-nowrap rounded-md bg-fg-black px-2 py-1 text-xs text-background\">\n                {agent}\n              </span>\n            </div>\n          )}\n        </div>\n        <div className=\"flex items-center justify-between gap-2 p-3\">\n          <span className=\"text-xs text-fg-grey-600\">\n            {manual && step ? \"修改后继续或交还控制权\" : (step?.label ?? \"所有步骤已完成\")}\n          </span>\n          <Button variant=\"secondary\" onClick={step ? transfer : reset}>\n            {!step ? \"重新运行\" : manual ? \"交还控制权\" : \"接管\"}\n          </Button>\n        </div>\n      </div>\n      <div aria-live=\"polite\" className=\"space-y-2 rounded-lg bg-fg-grey-50 p-3 text-xs\">\n        {pages.slice(0, page + 1).map((p, i) => (\n          <div key={p} className=\"flex items-start gap-3\">\n            <strong className=\"w-16 shrink-0\">{p}</strong>\n            <div className=\"flex flex-wrap gap-2\">\n              {log\n                .filter((l) => l.page === i)\n                .map((l, j) => (\n                  <span key={j} className=\"inline-flex items-center gap-1\">\n                    <i\n                      className={cn(\"size-1.5 rounded-full\", l.owner === \"我\" ? \"bg-fg-violet-400\" : \"bg-fg-blue\")}\n                    />\n                    {l.owner} · {l.label}\n                  </span>\n                ))}\n              {i === page && <span>{step ? (manual ? \"等待操作\" : \"执行中\") : \"完成\"}</span>}\n            </div>\n          </div>\n        ))}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ]
+}

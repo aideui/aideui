@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "AideUI · 中文后台 React 组件库",
-    "description": "面向中文后台的 React 组件库：500 多个组件、70 个可复制的页面组件和整套后台模板，配套 Skill、MCP 和页面检查，人和编码助手按同一套规范做出一致的界面。"
+    "description": "面向中文后台的 React 组件库：500 多个组件、86 个可复制的页面组件和整套后台模板，配套 Skill、MCP 和页面检查，人和编码助手按同一套规范做出一致的界面。"
   },
   "/articles": {
     "title": "文章",
@@ -29,7 +29,7 @@
   },
   "/blocks": {
     "title": "shadcn 后台页面组件",
-    "description": "70 个可直接复制进项目的整页区块：经营看板、订单列表、详情、表单、设置和智能体工作台，基于 @aideui/core，一条 shadcn 命令安装。"
+    "description": "86 个可直接复制进项目的整页区块：经营看板、订单列表、详情、表单、设置和智能体工作台，基于 @aideui/core，一条 shadcn 命令安装。"
   },
   "/cases": {
     "title": "跳转",
@@ -245,8 +245,8 @@
     "description": "AppLayout 的侧栏菜单分组：主菜单、分组标题、折叠和多级菜单的写法与参数。"
   },
   "/components/modal": {
-    "title": "确认弹窗组件 · 用法与参数",
-    "description": "在删除、发送等重要操作前说明结果并请求确认。AideUI 中文后台 React 组件库，附完整参数说明和可复制代码。"
+    "title": "弹窗与确认组件 · 用法与参数",
+    "description": "在弹窗内编辑内容，删除前单独确认影响。AideUI 中文后台 React 组件库，附完整参数说明和可复制代码。"
   },
   "/components/motion": {
     "title": "跳转",
@@ -299,7 +299,7 @@
   },
   "/docs/changelog": {
     "title": "更新日志",
-    "description": "@aideui/core 各版本的变更。当前版本是 0.15.0。"
+    "description": "@aideui/core 各版本的变更。当前版本是 0.16.0。"
   },
   "/docs/check": {
     "title": "页面检查",

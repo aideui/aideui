@@ -5,7 +5,7 @@
   "title": "KPI 指标行",
   "description": "集中展示收入、订单与客户等关键指标，适用于经营看板首屏。",
   "dependencies": [
-    "@aideui/core@^0.15.0"
+    "@aideui/core@^0.16.0"
   ],
   "meta": {
     "category": "图表与指标",
@@ -55,7 +55,7 @@
           {
             "name": "metrics",
             "required": false,
-            "type": "({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import(\"@aideui/core\").MotionPreference; trend?: string; trendDirection?: import(\"@aideui/core\").TrendDirection; subtitle?: string; theme?: import(\"@aideui/core\").CardTheme | (\"dark\" | \"orange\"); size?: import(\"@aideui/core\").StatCardSize; icon?: ReactNode; badgeVariant?: import(\"@aideui/core\").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import(\"@aideui/core\").CardDensity; width?: import(\"@aideui/core\").CardWidth; className?: string; } & { id: string; visualization?: \"line\" | \"bar\"; data?: number[]; })[] | undefined"
+            "type": "({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import(\"@aideui/core\").MotionPreference; trend?: string; trendDirection?: import(\"@aideui/core\").TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: \"below\" | \"beside\"; href?: string; subtitle?: string; theme?: import(\"@aideui/core\").CardTheme | (\"dark\" | \"orange\"); size?: import(\"@aideui/core\").StatCardSize; icon?: ReactNode; badgeVariant?: import(\"@aideui/core\").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import(\"@aideui/core\").CardDensity; width?: import(\"@aideui/core\").CardWidth; className?: string; } & { id: string; visualization?: \"line\" | \"bar\"; data?: number[]; })[] | undefined"
           },
           {
             "name": "children",
@@ -106,7 +106,7 @@
       }
     ],
     "core": {
-      "version": "^0.15.0",
+      "version": "^0.16.0",
       "components": [
         "BarChartStatCard",
         "LineChartStatCard",
