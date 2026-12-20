@@ -69,6 +69,9 @@ docs/superpowers/
 
 # 本地 AI session 交接文档（不入仓）
 HANDOFF*.md
+# Generated component references also match on case-insensitive filesystems.
+!/skills/aideui-skill/references/components/handoff-*.md
+!/skills/aideui-skill/references/component-selection/handoff-*.md
 AGENTS.local.md
 
 # 本地 goal/任务跟踪文档（不入仓）
