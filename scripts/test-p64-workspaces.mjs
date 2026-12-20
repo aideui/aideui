@@ -25,10 +25,72 @@ const navigationStub = `
 const entry = `
   import { useSyncExternalStore } from "react";
   import { nav } from "next/navigation";
+  import Team11 from "./src/app/templates/agent/database/page";
+  import Team12 from "./src/app/templates/agent/activity/page";
+  import Team13 from "./src/app/templates/agent/agents/page";
+  import Team14 from "./src/app/templates/agent/hq/page";
+  import Team15 from "./src/app/templates/agent/inbox/page";
+  import Team16 from "./src/app/templates/agent/inbox-board/page";
+  import Team17 from "./src/app/templates/agent/memory/page";
+  import Team18 from "./src/app/templates/agent/permissions/page";
+  import Team19 from "./src/app/templates/agent/schedules/page";
+  import Team20 from "./src/app/templates/agent/skills/page";
+  import Team21 from "./src/app/templates/agent/tasks/page";
+  import Team22 from "./src/app/templates/agent/thread/page";
+  import Team23 from "./src/app/templates/agent/tool-calls/page";
+  import Team57 from "./src/app/templates/agent/workload/page";
+  import Team56 from "./src/app/templates/agent/releases/page";
+  import Team55 from "./src/app/templates/agent/orchestration/page";
+  import Team24 from "./src/app/templates/agent/app-shell/page";
+  import Team25 from "./src/app/templates/agent/notifications/page";
+  import Team26 from "./src/app/templates/agent/preferences/page";
+  import Team27 from "./src/app/templates/agent/workflow-builder/page";
+  import Team28 from "./src/app/templates/ai-chat/spend-planner/page";
+  import Team29 from "./src/app/templates/agent/executions/page";
+  import Team30 from "./src/app/templates/agent/guardrails/page";
+  import Team31 from "./src/app/templates/agent/investigation/page";
+  import Team32 from "./src/app/templates/agent/roadmap/page";
+  import Team33 from "./src/app/templates/agent/run-detail/page";
+  import Team34 from "./src/app/templates/agent/step-inspector/page";
+  import Team35 from "./src/app/templates/agent/usage/page";
+  import Team36 from "./src/app/templates/agent/handoffs/page";
+  import Team37 from "./src/app/templates/agent/analytics/page";
+  import Team38 from "./src/app/templates/agent/app-shell-flat/page";
+  import Team39 from "./src/app/templates/agent/crm/page";
+  import Team63 from "./src/app/templates/agent/settings-security/page";
+  import Team62 from "./src/app/templates/agent/settings-privacy/page";
+  import Team61 from "./src/app/templates/agent/settings-subscription/page";
+  import Team60 from "./src/app/templates/agent/onboarding-website/page";
+  import Team59 from "./src/app/templates/agent/onboarding-ready/page";
+  import Team58 from "./src/app/templates/agent/onboarding-brand/page";
+  import Team54 from "./src/app/templates/agent/model-usage/page";
+  import Team53 from "./src/app/templates/agent/brand-regions/page";
+  import Team52 from "./src/app/templates/agent/prompt-explorer/page";
+  import Team51 from "./src/app/templates/agent/settings-teams/page";
+  import Team50 from "./src/app/templates/agent/settings-profile/page";
+  import Team49 from "./src/app/templates/agent/settings-models/page";
+  import Team48 from "./src/app/templates/agent/settings-general/page";
+  import Team47 from "./src/app/templates/agent/schedule/page";
+  import Team46 from "./src/app/templates/agent/onboarding-tone/page";
+  import Team45 from "./src/app/templates/agent/onboarding/page";
+  import Team44 from "./src/app/templates/agent/kanban/page";
+  import Team43 from "./src/app/templates/agent/integrations/page";
+  import Team42 from "./src/app/templates/agent/files/page";
+  import Team41 from "./src/app/templates/agent/folder/page";
+  import Team40 from "./src/app/templates/agent/evals/page";
   import Agent from "./src/app/templates/agent/page";
   import ChatLayout from "./src/app/templates/ai-chat/layout";
   import Chat from "./src/app/templates/ai-chat/page";
   import Plugins from "./src/app/templates/ai-chat/plugins/page";
+  import ProgressChat from "./src/app/templates/ai-chat/progress/page";
+  import RevenueAnalyst from "./src/app/templates/ai-chat/revenue-analyst/page";
+  import RunDetail from "./src/app/templates/ai-chat/run/page";
+  import AssistantStart from "./src/app/templates/ai-chat/start/page";
+  import Builder from "./src/app/templates/ai-chat/workflow-builder/page";
+  import CreativeTeam from "./src/app/templates/ai-chat/agents/page";
+  import ProjectChats from "./src/app/templates/ai-chat/double-sidebar/page";
+  import Connection from "./src/app/templates/ai-chat/fix-connection/page";
+  import Workspace from "./src/app/templates/ai-chat/overview/page";
   import Automations from "./src/app/templates/ai-chat/automations/page";
   import Project from "./src/app/templates/ai-chat/projects/[id]/page";
   import Actions from "./src/app/templates/micellaneous-template/actions/page";
@@ -49,13 +111,16 @@ const entry = `
   export function App() {
     const url = useSyncExternalStore(nav.subscribe, nav.get);
     const [, , group, part, id] = new URL(url, "http://localhost").pathname.split("/");
-    if (group === "agent") return <Agent />;
+    if (group === "agent") {
+      const Page = {database: Team11, activity: Team12, agents: Team13, hq: Team14, inbox: Team15, "inbox-board": Team16, "memory": Team17, "permissions": Team18, "schedules": Team19, "skills": Team20, "tasks": Team21, "thread": Team22, "tool-calls": Team23, "orchestration": Team55, "app-shell": Team24, "notifications": Team25, "preferences": Team26, "workflow-builder": Team27, executions: Team29, guardrails: Team30, "investigation": Team31, "roadmap": Team32, "run-detail": Team33, "step-inspector": Team34, "usage": Team35, "handoffs": Team36, "analytics": Team37, "app-shell-flat": Team38, "crm": Team39, "evals": Team40, "folder": Team41, "files": Team42, "integrations": Team43, "kanban": Team44, "onboarding": Team45, "onboarding-tone": Team46, "onboarding-brand": Team58, "onboarding-ready": Team59, "onboarding-website": Team60, "schedule": Team47, "settings-general": Team48, "settings-models": Team49, "settings-profile": Team50, "settings-teams": Team51, "settings-subscription": Team61, "settings-privacy": Team62, "settings-security": Team63, "prompt-explorer": Team52, "brand-regions": Team53, "model-usage": Team54, "releases": Team56, "workload": Team57}[part] ?? Agent;
+      return <Page />;
+    }
     if (group === "micellaneous-template") {
       const Page = {calendar: Calendar, actions: Actions, files: Files, chat: Contacts}[part];
       return <Page />;
     }
     if (group === "ai-chat") {
-      const Page = {automations: Automations, plugins: Plugins, projects: Project}[part] ?? Chat;
+      const Page = {"progress": ProgressChat, "spend-planner": Team28, "revenue-analyst": RevenueAnalyst, "run": RunDetail, "start": AssistantStart, "workflow-builder": Builder, agents: CreativeTeam, "double-sidebar": ProjectChats, "fix-connection": Connection, overview: Workspace, automations: Automations, plugins: Plugins, projects: Project}[part] ?? Chat;
       return <ChatLayout><Page /></ChatLayout>;
     }
     if (group === "task-board") {
@@ -421,4 +486,679 @@ test("files: new file visible even from empty folders view", async () => {
   assert.ok(!text().includes("Demo; meeting"));
   await goto("micellaneous-template/files");
   assert.ok(!button("Delete report.pdf"));
+});
+
+test("Creative team keeps both choices in sync and invalidates stale copy", async () => {
+  await goto("ai-chat/agents");
+  const root = field('section[aria-label="创意团队"]');
+  assert.ok(button("生成广告", root).disabled);
+  await tap("轻盈透气", root);
+  assert.equal([...root.querySelectorAll("button[aria-pressed=true]")].filter(b => b.textContent === "轻盈透气").length, 2);
+  await tap("生成广告", root);
+  assert.ok(!button("广告文案", root));
+  await tap("批准并生成", root);
+  assert.match(root.textContent, /让风穿过衣料/);
+  await tap("耐磨防泼水", root);
+  assert.doesNotMatch(root.textContent, /让风穿过衣料/);
+});
+
+test("Project switch removes previous results and resets file tabs", async () => {
+  await goto("ai-chat/double-sidebar");
+  const root = field('section[aria-label="项目会话"]');
+  await tap("资料来源", root);
+  const select = root.querySelector("select");
+  await act(async () => {
+    select.value = "渠道拓展";
+    select.dispatchEvent(new window.Event("change", { bubbles: true }));
+  });
+  assert.match(root.textContent, /门店客流.csv/);
+  assert.doesNotMatch(root.textContent, /面料|成衣/);
+});
+
+test("Connection cannot be saved during initial checks", async () => {
+  await goto("ai-chat/fix-connection");
+  assert.equal(field("main output").textContent, "0 / 5 通过");
+  assert.ok(!button("同意并保存"));
+});
+
+test("Workspace task opens a new thread without message text in its URL", async () => {
+  await goto("ai-chat/overview");
+  assert.equal(document.querySelectorAll("[data-day]").length, 168);
+  await fill(field("main textarea"), "check weekly results");
+  await tap("发送", field("main"));
+  assert.match(nav.get(), /thread=overview-\d+$/);
+  assert.match(field("main").textContent, /check weekly results/);
+  assert.ok(!button("打开工作区") && !button("收起工作区"));
+});
+
+test("Task progress shows the parameters and holds actions until the draft exists", async () => {
+  await goto("ai-chat/progress");
+  assert.match(field("main").textContent, /客户访谈.md/);
+  assert.ok(button("发送", field("main")).disabled);
+  assert.equal(field("main details details dd").textContent, "客户访谈.md");
+});
+
+test("Revenue analyst offers contextual chart queries", async () => {
+  await goto("ai-chat/revenue-analyst");
+  await tap("区域拆分", field("main"));
+  assert.ok(button("实际与预测差多少？", field("main")));
+  assert.equal(button("区域拆分", field("main")).getAttribute("aria-pressed"), "true");
+});
+
+test("Run can be stopped without granting approval", async () => {
+  await goto("ai-chat/run");
+  await tap("按计划执行", field("main"));
+  await tap("停止运行", field("main"));
+  assert.match(field("main output").textContent, /已停止/);
+  assert.ok(!button("批准草稿", field("main")));
+  await tap("重新编辑", field("main"));
+  assert.equal(field("main").querySelectorAll("[draggable=true]").length, 4);
+});
+
+test("Assistant home sends the chosen prompt to a local artifact tab", async () => {
+  await goto("ai-chat/start");
+  await tap("制定计划", field("main"));
+  assert.equal(field("main textarea").value, "制定下一周执行计划");
+  await tap("开始", field("main"));
+  assert.match(field("main").textContent, /周五完成验收/);
+  await tap("返回输入", field("main"));
+  assert.equal(field("main textarea").value, "");
+});
+
+test("Workflow builder cannot publish an untested workflow", async () => {
+  await goto("ai-chat/workflow-builder");
+  const root = field("main");
+  assert.ok(button("发布", root).disabled);
+  await tap("搭建流程", root);
+  assert.ok(button("测试流程", root).disabled);
+  assert.ok(button("发布", root).disabled);
+});
+
+test("Company signals sort numerically and open the matching company", async () => {
+  await goto("agent/database");
+  await tap("半年增长", field("main"));
+  const row = field("tbody tr");
+  assert.match(row.textContent, /栖木智能/);
+  await click(row);
+  assert.match(field("main aside").textContent, /种子轮完成/);
+});
+
+test("Activity undo restores only the chosen change and respects the deadline", async () => {
+  await goto("agent/activity");
+  await click(field("[data-log='1']"));
+  assert.match(field("main aside").textContent, /已过撤回期限/);
+  await click(field("[data-log='0']"));
+  await tap("撤回操作");
+  assert.match(field("main aside").textContent, /当前状态 · 草稿/);
+  await tap("已撤回");
+  assert.equal(document.querySelectorAll("[data-log]").length, 1);
+});
+
+test("Agent pause prevents a new message until resumed", async () => {
+  await goto("agent/agents");
+  await click(field("[data-member]"));
+  await fill(field("main input"), "请检查数据");
+  await tap("暂停运行");
+  assert.ok(button("发送消息").disabled);
+  await tap("恢复运行");
+  await tap("发送消息");
+  assert.match(field("main aside").textContent, /请检查数据/);
+});
+
+test("HQ approval resolves a single project", async () => {
+  await goto("agent/hq");
+  await tap("批准青山科技");
+  assert.ok(!button("拒绝青山科技"));
+  assert.ok(button("拒绝松谷医疗"));
+});
+
+test("Decision queue sends, defers and reopens the same answer", async () => {
+  await goto("agent/inbox");
+  const root = field("main");
+  assert.ok(button("发送", root).disabled);
+  await tap("1 · 结论优先", root);
+  await tap("发送", root);
+  assert.match(field("main output").textContent, /已发送，剩余 4 条/);
+  await tap("稍后处理", root);
+  assert.match(field("main article").textContent, /是否提交风险提示/);
+  await tap("已完成 1", root);
+  await tap("重新打开", root);
+  assert.match(field("main article").textContent, /适合投委会快速决策/);
+});
+
+test("Board approval resolves a review and leaves failed tasks available", async () => {
+  await goto("agent/inbox-board");
+  await tap("批准");
+  assert.match(field("main aside").textContent, /已批准/);
+  await click(field('[data-task="2"]'));
+  assert.match(field("main aside").textContent, /重试/);
+});
+
+test("Memory removal can be undone", async () => {
+  await goto("agent/memory");
+  await click(field("[data-memory]"));
+  const before = field("main aside").textContent;
+  await tap("遗忘");
+  await tap("撤销");
+  assert.equal(field("main aside").textContent, before);
+});
+
+test("Autonomous mode keeps destructive operations locked", async () => {
+  await goto("agent/permissions");
+  await click([...document.querySelectorAll("main button")].find(b => b.textContent.startsWith("自主")));
+  await click(field('[data-app="0"]'));
+  assert.equal(field('select[aria-label="删除项目"]').disabled, true);
+  assert.equal(field('select[aria-label="更新阶段"]').value, "0");
+  await click(field('[data-app="2"]'));
+  await fill(field("main aside input"), "0");
+  assert.ok(button("保存限额").disabled);
+  await fill(field("main aside input"), "800");
+  await tap("保存限额");
+  assert.match(field("main aside [role=status]").textContent, /超过 800 元/);
+});
+
+test("Schedules retain a single skip across pause and resume", async () => {
+  await goto("agent/schedules");
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 50)); });
+  await click(field("[data-plan]"));
+  await tap("跳过本次");
+  await tap("暂停计划");
+  assert.ok(!button("恢复本次"));
+  await tap("恢复计划");
+  await tap("恢复本次");
+  assert.ok(button("跳过本次"));
+});
+
+test("Discovered skills can be added, disabled and removed", async () => {
+  await goto("agent/skills");
+  await click(field('[data-installed="false"] [data-skill]'));
+  await tap("添加技能");
+  await tap("停用");
+  assert.ok(button("启用"));
+  await tap("移除");
+  assert.ok(button("添加技能"));
+});
+
+test("Task decision moves the result to completed with its chosen basis", async () => {
+  await goto("agent/tasks");
+  await tap("实际回款额");
+  assert.ok(!field('[data-work="0"]'));
+  await tap("已完成");
+  await click(field('[data-work="0"]'));
+  await tap("任务产出");
+  assert.match(field("main article").textContent, /采用方案 · 实际回款额/);
+});
+
+test("Thread queues offline turns and supports cancellation and retry", async () => {
+  await goto("agent/thread");
+  await tap("稍后决定");
+  await tap("继续决定 · 1 条");
+  await tap("2 · 实际回款额");
+  await tap("模拟离线");
+  await fill(field("main textarea"), "核查收入");
+  await tap("加入队列");
+  await tap("停止");
+  assert.match(field("[data-turn]").textContent, /已停止/);
+  await tap("重试");
+  assert.match(field("[data-turn]").textContent, /排队中/);
+  await tap("恢复连接");
+  assert.match(field("[data-turn]").textContent, /正在整理/);
+});
+
+test("Tool approval remains gated during pause and disconnection", async () => {
+  await goto("agent/tool-calls");
+  await click(field('[data-call="4"]'));
+  await tap("已暂停");
+  assert.ok(button("批准").disabled);
+  await tap("断开连接");
+  assert.ok(button("批准").disabled);
+  await tap("连接工具");
+  assert.equal(button("先询问").getAttribute("aria-pressed"), "true");
+  await tap("批准");
+  assert.match(field('[data-call="4"]').textContent, /执行中/);
+});
+
+test("Orchestration exposes per-agent trace, comparison and run controls", async () => {
+  await goto("agent/orchestration");
+  await tap("暂停运行");
+  await click(field('[data-node="2"]'));
+  assert.match(field("main aside").textContent, /季度报表/);
+  await tap("运行菜单");
+  await tap("对比上次");
+  assert.match(field("main").textContent, /上次运行/);
+  await tap("停止运行");
+  assert.match(field("main output").textContent, /已停止/);
+  await tap("重新运行");
+  assert.match(field("main output").textContent, /执行中/);
+});
+
+test("Inset workspace preserves notes when opening and closing an artifact", async () => {
+  await goto("agent/app-shell");
+  await tap("笔记");
+  await fill(field("main textarea"), "待复核");
+  await tap("财务明细");
+  assert.match(field("main table").textContent, /380/);
+  await tap("关闭财务明细");
+  assert.equal(field("main textarea").value, "待复核");
+});
+
+test("Quiet hours defer a digest across midnight but exclude the end minute", async () => {
+  await goto("agent/notifications");
+  const time = field('[aria-label="发送时间"]');
+  await fill(time, "23:00");
+  assert.match(field("main output").textContent, /结束后 07:00/);
+  await fill(time, "07:00");
+  assert.doesNotMatch(field("main output").textContent, /结束后/);
+  await click(field('[aria-label="每日摘要"]'));
+  assert.ok(time.disabled);
+});
+
+test("Preference draft rollback and explicit confirmation before clearing", async () => {
+  await goto("agent/preferences");
+  await tap("切换为自动");
+  assert.equal(field("main select").value, "自动");
+  await fill(field("main textarea"), "简明");
+  await tap("保存指令");
+  await fill(field("main textarea"), "未保存");
+  await tap("还原");
+  assert.equal(field("main textarea").value, "简明");
+  await tap("删除记忆 1");
+  await tap("清空记忆");
+  await tap("取消");
+  assert.ok(button("删除记忆 2"));
+  await tap("清空记忆");
+  await tap("确认清空");
+  assert.match(field("main").textContent, /暂无记忆/);
+});
+
+test("Workflow rejects cycles and orphan nodes, then freezes edits during a test", async () => {
+  await goto("agent/workflow-builder");
+  await tap("从生成报告连线");
+  await tap("连接至读取项目");
+  assert.match(field("main [role=alert]").textContent, /循环/);
+  await click(field('[data-palette="7"]'));
+  await tap("开始测试");
+  assert.match(field("main [role=alert]").textContent, /连接所有步骤/);
+  await tap("删除节点");
+  await tap("开始测试");
+  assert.ok(field("[data-step]").disabled);
+  await tap("停止测试");
+  assert.match(field("main summary").textContent, /已停止/);
+});
+
+test("Spend planner reconciles savings and responds to model and week questions", async () => {
+  await goto("ai-chat/spend-planner");
+  assert.equal(field("main output[data-saved]").dataset.saved, "9820");
+  await click(field('[data-vendor="1"]'));
+  assert.match(field("main [role=status]").textContent, /12,600/);
+  await fill(field('[aria-label="费用追问"]'), "第 2 周");
+  await tap("追问");
+  assert.match(field("main [role=status]").textContent, /11,700/);
+});
+
+test("Run retry keeps the original failure and records follow-up on the new run", async () => {
+  await goto("agent/executions");
+  await click(field('[data-run="4"]'));
+  await tap("重试");
+  assert.match(field('[data-run="4"]').textContent, /失败/);
+  assert.match(field('[data-run="6"]').textContent, /执行中/);
+  await fill(field('[aria-label="跟进内容"]'), "跟进资料来源");
+  await tap("添加跟进");
+  assert.match(field("main aside").textContent, /跟进资料来源/);
+});
+
+test("Guardrail mode changes leave earlier approvals intact", async () => {
+  await goto("agent/guardrails");
+  const aside = field("main aside");
+  await tap("仅观察", aside);
+  assert.ok(button("批准", aside));
+  await fill(field('[aria-label="测试文本"]'), "分享财务摘要");
+  await tap("测试规则", aside);
+  assert.match(field("[data-decision]").textContent, /已记录/);
+  await click(field('[data-hit="15"]'));
+  await tap("拒绝", aside);
+  assert.match(field("[data-decision]").textContent, /已拒绝/);
+});
+
+test("Investigation replay keeps a decided repair", async () => {
+  await goto("agent/investigation");
+  await tap("拒绝修复");
+  await tap("重播");
+  assert.match(field("#finding output").textContent, /已拒绝/);
+  assert.ok(!button("批准修复"));
+});
+
+test("Roadmap approval unblocks only the dependent delivery", async () => {
+  await goto("agent/roadmap");
+  await click(field('[data-lane="0"]'));
+  await tap("确认交付");
+  assert.match(field('[data-lane="2"]').textContent, /计划中/);
+  assert.match(field('[data-lane="7"]').textContent, /依赖中/);
+});
+
+test("Run detail links to the failed step and clears results on rerun", async () => {
+  await goto("agent/run-detail");
+  await tap("停止");
+  await click(field('[data-trace="3"]'));
+  assert.match(field("main aside").textContent, /读取超时/);
+  assert.match(field("main aside a").href, /step-inspector\?step=3/);
+  await tap("重新运行");
+  assert.match(field("main aside").textContent, /暂无输出/);
+});
+
+test("Inspector prevents switching items during a single-item replay", async () => {
+  await goto("agent/step-inspector");
+  await tap("仅重跑此条");
+  assert.ok(field("[data-row]").disabled);
+  assert.ok(field("[data-review]").disabled);
+  assert.match(field("main output").textContent, /重新核对中/);
+});
+
+test("Usage totals reconcile across project and model breakdowns", async () => {
+  await goto("agent/usage");
+  const total = () => Number(field("[data-total]").dataset.total);
+  const sum = () => [...document.querySelectorAll("[data-cents]")].reduce((v,e) => v + Number(e.dataset.cents), 0);
+  const before = total();
+  assert.equal(before, sum());
+  await tap("模型");
+  await tap("模拟完成一次");
+  assert.equal(total(), before + 42);
+  assert.equal(total(), sum());
+  await tap("打开提醒");
+  assert.match(field("main aside").textContent, /青山科技/);
+});
+
+test("Attachment steps keep the source project selected", async () => {
+  await goto("agent/step-inspector");
+  for (const n of [3, 4]) {
+    await click(field('[data-review="' + n + '"]'));
+    assert.equal(document.querySelectorAll("main [data-row]").length, 1);
+    assert.match(field("main article h2").textContent, /青山科技/);
+    assert.match(field("main article").textContent, /发票明细.pdf/);
+  }
+});
+
+test("Handoff playback pauses and expands a record", async () => {
+  await goto("agent/handoffs");
+  await tap("暂停回放");
+  await click(field("[data-handoff] summary"));
+  assert.ok(field("[data-handoff] details").open);
+  await tap("重新回放");
+  assert.match(field("main output").textContent, /执行中/);
+});
+
+test("Analytics reconciles net, product revenue and exported rows", async () => {
+  await goto("agent/analytics");
+  const [gross,discount,refund,net] = [...document.querySelectorAll("[data-money]")].map(e=>Number(e.dataset.money));
+  assert.equal(gross+discount+refund,net);
+  assert.equal([...document.querySelectorAll("[data-product]")].reduce((v,e)=>v+Number(e.dataset.product),0),net);
+  assert.equal(decodeURIComponent(field("main a[download]").href).split("\r\n").length,29);
+});
+
+test("Flat workspace opens code and image from a folder", async () => {
+  await goto("agent/app-shell-flat");
+  await tap("项目文件夹");
+  await tap("打开 · 计算示例.ts");
+  assert.match(field("main code").textContent, /income.reduce/);
+  await tap("收入图.svg");
+  assert.ok(field('main article svg[role="img"]'));
+});
+
+test("CRM rejects invalid amounts and keeps the new company in its view", async () => {
+  await goto("agent/crm");
+  await tap("续约跟进");
+  await tap("新增行");
+  await fill(field('[aria-label="编辑公司"]'),"新星公司");
+  await tap("保存");
+  await act(async () => field('main tbody tr [data-field="4"] button').dispatchEvent(new window.MouseEvent("dblclick",{bubbles:true})));
+  await fill(field('[aria-label="编辑金额（美元）"]'),"-1");
+  await tap("保存");
+  assert.match(field("main [role=alert]").textContent, /非负/);
+  await tap("取消");
+  assert.match(field("main tbody tr").textContent,/新星公司.*待续约/);
+});
+
+test("Prompt review distinguishes single-case retry from pending prompt changes", async () => {
+  await goto("agent/evals");
+  await tap("重跑此用例");
+  assert.match(field("main aside").textContent, /已重跑 1 次/);
+  await tap("接受引用来源");
+  assert.ok(button("重跑此用例").disabled);
+  await tap("拒绝引用来源");
+  assert.ok(!button("重跑此用例").disabled);
+  await tap("运行评测");
+  assert.ok(button("运行评测").disabled);
+});
+
+test("Folder navigation keeps sharing scoped to sample data and carries the project to chat",async()=>{
+  await goto("agent/folder");
+  await tap("分享");
+  assert.match(decodeURIComponent(field("main [readonly]").value),/folder\?id=青山科技/);
+  await tap("文件总览");
+  await tap("打开新项目");
+  assert.match(decodeURIComponent(field("main a").href),/thread\?project=新项目/);
+});
+
+test("File filters stay independent and templates copy to the selected folder",async()=>{
+  await goto("agent/files");
+  await fill(field('[aria-label="搜索文件夹"]'),"青山");
+  assert.equal(document.querySelectorAll("main [data-folder]").length,1);
+  assert.equal(document.querySelectorAll("main [data-doc]").length,4);
+  await act(async()=>field("main [data-doc]").click());
+  await tap("复制到项目");
+  assert.match(field("main [data-doc]").textContent,/尽调报告/);
+  assert.equal(document.querySelectorAll("main [data-doc]").length,6);
+});
+
+test("Integration directory reveals hidden matches and filters after disconnect",async()=>{
+  await goto("agent/integrations");
+  assert.ok(!button("连接共享文档"));
+  await fill(field('[aria-label="搜索应用"]'),"共享文档");
+  await tap("连接共享文档");
+  await tap("已连接");
+  await tap("断开共享文档");
+  assert.match(field("main output").textContent,/^0 个应用 · 共 3 个已连接/);
+});
+
+test("Priority board keeps moves across list view, filters and new issues",async()=>{
+  await goto("agent/kanban");
+  const menu=field('[aria-label="移动整理调研资料"]');
+  await act(async()=>{menu.value="3";menu.dispatchEvent(new window.Event("change",{bubbles:true}))});
+  await tap("列表");
+  await tap("已完成 · 3");
+  assert.equal(document.querySelectorAll("main [data-issue]").length,3);
+  await tap("新建事项");
+  await fill(field('[aria-label="事项标题"]'),"归档会议记录");
+  await tap("创建事项");
+  await tap("看板");
+  assert.match(field('[data-lane="3"]').textContent,/归档会议记录/);
+});
+test("Skipped setup remains pending through review and duplicate email correction",async()=>{
+  await goto("agent/onboarding");
+  await tap("跳过");
+  await fill(field("main textarea"),"a@example.com,A@example.com");
+  assert.ok(button("继续").disabled);
+  await fill(field("main textarea"),"a@example.com");
+  await tap("继续");
+  await tap("完成");
+  assert.match(field("main output").textContent,/3 \/ 4/);
+  await tap("继续设置");
+  assert.equal(field("main h3").textContent,"连接工具");
+  await tap("继续");
+  assert.match(field("main output").textContent,/4 \/ 4/);
+});
+
+test("Website setup normalizes hostnames, rejects duplicates and allows removal",async()=>{
+  await goto("agent/onboarding-website");
+  await fill(field("main input"),"https://Docs.Example.com/path?q=hidden");
+  await tap("添加");
+  assert.equal(field("main td").textContent,"docs.example.com");
+  await fill(field("main input"),"docs.example.com");
+  assert.ok(button("添加").disabled);
+  await tap("移除docs.example.com");
+  assert.equal(field("main td"),null);
+});
+test("Brand aliases immediately update the assistant card",async()=>{
+  await goto("agent/onboarding-brand");
+  await fill(field("main input"),"星海投资");
+  await fill(field('[aria-label="常用简称"]'),"星海基金");
+  await tap("添加");
+  assert.match(field("main [data-preview]").textContent,/星海投资助手.*星海基金/);
+});
+test("Tone and length live preview and handover validation",async()=>{
+  await goto("agent/onboarding-tone");
+  await tap("正式");
+  await tap("详细");
+  assert.match(field("[data-reply]").textContent,/您好.*订阅页面.*感谢/);
+  await fill(field('[aria-label="转交邮箱"]'),"bad");
+  assert.ok(button("继续").disabled);
+  await click(field('[aria-label="转交给人工"]'));
+  assert.ok(!button("继续").disabled);
+});
+test("Review edits return to summary and carry into dashboard",async()=>{
+  await goto("agent/onboarding-ready");
+  await tap("编辑助手名称");
+  await fill(field("main input"),"投后助手");
+  await tap("返回确认");
+  assert.match(field("main dl").textContent,/投后助手/);
+  await tap("打开助手面板");
+  assert.match(field("main [data-dashboard]").textContent,/投后助手/);
+});
+
+test("Schedule search filters meetings and participant details allow local entry",async()=>{
+  await goto("agent/schedule");
+  await fill(field("main input"),"财务核对");
+  assert.match(field("[data-upcoming]").textContent,/财务核对/);
+  await click(field("[data-upcoming] button"));
+  await tap("进入演示会议室");
+  assert.match(field('[role="dialog"]').textContent,/参会人.*已进入演示会议室/);
+  await tap("离开会议");
+  assert.ok(button("进入演示会议室"));
+});
+
+async function setSetting(label,value){
+  const node=field('[aria-label="'+label+'"]');
+  await act(async()=>{node.value=value;node.dispatchEvent(new window.Event("change",{bubbles:true}))});
+}
+test("Workspace deletion matches the saved name exactly",async()=>{
+  await goto("agent/settings-general");
+  await fill(field('[aria-label="工作区名称"]'),"新团队");
+  await tap("保存修改");
+  await tap("删除工作区");
+  await fill(field('[aria-label="确认名称"]'),"青山投资");
+  assert.ok(button("确认删除工作区").disabled);
+  await fill(field('[aria-label="确认名称"]'),"新团队");
+  await tap("确认删除工作区");
+  assert.ok(button("恢复示例"));
+});
+test("A restricted or disabled model cannot stay the default",async()=>{
+  await goto("agent/settings-models");
+  await setSetting("默认对话模型","Claude Opus");
+  await setSetting("Claude Opus可见范围","管理员");
+  assert.equal(field('[aria-label="默认对话模型"]').value,"自动");
+  await click(field('[aria-label="启用GPT Image"]'));
+  assert.equal(field('[aria-label="默认图像模型"]').value,"自动");
+});
+test("Profile cancels unsaved timezone edits and rejects unequal sample passwords",async()=>{
+  await goto("agent/settings-profile");
+  await setSetting("时区","UTC");
+  await tap("撤销修改");
+  assert.equal(field('[aria-label="时区"]').value,"Asia/Shanghai");
+  await tap("添加密码");
+  await fill(field('[aria-label="新密码"]'),"demo-only");
+  await fill(field('[aria-label="再次输入"]'),"different");
+  assert.ok(button("确认修改").disabled);
+});
+test("Filtered bulk role actions and CSV affect only matching members",async()=>{
+  await goto("agent/settings-teams");
+  await setSetting("团队筛选","投资二组");
+  await click(field('[aria-label="选择当前结果"]'));
+  await setSetting("批量修改角色","访客");
+  assert.equal(decodeURIComponent(field("main a[download]").href).split("\r\n").length,4);
+  await setSetting("团队筛选","投资一组");
+  assert.match(field("main tbody tr").textContent,/管理员/);
+});
+
+test("Annual preview only changes billing after selection and excludes storage discount",async()=>{
+  await goto("agent/settings-subscription");
+  await tap("按年");
+  assert.equal(field("main output").textContent,"¥1999");
+  await tap("选择企业版");
+  await click(field('[aria-label="额外存储"]'));
+  assert.equal(field("main output").textContent,"¥71190");
+  await tap("取消订阅");
+  await tap("确认取消订阅");
+  assert.equal(field("main output").textContent,"¥0");
+  await tap("恢复订阅");
+  assert.equal(field("main output").textContent,"¥71190");
+});
+test("Revoking a share preserves the original and signing out others keeps the current session",async()=>{
+  await goto("agent/settings-privacy");
+  await tap("退出其他设备");
+  await tap("停止分享财务摘要");
+  const entries=JSON.parse(decodeURIComponent(field("main a[download]").href.split(",")[1]));
+  assert.equal(entries.length,3);
+  assert.equal(entries[0].shared,false);
+  assert.match(field("main").textContent,/活动会话 · 1.*当前设备/);
+});
+test("Domain normalization and IP validation retain only unique accepted entries",async()=>{
+  await goto("agent/settings-security");
+  await tap("添加域名");
+  await fill(field('[aria-label="邮箱域名"]'),"TEAM.example");
+  assert.ok(button("加入待验证列表").disabled);
+  await fill(field('[aria-label="邮箱域名"]'),"new.example");
+  await tap("加入待验证列表");
+  await tap("验证new.example");
+  assert.ok(!button("验证new.example"));
+  await fill(field("main textarea"),"192.0.2.1/33");
+  assert.ok(button("保存名单").disabled);
+  await fill(field("main textarea"),"192.0.2.1\n192.0.2.1");
+  await tap("保存名单");
+  assert.equal(field("main textarea").value,"192.0.2.1");
+});
+
+test("Prompt analysis deduplicates bulk queries and clears results",async()=>{
+  await goto("agent/prompt-explorer");
+  await click(field('[aria-label="批量分析"]'));
+  await fill(field("main textarea"),"行业研究\n行业研究\n财务模型");
+  await tap("分析");
+  assert.equal(document.querySelectorAll("main article").length,2);
+  await tap("清空结果");
+  assert.equal(field("main article"),null);
+});
+test("Region ranking zooms to the selected continent and restores the world",async()=>{
+  await goto("agent/brand-regions");
+  await click(field('[data-rank="BR"]'));
+  assert.equal(field('[aria-label="地图范围"]').value,"2");
+  assert.ok(!field('[data-rank="US"]'));
+  await tap("回到全球");
+  assert.ok(field('[data-region="US"]'));
+});
+test("Model isolation aligns chart, CSV and token total",async()=>{
+  await goto("agent/model-usage");
+  await tap("Gemini");
+  assert.equal(document.querySelectorAll("main [data-series]").length,1);
+  const csv=decodeURIComponent(field("main a[download]").href).split("\r\n");
+  assert.equal(csv.length,2);
+  assert.equal(document.querySelectorAll("main output")[2].textContent.replaceAll(",",""),csv[1].split(",")[1]);
+  await tap("Gemini");
+  assert.equal(document.querySelectorAll("main [data-series]").length,6);
+});
+test("Release gating, rollback confirmation and restart stay local",async()=>{
+  await goto("agent/releases");
+  assert.ok(button("推进至 25%").disabled);
+  await tap("暂停");
+  await tap("回滚");
+  await tap("确认回滚");
+  assert.equal(field("[data-stage]").style.width,"0%");
+  await tap("重新灰度");
+  assert.equal(field("[data-stage]").style.width,"5%");
+});
+test("Agent heatmap shows 48 periods per agent and toggles the selected details",async()=>{
+  await goto("agent/workload");
+  assert.equal(document.querySelectorAll("main [data-tile]").length,288);
+  await tap("合同审阅");
+  assert.match(field("main [data-load-detail]").textContent,/合同审阅.*剩余并发/);
+  await tap("合同审阅");
+  assert.equal(field("main [data-load-detail]"),null);
 });

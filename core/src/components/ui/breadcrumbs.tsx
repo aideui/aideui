@@ -64,18 +64,19 @@ function Separator() {
   );
 }
 
-function Crumb({ item, isLast, color }: { item: BreadcrumbItem; isLast: boolean; color: BreadcrumbColor }) {
-  const linkClass = cn("justify-start text-sm font-medium leading-5 tracking-fg", breadcrumbColors[color]);
+function Crumb({ item, isLast, color, maxWidth }: { maxWidth?: number; item: BreadcrumbItem; isLast: boolean; color: BreadcrumbColor }) {
+  const truncate = maxWidth ? { title: item.label, style: { maxWidth } } : {};
+  const linkClass = cn(!!maxWidth && "min-w-0 truncate", "justify-start text-sm font-medium leading-5 tracking-fg", breadcrumbColors[color]);
   if (isLast) {
     return (
-      <span aria-current="page" className="justify-start text-fg-grey-700 text-sm font-medium leading-5 tracking-fg">
+      <span {...truncate} aria-current="page" className={cn("justify-start text-sm font-medium leading-5 tracking-fg", maxWidth ? "min-w-0 truncate text-fg-black" : "text-fg-grey-700")}>
         {item.label}
       </span>
     );
   }
-  if (item.href) return <a href={item.href} onClick={item.onClick} className={cn(linkClass, "cursor-pointer")}>{item.label}</a>;
-  if (item.onClick) return <button type="button" onClick={item.onClick} className={cn(linkClass, "cursor-pointer")}>{item.label}</button>;
-  return <span className={linkClass}>{item.label}</span>;
+  if (item.href) return <a {...truncate} href={item.href} onClick={item.onClick} className={cn(linkClass, "cursor-pointer")}>{item.label}</a>;
+  if (item.onClick) return <button {...truncate} type="button" onClick={item.onClick} className={cn(linkClass, "cursor-pointer")}>{item.label}</button>;
+  return <span {...truncate} className={linkClass}>{item.label}</span>;
 }
 
 export function Breadcrumbs({
@@ -83,6 +84,7 @@ export function Breadcrumbs({
   color = "blue",
   className,
   ariaLabel = "面包屑导航",
+  maxItemWidth,
   maxItems,
   itemsBeforeCollapse,
   itemsAfterCollapse,
@@ -92,6 +94,8 @@ export function Breadcrumbs({
   color?: BreadcrumbColor;
   className?: string;
   ariaLabel?: string;
+  /** Truncate visible labels in pixels, retaining the complete accessible text. */
+  maxItemWidth?: number;
   /**
    * Folding threshold, not a cap on visible crumbs: once there are more items than this, the middle
    * folds into a "…" menu and itemsBeforeCollapse + "…" + itemsAfterCollapse are shown.
@@ -104,10 +108,11 @@ export function Breadcrumbs({
   /** Accessible name of the "…" button. */
   expandLabel?: string;
 }) {
+  const width = maxItemWidth && Number.isFinite(maxItemWidth) && maxItemWidth > 0 ? maxItemWidth : undefined;
   const segments = getBreadcrumbSegments(items, { maxItems, itemsBeforeCollapse, itemsAfterCollapse });
 
   return (
-    <nav aria-label={ariaLabel} className={cn("inline-flex justify-start items-center gap-2", className)}>
+    <nav aria-label={ariaLabel} className={cn("inline-flex justify-start items-center gap-2", !!width && "max-w-full", className)}>
       {segments.map((segment, position) => {
         let content: ReactNode;
         let key: string | number;
@@ -138,10 +143,10 @@ export function Breadcrumbs({
           );
         } else {
           key = segment.index;
-          content = <Crumb item={segment.item} isLast={segment.index === items.length - 1} color={color} />;
+          content = <Crumb maxWidth={width} item={segment.item} isLast={segment.index === items.length - 1} color={color} />;
         }
         return (
-          <span key={key} className="inline-flex justify-start items-center gap-2">
+          <span key={key} className={cn("inline-flex justify-start items-center gap-2", !!width && segment.type === "item" && "min-w-0", !!width && position === segments.length - 1 && "shrink-[1000]")}>
             {position > 0 && <Separator />}
             {content}
           </span>

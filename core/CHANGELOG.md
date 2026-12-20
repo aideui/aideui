@@ -1,7 +1,13 @@
 # Changelog
 
-## 未发布
+## 0.16.0
 
+- FullCalendar 的受控模式传入 `enableYearView` 可启用年视图，回调增加 `"year"`。原有三种视图的回调无需修改。非受控模式默认提供年视图。
+- `useToast()` 新增 `promise`，原有 `ToastApi` 实现无需补充方法。
+- Button 新增 ghost 变体。自定义布局可从 `@aideui/core/components/ui/native-controls` 导入 NativeInput、NativeSelect、NativeTextArea 和 NativeTable，支持禁用状态继承或隐藏表格标题。
+- 新增智能体运行、审批、协作、上下文、模型用量和成本可视化组件，并补齐对应的中文示例及 API 参考。
+- 扩展表单、筛选、时间输入和通知组件，改善键盘导航、焦点恢复、减少动效和窄屏布局。
+- 头像组支持按展示上限汇总隐藏人数，超过 99 时保留准确的辅助文本。
 - 从 `@aideui/core` 导入 `useLocalPage(items, pageSize)` 对完整的本地数据分页。页码从 1 开始，页长变化会返回首页，记录减少时会回到有效页。服务端已分页的数据直接交给表格。
 - `isEmailAddress(value)` 检查邮箱是否包含用户名、单个 @ 和带点的域名。表单自行决定是否先去掉首尾空格。使用这两个导出的 Block 需要同步升级 Core。
 

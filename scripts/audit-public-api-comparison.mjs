@@ -106,7 +106,8 @@ function relatedTypes(name) {
   for (const prop of current.components[name].props) collect(prop.type);
   return [...found].map(name => ({ name, definition: current.types[name].fields.length ? "" : current.types[name].type, fields: current.types[name].fields }));
 }
-const referenceNames = focus.map(c => c.name);
+// Dropzone reuses the form component on its own Agent example page.
+const referenceNames = [...new Set([...focus.map(c => c.name), 'FileUpload', 'Splitter', 'StatCard', 'ToastProvider', 'Tree'])];
 save('src/app/components/_agent-api-data.json', JSON.stringify(Object.fromEntries(referenceNames.map(name => [name, { props: current.components[name].props.map(({name, type, optional, defaultValue}) => ({name, type, optional, defaultValue})), types: relatedTypes(name) }])), null, 2) + '\n');
 const catalog = JSON.parse(fs.readFileSync('src/app/prototype/component-fusion/_catalog-data.json', 'utf8'));
 const active = catalog.items.filter(item => item.mode !== 'defer');

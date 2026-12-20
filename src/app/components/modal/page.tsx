@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { ConfirmationDialog, type ConfirmationDialogColor } from "@aideui/core";
+import { ApiBlock, DocExample } from "../_doc-blocks";
+import { Modal, Button, ConfirmationDialog, type ConfirmationDialogColor } from "@aideui/core";
 import {
   DangerBold,
   PlainBold,
@@ -262,13 +263,130 @@ const PROPS: ApiTableRow[] = [
   },
 ];
 
+function AgentDialogDemo() {
+  const initial = [
+    { id: 1, name: "更新日志助手", instructions: "汇总上周合并的请求，按业务模块分组，跳过依赖升级。" },
+    { id: 2, name: "工单分析助手", instructions: "按优先级汇总未解决的工单，并标出阻塞原因。" },
+  ];
+  const [agents, setAgents] = useState(initial);
+  const [draft, setDraft] = useState(initial[0]);
+  const [editing, setEditing] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [notice, setNotice] = useState("");
+  const field = "mt-1 w-full rounded-lg border border-fg-grey-200 bg-background p-2 text-sm text-fg-black focus-visible:outline-fg-blue";
+  return <div className="w-full max-w-md space-y-3 text-sm text-fg-black">
+    <div className="flex justify-between text-xs">
+      <strong>智能体 · {agents.length}</strong>
+      <button type="button" className="underline" onClick={() => { setAgents(initial); setNotice("已重置示例"); }}>重置</button>
+    </div>
+    {agents.map(agent => <div key={agent.id} className="flex items-center gap-2 rounded-xl bg-fg-grey-50 p-3">
+      <span className="min-w-0 flex-1 truncate">{agent.name}</span>
+      <button type="button" aria-label={"编辑" + agent.name} className="p-1" onClick={() => { setDraft(agent); setEditing(true); }}>编辑</button>
+      <button type="button" aria-label={"删除" + agent.name} className="p-1 text-fg-red" onClick={() => { setDraft(agent); setRemoving(true); }}>删除</button>
+    </div>)}
+    <p role="status" className="text-xs text-fg-grey-800">{notice}</p>
+    <Modal mobileSheet open={editing} onOpenChange={setEditing} title="编辑智能体" footer={<>
+      <Button size="sm" variant="secondary" onClick={() => setEditing(false)}>取消</Button>
+      <Button size="sm" disabled={!draft.name.trim() || !draft.instructions.trim()} onClick={() => {
+        setAgents(agents.map(agent => agent.id === draft.id ? { ...draft, name: draft.name.trim() } : agent));
+        setEditing(false);
+        setNotice("已保存，下次运行时生效");
+      }}>保存</Button>
+    </>}>
+      <div className="space-y-4 p-1 text-sm">
+        <p className="text-fg-grey-800">更改将在下次运行时生效。</p>
+        <label className="block">名称<input className={field} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
+        <label className="block">指令<textarea rows={4} className={field} value={draft.instructions} onChange={e => setDraft({ ...draft, instructions: e.target.value })} /></label>
+        <details>
+          <summary className="cursor-pointer text-fg-grey-800">查看指令示例</summary>
+          {["筛选上周一到周日的已合并请求。", "按产品、研发、运营三个模块归类。", "为每组写一句面向用户的摘要。", "保留每项变更的原始链接。", "标出不兼容的改动和迁移步骤。", "用表格汇总负责人和发布日期。"].map(line =>
+            <p key={line} className="my-3 rounded-lg bg-fg-grey-50 p-4">{line}</p>)}
+        </details>
+      </div>
+    </Modal>
+    <ConfirmationDialog color="red" title={"删除“" + draft.name + "”？"} description="该智能体及其指令将从当前列表中移除。"
+      open={removing} onOpenChange={setRemoving} onConfirm={() => {
+        setAgents(agents.filter(agent => agent.id !== draft.id));
+        setRemoving(false);
+        setNotice("已删除 " + draft.name);
+      }} />
+  </div>;
+}
+
+const CODE_AGENT_MODAL = `"use client";
+import { useState } from "react";
+import { Button, Modal, ConfirmationDialog } from "@aideui/core";
+
+export default function AgentDialogDemo() {
+  const initial = [
+    { id: 1, name: "更新日志助手", instructions: "汇总上周合并的请求，按业务模块分组，跳过依赖升级。" },
+    { id: 2, name: "工单分析助手", instructions: "按优先级汇总未解决的工单，并标出阻塞原因。" },
+  ];
+  const [agents, setAgents] = useState(initial);
+  const [draft, setDraft] = useState(initial[0]);
+  const [editing, setEditing] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [notice, setNotice] = useState("");
+  const field = "mt-1 w-full rounded-lg border border-fg-grey-200 bg-background p-2 text-sm text-fg-black focus-visible:outline-fg-blue";
+  return <div className="w-full max-w-md space-y-3 text-sm text-fg-black">
+    <div className="flex justify-between text-xs">
+      <strong>智能体 · {agents.length}</strong>
+      <button type="button" className="underline" onClick={() => { setAgents(initial); setNotice("已重置示例"); }}>重置</button>
+    </div>
+    {agents.map(agent => <div key={agent.id} className="flex items-center gap-2 rounded-xl bg-fg-grey-50 p-3">
+      <span className="min-w-0 flex-1 truncate">{agent.name}</span>
+      <button type="button" aria-label={"编辑" + agent.name} className="p-1" onClick={() => { setDraft(agent); setEditing(true); }}>编辑</button>
+      <button type="button" aria-label={"删除" + agent.name} className="p-1 text-fg-red" onClick={() => { setDraft(agent); setRemoving(true); }}>删除</button>
+    </div>)}
+    <p role="status" className="text-xs text-fg-grey-800">{notice}</p>
+    <Modal mobileSheet open={editing} onOpenChange={setEditing} title="编辑智能体" footer={<>
+      <Button size="sm" variant="secondary" onClick={() => setEditing(false)}>取消</Button>
+      <Button size="sm" disabled={!draft.name.trim() || !draft.instructions.trim()} onClick={() => {
+        setAgents(agents.map(agent => agent.id === draft.id ? { ...draft, name: draft.name.trim() } : agent));
+        setEditing(false);
+        setNotice("已保存，下次运行时生效");
+      }}>保存</Button>
+    </>}>
+      <div className="space-y-4 p-1 text-sm">
+        <p className="text-fg-grey-800">更改将在下次运行时生效。</p>
+        <label className="block">名称<input className={field} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
+        <label className="block">指令<textarea rows={4} className={field} value={draft.instructions} onChange={e => setDraft({ ...draft, instructions: e.target.value })} /></label>
+        <details>
+          <summary className="cursor-pointer text-fg-grey-800">查看指令示例</summary>
+          {["筛选上周一到周日的已合并请求。", "按产品、研发、运营三个模块归类。", "为每组写一句面向用户的摘要。", "保留每项变更的原始链接。", "标出不兼容的改动和迁移步骤。", "用表格汇总负责人和发布日期。"].map(line =>
+            <p key={line} className="my-3 rounded-lg bg-fg-grey-50 p-4">{line}</p>)}
+        </details>
+      </div>
+    </Modal>
+    <ConfirmationDialog color="red" title={"删除“" + draft.name + "”？"} description="该智能体及其指令将从当前列表中移除。"
+      open={removing} onOpenChange={setRemoving} onConfirm={() => {
+        setAgents(agents.filter(agent => agent.id !== draft.id));
+        setRemoving(false);
+        setNotice("已删除 " + draft.name);
+      }} />
+  </div>;
+}`;
+
 export default function ModalCasePage() {
   return (
     <div className="flex flex-col gap-10">
       <PageHeading
-        title="确认弹窗"
-        hint="在删除、发送等重要操作前说明结果并请求确认。"
+        title="弹窗与确认"
+        hint="在弹窗内编辑内容，删除前单独确认影响。"
       />
+
+      <Section title="编辑与删除" description="手机上从底部展开。展开指令示例可以检查长内容滚动，标题和操作按钮保持可见。">
+        <DocExample id="modal" title="编辑弹窗（Modal）" summary="保存后更新当前示例。按 Esc 放弃编辑，删除需单独确认。" code={CODE_AGENT_MODAL} minHeight={230}>
+          <AgentDialogDemo />
+        </DocExample>
+        <ApiBlock id="modal" title="Modal" rows={[
+          { attr: "open", type: "boolean", defaultValue: "—", description: "控制弹窗显示。" },
+          { attr: "onOpenChange", type: "(open: boolean) => void", defaultValue: "—", description: "响应关闭、遮罩点击或 Esc。" },
+          { attr: "title", type: "string", defaultValue: "—", description: "标题和无障碍名称。" },
+          { attr: "children / footer", type: "ReactNode", defaultValue: "—", description: "正文与底部操作区。" },
+          { attr: "mobileSheet", type: "boolean", defaultValue: "false", description: "在小于 40rem 的屏幕上将标准弹窗贴到底部。" },
+        ]} />
+      </Section>
 
       <Section
         title="ConfirmationDialog"

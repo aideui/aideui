@@ -1,4 +1,5 @@
 import Link from "next/link";
+import blockRegistry from "@/blocks/registry.json";
 import { DocArticle, DocHeader } from "../_shared";
 import { Callout, Code, Step, Steps } from "../_ui";
 import { coreVersion, nodeRequirement, repoNext } from "../_versions";
@@ -102,7 +103,7 @@ export default function QuickStartPage() {
           <h2 className="text-2xl font-semibold leading-8 text-fg-black">下一步</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { href: "/blocks", title: "页面组件", body: "70 个整页区块，一条命令复制进项目。" },
+              { href: "/blocks", title: "页面组件", body: `${blockRegistry.length} 个整页区块，一条命令复制进项目。` },
               { href: "/templates", title: "后台模板", body: "CRM、电商、财务等完整后台，直接点开体验。" },
               { href: "/docs/theme", title: "主题定制", body: "换主色、圆角和字体，生成一段 CSS。" },
               { href: "/docs/ui-for-agents", title: "前端设计 Skill", body: "让编码助手按同一套规范写页面。" },

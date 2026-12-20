@@ -109,6 +109,7 @@ export function SelectOption(props: SelectOptionProps) {
   const attachTrigger = useCallback((node: HTMLElement | null) => { triggerRef.current = node; }, []);
   const contentRef = useRef<HTMLDivElement>(null);
   const triggerId = useId();
+  const errorId = useId();
   const reduced = useReducedMotion(motion);
   const effectiveMotion = reduced ? "none" : motion;
   const accent = formAccents[color];
@@ -184,6 +185,7 @@ export function SelectOption(props: SelectOptionProps) {
       label={label}
       headerAction={headerAction}
       errorMessage={errorMessage}
+      errorId={errorId}
       showError={isError}
       inputId={triggerId}
       display="inline-flex"
@@ -209,6 +211,7 @@ export function SelectOption(props: SelectOptionProps) {
             nativeButton={false}
             render={<div />}
             aria-label={label ?? placeholder}
+            aria-describedby={isError && errorMessage ? errorId : undefined}
             aria-invalid={isError}
             aria-disabled={isDisabled}
             data-motion={effectiveMotion}
@@ -283,14 +286,15 @@ export function SelectOption(props: SelectOptionProps) {
                 }}
                 className="forge-popup flex w-max min-w-(--anchor-width) max-w-(--available-width) max-h-[min(var(--available-height),15rem)] py-2 bg-background rounded-xl outline outline-1 outline-offset-[-1px] outline-fg-grey-100 shadow-[0px_4px_30px_0px_rgba(77,84,100,0.05)] overflow-hidden"
               >
-                <SelectPrimitive.List className="flex-1 flex flex-col overflow-y-auto overscroll-contain outline-none">
+                <SelectPrimitive.List data-motion={effectiveMotion} className="forge-motion-menu relative flex-1 flex flex-col overflow-y-auto overscroll-contain outline-none">
+                  <SelectHighlight />
                   {options.length === 0 && <div className="px-4 py-3 text-sm leading-5 tracking-fg text-fg-grey-500">{emptyLabel}</div>}
                   {options.map((item) => (
                     <SelectPrimitive.Item
                       key={item.value}
                       value={item.value}
                       label={item.label}
-                      className={cn("group flex w-full shrink-0 cursor-pointer items-center gap-2 px-4 text-left outline-none data-highlighted:bg-fg-grey-100", item.description ? "min-h-12 py-2" : "h-12 py-3")}
+                      className={cn("group flex w-full shrink-0 cursor-pointer items-center gap-2 px-4 text-left outline-none", item.description ? "min-h-12 py-2" : "h-12 py-3")}
                     >
                       {isImage && item.image ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
@@ -319,4 +323,29 @@ export function SelectOption(props: SelectOptionProps) {
       </div>
     </FieldFrame>
   );
+}
+
+// Observe Base UI's keyboard and pointer highlight without taking over list navigation.
+function SelectHighlight() {
+  const layer = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const element = layer.current;
+    const list = element?.parentElement;
+    if (!element || !list) return;
+    const measure = () => {
+      const item = list.querySelector<HTMLElement>("[role=option][data-highlighted]");
+      element.style.visibility = item ? "visible" : "hidden";
+      if (!item) return;
+      element.style.setProperty("--forge-indicator-y", item.offsetTop + "px");
+      element.style.setProperty("--forge-indicator-height", item.offsetHeight + "px");
+      element.style.setProperty("--forge-indicator-width", "100%");
+    };
+    measure();
+    const observer = new list.ownerDocument.defaultView!.MutationObserver(measure);
+    observer.observe(list, { subtree: true, childList: true, attributeFilter: ["data-highlighted"] });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    resize?.observe(list);
+    return () => { observer.disconnect(); resize?.disconnect(); };
+  }, []);
+  return <span ref={layer} aria-hidden className="forge-moving-indicator bg-fg-grey-100" />;
 }

@@ -1,3 +1,6 @@
+import { RunActionsDemo } from "./_run-actions";
+import { SegmentDemo } from "./_segments";
+import { ButtonFeedback } from "./_button-feedback";
 import { Button, IconButton, StyledLink, ButtonGroup, SplitButton } from "@aideui/core";
 import {
   StarLinear,
@@ -11,6 +14,39 @@ import {
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample } from "../_doc-blocks";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
+
+const CODE_RUNACTIONS = `"use client";
+import { useState } from "react";
+import { TooltipGroup, Tooltip, IconButton } from "@aideui/core";
+import { MagniferLinear, FilterLinear, PenLinear, AddCircleLinear, CopyLinear, LikeLinear, RestartCircleLinear, MenuDotsLinear } from "@aideui/core/icons";
+
+export default function RunActionsDemo() {
+  const [pressed, setPressed] = useState<string[]>([]);
+  const [feedback, setFeedback] = useState("");
+  const actions = [
+    ["搜索", MagniferLinear], ["筛选", FilterLinear], ["编辑", PenLinear], ["新建运行", AddCircleLinear],
+    ["复制摘要", CopyLinear], ["有帮助", LikeLinear], ["重新运行", RestartCircleLinear], ["更多操作", MenuDotsLinear],
+  ] as const;
+  function row(start: number) {
+    return <div className="flex flex-wrap gap-1">{actions.slice(start, start + 4).map(([label, Icon]) => {
+      const toggle = label === "筛选" || label === "有帮助";
+      const active = pressed.includes(label);
+      return <Tooltip key={label} content={label}>
+        <IconButton shape="square" color="blue" size={start ? "sm" : "md"} aria-label={label}
+          variant={label === "新建运行" ? "primary" : active || label === "编辑" ? "secondary" : "ghost"}
+          active={toggle ? active : undefined} onClick={() => {
+            if (toggle) setPressed(active ? pressed.filter(item => item !== label) : [...pressed, label]);
+            setFeedback((active ? "取消" : "") + label);
+          }}><Icon size={18} /></IconButton>
+      </Tooltip>;
+    })}</div>;
+  }
+  return <TooltipGroup><div className="grid w-full max-w-md gap-4 rounded-xl border border-fg-grey-200 p-4 text-sm">
+    <div className="flex flex-wrap items-center justify-between gap-2"><strong>运行记录 · 24</strong>{row(0)}</div>
+    <div><strong>客服工单摘要</strong><p className="mt-1 text-fg-grey-700">已整理 36 条工单，其中 8 条涉及导出超时。</p></div>
+    <div className="flex flex-wrap items-center justify-between gap-2">{row(4)}<span role="status">{feedback}</span></div>
+  </div></TooltipGroup>;
+}`;
 
 const CODE_IMPORT = `import { Button, IconButton, StyledLink, ButtonGroup, SplitButton } from "@aideui/core";`;
 
@@ -31,6 +67,9 @@ const CODE_BUTTON_COLORS = `<Button color="purple">紫色</Button>
 const CODE_BUTTON_VARIANTS = `<Button variant="primary">主要按钮</Button>
 <Button variant="secondary">次要按钮</Button>
 <Button variant="tertiary">轻量按钮</Button>
+<Button variant="ghost">取消</Button>
+<Button color="red" variant="secondary" className="text-fg-red-800!" iconLeft={<TrashBinTrashLinear size={16} />}>删除</Button>
+<ButtonFeedback />
 <Button variant="hold" color="red">按住确认</Button>
 <Button variant="unstyled" className="rounded-lg border border-fg-grey-200 px-3 py-2 text-sm font-semibold text-fg-blue hover:bg-fg-grey-50">自定义外观</Button>`;
 
@@ -41,8 +80,40 @@ const CODE_BUTTON_DISABLED = `<Button disabled>禁用</Button>
 <Button variant="secondary" disabled>禁用</Button>
 <Button variant="tertiary" disabled>禁用</Button>`;
 
-const CODE_BUTTON_ALL = `import { Button } from "@aideui/core";
-import { StarLinear, ArrowRightLinear } from "@aideui/core/icons";
+const CODE_BUTTON_ALL = `"use client";
+
+import { useEffect, useState } from "react";
+import { Button } from "@aideui/core";
+import { StarLinear, ArrowRightLinear, TrashBinTrashLinear, CopyLinear } from "@aideui/core/icons";
+
+export function ButtonFeedback() {
+  const [copy, setCopy] = useState<"idle" | "success" | "error">("idle");
+  const [upload, setUpload] = useState<"idle" | "loading" | "success">("idle");
+  useEffect(() => {
+    if (upload === "idle") return;
+    const timer = setTimeout(() => setUpload(upload === "loading" ? "success" : "idle"), 1800);
+    return () => clearTimeout(timer);
+  }, [upload]);
+  useEffect(() => {
+    if (copy === "idle") return;
+    const timer = setTimeout(() => setCopy("idle"), 1800);
+    return () => clearTimeout(timer);
+  }, [copy]);
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopy("success");
+    } catch {
+      setCopy("error");
+    }
+  }
+  return <>
+    <Button variant="tertiary" color="grey" iconLeft={<CopyLinear size={16} />} onClick={copyLink}
+      result={copy} resultLabel={copy === "success" ? "已复制" : "复制失败"}>复制链接</Button>
+    <Button loading={upload === "loading"} loadingLabel={<span className="forge-text-shimmer">上传中…</span>}
+      result={upload === "success" ? "success" : "idle"} resultLabel="已上传" onClick={() => setUpload("loading")}>上传文件</Button>
+  </>;
+}
 
 export default function ButtonExamples() {
   return (
@@ -83,9 +154,9 @@ const BUTTON_PROPS: ApiTableRow[] = [
   },
   {
     attr: "variant",
-    type: "'primary' | 'secondary' | 'tertiary' | 'hold' | 'unstyled'",
+    type: "'primary' | 'secondary' | 'tertiary' | 'ghost' | 'hold' | 'unstyled'",
     defaultValue: "'primary'",
-    description: "实底、浅底、描边、长按确认或自定义外观。unstyled 仅渲染子内容，保留原生按钮行为和禁用状态，颜色、尺寸和图标槽不生效。",
+    description: "实底、浅底、描边、透明底、长按确认或自定义外观。ghost 使用中性文字。unstyled 仅渲染子内容，保留原生按钮行为和禁用状态，颜色、尺寸和图标槽不生效。",
   },
   {
     attr: "size",
@@ -186,14 +257,14 @@ const ICONBUTTON_PROPS: ApiTableRow[] = [
   },
 ];
 
-const CODE_LINK_USAGE = `<StyledLink href="#">链接</StyledLink>
-<StyledLink href="#" color="blue">蓝色链接</StyledLink>
-<StyledLink href="#" color="green">绿色链接</StyledLink>`;
+const CODE_LINK_USAGE = `<StyledLink href="#api-styledlink">链接参数</StyledLink>
+<StyledLink href="#button" color="blue">按钮示例</StyledLink>
+<StyledLink href="#segments" color="green">分段控件</StyledLink>`;
 
-const CODE_LINK_ICON = `<StyledLink href="#" iconRight={<ArrowRightLinear size={16} />}>查看详情</StyledLink>
-<StyledLink href="#" color="blue" iconLeft={<AddCircleLinear size={16} />}>添加项目</StyledLink>`;
+const CODE_LINK_ICON = `<StyledLink href="#runactions" iconRight={<ArrowRightLinear size={16} />}>查看运行操作</StyledLink>
+<StyledLink href="#iconbutton" color="blue" iconLeft={<AddCircleLinear size={16} />}>图标按钮</StyledLink>`;
 
-const CODE_LINK_DISABLED = `<StyledLink href="#" disabled>禁用</StyledLink>`;
+const CODE_LINK_DISABLED = `<StyledLink href="#api-styledlink" disabled>禁用</StyledLink>`;
 
 const CODE_LINK_ALL = `${CODE_LINK_USAGE}
 ${CODE_LINK_ICON}
@@ -244,6 +315,34 @@ const LINK_PROPS: ApiTableRow[] = [
   },
 ];
 
+const CODE_SEGMENTS = `"use client";
+import { useState } from "react";
+import { ButtonGroup } from "@aideui/core";
+import { ListCheckLinear, WidgetLinear, CalendarLinear } from "@aideui/core/icons";
+
+export default function SegmentDemo() {
+  const [view, setView] = useState(2);
+  const [layout, setLayout] = useState(1);
+  const [plan, setPlan] = useState(1);
+  return <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-fg-grey-200 bg-background p-3 text-xs text-fg-grey-800">
+    <div className="space-y-2">
+      <p>工作台</p>
+      <ButtonGroup ariaLabel="工作台" color="black" draggable activeIndex={view} onChange={setView}
+        items={[{ label: "概览" }, { label: "分析" }, { label: "报告" }, { label: "通知", count: 3 }]} />
+    </div>
+    <div className="space-y-2 border-t border-fg-grey-200 pt-3">
+      <p>布局</p>
+      <ButtonGroup ariaLabel="布局" draggable variant="raised" activeIndex={layout} onChange={setLayout}
+        items={[{ label: "列表", icon: <ListCheckLinear /> }, { label: "看板", icon: <WidgetLinear /> }, { label: "日历", icon: <CalendarLinear /> }]} />
+    </div>
+    <div className="space-y-2 border-t border-fg-grey-200 pt-3">
+      <p>计费周期</p>
+      <ButtonGroup ariaLabel="计费周期" draggable variant="underline" activeIndex={plan} onChange={setPlan}
+        items={[{ label: "按月" }, { label: "按年", badge: "节省 20%" }]} />
+    </div>
+  </div>;
+}`;
+
 const CODE_BUTTONGROUP_USAGE = `<ButtonGroup
   activeIndex={1}
   items={[
@@ -266,11 +365,13 @@ const BUTTONGROUP_ITEMS = [
 ];
 
 const BUTTONGROUP_PROPS: ApiTableRow[] = [
+  { attr: "draggable", type: "boolean", defaultValue: "false", description: "拖动时预览，松开后选择，取消拖动则恢复。" },
+  { attr: "variant", type: "'default' | 'raised' | 'underline'", defaultValue: "'default'", description: "默认、浮起或下划线样式。" },
   {
     attr: "items",
-    type: "{ label: string }[]",
+    type: "ButtonGroupItem[]",
     defaultValue: "—",
-    description: "分段按钮列表。",
+    description: "每项提供 label，可加 icon、count 或 badge。",
   },
   {
     attr: "activeIndex",
@@ -370,7 +471,7 @@ export default function ButtonLinkCasePage() {
         <SubSection title="导入" stack>
           <CodeBlock code={CODE_IMPORT} />
         </SubSection>
-        <DocExample id="button" title="Button" summary="比较尺寸、颜色和五种样式。按住红色按钮确认，再点击可撤销；自定义外观由 className 控制。" code={CODE_BUTTON_ALL}>
+        <DocExample id="button" title="Button" summary="比较尺寸、颜色和六种样式。按住红色按钮确认，再点击可撤销。复制链接会写入剪贴板。上传仅模拟加载与完成状态。" code={CODE_BUTTON_ALL}>
           <div className="flex w-full flex-col items-center gap-4">
             <div className="flex flex-wrap justify-center gap-3">
               <Button size="sm">小</Button>
@@ -388,10 +489,13 @@ export default function ButtonLinkCasePage() {
               <Button color="grey">灰色</Button>
               <Button color="black">黑色</Button>
             </div>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="flex w-full min-w-0 flex-wrap justify-center gap-3">
               <Button variant="primary">主要按钮</Button>
               <Button variant="secondary">次要按钮</Button>
               <Button variant="tertiary">轻量按钮</Button>
+              <Button variant="ghost">取消</Button>
+              <Button color="red" variant="secondary" className="text-fg-red-800!" iconLeft={<TrashBinTrashLinear size={16} />}>删除</Button>
+              <ButtonFeedback />
               <Button variant="hold" color="red">按住确认</Button>
               <Button variant="unstyled" className="rounded-lg border border-fg-grey-200 px-3 py-2 text-sm font-semibold text-fg-blue hover:bg-fg-grey-50">自定义外观</Button>
               <Button iconLeft={<StarLinear size={16} />}>收藏</Button>
@@ -418,13 +522,19 @@ export default function ButtonLinkCasePage() {
         </DocExample>
         <DocExample id="styledlink" title="StyledLink" summary="默认、蓝色、绿色、左右图标和禁用。" code={CODE_LINK_ALL} minHeight={140}>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <StyledLink href="#">链接</StyledLink>
-            <StyledLink href="#" color="blue">蓝色链接</StyledLink>
-            <StyledLink href="#" color="green">绿色链接</StyledLink>
-            <StyledLink href="#" iconRight={<ArrowRightLinear size={16} />}>查看详情</StyledLink>
-            <StyledLink href="#" color="blue" iconLeft={<AddCircleLinear size={16} />}>添加项目</StyledLink>
-            <StyledLink href="#" disabled>禁用</StyledLink>
+            <StyledLink href="#api-styledlink">链接参数</StyledLink>
+            <StyledLink href="#button" color="blue">按钮示例</StyledLink>
+            <StyledLink href="#segments" color="green">分段控件</StyledLink>
+            <StyledLink href="#runactions" iconRight={<ArrowRightLinear size={16} />}>查看运行操作</StyledLink>
+            <StyledLink href="#iconbutton" color="blue" iconLeft={<AddCircleLinear size={16} />}>图标按钮</StyledLink>
+            <StyledLink href="#api-styledlink" disabled>禁用</StyledLink>
           </div>
+        </DocExample>
+        <DocExample id="runactions" apiId="iconbutton" title="运行操作" summary="悬停或聚焦查看名称。筛选和点赞保留选中状态，其余操作在示例内显示反馈。" code={CODE_RUNACTIONS} minHeight={260}>
+            <RunActionsDemo />
+          </DocExample>
+          <DocExample id="segments" apiId="buttongroup" title="分段控件（ButtonGroup）" summary="点击或拖动滑块切换选项，也可使用方向键。三个示例分别展示计数、图标和优惠标签。" code={CODE_SEGMENTS} minHeight={320}>
+          <SegmentDemo />
         </DocExample>
         <DocExample id="buttongroup" title="ButtonGroup" summary="默认外形，再加上圆角和胶囊。" code={CODE_BUTTONGROUP_ALL} minHeight={140}>
           <div className="flex flex-wrap items-center justify-center gap-4">

@@ -34,10 +34,29 @@ const click=async el=>{
   await act(async()=>el.click());
 };
 function checkDocumentation(doc,route){
-  const ids=route==="/components/table"?["datatable","fullwidthtable"]:route==="/components/button-link"?["button"]:[];
+  const ids = {
+    "/components/table": ["datatable", "fullwidthtable", "spreadsheettable"],
+    "/components/button-link": ["button", "segments", "runactions"],
+    "/components/pagination-stepper": ["setupform", "runpages"],
+    "/components/tooltip": ["runtools"],
+    "/components/tab": ["runfilters"],
+    "/components/page-header": ["runpath"],
+    "/components/input-field": ["alerts", "invitees", "contextnotes", "workfields", "agentfields", "modelselect", "preferences", "agentcolor", "scheduletime", "combobox", "datepicker", "daterangepicker", "numberfield", "otpcompact"],
+    "/components/menu": ["contextmenu", "dropdownmenu", "filtermenu", "digest", "profilemenu"],
+    "/components/modal": ["modal"],
+    "/components/feedback": ["checkspin", "emptystate", "notificationstack", "recentruns"],
+    "/components/other-widget": ["historylines", "hovercard", "kbd", "answerrating", "sources", "reviewcode"],
+    "/components/calendar": ["fullcalendar"],
+    "/components/card": ["surfacecard"],
+  }[route] ?? [];
   for(const id of ids){
     const code=[...doc.querySelectorAll("#"+id+" pre code .whitespace-pre")].map(el=>el.textContent.trimEnd()).join("\n");
     assert.match(code,/export default function/);
+    if (["fullcalendar", "surfacecard", "combobox", "contextmenu", "spreadsheettable", "datepicker", "daterangepicker", "modal", "dropdownmenu", "emptystate", "hovercard", "kbd", "filtermenu", "numberfield", "otpcompact", "notificationstack", "digest", "profilemenu", "answerrating", "segments", "sources", "recentruns", "setupform", "scheduletime", "runfilters", "runtools", "runpath", "preferences", "agentcolor", "reviewcode", "agentfields", "modelselect", "runactions", "runpages", "alerts", "invitees", "contextnotes", "workfields", "checkspin", "historylines"].includes(id)) {
+      const source = fs.readFileSync(id === "runactions" ? "src/app/components/button-link/_run-actions.tsx" : id === "segments" ? "src/app/components/button-link/_segments.tsx" : ["checkspin", "invitees", "historylines", "emptystate", "hovercard", "kbd", "notificationstack", "recentruns", "scheduletime"].includes(id) ? "src/app/components/_admin-kit-examples.tsx" : "src/app" + route + "/page.tsx", "utf8");
+      const example = code.slice(code.indexOf("export default function")).replace("export default ", "");
+      assert.ok(source.includes((["segments", "runactions"].includes(id) ? "\nexport " : "\n") + example.trim() + "\n"), id + " example must match the rendered function");
+    }
     snippets.set(path.resolve("core/tmp/doc-"+id+".tsx"),code);
   }
   if(route==="/components/table"){
@@ -58,6 +77,9 @@ function checkDocumentation(doc,route){
     assert.match(api(doc,"fullwidthtable").onRowCountChange[0],/=> void/);
   }
   if(route==="/components/button-link"){
+    const demos = [...doc.querySelectorAll("#styledlink a")].filter(link => !link.closest("h2,h3"));
+    assert.ok(demos.length >= 5);
+    for(const link of demos) assert.ok(doc.getElementById(link.hash.slice(1)), link.textContent);
     const variants=api(doc,"button").variant[0];
     for(const variant of ["primary","secondary","tertiary","hold","unstyled"])assert.ok(variants.includes("'"+variant+"'"));
     assert.ok(doc.querySelector("#button .forge-hold-trigger"));
@@ -173,8 +195,8 @@ for(const [i,{route}] of pages.entries()){
   });
 }
 
-test("the displayed table and button examples compile as separate consumer modules",()=>{
-  assert.equal(snippets.size,3);
+test("the displayed interactive examples compile as separate consumer modules",()=>{
+  assert.equal(snippets.size,43);
   const options={strict:true,noEmit:true,skipLibCheck:true,types:[],jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler};
   const host=ts.createCompilerHost(options);
   const read=host.readFile;

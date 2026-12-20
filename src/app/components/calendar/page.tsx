@@ -8,6 +8,7 @@ import {
   EventCard,
   SmallCalendar,
   FullCalendar,
+  type CalendarEvent,
 } from "@aideui/core";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
@@ -57,7 +58,36 @@ const CODE_SMALL_USAGE = `<SmallCalendar
   events={events}
 />`;
 
-const CODE_FULL_USAGE = `<FullCalendar view="month" color="blue" events={events} />`;
+const CODE_FULL_USAGE = `"use client";
+import { useState } from "react";
+import { FullCalendar, type CalendarEvent } from "@aideui/core";
+
+export default function MeetingCalendar() {
+  const [joined, setJoined] = useState("");
+  const people = [
+    { name: "林悦", src: "/images/blocks/people/lin-yue.jpg" },
+    { name: "周远", src: "/images/blocks/people/zhou-yuan.jpg" },
+    { name: "苏婉清", src: "/images/blocks/people/su-wanqing.jpg" },
+  ];
+  const meetings: CalendarEvent[] = [
+    { day: 2, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
+    { day: 2, hour: 10, label: "迭代规划", color: "purple", durationMinutes: 90, attendees: people },
+    { day: 3, hour: 9, minute: 30, label: "专注时间", color: "black", durationMinutes: 85 },
+    { day: 3, hour: 11, minute: 30, label: "客户回访", color: "cyan", attendees: people.slice(1) },
+    { day: 4, hour: 10, label: "设计评审", color: "green", attendees: people.slice(0, 2) },
+    { day: 4, hour: 11, minute: 30, label: "新人培训", color: "purple", attendees: people.slice(1) },
+    { day: 5, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
+    { day: 5, hour: 11, label: "产品面试", color: "yellow", durationMinutes: 90, attendees: people.slice(0, 1) },
+    { day: 6, hour: 10, label: "投资人沟通", color: "red", attendees: people.slice(1) },
+  ];
+  const events = meetings.map(m => m.attendees ? { ...m, onJoin: () => setJoined(m.label) } : m);
+  return <div className="w-full min-w-0 space-y-2">
+    <p role="status" className="text-xs text-fg-grey-800">
+      {joined ? "模拟入会 · " + joined : "演示时间固定在 2026 年 2 月 4 日 11:20，入会仅作模拟。"}
+    </p>
+    <FullCalendar schedule view="week" events={events} now={new Date(2026, 1, 4, 11, 20)} />
+  </div>;
+}`;
 
 const EVENTTAG_PROPS: ApiTableRow[] = [
   { attr: "label", type: "string", defaultValue: "—", description: "事件文案。" },
@@ -69,6 +99,7 @@ const EVENTTAG_PROPS: ApiTableRow[] = [
 ];
 
 const DAYCELL_PROPS: ApiTableRow[] = [
+  { attr: "onDayClick", type: "() => void", defaultValue: "—", description: "点击日期格时触发。" },
   { attr: "day", type: "number", defaultValue: "—", description: "日期数字。" },
   { attr: "isToday / isSelected / isOtherMonth", type: "boolean", defaultValue: "false", description: "三个互斥态：今日圆点 / 选中浅底 / 非本月斜纹背景。" },
   { attr: "events", type: "{ label, color, avatar? }[]", defaultValue: "[]", description: "当日事件列表（EventTag 风格）。" },
@@ -92,8 +123,13 @@ const SMALL_PROPS: ApiTableRow[] = [
 ];
 
 const FULL_PROPS: ApiTableRow[] = [
-  { attr: "view", type: "'month' | 'week' | 'day'", defaultValue: "'month'", description: "初始视图。传入 onViewChange 后由外部控制；否则用户改下拉框后由组件自己记住。" },
-  { attr: "onViewChange", type: "(view: 'month' | 'week' | 'day') => void", defaultValue: "—", description: "切换月、周、日时通知外部更新 view。" },
+  { attr: "schedule", type: "boolean", defaultValue: "false", description: "会议模式按分钟布置日视图和周视图。点击日期或会议查看当日日程，月视图点击日期进入日视图。" },
+  { attr: "now", type: "Date", defaultValue: "本地时间", description: "固定演示时钟，同时决定今天和当前时间线。" },
+  { attr: "events[].minute / durationMinutes", type: "number", defaultValue: "0 / 60", description: "开始分钟和持续分钟数，跨日时仅显示当天部分。" },
+  { attr: "events[].attendees", type: "{ name: string; src?: string }[]", defaultValue: "—", description: "会议头像和当日详情中的参会名单。" },
+  { attr: "events[].joinUrl / onJoin", type: "string / () => void", defaultValue: "—", description: "会议链接或入会回调。两者同时提供时优先使用回调。" },
+  { attr: "view", type: "'year' | 'month' | 'week' | 'day'", defaultValue: "'month'", description: "初始视图。传入 onViewChange 后由外部控制；否则用户改下拉框后由组件自己记住。" },
+  { attr: "onViewChange", type: "(view: 'year' | 'month' | 'week' | 'day') => void", defaultValue: "—", description: "切换年、月、周、日时通知外部更新 view。" },
   { attr: "color", type: "'purple' | 'blue' | 'black'", defaultValue: "'blue'", description: "今天和表头的主色。" },
   { attr: "year / month / day", type: "number", defaultValue: "今天", description: "未操作前使用这些日期。点击上一页、下一页或「今天」后，由组件记住新位置。周视图每次移动 7 天，日视图移动 1 天，月视图移动 1 个月并避开不存在的日期。day 超出当月天数时落到当月最后一天。" },
   { attr: "events", type: "CalendarEvent[]", defaultValue: "[]", description: "事件数组（day / year? / month? / label / color / avatar? / hour?）。按本地日期精确匹配，跨月、跨年翻页也一致。year、month 不传时归属初始年月（year / month 属性，否则客户端今天所在月），翻页后不会套到别的月份；month 从 0 开始，与 year / month 属性相同。不存在的日期（如 2 月 30 日）不显示。" },
@@ -115,12 +151,32 @@ const smallEvents = [
   { day: 11, title: "迭代评审", timeRange: "09:00-10:00", color: "blue" as const, avatars },
 ];
 
-const fullEvents = [
-  { day: 2, label: "会议", color: "purple" as const, avatar: "https://i.pravatar.cc/24?u=1" },
-  { day: 10, label: "迭代", color: "green" as const, avatar: "https://i.pravatar.cc/24?u=2" },
-  { day: 15, label: "评审", color: "red" as const, avatar: "https://i.pravatar.cc/24?u=3" },
-  { day: 22, label: "1:1", color: "blue" as const, avatar: "https://i.pravatar.cc/24?u=4" },
-];
+function MeetingCalendar() {
+  const [joined, setJoined] = useState("");
+  const people = [
+    { name: "林悦", src: "/images/blocks/people/lin-yue.jpg" },
+    { name: "周远", src: "/images/blocks/people/zhou-yuan.jpg" },
+    { name: "苏婉清", src: "/images/blocks/people/su-wanqing.jpg" },
+  ];
+  const meetings: CalendarEvent[] = [
+    { day: 2, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
+    { day: 2, hour: 10, label: "迭代规划", color: "purple", durationMinutes: 90, attendees: people },
+    { day: 3, hour: 9, minute: 30, label: "专注时间", color: "black", durationMinutes: 85 },
+    { day: 3, hour: 11, minute: 30, label: "客户回访", color: "cyan", attendees: people.slice(1) },
+    { day: 4, hour: 10, label: "设计评审", color: "green", attendees: people.slice(0, 2) },
+    { day: 4, hour: 11, minute: 30, label: "新人培训", color: "purple", attendees: people.slice(1) },
+    { day: 5, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
+    { day: 5, hour: 11, label: "产品面试", color: "yellow", durationMinutes: 90, attendees: people.slice(0, 1) },
+    { day: 6, hour: 10, label: "投资人沟通", color: "red", attendees: people.slice(1) },
+  ];
+  const events = meetings.map(m => m.attendees ? { ...m, onJoin: () => setJoined(m.label) } : m);
+  return <div className="w-full min-w-0 space-y-2">
+    <p role="status" className="text-xs text-fg-grey-800">
+      {joined ? "模拟入会 · " + joined : "演示时间固定在 2026 年 2 月 4 日 11:20，入会仅作模拟。"}
+    </p>
+    <FullCalendar schedule view="week" events={events} now={new Date(2026, 1, 4, 11, 20)} />
+  </div>;
+}
 
 export default function CalendarCasePage() {
   const [date, setDate] = useState<Date | undefined>(undefined);
@@ -167,10 +223,8 @@ export default function CalendarCasePage() {
             <SmallCalendar title="日历" subtitle="即将开始" color="blue" events={smallEvents} />
           </DocExample>
         </ExampleGrid>
-        <DocExample id="fullcalendar" title="FullCalendar" summary="月视图看整月事件。周视图和日视图用 view 切换。" code={CODE_FULL_USAGE} minHeight={600}>
-          <div className="w-full">
-            <FullCalendar view="month" color="blue" events={fullEvents} />
-          </div>
+        <DocExample id="fullcalendar" title="FullCalendar" summary="可切换年、月、周、日。点击日期或会议查看当日日程，红线标出当前时间。" code={CODE_FULL_USAGE} minHeight={600}>
+          <MeetingCalendar />
         </DocExample>
       </Section>
 

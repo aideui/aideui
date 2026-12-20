@@ -66,7 +66,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
     if (!el) return;
     el.style.height = "auto";
     el.style.height = `${el.scrollHeight}px`;
-  }, [autoGrow, value]);
+  }, [autoGrow, value, rows]);
 
   const handleInput = (e: React.InputEvent<HTMLTextAreaElement>) => {
     onInput?.(e);

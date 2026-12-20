@@ -1,0 +1,20 @@
+.prompt-explorer-sky {
+  background:
+    radial-gradient(ellipse at 20% 10%, #74bafa55, transparent 50%),
+    radial-gradient(ellipse at 75% 6%, #53dbdf38, transparent 52%),
+    radial-gradient(ellipse at 64% 42%, #b898fa55, transparent 60%);
+  background-size: 130% 125%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prompt-explorer-sky {
+    animation: prompt-sky 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes prompt-sky {
+  to {
+    background-position:
+      80% 30%,
+      90% 0%,
+      60% 60%;
+  }
+}

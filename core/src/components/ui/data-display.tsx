@@ -1,7 +1,7 @@
 "use client";
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CheckCircleLinear, CloseCircleLinear, CopyLinear } from "../../icons";
 import { cn } from "../../lib/utils";
 
@@ -167,16 +167,37 @@ export function Tag({ children, color = "grey", icon, onRemove, removeLabel, siz
 
 // ── Kbd ─────────────────────────────────────────────────────
 
-/** Keyboard key or shortcut, e.g. `<Kbd keys={["⌘", "K"]} />`. */
-export function Kbd({ keys, children, className }: { keys?: string[]; children?: ReactNode; className?: string }) {
-  const parts = keys ?? [children];
+export interface KbdProps {
+  /** Use "mod" for Command on Apple devices or Control elsewhere. */
+  keys?: readonly string[];
+  children?: ReactNode;
+  platform?: "auto" | "mac" | "windows";
+  combined?: boolean;
+  ariaLabel?: string;
+  className?: string;
+}
+
+const spokenKeys = new Map(Object.entries({
+  "⌘": "Command", "⌥": "Option", "⌃": "Control", Ctrl: "Control", "⇧": "Shift", "↵": "Enter",
+  "↑": "Arrow up", "↓": "Arrow down", "←": "Arrow left", "→": "Arrow right", Esc: "Escape",
+  "⌫": "Backspace", "⇥": "Tab", "␣": "Space",
+}));
+const noSubscription = () => () => {};
+const applePlatform = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform);
+const serverPlatform = () => false;
+
+/** Keyboard key or shortcut, e.g. <Kbd keys={["mod", "K"]} combined />. */
+export function Kbd({ keys, children, platform = "auto", combined = false, ariaLabel, className }: KbdProps) {
+  const apple = useSyncExternalStore(noSubscription, applePlatform, serverPlatform);
+  const mac = platform === "auto" ? apple : platform === "mac";
+  const parts = keys?.map(key => key.toLowerCase() === "mod" ? (mac ? "⌘" : "Ctrl") : key);
+  const label = ariaLabel ?? parts?.map(key => spokenKeys.get(key) ?? key).join(" + ")
+    ?? (typeof children === "string" ? spokenKeys.get(children) : undefined);
+  const chip = "inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-b-2 border-fg-grey-200 bg-background px-1.5 font-sans text-xs font-medium text-fg-grey-800";
   return (
-    <span className={cn("inline-flex items-center gap-1", className)}>
-      {parts.map((part, index) => (
-        <kbd key={index} className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-b-2 border-fg-grey-200 bg-background px-1.5 font-sans text-xs font-medium text-fg-grey-700">
-          {part}
-        </kbd>
-      ))}
+    <span className={cn("inline-flex items-center gap-1", className)} role={label ? "img" : undefined} aria-label={label}>
+      {combined && parts ? <kbd className={chip}>{parts.join(mac ? "" : " + ")}</kbd> :
+        (parts ?? [children]).map((part, index) => <kbd key={index} className={chip}>{part}</kbd>)}
     </span>
   );
 }
@@ -184,17 +205,17 @@ export function Kbd({ keys, children, className }: { keys?: string[]; children?:
 // ── Separator ───────────────────────────────────────────────
 
 /** Divides content. With `label` it becomes a centered section break ("或", "更早"). */
-export function Separator({ orientation = "horizontal", label, className }: { orientation?: "horizontal" | "vertical"; label?: ReactNode; className?: string }) {
+export function Separator({ orientation = "horizontal", label, decorative = false, className }: { orientation?: "horizontal" | "vertical"; decorative?: boolean; label?: ReactNode; className?: string }) {
   if (orientation === "vertical") {
-    return <SeparatorPrimitive orientation="vertical" className={cn("mx-1 w-px self-stretch bg-fg-grey-200", className)} />;
+    return <SeparatorPrimitive aria-hidden={decorative || undefined} orientation="vertical" className={cn("mx-1 w-px self-stretch bg-fg-grey-200", className)} />;
   }
-  if (!label) return <SeparatorPrimitive className={cn("h-px w-full bg-fg-grey-200", className)} />;
+  if (!label) return <SeparatorPrimitive aria-hidden={decorative || undefined} className={cn("h-px w-full bg-fg-grey-200", className)} />;
   return (
-    <div className={cn("flex w-full items-center gap-3", className)}>
-      <SeparatorPrimitive className="h-px flex-1 bg-fg-grey-200" />
-      <span className="shrink-0 text-xs font-medium tracking-fg text-fg-grey-500">{label}</span>
-      <SeparatorPrimitive className="h-px flex-1 bg-fg-grey-200" />
-    </div>
+    <SeparatorPrimitive aria-hidden={decorative || undefined} aria-label={typeof label === "string" ? label : undefined} className={cn("flex w-full items-center gap-3", className)}>
+      <span className="h-px flex-1 bg-fg-grey-200" />
+      <span className="min-w-0 truncate text-xs font-medium tracking-fg text-fg-grey-700">{label}</span>
+      <span className="h-px flex-1 bg-fg-grey-200" />
+    </SeparatorPrimitive>
   );
 }
 

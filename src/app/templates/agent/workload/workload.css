@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .agent-load-cell {
+    animation: agent-grid-wave 0.32s ease-out backwards;
+  }
+}
+@keyframes agent-grid-wave {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.6);
+  }
+}

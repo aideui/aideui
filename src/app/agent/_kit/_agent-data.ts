@@ -73,7 +73,9 @@ export const MESSAGE_ROWS: ApiTableRow[] = [
 ];
 export const ACTIONS_ROWS: ApiTableRow[] = [
   { attr: "copyText", type: "string", defaultValue: "—", description: "传了才显示复制按钮。" },
-  { attr: "onRetry", type: "() => void", defaultValue: "—", description: "传了才显示重新生成。" },
+  { attr: "onRetry / retrying", type: "() => void / boolean", defaultValue: "—", description: "重新生成期间传入 retrying，阻止重复请求并显示旋转图标。" },
+  { attr: "reading / onReadChange", type: "boolean / (reading: boolean) => void", defaultValue: "—", description: "显示朗读与停止操作，由调用方管理播放。" },
+  { attr: "confirmReason", type: "boolean", defaultValue: "false", description: "先选择原因，再点击发送。默认点选即提交。" },
   { attr: "onFeedback / feedback", type: "(value: 'up' | 'down' | null) => void / MessageFeedback", defaultValue: "—", description: "传了才显示有帮助、没帮助；再点一次取消。传 feedback 时受控。" },
   { attr: "versions", type: "{ current: number; total: number; onChange }", defaultValue: "—", description: "重新生成过的回答显示“2/3”和上一版、下一版；current 从 0 开始。" },
   { attr: "onEdit", type: "() => void", defaultValue: "—", description: "传了才显示编辑，通常放在用户消息上，编辑后重发。" },
@@ -138,6 +140,8 @@ export const DIFF_PROPS: ApiTableRow[] = [
 ];
 
 export const CODE_PROPS: ApiTableRow[] = [
+  { attr: "highlightLines", type: "readonly number[]", defaultValue: "[]", description: "高亮的原始行号，从 1 开始。" },
+  { attr: "lineNumbers", type: "boolean", defaultValue: "true", description: "是否显示代码行号，不影响复制内容。" },
   { attr: "filename", type: "string", defaultValue: "—", description: "文件名。" },
   { attr: "lines", type: "string[]", defaultValue: "—", description: "完整代码。" },
   { attr: "diff", type: "AgentCodeDiffRow[]", defaultValue: "—", description: "用于展示代码修改差异的数据行。" },
@@ -151,7 +155,9 @@ export const INSIGHT_PROPS: ApiTableRow[] = [
 export const SEARCH_PROPS: ApiTableRow[] = [
   { attr: "items", type: "CommandSearchItem[]", defaultValue: "—", description: "可搜索命令。" },
   { attr: "onSelect", type: "(item) => void", defaultValue: "—", description: "选中命令。" },
-  { attr: "items[].icon / shortcut", type: "ReactNode / string", defaultValue: "—", description: "可选图标和快捷键提示；实际快捷键由应用处理。" },
+  { attr: "menuShortcuts", type: "boolean", defaultValue: "false", description: "Tab 或 Shift + Tab 在分组间移动。聚焦时用 ⌘ 或 Ctrl 加 1 至 5 执行首组当前可见建议。" },
+  { attr: "onDismiss", type: "() => void", defaultValue: "—", description: "Esc 先清空查询，查询为空时请求关闭。" },
+  { attr: "items[].icon / shortcut", type: "ReactNode / string", defaultValue: "—", description: "可选图标和快捷键提示；启用 menuShortcuts 时首组前五项自动显示数字快捷键。" },
   { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "默认提示文字的语言，支持单独覆盖文案。" },
   { attr: "color / motion", type: "'blue' | 'purple' | 'black' / 'auto' | 'none'", defaultValue: "'blue' / 'auto'", description: "选中反馈的主题与动效偏好。" },
   { attr: "autoFocus", type: "boolean", defaultValue: "false", description: "挂载时聚焦搜索框，可用于弹窗内搜索。" },
@@ -199,7 +205,7 @@ export const CODE_STREAM = `<StreamingAnswer
 
 export const CODE_CONTEXT = `<ContextCards chunks={chunks} total={32} />`;
 
-export const CODE_RECOMMEND = `<RecommendationCard title="要帮你提交这笔补货订单吗？" body="..." />`;
+export const CODE_RECOMMEND = `<RecommendationCard compact title={choice.label} body={choice.hint} confidence={choice.confidence} alternatives={others} onSelectAlternative={select} accepted={accepted} onAccept={() => accept(true)} onUndo={() => accept(false)} />`;
 
 export const CODE_DIFF_TABLE = `<AgentDiffTable title="口味排期" columns={...} rows={...} />`;
 
@@ -207,7 +213,7 @@ export const CODE_CODE_BLOCK = `<AgentCodeBlock filename="lib/reorder.ts" lines=
 
 export const CODE_INSIGHT = `<InsightCards cards={[{ title, body, chart }]} />`;
 
-export const CODE_SEARCH = `<CommandSearch items={[{ id, label, group }]} />`;
+export const CODE_SEARCH = `<CommandSearch menuShortcuts items={items} onSelect={runCommand} onDismiss={closeMenu} />`;
 
 export const CODE_FLOW = `<AgentFlowchart nodes={...} edges={...} />`;
 
@@ -215,7 +221,7 @@ export const CODE_FLOW = `<AgentFlowchart nodes={...} edges={...} />`;
 export const KIT_CODE = {
   reasoning: `<Reasoning status={thinking ? "thinking" : "done"} startedAt={startedAt} duration={duration}
   steps={[{ id: "1", label: "读取本月退款单", sources: [{ title: "退款单列表", domain: "订单中心" }] }]} />`,
-  indicator: `<ThinkingIndicator phases={["读取页面", "查询订单", "整理回答"]} startedAt={startedAt} />`,
+  indicator: `<ThinkingIndicator phases={["读取订单", "查询物流", "整理配送进度"]} loop done={done} doneLabel="已查到配送进度" />`,
   toolCall: `// 一次调用：状态由宿主驱动，失败可重试，需要确认时就地允许或拒绝
 <ToolCall name="export_excel" summary="11 月退款明细" status={status} startedAt={startedAt}
   args={args} result={result} error={error} onRetry={retry} />
@@ -235,12 +241,155 @@ export const KIT_CODE = {
   answers={answers}
   onSubmit={setAnswers}
 />`,
-  approval: `<Approval requester="财务助手" title="给 3 位客户退款，共 ¥2,460" risk="high"
-  fields={[{ label: "金额", after: "¥2,460" }]} scopes={["once", "session"]} askDenyReason expiresIn={60}
-  state={state} onApprove={scope => approve(scope)} onDeny={reason => deny(reason)} />`,
+  changes: `<ChangeSummary period="本周" items={[
+  { id: "churn", label: "流失率", direction: "down", impact: "positive", description: "从 2.6% 降至 2.1%" },
+]} />`,
+  decisions: `<DecisionInbox items={items} onAnswer={(id, answer) =>
+  setItems(rows => rows.map(row => row.id === id ? { ...row, answer } : row))} />`,
+  blocked: `<BlockedOnYou lanes={lanes} blocks={blocks} now={now}
+  startMinute={540} windowMs={180 * 60000}
+  onApprove={id => setBlocks(items => items.map(item =>
+    item.id === id ? { ...item, end: now } : item))} />`,
+  decisionloop: `<DecisionLoop event="发票重复" model="工单分类" choices={choices} threshold={0.85} checks={checks} review="转人工" feedback="记录处理结果" />`,
+  decisionpipeline: `<DecisionPipeline runs={runs} />`,
+  decisiontable: `<DecisionTable request="报销申请" inputs={inputs} rules={rules} />`,
+  decisiontree: `<DecisionTree nodes={nodes} onConfirm={(path, custom) => savePlan(path, custom)} />`,
+  difftimeline: `<DiffTimeline title="前端助手 · PR #214" edits={edits} />`,
+  guardrailfunnel: `<GuardrailFunnel ranges={ranges} onAllowOnce={approveRequest} />`,
+  progresstracker: `<ProgressTracker items={tasks} defaultCompleted={["connect"]} onChange={saveProgress} />`,
+  scheduledruns: `<ScheduledRuns days={days} tasks={tasks} initial={allocations} onChange={saveSchedule} />`,
+  selfreviewloop: `<SelfReviewLoop rounds={rounds} threshold={85} limit={3} />`,
+  threatmodel: `<ThreatModel zones={zones} flows={flows} onMarkFixed={markFixed} />`,
+  aianswer: `<AIAnswer question={question} text={answer} sources={sources} followUps={questions} onFollowUp={ask} onFeedback={rate} onRegenerate={retry} />`,
+  deepresearchprogress: `<DeepResearchProgress sources={sources} sections={sections} completed={readCount} stopped={stopped} onStop={stop} />`,
+  dropzone: `<FileUpload dropzone files={files} onUpload={enqueue} onRetry={retry} onRemove={remove} />`,
+  emaildraft: `<EmailDraft subject={subject} recipients={recipients} tones={tones} compose={compose} attachments={files} onSend={send} />`,
+  feedbackmemory: `<FeedbackMemory feedback={feedback} rules={rules} limit={4} onDecide={decide} />`,
+  permissionrequest: `<PermissionRequest requester={agent} action={action} reason={reason} effect={effect} outcome={outcome} onAllow={allow} onDeny={deny} onRevoke={revoke} />`,
+  promptlibrary: `<PromptLibrary prompts={[{ id: "summary", title: "季度摘要", template: "整理{项目}的{季度}摘要。" }]} onUse={usePrompt} />`,
+  reasoningsummary: `<ReasoningSummary steps={activities} />`,
+  responsestream: `<ResponseStream question={question} text={received} status={status} onStop={stop} onResume={resume} onRetry={retry} onSteer={steer} queue={queue} onQueue={enqueue} />`,
+  runcontrols: `<RunControls status={status} mode={mode} onModeChange={setMode} onSteer={steer} onQueue={enqueue} onStop={stop} onResume={resume} onRetry={retry} onDismiss={dismiss} />`,
+  commentthread: `<CommentThread comments={comments} assistant="Atlas" onReply={reply} onClose={close} />`,
+  commentspanel: `<CommentsPanel comments={comments} onComment={addComment} onResolve={resolveComment} onRunEdit={applyEdit} onClose={close} />`,
+  computeruse: `<ComputerUse title="表单助手" location={page} fields={fields} current={step} manual={manual} onManualChange={setManual} onChange={editField} />`,
+  messageactions: `<MessageActions copyText={text} onRetry={retry} retrying={busy} versions={versions} onFeedback={vote} feedbackReasons={reasons} confirmReason onFeedbackReason={submit} reading={reading} onReadChange={read} />`,
+  setupguide: `<SetupGuide groups={groups} onToggle={toggleTask} onClose={close} />`,
+  tipspanel: `<TipsPanel tips={tips} onAction={runTip} onClose={close} />`,
+  writingassistant: `<WritingAssistant turns={turns} suggestions={suggestions} onSend={send} onDictate={dictate} />`,
+  contextcompaction: `<ContextCompaction title="订单核对" items={items} limit={200000} threshold={180000} compacting={busy} onCompact={compact} />`,
+  contextmap: `<ContextMap agents={agents} value={agent} onChange={setAgent} onRemove={remove} />`,
+  reactionbar: `<ReactionBar counts={counts} active={active} onToggle={toggle} />`,
+  voicesession: `<VoiceSession title="账单支持" turn={5} phase={phase} user={user} assistant={assistant} pauseMs={pauseMs} latency={latency} budgetMs={800} paused={paused} onPauseChange={setPaused} onInterrupt={interrupt} />`,
+  agentactivitylog: `<AgentActivityLog title="更新定价页" entries={entries} onDecision={decide} />`,
+  agentboard: `<AgentBoard agents={agents} projects={projects} outputs={outputs} onOpen={open} onReview={review} />`,
+  agentcrew: `<AgentCrew projects={projects} value={project} onChange={setProject} handoff={handoff} onSteer={steer} />`,
+  agentcursors: `<AgentCursors title="简报" suggestions={suggestions} onAccept={accept} />`,
+  agentfindings: `<AgentFindings agents={agents} findings={findings} />`,
+  agentfleet: `<AgentFleet agents={agents} onAnswer={reply} />`,
+  agentissuestack: `<AgentIssueStack issues={issues} variant="cycle" />`,
+  agentmonitor: `<AgentMonitor name="发布助手" model={model} run={run} total={4} completed={steps} cost={cost} onAction={handleAction} />`,
+  agentrecap: `<AgentRecap start="18:40" end="08:10" events={events} onAction={handleAction} />`,
+  agenttaskqueue: `<AgentTaskQueue agent="客服助手" current={current} waiting={waiting} completedToday={7} onReorder={setWaiting} />`,
+  casemodel: `<CaseModel stages={stages} completed={completed} planned={planned} onAction={handleAction} />`,
+  extractionreview: `<ExtractionReview documents={documents} onReview={review} />`,
+  flowbuilder: `<FlowBuilder title="新用户入驻" trigger={trigger} steps={steps} onChange={setSteps} />`,
+  memorygraph: `<MemoryGraph agent="项目助手" memories={memories} tools={tools} activeTool={tool} onSelectTool={selectTool} />`,
+  memorypanel: `<MemoryPanel items={items} enabled={enabled} onEnabledChange={setEnabled} onChange={setItems} onAdd={addMemory} />`,
+  projecttaskcard: `<ProjectTaskCard title="新用户引导" due={due} tasks={tasks} status={status} onStatusChange={setStatus} onToggle={toggleTask} />`,
+  splitter: `<Splitter collapsible="start" defaultSize={35} children={[list, outputAndLog]} />`,
+  runningnow: `<RunningNow tasks={tasks} onPausedChange={setPaused} onOpen={openTask} onOpenTasks={openList} />`,
+  sourcemap: `<SourceMap title="账单" text={email} fields={fields} />`,
+  statcard: `<StatCard title="平均延迟" value={seconds} animateValue trend="6.1%" trendDirection="down" lowerIsBetter chart={sparkline} />`,
+  toastprovider: `<ToastProvider stacked><ReportActions /></ToastProvider>`,
+  toolaccessmap: `<ToolAccessMap agents={agents} onReplay={replay} />`,
+  workflowruntimeline: `<WorkflowRunTimeline tracks={tracks} start={start} end={end} now={now} onReview={openReview} />`,
+  workspacetree: `<Tree nodes={nodes} guides ariaLabel="工作区文件" selectedId={id} onSelect={setId} />`,
+  agentbranches: `<AgentBranches title="季度报告" lead="主笔" leadTokens={7200} contextLimit={8000} duration={64} elapsed={elapsed} groups={groups} />`,
+  agentconsensus: `<AgentConsensus question={question} agents={agents} options={options} rounds={rounds} />`,
+  agentfinder: `<AgentFinder title="发布记录" entries={entries} />`,
+  agentgraph: `<AgentGraph nodes={nodes} connections={connections} event={event} onReview={review} />`,
+  agenthandoff: `<AgentHandoff agents={agents} transfers={transfers} />`,
+  agentlanes: `<AgentLanes lanes={lanes} blocks={blocks} now={elapsed} duration={windowMs} onDecision={decide} />`,
+  agentloop: `<AgentLoop title="版本开发" stages={stages} visits={visits} returns={routes} artifacts={artifacts} />`,
+  agentmailroom: `<AgentMailroom items={items} teams={teams} movedId={latestId} onAssign={assign} />`,
+  agentorgchart: `<AgentOrgChart title="运营团队" root={root} onEscalate={escalate} />`,
+  agentrouter: `<AgentRouter title="支持中心" count={count} request={request} model="Claude Haiku" confidence={score} agents={agents} destination={id} />`,
+  agentworkbench: `<AgentWorkbench requester="林悦" prompt={prompt} assistant="办公助手" steps={steps} tools={tools} files={files} />`,
+  collaborationstream: `<CollaborationStream members={members} messages={messages} onSend={send} />`,
+  delegateboard: `<DelegateBoard agents={agents} tasks={tasks} startMinute={545} onChange={setTasks} />`,
+  fanoutgrid: `<FanOutGrid title="补全客户线索" tasks={tasks} cost={cost} secondsLeft={eta} onRetry={retry} />`,
+  handoffrelay: `<HandoffRelay title="分析客户流失" agents={agents} events={events} />`,
+  handoffswimlanes: `<HandoffSwimlanes title="发布账单修复" lanes={lanes} steps={steps} onDecision={decide} />`,
+  modelpicker: `<ModelPicker models={models} value={model} onChange={setModel} effort={effort} onEffortChange={setEffort} webSearch={web} onWebSearchChange={setWeb} />`,
+  prompthistory: `<PromptHistory title="新版发布邮件" items={items} onSelect={select} onResend={branch} />`,
+  integrationpicker: `<IntegrationPicker services={services} onToggle={toggle} />`,
+  integrationsettings: `<IntegrationSettings name="Shopify" connectedAt="已连接" saved={config} timezones={zones} onSave={save} />`,
+  contextrelay: `<ContextRelay tasks={tasks} completed={completed} splitAt={3} limit={100000} note={note} transferred={received} />`,
+  agentsteering: `<AgentSteering steps={steps} current={current} paused={paused} queue={queue} onPauseChange={setPaused} onQueue={enqueue} onInterrupt={interrupt} onRemove={remove} />`,
+  agentroadmap: `<AgentRoadmap today="2026-06-09" tasks={[
+  { id: "extract", label: "提取季报", start: "2026-05-01", due: "2026-06-10", forecast: "2026-06-15", progress: 75 },
+  { id: "review", label: "复核指标", start: "2026-06-16", due: "2026-07-01", progress: 0, dependsOn: ["extract"], waitingFor: "确定复核人" },
+]} />`,
+  agenttimesplit: `<AgentTimeSplit title="客服助手 · 本周" minutes={{ working: 1489, tools: 381, waiting: 641, idle: 219 }} onOpen={openRuns} />`,
+  belieftrail: `<BeliefTrail question="可以发布吗？" sources={sources} read={read} />`,
+  breakdownchart: `<BreakdownChart title="迭代 24" records={records} />`,
+  committrail: `<CommitTrail branch="main" commits={commits} committing={pending} />`,
+  compactbreakdown: `<CompactBreakdown title="渠道收入" periods={periods} defaultPeriod="30 天" />`,
+  conflictradar: `<ConflictRadar title="并行开发" agents={agents} files={files} choices={choices} onChoose={choose} onMerge={merge} />`,
+  kpichart: `<KpiChart title="渠道收入" value={total} change={delta} dates={dates} series={series} />`,
+  modelusage: `<ModelUsage title="本周" records={records} />`,
+  parallelattempts: `<ParallelAttempts task="修复测试" attempts={attempts} selected={selected} onSelect={setSelected} />`,
+  ratelimitplanner: `<RateLimitPlanner runs={runs} limit={120000} onChange={setRuns} onAdd={addRun} />`,
+  reranklist: `<RerankList query={question} chunks={chunks} keep={3} evaluated={read} paused={paused} onPauseChange={setPaused} />`,
+  runtransit: `<RunTransit title="客户资料迁移" from={source} to={target} progress={progress} remaining={seconds} />`,
+  runwindow: `<RunWindow title="重建索引" label="索引任务" range={{ start: 510, end: 690 }} value={windowValue} onChange={setWindowValue} now={555} />`,
+  trendchart: `<TrendChart label="每日费用" points={points} variant="area" activeIndex={index} onActiveIndexChange={setIndex} />`,
+  usagemeter: `<UsageMeter title="工作区用量" periods={periods} onUpgrade={showPlans} />`,
+  agentflamegraph: `<AgentFlameGraph title="发布任务" root={root} onRetry={retry} />`,
+  agentmetromap: `<AgentMetroMap title="发布任务" stops={stops} lines={lines} onDecision={decide} />`,
+  agentoverlapmap: `<AgentOverlapMap title="协作冲突" agents={agents} conflicts={conflicts} />`,
+  agentqueue: `<AgentQueue title="智能体作业" jobs={jobs} workers={workers} onWorkersChange={setWorkers} paused={paused} onPausedChange={setPaused} depth={depth} throughput={rate} waitP95={p95} />`,
+  agentsequence: `<AgentSequence title="修复结算" participants={participants} messages={messages} />`,
+  agentstatemachine: `<AgentStateMachine title="代码助手" states={states} transitions={transitions} current={current} onDecision={decide} />`,
+  agenttiming: `<AgentTiming title="修复结算" lanes={lanes} handoffs={handoffs} now={now} duration={40000} />`,
+  billingschedule: `<BillingSchedule title="计费计划" value={phase} onChange={setPhase} />`,
+  costwaterfall: `<CostWaterfall title="报告生成成本" steps={steps} />`,
+  criticalpath: `<CriticalPath title="发布任务" spans={spans} />`,
+  experimentcard: `<ExperimentCard title="按钮文案" metrics={metrics} variants={variants} winner={winner} onWinnerChange={setWinner} />`,
+  fallbackchain: `<FallbackChain title="归纳工单" attempts={attempts} response={response} />`,
+  inferencetrace: `<InferenceTrace title="本地模型" stages={stages} elapsed={elapsed} firstToken={firstToken} tokens={tokens} />`,
+  judgebracket: `<JudgeBracket title="方案评审" answers={answers} verdicts={verdicts} />`,
+  latencyrange: `<LatencyRange title="响应延迟" samples={samples} target={2500} />`,
+  meteringchart: `<MeteringChart title="API 调用" days={days} live />`,
+  modelfit: `<ModelFit title="工作站" models={models} quantizations={formats} total={36} available={28} />`,
+  modelpull: `<ModelPull title="本地模型" layers={layers} stage={stage} onRetry={retry} onRun={run} />`,
+  modelrouter: `<ModelRouter title="模型网关" routes={routes} policies={policies} onDeploy={deploy} />`,
+  petrinet: `<PetriNet title="发布" places={places} steps={steps} paused={paused} onPauseChange={setPaused} onReset={reset} onFire={fire} />`,
+  repomap: `<RepoMap title="项目" files={files} agents={agents} />`,
+  rewindbranches: `<RewindBranches title="迁移" attempts={attempts} now={now} duration={36000} capacity={32000} />`,
+  rootcausetree: `<RootCauseTree title="排查" root={root} />`,
+  taintflow: `<TaintFlow title="外部资料" actors={actors} messages={messages} />`,
+  tokenbudget: `<TokenBudget title="研究助手" runs={runs} limit={250000} />`,
+  tokenflow: `<TokenFlow title="费用分析" routes={routes} />`,
+  tokenforecast: `<TokenForecast title="用量预测" history={history} forecast={forecast} />`,
+  toolactivity: `<ToolActivity title="研究助手" tools={tools} days={days} />`,
+  toolcallsnetwork: `<ToolCallsNetwork title="执行记录" calls={calls} live />`,
+  planvsactual: `<PlanVsActual title="上线定价页" steps={steps} now={elapsedMs} />`,
+  reviewcenter: `<ReviewCenter pending={queue} reviewed={history.length}
+  onReview={recordReview} onUndo={history.length ? undoLast : undefined} />`,
+  decisionCard: `<DecisionCard pending={pending} reveal={reveal}
+  onAnswer={(id, answer) => recordAnswer(id, answer)} />`,
+  gates: `<ApprovalGates title="新版看板发布演练" requests={requests}
+  onDecide={(id, decision, message) => setRequests(items => items.map(item =>
+    item.id === id && !item.decision ? { ...item, decision, message } : item))} />`,
+  approval: `<Approval requester="邮件助手" title="发送本月产品简报" risk="medium"
+  preview={preview} scopes={[always ? "always" : "once"]} askDenyReason expiresIn={60}
+  state={state} onEdit={edit} onApprove={approve} onDeny={deny}
+  onExpire={() => deny("审批超时，未发送")} />`,
   harness: `<ChoiceCard title="找到两个张三，改哪一个？" options={candidates} answered={picked} onAnswer={reply} />
 <ConfirmCard title="修改张三的角色" fields={[{ label: "角色", before: "成员", after: "管理员" }]} state={state} result={receipt} onConfirm={confirm} onCancel={cancel} />`,
-  cited: `<CitedAnswer text="本月退款 128 笔，比上月多 18%[1]。主要原因是尺码不符[1][2]。" sources={[{ id: 1, title: "11 月退款单汇总", quote: "…" }]} />`,
+  cited: `<CitedAnswer text="本月退款 128 笔，比上月多 18%[1]。" sources={[{ id: 1, title: "11 月退款单汇总", quote: "退款 128 笔，环比 +18%。", matches: ["128 笔", "18%"] }]} />`,
   composer: `<RunControls status={status} activity="正在核对第 3 张发票" startedAt={startedAt} onStop={stop} onResume={resume} onRetry={retry} onSteer={note => steer(note)} />
 <PromptQueue items={queue} onMove={move} onEdit={edit} onSendNow={sendNext} onRemove={remove} />
 <AttachmentList items={files} onRemove={remove} onRetry={retryUpload} />`,
@@ -279,16 +428,23 @@ export const KIT_CODE = {
   { id: "4", title: "提交对账结果", status: "waiting", waiting: <Approval … /> },
 ]} />
 <RunProgress steps={harnessSteps} />`,
-  checkpoints: `<AgentCheckpoints checkpoints={points} currentId={current} onRewind={rewind} />`,
+  checkpoints: `<AgentCheckpoints
+  checkpoints={points}
+  onRewind={parentId => setPoints(history => [
+    ...history,
+    { id: String(history.length + 1), parentId, label: "新草稿" },
+  ])}
+/>`,
   ledger: `<ChangeLedger entries={entries} onUndo={(id, alsoUndone) => undo([id, ...alsoUndone])} />`,
   autonomy: `<AutonomySelector value={level} onChange={setLevel} actions={[{ id: "e", label: "退款、付款", risk: "high" }]} />`,
   inbox: `<RunningNow tasks={tasks} onOpen={open} />
-<AgentInbox tasks={tasks} onApprove={approve} onReject={reject} onRetry={retry} onOpen={open} />`,
-  away: `<AwaySummary awayFor={awayMs} items={[{ id: "1", title: "退款审批", kind: "needs-you", onAction: open }]} onDismiss={dismiss} />`,
-  context: `<ContextUsage limit={128_000} cost={0.38} segments={segments} onRemove={remove} onCompact={compact} />
+<AgentInbox view="board" tasks={tasks} onApprove={approve} onReject={reject} onRetry={retry} onOpen={open} />`,
+  away: `<AwaySummary limit={5} awayFor={awayMs} items={[{ id: "1", title: "退款审批", kind: "needs-you", onAction: open }]} onDismiss={dismiss} />`,
+  context: `<ContextUsage variant="matrix" model="Atlas" limit={200_000} segments={segments} onRemove={remove} onCompact={compact} compacting={busy} onNewChat={reset} />
+<ContextUsage limit={128_000} cost={0.38} segments={segments} onRemove={remove} onCompact={compact} />
 <ContextUsage variant="inline" limit={128_000} segments={segments} />`,
-  trace: `<TraceWaterfall spans={[{ id: "1", name: "规划", kind: "llm", start: 0, duration: 2100, tokens: 1800, cost: 0.004 }]} onSelect={select} />`,
-  tree: `<AgentTree root={{ id: "lead", name: "运营主管", status: "running", children: [...] }} onSelect={select} />
+  trace: `<TraceWaterfall spans={[{ id: "1", name: "规划", kind: "llm", start: 0, duration: 2100, tokens: 1800, cost: 0.004 }]} windowMs={5000} now={elapsed} selectedId={selected} onSelect={select} />`,
+  tree: `<AgentTree layout="tree" root={root} onSelect={select} onAction={handleAction} />
 <AgentLanes lanes={lanes} blocks={blocks} now={elapsed} />`,
 };
 

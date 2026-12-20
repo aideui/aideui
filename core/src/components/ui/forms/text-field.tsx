@@ -32,6 +32,8 @@ export type TextFieldProps = {
   locale?: "zh" | "en";
   /** Tag highlighted before removal, controlled by the caller. */
   activeTag?: string;
+  /** Compact height for single-line fields without chips or a floating label. */
+  height?: 28 | 32 | 36;
   errorMessage?: string;
   headerAction?: ReactNode;
   iconLeft?: ReactNode;
@@ -54,6 +56,7 @@ export const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes
   labelPlacement = "outside",
   locale = "zh",
   activeTag,
+  height,
   errorMessage,
   headerAction,
   iconLeft,
@@ -83,7 +86,8 @@ export const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes
   const floating = labelPlacement === "floating" && Boolean(label) && !hasTags;
   // Tag chips already have internal padding (p-2), so the outer wrapper uses
   // tighter p-2 to match Figma's "Multiple" variant height exactly.
-  const padding = hasTags ? "p-2" : "px-4 py-3";
+  const compact = height && !hasTags && !floating;
+  const padding = hasTags ? "p-2" : compact ? "px-2" : "px-4 py-3";
 
   return (
     <FieldFrame
@@ -94,7 +98,7 @@ export const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes
       errorId={errorId}
       inputId={inputId}
     >
-      <div className={cn("relative flex items-center gap-1", padding, wrapper, invalidFromForm, floating && "forge-field-floating", className)}>
+      <div style={compact ? { height } : undefined} className={cn("relative flex items-center gap-1", padding, wrapper, invalidFromForm, floating && "forge-field-floating", className)}>
         {floating && <label htmlFor={inputId} className="forge-field-floating-label">{label}</label>}
         {iconLeft && (
           <span className="w-5 h-5 flex items-center justify-center text-fg-grey-700 shrink-0">

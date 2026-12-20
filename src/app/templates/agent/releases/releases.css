@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  .agent-stage-scan {
+    background-image: linear-gradient(105deg, transparent 35%, #ffffff88, transparent 65%);
+    background-size: 250% 100%;
+    animation: agent-rollout 2.2s linear infinite;
+  }
+}
+@keyframes agent-rollout {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}

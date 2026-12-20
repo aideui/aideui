@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .agent-model-share {
+    transform-origin: left;
+    animation: model-grow 0.5s ease-out;
+  }
+}
+@keyframes model-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

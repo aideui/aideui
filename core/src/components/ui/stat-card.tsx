@@ -42,6 +42,10 @@ export function StatCard({
   motion = "auto",
   trend,
   trendDirection = "up",
+  lowerIsBetter = false,
+  chart,
+  chartPosition = "below",
+  href,
   subtitle,
   theme = "white",
   size = "sm",
@@ -63,6 +67,12 @@ export function StatCard({
   motion?: MotionPreference;
   trend?: string;
   trendDirection?: TrendDirection;
+  /** Invert the trend colors without changing the direction arrow. */
+  lowerIsBetter?: boolean;
+  chart?: ReactNode;
+  chartPosition?: "below" | "beside";
+  /** Link the card title and surface to the metric detail. */
+  href?: string;
   subtitle?: string;
   theme?: StatCardTheme;
   size?: StatCardSize;
@@ -90,7 +100,12 @@ export function StatCard({
     ? <AnimatedNumber value={value} locale={locale} formatOptions={numberFormat} motion={animateValue ? motion : "none"} />
     : value;
 
-  const actionNode = action ?? (onKebabClick ? <CardKebabButton theme={cfg} onClick={onKebabClick} /> : null);
+  const trendTheme = lowerIsBetter && cfg.trendDownColor
+    ? { ...cfg, trendColor: cfg.trendDownColor, trendDownColor: cfg.trendColor } : cfg;
+  const controls = action ?? (onKebabClick ? <CardKebabButton theme={cfg} onClick={onKebabClick} /> : null);
+
+  const actionNode = chart && chartPosition === "beside"
+    ? <div className="flex items-center gap-1">{chart}{controls}</div> : controls;
 
   return (
     <div
@@ -108,9 +123,9 @@ export function StatCard({
         <>
           <div className="self-stretch inline-flex justify-between items-center gap-2 relative z-10">
             <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg", isCompact ? "min-w-0 wrap-anywhere" : "truncate", cfg.titleColor)}>
-              {title}
+              {href && controls ? <a href={href}>{title}</a> : title}
             </span>
-            {icon ? (
+            {icon && (
               <CardIconChip
                 icon={icon}
                 theme={cfg}
@@ -118,7 +133,8 @@ export function StatCard({
                 variant={badgeVariant ?? "opacity"}
                 size={iconSize}
               />
-            ) : actionNode ? (
+            )}
+            {actionNode ? (
               <div className="shrink-0">{actionNode}</div>
             ) : null}
           </div>
@@ -132,7 +148,7 @@ export function StatCard({
             <div className="self-stretch inline-flex justify-start items-center gap-2">
               {icon && <CardIconChip icon={icon} theme={cfg} themeKey={themeKey} variant={badgeVariant} size={iconSize} />}
               <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg", isCompact ? "min-w-0 wrap-anywhere" : "truncate", cfg.titleColor)}>
-                {title}
+                {href && controls ? <a href={href}>{title}</a> : title}
               </span>
             </div>
             <div className={cn("self-stretch font-semibold tracking-fg", isCompact && size !== "lg" ? "text-2xl leading-8" : sz.value, isCompact && "mt-auto min-w-0 tabular-nums wrap-anywhere", cfg.valueColor)}>
@@ -143,7 +159,9 @@ export function StatCard({
         </div>
       )}
 
-      <CardTrend trend={trend} direction={trendDirection} subtitle={subtitle} theme={cfg} />
+      <CardTrend trend={trend} direction={trendDirection} subtitle={subtitle} theme={trendTheme} />
+      {chart && chartPosition === "below" && <div className="relative z-10 self-stretch">{chart}</div>}
+      {href && !controls && <a href={href} aria-label={title} className="absolute inset-0 z-20 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2" />}
     </div>
   );
 }

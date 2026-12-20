@@ -40,11 +40,11 @@
 
 官方开发与 Issue / Release 以 GitHub 为准；Gitee、AtomGit 为国内镜像。
 
-人和 AI 按同一套规则做后台：设计 token、React 组件、`AppLayout`、70 个页面组件、业务模板，以及给 Claude Code、Codex、Cursor 用的 Skill 和 MCP 服务器。
+人和 AI 按同一套规则做后台：设计 token、React 组件、`AppLayout`、86 个页面组件、业务模板，以及给 Claude Code、Codex、Cursor 用的 Skill 和 MCP 服务器。
 
 ## 为什么用 AideUI
 
-- **整页有现成源码。** 70 个页面组件覆盖看板首屏、数据列表、详情、表单、设置、认证和智能体产品页，用 shadcn 命令一行装进项目；订单、商品、客户、项目等多页模板可以直接改。
+- **整页有现成源码。** 86 个页面组件覆盖看板首屏、数据列表、详情、表单、设置、认证和智能体产品页，用 shadcn 命令一行装进项目；订单、商品、客户、项目等多页模板可以直接改。
 - **视觉规范在组件里。** Button、Form、DataTable、Calendar、Chart、Card、Toolbar、Dialog 等走 `@aideui/core`。颜色、字体、圆角、边框和密度不用每页重写。
 - **后台壳已经装好。** `AppLayout` 带 sidebar、topbar、profile、notification、language switcher、team switcher 和 page header。
 - **编码助手按同一套规则写，还能自查。** Skill 和只读 MCP 服务器提供组件参数、页面组件和模板；写完用 `check_code` 或 `forge-check` 按审计清单检查。
@@ -111,7 +111,7 @@ npx shadcn@latest add https://aideui.com/r/kanban-board.json
 | `@aideui/core` | 组件、设计 token、`AppLayout` | `pnpm add @aideui/core` |
 | `@aideui/agent` | 嵌进应用的 AI 助手：回答问题、调用接口、用 AideUI 组件回答、操作页面 | [agent/README.md](agent/README.md) |
 | [AideUI Starter](https://github.com/aideui/starter) | 后台脚手架：登录、样板模块、加页面 | `git clone` 后 `pnpm dev` |
-| [页面组件](https://aideui.com/blocks) | 70 个可复制的整页源码 | `npx shadcn@latest add https://aideui.com/r/<name>.json` |
+| [页面组件](https://aideui.com/blocks) | 86 个可复制的整页源码 | `npx shadcn@latest add https://aideui.com/r/<name>.json` |
 | [AideUI Skill](https://aideui.com/docs/ui-for-agents) 与 [MCP](https://aideui.com/docs/mcp) | 让 Codex、Claude Code、Cursor 按组件和 token 写页面 | `curl -fsSL https://aideui.com/setup.sh \| bash` |
 | [AideUI Design Extension](https://github.com/aideui/design-extension) | 让本机的 AI 编程助手用你的 Chrome：点选、放置组件改界面，读登录后的页面、截图、看报错 | 独立仓库的 README |
 
@@ -144,7 +144,7 @@ AideUI Design Extension 是 Chrome 插件加本机桥接。它不替代组件库
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <a href="https://aideui.com/blocks"><img alt="页面组件目录：按看板首屏、AI 与智能体、数据列表等分类的 70 个页面组件" src="./public/images/readme/blocks.png" width="1200"></a><br>
+      <a href="https://aideui.com/blocks"><img alt="页面组件目录：按看板首屏、AI 与智能体、数据列表等分类的 86 个页面组件" src="./public/images/readme/blocks.png" width="1200"></a><br>
       <a href="https://aideui.com/blocks">页面组件</a>
     </td>
   </tr>

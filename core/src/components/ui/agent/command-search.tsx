@@ -6,7 +6,7 @@
  */
 
 import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { MagniferLinear } from "../../../icons";
+import { CloseCircleLinear, MagniferLinear } from "../../../icons";
 import { useMovingIndicator, useReducedMotion } from "../../../internal/motion";
 import type { MotionPreference } from "../../../lib/motion";
 import { cn } from "../../../lib/utils";
@@ -32,6 +32,8 @@ export function CommandSearch({
   query: controlledQuery,
   onQueryChange,
   onSelect,
+  menuShortcuts = false,
+  onDismiss,
   groupLabel,
   locale = "zh",
   color = "blue",
@@ -44,6 +46,10 @@ export function CommandSearch({
   emptyLabel?: string;
   query?: string;
   onQueryChange?: (query: string) => void;
+  /** While focused, Tab moves between groups and Cmd/Ctrl+1…5 runs a first-group suggestion. */
+  menuShortcuts?: boolean;
+  /** Escape clears the query first, then requests dismissal. */
+  onDismiss?: () => void;
   onSelect?: (item: CommandSearchItem) => void;
   /** Heading for items without an explicit group. */
   groupLabel?: string;
@@ -105,9 +111,22 @@ export function CommandSearch({
     return () => animation.cancel();
   }, [query, reduced]);
 
+  const updateQuery = (next: string) => {
+    if (controlledQuery === undefined) setUncontrolled(next);
+    onQueryChange?.(next);
+    setCursor(null);
+  };
+  const dismiss = () => {
+    if (query) {
+      updateQuery("");
+      input.current?.focus();
+    } else onDismiss?.();
+  };
+  const suggestions = menuShortcuts ? groups.find(([name]) => name === (items[0]?.group ?? defaultGroup))?.[1].slice(0, 5) ?? [] : [];
+
   return (
     <SurfaceCard className={className} padding="none">
-      <label className="flex items-center gap-2 border-b border-fg-grey-200 px-4 py-3">
+      <div className="flex items-center gap-2 border-b border-fg-grey-200 px-4 py-3">
         <MagniferLinear size={16} color="var(--fg-grey-500)" aria-hidden />
         <input
           ref={input}
@@ -120,14 +139,33 @@ export function CommandSearch({
           autoComplete="off"
           autoFocus={autoFocus}
           value={query}
-          onChange={(event) => {
-            const next = event.target.value;
-            if (controlledQuery === undefined) setUncontrolled(next);
-            onQueryChange?.(next);
-            setCursor(null);
-          }}
+          onChange={event => updateQuery(event.target.value)}
           onKeyDown={(event) => {
-            if (event.nativeEvent.isComposing || event.keyCode === 229 || !ordered.length) return;
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+            if (event.key === "Escape" && (onDismiss || (menuShortcuts && query))) {
+              event.preventDefault();
+              event.stopPropagation();
+              dismiss();
+              return;
+            }
+            if (!ordered.length) return;
+            if (!event.altKey && !event.shiftKey && (event.metaKey || event.ctrlKey) && /^[1-5]$/.test(event.key)) {
+              const suggestion = suggestions[Number(event.key) - 1];
+              if (suggestion && onSelect) {
+                event.preventDefault();
+                if (!event.repeat) onSelect(suggestion);
+              }
+              return;
+            }
+            if (menuShortcuts && event.key === "Tab" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+              const index = groups.findIndex(([, rows]) => rows.includes(active));
+              const target = groups[index + (event.shiftKey ? -1 : 1)];
+              if (target) {
+                event.preventDefault();
+                setCursor({ id: target[1][0].id, query });
+              }
+              return;
+            }
             let next: number;
             switch (event.key) {
               case "ArrowDown": next = (activeIndex + 1) % ordered.length; break;
@@ -143,7 +181,12 @@ export function CommandSearch({
           placeholder={searchLabel}
           className="min-w-0 w-full bg-transparent text-sm text-fg-black placeholder:text-fg-grey-500 focus:outline-none"
         />
-      </label>
+        {(onDismiss || (menuShortcuts && query)) && <button type="button" onClick={dismiss}
+          aria-label={query ? (zh ? "清空搜索" : "Clear search") : (zh ? "关闭命令菜单" : "Close command menu")}
+          className="flex size-7 shrink-0 items-center justify-center rounded-lg text-fg-grey-700 hover:bg-fg-grey-100">
+          <CloseCircleLinear size={16} aria-hidden />
+        </button>}
+      </div>
       <div ref={viewport} className="max-h-72 overflow-y-auto overscroll-contain p-2">
         <div ref={list} id={`${id}-list`} role="listbox" aria-label={defaultGroup} className="relative isolate" data-motion={reduced ? "none" : motion}>
           <span ref={indicator} aria-hidden className={cn("forge-moving-indicator rounded-lg", accent.bgTint)}
@@ -153,10 +196,13 @@ export function CommandSearch({
               <p id={`${id}-group-${groupIndex}`} className="px-3 py-1.5 text-xs font-medium text-fg-grey-500">{group}</p>
               {rows.map((item) => {
                 const index = ordered.indexOf(item);
+                const digit = suggestions.indexOf(item) + 1;
+                const shortcut = digit ? `⌘ ${digit}` : item.shortcut;
                 return <button
                   key={item.id}
                   id={`${id}-option-${index}`}
                   role="option"
+                  aria-keyshortcuts={digit ? `Meta+${digit} Control+${digit}` : undefined}
                   aria-selected={active?.id === item.id}
                   tabIndex={-1}
                   type="button"
@@ -171,9 +217,9 @@ export function CommandSearch({
                     {item.icon && <span aria-hidden className={cn("flex shrink-0", active?.id === item.id ? accent.text : "text-fg-grey-500")}>{item.icon}</span>}
                     <span className="min-w-0 break-words">{item.label}</span>
                   </span>
-                  {(item.hint || item.shortcut) && <span className="flex shrink-0 items-center gap-2 text-xs text-fg-grey-500">
+                  {(item.hint || shortcut) && <span className="flex shrink-0 items-center gap-2 text-xs text-fg-grey-500">
                     {item.hint && <span>{item.hint}</span>}
-                    {item.shortcut && <kbd className="rounded-md border border-fg-grey-200 bg-background px-1.5 py-0.5 font-sans text-xs font-medium">{item.shortcut}</kbd>}
+                    {shortcut && <kbd className="rounded-md border border-fg-grey-200 bg-background px-1.5 py-0.5 font-sans text-xs font-medium">{shortcut}</kbd>}
                   </span>}
                 </button>;
               })}
@@ -182,6 +228,10 @@ export function CommandSearch({
         </div>
         {matched.length === 0 && <p role="status" className="px-3 py-6 text-center text-sm text-fg-grey-500">{emptyLabel ?? (zh ? "没有匹配的命令" : "No matching commands")}</p>}
       </div>
+      {menuShortcuts && <div className="flex flex-wrap justify-between gap-2 border-t border-fg-grey-200 px-4 py-2 text-xs text-fg-grey-500">
+        <span>{zh ? "Tab 切换分组" : "Tab between groups"}</span>
+        <span>{zh ? "↵ 执行" : "↵ Run"}{onDismiss && (zh ? " · Esc 清空或关闭" : " · Esc clear or close")}</span>
+      </div>}
     </SurfaceCard>
   );
 }

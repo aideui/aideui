@@ -24,7 +24,7 @@ export type Turn =
       streaming?: boolean;
     };
 
-export type Thread = { id: string; title: string; projectId?: string; updated: string; turns: Turn[] };
+export type Thread = { id: string; conversationOnly?: boolean; title: string; projectId?: string; updated: string; turns: Turn[] };
 
 function diffRows(lines: string[]): AgentCodeDiffRow[] {
   let old = 0;

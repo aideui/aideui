@@ -198,6 +198,7 @@ export default function AiChatTemplatePage() {
     );
   }
 
+  const showWorkspace = !thread.conversationOnly || thread.turns.some(turn => turn.role === "assistant" && turn.changes?.length);
   const workspace = <WorkspacePanel tab={panelTab} onTabChange={setPanelTab} activeFile={activeFile} onFileChange={setActiveFile} />;
   return (
     <>
@@ -213,9 +214,9 @@ export default function AiChatTemplatePage() {
             {project && <span className="hidden text-fg-grey-400 sm:inline">/</span>}
             <h1 className="min-w-0 [overflow-wrap:anywhere] font-medium">{thread.title}</h1>
           </div>
-          <IconAction label={panelOpen ? "收起工作区" : "打开工作区"} active={panelOpen} onClick={() => setPanelOpen((open) => !open)}>
+          {showWorkspace && <IconAction label={panelOpen ? "收起工作区" : "打开工作区"} active={panelOpen} onClick={() => setPanelOpen((open) => !open)}>
             <SidebarMinimalisticLinear size={18} className="-scale-x-100" />
-          </IconAction>
+          </IconAction>}
           <Button size="sm" variant="secondary" color="grey" iconLeft={<ShareLinear size={16} />} onClick={async () => {
             try {
               await navigator.clipboard.writeText(thread.turns.map(turn => turn.role === "user" ? turn.text : turn.paragraphs.join("\n")).join("\n\n"));
@@ -250,15 +251,15 @@ export default function AiChatTemplatePage() {
 
         <div className="mx-auto w-full max-w-[720px] px-6 pb-4">
           <ChatComposer threadKey={thread.id} placeholder="描述要改的地方，或输入 / 调用插件" onSend={(text) => reply(thread.id, text)} status={status} onStop={stop} model={model} onModelChange={setModel} />
-          <p className="mt-2 text-center text-xs text-fg-grey-700">改动会先放进工作区，确认后再提交</p>
+          {showWorkspace && <p className="mt-2 text-center text-xs text-fg-grey-700">改动会先放进工作区，确认后再提交</p>}
         </div>
       </section>
 
-      {compact ? (
+      {showWorkspace && (compact ? (
         <Drawer open={drawerOpen} onOpenChange={setDrawerOpen} title="工作区" closeLabel="收起工作区">
           {workspace}
         </Drawer>
-      ) : docked && workspace}
+      ) : docked && workspace)}
     </>
   );
 }

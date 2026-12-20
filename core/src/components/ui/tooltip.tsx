@@ -91,9 +91,10 @@ const arrowSide =
  * - Omit `open` for the default hover/focus-driven behavior; keyboard focus opens immediately.
  */
 export function Tooltip({
-  content, position = "top", size = "sm", open, children, motion = "auto", delay, followCursor = false,
+  content, shortcut, position = "top", size = "sm", open, children, motion = "auto", delay, followCursor = false,
 }: {
   content: string;
+  shortcut?: string;
   position?: TooltipPosition;
   size?: TooltipSize;
   open?: boolean;
@@ -135,7 +136,7 @@ export function Tooltip({
             data-motion={motion}
             className={cn("forge-popup forge-tooltip-position pointer-events-none relative", bubbleBody(size))}
           >
-            {content}
+            {content}{shortcut && <kbd className="ml-2 font-sans text-white/85">{shortcut}</kbd>}
             <TooltipPrimitive.Arrow data-tooltip-arrow className={cn("absolute", arrowBase, arrowSide)} />
           </TooltipPrimitive.Popup>
         </TooltipPrimitive.Positioner>

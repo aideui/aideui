@@ -87,3 +87,6 @@ goal/
 # Local scratch output (audits, dev logs)
 /tmp-*/
 /.dev/
+
+# Optional, machine-local Message Actions demo recordings
+/public/local-message-audio/

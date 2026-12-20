@@ -4,7 +4,7 @@ import {
   CircleIcon,
   ArtisticIcon,
 } from "@aideui/core";
-import { BellBoldDuotone } from "@aideui/core/icons";
+import { BellBoldDuotone, ClockCircleLinear } from "@aideui/core/icons";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample } from "../_doc-blocks";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
@@ -18,15 +18,8 @@ const CODE_NB_USAGE = `<NotificationBadge>99+</NotificationBadge>
 <NotificationBadge color="orange">5</NotificationBadge>
 <NotificationBadge color="green">新增</NotificationBadge>`;
 
-const CODE_NB_COLORS = `<NotificationBadge color="blue">99+</NotificationBadge>
-<NotificationBadge color="purple">99+</NotificationBadge>
-<NotificationBadge color="orange">99+</NotificationBadge>
-<NotificationBadge color="green">99+</NotificationBadge>
-<NotificationBadge color="yellow">99+</NotificationBadge>
-<NotificationBadge color="cyan">99+</NotificationBadge>
-<NotificationBadge color="black">99+</NotificationBadge>`;
-
 const NB_PROPS: ApiTableRow[] = [
+  { attr: "max", type: "number", defaultValue: "—", description: "仅限制数字内容的可见上限。超过 99 时可显示 99+，读屏保留实际数值。" },
   { attr: "children", type: "ReactNode", defaultValue: "—", description: "徽章内容，通常是数字或极短文字。" },
   { attr: "color", type: "'blue' | 'purple' | 'orange' | 'green' | 'yellow' | 'cyan' | 'black'", defaultValue: "'blue'", description: "主色，共 7 种。" },
   { attr: "className", type: "string", defaultValue: "—", description: "额外 className。" },
@@ -41,10 +34,12 @@ const CODE_LABEL_VARIANT = `<Label variant="outline">描边</Label>
 <Label variant="solid">实底</Label>`;
 
 const LABEL_PROPS: ApiTableRow[] = [
+  { attr: "dot", type: "boolean | 'live'", defaultValue: "false", description: "显示状态点。live 表示持续运行，系统开启减弱动态效果时静止。" },
+  { attr: "icon", type: "ReactNode", defaultValue: "—", description: "文字前的装饰图标。" },
   { attr: "children", type: "ReactNode", defaultValue: "—", description: "标签内容。" },
   { attr: "color", type: "'purple' | 'blue' | 'cyan' | 'green' | 'red' | 'yellow' | 'gray'", defaultValue: "'blue'", description: "主色，共 7 种。" },
   { attr: "size", type: "'lg' | 'md' | 'sm'", defaultValue: "'md'", description: "标签尺寸。" },
-  { attr: "variant", type: "'outline' | 'solid'", defaultValue: "'outline'", description: "描边或实底样式。" },
+  { attr: "variant", type: "'outline' | 'solid' | 'soft'", defaultValue: "'outline'", description: "描边、实底或浅底样式。" },
   { attr: "className", type: "string", defaultValue: "—", description: "额外 className。" },
 ];
 
@@ -77,7 +72,19 @@ const CODE_NB_ALL = `${CODE_NB_USAGE}
 <NotificationBadge color="black">99+</NotificationBadge>`;
 
 const CODE_LABEL_ALL = `${CODE_LABEL_SIZES}
-${CODE_LABEL_VARIANT}`;
+${CODE_LABEL_VARIANT}
+<div className="w-full max-w-sm space-y-3 text-sm text-fg-black">
+  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fg-grey-100 pb-3">
+    <strong>任务运行记录</strong>
+    <span className="inline-flex items-center gap-2">待处理 <NotificationBadge max={99}>{126}</NotificationBadge></span>
+  </div>
+  <div className="flex flex-wrap items-center justify-between gap-2">同步账单<Label size="sm" variant="soft" dot="live">运行中</Label></div>
+  <div className="flex flex-wrap items-center justify-between gap-2">工单回复<Label size="sm" variant="soft" color="yellow" dot>待确认</Label></div>
+  <div className="flex flex-wrap items-center justify-between gap-2">周报汇总<Label size="sm" variant="soft" color="green">完成</Label></div>
+  <div className="flex flex-wrap items-center justify-between gap-2">迁移回调<Label size="sm" variant="soft" color="red">失败</Label></div>
+  <div className="flex flex-wrap items-center justify-between gap-2">重建索引<Label size="sm" variant="soft" color="gray" icon={<ClockCircleLinear size={14} />}>已排期</Label></div>
+  <div className="flex flex-wrap items-center justify-between gap-2">分诊助手<Label size="sm" variant="soft" color="purple">内测</Label></div>
+</div>`;
 
 const CODE_CIRCLE_ALL = `${CODE_CIRCLE_SIZES}
 ${CODE_CIRCLE_VARIANTS}`;
@@ -112,13 +119,25 @@ export default function BadgeCasePage() {
             <NotificationBadge color="black">99+</NotificationBadge>
           </div>
         </DocExample>
-        <DocExample id="label" title="Label" summary="大中小，再加上描边和实底。" code={CODE_LABEL_ALL} minHeight={140}>
+        <DocExample id="label" title="Label" summary="比较三种尺寸和样式。运行中的任务使用动态圆点，待处理数超过 99 时显示 99+。" code={CODE_LABEL_ALL} minHeight={140}>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Label size="lg">大</Label>
             <Label size="md">中</Label>
             <Label size="sm">小</Label>
             <Label variant="outline">描边</Label>
             <Label variant="solid">实底</Label>
+          </div>
+          <div className="w-full max-w-sm space-y-3 text-sm text-fg-black">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fg-grey-100 pb-3">
+              <strong>任务运行记录</strong>
+              <span className="inline-flex items-center gap-2">待处理 <NotificationBadge max={99}>{126}</NotificationBadge></span>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">同步账单<Label size="sm" variant="soft" dot="live">运行中</Label></div>
+            <div className="flex flex-wrap items-center justify-between gap-2">工单回复<Label size="sm" variant="soft" color="yellow" dot>待确认</Label></div>
+            <div className="flex flex-wrap items-center justify-between gap-2">周报汇总<Label size="sm" variant="soft" color="green">完成</Label></div>
+            <div className="flex flex-wrap items-center justify-between gap-2">迁移回调<Label size="sm" variant="soft" color="red">失败</Label></div>
+            <div className="flex flex-wrap items-center justify-between gap-2">重建索引<Label size="sm" variant="soft" color="gray" icon={<ClockCircleLinear size={14} />}>已排期</Label></div>
+            <div className="flex flex-wrap items-center justify-between gap-2">分诊助手<Label size="sm" variant="soft" color="purple">内测</Label></div>
           </div>
         </DocExample>
         <DocExample id="circleicon" title="CircleIcon" summary="四档尺寸，再加上实底、浅底和灰底。" code={CODE_CIRCLE_ALL} minHeight={140}>

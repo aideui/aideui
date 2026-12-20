@@ -22,6 +22,10 @@ export interface TagInputProps {
   validate?: (tag: string) => string | null | undefined;
   /** Keys that commit the typed text, besides Enter. */
   separators?: string[];
+  /** Split a pasted address list on whitespace without splitting typed labels. */
+  pasteWhitespace?: boolean;
+  /** Navigate tags with arrow keys. Backspace selects before removing. */
+  keyboardSelection?: boolean;
   disabled?: boolean;
   errorMessage?: string;
   name?: string;
@@ -32,12 +36,14 @@ export interface TagInputProps {
 }
 
 /** Free-form multiple values: keywords, email recipients, labels. Paste a list to add several at once. */
-export function TagInput({ value, defaultValue = [], onChange, label, placeholder, max, validate, separators = [",", "，"], disabled: ownDisabled = false, errorMessage, name, color = "blue", shape = "rounded", locale = "zh", className }: TagInputProps) {
+export function TagInput({ value, defaultValue = [], onChange, label, placeholder, max, validate, separators = [",", "，"], pasteWhitespace = false, keyboardSelection = false, disabled: ownDisabled = false, errorMessage, name, color = "blue", shape = "rounded", locale = "zh", className }: TagInputProps) {
   const disabled = useInheritedDisabled(ownDisabled);
   const [inner, setInner] = useState(defaultValue);
   const tags = value ?? inner;
   const [draft, setDraft] = useState("");
   const [rejected, setRejected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const chipRefs = useRef(new Map<string, HTMLSpanElement>());
   const inputRef = useRef<HTMLInputElement>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
   const inputId = useId();
@@ -49,6 +55,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
 
   function update(next: string[]) {
     if (disabled) return;
+    setSelected(null);
     if (value === undefined) setInner(next);
     onChange?.(next);
   }
@@ -78,14 +85,21 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
   });
 
   /** Adds every valid value; invalid ones stay in the input with the first error shown. */
-  function add(raw: string) {
-    const candidates = raw.split(splitter).map(text => text.trim()).filter(Boolean);
+  function add(raw: string, pasted = false) {
+    setSelected(null);
+    const candidates = raw.split(splitter).flatMap(part => pasted && pasteWhitespace ? part.split(/\s+/) : [part]).map(text => text.trim()).filter(Boolean);
     const next = [...tags];
     const invalid: string[] = [];
     let problem: string | null = null;
     for (const tag of candidates) {
       if (max !== undefined && next.length >= max) break;
-      if (next.includes(tag)) continue;
+      if (next.includes(tag)) {
+        const chip = chipRefs.current.get(tag);
+        if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+          chip?.animate?.([{ opacity: 1 }, { opacity: .35 }, { opacity: 1 }], { duration: 320 });
+        }
+        continue;
+      }
       const message = validate?.(tag);
       if (message) { invalid.push(tag); problem ??= message; continue; }
       next.push(tag);
@@ -97,6 +111,23 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.nativeEvent.isComposing) return;
+    if (keyboardSelection && !draft && tags.length) {
+      const index = selected === null ? -1 : tags.indexOf(selected);
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === "Escape") {
+        if (index === -1 && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        setSelected(event.key === "Escape" ? null : event.key === "ArrowLeft"
+          ? tags[index < 0 ? tags.length - 1 : Math.max(0, index - 1)] : tags[index + 1] ?? null);
+        return;
+      }
+      if (event.key === "Backspace" || (event.key === "Delete" && index >= 0)) {
+        event.preventDefault();
+        if (event.repeat) return;
+        if (index < 0) setSelected(tags[tags.length - 1]);
+        else update(tags.filter((_, i) => i !== index));
+        return;
+      }
+    }
     if (event.key === "Enter" || separators.includes(event.key)) {
       if (!draft.trim()) return;
       event.preventDefault();
@@ -114,7 +145,8 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
         className={cn(floatingFieldClass({ state, shape, color }), "min-h-12 flex-wrap gap-1.5 py-2 cursor-text")}
       >
         {tags.map(tag => (
-          <span key={tag} className={cn("inline-flex max-w-full items-center gap-0.5 rounded-full py-1 pl-2.5 pr-1.5 text-xs font-medium leading-[18px] tracking-fg", accent.bgTint, accent.text)}>
+          <span key={tag} ref={node => { if (node) chipRefs.current.set(tag, node); else chipRefs.current.delete(tag); }}
+            data-selected={selected === tag || undefined} className={cn(selected === tag && "ring-2 ring-current", "inline-flex max-w-full items-center gap-0.5 rounded-full py-1 pl-2.5 pr-1.5 text-xs font-medium leading-[18px] tracking-fg", accent.bgTint, accent.text)}>
             <span className="truncate">{tag}</span>
             {!disabled && (
               <button type="button" aria-label={`${locale === "en" ? "Remove" : "移除"} ${tag}`} onClick={event => { event.stopPropagation(); update(tags.filter(item => item !== tag)); inputRef.current?.focus(); }} className="flex size-[18px] shrink-0 cursor-pointer items-center justify-center">
@@ -124,6 +156,7 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
             {name && <input type="hidden" name={name} value={tag} disabled={disabled || undefined} />}
           </span>
         ))}
+        {keyboardSelection && <span role="status" className="sr-only">{selected && tags.includes(selected) ? (locale === "en" ? "Selected " : "已选中 ") + selected : ""}</span>}
         <InputPrimitive
           ref={inputRef}
           id={inputId}
@@ -132,14 +165,14 @@ export function TagInput({ value, defaultValue = [], onChange, label, placeholde
           aria-invalid={state === "error" || undefined}
           aria-describedby={state === "error" ? errorId : undefined}
           placeholder={tags.length ? undefined : placeholder ?? (locale === "en" ? "Type and press Enter" : "输入后按回车添加")}
-          onValueChange={next => { setDraft(next); if (rejected) setRejected(null); }}
+          onValueChange={next => { setSelected(null); setDraft(next); if (rejected) setRejected(null); }}
           onKeyDown={onKeyDown}
-          onBlur={() => { if (draft.trim()) add(draft); }}
+          onBlur={() => { setSelected(null); if (draft.trim()) add(draft); }}
           onPaste={event => {
             const text = event.clipboardData.getData("text");
-            if (!splitter.test(text)) return;
+            if (!splitter.test(text) && !(pasteWhitespace && /\s/.test(text))) return;
             event.preventDefault();
-            add(text);
+            add(text, true);
           }}
           className={cn(floatingInputClass(state), "h-7")}
         />

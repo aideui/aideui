@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   CheckCircleLinear,
   CloseCircleLinear,
@@ -87,10 +87,14 @@ export type SpinnerSize = "sm" | "md" | "lg";
 const spinnerSizes: Record<SpinnerSize, string> = { sm: "size-4 border-2", md: "size-6 border-[2.5px]", lg: "size-10 border-[3px]" };
 
 /** Indeterminate loading indicator. Give it a `label` when nothing else on screen says what is loading. */
-export function Spinner({ size = "md", label, className }: { size?: SpinnerSize; label?: string; className?: string }) {
+export function Spinner({ size = "md", label, className }: { size?: SpinnerSize | number; label?: string; className?: string }) {
+  const pixels = typeof size === "number" && Number.isFinite(size) && size > 0 ? size : undefined;
   return (
-    <span role={label ? "status" : undefined} className={cn("inline-flex items-center gap-2 text-sm text-fg-grey-700", className)}>
-      <span aria-hidden className={cn("forge-spinner inline-block shrink-0 rounded-full border-fg-grey-200 border-t-accent", spinnerSizes[size])} />
+    <span role={label ? "status" : undefined} className={cn("inline-flex items-center gap-2 text-sm", !pixels && "text-fg-grey-700", className)}>
+      {pixels ? <svg aria-hidden width={pixels} height={pixels} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="forge-spinner shrink-0">
+        <circle cx="12" cy="12" r="10" opacity=".18" />
+        <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
+      </svg> : <span aria-hidden className={cn("forge-spinner inline-block shrink-0 rounded-full border-fg-grey-200 border-t-accent", spinnerSizes[typeof size === "number" ? "md" : size])} />}
       {label && <span>{label}</span>}
     </span>
   );
@@ -108,6 +112,33 @@ export function LoadingOverlay({ loading, label, children, className }: { loadin
       )}
     </div>
   );
+}
+
+export interface LoadingProps {
+  loading: boolean;
+  children: ReactNode;
+  fallback: ReactNode;
+  delay?: number;
+  label?: string;
+  className?: string;
+}
+
+/** Reserve the placeholder's dimensions immediately, deferring motion and announcement. */
+export function Loading({ loading, children, fallback, delay = 160, label = "加载中", className }: LoadingProps) {
+  return loading ? <LoadingPlaceholder delay={delay} label={label} className={className}>{fallback}</LoadingPlaceholder> : <>{children}</>;
+}
+
+function LoadingPlaceholder({ children, delay, label, className }: Pick<LoadingProps, "children" | "delay" | "label" | "className">) {
+  const [visible, setVisible] = useState(!delay || delay <= 0);
+  useEffect(() => {
+    if (visible) return;
+    const timer = setTimeout(() => setVisible(true), delay);
+    return () => clearTimeout(timer);
+  }, [delay, visible]);
+  return <div className={cn("forge-loading", className)} data-visible={visible}>
+    <span role="status" className="sr-only">{visible ? label : null}</span>
+    <div inert aria-hidden>{children}</div>
+  </div>;
 }
 
 export interface SkeletonProps {
@@ -138,6 +169,8 @@ export function Skeleton({ shape = "text", lines = 1, width, height, className }
 }
 
 export interface EmptyStateProps {
+  /** Add a tinted frame when used outside a card. */
+  framed?: boolean;
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
@@ -149,11 +182,11 @@ export interface EmptyStateProps {
 }
 
 /** Nothing to show yet: says why and offers the next step. */
-export function EmptyState({ title, description, icon, action, size = "default", className }: EmptyStateProps) {
+export function EmptyState({ framed = false, title, description, icon, action, size = "default", className }: EmptyStateProps) {
   const compact = size === "compact";
   return (
-    <div className={cn("flex w-full flex-col items-center justify-center text-center tracking-fg", compact ? "gap-2 py-8" : "gap-3 py-16", className)}>
-      <span aria-hidden className={cn("flex items-center justify-center rounded-full bg-fg-grey-100 text-fg-grey-500", compact ? "size-12" : "size-16")}>
+    <div className={cn("flex w-full flex-col items-center justify-center text-center tracking-fg", compact ? "gap-2 py-8" : "gap-3 py-16", framed && "rounded-card border border-fg-grey-200 bg-fg-grey-50 px-4", className)}>
+      <span aria-hidden className={cn("flex items-center justify-center rounded-full bg-fg-grey-100 text-fg-grey-500", compact ? "size-12" : "size-16", framed && "rounded-xl bg-fg-grey-200 text-fg-grey-800")}>
         {icon ?? <InboxBoldDuotone size={compact ? 24 : 32} />}
       </span>
       <p className={cn("font-semibold text-fg-black", compact ? "text-sm leading-5" : "text-base leading-6")}>{title}</p>

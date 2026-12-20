@@ -239,3 +239,27 @@ test("Splitter resizes from the keyboard within its limits", async () => {
     assert.deepEqual(sizes, [52, 20]);
   } finally { await env.cleanup(); }
 });
+
+test("Tree star expands only enabled sibling branches, keeps focus and resets typeahead", async () => {
+  const env = setup();
+  const changes: string[][] = [];
+  const branch = (id: string) => ({ id, label: id, children: [{ id: id + "-file", label: "file" }] });
+  const nodes = [{ id: "root", label: "Root", children: [branch("alpha"), branch("beta"),
+    { ...branch("blocked"), disabled: true }, { id: "leaf", label: "leaf" }] }, branch("other")];
+  try {
+    await act(async () => env.root.render(<Tree ariaLabel="Files" motion="none" nodes={nodes}
+      defaultExpandedIds={["root"]} onExpandedChange={ids => changes.push(ids)} />));
+    const alpha = document.querySelector<HTMLElement>('[data-tree-id="alpha"]')!;
+    await act(async () => alpha.focus());
+    await press(alpha, "*");
+    assert.equal(document.activeElement, alpha);
+    assert.deepEqual(changes, [["root", "alpha", "beta"]]);
+    await press(alpha, "*");
+    assert.equal(changes.length, 1);
+    await press(alpha, "b");
+    assert.equal(document.activeElement?.getAttribute("data-tree-id"), "beta");
+    await press(document.activeElement!, "Home");
+    await press(document.activeElement!, "*");
+    assert.deepEqual(changes[1], ["root", "alpha", "beta", "other"]);
+  } finally { await env.cleanup(); }
+});

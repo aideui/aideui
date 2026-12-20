@@ -19,6 +19,10 @@ export interface ScrollAreaProps {
   contentClassName?: string;
   /** Accessible name; set it when the area holds important content (it becomes focusable). */
   ariaLabel?: string;
+  /** Fade only edges that have more content in that direction. */
+  fadeEdges?: boolean;
+  /** Limit tab stops to overflowing viewports, even when labelled. */
+  focusOnOverflow?: boolean;
 }
 
 const scrollbarClass =
@@ -33,13 +37,16 @@ export function ScrollArea({
   className,
   contentClassName,
   ariaLabel,
+  fadeEdges = false,
+  focusOnOverflow = false,
 }: ScrollAreaProps) {
   const style: CSSProperties = { maxHeight, height };
   return (
     <ScrollAreaPrimitive.Root className={cn("relative flex min-h-0 overflow-hidden", className)}>
       <ScrollAreaPrimitive.Viewport
         aria-label={ariaLabel}
-        tabIndex={ariaLabel ? 0 : undefined}
+        {...(ariaLabel && !focusOnOverflow ? { tabIndex: 0 } : {})}
+        data-forge-fade-edges={fadeEdges || undefined}
         className="w-full overscroll-contain rounded-[inherit] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-fg-blue"
         style={style}
       >

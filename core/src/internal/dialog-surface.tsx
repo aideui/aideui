@@ -20,6 +20,7 @@ export interface DialogSurfaceProps {
   /** `alert` needs an explicit choice: outside presses do not dismiss it. */
   role?: "dialog" | "alert";
   className?: string;
+  mobileSheet?: boolean;
   appearance?: "default" | "template";
   popupRef?: Ref<HTMLDivElement>;
 }
@@ -28,7 +29,7 @@ export interface DialogSurfaceProps {
  * Shared shell for Modal, Drawer and ConfirmationDialog. A nested surface closes
  * with its parent: the host is asked to close it and it hides immediately.
  */
-export function DialogSurface({ open, onOpenChange, label, children, motion = "auto", side, role = "dialog", className, appearance = "default", popupRef }: DialogSurfaceProps) {
+export function DialogSurface({ open, onOpenChange, label, children, motion = "auto", side, role = "dialog", className, mobileSheet, appearance = "default", popupRef }: DialogSurfaceProps) {
   const parentOpen = useContext(ParentOpen);
   const active = open && parentOpen;
   const change = useRef(onOpenChange);
@@ -63,7 +64,7 @@ export function DialogSurface({ open, onOpenChange, label, children, motion = "a
     <Primitive.Root open={active} onOpenChange={handleChange}>
       <Primitive.Portal>
         <Primitive.Backdrop forceRender data-motion={motion} className={backdropClass} />
-        <Primitive.Viewport className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden p-4">
+        <Primitive.Viewport className={cn("fixed inset-0 z-50 flex items-center justify-center overflow-hidden p-4", mobileSheet && "max-sm:items-end max-sm:p-0")}>
           <Primitive.Popup
             ref={popupRef}
             aria-label={label}
@@ -71,6 +72,7 @@ export function DialogSurface({ open, onOpenChange, label, children, motion = "a
             className={cn(
               "flex flex-col border-0 bg-background p-0 text-fg-black outline-none rounded-card",
               appearance === "template" ? "forge-template-modal shadow-lg" : "forge-modal shadow-xl",
+              mobileSheet && "forge-modal-sheet",
               className,
             )}
           >

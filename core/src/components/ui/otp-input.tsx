@@ -10,6 +10,8 @@ import type { MotionPreference } from "../../lib/motion";
 
 export type OtpInputProps = {
   length?: number;
+  /** Compact slots keep errors editable and collapse to the success label after verification. */
+  variant?: "egg" | "compact";
   locale?: "zh" | "en";
   value?: string;
   defaultValue?: string;
@@ -42,9 +44,10 @@ const errorDuration = 1.1;
 const errorStagger = .025;
 const errorResetPause = .18;
 
-export function OtpInput({ length = 6, locale = "zh", value: controlled, defaultValue = "", onChange, onComplete, verify, onSuccess,
+export function OtpInput({ variant = "egg", length = 6, locale = "zh", value: controlled, defaultValue = "", onChange, onComplete, verify, onSuccess,
   disabled = false, autoFocus = false, name, inputLabel = locale === "zh" ? "验证码" : "Verification code", hint = locale === "zh" ? "请输入验证码" : "Enter your verification code", verifyingLabel = locale === "zh" ? "正在验证…" : "Verifying…",
   clearOnError = true, successLabel = locale === "zh" ? "验证成功" : "Verified", errorLabel = locale === "zh" ? "验证码不正确，请重试" : "Incorrect code. Try again", motion: motionPreference = "auto", className = "" }: OtpInputProps) {
+  const compact = variant === "compact";
   const isDisabled = useInheritedDisabled(disabled);
   const size = Number.isFinite(length) ? Math.max(2, Math.min(10, Math.round(length))) : 6;
   const clean = (text: string) => text.replace(/\D/g, "").slice(0, size);
@@ -101,30 +104,38 @@ export function OtpInput({ length = 6, locale = "zh", value: controlled, default
     return () => clearTimeout(timer);
   }, [state, result, clearOnError, isDisabled, isControlled, size]);
   const message = state === "pending" ? verifyingLabel : state === "ok" ? successLabel : state === "err" ? errorLabel : hint;
-  return <div className={`forge-otp ${className}`} data-motion={motionPreference} data-status={state} data-disabled={isDisabled || undefined} style={{ "--forge-otp-count": size } as React.CSSProperties}>
+  return <div className={`forge-otp ${className}`} data-motion={motionPreference} data-variant={variant} data-status={state} data-disabled={isDisabled || undefined} style={{ "--forge-otp-count": size } as React.CSSProperties}>
     <span id={labelId} hidden>{inputLabel}</span>
-    <OTPField.Root className="forge-otp__stage" length={size} value={value} onValueChange={change} name={name} disabled={isDisabled} readOnly={state === "pending"} inputMode="numeric"
+    <OTPField.Root className="forge-otp__stage" length={size} value={value} onValueChange={change} name={name} disabled={isDisabled} readOnly={state === "pending" || (compact && state === "ok")} inputMode="numeric"
       aria-label={inputLabel} aria-describedby={hintId} aria-invalid={state === "err" || undefined} aria-busy={state === "pending" || undefined}>
-      <motion.div className="forge-otp__row" animate={state === "err" && !reduced ? { x: [0, -13, 12, -10, 8, -5, 3, 0] } : { x: 0 }} transition={{ duration: reduced ? 0 : .66 }}>
+      <motion.div className="forge-otp__row" inert={compact && state === "ok" || undefined}
+        animate={state === "err" && !reduced ? { x: compact ? [0, -4, 4, -3, 2, 0] : [0, -13, 12, -10, 8, -5, 3, 0] } : { x: 0 }}
+        transition={{ duration: reduced ? 0 : compact ? .32 : .66 }}>
         {Array.from({ length: size }, (_, i) => <span className="forge-otp__slot" key={i}>
           {i === Math.ceil(size / 2) && <span className="forge-otp__sep" aria-hidden="true">-</span>}
           <motion.div className="forge-otp__cell" data-state={state === "ok" || state === "err" ? state : focusedSlot === i ? "focus" : "idle"} data-filled={Boolean(value[i])}
-            animate={state === "ok" && !reduced ? { y: [0, -10, 0], scale: [1, 1.06, 1] } : { y: 0, scale: 1 }} transition={{ duration: reduced ? 0 : .6, delay: reduced ? 0 : i * .055 }}>
-            <motion.div aria-hidden="true" className="forge-otp__whole" animate={{ opacity: state === "err" && !reduced ? [1, 1, 0, 0, 1] : 1 }} transition={{ duration: reduced ? 0 : errorDuration, times: [0, .35, .36, .9, 1] }}>
-              <div className="forge-otp__egg"><Digit value={value[i] ?? ""} index={i} reduced={reduced} /></div>
-            </motion.div>
-            {halves.map((clipPath, side) => {
-              const sign = side ? 1 : -1;
-              const broken = state === "err" && !reduced;
-              return <motion.div aria-hidden="true" key={side} className="forge-otp__half" style={{ clipPath }}
-                animate={broken ? { x: [0, 0, sign * 3.5, sign * (46 + i * 7), 0], y: [0, 0, 0, 104, 0], rotate: [0, 0, sign * 7, sign * 56, 0], opacity: [1, 1, 1, 0, 1] } : { x: 0, y: 0, rotate: 0, opacity: 1 }}
-                transition={{ duration: reduced ? 0 : errorDuration, times: [0, .35, .46, .76, 1], delay: reduced ? 0 : i * errorStagger, ease }}>
+            animate={!compact && state === "ok" && !reduced ? { y: [0, -10, 0], scale: [1, 1.06, 1] } : { y: 0, scale: 1 }} transition={{ duration: reduced ? 0 : .6, delay: reduced ? 0 : i * .055 }}>
+            {compact ? <>
+              <span aria-hidden className="forge-otp__square">{value[i]}</span>
+              {state !== "ok" && focusedSlot === i && <motion.span aria-hidden className="forge-otp__ring" layoutId={reduced ? undefined : labelId}
+                transition={{ duration: reduced ? 0 : .16, ease }} />}
+            </> : <>
+              <motion.div aria-hidden="true" className="forge-otp__whole" animate={{ opacity: state === "err" && !reduced ? [1, 1, 0, 0, 1] : 1 }} transition={{ duration: reduced ? 0 : errorDuration, times: [0, .35, .36, .9, 1] }}>
                 <div className="forge-otp__egg"><Digit value={value[i] ?? ""} index={i} reduced={reduced} /></div>
-              </motion.div>;
-            })}
-            <motion.svg aria-hidden="true" className="forge-otp__crack" viewBox="0 0 54 68" animate={{ opacity: state === "err" && !reduced ? [0, 1, 1, 0] : 0 }} transition={{ duration: reduced ? 0 : .8, times: [0, .2, .8, 1] }}>
-              <motion.path d={crack} initial={false} animate={{ pathLength: state === "err" ? 1 : 0 }} transition={{ duration: reduced ? 0 : .35, delay: reduced ? 0 : .12 + i * errorStagger }} />
-            </motion.svg>
+              </motion.div>
+              {halves.map((clipPath, side) => {
+                const sign = side ? 1 : -1;
+                const broken = state === "err" && !reduced;
+                return <motion.div aria-hidden="true" key={side} className="forge-otp__half" style={{ clipPath }}
+                  animate={broken ? { x: [0, 0, sign * 3.5, sign * (46 + i * 7), 0], y: [0, 0, 0, 104, 0], rotate: [0, 0, sign * 7, sign * 56, 0], opacity: [1, 1, 1, 0, 1] } : { x: 0, y: 0, rotate: 0, opacity: 1 }}
+                  transition={{ duration: reduced ? 0 : errorDuration, times: [0, .35, .46, .76, 1], delay: reduced ? 0 : i * errorStagger, ease }}>
+                  <div className="forge-otp__egg"><Digit value={value[i] ?? ""} index={i} reduced={reduced} /></div>
+                </motion.div>;
+              })}
+              <motion.svg aria-hidden="true" className="forge-otp__crack" viewBox="0 0 54 68" animate={{ opacity: state === "err" && !reduced ? [0, 1, 1, 0] : 0 }} transition={{ duration: reduced ? 0 : .8, times: [0, .2, .8, 1] }}>
+                <motion.path d={crack} initial={false} animate={{ pathLength: state === "err" ? 1 : 0 }} transition={{ duration: reduced ? 0 : .35, delay: reduced ? 0 : .12 + i * errorStagger }} />
+              </motion.svg>
+            </>}
             <span className="forge-otp__caret" aria-hidden="true" />
             <OTPField.Input className="forge-otp__field" autoFocus={autoFocus && i === 0} spellCheck={false}
               aria-labelledby={i === 0 ? labelId : undefined}

@@ -32,14 +32,17 @@ const [pack] = JSON.parse(
 // 0.13.0 for the agent bridge in every value-bearing form component;
 // 0.14.0 for the Splitter drag-collapse and the AideUI rename;
 // 0.15.0 for SplitButton, Breadcrumbs collapse, stacked GroupedBarChart and Composer attachments and history.
+// 0.16.0 adds 125 independently importable subpaths, each with JS, map and types.
+// Release pack measured 1,857,825 compressed, 6,560,656 excluding icons,
+// including 3,887,076 bytes of maps. Keep individual JS/CSS and route budgets.
 const limits = {
   // Separate budgets for the per-icon modules and their maps/declarations.
   // Packed size is measured across the whole tarball (gzip is not additive).
-  packed: 1_250_000,
+  packed: 1_880_000,
   iconFiles: 200_000,
-  unpacked: 4_720_000,
-  entries: 701, // 695 + JS, map and types for use-local-page and field-validation
-  sourceMaps: 2_580_000,
+  unpacked: 6_620_000,
+  entries: 1_076, // 701 existing files + 125 × 3
+  sourceMaps: 3_925_000,
   normalJsRaw: 41_000,
   normalJsGzip: 20_000,
   inlinedRaw: 90_000,

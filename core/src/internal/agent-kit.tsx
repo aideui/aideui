@@ -136,6 +136,8 @@ export const accentButton = "inline-flex items-center justify-center gap-1.5 rou
 export const fieldInput = "w-full min-w-0 rounded-xl bg-background px-3 py-2.5 text-sm leading-5 tracking-fg text-fg-black outline outline-1 outline-offset-[-1px] outline-fg-grey-200 transition-all placeholder:text-fg-grey-700 focus:outline-accent disabled:cursor-not-allowed disabled:bg-fg-grey-200";
 
 /** Small square icon action, as used in tool rows and lists. */
+export const sendAction = "flex size-7 shrink-0 items-center justify-center rounded-lg bg-fg-black text-white transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-40";
+
 export const iconAction = "flex size-7 shrink-0 items-center justify-center rounded-lg text-fg-grey-700 transition-colors hover:bg-fg-grey-100 hover:text-fg-black disabled:pointer-events-none disabled:opacity-40";
 
 /** Before → after rows, shared by Approval and ChangeLedger. */

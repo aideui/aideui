@@ -49,9 +49,9 @@ function highlight(text: string): ReactNode[] {
     const token = match[0];
     if (index > last) nodes.push(text.slice(last, index));
     const color = /^["'`]/.test(token) || /^\d/.test(token)
-      ? "text-fg-yellow-700"
+      ? "text-fg-yellow-900"
       : KEYWORDS.has(token)
-        ? "text-accent"
+        ? "text-fg-blue-800"
         : "font-medium text-fg-black";
     nodes.push(
       <span key={`${index}-${token}`} className={color}>
@@ -67,6 +67,8 @@ function highlight(text: string): ReactNode[] {
 export function AgentCodeBlock({
   filename,
   lines,
+  highlightLines = [],
+  lineNumbers = true,
   diff,
   view: controlledView,
   onViewChange,
@@ -83,6 +85,9 @@ export function AgentCodeBlock({
 }: {
   filename: string;
   lines?: string[];
+  /** One-based line numbers in the original listing. */
+  highlightLines?: readonly number[];
+  lineNumbers?: boolean;
   diff?: AgentCodeDiffRow[];
   view?: "code" | "diff";
   onViewChange?: (view: "code" | "diff") => void;
@@ -111,6 +116,7 @@ export function AgentCodeBlock({
   }, []);
   const view = controlledView ?? uncontrolled;
   const listing = lines ?? [];
+  const highlighted = new Set(highlightLines);
   const ranges: AgentCodeFoldRange[] = [];
   for (const range of [...foldRanges].sort((a, b) => a.startLine - b.startLine || b.endLine - a.endLine)) {
     if (!range.id || !Number.isInteger(range.startLine) || !Number.isInteger(range.endLine)
@@ -152,10 +158,11 @@ export function AgentCodeBlock({
     <SurfaceCard
       className={className}
       padding="none"
+      headerClassName={diff ? undefined : "flex-nowrap! items-center!"}
       title={
-        <span className="inline-flex items-center gap-2">
+        <span className="inline-flex max-w-full min-w-0 items-center gap-2">
           <DocumentTextLinear size={14} color="var(--fg-grey-700)" />
-          <span className="font-mono text-xs">{filename}</span>
+          <span title={filename} className="truncate font-mono text-xs">{filename}</span>
         </span>
       }
       action={
@@ -196,7 +203,8 @@ export function AgentCodeBlock({
       }
     >
       {copyFailed && <p role="status" className="px-4 pt-3 text-xs text-fg-red">{zh ? "复制失败，请重试或手动选择代码。" : "Copy failed. Retry or select the code manually."}</p>}
-      <pre id={regionId} className="overflow-x-auto p-4 font-mono text-xs leading-6 text-fg-black">
+      <pre id={regionId} aria-label={filename} tabIndex={0} className="max-w-full overflow-x-auto p-4 font-mono text-xs leading-6 text-fg-black">
+        <code className="block w-max min-w-full font-mono">
         {view === "diff" && diff
           ? diff.map((row, index) => (
               <div
@@ -230,8 +238,9 @@ export function AgentCodeBlock({
               const number = index + 1;
               if (ranges.some(range => folded.has(range.id) && number > range.startLine && number <= range.endLine)) return null;
               const range = ranges.find(item => item.startLine === number);
-              return <div key={index} className="flex items-start gap-3" data-code-line={number}>
-                <span className="w-8 shrink-0 text-right text-fg-grey-500">{number}</span>
+              return <div key={index} data-code-line={number} data-highlighted={highlighted.has(number) || undefined}
+                className={cn("flex min-h-6 items-start gap-3", highlighted.has(number) && "bg-fg-blue-50 shadow-[inset_2px_0_var(--fg-blue)]")}>
+                {lineNumbers && <span aria-hidden className="w-8 shrink-0 select-none text-right text-fg-grey-800">{number}</span>}
                 {range && <button type="button" aria-expanded={!folded.has(range.id)} aria-controls={regionId}
                   aria-label={`${folded.has(range.id) ? (zh ? "展开" : "Expand") : (zh ? "折叠" : "Collapse")} ${range.label ?? (zh ? `第 ${number} 行` : `line ${number}`)}`}
                   onClick={() => toggleRange(range)} className="inline-flex min-h-6 shrink-0 items-center gap-1 rounded px-1 text-fg-grey-700 hover:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-accent">
@@ -241,6 +250,7 @@ export function AgentCodeBlock({
                 <span>{highlight(line)}</span>
               </div>;
             })}
+        </code>
       </pre>
     </SurfaceCard>
   );

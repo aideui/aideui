@@ -48,6 +48,7 @@ export type { RadioGroupProps, CheckboxGroupProps, ToggleGroupProps, ToggleGroup
 export { Cascader } from "./cascader";
 export type { CascaderProps, CascaderOption } from "./cascader";
 
+export { TimeCombobox, type TimeComboboxProps } from "./time-combobox";
 export { TimePicker } from "./time-picker";
 export type { TimePickerProps } from "./time-picker";
 

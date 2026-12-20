@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  .agent-meeting-calendar [aria-label="日程时间轴"] {
+    animation: agent-week-in 240ms ease-out;
+  }
+}
+@keyframes agent-week-in {
+  from { opacity: .5; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}

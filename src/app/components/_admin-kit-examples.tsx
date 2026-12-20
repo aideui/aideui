@@ -11,8 +11,12 @@ import {
   TreeSelect,
   Descriptions,
   EmptyState,
+  HoverCard,
   Kbd,
   LoadingOverlay,
+  Loading,
+  ButtonGroup,
+  NotificationStack,
   Popconfirm,
   Result,
   Separator,
@@ -22,12 +26,13 @@ import {
   Tag,
   TagInput,
   TimePicker,
+  TimeCombobox,
   Timeline,
   Transfer,
   Tree,
   type TreeNode,
 } from "@aideui/core";
-import { FolderLinear, UsersGroupRoundedLinear } from "@aideui/core/icons";
+import { CalendarLinear, FolderLinear, UsersGroupRoundedLinear } from "@aideui/core/icons";
 import { Section } from "./_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "./_doc-blocks";
 import type { ApiTableRow } from "./_api-table";
@@ -38,26 +43,329 @@ const row = (attr: string, type: string, defaultValue: string, description: stri
 
 // ── Feedback ────────────────────────────────────────────────
 
+const CODE_INVITEES = `"use client";
+import { useState } from "react";
+import { TagInput } from "@aideui/core";
+
+export default function InviteesDemo() {
+  const [emails, setEmails] = useState(["maya@example.com", "jon@example.com"]);
+  return <div className="grid w-full max-w-md gap-5 text-sm">
+    <div className="grid gap-1.5">
+      <TagInput label="邀请成员" keyboardSelection pasteWhitespace max={10} value={emails} onChange={setEmails}
+        validate={email => /^[^@\\s]+@[^@\\s]+[.][^@\\s]+$/.test(email) ? null : "请检查邮箱地址"} />
+      <div className="flex justify-between gap-2 text-xs text-fg-grey-700">逗号、空格或换行分隔<span>{emails.length}/10</span></div>
+    </div>
+    <TagInput label="标签（选填）" keyboardSelection defaultValue={["新手引导", "Q4 launch"]} />
+  </div>;
+}`;
+
+function InviteesDemo() {
+  const [emails, setEmails] = useState(["maya@example.com", "jon@example.com"]);
+  return <div className="grid w-full max-w-md gap-5 text-sm">
+    <div className="grid gap-1.5">
+      <TagInput label="邀请成员" keyboardSelection pasteWhitespace max={10} value={emails} onChange={setEmails}
+        validate={email => /^[^@\s]+@[^@\s]+[.][^@\s]+$/.test(email) ? null : "请检查邮箱地址"} />
+      <div className="flex justify-between gap-2 text-xs text-fg-grey-700">逗号、空格或换行分隔<span>{emails.length}/10</span></div>
+    </div>
+    <TagInput label="标签（选填）" keyboardSelection defaultValue={["新手引导", "Q4 launch"]} />
+  </div>;
+}
+
+const CODE_CHECKSPIN = `"use client";
+import { useState } from "react";
+import { Spinner } from "@aideui/core";
+
+export default function CheckSpinDemo() {
+  const [running, setRunning] = useState(true);
+  return <div className="grid w-full max-w-sm gap-3 text-sm">
+    <div className="flex items-center justify-between">
+      <strong>检查 {running ? "3/4" : "4/4"}</strong>
+      <button type="button" className="inline-flex h-8 w-24 cursor-pointer items-center justify-center gap-2 rounded-lg border border-fg-grey-200" onClick={() => setRunning(!running)}>
+        {running && <Spinner size={14} />}{running ? "运行中" : "重新检查"}
+      </button>
+    </div>
+    {["类型检查", "代码规范", "单元测试", "模型评估"].map((label, i) =>
+      <div key={label} className="flex items-center gap-2 border-t border-fg-grey-100 pt-2">
+        {i === 3 && running ? <Spinner size={16} /> : <span className="w-4 text-fg-green-500">✓</span>}
+        {label}<span className="ml-auto text-xs text-fg-grey-700">{i === 3 && running ? "进行中" : [12, 8, 41, 19][i] + " 秒"}</span>
+      </div>)}
+    <div className="mt-2 flex items-end justify-center gap-5 text-xs text-fg-grey-700">
+      {[12, 14, 16, 20].map(size => <span key={size} className="grid justify-items-center gap-1"><Spinner size={size} />{size}</span>)}
+    </div>
+  </div>;
+}`;
+
+function CheckSpinDemo() {
+  const [running, setRunning] = useState(true);
+  return <div className="grid w-full max-w-sm gap-3 text-sm">
+    <div className="flex items-center justify-between">
+      <strong>检查 {running ? "3/4" : "4/4"}</strong>
+      <button type="button" className="inline-flex h-8 w-24 cursor-pointer items-center justify-center gap-2 rounded-lg border border-fg-grey-200" onClick={() => setRunning(!running)}>
+        {running && <Spinner size={14} />}{running ? "运行中" : "重新检查"}
+      </button>
+    </div>
+    {["类型检查", "代码规范", "单元测试", "模型评估"].map((label, i) =>
+      <div key={label} className="flex items-center gap-2 border-t border-fg-grey-100 pt-2">
+        {i === 3 && running ? <Spinner size={16} /> : <span className="w-4 text-fg-green-500">✓</span>}
+        {label}<span className="ml-auto text-xs text-fg-grey-700">{i === 3 && running ? "进行中" : [12, 8, 41, 19][i] + " 秒"}</span>
+      </div>)}
+    <div className="mt-2 flex items-end justify-center gap-5 text-xs text-fg-grey-700">
+      {[12, 14, 16, 20].map(size => <span key={size} className="grid justify-items-center gap-1"><Spinner size={size} />{size}</span>)}
+    </div>
+  </div>;
+}
+
+const CODE_HISTORYLINES = `"use client";
+import { Separator } from "@aideui/core";
+
+export default function HistoryLinesDemo() {
+  const groups = [
+    { day: "今天", rows: [["同步发票", "14:02 · 3 分钟"], ["草拟客服回复", "11:40 · 58 秒"]] },
+    { day: "更早", rows: [["用量周报", "周一 · 4 分钟"], ["迁移回调地址", "周日 · 失败"]] },
+  ];
+  return <div className="grid w-full max-w-md gap-4 text-sm">
+    <div className="flex flex-wrap items-center gap-1 text-xs text-fg-grey-700">
+      <strong className="mr-auto text-fg-black">运行历史</strong>22 次<Separator decorative orientation="vertical" />1 次失败<Separator decorative orientation="vertical" />41 分钟
+    </div>
+    {groups.map(({ day, rows }) => <div key={day} className="grid gap-3">
+      <Separator label={day} />
+      {rows.map(([title, time]) => <div key={title} className="flex flex-wrap items-center justify-between gap-1">
+        {title}<span className={time.includes("失败") ? "text-xs text-fg-red" : "text-xs text-fg-grey-700"}>{time}</span>
+      </div>)}
+    </div>)}
+  </div>;
+}`;
+
+function HistoryLinesDemo() {
+  const groups = [
+    { day: "今天", rows: [["同步发票", "14:02 · 3 分钟"], ["草拟客服回复", "11:40 · 58 秒"]] },
+    { day: "更早", rows: [["用量周报", "周一 · 4 分钟"], ["迁移回调地址", "周日 · 失败"]] },
+  ];
+  return <div className="grid w-full max-w-md gap-4 text-sm">
+    <div className="flex flex-wrap items-center gap-1 text-xs text-fg-grey-700">
+      <strong className="mr-auto text-fg-black">运行历史</strong>22 次<Separator decorative orientation="vertical" />1 次失败<Separator decorative orientation="vertical" />41 分钟
+    </div>
+    {groups.map(({ day, rows }) => <div key={day} className="grid gap-3">
+      <Separator label={day} />
+      {rows.map(([title, time]) => <div key={title} className="flex flex-wrap items-center justify-between gap-1">
+        {title}<span className={time.includes("失败") ? "text-xs text-fg-red" : "text-xs text-fg-grey-700"}>{time}</span>
+      </div>)}
+    </div>)}
+  </div>;
+}
+
 const CODE_ALERT = `<Alert tone="warning" title="套餐即将到期" action={<Button size="sm" variant="secondary">续费</Button>} closable>
   还剩 3 天，到期后成员将无法上传文件。
 </Alert>
 <Alert tone="success">已保存</Alert>
 <Alert tone="error" title="导入失败">第 12 行缺少手机号。</Alert>`;
+const CODE_RUNS = `"use client";
+import { useState } from "react";
+import { ButtonGroup, Loading, Skeleton } from "@aideui/core";
+
+export default function RecentRunsDemo() {
+  const [loading, setLoading] = useState(true);
+  const runs = [
+    ["竞品定价调研", "汇总五家服务商报价", "刚刚"],
+    ["更新客户档案", "补充行业与团队信息", "3 分钟前"],
+    ["整理会议纪要", "提取后续跟进事项", "9 分钟前"],
+    ["生成周报", "合并项目更新", "1 小时前"],
+    ["检查数据质量", "核对缺失字段", "昨天"],
+  ];
+  const row = "flex h-16 items-center gap-3 border-t border-fg-grey-100 px-3";
+  return <div className="w-full max-w-96 rounded-2xl border border-fg-grey-200 bg-background text-sm text-fg-black">
+    <div className="flex items-center justify-between gap-2 p-3">
+      <strong>最近运行</strong>
+      <ButtonGroup ariaLabel="显示状态" variant="raised" activeIndex={loading ? 1 : 0}
+        items={[{ label: "数据" }, { label: "加载中" }]} onChange={i => setLoading(i === 1)} />
+    </div>
+    <Loading loading={loading} label="正在加载最近运行" fallback={
+      <div>{runs.map(([title], i) => <div className={row} key={title}>
+        <Skeleton shape="rect" width={16} height={16} className="rounded-md" />
+        <div className="flex-1"><Skeleton lines={2} height={8} width={[ "75%", "62%", "68%", "80%", "52%" ][i]} /></div>
+        <Skeleton shape="rect" width={30} height={8} />
+      </div>)}</div>
+    }>
+      <ul>{runs.map(([title, detail, time]) => <li key={title} className={row}>
+        <span aria-hidden className="size-4 shrink-0 rounded-md bg-fg-blue-100" />
+        <div className="min-w-0 flex-1"><p className="truncate">{title}</p><p className="truncate text-xs text-fg-grey-800">{detail}</p></div>
+        <span className="text-xs text-fg-grey-800">{time}</span>
+      </li>)}</ul>
+    </Loading>
+  </div>;
+}`;
+
+function RecentRunsDemo() {
+  const [loading, setLoading] = useState(true);
+  const runs = [
+    ["竞品定价调研", "汇总五家服务商报价", "刚刚"],
+    ["更新客户档案", "补充行业与团队信息", "3 分钟前"],
+    ["整理会议纪要", "提取后续跟进事项", "9 分钟前"],
+    ["生成周报", "合并项目更新", "1 小时前"],
+    ["检查数据质量", "核对缺失字段", "昨天"],
+  ];
+  const row = "flex h-16 items-center gap-3 border-t border-fg-grey-100 px-3";
+  return <div className="w-full max-w-96 rounded-2xl border border-fg-grey-200 bg-background text-sm text-fg-black">
+    <div className="flex items-center justify-between gap-2 p-3">
+      <strong>最近运行</strong>
+      <ButtonGroup ariaLabel="显示状态" variant="raised" activeIndex={loading ? 1 : 0}
+        items={[{ label: "数据" }, { label: "加载中" }]} onChange={i => setLoading(i === 1)} />
+    </div>
+    <Loading loading={loading} label="正在加载最近运行" fallback={
+      <div>{runs.map(([title], i) => <div className={row} key={title}>
+        <Skeleton shape="rect" width={16} height={16} className="rounded-md" />
+        <div className="flex-1"><Skeleton lines={2} height={8} width={[ "75%", "62%", "68%", "80%", "52%" ][i]} /></div>
+        <Skeleton shape="rect" width={30} height={8} />
+      </div>)}</div>
+    }>
+      <ul>{runs.map(([title, detail, time]) => <li key={title} className={row}>
+        <span aria-hidden className="size-4 shrink-0 rounded-md bg-fg-blue-100" />
+        <div className="min-w-0 flex-1"><p className="truncate">{title}</p><p className="truncate text-xs text-fg-grey-800">{detail}</p></div>
+        <span className="text-xs text-fg-grey-800">{time}</span>
+      </li>)}</ul>
+    </Loading>
+  </div>;
+}
+
 const CODE_LOADING = `<Spinner label="正在加载" />
 <Skeleton shape="circle" />
 <Skeleton lines={3} />
 <LoadingOverlay loading={refreshing} label="刷新中">{table}</LoadingOverlay>`;
-const CODE_EMPTY = `<EmptyState
-  title="还没有客户"
-  description="导入表格或手动新建第一位客户。"
-  action={<Button size="sm">新建客户</Button>}
-/>`;
+function ScheduleEmptyDemo() {
+  const [state, setState] = useState<"empty" | "create" | "ready">("empty");
+  const [name, setName] = useState("每周工单汇总");
+  const [selected, setSelected] = useState(false);
+  return <div className="w-full max-w-md space-y-3 text-sm text-fg-black">
+    <div className="flex justify-between text-xs">
+      <strong>定时任务 · {state === "ready" ? 1 : 0}</strong>
+      {state === "ready" && <button type="button" className="underline" onClick={() => {
+        setSelected(false); setState("empty"); setName("每周工单汇总");
+      }}>重置</button>}
+    </div>
+    {state === "empty" ? <EmptyState framed size="compact" icon={<CalendarLinear size={24} />}
+      title="还没有定时任务" description="创建任务后，这里会显示下一次运行时间。"
+      action={<Button size="sm" variant="secondary" onClick={() => setState("create")}>＋ 新建任务</Button>} />
+      : state === "create" ? <form className="space-y-3 rounded-xl border border-fg-grey-200 p-4" onSubmit={event => {
+        event.preventDefault();
+        if (name.trim()) { setName(name.trim()); setState("ready"); }
+      }}>
+        <label className="block">任务名称<input className="mt-1 w-full rounded-md border border-fg-grey-200 bg-background p-2" value={name} onChange={e => setName(e.target.value)} /></label>
+        <p>每周一 09:00 运行</p>
+        <div className="flex gap-2">
+          <Button size="sm" type="submit" disabled={!name.trim()}>创建</Button>
+          <Button size="sm" variant="secondary" type="button" onClick={() => setState("empty")}>取消</Button>
+        </div>
+      </form> : <button type="button" aria-pressed={selected} onClick={() => setSelected(!selected)}
+        className="flex w-full flex-wrap justify-between gap-2 rounded-lg bg-fg-grey-50 p-3 text-left">
+        <span className="truncate">{name}</span><span>下周一 09:00</span>
+      </button>}
+    <div className="rounded-xl border border-fg-grey-200 p-4">
+      <strong>运行详情</strong>
+      {selected ? <div className="mt-3 space-y-2 wrap-anywhere"><p>{name}</p><p>等待首次运行 · 暂无用量</p></div> :
+        <EmptyState size="compact" title="尚未选择任务" description="选择一项任务，查看运行步骤和用量。" />}
+    </div>
+  </div>;
+}
+
+const CODE_EMPTY = `"use client";
+import { useState } from "react";
+import { Button, EmptyState } from "@aideui/core";
+import { CalendarLinear } from "@aideui/core/icons";
+
+export default function ScheduleEmptyDemo() {
+  const [state, setState] = useState<"empty" | "create" | "ready">("empty");
+  const [name, setName] = useState("每周工单汇总");
+  const [selected, setSelected] = useState(false);
+  return <div className="w-full max-w-md space-y-3 text-sm text-fg-black">
+    <div className="flex justify-between text-xs">
+      <strong>定时任务 · {state === "ready" ? 1 : 0}</strong>
+      {state === "ready" && <button type="button" className="underline" onClick={() => {
+        setSelected(false); setState("empty"); setName("每周工单汇总");
+      }}>重置</button>}
+    </div>
+    {state === "empty" ? <EmptyState framed size="compact" icon={<CalendarLinear size={24} />}
+      title="还没有定时任务" description="创建任务后，这里会显示下一次运行时间。"
+      action={<Button size="sm" variant="secondary" onClick={() => setState("create")}>＋ 新建任务</Button>} />
+      : state === "create" ? <form className="space-y-3 rounded-xl border border-fg-grey-200 p-4" onSubmit={event => {
+        event.preventDefault();
+        if (name.trim()) { setName(name.trim()); setState("ready"); }
+      }}>
+        <label className="block">任务名称<input className="mt-1 w-full rounded-md border border-fg-grey-200 bg-background p-2" value={name} onChange={e => setName(e.target.value)} /></label>
+        <p>每周一 09:00 运行</p>
+        <div className="flex gap-2">
+          <Button size="sm" type="submit" disabled={!name.trim()}>创建</Button>
+          <Button size="sm" variant="secondary" type="button" onClick={() => setState("empty")}>取消</Button>
+        </div>
+      </form> : <button type="button" aria-pressed={selected} onClick={() => setSelected(!selected)}
+        className="flex w-full flex-wrap justify-between gap-2 rounded-lg bg-fg-grey-50 p-3 text-left">
+        <span className="truncate">{name}</span><span>下周一 09:00</span>
+      </button>}
+    <div className="rounded-xl border border-fg-grey-200 p-4">
+      <strong>运行详情</strong>
+      {selected ? <div className="mt-3 space-y-2 wrap-anywhere"><p>{name}</p><p>等待首次运行 · 暂无用量</p></div> :
+        <EmptyState size="compact" title="尚未选择任务" description="选择一项任务，查看运行步骤和用量。" />}
+    </div>
+  </div>;
+}`;
+
 const CODE_RESULT = `<Result
   status="success"
   title="提交成功"
   description="审批单已发给财务，预计 1 个工作日内处理。"
   actions={<><Button size="sm">查看审批单</Button><Button size="sm" variant="secondary">返回列表</Button></>}
 />`;
+
+function NotificationStackDemo() {
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [dark, setDark] = useState<boolean | undefined>(undefined);
+  const [digest, setDigest] = useState(false);
+  const [details, setDetails] = useState(false);
+  const items = [
+    { id: "theme", badge: "新功能", title: "深色模式上线了", description: "可以先在这张卡片上预览另一种外观。",
+      action: <Button size="sm" variant="secondary" onClick={event => setDark(dark === undefined ? !event.currentTarget.closest('[data-theme="dark"]') : !dark)}>{dark === undefined ? "切换外观" : dark ? "切换浅色" : "切换深色"}</Button> },
+    { id: "digest", badge: "订阅", title: "每周运行摘要", description: "每周一查看运行次数、耗时和失败原因。",
+      action: <Button size="sm" variant="secondary" onClick={() => setDigest(!digest)}>{digest ? "取消订阅" : "订阅摘要"}</Button> },
+    { id: "report", badge: "运行报告", title: "本周报告已生成", description: details ? "共运行 42 次，成功 41 次，失败 1 次。" : "查看本周智能体的运行情况。",
+      action: <Button size="sm" variant="secondary" onClick={() => setDetails(!details)}>{details ? "收起报告" : "查看报告"}</Button> },
+  ];
+  return <div className="w-full max-w-sm" data-theme={dark === undefined ? undefined : dark ? "dark" : "light"}>
+    <NotificationStack items={items.filter(item => !hidden.includes(item.id))}
+      onDismiss={id => { setHidden(prev => [...prev, id]); setDark(undefined); }}
+      empty={<div className="space-y-3 text-center"><p>通知已全部查看</p>
+        <Button size="sm" variant="secondary" onClick={() => {
+          setHidden([]); setDetails(false); setDigest(false);
+        }}>重新查看</Button>
+      </div>} />
+  </div>;
+}
+
+const CODE_STACK = `"use client";
+import { useState } from "react";
+import { Button, NotificationStack } from "@aideui/core";
+
+export default function NotificationStackDemo() {
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [dark, setDark] = useState<boolean | undefined>(undefined);
+  const [digest, setDigest] = useState(false);
+  const [details, setDetails] = useState(false);
+  const items = [
+    { id: "theme", badge: "新功能", title: "深色模式上线了", description: "可以先在这张卡片上预览另一种外观。",
+      action: <Button size="sm" variant="secondary" onClick={event => setDark(dark === undefined ? !event.currentTarget.closest('[data-theme="dark"]') : !dark)}>{dark === undefined ? "切换外观" : dark ? "切换浅色" : "切换深色"}</Button> },
+    { id: "digest", badge: "订阅", title: "每周运行摘要", description: "每周一查看运行次数、耗时和失败原因。",
+      action: <Button size="sm" variant="secondary" onClick={() => setDigest(!digest)}>{digest ? "取消订阅" : "订阅摘要"}</Button> },
+    { id: "report", badge: "运行报告", title: "本周报告已生成", description: details ? "共运行 42 次，成功 41 次，失败 1 次。" : "查看本周智能体的运行情况。",
+      action: <Button size="sm" variant="secondary" onClick={() => setDetails(!details)}>{details ? "收起报告" : "查看报告"}</Button> },
+  ];
+  return <div className="w-full max-w-sm" data-theme={dark === undefined ? undefined : dark ? "dark" : "light"}>
+    <NotificationStack items={items.filter(item => !hidden.includes(item.id))}
+      onDismiss={id => { setHidden(prev => [...prev, id]); setDark(undefined); }}
+      empty={<div className="space-y-3 text-center"><p>通知已全部查看</p>
+        <Button size="sm" variant="secondary" onClick={() => {
+          setHidden([]); setDetails(false); setDigest(false);
+        }}>重新查看</Button>
+      </div>} />
+  </div>;
+}`;
 
 export function FeedbackKitExamples() {
   const [refreshing, setRefreshing] = useState(false);
@@ -72,6 +380,12 @@ export function FeedbackKitExamples() {
               <Alert tone="error" title="导入失败">第 12 行缺少手机号。</Alert>
             </div>
           </DocExample>
+          <DocExample id="recentruns" apiId="loading" title="延迟骨架屏（Loading）" summary="切换查看等高的数据行和骨架行。160 毫秒内返回时跳过骨架和加载提示。" code={CODE_RUNS} minHeight={410}>
+            <RecentRunsDemo />
+          </DocExample>
+          <DocExample id="checkspin" apiId="spinner" title="运行检查" summary="点击切换运行状态，按钮宽度保持不变。下方展示四种像素尺寸。" code={CODE_CHECKSPIN} minHeight={330}>
+            <CheckSpinDemo />
+          </DocExample>
           <DocExample id="spinner" title="Spinner · Skeleton · LoadingOverlay" summary="加载中：转圈、占位骨架，或盖在已有内容上。" code={CODE_LOADING} minHeight={260}>
             <div className="flex w-full flex-col gap-4">
               <div className="flex items-center gap-4"><Spinner size="sm" /><Spinner /><Spinner size="lg" /><Spinner label="正在加载" /></div>
@@ -84,8 +398,11 @@ export function FeedbackKitExamples() {
               </LoadingOverlay>
             </div>
           </DocExample>
-          <DocExample id="emptystate" title="EmptyState" summary="列表为空时说明原因并给出下一步。" code={CODE_EMPTY} minHeight={260}>
-            <EmptyState title="还没有客户" description="导入表格或手动新建第一位客户。" action={<Button size="sm">新建客户</Button>} />
+          <DocExample id="notificationstack" title="通知堆叠（NotificationStack）" summary="关闭最上方的通知，下一条会补位。外观切换和订阅仅在示例内生效。" code={CODE_STACK} minHeight={275}>
+            <NotificationStackDemo />
+          </DocExample>
+          <DocExample id="emptystate" title="EmptyState" summary="外框区分空列表和详情面板。新建示例任务后选择它查看详情，不会创建真实计划。" code={CODE_EMPTY} minHeight={260}>
+            <ScheduleEmptyDemo />
           </DocExample>
           <DocExample id="result" title="Result" summary="流程结束或整页状态：成功、失败、无权限、找不到。" code={CODE_RESULT} minHeight={260}>
             <Result status="success" title="提交成功" description="审批单已发给财务，预计 1 个工作日内处理。" actions={<><Button size="sm">查看审批单</Button><Button size="sm" variant="secondary" color="grey">返回列表</Button></>} className="py-6" />
@@ -102,8 +419,15 @@ export function FeedbackKitExamples() {
           row("icon", "ReactNode | null", "按语气", "换图标；null 不显示。"),
         ]} />
         <ApiBlock id="spinner" title="Spinner" rows={[
-          row("size", "'sm' | 'md' | 'lg'", "'md'", "尺寸。"),
+          row("size", "'sm' | 'md' | 'lg' | number", "'md'", "数字表示像素，使用当前文字颜色。"),
           row("label", "string", "—", "旁边的文字，同时让读屏播报。"),
+        ]} />
+        <ApiBlock id="loading" title="Loading" rows={[
+          row("loading", "boolean", "—", "是否正在请求数据。"),
+          row("fallback", "ReactNode", "—", "等待时保留尺寸的占位内容。"),
+          row("children", "ReactNode", "—", "请求结束后显示的内容。"),
+          row("delay", "number", "160", "占位淡入前等待的毫秒数。"),
+          row("label", "string", "加载中", "只向读屏器播报一次的状态提示。"),
         ]} />
         <ApiBlock id="skeleton" title="Skeleton" rows={[
           row("shape", "'text' | 'circle' | 'rect'", "'text'", "文字行、头像圆形或矩形块。"),
@@ -114,10 +438,17 @@ export function FeedbackKitExamples() {
           row("loading", "boolean", "—", "是否盖上加载层，内容保持可见。"),
           row("label", "string", "—", "加载文字。"),
         ]} />
+        <ApiBlock id="notificationstack" title="NotificationStack" rows={[
+          row("items", "StackNotice[]", "—", "按显示顺序提供 id、title、description，可附加 badge 和 action。"),
+          row("onDismiss", "(id: string) => void", "—", "请求关闭当前通知。调用方负责更新列表。"),
+          row("empty", "ReactNode", "—", "全部关闭后的内容。"),
+          row("motion / locale", "'auto' | 'none' / 'zh' | 'en'", "auto / zh", "动画偏好和语言。"),
+        ]} />
         <ApiBlock id="emptystate" title="EmptyState" rows={[
           row("title / description", "ReactNode", "—", "为什么是空的。"),
           row("action", "ReactNode", "—", "下一步操作。"),
           row("icon", "ReactNode", "收件箱", "换插图。"),
+          row("framed", "boolean", "false", "为独立空状态增加浅色背景和边框。"),
           row("size", "'default' | 'compact'", "'default'", "compact 用在表格和卡片里。"),
         ]} />
         <ApiBlock id="result" title="Result" rows={[
@@ -162,6 +493,139 @@ const CODE_TIMELINE = `<Timeline
 />`;
 const CODE_TREE = `<Tree ariaLabel="组织架构" nodes={org} defaultExpandedIds={["hq", "rd"]} selectedId={selected} onSelect={setSelected} />
 <Tree ariaLabel="可见范围" nodes={org} checkable checkedIds={checked} onCheckedChange={setChecked} />`;
+function ActivityPreviewDemo() {
+  const agents = [
+    { id: "scout", name: "Scout", action: "提交了导出修复", time: "2 分钟前", role: "研究助手", description: "阅读新问题，定位原因，为计费团队起草修复方案。", runs: 41, cost: "12.40" },
+    { id: "atlas", name: "Atlas", action: "整理了工单", time: "34 分钟前", role: "工单助手", description: "整理用户反馈和优先级，将工单分配到对应项目。", runs: 25, cost: "8.30" },
+    { id: "echo", name: "Echo", action: "完成了周报", time: "1 小时前", role: "写作助手", description: "汇总团队一周的变更，生成可发布的更新日志。", runs: 9, cost: "3.20" },
+  ];
+  const [selected, setSelected] = useState("");
+  const active = agents.find(agent => agent.id === selected);
+  return <div className="w-full max-w-sm space-y-2 text-sm text-fg-black">
+    <strong className="text-xs">最近动态</strong>
+    {agents.map(agent => <div key={agent.id} className="flex flex-wrap items-center gap-2 border-b border-fg-grey-200 py-3">
+      <UsersGroupRoundedLinear size={18} />
+      <HoverCard trigger={<a className="font-semibold underline decoration-dotted underline-offset-4" href="#agent-detail"
+        onClick={() => setSelected(agent.id)}>{agent.name}</a>}>
+        <strong>{agent.name} · {agent.role}</strong>
+        <p className="my-2 text-fg-grey-800">{agent.description}</p>
+        <dl className="space-y-1 border-y border-fg-grey-200 py-2 text-xs">
+          <div className="flex justify-between"><dt>状态</dt><dd>运行中</dd></div>
+          <div className="flex justify-between"><dt>本周</dt><dd>{agent.runs} 次 · {agent.cost} 美元</dd></div>
+        </dl>
+        <a className="mt-3 block text-center font-medium" href="#agent-detail" onClick={() => setSelected(agent.id)}>查看智能体 →</a>
+      </HoverCard>
+      <span>{agent.action}</span><span className="ml-auto text-xs text-fg-grey-800">{agent.time}</span>
+    </div>)}
+    <div id="agent-detail" aria-live="polite" className="scroll-mt-24">
+      {active && <div className="rounded-lg bg-fg-grey-50 p-3">
+        <strong>{active.name} · {active.role}</strong>
+        <p className="my-2">{active.description}</p>
+        <p>本周运行 {active.runs} 次 · {active.cost} 美元</p>
+        <button type="button" className="mt-2 underline" onClick={() => setSelected("")}>收起详情</button>
+      </div>}
+    </div>
+  </div>;
+}
+
+const CODE_HOVER = `"use client";
+import { useState } from "react";
+import { HoverCard } from "@aideui/core";
+import { UsersGroupRoundedLinear } from "@aideui/core/icons";
+
+export default function ActivityPreviewDemo() {
+  const agents = [
+    { id: "scout", name: "Scout", action: "提交了导出修复", time: "2 分钟前", role: "研究助手", description: "阅读新问题，定位原因，为计费团队起草修复方案。", runs: 41, cost: "12.40" },
+    { id: "atlas", name: "Atlas", action: "整理了工单", time: "34 分钟前", role: "工单助手", description: "整理用户反馈和优先级，将工单分配到对应项目。", runs: 25, cost: "8.30" },
+    { id: "echo", name: "Echo", action: "完成了周报", time: "1 小时前", role: "写作助手", description: "汇总团队一周的变更，生成可发布的更新日志。", runs: 9, cost: "3.20" },
+  ];
+  const [selected, setSelected] = useState("");
+  const active = agents.find(agent => agent.id === selected);
+  return <div className="w-full max-w-sm space-y-2 text-sm text-fg-black">
+    <strong className="text-xs">最近动态</strong>
+    {agents.map(agent => <div key={agent.id} className="flex flex-wrap items-center gap-2 border-b border-fg-grey-200 py-3">
+      <UsersGroupRoundedLinear size={18} />
+      <HoverCard trigger={<a className="font-semibold underline decoration-dotted underline-offset-4" href="#agent-detail"
+        onClick={() => setSelected(agent.id)}>{agent.name}</a>}>
+        <strong>{agent.name} · {agent.role}</strong>
+        <p className="my-2 text-fg-grey-800">{agent.description}</p>
+        <dl className="space-y-1 border-y border-fg-grey-200 py-2 text-xs">
+          <div className="flex justify-between"><dt>状态</dt><dd>运行中</dd></div>
+          <div className="flex justify-between"><dt>本周</dt><dd>{agent.runs} 次 · {agent.cost} 美元</dd></div>
+        </dl>
+        <a className="mt-3 block text-center font-medium" href="#agent-detail" onClick={() => setSelected(agent.id)}>查看智能体 →</a>
+      </HoverCard>
+      <span>{agent.action}</span><span className="ml-auto text-xs text-fg-grey-800">{agent.time}</span>
+    </div>)}
+    <div id="agent-detail" aria-live="polite" className="scroll-mt-24">
+      {active && <div className="rounded-lg bg-fg-grey-50 p-3">
+        <strong>{active.name} · {active.role}</strong>
+        <p className="my-2">{active.description}</p>
+        <p>本周运行 {active.runs} 次 · {active.cost} 美元</p>
+        <button type="button" className="mt-2 underline" onClick={() => setSelected("")}>收起详情</button>
+      </div>}
+    </div>
+  </div>;
+}`;
+
+function ShortcutDemo() {
+  const [platform, setPlatform] = useState<"mac" | "windows">("mac");
+  const shortcuts = [
+    { label: "搜索运行记录与文件", keys: ["mod", "K"] },
+    { label: "新建任务", keys: ["C"] },
+    { label: "运行智能体", keys: ["mod", "↵"] },
+    { label: "停止运行", keys: ["mod", "."] },
+    { label: "批准并继续", keys: ["mod", platform === "mac" ? "⇧" : "Shift", "A"] },
+    { label: "关闭面板", keys: ["Esc"] },
+  ];
+  return <div className="w-full max-w-sm space-y-2 text-sm text-fg-black">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fg-grey-200 pb-2">
+      <strong>键盘快捷键</strong>
+      <div role="group" aria-label="操作系统" className="flex rounded-lg bg-fg-grey-100 p-1">
+        {(["mac", "windows"] as const).map(os => <button type="button" key={os} aria-pressed={platform === os}
+          onClick={() => setPlatform(os)} className="rounded-md px-2 py-1 text-xs aria-pressed:bg-background aria-pressed:shadow-sm">
+          {os === "mac" ? "macOS" : "Windows"}
+        </button>)}
+      </div>
+    </div>
+    {shortcuts.map(item => <div key={item.label} className="flex items-center justify-between gap-2 py-1">
+      <span>{item.label}</span><Kbd keys={item.keys} combined platform={platform} />
+    </div>)}
+    <p className="border-t border-fg-grey-200 pt-3 text-xs text-fg-grey-800">快捷键帮助 <Kbd>?</Kbd></p>
+  </div>;
+}
+
+const CODE_SHORTCUT = `"use client";
+import { useState } from "react";
+import { Kbd } from "@aideui/core";
+
+export default function ShortcutDemo() {
+  const [platform, setPlatform] = useState<"mac" | "windows">("mac");
+  const shortcuts = [
+    { label: "搜索运行记录与文件", keys: ["mod", "K"] },
+    { label: "新建任务", keys: ["C"] },
+    { label: "运行智能体", keys: ["mod", "↵"] },
+    { label: "停止运行", keys: ["mod", "."] },
+    { label: "批准并继续", keys: ["mod", platform === "mac" ? "⇧" : "Shift", "A"] },
+    { label: "关闭面板", keys: ["Esc"] },
+  ];
+  return <div className="w-full max-w-sm space-y-2 text-sm text-fg-black">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fg-grey-200 pb-2">
+      <strong>键盘快捷键</strong>
+      <div role="group" aria-label="操作系统" className="flex rounded-lg bg-fg-grey-100 p-1">
+        {(["mac", "windows"] as const).map(os => <button type="button" key={os} aria-pressed={platform === os}
+          onClick={() => setPlatform(os)} className="rounded-md px-2 py-1 text-xs aria-pressed:bg-background aria-pressed:shadow-sm">
+          {os === "mac" ? "macOS" : "Windows"}
+        </button>)}
+      </div>
+    </div>
+    {shortcuts.map(item => <div key={item.label} className="flex items-center justify-between gap-2 py-1">
+      <span>{item.label}</span><Kbd keys={item.keys} combined platform={platform} />
+    </div>)}
+    <p className="border-t border-fg-grey-200 pt-3 text-xs text-fg-grey-800">快捷键帮助 <Kbd>?</Kbd></p>
+  </div>;
+}`;
+
 const CODE_TAGS = `<Tag color="blue">华东区</Tag>
 <Tag color="green" onRemove={remove}>已签约</Tag>
 <Kbd keys={["⌘", "K"]} />
@@ -199,6 +663,15 @@ export function DataDisplayKitExamples() {
               <Tree ariaLabel="组织架构" nodes={org} defaultExpandedIds={["hq", "rd"]} selectedId={selected} onSelect={id => setSelected(id)} />
               <Tree ariaLabel="可见范围" nodes={org} checkable defaultExpandedIds={["hq", "rd"]} checkedIds={checked} onCheckedChange={setChecked} />
             </div>
+          </DocExample>
+          <DocExample id="hovercard" title="悬停预览（HoverCard）" summary="将鼠标停在名称上或用 Tab 聚焦。可移入预览查看详情。触屏用户点击名称直接查看。" code={CODE_HOVER} minHeight={260}>
+            <ActivityPreviewDemo />
+          </DocExample>
+          <DocExample id="kbd" title="按键提示（Kbd）" summary="切换操作系统查看同一组快捷键的不同写法。按键仅作提示，不注册全局快捷键。" code={CODE_SHORTCUT} minHeight={340}>
+            <ShortcutDemo />
+          </DocExample>
+          <DocExample id="historylines" apiId="separator" title="运行历史" summary="竖线分隔统计数字，横线按时间分组。读屏只播报带名称的分组。" code={CODE_HISTORYLINES} minHeight={285}>
+            <HistoryLinesDemo />
           </DocExample>
           <DocExample id="tag" title="Tag · Kbd · Separator · CopyButton" summary="分类标签、可移除的筛选条件、快捷键提示、分割线、复制。" code={CODE_TAGS} minHeight={280}>
             <div className="flex w-full flex-col gap-4">
@@ -251,8 +724,23 @@ export function DataDisplayKitExamples() {
           row("onRemove", "() => void", "—", "显示移除按钮。"),
           row("icon / size", "ReactNode / 'sm' | 'md'", "— / 'md'", "图标和尺寸。"),
         ]} />
-        <ApiBlock id="kbd" title="Kbd" rows={[row("keys", "string[]", "—", "按键，每个一格。")]} />
+        <ApiBlock id="hovercard" title="HoverCard" rows={[
+          row("trigger", "ReactElement", "—", "可聚焦的链接，需转发 ref 和事件。"),
+          row("children", "ReactNode", "—", "预览内容。"),
+          row("delay / closeDelay", "number", "350 / 200", "打开和关闭延时，单位为毫秒。"),
+          row("side / align", "string", "bottom / center", "初始方向和对齐，空间不足时自动调整。"),
+          row("onOpenChange", "(open: boolean) => void", "—", "预览状态变化时调用。"),
+          row("motion", "'auto' | 'none'", "'auto'", "跟随系统动态效果偏好或关闭动画。"),
+        ]} />
+        <ApiBlock id="kbd" title="Kbd" rows={[
+          row("keys", "string[]", "—", "每个按键一格。mod 在 Apple 设备显示 ⌘，其他设备显示 Ctrl。"),
+          row("children", "ReactNode", "—", "不传 keys 时展示单个按键。"),
+          row("combined", "boolean", "false", "把组合键放在同一个键帽中。"),
+          row("platform", "'auto' | 'mac' | 'windows'", "'auto'", "自动识别或指定展示平台。"),
+          row("ariaLabel", "string", "按键读法", "覆盖读屏名称。"),
+        ]} />
         <ApiBlock id="separator" title="Separator" rows={[
+          row("decorative", "boolean", "false", "装饰线对辅助技术隐藏。"),
           row("orientation", "'horizontal' | 'vertical'", "'horizontal'", "方向。"),
           row("label", "ReactNode", "—", "居中的分段文字。"),
         ]} />
@@ -339,6 +827,46 @@ const permissions = [
 ];
 
 const CODE_CASCADER = `<Cascader label="所在地区" options={regions} value={region} onChange={setRegion} />`;
+const CODE_SCHEDULE = `"use client";
+import { useState } from "react";
+import { TimeCombobox } from "@aideui/core";
+
+export default function ScheduleDemo() {
+  const [start, setStart] = useState<string | null>("09:30");
+  const [limit, setLimit] = useState<string | null>(null);
+  return <div className="w-full max-w-80 space-y-4 rounded-2xl border border-fg-grey-200 bg-background p-4 text-xs text-fg-grey-800">
+    <div className="space-y-2">
+      <TimeCombobox label="运行时间" hour12 value={start} min="07:00" max="22:00" onChange={next => {
+        setStart(next);
+        if (next && limit && next > limit) setLimit(null);
+      }} />
+      <p>{start ? "每个工作日 " + start + " 运行，使用本地时间。" : "尚未设置运行时间。"}</p>
+    </div>
+    <div className="space-y-2">
+      <TimeCombobox label="最晚开始时间（可选）" value={limit} min={start ?? "07:00"} max="23:00" onChange={setLimit} />
+      <p>{limit ? "超过 " + limit + " 后顺延到下一个工作日。" : "不限制最晚开始时间。"}</p>
+    </div>
+  </div>;
+}`;
+
+function ScheduleDemo() {
+  const [start, setStart] = useState<string | null>("09:30");
+  const [limit, setLimit] = useState<string | null>(null);
+  return <div className="w-full max-w-80 space-y-4 rounded-2xl border border-fg-grey-200 bg-background p-4 text-xs text-fg-grey-800">
+    <div className="space-y-2">
+      <TimeCombobox label="运行时间" hour12 value={start} min="07:00" max="22:00" onChange={next => {
+        setStart(next);
+        if (next && limit && next > limit) setLimit(null);
+      }} />
+      <p>{start ? "每个工作日 " + start + " 运行，使用本地时间。" : "尚未设置运行时间。"}</p>
+    </div>
+    <div className="space-y-2">
+      <TimeCombobox label="最晚开始时间（可选）" value={limit} min={start ?? "07:00"} max="23:00" onChange={setLimit} />
+      <p>{limit ? "超过 " + limit + " 后顺延到下一个工作日。" : "不限制最晚开始时间。"}</p>
+    </div>
+  </div>;
+}
+
 const CODE_TIMEPICKER = `<TimePicker label="每日提醒" value={time} onChange={setTime} step={5} />`;
 const CODE_TAGINPUT = `<TagInput
   label="抄送"
@@ -382,8 +910,14 @@ export function FormKitExamples() {
           <DocExample id="cascader" title="Cascader" summary="逐级选择：省市区、类目。" code={CODE_CASCADER} minHeight={200}>
             <Cascader label="所在地区" options={regions} value={region} onChange={setRegion} />
           </DocExample>
+          <DocExample id="scheduletime" apiId="timecombobox" title="键入或选择时间（TimeCombobox）" summary="可输入 930、9:30 pm 或 21.30，按回车确认。候选间隔 15 分钟，也可输入范围内的任意分钟。" code={CODE_SCHEDULE} minHeight={360}>
+            <ScheduleDemo />
+          </DocExample>
           <DocExample id="timepicker" title="TimePicker" summary="时、分（可选秒）分列滚动选择，支持步长。" code={CODE_TIMEPICKER} minHeight={200}>
             <TimePicker label="每日提醒" value={time} onChange={setTime} step={5} />
+          </DocExample>
+          <DocExample id="invitees" apiId="taginput" title="邀请成员与添加标签" summary="邮箱支持整串粘贴。重复项闪烁，错误项留在输入框。空输入时按方向键选中标签，或连按两次退格删除末项。" code={CODE_INVITEES} minHeight={305}>
+            <InviteesDemo />
           </DocExample>
           <DocExample id="taginput" title="TagInput" summary="自由输入多个值，回车或逗号确认，可粘贴一串。" code={CODE_TAGINPUT} minHeight={200}>
             <TagInput label="抄送" value={emails} onChange={setEmails} validate={value => (/@/.test(value) ? null : "请输入邮箱地址")} />
@@ -419,6 +953,14 @@ export function FormKitExamples() {
           row("label / placeholder / separator", "string", "— / '请选择' / ' / '", "文字。"),
           row("clearable / disabled / errorMessage / name", "—", "true / false / — / —", "与其它输入框一致。"),
         ]} />
+        <ApiBlock id="timecombobox" title="TimeCombobox" rows={[
+          row("label", "string", "—", "时间字段的名称。"),
+          row("value / defaultValue", "string | null", "—", "受控或初始时间，使用 HH:mm。"),
+          row("onChange", "(value: string | null) => void", "—", "清空返回 null，有效时间返回 HH:mm。"),
+          row("min / max", "string", "00:00 / 23:59", "包含起止时间的当日范围。"),
+          row("step", "number", "15", "候选项分钟间隔。"),
+          row("hour12", "boolean", "跟随 locale", "英文默认 12 小时，中文默认 24 小时。"),
+        ]} />
         <ApiBlock id="timepicker" title="TimePicker" rows={[
           row("value / defaultValue / onChange", "string", "—", "'HH:mm' 或 'HH:mm:ss'。"),
           row("withSeconds", "boolean", "false", "显示秒。"),
@@ -426,6 +968,8 @@ export function FormKitExamples() {
           row("label / placeholder / clearable / disabled / errorMessage / name", "—", "—", "与其它输入框一致。"),
         ]} />
         <ApiBlock id="taginput" title="TagInput" rows={[
+          row("pasteWhitespace", "boolean", "false", "粘贴时也按空白字符拆分。"),
+          row("keyboardSelection", "boolean", "false", "方向键选中，先选中再按退格删除。"),
           row("value / defaultValue / onChange", "string[]", "[]", "已添加的值。"),
           row("validate", "(tag) => string | null", "—", "返回错误文字时拒绝添加。"),
           row("max", "number", "—", "最多个数。"),

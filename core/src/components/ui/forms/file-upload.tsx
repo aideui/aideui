@@ -32,6 +32,9 @@ export interface FileItem {
   progress?: number;
   uploadedBytes?: number;
   totalBytes?: number;
+  /** Estimated seconds remaining, supplied by the transfer service. */
+  remainingSeconds?: number;
+  errorMessage?: string;
 }
 
 // ── FileTypeIcon — inline SVG assets bundled into the package ──
@@ -121,7 +124,7 @@ export function FileCard({
         <span className="self-stretch text-fg-black text-sm font-medium leading-5 tracking-fg truncate">
           {file.name}
         </span>
-        <div className="self-stretch inline-flex items-center gap-1">
+        <div className="self-stretch inline-flex flex-wrap items-center gap-1">
           <span className="text-fg-grey-700 text-xs font-medium leading-4 tracking-fg">
             {file.size}
           </span>
@@ -155,7 +158,7 @@ export function FileCard({
                       <CloseCircleLinear size={10} />
                     </div>
                     <span className="text-fg-red text-xs font-medium leading-4 tracking-fg">
-                      {en ? "Upload failed" : "上传失败"}
+                      {file.errorMessage || (en ? "Upload failed" : "上传失败")}
                     </span>
                   </>
                 )}
@@ -163,6 +166,8 @@ export function FileCard({
             </>
           )}
         </div>
+        {isUploading && file.remainingSeconds != null && Number.isFinite(file.remainingSeconds) && file.remainingSeconds >= 0 &&
+          <span className="text-xs text-fg-grey-700">{en ? `${Math.ceil(file.remainingSeconds)}s left` : `剩余 ${Math.ceil(file.remainingSeconds)} 秒`}</span>}
         {progress !== undefined && <div className="w-full mt-1" data-file-progress={progress}>
           <div className="mb-1 flex justify-between text-xs text-fg-grey-700"><span>{file.uploadedBytes !== undefined && file.totalBytes !== undefined ? `${new Intl.NumberFormat(locale).format(file.uploadedBytes)} / ${new Intl.NumberFormat(locale).format(file.totalBytes)} B` : en ? "Upload progress" : "上传进度"}</span><span>{Math.round(progress)}%</span></div>
           <div role="progressbar" aria-label={`${file.name} ${en ? "upload progress" : "上传进度"}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} className="h-1 w-full overflow-hidden rounded-full bg-fg-grey-200"><div className={cn("h-full rounded-full transition-[width] motion-reduce:transition-none", accentColors[color].bg)} style={{ width: `${progress}%` }} /></div>
@@ -203,6 +208,7 @@ export function FileCard({
 
 export function FileUpload({
   files = [],
+  dropzone = false,
   label,
   buttonLabel,
   locale = "zh",
@@ -213,6 +219,8 @@ export function FileUpload({
   className,
 }: {
   files?: FileItem[];
+  /** Show a full-width drag target with a fan of file icons. */
+  dropzone?: boolean;
   label?: string;
   buttonLabel?: string;
   locale?: "zh" | "en";
@@ -244,12 +252,22 @@ export function FileUpload({
       <div
         className={cn(
           "self-stretch flex flex-col gap-4 p-4 rounded-xl border-2 border-dashed transition-colors",
-          dragOver ? cn("border-accent bg-accent-soft") : "border-transparent",
+          dragOver ? cn("border-accent bg-accent-soft") : dropzone ? "border-fg-grey-200" : "border-transparent",
+          dropzone && "gap-2 p-2",
         )}
         onDrop={handleDrop}
         onDragOver={(e) => { e.preventDefault(); setDragOver(!disabled); }}
         onDragLeave={() => setDragOver(false)}
       >
+        {dropzone && <button type="button" disabled={disabled || !onUpload} onClick={() => inputRef.current?.click()}
+          className="flex w-full flex-col items-center gap-2 rounded-xl px-2 py-4 text-sm text-fg-black hover:bg-fg-grey-50 disabled:opacity-50">
+          <span aria-hidden className="flex -space-x-4">
+            <FileTypeIcon fileName="report.pdf" className="size-10 -rotate-12" />
+            <FileTypeIcon fileName="sales.xlsx" className="z-10 size-10 -translate-y-1" />
+            <FileTypeIcon fileName="cover.png" className="size-10 rotate-12" />
+          </span>
+          <span>{locale === "en" ? "Drop files here or " : "拖入文件或"}<span className="underline underline-offset-2">{buttonLabel ?? (locale === "en" ? "browse" : "浏览文件")}</span></span>
+        </button>}
         {files.length > 0 && (
           <div className="self-stretch flex flex-col gap-3 overflow-hidden">
             {files.map((file) => (
@@ -265,7 +283,7 @@ export function FileUpload({
           </div>
         )}
 
-        <button
+        {!dropzone && <button
           type="button"
           disabled={disabled || !onUpload}
           onClick={() => inputRef.current?.click()}
@@ -277,7 +295,7 @@ export function FileUpload({
           <span className="text-white text-sm font-medium leading-5 tracking-fg">
             {buttonLabel ?? (locale === "en" ? "Add files" : "添加文件")}
           </span>
-        </button>
+        </button>}
 
         <input
           ref={inputRef}

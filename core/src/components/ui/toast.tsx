@@ -9,9 +9,15 @@ import { Button } from "./button";
 import { CloseCircleLinear, CheckCircleLinear, RefreshLinear } from "../../icons";
 
 export interface ToastOptions { title: string; description?: string; /** Milliseconds; 0 keeps the notification until dismissed. */ duration?: number; status?: "loading" | "success" | "error"; action?: { label: string; onClick: () => void }; }
-export interface ToastApi { toast: (options: ToastOptions) => string; dismiss: (id: string) => void; update: (id: string, options: Partial<ToastOptions>) => void }
-const Context = createContext<ToastApi | null>(null);
-export function useToast(): ToastApi {
+export interface ToastApi {
+  toast: (options: ToastOptions) => string; dismiss: (id: string) => void; update: (id: string, options: Partial<ToastOptions>) => void;
+}
+interface ToastController extends ToastApi {
+  /** Update a single notification as work settles. The original result or error is forwarded. */
+  promise: <T>(work: Promise<T>, messages: { loading: ToastOptions; success: ToastOptions; error: ToastOptions }) => Promise<T>;
+}
+const Context = createContext<ToastController | null>(null);
+export function useToast(): ToastController {
   const value = useContext(Context);
   if (!value) throw new Error("useToast requires ToastProvider");
   return value;
@@ -35,7 +41,21 @@ function ToastApiBridge({ children }: { children: ReactNode }) {
   // The manager object changes with every toast; its methods do not. Depending on the methods keeps
   // useToast() stable, so consumers can list it in effect deps without re-running on each toast.
   const { add, close, update } = ToastPrimitive.useToastManager();
-  const api = useMemo<ToastApi>(() => ({
+  const api = useMemo<ToastController>(() => ({
+    promise: async (work, messages) => {
+      const id = add(toManagerOptions({ ...messages.loading, status: "loading", duration: 0 }));
+      const settle = (status: "success" | "error") => update(id, toManagerOptions({
+        description: "", ...messages[status], status,
+      }));
+      try {
+        const result = await work;
+        settle("success");
+        return result;
+      } catch (error) {
+        settle("error");
+        throw error;
+      }
+    },
     toast: (options) => add(toManagerOptions(options)),
     dismiss: (id) => close(id),
     update: (id, options) => update(id, (previous) => {

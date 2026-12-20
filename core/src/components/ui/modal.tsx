@@ -13,6 +13,8 @@ export interface ModalProps {
   onOpenChange: (open: boolean) => void;
   title: string;
   ariaLabel?: string;
+  /** Dock the standard dialog to the bottom on small screens. */
+  mobileSheet?: boolean;
   variant?: "default" | "template";
   width?: string;
   children: ReactNode;
@@ -23,7 +25,7 @@ export interface ModalProps {
   className?: string;
 }
 
-export function Modal({ open, onOpenChange, title, ariaLabel, variant = "default", width = "w-[560px]", children, footer, motion = "auto", locale = "zh", closeLabel, className }: ModalProps) {
+export function Modal({ open, onOpenChange, title, ariaLabel, mobileSheet = false, variant = "default", width = "w-[560px]", children, footer, motion = "auto", locale = "zh", closeLabel, className }: ModalProps) {
   const label = title || ariaLabel || (locale === "zh" ? "弹窗" : "Dialog");
   // The popup mounts inside a portal after the first commit, so measure from a callback ref.
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
@@ -61,7 +63,7 @@ export function Modal({ open, onOpenChange, title, ariaLabel, variant = "default
       </div>
     </DialogSurface>;
   }
-  return <DialogSurface open={open} onOpenChange={onOpenChange} label={label} motion={motion} className={className}>
+  return <DialogSurface open={open} onOpenChange={onOpenChange} label={label} motion={motion} mobileSheet={mobileSheet} className={className}>
     <div ref={setFrame} data-forge-modal-scroll={wholeScroll ? "whole" : "body"} className="flex min-w-0 flex-col gap-6 overflow-auto p-6" style={{ maxHeight: "inherit" }}>
       <div ref={header} className="flex shrink-0 items-start justify-between gap-4"><h2 className="min-w-0 flex-1 break-words text-xl font-semibold [overflow-wrap:anywhere]">{title}</h2><IconButton className="shrink-0" variant="ghost" size="sm" motion={motion} aria-label={closeLabel ?? (locale === "zh" ? "关闭弹窗" : "Close dialog")} onClick={() => onOpenChange(false)}><CloseCircleLinear size={20} /></IconButton></div>
       <div className="min-h-12 min-w-0 shrink overflow-auto [overflow-wrap:anywhere]" style={wholeScroll ? { overflow: "visible", flexShrink: 0 } : undefined}>{children}</div>

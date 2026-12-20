@@ -177,6 +177,7 @@ export interface ToggleGroupOption {
 }
 
 type ToggleGroupBase = {
+  variant?: "tray" | "chips";
   options: ToggleGroupOption[];
   size?: "sm" | "md";
   disabled?: boolean;
@@ -191,7 +192,7 @@ export type ToggleGroupProps = ToggleGroupBase & (
 
 /** Segmented buttons: one pressed (view switcher) or several (formatting toolbar). */
 export function ToggleGroup(props: ToggleGroupProps) {
-  const { options, size = "md", ariaLabel, className } = props;
+  const { options, size = "md", ariaLabel, className, variant = "tray" } = props;
   const disabled = useInheritedDisabled(props.disabled);
   const toArray = (next: string | string[] | null | undefined) => (next == null ? [] : Array.isArray(next) ? next : [next]);
   const [internal, setInternal] = useState<string[]>(() => toArray(props.defaultValue));
@@ -220,7 +221,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
       disabled={disabled}
       loopFocus
       aria-label={ariaLabel}
-      className={cn("inline-flex items-center gap-1 rounded-full bg-fg-grey-100 p-1", className)}
+      className={cn("inline-flex max-w-full items-center gap-1", variant === "chips" ? "flex-wrap" : "overflow-x-auto rounded-full bg-fg-grey-100 p-1", className)}
     >
       {options.map((option) => (
         <TogglePrimitive
@@ -229,7 +230,8 @@ export function ToggleGroup(props: ToggleGroupProps) {
           disabled={option.disabled}
           aria-label={option.ariaLabel}
           className={cn(
-            "inline-flex items-center justify-center gap-1.5 rounded-full font-medium tracking-fg text-fg-grey-700 outline-none transition-colors hover:text-fg-black data-pressed:bg-background data-pressed:text-fg-black data-pressed:shadow-[0px_1px_4px_0px_rgba(77,84,100,0.12)] data-disabled:cursor-not-allowed data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-fg-blue cursor-pointer",
+            "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium tracking-fg text-fg-grey-800 outline-none transition-colors hover:text-fg-black data-pressed:text-fg-black data-disabled:cursor-not-allowed data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-fg-blue cursor-pointer",
+            variant === "chips" ? "hover:bg-fg-grey-100 data-pressed:bg-fg-grey-200" : "data-pressed:bg-background data-pressed:shadow-[0px_1px_4px_0px_rgba(77,84,100,0.12)]",
             size === "sm" ? "h-7 px-3 text-xs" : "h-9 px-4 text-sm",
           )}
         >

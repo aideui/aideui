@@ -1,14 +1,144 @@
 "use client";
 
 import { useState } from "react";
-import { Pagination, Stepper, PageDot } from "@aideui/core";
+import { Pagination, Stepper, PageDot, StepperForm, TextField, ButtonGroup } from "@aideui/core";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
 
+const CODE_RUNPAGES = `"use client";
+import { useState } from "react";
+import { Pagination } from "@aideui/core";
+
+export default function RunPagesDemo() {
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(25);
+  const total = 1284;
+  const start = (page - 1) * size;
+  const end = Math.min(total, start + size);
+  const tasks = ["工单摘要", "检查异常", "整理发布说明", "校对周报"];
+  return <div className="w-full min-w-0 max-w-xl text-sm tabular-nums">
+    <strong>运行记录</strong>
+    <ol key={page + "-" + size} aria-label="当前页记录" className="my-3 max-h-60 overflow-y-auto">
+      {Array.from({ length: end - start }, (_, index) => {
+        const id = total - start - index;
+        return <li key={id} className="flex h-10 items-center gap-2 border-b border-fg-grey-100">
+          <span className="w-12 text-fg-grey-700">#{id}</span>
+          <span className="flex-1 truncate">{tasks[id % tasks.length]}</span>
+          <span className="text-xs text-fg-grey-700">{id % 2 ? "运营助手" : "支持助手"} · {id % 50 + 1}s</span>
+        </li>;
+      })}
+    </ol>
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <label>每页 <select className="rounded-lg border border-fg-grey-200 bg-background p-1" value={size} onChange={event => {
+        setSize(Number(event.target.value));
+        setPage(1);
+      }}>{[10, 25, 50].map(n => <option key={n}>{n}</option>)}</select> 条</label>
+      <span role="status">{start + 1}–{end} / {total.toLocaleString("zh-CN")}</span>
+    </div>
+    <Pagination boundaries totalPages={Math.ceil(total / size)} currentPage={page} onPageChange={setPage} />
+  </div>;
+}`;
+
+function RunPagesDemo() {
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(25);
+  const total = 1284;
+  const start = (page - 1) * size;
+  const end = Math.min(total, start + size);
+  const tasks = ["工单摘要", "检查异常", "整理发布说明", "校对周报"];
+  return <div className="w-full min-w-0 max-w-xl text-sm tabular-nums">
+    <strong>运行记录</strong>
+    <ol key={page + "-" + size} aria-label="当前页记录" className="my-3 max-h-60 overflow-y-auto">
+      {Array.from({ length: end - start }, (_, index) => {
+        const id = total - start - index;
+        return <li key={id} className="flex h-10 items-center gap-2 border-b border-fg-grey-100">
+          <span className="w-12 text-fg-grey-700">#{id}</span>
+          <span className="flex-1 truncate">{tasks[id % tasks.length]}</span>
+          <span className="text-xs text-fg-grey-700">{id % 2 ? "运营助手" : "支持助手"} · {id % 50 + 1}s</span>
+        </li>;
+      })}
+    </ol>
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <label>每页 <select className="rounded-lg border border-fg-grey-200 bg-background p-1" value={size} onChange={event => {
+        setSize(Number(event.target.value));
+        setPage(1);
+      }}>{[10, 25, 50].map(n => <option key={n}>{n}</option>)}</select> 条</label>
+      <span role="status">{start + 1}–{end} / {total.toLocaleString("zh-CN")}</span>
+    </div>
+    <Pagination boundaries totalPages={Math.ceil(total / size)} currentPage={page} onPageChange={setPage} />
+  </div>;
+}
+
 const CODE_IMPORT = `import { Pagination, Stepper, PageDot } from "@aideui/core";`;
 
 const CODE_PAGINATION_USAGE = `<Pagination totalPages={10} currentPage={3} onPageChange={(p) => setPage(p)} />`;
+
+const CODE_SETUP = `"use client";
+import { useState } from "react";
+import { StepperForm, TextField, ButtonGroup } from "@aideui/core";
+
+export default function SetupDemo() {
+  const [name, setName] = useState("北辰研究");
+  const [slug, setSlug] = useState("northstar");
+  const [team, setTeam] = useState("产品组");
+  const [plan, setPlan] = useState(0);
+  const [created, setCreated] = useState("");
+  const plans = ["基础版", "团队版", "企业版"];
+  return <StepperForm onComplete={() => setCreated(name.trim())} success={created + " 已完成设置（仅演示）"}
+    steps={[
+      { id: "workspace", label: "空间", title: "命名工作区", description: "团队的项目和调研记录将保存在这里。",
+        validate: () => !name.trim() ? "请填写工作区名称" : !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ? "地址请用小写字母或数字，单词之间可加短横线" : undefined,
+        content: <>
+          <TextField label="工作区名称" required value={name} onChange={setName} />
+          <TextField label="工作区地址" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={slug} onChange={setSlug} />
+          <p className="text-xs text-fg-grey-800 wrap-anywhere">aide.example.com/{slug}</p>
+        </> },
+      { id: "team", label: "团队", title: "设置团队", validate: () => team.trim() ? undefined : "请填写团队名称",
+        content: <TextField label="团队名称" required value={team} onChange={setTeam} /> },
+      { id: "plan", label: "方案", title: "选择方案", description: "此处仅演示选择，不会产生费用。",
+        content: <ButtonGroup ariaLabel="选择方案" variant="raised" items={plans.map(label => ({ label }))} activeIndex={plan} onChange={setPlan} /> },
+      { id: "review", label: "核对", title: "核对设置", content: edit => <>
+        {[[ "workspace", "工作区", name.trim() + " · " + slug ], [ "team", "团队", team.trim() ], [ "plan", "方案", plans[plan] ]].map(([id, label, text]) =>
+          <div key={id} className="flex items-center gap-3">
+            <span className="text-fg-grey-800">{label}</span>
+            <strong className="min-w-0 flex-1 wrap-anywhere">{text}</strong>
+            <button type="button" className="cursor-pointer text-xs underline" aria-label={"编辑" + label} onClick={() => edit(id)}>编辑</button>
+          </div>)}
+      </> },
+    ]} />;
+}`;
+
+function SetupDemo() {
+  const [name, setName] = useState("北辰研究");
+  const [slug, setSlug] = useState("northstar");
+  const [team, setTeam] = useState("产品组");
+  const [plan, setPlan] = useState(0);
+  const [created, setCreated] = useState("");
+  const plans = ["基础版", "团队版", "企业版"];
+  return <StepperForm onComplete={() => setCreated(name.trim())} success={created + " 已完成设置（仅演示）"}
+    steps={[
+      { id: "workspace", label: "空间", title: "命名工作区", description: "团队的项目和调研记录将保存在这里。",
+        validate: () => !name.trim() ? "请填写工作区名称" : !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ? "地址请用小写字母或数字，单词之间可加短横线" : undefined,
+        content: <>
+          <TextField label="工作区名称" required value={name} onChange={setName} />
+          <TextField label="工作区地址" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={slug} onChange={setSlug} />
+          <p className="text-xs text-fg-grey-800 wrap-anywhere">aide.example.com/{slug}</p>
+        </> },
+      { id: "team", label: "团队", title: "设置团队", validate: () => team.trim() ? undefined : "请填写团队名称",
+        content: <TextField label="团队名称" required value={team} onChange={setTeam} /> },
+      { id: "plan", label: "方案", title: "选择方案", description: "此处仅演示选择，不会产生费用。",
+        content: <ButtonGroup ariaLabel="选择方案" variant="raised" items={plans.map(label => ({ label }))} activeIndex={plan} onChange={setPlan} /> },
+      { id: "review", label: "核对", title: "核对设置", content: edit => <>
+        {[[ "workspace", "工作区", name.trim() + " · " + slug ], [ "team", "团队", team.trim() ], [ "plan", "方案", plans[plan] ]].map(([id, label, text]) =>
+          <div key={id} className="flex items-center gap-3">
+            <span className="text-fg-grey-800">{label}</span>
+            <strong className="min-w-0 flex-1 wrap-anywhere">{text}</strong>
+            <button type="button" className="cursor-pointer text-xs underline" aria-label={"编辑" + label} onClick={() => edit(id)}>编辑</button>
+          </div>)}
+      </> },
+    ]} />;
+}
 
 const CODE_STEPPER_USAGE = `<Stepper total={5} current={3} />`;
 
@@ -17,6 +147,7 @@ const CODE_PAGEDOT_USAGE = `<PageDot active>1</PageDot>
 <PageDot>...</PageDot>`;
 
 const PAGINATION_PROPS: ApiTableRow[] = [
+  { attr: "boundaries", type: "boolean", defaultValue: "false", description: "空间允许时保留首尾页，围绕当前页展开。" },
   { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "前后翻页与当前页的可访问名称。" },
   { attr: "motion", type: "'auto' | 'none'", defaultValue: "'auto'", description: "选中背景平滑移动；none 立即切换。" },
   { attr: "totalPages", type: "number", defaultValue: "—", description: "总页数。" },
@@ -62,7 +193,13 @@ export default function PaginationStepperCasePage() {
       </Section>
 
       <Section title="例子" description="步骤条表示流程走到哪一步。页码点是分页里的一个位置，省略号不可点。">
+        <DocExample id="runpages" apiId="pagination" title="运行记录分页" summary="切换每页条数会回到第一页。点击末页可查看不足一页的记录。" code={CODE_RUNPAGES} minHeight={435}>
+          <RunPagesDemo />
+        </DocExample>
         <ExampleGrid>
+          <DocExample id="setupform" apiId="stepperform" title="工作区设置（StepperForm）" summary="按回车继续。核对时可返回修改，确认只在当前示例生效。" code={CODE_SETUP} minHeight={410}>
+            <SetupDemo />
+          </DocExample>
           <DocExample id="stepper" title="Stepper" summary="current 是已经到达的步数。" code={CODE_STEPPER_USAGE}>
             <Stepper total={5} current={3} />
           </DocExample>
@@ -76,6 +213,11 @@ export default function PaginationStepperCasePage() {
 
       <Section title="API" description="三个组件都有 color。分页负责页码，步骤条负责进度，页码点负责单个位置。">
         <ApiBlock id="pagination" title="Pagination" rows={PAGINATION_PROPS} />
+        <ApiBlock id="stepperform" title="StepperForm" rows={[
+          { attr: "steps", type: "StepperFormProps['steps']", defaultValue: "—", description: "按顺序提供唯一 id、标签、标题和内容。validate 返回错误文字时停留在当前步。请在外部保存字段值。" },
+          { attr: "onComplete", type: "() => void", defaultValue: "—", description: "最终确认通过后同步调用。" },
+          { attr: "success", type: "ReactNode", defaultValue: "—", description: "完成后显示的内容。重新开始时保留已填信息。" },
+        ]} />
         <ApiBlock id="stepper" title="Stepper" rows={STEPPER_PROPS} />
         <ApiBlock id="pagedot" title="PageDot" rows={PAGEDOT_PROPS} />
       </Section>

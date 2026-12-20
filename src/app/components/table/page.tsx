@@ -4,6 +4,7 @@ import { useState, type Key, type ReactNode } from "react";
 import { asset } from "@/lib/asset";
 import {
   DataTable,
+  SpreadsheetTable,
   FullWidthTable,
   TableCell,
   useLocalPage,
@@ -37,6 +38,42 @@ import { TableKitExamples } from "../_table-kit-examples";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
+
+function SpreadsheetDemo() {
+  return <SpreadsheetTable title="设计工具" headers={["工具", "分类", "网站", "续费日期"]}
+    defaultRows={[
+      ["Figma", "设计", "figma.com", "2026-03-12"],
+      ["Linear", "项目管理", "linear.app", "2026-01-04"],
+      ["Vercel", "托管", "vercel.com", "2026-08-21"],
+      ["Framer", "建站", "framer.com", "2026-05-02"],
+      ["Loom", "视频", "loom.com", "2026-11-18"],
+    ]}
+    renderCell={(value, col) => {
+      if (col === 0) return <strong className="font-medium">{value}</strong>;
+      if (col === 1) return <StatusBadge label={value} color={value === "设计" ? "purple" : value === "项目管理" ? "blue" : value === "视频" ? "green" : "grey"} />;
+      return value;
+    }} />;
+}
+
+const CODE_SHEET = `"use client";
+
+import { SpreadsheetTable, StatusBadge } from "@aideui/core";
+
+export default function SpreadsheetDemo() {
+  return <SpreadsheetTable title="设计工具" headers={["工具", "分类", "网站", "续费日期"]}
+    defaultRows={[
+      ["Figma", "设计", "figma.com", "2026-03-12"],
+      ["Linear", "项目管理", "linear.app", "2026-01-04"],
+      ["Vercel", "托管", "vercel.com", "2026-08-21"],
+      ["Framer", "建站", "framer.com", "2026-05-02"],
+      ["Loom", "视频", "loom.com", "2026-11-18"],
+    ]}
+    renderCell={(value, col) => {
+      if (col === 0) return <strong className="font-medium">{value}</strong>;
+      if (col === 1) return <StatusBadge label={value} color={value === "设计" ? "purple" : value === "项目管理" ? "blue" : value === "视频" ? "green" : "grey"} />;
+      return value;
+    }} />;
+}`;
 
 type OrderRow = {
   invoice: string;
@@ -188,11 +225,41 @@ const CODE_USER = `<div className="flex items-center gap-2">
   </div>
 </div>`;
 
-const CODE_USER_GROUP = `<AvatarGroup overflowCount={24}>
-  <Avatar initials="IB" color="purple" size="sm" />
-  <Avatar initials="WW" color="blue" size="sm" />
-  <Avatar initials="EH" color="green" size="sm" />
-</AvatarGroup>`;
+const CODE_USER_GROUP = `<div className="w-full max-w-sm space-y-3 text-sm text-fg-black">
+  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fg-grey-100 pb-3">
+    <strong>发布 4.2</strong>
+    <AvatarGroup max={3} overflowCount={125}>
+      <Avatar src="/images/blocks/people/lin-yue.jpg" alt="林悦" size="sm" />
+      <Avatar mark="101111101" alt="分诊助手" size="sm" />
+      <Avatar initials="JW" color="purple" size="sm" />
+      <Avatar initials="PR" color="red" size="sm" />
+    </AvatarGroup>
+  </div>
+  <div className="flex items-center gap-3">
+    <Avatar src="/images/blocks/people/lin-yue.jpg" status="online" size="sm" />
+    <div>林悦<p className="text-xs text-fg-grey-800">在线 · 设计负责人</p></div>
+  </div>
+  <div className="flex items-center gap-3">
+    <Avatar initials="JW" status="away" color="purple" size="sm" />
+    <div>Jonas Weber<p className="text-xs text-fg-grey-800">暂离 · 评审 #482</p></div>
+  </div>
+  <div className="flex items-center gap-3">
+    <Avatar initials="PR" status="busy" color="red" size="sm" />
+    <div>Priya Raman<p className="text-xs text-fg-grey-800">忙碌 · 通话中</p></div>
+  </div>
+  <div className="flex items-center gap-3">
+    <Avatar initials="CM" status="offline" size="sm" />
+    <div>Chris Moore<p className="text-xs text-fg-grey-800">离线 · 昨日加入</p></div>
+  </div>
+  <div className="flex items-center gap-3">
+    <Avatar mark="101111101" size="sm" />
+    <div>分诊助手<p className="text-xs text-fg-grey-800">正在汇总 54 条工单</p></div>
+  </div>
+  <div className="flex items-center gap-3">
+    <Avatar initials="N" shape="square" color="blue" size="sm" />
+    <div>Northwind<p className="text-xs text-fg-grey-800">工作区 · 24 位成员</p></div>
+  </div>
+</div>`;
 
 const CODE_BADGE = `<div className="flex items-center gap-2">
   <CircleIcon color="purple" size="sm"><StarLinear size={14} /></CircleIcon>
@@ -415,8 +482,12 @@ const IMAGETEXT_PROPS: ApiTableRow[] = [
 ];
 
 const USERGROUP_PROPS: ApiTableRow[] = [
+  { attr: "Avatar.shape", type: "'circle' | 'square'", defaultValue: "'circle'", description: "圆形或圆角方形。" },
+  { attr: "Avatar.status", type: "'online' | 'away' | 'busy' | 'offline'", defaultValue: "—", description: "状态点优先于 online。建议同时用文字说明状态。" },
+  { attr: "Avatar.mark", type: "string", defaultValue: "—", description: "九位 0 和 1 从左到右逐行绘制像素标记。图片优先，标记无效时显示首字母。" },
   { attr: "children", type: "ReactNode", defaultValue: "—", description: "嵌套 Avatar 组件，自动 -space-x-2 重叠。" },
-  { attr: "overflowCount", type: "number", defaultValue: "—", description: "超出徽章数值，> 0 时尾部追加 +N 圆。" },
+  { attr: "max", type: "number", defaultValue: "不限", description: "最多显示的头像数量，其余自动计入尾部徽标。" },
+  { attr: "overflowCount", type: "number", defaultValue: "0", description: "未传入头像的额外人数。与隐藏人数相加，超过 99 时显示 99+，保留实际人数供读屏使用。" },
 ];
 
 const CODE_CELL_PROPS: ApiTableRow[] = [
@@ -548,6 +619,14 @@ export default function TableCasePage() {
         </SubSection>
       </Section>
 
+      <Section title="电子表格" description="拖动或按住 Shift 配合方向键选区，双击或按 Enter 编辑，Esc 取消。支持复制和粘贴多行多列，Ctrl 或 ⌘ 加 Z 撤销，再按住 Shift 可重做。">
+        <DocExample id="spreadsheettable" title="SpreadsheetTable" summary="在列标题上排序，勾选跟随原行。粘贴从选区左上角开始，自动补行，超出列数的内容会忽略。"
+          code={CODE_SHEET} minHeight={450}>
+          <SpreadsheetDemo />
+        </DocExample>
+        <p className="text-sm text-fg-grey-800">headers 定义固定列，defaultRows 仅在初始化时读取。renderCell 可定制展示内容，复制时保留原文。onChange 返回最新的二维文本数组。最多可撤销 50 次操作。</p>
+      </Section>
+
       <Section title="例子" description="表头、十四种单元格和宽表各留一个。">
         <ExampleGrid>
           <DocExample id="headercell" title="Header Cell" summary="表头同时放勾选框、前置图标、列名和排序。" code={CODE_HEADER_CELL} minHeight={120}>
@@ -601,15 +680,41 @@ export default function TableCasePage() {
             </div>
           </DocExample>
 
-          <DocExample id="usergroup" title="5 · User Group" summary="重叠头像，末尾用数字标出其余人数。" code={CODE_USER_GROUP} minHeight={140}>
-            <div className="flex flex-col items-stretch gap-3 w-full max-w-md">
-              <CellPreviewRow>
-                <AvatarGroup overflowCount={24}>
-                  <Avatar initials="IB" color="purple" size="sm" />
-                  <Avatar initials="WW" color="blue" size="sm" />
-                  <Avatar initials="EH" color="green" size="sm" />
+          <DocExample id="usergroup" title="5 · User Group" summary="头像组末尾标出其余人数。成员用状态点，助手用像素标记，工作区用圆角方形。" code={CODE_USER_GROUP} minHeight={140}>
+            <div className="w-full max-w-sm space-y-3 text-sm text-fg-black">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fg-grey-100 pb-3">
+                <strong>发布 4.2</strong>
+                <AvatarGroup max={3} overflowCount={125}>
+                  <Avatar src="/images/blocks/people/lin-yue.jpg" alt="林悦" size="sm" />
+                  <Avatar mark="101111101" alt="分诊助手" size="sm" />
+                  <Avatar initials="JW" color="purple" size="sm" />
+                  <Avatar initials="PR" color="red" size="sm" />
                 </AvatarGroup>
-              </CellPreviewRow>
+              </div>
+              <div className="flex items-center gap-3">
+                <Avatar src="/images/blocks/people/lin-yue.jpg" status="online" size="sm" />
+                <div>林悦<p className="text-xs text-fg-grey-800">在线 · 设计负责人</p></div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Avatar initials="JW" status="away" color="purple" size="sm" />
+                <div>Jonas Weber<p className="text-xs text-fg-grey-800">暂离 · 评审 #482</p></div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Avatar initials="PR" status="busy" color="red" size="sm" />
+                <div>Priya Raman<p className="text-xs text-fg-grey-800">忙碌 · 通话中</p></div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Avatar initials="CM" status="offline" size="sm" />
+                <div>Chris Moore<p className="text-xs text-fg-grey-800">离线 · 昨日加入</p></div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Avatar mark="101111101" size="sm" />
+                <div>分诊助手<p className="text-xs text-fg-grey-800">正在汇总 54 条工单</p></div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Avatar initials="N" shape="square" color="blue" size="sm" />
+                <div>Northwind<p className="text-xs text-fg-grey-800">工作区 · 24 位成员</p></div>
+              </div>
             </div>
           </DocExample>
 
@@ -715,6 +820,14 @@ export default function TableCasePage() {
       <Section title="API" description="有独立字段的单元格单独列表。">
         <ApiBlock id="columndef" title="ColumnDef" rows={COLUMN_DEF_PROPS} />
         <ApiBlock id="datatable" title="DataTable" rows={DATATABLE_PROPS} />
+        <ApiBlock id="spreadsheettable" title="SpreadsheetTable" rows={[
+          { attr: "title", type: "string", defaultValue: "—", description: "表格标题。" },
+          { attr: "headers", type: "readonly string[]", defaultValue: "—", description: "固定的列标题，按数组顺序排列。" },
+          { attr: "defaultRows", type: "readonly (readonly string[])[]", defaultValue: "—", description: "初始文本数据。缺失的单元格填为空字符串。" },
+          { attr: "onChange", type: "(rows: string[][]) => void", defaultValue: "—", description: "编辑、排序、增行、撤销或重做后返回全部行。" },
+          { attr: "renderCell", type: "(value: string, column: number) => ReactNode", defaultValue: "—", description: "自定义非空单元格的展示，列下标从 0 开始。" },
+          { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "设置操作文案与排序语言。" },
+        ]} />
         <ApiBlock id="fullwidthtable" title="FullWidthTable" rows={FULLWIDTH_PROPS} />
         <ApiBlock id="headercell" title="Header Cell" rows={HEADER_CELL_PROPS} />
         <ApiBlock id="regtext" title="1 · Reg Text" rows={REGTEXT_PROPS} />

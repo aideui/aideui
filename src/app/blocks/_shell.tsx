@@ -148,11 +148,20 @@ export function BlockShell({ name }: { name: string }) {
 
   const menu = shellMenus[shell.menu];
   const active = menu.items.find(item => item.key === shell.active);
+  const settingsPath = (key: string) => key === "preferences"
+    ? "/blocks/integrations-directory/preview"
+    : `/blocks/settings-${key}/preview`;
   const items: AppLayoutMenuItem[] = menu.items.map(item => {
     const Icon = item.icon;
-    return { label: item.label, icon: <Icon size={20} />, href: item.key === shell.active ? `/blocks/${name}/preview` : `#${item.key}` };
+    const href = item.key === shell.active ? `/blocks/${name}/preview`
+      : shell.menu === "settings" ? settingsPath(item.key) : `#${item.key}`;
+    return { label: item.label, icon: <Icon size={20} />, href };
   });
-  const trail = [{ label: menu.label, href: "#" }, ...(active && active.label !== shell.title ? [{ label: active.label, href: `#${active.key}` }] : []), { label: shell.title }];
+  const trail = [
+    { label: menu.label, href: shell.menu === "settings" ? settingsPath("profile") : undefined },
+    ...(active && active.label !== shell.title ? [{ label: active.label }] : []),
+    { label: shell.title },
+  ];
 
   return <div className="flow-root min-h-screen bg-fg-grey-50">
     <AppLayout defaultSidebarCollapsed logoText="知行科技" appName="知行科技" appSubtitle={menu.label} menuSectionLabel={menu.label} menuItems={items} pageTitle={shell.title} topbarLeftMode="search" searchPlaceholder="搜索工作台" profilePosition="topbar" profile={{ name: "张宁", role: "管理员", avatar: "/images/team/edward-allen.png" }} notifications={3} messages={2} showDatePicker={false} showKebab={false}>

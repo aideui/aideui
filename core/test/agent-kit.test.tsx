@@ -1,3 +1,7 @@
+import { DecisionCard, type DecisionPrompt } from "../src/components/ui/agent/decision-card";
+import { ChangeSummary, DecisionInbox, type InboxDecision } from "../src/components/ui/agent/decision-summary";
+import { BlockedOnYou } from "../src/components/ui/agent/blocked-on-you";
+import { ApprovalGates, type GateRequest } from "../src/components/ui/agent/approval-gates";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { act, useState } from "react";
@@ -266,4 +270,389 @@ test("InlineDiff resolves accepted and rejected edits into the final text", asyn
   } finally {
     await view.unmount();
   }
+});
+
+test("ThinkingIndicator cycles at the default interval", async (t: import("node:test").TestContext) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const phases = ["读取订单", "查询物流"];
+  const { unmount } = await mount(<ThinkingIndicator phases={phases} loop />);
+  const label = () => document.querySelector('[role="status"]')?.textContent;
+  const advance = async (ms: number) => act(async () => { t.mock.timers.tick(ms); });
+  try {
+    assert.equal(document.querySelectorAll("svg path").length, 8);
+    await advance(2199);
+    assert.equal(label(), phases[0]);
+    await advance(1);
+    assert.equal(label(), phases[1]);
+    await advance(2200);
+    assert.equal(label(), phases[0]);
+  } finally {
+    await unmount();
+  }
+});
+
+test("ThinkingIndicator respects a controlled phase, completion and restart", async () => {
+  function Demo() {
+    const [state, setState] = useState(0);
+    return <><ThinkingIndicator phases={["读取", "整理"]} phase={state === 0 ? 1 : undefined} done={state === 1} doneLabel="已查到" />
+      <button onClick={() => setState(value => value + 1)}>切换</button></>;
+  }
+  const { click, unmount } = await mount(<Demo />);
+  const label = () => document.querySelector('[role="status"]')?.textContent;
+  try {
+    assert.equal(label(), "整理");
+    await click("button");
+    assert.equal(label(), "已查到");
+    assert.equal(document.querySelector(".forge-text-shimmer"), null);
+    await click("button");
+    assert.equal(label(), "读取");
+  } finally {
+    await unmount();
+  }
+});
+
+test("Approval expires once even if the host re-renders or ignores the notification", async (t: import("node:test").TestContext) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const calls: string[] = [];
+  function Demo() {
+    const [revision, setRevision] = useState(0);
+    return <Approval title={`简报 ${revision}`} expiresIn={1}
+      onApprove={() => calls.push("approved")}
+      onEdit={() => { calls.push("edit"); setRevision(1); }}
+      onExpire={() => { calls.push("expired"); setRevision(2); }} />;
+  }
+  const view = await mount(<Demo />);
+  try {
+    await act(async () => { t.mock.timers.tick(600); });
+    await view.clickText("编辑");
+    await act(async () => { t.mock.timers.tick(400); });
+    assert.deepEqual(calls, ["edit", "expired"]);
+    assert.match(document.body.textContent ?? "", /已过期/);
+    assert.equal(document.querySelector("button"), null);
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("Approval catches up after missed background ticks", async (t: import("node:test").TestContext) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 0 });
+  const view = await mount(<Approval title="简报" expiresIn={60} />);
+  try {
+    await act(async () => { t.mock.timers.setTime(59000); t.mock.timers.tick(1000); });
+    assert.match(document.body.textContent ?? "", /已过期/);
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("Approval preserves fractional time while hovered", async (t: import("node:test").TestContext) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 0 });
+  const view = await mount(<Approval title="简报" expiresIn={2} onApprove={() => assert.fail("Unexpected approval")} />);
+  try {
+    const card = document.querySelector('[role="group"]')!;
+    await act(async () => {
+      t.mock.timers.tick(700);
+      card.dispatchEvent(new window.MouseEvent("pointerover", { bubbles: true }));
+    });
+    await act(async () => { t.mock.timers.tick(5000); });
+    assert.match(document.body.textContent ?? "", /已暂停计时/);
+    await act(async () => { card.dispatchEvent(new window.MouseEvent("pointerout", { bubbles: true })); });
+    await act(async () => { t.mock.timers.tick(1299); });
+    assert.match(document.body.textContent ?? "", /1 秒后过期/);
+    await act(async () => { t.mock.timers.tick(1); });
+    assert.match(document.body.textContent ?? "", /已过期/);
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("Approval locks immediately at zero and disables editing while working", () => {
+  const locked = renderToStaticMarkup(<Approval title="简报" expiresIn={0} onApprove={() => undefined} />);
+  assert.match(locked, /已过期/);
+  assert.doesNotMatch(locked, /<button/);
+  const working = renderToStaticMarkup(<Approval title="简报" state="working" onEdit={() => undefined} />);
+  assert.match(working, /<button[^>]*disabled/);
+});
+
+test("AgentPlan reorders by handle, preserves text deletion and blocks blank steps", async () => {
+  function Demo() {
+    const [steps, setSteps] = useState<PlanStep[]>(["甲", "乙", "丙"].map(title => ({ id: title, title })));
+    return <AgentPlan steps={steps} onChange={setSteps} onApprove={() => undefined} />;
+  }
+  const view = await mount(<Demo />);
+  const rows = () => [...document.querySelectorAll<HTMLInputElement>("li input")];
+  const titles = () => rows().map(input => input.value);
+  try {
+    await act(async () => {
+      rows()[0].dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true }));
+    });
+    assert.deepEqual(titles(), ["乙", "甲", "丙"]);
+    await view.key("li input", "Delete");
+    assert.equal(rows().length, 3);
+    const drag = (element: Element, type: string) => {
+      element.dispatchEvent(Object.assign(new window.Event(type, { bubbles: true, cancelable: true }), { dataTransfer: { setData() {} } }));
+    };
+    await act(async () => {
+      drag(document.querySelector("button[draggable]")!, "dragstart");
+      drag(rows()[2], "dragover");
+      drag(rows()[2], "drop");
+    });
+    assert.deepEqual(titles(), ["甲", "丙", "乙"]);
+    await view.key("button[draggable]", "Delete");
+    assert.deepEqual(titles(), ["丙", "乙"]);
+    assert.equal(document.activeElement, document.querySelector("button[draggable]"));
+  } finally {
+    await view.unmount();
+  }
+  const blank = renderToStaticMarkup(<AgentPlan steps={[{ id: "a", title: " " }]} onApprove={() => undefined} />);
+  assert.match(blank, /disabled=""[^>]*>按计划执行/);
+});
+
+test("ApprovalGates keeps edits and decisions bound to the selected request", async () => {
+  const calls: unknown[] = [];
+  function Demo() {
+    const [requests, set] = useState<GateRequest[]>([
+      { id: "a", title: "邮件", message: "初稿", blockedStep: "发送" },
+      { id: "b", title: "访问权限", fields: [{ label: "范围", after: "所有成员" }] },
+    ]);
+    return <ApprovalGates title="发布" requests={requests} onDecide={(id, decision, message) => {
+      calls.push([id, decision, message]);
+      set(items => items.map(item => item.id === id ? { ...item, decision, message } : item));
+    }} />;
+  }
+  const view = await mount(<Demo />);
+  try {
+    await view.key('[aria-label="运行审批"]', "ArrowRight");
+    assert.ok(document.querySelector('[aria-label="访问权限"]'));
+    await view.key('[aria-label="运行审批"]', "ArrowLeft");
+    await view.clickText("编辑");
+    const input = document.querySelector("textarea")!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")!.set!.call(input, "定稿");
+      input.dispatchEvent(new window.Event("input", { bubbles: true }));
+    });
+    await view.key("textarea", "ArrowRight");
+    await view.clickText("保存并允许");
+    assert.deepEqual(calls, [["a", "approved", "定稿"]]);
+    await view.clickText("拒绝");
+    assert.deepEqual(calls[1], ["b", "denied", undefined]);
+    assert.equal(document.querySelectorAll("details").length, 2);
+    assert.ok(document.querySelector("details")?.textContent?.includes("定稿"));
+    assert.ok(document.body.textContent?.includes("已决定 2/2"));
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("BlockedOnYou accumulates parallel waits and closes only the approved interval", async () => {
+  const decisions: string[] = [];
+  function Demo() {
+    const [end, setEnd] = useState<number>();
+    return <BlockedOnYou now={60000} lanes={[{ id: "a", name: "A" }, { id: "b", name: "B" }]}
+      blocks={[
+        { id: "done", laneId: "a", title: "已确认", status: "waiting", start: 0, end: 20000 },
+        { id: "review", laneId: "a", title: "确认发布？", status: "waiting", start: 20000, end },
+        { id: "other", laneId: "b", title: "确认范围？", status: "waiting", start: 0 },
+        { id: "future", laneId: "b", title: "未来", status: "waiting", start: 90000 },
+      ]} onApprove={id => { decisions.push(id); setEnd(60000); }} />;
+  }
+  const view = await mount(<Demo />);
+  try {
+    assert.match(document.body.textContent ?? "", /2 项待确认 · 累计等待 2 分钟/);
+    await view.click('button[aria-label*="确认发布"]');
+    await view.clickText("批准");
+    assert.deepEqual(decisions, ["review"]);
+    assert.match(document.body.textContent ?? "", /1 项待确认 · 累计等待 2 分钟/);
+    assert.equal(document.querySelectorAll("button").length, 1);
+    assert.ok(document.querySelector('button[aria-label*="确认范围"]'));
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("ChangeSummary keeps direction separate from impact and explains changes without icons", () => {
+  const html = renderToStaticMarkup(<ChangeSummary period="本周" motion="none" items={[
+    { id: "errors", label: "错误率", description: "下降两成", direction: "down", impact: "positive" },
+    { id: "cost", label: "成本", description: "上升三成", direction: "up", impact: "negative" },
+  ]} />);
+  assert.match(html, /本周.*错误率.*aria-hidden="true".*text-fg-green-700.*下降两成.*成本.*text-fg-red-700.*上升三成/);
+  assert.doesNotMatch(html, /forge-fade-up/);
+  assert.match(renderToStaticMarkup(<ChangeSummary items={[]} locale="en" />), /No changes/);
+});
+
+test("DecisionInbox confirms the selected answer, moves focus, folds and reopens without motion", async (t: import("node:test").TestContext) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  function Demo() {
+    const [items, setItems] = useState<InboxDecision[]>([
+      { id: "a", question: "开放吗", options: ["开放", "暂缓"] },
+      { id: "b", question: "续费吗", options: ["续费", "取消"] },
+    ]);
+    return <DecisionInbox items={items} motion="none" onAnswer={(id, answer) => setItems(rows =>
+      rows.map(row => row.id === id ? { ...row, answer } : row))} />;
+  }
+  const view = await mount(<Demo />);
+  try {
+    await view.clickText("暂缓");
+    assert.match(view.html(), /1 项待决定/);
+    assert.equal(document.activeElement?.textContent, "续费");
+    const receipt = document.querySelector("button[aria-expanded]")!;
+    assert.equal(receipt.textContent, "已选择 · 暂缓");
+    assert.equal(receipt.getAttribute("aria-expanded"), "true");
+    await act(async () => { t.mock.timers.tick(850); });
+    assert.equal(receipt.getAttribute("aria-expanded"), "false");
+    await view.click("button[aria-expanded]");
+    assert.equal(receipt.getAttribute("aria-expanded"), "true");
+    await view.clickText("续费");
+    assert.match(view.html(), /暂无待决事项/);
+    assert.doesNotMatch(view.html(), /transition-\[grid-template-rows\]/);
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("DecisionCard scopes number keys, restores drafts and advances after an answer", async () => {
+  const calls: unknown[] = [];
+  function Demo() {
+    const [pending, setPending] = useState<DecisionPrompt[]>([
+      { id: "q1", title: "样式", options: [{ id: "first", label: "插图" }], allowText: true },
+      { id: "q2", title: "权限", options: [{ id: "allow", label: "允许" }, { id: "deny", label: "拒绝" }] },
+    ]);
+    const [reveal, setReveal] = useState(0);
+    return <><DecisionCard pending={pending} reveal={reveal} onAnswer={(id, answer) => {
+      calls.push([id, answer]);
+      setPending(items => items.filter(item => item.id !== id));
+    }} /><button onClick={() => setReveal(value => value + 1)}>唤起</button></>;
+  }
+  const view = await mount(<Demo />);
+  try {
+    await view.key('[role="group"]', "2");
+    const input = document.querySelector("input")!;
+    assert.equal(document.activeElement, input);
+    await view.key("input", "1");
+    assert.equal(calls.length, 0);
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!.call(input, "展示 3 个案例");
+      input.dispatchEvent(new window.Event("input", { bubbles: true }));
+    });
+    await view.key("input", "Escape");
+    assert.equal(document.querySelector("input"), null);
+    await view.clickText("唤起");
+    assert.equal(document.querySelector("input")!.value, "展示 3 个案例");
+    await view.click('[aria-label="下一题"]');
+    assert.equal(document.activeElement?.getAttribute("aria-label"), "权限");
+    await view.key('[role="group"]', "2");
+    assert.deepEqual(calls, [["q2", { optionIds: ["deny"] }]]);
+    assert.equal(document.activeElement?.getAttribute("aria-label"), "样式");
+    await view.key("input", "Enter");
+    assert.deepEqual(calls[1], ["q1", { optionIds: [], text: "展示 3 个案例" }]);
+    assert.equal(document.querySelector('[role="group"]'), null);
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("AgentCheckpoints restores an abandoned branch and retains both histories", async () => {
+  const points = [{ id: "a", label: "Start" }, { id: "b", parentId: "a", label: "First" }, { id: "c", parentId: "a", label: "Second" }];
+  function Run() {
+    const [history, setHistory] = useState(points);
+    return <AgentCheckpoints locale="en" checkpoints={history} onRewind={parentId => setHistory([...history, { id: String(history.length), parentId, label: "Retry" }])} />;
+  }
+  const view = await mount(<Run />);
+  try {
+    assert.match(document.querySelector('[aria-current="step"]')!.textContent!, /Second/);
+    await view.click('button[aria-label="Rewind · First"]');
+    const items = document.querySelectorAll("li");
+    assert.equal(items.length, 4);
+    assert.doesNotMatch(items[1].textContent!, /Abandoned/);
+    assert.match(items[2].textContent!, /Abandoned/);
+    assert.match(items[3].textContent!, /Parent First/);
+    assert.equal(items[3].getAttribute("aria-current"), "step");
+    await view.key('button[aria-label="Rewind · Start"]', "Enter");
+    assert.equal(document.querySelectorAll("li").length, 5);
+    assert.match(document.querySelector('[aria-current="step"]')!.textContent!, /Parent Start/);
+  } finally { await view.unmount(); }
+});
+
+test("Approval shortcuts require card focus and never grant standing permission or approve a denial", async () => {
+  const calls: string[] = [];
+  const view = await mount(<Approval title="简报" scopes={["session", "once"]} askDenyReason
+    preview={<textarea />} onApprove={scope => calls.push(scope)} onDeny={() => calls.push("denied")} />);
+  try {
+    const send = async (selector: string, init: KeyboardEventInit) => act(async () => {
+      const target = document.querySelector<HTMLElement>(selector)!;
+      target.focus();
+      target.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter", bubbles: true, ...init }));
+    });
+    await send("textarea", { metaKey: true });
+    await send("section", { ctrlKey: true, repeat: true });
+    await send("section", { metaKey: true, isComposing: true });
+    await send("section", { key: "Escape" });
+    await send("input", { ctrlKey: true });
+    assert.deepEqual(calls, []);
+    await send("input", { key: "Escape" });
+    assert.equal(document.querySelector("input"), null);
+    assert.equal(document.activeElement, document.querySelector("section"));
+    await send("section", { metaKey: true });
+    await send("section", { ctrlKey: true });
+    assert.deepEqual(calls, ["once", "once"]);
+    const standing = renderToStaticMarkup(<Approval title="简报" scopes={["always"]} onApprove={() => undefined} />);
+    assert.doesNotMatch(standing, /Meta\+Enter/);
+  } finally { await view.unmount(); }
+});
+
+test("ChangeLedger retains irreversible branches and never includes the root via a cycle", async () => {
+  const entries: LedgerEntry[] = [
+    { id: "price", title: "调价", dependsOn: ["discount"] },
+    { id: "discount", title: "更新折扣", dependsOn: ["price"] },
+    { id: "mail", title: "已发送的邮件", status: "irreversible", dependsOn: ["price"] },
+    { id: "archive", title: "邮件存档", dependsOn: ["mail"] },
+    { id: "past", title: "旧折扣", status: "undone", dependsOn: ["price"] },
+  ];
+  const undone: unknown[] = [];
+  const view = await mount(<ChangeLedger entries={entries} onUndo={(id, also) => undone.push([id, also])} />);
+  try {
+    await view.clickText("撤销");
+    const dialog = document.querySelector('[role="alertdialog"]')!;
+    assert.match(dialog.textContent!, /将保留 · 已发送的邮件/);
+    assert.doesNotMatch(dialog.textContent!, /邮件存档|旧折扣/);
+    await view.clickText("一起撤销 2 项");
+    assert.deepEqual(undone, [["price", ["discount"]]]);
+  } finally {
+    await view.unmount();
+  }
+});
+
+test("AwaySummary limits by priority, preserves counts, expands and invokes the right row", async () => {
+  const calls: string[] = [];
+  const view = await mount(<AwaySummary awayFor={60000} limit={1} items={[
+    { id: "a", title: "归档", kind: "done", actionLabel: "详情", onAction: () => calls.push("a") },
+    { id: "b", title: "复核", kind: "needs-you" },
+    { id: "c", title: "导出", kind: "failed" },
+  ]} />);
+  try {
+    assert.ok(view.html().includes("复核") && view.html().includes("已完成 1 项"));
+    assert.ok(!view.html().includes("归档"));
+    await view.clickText("再看 2 项");
+    await view.clickText("详情");
+    assert.deepEqual(calls, ["a"]);
+    await view.clickText("收起");
+    assert.ok(!view.html().includes("归档"));
+  } finally { await view.unmount(); }
+});
+
+test("AutonomySelector keeps high risk locked in every mode", () => {
+  for (const value of ["ask", "balanced", "auto"] as const) {
+    const html = renderToStaticMarkup(<AutonomySelector value={value} onChange={() => undefined}
+      actions={[{id:"1", label:"发送", risk:"medium"}, {id:"2", label:"付款", risk:"high"}]} />);
+    assert.ok(html.includes("始终确认"));
+    assert.ok(html.indexOf("付款") > html.indexOf("先问你"));
+    assert.equal(html.indexOf("发送") < html.indexOf("先问你"), value === "auto");
+  }
+});
+
+test("AgentTrail renders a waiting ring, a tool icon, and an inline decision", () => {
+  const html = renderToStaticMarkup(<AgentTrail title="复核" steps={[
+    {id:"s", title:"确认", status:"waiting", icon:<span>工具</span>, waiting:<button>提交</button>},
+  ]} />);
+  assert.ok(html.includes("border-dashed") && html.includes("工具") && html.includes("提交"));
 });

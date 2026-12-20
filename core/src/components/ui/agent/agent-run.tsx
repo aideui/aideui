@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion as animated } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   AltArrowDownLinear,
   AltArrowUpLinear,
@@ -90,10 +90,18 @@ export function AgentPlan({ title, description, steps, mode = "review", onChange
   const done = steps.filter(step => step.status === "done").length;
   const failed = steps.some(step => step.status === "failed");
   const update = (next: PlanStep[]) => onChange?.(next);
-  const move = (index: number, direction: -1 | 1) => {
+  const dragged = useRef<string | null>(null);
+  const addInput = useRef<HTMLInputElement>(null);
+  const [dropTarget, setDropTarget] = useState<string | null>(null);
+  const reorder = (from: number, to: number) => {
+    if (!editable || from < 0 || to < 0 || to >= steps.length || from === to) return;
     const next = [...steps];
-    [next[index], next[index + direction]] = [next[index + direction], next[index]];
+    next.splice(to, 0, ...next.splice(from, 1));
     update(next);
+  };
+  const endDrag = () => {
+    dragged.current = null;
+    setDropTarget(null);
   };
   const badge = mode === "review"
     ? <SoftBadge tone="blue">{pick(locale, "待确认", "Review")}</SoftBadge>
@@ -111,7 +119,7 @@ export function AgentPlan({ title, description, steps, mode = "review", onChange
       footer={mode === "review" && (onApprove || onCancel) && (
         <CardActions aside={editable ? pick(locale, `${steps.length} 步 · 可以先改再执行`, `${steps.length} steps · edit before running`) : undefined}>
           {onCancel && <Button size="sm" variant="tertiary" color="grey" onClick={onCancel}>{pick(locale, "取消", "Cancel")}</Button>}
-          {onApprove && <button type="button" className={accentButton} disabled={!steps.length} onClick={onApprove}>{approveLabel ?? pick(locale, "按计划执行", "Run plan")}</button>}
+          {onApprove && <button type="button" className={accentButton} disabled={!steps.length || steps.some(step => !step.title.trim())} onClick={onApprove}>{approveLabel ?? pick(locale, "按计划执行", "Run plan")}</button>}
         </CardActions>
       )}
     >
@@ -129,15 +137,64 @@ export function AgentPlan({ title, description, steps, mode = "review", onChange
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, height: 0 }}
                   transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="group relative flex gap-3 pb-3 last:pb-0"
+                  onKeyDown={event => {
+                    if (!editable || !event.altKey || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+                    event.preventDefault();
+                    reorder(index, index + (event.key === "ArrowUp" ? -1 : 1));
+                  }}
+                  onDragOver={event => {
+                    if (!editable || dragged.current === null) return;
+                    event.preventDefault();
+                    setDropTarget(step.id);
+                  }}
+                  onDrop={event => {
+                    if (!editable || dragged.current === null) return;
+                    event.preventDefault();
+                    reorder(steps.findIndex(item => item.id === dragged.current), index);
+                    endDrag();
+                  }}
+                  className={cn("group relative flex gap-3 pb-3 last:pb-0", editable && dropTarget === step.id && "rounded-lg bg-fg-grey-100")}
                 >
                   {index < steps.length - 1 && <span aria-hidden="true" className={cn("absolute left-[9.5px] top-6 bottom-1 w-px", status === "done" ? "bg-fg-green-200" : "bg-fg-grey-200")} />}
-                  <StepMarker status={status} index={index + 1} />
+                  {editable ? (
+                    <button
+                      type="button"
+                      draggable
+                      aria-label={pick(locale, `调整第 ${index + 1} 步`, `Reorder step ${index + 1}`)}
+                      aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown Delete Enter"
+                      title={pick(locale, "拖动或 Alt + ↑/↓ 调序，Delete 删除，Enter 改名", "Drag or Alt + ↑/↓ to reorder, Delete to remove, Enter to rename")}
+                      className="shrink-0 cursor-grab self-start rounded-full focus-visible:outline-accent active:cursor-grabbing"
+                      onDragStart={event => {
+                        dragged.current = step.id;
+                        event.dataTransfer.effectAllowed = "move";
+                        event.dataTransfer.setData("application/x-aideui-step", step.id);
+                      }}
+                      onDragEnd={endDrag}
+                      onClick={event => event.currentTarget.closest("li")?.querySelector("input")?.select()}
+                      onKeyDown={event => {
+                        if (event.key !== "Delete") return;
+                        event.preventDefault();
+                        const row = event.currentTarget.closest("li");
+                        const next = row?.nextElementSibling ?? row?.previousElementSibling;
+                        (next?.querySelector<HTMLButtonElement>("button[draggable]") ?? addInput.current)?.focus();
+                        update(steps.filter(item => item.id !== step.id));
+                      }}
+                    >
+                      <StepMarker status={status} index={index + 1} />
+                    </button>
+                  ) : <StepMarker status={status} index={index + 1} />}
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <div className="flex min-h-5 min-w-0 items-center gap-2">
                       {editable ? (
                         <input
                           value={step.title}
+                          aria-invalid={!step.title.trim()}
+                          onKeyDown={event => {
+                            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                              event.preventDefault();
+                              event.currentTarget.closest("li")?.querySelector<HTMLButtonElement>("button[draggable]")?.focus();
+                            }
+                          }}
                           onChange={event => update(steps.map(item => (item.id === step.id ? { ...item, title: event.target.value } : item)))}
                           aria-label={pick(locale, `第 ${index + 1} 步`, `Step ${index + 1}`)}
                           className="-my-1 -ml-1.5 min-w-0 flex-1 rounded-lg bg-transparent px-1.5 py-1 text-sm text-fg-black outline outline-1 outline-offset-[-1px] outline-transparent transition-all hover:bg-fg-grey-50 focus:bg-background focus:outline-accent"
@@ -147,9 +204,9 @@ export function AgentPlan({ title, description, steps, mode = "review", onChange
                       )}
                       <LiveTime startedAt={step.startedAt} duration={step.duration} running={status === "running"} locale={locale} />
                       {editable && (
-                        <span className="flex shrink-0 items-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
-                          <button type="button" aria-label={pick(locale, "上移", "Move up")} disabled={index === 0} onClick={() => move(index, -1)} className={iconAction}><AltArrowUpLinear size={14} /></button>
-                          <button type="button" aria-label={pick(locale, "下移", "Move down")} disabled={index === steps.length - 1} onClick={() => move(index, 1)} className={iconAction}><AltArrowDownLinear size={14} /></button>
+                        <span className="flex shrink-0 items-center pointer-fine:opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                          <button type="button" aria-label={pick(locale, "上移", "Move up")} disabled={index === 0} onClick={() => reorder(index, index - 1)} className={iconAction}><AltArrowUpLinear size={14} /></button>
+                          <button type="button" aria-label={pick(locale, "下移", "Move down")} disabled={index === steps.length - 1} onClick={() => reorder(index, index + 1)} className={iconAction}><AltArrowDownLinear size={14} /></button>
                           <button type="button" aria-label={pick(locale, "删除这一步", "Remove step")} onClick={() => update(steps.filter(item => item.id !== step.id))} className={cn(iconAction, "hover:text-fg-red")}><TrashBinMinimalisticLinear size={14} /></button>
                         </span>
                       )}
@@ -176,7 +233,7 @@ export function AgentPlan({ title, description, steps, mode = "review", onChange
             }}
           >
             <span className="flex size-5 shrink-0 items-center justify-center rounded-full outline-dashed outline-1 outline-offset-[-1px] outline-fg-grey-300"><PlusLinear size={12} color="var(--fg-grey-500)" /></span>
-            <input value={adding} onChange={event => setAdding(event.target.value)} placeholder={pick(locale, "加一步，回车确认", "Add a step, press Enter")} aria-label={pick(locale, "加一步", "Add a step")} className="min-w-0 flex-1 bg-transparent py-1 text-sm text-fg-black outline-none placeholder:text-fg-grey-500" />
+            <input ref={addInput} value={adding} onChange={event => setAdding(event.target.value)} placeholder={pick(locale, "加一步，回车确认", "Add a step, press Enter")} aria-label={pick(locale, "加一步", "Add a step")} className="min-w-0 flex-1 bg-transparent py-1 text-sm text-fg-black outline-none placeholder:text-fg-grey-500" />
           </form>
         )}
       </div>
@@ -189,6 +246,7 @@ export function AgentPlan({ title, description, steps, mode = "review", onChange
 export type TrailSubstep = { id: string; title: string; status: AgentStepStatus; duration?: number };
 
 export type TrailStep = {
+  icon?: ReactNode;
   id: string;
   title: string;
   status: AgentStepStatus;
@@ -260,21 +318,25 @@ export function AgentTrail({ title, steps, collapseAfter = 4, locale = "zh", siz
             const index = hidden + offset;
             const running = step.status === "running";
             return (
-              <li key={step.id} data-status={step.status} className="forge-fade-up flex gap-3">
-                <StepMarker status={step.status} index={index + 1} />
+              <li key={step.id} data-status={step.status} className="forge-fade-up relative flex gap-3">
+                {index < steps.length - 1 && <span aria-hidden="true" className="absolute top-5 -bottom-3 left-2.5 border-l border-fg-grey-200" />}
+                {step.status === "waiting"
+                  ? <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-dashed border-fg-yellow-700 text-2xs text-fg-yellow-800">{index + 1}</span>
+                  : <StepMarker status={step.status} index={index + 1} />}
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <div className="flex min-h-5 min-w-0 items-center gap-2 text-sm">
-                    <span className={cn("min-w-0 flex-1", step.status === "pending" ? "text-fg-grey-700" : "text-fg-black", running && "font-semibold")}>{step.title}</span>
+                    {step.icon}
+                    <span className={cn("min-w-0 flex-1 [overflow-wrap:anywhere]", step.status === "pending" ? "text-fg-grey-700" : "text-fg-black", running && "font-semibold")}>{step.title}</span>
                     <LiveTime startedAt={step.startedAt} duration={step.duration} running={running} locale={locale} />
                   </div>
                   {running && step.activity && <span key={step.activity} className="forge-fade-up forge-text-shimmer text-xs text-fg-grey-700">{step.activity}</span>}
                   {step.error && <span className="text-xs text-fg-red">{step.error}</span>}
                   {step.substeps && step.substeps.length > 0 && step.status !== "pending" && (
-                    <ul className="flex flex-col gap-1 rounded-xl bg-fg-grey-50 px-3 py-2">
+                    <ul className="relative flex flex-col gap-2 rounded-xl border-l border-fg-grey-200 bg-fg-grey-50 px-3 py-2 before:absolute before:top-3 before:-left-6 before:w-6 before:border-t before:border-fg-grey-200">
                       {step.substeps.map(sub => (
                         <li key={sub.id} className="flex items-center gap-2 text-xs">
                           <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", SUB_DOT[sub.status])} />
-                          <span className={cn("min-w-0 flex-1 truncate", sub.status === "pending" ? "text-fg-grey-500" : "text-fg-grey-900")}>{sub.title}</span>
+                          <span className={cn("min-w-0 flex-1 [overflow-wrap:anywhere]", sub.status === "pending" ? "text-fg-grey-500" : "text-fg-grey-900")}>{sub.title}</span>
                           {sub.duration !== undefined && <span className="shrink-0 tabular-nums text-fg-grey-500">{formatDuration(sub.duration, locale)}</span>}
                         </li>
                       ))}

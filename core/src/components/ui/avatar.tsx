@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Children, useState, type ReactNode } from "react";
 
 // ============================================================
 // Avatar - 头像
@@ -19,10 +19,11 @@ const avatarSizes = {
 } as const;
 
 const avatarInitialColors = {
-  purple: { bg: "bg-fg-violet-100", text: "text-fg-violet" },
+  purple: { bg: "bg-fg-violet-100", text: "text-fg-violet-800" },
   blue: { bg: "bg-fg-blue-50", text: "text-fg-blue" },
   green: { bg: "bg-fg-green-50", text: "text-fg-green-500" },
   orange: { bg: "bg-fg-red-100", text: "text-fg-red" },
+  red: { bg: "bg-fg-red-100", text: "text-fg-red-800" },
   yellow: { bg: "bg-fg-yellow-50", text: "text-fg-yellow" },
   cyan: { bg: "bg-fg-cyan-50", text: "text-fg-cyan-500" },
 } as const;
@@ -47,6 +48,9 @@ export function Avatar({
   color = "blue",
   alt = "",
   online = false,
+  status = online ? "online" : undefined,
+  shape = "circle",
+  mark,
 }: {
   src?: string;
   initials?: string;
@@ -54,8 +58,14 @@ export function Avatar({
   color?: AvatarInitialColor;
   alt?: string;
   online?: boolean;
+  status?: "online" | "away" | "busy" | "offline";
+  shape?: "circle" | "square";
+  /** Nine binary digits for an agent's 3 by 3 fallback mark. */
+  mark?: string;
 }) {
   const { bg, text } = avatarInitialColors[color];
+  const radius = shape === "square" ? "rounded-lg" : "rounded-full";
+  const dots = { online: "bg-fg-green-500", away: "bg-fg-yellow-500", busy: "bg-fg-red", offline: "bg-fg-grey-400" };
   const fallbackText = initials ?? alt.trim().slice(0, 1);
   // The <img> renders on the server; if it fails to load, the initials take its place.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -65,21 +75,25 @@ export function Avatar({
       src={src}
       alt={alt}
       onError={() => setFailedSrc(src ?? null)}
-      className={`${avatarSizes[size]} rounded-full object-cover`}
+      className={`${avatarSizes[size]} ${radius} object-cover`}
     />
   ) : (
-    <div className={`${avatarSizes[size]} ${bg} rounded-full inline-flex justify-center items-center overflow-hidden`} role={alt ? "img" : undefined} aria-label={alt || undefined}>
-      <span className={`${text} font-semibold leading-8 tracking-fg`} aria-hidden={alt ? true : undefined}>{fallbackText}</span>
+    <div className={`${avatarSizes[size]} ${bg} ${radius} inline-flex justify-center items-center overflow-hidden`} role={alt ? "img" : undefined} aria-label={alt || undefined}>
+      {mark && /^[01]{9}$/.test(mark) && mark.includes("1") ? (
+        <span aria-hidden="true" className="grid size-3/5 grid-cols-3 gap-px text-fg-blue-800">
+          {Array.from(mark, (bit, i) => <span key={i} className={bit === "1" ? "rounded-[1px] bg-current" : undefined} />)}
+        </span>
+      ) : <span className={`${text} font-semibold leading-8 tracking-fg`} aria-hidden={alt ? true : undefined}>{fallbackText}</span>}
     </div>
   );
 
-  if (!online) return avatarInner;
+  if (!status) return avatarInner;
 
   return (
     <span className="relative inline-flex">
       {avatarInner}
       <span
-        className={`${onlineDotSizes[size]} absolute bottom-0 right-0 rounded-full bg-fg-green-500 border-white`}
+        className={`${onlineDotSizes[size]} absolute bottom-0 right-0 rounded-full ${dots[status]} border-background`}
       />
     </span>
   );
@@ -91,20 +105,27 @@ export function Avatar({
 
 export function AvatarGroup({
   children,
+  max,
   overflowCount,
 }: {
   children: ReactNode;
+  /** Maximum visible avatars, excluding the overflow badge. */
+  max?: number;
+  /** Additional members not supplied as children. */
   overflowCount?: number;
 }) {
-  const showOverflow = typeof overflowCount === "number" && overflowCount > 0;
+  const limit = max != null && Number.isFinite(max) ? Math.max(0, Math.floor(max)) : undefined;
+  const items = limit === undefined ? undefined : Children.toArray(children);
+  const extra = overflowCount && Number.isFinite(overflowCount) ? Math.max(0, Math.floor(overflowCount)) : 0;
+  const hidden = extra + (items && limit !== undefined ? Math.max(0, items.length - limit) : 0);
 
   return (
     <div className="flex justify-center items-center">
-      <div className="flex -space-x-2">{children}</div>
-      {showOverflow && (
-        <div className="w-8 h-8 p-1 bg-fg-violet-100 rounded-full flex justify-center items-center overflow-hidden -ml-2 border-2 border-white">
-          <span className="text-fg-violet text-xs font-medium leading-4.5 tracking-fg">
-            +{overflowCount}
+      <div className="peer flex -space-x-2 empty:hidden">{items ? items.slice(0, limit) : children}</div>
+      {hidden > 0 && (
+        <div className="h-8 min-w-8 shrink-0 px-1 bg-fg-violet-100 rounded-full flex justify-center items-center -ml-2 peer-empty:ml-0 border-2 border-white">
+          <span className="text-fg-violet-800 text-xs font-medium leading-4.5 tracking-fg">
+            {hidden > 99 ? <><span aria-hidden="true">99+</span><span className="sr-only">+{hidden}</span></> : "+" + hidden}
           </span>
         </div>
       )}

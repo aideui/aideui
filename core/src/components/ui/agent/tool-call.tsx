@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AltArrowDownLinear, CheckCircleLinear, ClockCircleLinear, CloseCircleLinear, CopyLinear, DangerTriangleLinear, RefreshLinear } from "../../../icons";
 import { AgentCard, CardActions, Disclosure, DisclosurePanel, DisclosureTrigger, SoftBadge, Spinner, accentButton } from "../../../internal/agent-kit";
 import type { MotionPreference } from "../../../lib/motion";
@@ -49,22 +49,45 @@ export type ToolCallProps = {
 const isIdentifier = (name: string) => /^[\w.:/-]+$/.test(name);
 const pretty = (value: unknown) => (typeof value === "string" ? (() => { try { return JSON.stringify(JSON.parse(value), null, 2); } catch { return value; } })() : JSON.stringify(value, null, 2) ?? String(value));
 
+function highlighted(value: string) {
+  if (!/^[\s]*[\[{]/.test(value)) return value;
+  return value.split(/("(?:[^"\\]|\\.)*"\s*:?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g).map((token, index) =>
+    index % 2 ? <span key={index} className={token.endsWith(":") ? "text-fg-violet-600" : token.startsWith('"') ? "text-fg-green-600" : "text-fg-blue-500"}>{token}</span> : token);
+}
+
 function Payload({ label, value, locale, tone }: { label: string; value: string; locale: AgentLocale; tone?: "error" }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string>();
+  const [expanded, setExpanded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const lines = value.split("\n");
+  const long = lines.length > 8 || value.length > 800;
+  const visible = long && !expanded ? lines.slice(0, 8).join("\n").slice(0, 800) + "…" : value;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      clearTimeout(timer.current);
+      setCopied(value);
+      timer.current = setTimeout(() => setCopied(undefined), 1400);
+    } catch { setCopied(undefined); }
+  };
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <div className="flex items-center justify-between text-xs font-medium text-fg-grey-500">
         {label}
         <button
           type="button"
-          aria-label={copied ? pick(locale, "已复制", "Copied") : pick(locale, `复制${label}`, `Copy ${label}`)}
-          onClick={() => navigator.clipboard?.writeText(value).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }, () => undefined)}
+          aria-label={copied === value ? pick(locale, "已复制", "Copied") : pick(locale, `复制${label}`, `Copy ${label}`)}
+          onClick={() => void copy()}
           className="rounded-md p-1 hover:bg-fg-grey-100"
         >
-          {copied ? <CheckCircleLinear size={12} color="var(--fg-green-500)" /> : <CopyLinear size={12} color="var(--fg-grey-500)" />}
+          {copied === value ? <CheckCircleLinear size={12} color="var(--fg-blue-500)" /> : <CopyLinear size={12} color="var(--fg-grey-500)" />}
         </button>
       </div>
-      <pre className={cn("max-h-56 overflow-auto rounded-lg px-3 py-2 font-mono text-xs leading-5", tone === "error" ? "bg-fg-red-50 text-fg-red" : "bg-fg-grey-50 text-fg-grey-900")}>{value}</pre>
+      <pre className={cn("max-h-56 overflow-auto rounded-lg px-3 py-2 font-mono text-xs leading-5", tone === "error" ? "bg-fg-red-50 text-fg-red" : "bg-fg-grey-50 text-fg-grey-900")}>{tone === "error" ? visible : highlighted(visible)}</pre>
+      {long && <button type="button" aria-expanded={expanded} className="self-start rounded-md px-1 py-1 text-xs text-accent hover:bg-fg-grey-100" onClick={() => setExpanded(!expanded)}>
+        {expanded ? pick(locale, "收起", "Show less") : pick(locale, "显示全部", "Show all")}
+      </button>}
     </div>
   );
 }
@@ -85,9 +108,9 @@ function StatusIcon({ status, icon }: { status: ToolCallStatus; icon?: ReactNode
 export function ToolCall({ name, title, summary, status, args, result, error, startedAt, duration, icon, details, onRetry, approvalReason, onApprove, onDeny, defaultOpen = false, openOnError = true, variant = "card", locale = "zh", motion = "auto", size = "md", className }: ToolCallProps) {
   const running = status === "running" || status === "pending";
   const elapsed = useElapsed(startedAt, running);
-  const [toggled, setToggled] = useState<boolean>();
+  const [toggled, setToggled] = useState<{ status: ToolCallStatus; open: boolean }>();
   // Errors open themselves so the message is visible, until the reader folds it.
-  const open = toggled ?? (defaultOpen || (openOnError && status === "error"));
+  const open = toggled?.status === status ? toggled.open : defaultOpen || (openOnError && status === "error");
   const asking = status === "awaiting-approval";
   const time = duration ?? elapsed;
   const hasBody = details !== undefined || args !== undefined || result !== undefined || Boolean(error);
@@ -123,7 +146,7 @@ export function ToolCall({ name, title, summary, status, args, result, error, st
   }
 
   return (
-    <Disclosure data-status={status} open={open && hasBody} onOpenChange={next => setToggled(next)} disabled={!hasBody} className={cn("flex min-w-0 flex-col tracking-fg", variant === "card" && "rounded-xl bg-background p-1.5 outline outline-1 outline-offset-[-1px] outline-fg-grey-200", className)}>
+    <Disclosure data-status={status} open={open && hasBody} onOpenChange={next => setToggled({ status, open: next })} disabled={!hasBody} className={cn("flex min-w-0 flex-col tracking-fg", variant === "card" && "rounded-xl bg-background p-1.5 outline outline-1 outline-offset-[-1px] outline-fg-grey-200", className)}>
       <DisclosureTrigger
         className={cn("flex min-h-8 w-full min-w-0 items-center gap-2 rounded-lg px-1.5 text-left text-sm", hasBody && "hover:bg-fg-grey-100", variant === "row" && size === "sm" && "-ml-1.5 min-h-7")}
       >

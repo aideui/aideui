@@ -1,4 +1,5 @@
 import Link from "next/link";
+import blockRegistry from "@/blocks/registry.json";
 import type { ReactNode } from "react";
 import { ArrowRightLinear } from "@aideui/core/icons";
 import { IcpFiling } from "./icp-filing";
@@ -67,11 +68,11 @@ export function HomeSections() {
 
       <section className="home-section">
         <SectionHeading eyebrow="组件与整页" title="从一个组件，" muted="到一整套后台。">
-          60 多个组件、70 个整页、8 套模板，一套规范。
+          60 多个组件、{blockRegistry.length} 个整页、8 套模板，一套规范。
         </SectionHeading>
         <HomePageTabs />
         <div className="home-link-row">
-          <MoreLink href="/blocks">浏览全部 70 个页面组件</MoreLink>
+          <MoreLink href="/blocks">浏览全部 {blockRegistry.length} 个页面组件</MoreLink>
           <MoreLink href="/templates">查看 8 套业务模板</MoreLink>
           <MoreLink href="https://github.com/aideui/starter" external>AideUI Starter</MoreLink>
         </div>

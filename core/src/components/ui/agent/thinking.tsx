@@ -14,6 +14,14 @@ export type ThinkingIndicatorProps = {
   label?: string;
   /** Labels shown in turn while waiting, e.g. ["读取页面", "查询订单", "整理回答"]; stays on the last one. */
   phases?: string[];
+  /** Zero-based stage controlled by the host. Disables automatic changes. */
+  phase?: number;
+  /** Restart the automatic sequence after its last label. */
+  loop?: boolean;
+  /** Stop the sequence and announce completion. */
+  done?: boolean;
+  /** Text announced on completion. */
+  doneLabel?: string;
   /** Milliseconds per phase. */
   phaseDuration?: number;
   /** Shows a live timer from this moment. */
@@ -24,24 +32,37 @@ export type ThinkingIndicatorProps = {
 };
 
 /** The "working on it" line before the first token arrives. Fully driven by the host. */
-export function ThinkingIndicator({ label, phases, phaseDuration = 2400, startedAt, locale = "zh", size = "md", className }: ThinkingIndicatorProps) {
-  const [progress, setProgress] = useState({ key: "", phase: 0 });
-  const elapsed = useElapsed(startedAt, true);
-  // Keyed by content, so a new array with the same labels does not restart the sequence.
-  const phaseKey = phases?.join("\n") ?? "";
-  const phaseCount = phases?.length ?? 0;
-  const phase = progress.key === phaseKey ? progress.phase : 0;
+export function ThinkingIndicator({
+  label, phases, phase: controlledPhase, phaseDuration = 2200, loop = false,
+  done = false, doneLabel, startedAt, locale = "zh", size = "md", className,
+}: ThinkingIndicatorProps) {
+  const elapsed = useElapsed(startedAt, !done);
+  const count = phases?.length ?? 0;
+  const sequence = JSON.stringify([phases, done, controlledPhase !== undefined]);
+  const [progress, setProgress] = useState({ sequence, index: 0 });
+  if (progress.sequence !== sequence) setProgress({ sequence, index: 0 });
+  const index = progress.sequence === sequence ? progress.index : 0;
   useEffect(() => {
-    if (phaseCount < 2) return;
-    const timer = setInterval(() => setProgress(current => ({ key: phaseKey, phase: Math.min((current.key === phaseKey ? current.phase : 0) + 1, phaseCount - 1) })), phaseDuration);
-    return () => clearInterval(timer);
-  }, [phaseKey, phaseCount, phaseDuration]);
-  const text = phases?.length ? phases[Math.min(phase, phases.length - 1)] : label ?? pick(locale, "思考中…", "Thinking…");
+    if (done || controlledPhase !== undefined || count < 2 || (!loop && index === count - 1)) return;
+    const timer = setTimeout(() => setProgress({ sequence, index: (index + 1) % count }),
+      Number.isFinite(phaseDuration) && phaseDuration > 0 ? phaseDuration : 2200);
+    return () => clearTimeout(timer);
+  }, [controlledPhase, count, done, index, loop, phaseDuration, sequence]);
+  const phase = controlledPhase === undefined ? index : Math.max(0, Math.min(count - 1, Math.trunc(controlledPhase) || 0));
+  const text = done ? doneLabel ?? pick(locale, "已完成", "Done") : phases?.[phase] ?? label ?? pick(locale, "思考中…", "Thinking…");
   return (
-    <div role="status" aria-live="polite" className={cn("inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-sm tracking-fg text-fg-grey-700", size === "sm" && "-ml-1.5", className)}>
-      <span className="forge-pulse-dot inline-flex"><StarsLinear size={16} color="var(--accent)" /></span>
-      <span key={text} className="forge-fade-up forge-text-shimmer font-medium">{text}</span>
-      {elapsed !== undefined && <span className="tabular-nums text-xs text-fg-grey-500">{formatDuration(elapsed, locale)}</span>}
+    <div className={cn("inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-fg-grey-200 bg-background px-3 py-1.5 text-sm tracking-fg text-fg-grey-700", size === "sm" && "px-2 py-1 text-xs", className)}>
+      {done ? <CheckCircleLinear size={16} color="var(--fg-green-500)" aria-hidden="true" /> : (
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0 text-accent motion-safe:animate-spin">
+          {Array.from({ length: 8 }, (_, ray) => (
+            <path key={ray} d="M8 1.5V4" transform={`rotate(${ray * 45} 8 8)`} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" opacity={(ray + 1) / 8} />
+          ))}
+        </svg>
+      )}
+      <span role="status" aria-live="polite" className="min-w-0 font-medium [overflow-wrap:anywhere]">
+        <span key={text} className={done ? undefined : "forge-fade-up forge-text-shimmer"}>{text}</span>
+      </span>
+      {elapsed !== undefined && <span className="shrink-0 text-xs tabular-nums text-fg-grey-500">{formatDuration(elapsed, locale)}</span>}
     </div>
   );
 }
@@ -75,7 +96,9 @@ export type ReasoningProps = {
   label?: ReactNode;
   /** Header once done; defaults to "思考了 4.2 秒". */
   doneLabel?: ReactNode;
-  /** Controlled open state. Uncontrolled, it is open while thinking and folds when done. */
+  /** Whether an uncontrolled panel folds when work finishes. */
+  collapseOnDone?: boolean;
+  /** Controlled open state. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   locale?: AgentLocale;
@@ -94,12 +117,12 @@ function StepIcon({ status }: { status: ReasoningStep["status"] }) {
  * The model's thinking as one folding block, in ThinkingTrace's style: a live "思考中 3.1 秒" header
  * while it works, then "思考了 4.2 秒 · 3 步". Open/closed follows the status unless the reader toggles it.
  */
-export function Reasoning({ status, text, steps = [], startedAt, duration, label, doneLabel, open: controlledOpen, onOpenChange, locale = "zh", motion = "auto", size = "md", className }: ReasoningProps) {
+export function Reasoning({ status, text, steps = [], startedAt, duration, label, doneLabel, collapseOnDone = true, open: controlledOpen, onOpenChange, locale = "zh", motion = "auto", size = "md", className }: ReasoningProps) {
   const working = status === "thinking";
   const elapsed = useElapsed(startedAt, working);
   // A toggle holds until thinking starts or ends; then the block follows the status again.
   const [toggled, setToggled] = useState<{ working: boolean; open: boolean }>();
-  const open = controlledOpen ?? (toggled?.working === working ? toggled.open : working);
+  const open = controlledOpen ?? (toggled?.working === working ? toggled.open : working || !collapseOnDone);
   const small = size === "sm";
   const shown = duration ?? (working ? elapsed : undefined);
   const header = working

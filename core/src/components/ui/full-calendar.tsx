@@ -1,24 +1,19 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "../../lib/utils";
 import { AltArrowLeftLinear, AltArrowRightLinear, AltArrowDownLinear, PenLinear, MenuDotsBold, CloseCircleLinear } from "../../icons";
 import { accentColors, type AccentColor } from "./accent-utils";
 import { EventTag, type EventTagColor } from "./event-tag";
+import { CalendarSchedule } from "./calendar-schedule";
 import { CalendarDayCell } from "./calendar-day-cell";
 import { MONTH_NAMES, DAY_NAMES_UPPER, getDaysInMonth, getFirstDayOfMonth, formatHour } from "./calendar-utils";
 
 // ============================================================
 // FullCalendar — Figma "Calendar" (node 6377:1696)
 //
-// 6 variants = 3 views × 2 modes:
-//   view:  "month" | "week" | "day"
-//   mode:  plain (no detail) | with detailPanel (floating overlay)
-//
-// Props-driven — `view` is controlled from outside so the showcase
-// can render all 6 variants statically side-by-side.
-// ============================================================
+// Defaults to the compact grid. Schedule mode uses a minute-based timeline.
 
 const BASE_FIRST_HOUR = 6;
 const BASE_LAST_HOUR = 14;
@@ -28,6 +23,11 @@ const getClientHydrationSnapshot = () => true;
 const getServerHydrationSnapshot = () => false;
 
 export type CalendarView = "month" | "week" | "day";
+type ScheduleView = CalendarView | "year";
+type ViewOptions =
+  | { enableYearView?: false; view?: CalendarView; onViewChange?: (view: CalendarView) => void }
+  | { enableYearView: true; view?: ScheduleView; onViewChange?: (view: ScheduleView) => void }
+  | { enableYearView?: undefined; view?: ScheduleView; onViewChange?: undefined };
 
 export interface CalendarEvent {
   day: number;
@@ -40,6 +40,12 @@ export interface CalendarEvent {
   avatar?: string;
   /** Local hour 0–23. Omit for an all-day event. */
   hour?: number;
+  minute?: number;
+  /** Duration within the local day. Defaults to 60. */
+  durationMinutes?: number;
+  attendees?: { name: string; src?: string }[];
+  joinUrl?: string;
+  onJoin?: () => void;
 }
 
 interface DayBucket {
@@ -131,25 +137,28 @@ export function FullCalendar({
   month: monthProp,
   day: dayProp,
   events = NO_EVENTS,
+  schedule = false,
+  now,
   detailPanel,
   onCloseDetail,
   onViewChange,
+  enableYearView,
   onEdit,
   onMore,
   className,
-}: {
-  /** Controlled when onViewChange is set; otherwise the select keeps its own view after the first change. */
-  view?: CalendarView;
+}: ViewOptions & {
   color?: AccentColor;
   /** Shown until the user moves the calendar. */
   year?: number;
   month?: number;
   day?: number;
   events?: CalendarEvent[];
+  schedule?: boolean;
+  /** Override the local clock for demonstrations and replay. */
+  now?: Date;
   /** Floating detail overlay. Pass ReactNode to show, omit to hide. */
   detailPanel?: ReactNode;
   onCloseDetail?: () => void;
-  onViewChange?: (view: CalendarView) => void;
   onEdit?: () => void;
   onMore?: () => void;
   className?: string;
@@ -160,12 +169,18 @@ export function FullCalendar({
     getClientHydrationSnapshot,
     getServerHydrationSnapshot,
   );
-  const today = hydrated ? new Date() : null;
+  const [, refresh] = useState(0);
+  useEffect(() => {
+    if (!schedule || now) return;
+    const timer = setInterval(() => refresh(v => v + 1), 60000);
+    return () => clearInterval(timer);
+  }, [schedule, now]);
+  const today = now ?? (hydrated ? new Date() : null);
   // Implicit defaults stay on the first client date so a page left open across midnight keeps its month.
   const [initialToday] = useState(() => new Date());
-  const defaultDate = hydrated ? initialToday : null;
+  const defaultDate = now ?? (hydrated ? initialToday : null);
   const [cursor, setCursor] = useState<{ year: number; month: number; day: number } | null>(null);
-  const [localView, setLocalView] = useState<CalendarView | null>(null);
+  const [localView, setLocalView] = useState<ScheduleView | null>(null);
   const currentView = onViewChange ? view : localView ?? view;
   const { year: sourceYear, month: sourceMonth } = normalizeMonth(
     yearProp ?? defaultDate?.getFullYear() ?? 2024,
@@ -202,13 +217,20 @@ export function FullCalendar({
     const dim = getDaysInMonth(nextDate.getFullYear(), nextDate.getMonth());
     setCursor({ year: nextDate.getFullYear(), month: nextDate.getMonth(), day: Math.min(dy, dim) });
   };
-  const prev = () => currentView === "week" ? shiftDays(-7) : currentView === "day" ? shiftDays(-1) : shiftMonth(-1);
-  const next = () => currentView === "week" ? shiftDays(7) : currentView === "day" ? shiftDays(1) : shiftMonth(1);
+  const showYear = enableYearView ?? !onViewChange;
+  const changeView = (value: ScheduleView) => {
+    if (value === "year" && !showYear) return;
+    if (!onViewChange) setLocalView(value);
+    else if (enableYearView) onViewChange(value);
+    else if (value !== "year") onViewChange(value);
+  };
+  const prev = () => currentView === "year" ? shiftMonth(-12) : currentView === "week" ? shiftDays(-7) : currentView === "day" ? shiftDays(-1) : shiftMonth(-1);
+  const next = () => currentView === "year" ? shiftMonth(12) : currentView === "week" ? shiftDays(7) : currentView === "day" ? shiftDays(1) : shiftMonth(1);
   const goToday = () => {
-    const localToday = new Date();
+    const localToday = now ?? new Date();
     setCursor({ year: localToday.getFullYear(), month: localToday.getMonth(), day: localToday.getDate() });
   };
-  const navUnit = currentView === "week" ? "周" : currentView === "day" ? "天" : "个月";
+  const navUnit = currentView === "year" ? "年" : currentView === "week" ? "周" : currentView === "day" ? "天" : "个月";
 
   // Week range
   const viewDate = new Date(yr, mo, dy);
@@ -226,7 +248,7 @@ export function FullCalendar({
   for (let d = 1; d <= daysInMonth; d++) cells.push({ day: d, cur: true });
   while (cells.length < 42) cells.push({ day: cells.length - firstDay - daysInMonth + 1, cur: false });
 
-  const titleText = currentView === "month"
+  const titleText = currentView === "year" ? yr + "年" : currentView === "month"
     ? `${MONTH_NAMES[mo]} ${yr}`
     : currentView === "week"
       ? formatWeekTitle(weekDays[0], weekDays[6])
@@ -238,9 +260,9 @@ export function FullCalendar({
       {/* ── Top bar ── */}
       <div className="px-4 py-3 border-b border-fg-grey-200 flex flex-wrap items-center gap-3">
         <button type="button" onClick={goToday} className="px-3 py-1.5 rounded-lg outline outline-1 outline-offset-[-1px] outline-fg-grey-200 text-xs font-medium text-fg-grey-700 hover:bg-fg-grey-100 cursor-pointer shrink-0">今天</button>
-        <div className="flex items-center gap-2">
+        <div className={schedule ? "flex min-w-0 max-w-full items-center gap-1" : "flex items-center gap-2"}>
           <button type="button" aria-label={`上一${navUnit}`} onClick={prev} className="p-1 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 hover:bg-fg-grey-100 cursor-pointer text-fg-grey-700"><AltArrowLeftLinear size={14} /></button>
-          <span role="status" className="text-fg-black text-sm font-medium leading-5 tracking-fg min-w-28 shrink-0 whitespace-nowrap text-center">{titleText}</span>
+          <span role="status" className={cn("text-fg-black text-sm font-medium leading-5 tracking-fg whitespace-nowrap text-center", !schedule && "min-w-28 shrink-0")}>{titleText}</span>
           <button type="button" aria-label={`下一${navUnit}`} onClick={next} className="p-1 rounded-full outline outline-1 outline-offset-[-1px] outline-fg-grey-200 hover:bg-fg-grey-100 cursor-pointer text-fg-grey-700"><AltArrowRightLinear size={14} /></button>
         </div>
         <div className="flex-1" />
@@ -249,13 +271,10 @@ export function FullCalendar({
           <select
             aria-label="日历视图"
             value={currentView}
-            onChange={(event) => {
-              const nextView = event.target.value as CalendarView;
-              if (onViewChange) onViewChange(nextView);
-              else setLocalView(nextView);
-            }}
+            onChange={event => changeView(event.target.value as ScheduleView)}
             className="appearance-none rounded-lg bg-background py-1.5 pl-3 pr-7 text-xs font-medium text-fg-grey-900 outline outline-1 outline-offset-[-1px] outline-fg-grey-200"
           >
+            {showYear && <option value="year">年</option>}
             <option value="month">月</option>
             <option value="week">周</option>
             <option value="day">日</option>
@@ -264,9 +283,28 @@ export function FullCalendar({
         </label>
       </div>
 
+      {currentView === "year" && <div className="grid max-h-[530px] gap-3 overflow-y-auto p-3" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,172px),1fr))" }}>
+        {MONTH_NAMES.map((name, month) => <button key={name} type="button" aria-label={yr + "年" + name}
+          onClick={() => { setCursor({ year: yr, month, day: Math.min(dy, getDaysInMonth(yr, month)) }); changeView("month"); }}
+          className="rounded-xl border border-fg-grey-200 p-2 text-xs text-fg-black hover:bg-fg-grey-50">
+          <strong>{name}</strong>
+          <span className="mt-2 grid grid-cols-7 gap-y-1">
+            {DAY_NAMES_UPPER.map(d => <span key={d} className="text-fg-grey-800">{d.slice(-1)}</span>)}
+            {Array.from({ length: getDaysInMonth(yr, month) }, (_, i) => <span key={i}
+              style={i === 0 ? { gridColumnStart: getFirstDayOfMonth(yr, month) + 1 } : undefined}
+              className={cn("rounded", bucketFor(yr, month, i+1).all.length > 0 && "bg-fg-blue-50 font-bold text-fg-blue-800")}>{i+1}</span>)}
+          </span>
+        </button>)}
+      </div>}
+
+      {schedule && (currentView === "week" || currentView === "day") && <CalendarSchedule
+        key={currentView + dateKey(yr, mo, dy)} now={today}
+        days={timeBuckets.map((bucket, i) => ({ date: currentView === "week" ? weekDays[i] : viewDate, events: bucket.all }))} />}
+
       {/* ── Month View — uses CalendarDayCell ── */}
       {currentView === "month" && (
-        <div className="grid grid-cols-7">
+        <div className={schedule ? "max-h-[530px] overflow-auto" : "contents"}>
+        <div className={cn("grid grid-cols-7", schedule && "min-w-[560px]")}>
           {DAY_NAMES_UPPER.map((d) => (
             <div key={d} className="px-2 py-2 border-b border-fg-grey-200 text-center">
               <span className="text-[10px] font-medium text-fg-grey-700 uppercase tracking-fg">{d}</span>
@@ -279,6 +317,7 @@ export function FullCalendar({
               <CalendarDayCell
                 key={i}
                 day={c.day}
+                onDayClick={schedule && c.cur ? () => { setCursor({ year: yr, month: mo, day: c.day }); changeView("day"); } : undefined}
                 isToday={tod}
                 isOtherMonth={!c.cur}
                 events={evs}
@@ -289,10 +328,11 @@ export function FullCalendar({
             );
           })}
         </div>
+        </div>
       )}
 
       {/* ── Week View — uses CalendarWeekRow for time rows ── */}
-      {currentView === "week" && (
+      {!schedule && currentView === "week" && (
         <div className="flex flex-col">
           {/* Day column headers */}
           <div className="grid grid-cols-[56px_repeat(7,1fr)] border-b border-fg-grey-200">
@@ -340,7 +380,7 @@ export function FullCalendar({
       )}
 
       {/* ── Day View ── */}
-      {currentView === "day" && (
+      {!schedule && currentView === "day" && (
         <div>
           {[
             ...(hasAllDay ? [{ key: "all-day", label: "全天", items: timeBuckets[0].allDay }] : []),

@@ -14,6 +14,7 @@ const paddingClasses: Record<SurfaceCardPadding, string> = {
 };
 
 export function SurfaceCard({
+  activation,
   title,
   subtitle,
   action,
@@ -26,6 +27,8 @@ export function SurfaceCard({
   footerClassName,
   effect, motion = "auto", ...props
 }: {
+  /** Whole-card action. Set selected for a toggle, omit for a one-off action. */
+  activation?: { label: string; onPress: () => void; selected?: boolean };
   title?: ReactNode;
   subtitle?: ReactNode;
   action?: ReactNode;
@@ -64,10 +67,15 @@ export function SurfaceCard({
         event.currentTarget.style.setProperty("--forge-tilt-y", "0deg");
       }}
       className={cn(
-        "forge-surface-card rounded-card bg-background outline outline-1 outline-offset-[-1px] outline-fg-grey-200",
+        "forge-surface-card rounded-card outline outline-1 outline-offset-[-1px] outline-fg-grey-200",
+        activation?.selected ? "bg-fg-grey-100" : "bg-background",
+        activation && "relative isolate [&_a]:relative [&_a]:z-10 [&_button:not([data-card-trigger])]:relative [&_button:not([data-card-trigger])]:z-10",
         className
       )}
     >
+      {activation && <button type="button" data-card-trigger="" aria-label={activation.label}
+        aria-pressed={activation.selected} onClick={activation.onPress}
+        className="absolute inset-0 rounded-card focus-visible:outline-2 focus-visible:outline-fg-blue" />}
       {hasHeader && (
         <div
           className={cn(

@@ -28,6 +28,7 @@ import {
 } from "@aideui/core/icons";
 import { ANSWERS, EXAMPLES, WORKSPACE_KEY, parseSessions, parseWorkspaces, workspaceSessionKey, initialWorkspaceSessions, type Workspace, type Session, type Turn } from "./_data";
 import { ConversationHeader } from "@/app/templates/_shared/conversation-header";
+import { AgentLinks } from "./_screen";
 import { AgentTurn } from "./_agent-turn";
 import "../task-board/task-board.css";
 
@@ -217,6 +218,7 @@ function AgentWorkspace() {
               lead={{ kind: "icon", icon: <LetterBoldDuotone size={20} /> }}
               onClick={() => setSearchOpen(true)}
             />
+            <AgentLinks />
             <div className="flex flex-col gap-1">
               <p className="mb-2 px-3 text-xs font-medium text-fg-grey-700">
                 最近的对话

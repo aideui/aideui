@@ -125,7 +125,7 @@ test("component summaries keep required props, show choices and account for omit
   const { props } = executeTool("get_component", { slug: "Button" });
   assert.ok(props.find(p => p.name === "onClick"));
   const { choices } = props.find(p => p.name === "variant");
-  assert.ok(choices.includes("tertiary") && !choices.includes("ghost"));
+  assert.deepEqual([...choices].sort(), ["ghost", "hold", "primary", "secondary", "tertiary", "unstyled"]);
   const icons = executeTool("get_rules", { topic: "icons" }).exports;
   assert.ok(icons.includes("EyeLinear") && !icons.includes("EyeBoldIcon"));
 });

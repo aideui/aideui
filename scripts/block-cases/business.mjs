@@ -31,6 +31,186 @@ async function preview({ mount, click, assert, doc }) {
 }
 
 const businessCases = {
+  async "workflow-monitor"({ mount, click, type, assert }) {
+    const root = await mount({ intervalMs: 60000 });
+    await click(button(root, "接管"));
+    await type(root.querySelector("input"), "运营中心");
+    await click(button(root, "下一步"));
+    await click(root.querySelector("input"));
+    await click(button(root, "交还控制权"));
+    assert.equal(root.querySelector("output").textContent, "执行中");
+    assert.equal(root.querySelector("input").checked, true);
+  },
+
+  async "invoice-credit"({ mount, click, type, press, assert }) {
+    const saved = [];
+    const root = await mount({ onIssue: (id, items) => saved.push([id, items[0].cents]) });
+    await click(button(root, "冲销发票"));
+    await click(root.querySelector("input"));
+    await click(button(root, "编辑团队版订阅"));
+    const input = root.querySelector("[inputmode]");
+    await type(input, "1250.01");
+    assert.equal(button(root, "确认").disabled, true);
+    await type(input, "12.34");
+    await press(input, "Enter");
+    await click(button(root, "确认冲销"));
+    assert.deepEqual(saved, [["INV-2041", 1234]]);
+    assert.equal(button(root, "确认冲销").disabled, true);
+  },
+
+  async "pricing-plans"({ mount, click, assert }) {
+    const saved = [];
+    const root = await mount({ onSelect: (plan, annual) => saved.push([plan.name, annual]) });
+    await click(button(root, "按月"));
+    await click(root.querySelector("[aria-expanded]"));
+    assert.equal(root.querySelector("[aria-expanded]").getAttribute("aria-expanded"), "true");
+    await click(button(root, "选择成长版"));
+    assert.deepEqual(saved, [["成长版", false]]);
+    await click(button(root, "按年"));
+    assert.equal(root.querySelector("output").textContent, "");
+  },
+
+  async "logo-marquee"({ mount, click, assert }) {
+    const root = await mount();
+    assert.equal(root.querySelectorAll('div[tabindex="0"]').length, 12);
+    await click(button(root, "暂停滚动"));
+    await click(button(root, "继续滚动"));
+    assert.ok(button(root, "暂停滚动"));
+  },
+
+  async "testimonial-wall"({ mount, click, assert }) {
+    const root = await mount();
+    assert.equal(root.querySelectorAll('div[tabindex="0"]').length, 9);
+    await click(button(root, "暂停滚动"));
+    await click(button(root, "继续滚动"));
+    assert.ok(button(root, "暂停滚动"));
+  },
+
+  async "kpi-board"({ mount, click, press, assert }) {
+    const root = await mount();
+    const charts = root.querySelectorAll('[role="slider"]');
+    assert.equal(charts.length, 5);
+    await press(charts[0], "Home");
+    assert.equal(root.querySelectorAll('[role="tooltip"]').length, 5);
+    await click(button(root, "查看每日明细"));
+    assert.equal(root.querySelectorAll("tbody tr").length, 30);
+  },
+
+  async "metrics-dashboard"({ mount, click, press, assert }) {
+    const exports = [];
+    const root = await mount({ onExport: rows => exports.push(rows.length) });
+    await click(button(root, "近 7 天"));
+    await click(button(root, "订单数"));
+    await click(button(root, "柱状图"));
+    const chart = root.querySelector('[role="slider"]');
+    assert.equal(chart.getAttribute("aria-label"), "订单数");
+    await press(chart, "Home");
+    assert.ok(root.querySelector('[role="tooltip"]'));
+    await click(button(root, "导出"));
+    assert.deepEqual(exports, [28]);
+  },
+
+  async "run-inspector"({ mount, click, assert }) {
+    const seen = [];
+    const root = await mount({ autoPlay: false, onInspect: (...args) => seen.push(args) });
+    assert.equal(root.querySelector('[aria-label="构建页面"]'), null);
+    await click(button(root, "查看完整记录"));
+    await click(button(root, "构建页面"));
+    assert.deepEqual(seen, [["dev", "build"]]);
+    assert.match(root.querySelector('[aria-hidden="false"]').textContent, /未找到套餐配置/);
+  },
+
+  async "task-board"({ mount, click, type, press, doc, assert }) {
+    const changes = [];
+    const root = await mount({ onChange: items => changes.push(items[0].status) });
+    await click(button(root, "添加到待处理"));
+    await type(input(root, "任务标题"), "复核发布说明");
+    await click(button(root, "添加"));
+    await click(button(root, "复核发布说明"));
+    const panel = doc.querySelector('[role="dialog"]');
+    assert.ok(panel);
+    await press(panel, "ArrowRight");
+    assert.deepEqual(changes, ["待处理", "进行中"]);
+    assert.match(panel.textContent, /当前状态 · 进行中/);
+  },
+
+  async "mission-timeline"({ mount, click, assert }) {
+    const replies = [];
+    const root = await mount({ onAnswer: (...args) => replies.push(args) });
+    await click(button(root, "待确认 2"));
+    assert.equal(root.querySelectorAll("[data-lane]").length, 2);
+    await click(root.querySelector("aside button"));
+    await click(button(root, "批准"));
+    assert.equal(root.querySelectorAll("[data-lane]").length, 1);
+    assert.equal(root.querySelectorAll("aside button").length, 1);
+    assert.deepEqual(replies, [["review", "批准"]]);
+  },
+
+  async "revenue-chat"({ mount, type, click, press, assert }) {
+    const questions = [];
+    const root = await mount({ onAsk: (...args) => { questions.push(args); return "已核对"; } });
+    const slider = root.querySelector('[role="slider"]');
+    await press(slider, "ArrowRight");
+    await press(slider, "Enter");
+    await type(root.querySelector("input"), "同比如何？");
+    await click(button(root, "提问"));
+    assert.deepEqual(questions, [["同比如何？", "第 28 周", "同比趋势"]]);
+    await click(button(root, "区域拆分"));
+    await click(root.querySelector('button[aria-pressed="false"].flex-col'));
+    assert.match(button(root, "取消选区").textContent, /华东/);
+  },
+
+  async "agent-gallery"({ mount, click, assert }) {
+    const seen = [];
+    const root = await mount({ onSelect: id => seen.push(id) });
+    await click(button(root, "会议纪要"));
+    await click(button(root, "工具"));
+    assert.deepEqual(seen, ["meet"]);
+    assert.equal(root.querySelectorAll("article").length, 1);
+    assert.match(root.querySelector("article ul").textContent, /文档/);
+  },
+
+  async "agent-overview"({ mount, click, assert }) {
+    const seen = [];
+    const root = await mount({ onOpen: name => seen.push(name) });
+    await click(button(root, "打开客户数据迁移"));
+    assert.deepEqual(seen, ["客户数据迁移"]);
+  },
+
+  async "client-context"({ mount, type, click, assert }) {
+    const entries = [];
+    const root = await mount({ onAdd: (id, entry) => entries.push([id, entry.text]) });
+    await type(root.querySelector("textarea"), "请查阅 @月");
+    await click(button(root, "@月度损益表"));
+    await click(button(root, "添加记录"));
+    assert.deepEqual(entries, [["company-0", "请查阅 @月度损益表"]]);
+    assert.match(root.querySelector("li").textContent, /请查阅/);
+  },
+
+  async "live-session"({ mount, type, press, click, assert }) {
+    const sent = [];
+    const root = await mount({ intervalMs: 0, onSend: (...args) => sent.push(args) });
+    await click(button(root, "完成下一步"));
+    assert.match(root.textContent, /3\/5/);
+    const field = input(root, "输入消息，@ 点名智能体");
+    await type(field, "@研究员 请复核");
+    await press(field, "Enter");
+    assert.deepEqual(sent, [["@研究员 请复核", "研究员"]]);
+    assert.equal(field.value, "");
+  },
+
+  async "mission-control"({ mount, click, assert }) {
+    const answers = [];
+    const root = await mount({ onAnswer: (...args) => answers.push(args) });
+    await click(button(root, "待确认 2"));
+    await click(root.querySelector("aside button"));
+    await click(button(root.querySelector("aside"), "批准"));
+    assert.deepEqual(answers, [["release", "批准"]]);
+    assert.equal(root.querySelectorAll("article").length, 1);
+    assert.equal(root.querySelectorAll("aside button").length, 1);
+    assert.equal(root.querySelectorAll("button[aria-label]").length, 1);
+  },
+
   async "lead-detail"({ mount, click, type, assert, doc }) {
     const events = [];
     const root = await mount({ onAddActivity: item => events.push(item) });

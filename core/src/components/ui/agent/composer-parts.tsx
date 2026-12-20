@@ -103,7 +103,12 @@ export type RunControlsProps = {
   onResume?: () => void;
   onRetry?: () => void;
   onDismiss?: () => void;
-  /** Steer while it works: the note is picked up at the agent's next step. */
+  /** Enable the integrated composer. Alt/Option + Enter queues a later turn. */
+  onQueue?: (note: string) => void;
+  /** Host-controlled run mode. Changing the UI alone never grants write permission. */
+  mode?: "chat" | "act";
+  onModeChange?: (mode: "chat" | "act") => void;
+  /** Provide additional instructions to the current run. */
   onSteer?: (note: string) => void;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -113,12 +118,19 @@ export type RunControlsProps = {
 const pillButton = "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium tracking-fg text-fg-black outline outline-1 outline-offset-[-1px] outline-fg-grey-200 transition-colors hover:bg-fg-grey-100 disabled:opacity-50";
 
 /** Everything a running agent needs in one bar: stop, resume, retry, dismiss, and a note to steer it. */
-export function RunControls({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, locale = "zh", motion = "auto", className }: RunControlsProps) {
+export function RunControls({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, onQueue, mode = "chat", onModeChange, locale = "zh", motion = "auto", className }: RunControlsProps) {
   const running = status === "running" || status === "stopping";
   const elapsed = useElapsed(startedAt, running);
   const time = duration ?? elapsed;
   const [note, setNote] = useState("");
   const [steering, setSteering] = useState(false);
+  const submit = (queue: boolean) => {
+    const handler = queue ? onQueue : onSteer;
+    if (status !== "running" || !note.trim() || !handler) return;
+    handler(note.trim());
+    setNote("");
+    setSteering(false);
+  };
   const word = status === "running" ? activity ?? pick(locale, "正在处理", "Working")
     : status === "stopping" ? pick(locale, "正在停止…", "Stopping…")
       : status === "stopped" ? pick(locale, "已停止，可以从这里继续", "Stopped — resume from here")
@@ -126,7 +138,13 @@ export function RunControls({ status, activity, startedAt, duration, error, onSt
           : pick(locale, "已完成", "Done");
 
   return (
-    <section data-status={status} className={cn("flex flex-col rounded-2xl bg-background tracking-fg outline outline-1 outline-offset-[-1px]", status === "failed" ? "outline-fg-red-200" : "outline-fg-grey-200", className)}>
+    <section data-status={status} onKeyDown={event => {
+      if (event.key === "Escape" && status === "running" && onStop && !event.repeat && !event.nativeEvent.isComposing && !event.defaultPrevented) {
+        event.preventDefault();
+        event.stopPropagation();
+        onStop();
+      }
+    }} className={cn("flex flex-col rounded-2xl bg-background tracking-fg outline outline-1 outline-offset-[-1px]", status === "failed" ? "outline-fg-red-200" : "outline-fg-grey-200", className)}>
       <Disclosure open={running && steering && Boolean(onSteer)} onOpenChange={setSteering} className="contents">
       <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5 py-2 pl-4 pr-2">
         {running ? <Spinner size={14} />
@@ -136,7 +154,7 @@ export function RunControls({ status, activity, startedAt, duration, error, onSt
         <span role="status" key={word} className={cn("forge-fade-up min-w-[8rem] flex-1 truncate text-sm font-medium", status === "failed" ? "text-fg-red" : "text-fg-black", status === "running" && "forge-text-shimmer")}>{word}</span>
         {time !== undefined && <span className="shrink-0 tabular-nums text-xs text-fg-grey-500">{formatDuration(time, locale)}</span>}
         <span className="ml-auto flex shrink-0 items-center gap-1.5">
-          {running && onSteer && <DisclosureTrigger className={cn(pillButton, steering && "bg-fg-grey-100")}><ChatRoundLineLinear size={14} />{pick(locale, "插一句", "Steer")}</DisclosureTrigger>}
+          {running && !onQueue && onSteer && <DisclosureTrigger className={cn(pillButton, steering && "bg-fg-grey-100")}><ChatRoundLineLinear size={14} />{pick(locale, "插一句", "Steer")}</DisclosureTrigger>}
           {running && onStop && <button type="button" disabled={status === "stopping"} onClick={onStop} className={pillButton}><span className="size-2.5 rounded-[3px] bg-fg-black" />{pick(locale, "停止", "Stop")}</button>}
           {status === "stopped" && onResume && <button type="button" onClick={onResume} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-accent px-3 text-xs font-medium text-accent-foreground hover:opacity-90"><PlayBoldDuotone size={14} />{pick(locale, "继续", "Resume")}</button>}
           {(status === "failed" || status === "stopped") && onRetry && <button type="button" onClick={onRetry} className={pillButton}><RefreshLinear size={14} />{pick(locale, "重试", "Retry")}</button>}
@@ -144,12 +162,35 @@ export function RunControls({ status, activity, startedAt, duration, error, onSt
         </span>
       </div>
       <DisclosurePanel motion={motion}>
-        <form className="flex items-center gap-2 border-t border-fg-grey-200 px-3 py-2.5" onSubmit={event => { event.preventDefault(); if (!note.trim()) return; onSteer?.(note.trim()); setNote(""); setSteering(false); }}>
+        <form className="flex items-center gap-2 border-t border-fg-grey-200 px-3 py-2.5" onSubmit={event => { event.preventDefault(); submit(false); }}>
           <input autoFocus value={note} onChange={event => setNote(event.target.value)} placeholder={pick(locale, "补充一句，它下一步会看到", "Add a note for its next step")} aria-label={pick(locale, "补充说明", "Steering note")} className={cn(fieldInput, "py-2")} />
           <button type="submit" disabled={!note.trim()} className="inline-flex h-9 shrink-0 items-center rounded-full bg-accent px-3.5 text-xs font-medium text-accent-foreground disabled:opacity-50">{pick(locale, "发送", "Send")}</button>
         </form>
       </DisclosurePanel>
       </Disclosure>
+      {onQueue && running && <div className="flex flex-col gap-2 border-t border-fg-grey-200 p-3">
+        <input value={note} onChange={event => setNote(event.target.value)} disabled={status === "stopping"}
+          className={fieldInput} aria-label={pick(locale, "调整回答或排队", "Steer or queue")}
+          placeholder={pick(locale, "补充要求或排队下一问…", "Steer or queue a follow-up…")}
+          onKeyDown={event => {
+            if (event.key !== "Enter" || event.nativeEvent.isComposing || event.keyCode === 229 || event.repeat || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            submit(event.altKey || !onSteer);
+          }} />
+        <div className="flex flex-wrap items-center gap-2">
+          {onModeChange && <div role="group" aria-label={pick(locale, "运行模式", "Run mode")} className="flex gap-1">
+            {(["chat", "act"] as const).map(option => <button key={option} type="button" disabled={status !== "running"} aria-pressed={mode === option}
+              onClick={() => onModeChange(option)} className={cn(pillButton, "aria-pressed:bg-accent-soft aria-pressed:outline-accent")}>
+              {option === "chat" ? pick(locale, "对话", "Chat") : pick(locale, "执行", "Act")}
+            </button>)}
+          </div>}
+          <div className="ml-auto flex flex-wrap gap-1">
+            <button type="button" className={pillButton} disabled={!note.trim() || status !== "running"} onClick={() => submit(true)}>{pick(locale, "排队", "Queue")}</button>
+            {onSteer && <button type="button" className={pillButton} disabled={!note.trim() || status !== "running"} onClick={() => submit(false)}>{pick(locale, "立即调整", "Steer")}</button>}
+          </div>
+        </div>
+        <p className="text-xs leading-5 text-fg-grey-700">{pick(locale, "Enter 发送 · Alt / ⌥ + Enter 排队 · Esc 停止", "Enter send · Alt + Enter queue · Esc stop")}</p>
+      </div>}
     </section>
   );
 }

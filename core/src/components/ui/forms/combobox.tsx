@@ -1,7 +1,7 @@
 "use client";
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import { useId, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Fragment, useId, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { AltArrowDownLinear, CheckCircleLinear, CloseCircleLinear } from "../../../icons";
 import type { MotionPreference } from "../../../lib/motion";
 import { useAgentControl } from "../../../lib/agent-control";
@@ -32,12 +32,17 @@ export interface ComboboxOption {
   value: string;
   label: string;
   description?: string;
+  group?: string;
   icon?: ReactNode;
   disabled?: boolean;
 }
 
 type ComboboxBaseProps = {
   options: ComboboxOption[];
+  /** Add the returned item to options in this callback. Return null to cancel. */
+  onCreate?: (label: string) => ComboboxOption | null;
+  highlightMatches?: boolean;
+  footer?: ReactNode;
   label?: string;
   placeholder?: string;
   /** Shown when the query matches nothing. */
@@ -101,6 +106,19 @@ export function Combobox(props: ComboboxProps) {
   } = props;
   const inputId = useId();
   const errorId = useId();
+  const [query, setQuery] = useState("");
+  const term = query.trim();
+  const canCreate = !!props.onCreate;
+  const create = useMemo(() => canCreate && term && !options.some(o => o.label.toLowerCase() === term.toLowerCase())
+    ? { value: inputId + "-create", label: term }
+    : null, [canCreate, term, options, inputId]);
+  const items = useMemo(() => create ? [...options, create] : options, [options, create]);
+  function resolve(option: ComboboxOption) {
+    if (option !== create) return option;
+    const added = props.onCreate?.(term);
+    return added && !added.disabled ? added : null;
+  }
+  const list = { term: props.highlightMatches ? term : "", footer: props.footer, create, locale };
   const anchorRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useControllableOpen(undefined, undefined);
   const accent = formAccents[color];
@@ -156,7 +174,9 @@ export function Combobox(props: ComboboxProps) {
   );
 
   const shared = {
-    items: options,
+    items,
+    autoHighlight: canCreate,
+    onInputValueChange: (value: string) => setQuery(value),
     itemToStringLabel: (option: ComboboxOption) => option.label,
     itemToStringValue: (option: ComboboxOption) => option.value,
     isItemEqualToValue: (option: ComboboxOption, selected: ComboboxOption) => option.value === selected.value,
@@ -183,13 +203,17 @@ export function Combobox(props: ComboboxProps) {
             {...shared}
             multiple
             value={((current as string[] | null) ?? []).map(value => findOption(options, value)).filter((option): option is ComboboxOption => !!option)}
-            onValueChange={(next: ComboboxOption[]) => change(next.map(option => option.value))}
+            onValueChange={(next: ComboboxOption[]) => {
+              const resolved = next.map(resolve);
+              if (resolved.every(o => o !== null)) change([...new Set(resolved.map(o => o.value))]);
+            }}
           >
             <ComboboxPrimitive.Chips ref={anchorRef} className={cn(floatingFieldClass({ state, shape, color }), "min-h-12 flex-wrap py-2")}>
               <ComboboxPrimitive.Value>
                 {(selected: ComboboxOption[]) => selected.map(option => (
-                  <ComboboxPrimitive.Chip key={option.value} className={cn("inline-flex items-center gap-0.5 rounded-full py-1.5 pl-2.5 pr-1.5 outline-none", tagBackground[color])}>
-                    <span className={cn("whitespace-nowrap text-xs font-medium leading-[18px] tracking-fg", accent.text)}>{option.label}</span>
+                  <ComboboxPrimitive.Chip key={option.value} className={cn("inline-flex max-w-full min-w-0 items-center gap-1 rounded-full py-1.5 pl-2.5 pr-1.5 outline-none", tagBackground[color])}>
+                    {option.icon && <span aria-hidden className="shrink-0">{option.icon}</span>}
+                    <span className={cn("truncate text-xs font-medium leading-[18px] tracking-fg", accent.text)}>{option.label}</span>
                     <ComboboxPrimitive.ChipRemove disabled={disabled || option.disabled} aria-label={`${locale === "en" ? "Remove" : "移除"} ${option.label}`} className={cn("flex size-[18px] cursor-pointer items-center justify-center", accent.text)}>
                       <CloseCircleLinear size={14} />
                     </ComboboxPrimitive.ChipRemove>
@@ -199,13 +223,17 @@ export function Combobox(props: ComboboxProps) {
               {input}
               {chevron}
             </ComboboxPrimitive.Chips>
-            <ComboboxList anchorRef={anchorRef} color={color} motion={motion} emptyText={resolvedEmpty} />
+            <ComboboxList {...list} anchorRef={anchorRef} color={color} motion={motion} emptyText={resolvedEmpty} />
           </ComboboxPrimitive.Root>
         ) : (
           <ComboboxPrimitive.Root
             {...shared}
             value={findOption(options, current as string | null)}
-            onValueChange={(next: ComboboxOption | null) => change(next?.value ?? null)}
+            onValueChange={(next: ComboboxOption | null) => {
+              if (!next) return change(null);
+              const resolved = resolve(next);
+              if (resolved) change(resolved.value);
+            }}
           >
             <ComboboxPrimitive.InputGroup ref={anchorRef} className={cn(floatingFieldClass({ state, shape, color }), "h-12")}>
               {input}
@@ -214,7 +242,7 @@ export function Combobox(props: ComboboxProps) {
               </ComboboxPrimitive.Clear>
               {chevron}
             </ComboboxPrimitive.InputGroup>
-            <ComboboxList anchorRef={anchorRef} color={color} motion={motion} emptyText={resolvedEmpty} />
+            <ComboboxList {...list} anchorRef={anchorRef} color={color} motion={motion} emptyText={resolvedEmpty} />
           </ComboboxPrimitive.Root>
         )}
       </div>
@@ -222,28 +250,44 @@ export function Combobox(props: ComboboxProps) {
   );
 }
 
-function ComboboxList({ anchorRef, color, motion, emptyText }: {
+function matchLabel(label: string, term: string) {
+  if (!term) return label;
+  const start = label.toLowerCase().indexOf(term.toLowerCase());
+  if (start < 0) return label;
+  return <>{label.slice(0, start)}<mark className="rounded bg-fg-yellow-100 text-fg-yellow-900">{label.slice(start, start + term.length)}</mark>{label.slice(start + term.length)}</>;
+}
+
+function ComboboxList({ anchorRef, color, motion, emptyText, term, create, locale, footer }: {
+  term: string;
+  create: ComboboxOption | null;
+  locale: "zh" | "en";
+  footer?: ReactNode;
   anchorRef: RefObject<HTMLDivElement | null>;
   color: ComboboxColor;
   motion: MotionPreference;
   emptyText: ReactNode;
 }) {
   const accent = formAccents[color];
+  const filtered = ComboboxPrimitive.useFilteredItems<ComboboxOption>();
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner anchor={anchorRef} sideOffset={4} align="start" collisionPadding={8} className="z-50">
         <ComboboxPrimitive.Popup data-motion={motion} className={floatingListPopupClass}>
           <ComboboxPrimitive.Empty className={floatingEmptyClass}>{emptyText}</ComboboxPrimitive.Empty>
           <ComboboxPrimitive.List className="flex flex-col overflow-y-auto overscroll-contain empty:hidden">
-            {(option: ComboboxOption) => (
-              <ComboboxPrimitive.Item key={option.value} value={option} disabled={option.disabled} className={cn(floatingOptionClass, option.description ? "min-h-12 py-2" : "h-12")}>
-                <FloatingOptionContent icon={option.icon} label={option.label} description={option.description} color={color} />
+            {(option: ComboboxOption, index: number) => (
+              <Fragment key={option.value}>
+              {option.group && option.group !== filtered[index - 1]?.group && <div aria-hidden className="px-4 pt-2 pb-1 text-xs font-medium text-fg-grey-800">{option.group}</div>}
+              <ComboboxPrimitive.Item aria-label={option.group ? option.group + " · " + option.label : undefined} value={option} disabled={option.disabled} className={cn(floatingOptionClass, option.description ? "min-h-12 py-2" : "h-12")}>
+                <FloatingOptionContent icon={option.icon} label={option === create ? (locale === "en" ? "Create " : "创建 ") + option.label : matchLabel(option.label, term)} description={option.description} color={color} />
                 <ComboboxPrimitive.ItemIndicator keepMounted className={cn("inline-flex size-[22px] shrink-0 items-center justify-center opacity-0 data-selected:opacity-100", accent.text)}>
                   <CheckCircleLinear size={22} />
                 </ComboboxPrimitive.ItemIndicator>
               </ComboboxPrimitive.Item>
+              </Fragment>
             )}
           </ComboboxPrimitive.List>
+          {footer && <div className="shrink-0 border-t border-fg-grey-100 px-4 pt-2 text-xs text-fg-grey-800">{footer}</div>}
         </ComboboxPrimitive.Popup>
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>

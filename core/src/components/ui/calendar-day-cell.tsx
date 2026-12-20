@@ -17,6 +17,7 @@ export function CalendarDayCell({
   maxVisible = 3,
   moreAvatar,
   onMoreClick,
+  onDayClick,
   className,
 }: {
   day: number;
@@ -29,6 +30,7 @@ export function CalendarDayCell({
   /** Avatar shown next to "+N More..." text */
   moreAvatar?: string;
   onMoreClick?: () => void;
+  onDayClick?: () => void;
   className?: string;
 }) {
   const visibleEvents = events.slice(0, Math.max(0, maxVisible));
@@ -41,6 +43,7 @@ export function CalendarDayCell({
         className,
       )}
     >
+      {onDayClick && <button type="button" className="absolute inset-0 z-20 rounded-lg focus-visible:outline-offset-[-3px]" aria-label={day + " 日的日程"} onClick={onDayClick} />}
       {/* Diagonal stripe background for other-month cells */}
       {isOtherMonth && (
         <div
@@ -67,7 +70,7 @@ export function CalendarDayCell({
       </div>
 
       {/* Events */}
-      <div className="flex flex-col gap-1 relative z-10">
+      <div className={cn("flex flex-col gap-1 relative", !onDayClick && "z-10")}>
         {visibleEvents.map((event, index) => (
           <EventTag
             key={index}
@@ -81,9 +84,10 @@ export function CalendarDayCell({
         {overflowCount > 0 && (
           <button
             type="button"
-            disabled={!onMoreClick}
-            onClick={onMoreClick}
-            className="flex items-center gap-1 text-xs text-fg-grey-700 font-medium text-left hover:underline cursor-pointer"
+            disabled={!onMoreClick && !onDayClick}
+            tabIndex={onDayClick && !onMoreClick ? -1 : undefined}
+            onClick={onMoreClick ?? onDayClick}
+            className={cn("flex items-center gap-1 text-xs text-fg-grey-700 font-medium text-left hover:underline cursor-pointer", onMoreClick && "relative z-30")}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {moreAvatar && <img src={moreAvatar} alt="" className="w-3.5 h-3.5 rounded-full object-cover" />}

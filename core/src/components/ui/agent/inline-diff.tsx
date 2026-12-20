@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { CheckCircleLinear, CloseCircleLinear, RestartCircleLinear } from "../../../icons";
 import { AgentCard, CardActions, SoftBadge, accentButton } from "../../../internal/agent-kit";
 import { cn } from "../../../lib/utils";
@@ -37,9 +37,62 @@ export function resolveInlineDiff(segments: InlineDiffSegment[], decisions: Reco
 export function InlineDiff({ segments, title, onApply, onDecisionsChange, applyLabel, locale = "zh", size = "md", className }: InlineDiffProps) {
   const changes = segments.filter((segment): segment is Extract<InlineDiffSegment, { type: "change" }> => segment.type === "change");
   const [decisions, setDecisions] = useState<Record<string, InlineDiffDecision>>({});
-  const decide = (next: Record<string, InlineDiffDecision>) => { setDecisions(next); onDecisionsChange?.(next); };
-  const set = (id: string, decision: InlineDiffDecision) => decide({ ...decisions, [id]: decisions[id] === decision ? "pending" : decision });
-  const all = (decision: InlineDiffDecision) => decide(Object.fromEntries(changes.map(change => [change.id, decision])));
+  const [history, setHistory] = useState<Record<string, InlineDiffDecision>[]>([]);
+  const [announcement, announce] = useState("");
+  const targets = useRef(new Map<string, HTMLSpanElement>());
+  const cursor = useRef(-1);
+  const paragraph = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    const root = paragraph.current;
+    if (!root) return;
+    const place = () => {
+      const bounds = root.getBoundingClientRect();
+      for (const target of targets.current.values()) {
+        const popup = target.nextElementSibling as HTMLElement | null;
+        if (!popup) continue;
+        const first = target.getClientRects()[0] ?? target.getBoundingClientRect();
+        const start = first.left - bounds.left;
+        popup.style.left = `${Math.max(0, Math.min(start, bounds.width - popup.offsetWidth))}px`;
+        popup.style.top = `${first.top - bounds.top - popup.offsetHeight}px`;
+      }
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(root);
+    for (const target of targets.current.values()) {
+      if (target.nextElementSibling) observer.observe(target.nextElementSibling);
+    }
+    return () => observer.disconnect();
+  }, [decisions, segments, locale]);
+  const jump = (step: number) => {
+    if (!changes.length) return;
+    const start = cursor.current < 0 && step < 0 ? 0 : cursor.current;
+    const position = (start + step + changes.length) % changes.length;
+    targets.current.get(changes[position].id)?.focus();
+  };
+  const decide = (next: Record<string, InlineDiffDecision>, message: string) => {
+    setHistory(items => [...items, decisions]);
+    setDecisions(next);
+    onDecisionsChange?.(next);
+    announce(message);
+  };
+  const undo = () => {
+    const previous = history.at(-1);
+    if (!previous) return;
+    setHistory(items => items.slice(0, -1));
+    setDecisions(previous);
+    onDecisionsChange?.(previous);
+    announce(pick(locale, "已撤销上一步", "Last action undone"));
+  };
+  const set = (id: string, decision: InlineDiffDecision) => {
+    const position = changes.findIndex(item => item.id === id) + 1;
+    const next = decisions[id] === decision ? "pending" : decision;
+    const label = next === "accepted" ? pick(locale, "已接受", "accepted") : next === "rejected" ? pick(locale, "已拒绝", "rejected") : pick(locale, "已撤回", "undone");
+    decide({ ...decisions, [id]: next }, pick(locale, `第 ${position} 处${label}`, `Change ${position} ${label}`));
+    targets.current.get(id)?.focus();
+  };
+  const all = (decision: InlineDiffDecision) => decide(Object.fromEntries(changes.map(change => [change.id, decision])),
+    decision === "accepted" ? pick(locale, "已全部接受", "All accepted") : pick(locale, "已全部拒绝", "All rejected"));
   const handled = changes.filter(change => (decisions[change.id] ?? "pending") !== "pending").length;
   const accepted = changes.filter(change => decisions[change.id] === "accepted").length;
 
@@ -62,20 +115,29 @@ export function InlineDiff({ segments, title, onApply, onDecisionsChange, applyL
       title={title ?? pick(locale, "修改建议", "Suggested edits")}
       action={<SoftBadge tone={handled === changes.length ? "green" : "blue"}>{pick(locale, `${handled}/${changes.length} 已处理`, `${handled}/${changes.length} reviewed`)}</SoftBadge>}
       footer={
-        <CardActions aside={pick(locale, "点修改处，或按 A 接受、R 拒绝", "Click a change, or press A / R")}>
+        <CardActions aside={<span className="inline-flex flex-wrap items-center gap-2">
+          <button type="button" disabled={!changes.length} aria-label={pick(locale, "上一处", "Previous change")} onClick={() => jump(-1)} className="size-7 rounded-lg text-fg-black hover:bg-fg-grey-100">←</button>
+          <button type="button" disabled={!changes.length} aria-label={pick(locale, "下一处", "Next change")} onClick={() => jump(1)} className="size-7 rounded-lg text-fg-black hover:bg-fg-grey-100">→</button>
+          {pick(locale, "A 接受 · R 拒绝", "A Accept · R Reject")}
+        </span>}>
+          <Button size="sm" variant="tertiary" color="grey" disabled={!history.length} onClick={undo}>{pick(locale, "撤销上一步", "Undo last")}</Button>
           <Button size="sm" variant="tertiary" color="grey" onClick={() => all("rejected")}>{pick(locale, "全部拒绝", "Reject all")}</Button>
           <Button size="sm" variant="tertiary" color="grey" onClick={() => all("accepted")}>{pick(locale, "全部接受", "Accept all")}</Button>
           {onApply && <button type="button" className={accentButton} disabled={!handled} onClick={() => onApply(resolveInlineDiff(segments, decisions), decisions)}>{applyLabel ?? pick(locale, `应用 ${accepted} 处修改`, `Apply ${accepted}`)}</button>}
         </CardActions>
       }
     >
-      <p className="text-sm leading-7 text-fg-black">
+      <span role="status" aria-atomic="true" className="sr-only">{announcement} {handled}/{changes.length}</span>
+      <p ref={paragraph} className="relative text-sm leading-7 text-fg-black [overflow-wrap:anywhere]">
         {segments.map((segment, index) => {
           if (segment.type === "same") return <span key={`same-${index}`}>{segment.text}</span>;
           const decision = decisions[segment.id] ?? "pending";
           return (
-            <span key={`change-${segment.id}`} className="group relative inline">
+            <span key={`change-${segment.id}`} className="group inline">
               <span
+                ref={node => { if (node) targets.current.set(segment.id, node); else targets.current.delete(segment.id); }}
+                onFocus={() => { cursor.current = changes.indexOf(segment); }}
+                aria-keyshortcuts="A R Y N"
                 role="button"
                 tabIndex={0}
                 aria-label={pick(locale, `修改：${segment.before || "（新增）"} 改为 ${segment.after || "（删除）"}，${decision === "accepted" ? "已接受" : decision === "rejected" ? "已拒绝" : "待处理"}`, `Change ${segment.before} to ${segment.after}, ${decision}`)}
@@ -84,6 +146,8 @@ export function InlineDiff({ segments, title, onApply, onDecisionsChange, applyL
                 title={segment.reason}
                 className={cn("cursor-pointer rounded-[4px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent", decision === "pending" && "bg-fg-yellow-50")}
               >
+                {((decision === "accepted" && !segment.after) || (decision === "rejected" && !segment.before)) &&
+                  <span aria-hidden className="rounded bg-fg-grey-100 px-1 text-xs text-fg-grey-700">↶</span>}
                 {decision !== "accepted" && segment.before && <span className={cn(decision === "pending" ? "bg-fg-red-50 text-fg-red line-through decoration-fg-red/60" : "")}>{segment.before}</span>}
                 {decision !== "rejected" && segment.after && <span className={cn(decision === "pending" ? "bg-fg-green-50 text-fg-green-600 underline decoration-fg-green-300 underline-offset-4" : "text-fg-black")}>{segment.after}</span>}
               </span>

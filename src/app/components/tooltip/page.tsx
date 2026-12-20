@@ -1,10 +1,12 @@
 "use client";
 
-import { Tooltip, TooltipBubble, TooltipAnchor, PreviewCard, Avatar } from "@aideui/core";
+import { useState } from "react";
+import { TooltipGroup, Tooltip, TooltipBubble, TooltipAnchor, PreviewCard, Avatar } from "@aideui/core";
 import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
 import {
+  MagniferLinear, ShareLinear, PenLinear, CopyLinear, LikeLinear, RestartCircleLinear, MenuDotsLinear,
   InfoCircleBoldDuotone,
   DangerCircleBoldDuotone,
 } from "@aideui/core/icons";
@@ -15,6 +17,73 @@ const LONG = "这里展示详细说明，帮助你了解当前操作。";
 // ─── 代码片段 ───
 
 const CODE_IMPORT = `import { Tooltip, TooltipBubble, TooltipAnchor, PreviewCard } from "@aideui/core";`;
+
+const CODE_TOOLBAR = `"use client";
+import { useState } from "react";
+import { Tooltip, TooltipGroup } from "@aideui/core";
+import { MagniferLinear, ShareLinear, PenLinear, CopyLinear, LikeLinear, RestartCircleLinear, MenuDotsLinear } from "@aideui/core/icons";
+
+export default function RunToolsDemo() {
+  const [action, setAction] = useState("");
+  const tools = [
+    { label: "搜索运行记录", Icon: MagniferLinear, shortcut: "⌘K" },
+    { label: "编辑任务", Icon: PenLinear, shortcut: "⌘E" },
+    { label: "分享摘要", Icon: ShareLinear },
+    { label: "复制回答", Icon: CopyLinear, shortcut: "⌘C" },
+    { label: "有帮助", Icon: LikeLinear },
+    { label: "重新生成", Icon: RestartCircleLinear },
+    { label: "更多操作", Icon: MenuDotsLinear },
+  ];
+  const renderTool = ({ label, Icon, shortcut }: typeof tools[number]) =>
+    <Tooltip key={label} content={label} shortcut={shortcut}>
+      <button type="button" aria-label={label} onClick={() => setAction(label)}
+        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-grey-800 hover:bg-fg-grey-100">
+        <Icon />
+      </button>
+    </Tooltip>;
+  return <TooltipGroup delay={250} warmWindow={300}>
+    <div className="w-full max-w-96 overflow-hidden rounded-2xl border border-fg-grey-200 bg-background p-3 text-sm text-fg-black">
+      <div className="flex items-center gap-1 border-b border-fg-grey-200 pb-2">
+        <strong className="min-w-0 flex-1 truncate">汇总上周的客户支持工单</strong>
+        {tools.slice(0, 3).map(renderTool)}
+      </div>
+      <p className="py-3">已汇总 14 条工单，其中 3 条提到导出超时。我整理了回复草稿，并关联了计费接口的排查记录。</p>
+      <div className="flex gap-1">{tools.slice(3).map(renderTool)}</div>
+      <p role="status" className="text-xs text-fg-grey-800">{action && "演示操作 · " + action}</p>
+    </div>
+  </TooltipGroup>;
+}`;
+
+function RunToolsDemo() {
+  const [action, setAction] = useState("");
+  const tools = [
+    { label: "搜索运行记录", Icon: MagniferLinear, shortcut: "⌘K" },
+    { label: "编辑任务", Icon: PenLinear, shortcut: "⌘E" },
+    { label: "分享摘要", Icon: ShareLinear },
+    { label: "复制回答", Icon: CopyLinear, shortcut: "⌘C" },
+    { label: "有帮助", Icon: LikeLinear },
+    { label: "重新生成", Icon: RestartCircleLinear },
+    { label: "更多操作", Icon: MenuDotsLinear },
+  ];
+  const renderTool = ({ label, Icon, shortcut }: typeof tools[number]) =>
+    <Tooltip key={label} content={label} shortcut={shortcut}>
+      <button type="button" aria-label={label} onClick={() => setAction(label)}
+        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-grey-800 hover:bg-fg-grey-100">
+        <Icon />
+      </button>
+    </Tooltip>;
+  return <TooltipGroup delay={250} warmWindow={300}>
+    <div className="w-full max-w-96 overflow-hidden rounded-2xl border border-fg-grey-200 bg-background p-3 text-sm text-fg-black">
+      <div className="flex items-center gap-1 border-b border-fg-grey-200 pb-2">
+        <strong className="min-w-0 flex-1 truncate">汇总上周的客户支持工单</strong>
+        {tools.slice(0, 3).map(renderTool)}
+      </div>
+      <p className="py-3">已汇总 14 条工单，其中 3 条提到导出超时。我整理了回复草稿，并关联了计费接口的排查记录。</p>
+      <div className="flex gap-1">{tools.slice(3).map(renderTool)}</div>
+      <p role="status" className="text-xs text-fg-grey-800">{action && "演示操作 · " + action}</p>
+    </div>
+  </TooltipGroup>;
+}
 
 const CODE_PREVIEWCARD_USAGE = `<PreviewCard trigger={<a href="/members/lin">林晓</a>}>
   <div className="flex items-center gap-3">
@@ -34,9 +103,6 @@ const PREVIEWCARD_PROPS: ApiTableRow[] = [
   { attr: "width", type: "string", defaultValue: "'320px'", description: "卡片宽度。" },
   { attr: "open / onOpenChange", type: "boolean / (open) => void", defaultValue: "—", description: "受控展开状态。" },
 ];
-
-const CODE_BUBBLE_USAGE = `<TooltipBubble content="示例文本" position="top" size="sm" />
-<TooltipBubble content="查看详细说明" position="top" size="lg" />`;
 
 const CODE_BUBBLE_POSITION = `<TooltipBubble content="示例文本" position="top" />
 <TooltipBubble content="示例文本" position="bottom" />
@@ -90,6 +156,8 @@ const ANCHOR_PROPS: ApiTableRow[] = [
 ];
 
 const TOOLTIP_PROPS: ApiTableRow[] = [
+  { attr: "shortcut", type: "string", defaultValue: "—", description: "显示在提示文字后的快捷键，仅展示。" },
+  { attr: "TooltipGroup.warmWindow", type: "number", defaultValue: "500", description: "在此毫秒数内移到同组按钮，无须再次等待。" },
   {
     attr: "children",
     type: "ReactNode",
@@ -135,6 +203,9 @@ export default function TooltipCasePage() {
           <CodeBlock code={CODE_IMPORT} />
         </SubSection>
         <SubSection title="最小示例" stack>
+          <DocExample id="runtools" apiId="tooltip" title="相邻工具提示" summary="悬停 250 毫秒或键盘聚焦查看。300 毫秒内切换到相邻按钮会立即显示。操作和快捷键仅作展示。" code={CODE_TOOLBAR} minHeight={280}>
+            <RunToolsDemo />
+          </DocExample>
           <DocExample id="tooltip" title="Tooltip" summary="这里把 open 固定打开，方便查看。正式使用时去掉 open。" code={CODE_TOOLTIP_USAGE} minHeight={180}>
             <Tooltip content={SHORT} position="top" size="sm" open>
               <TooltipAnchor aria-label="查看说明" icon={<InfoCircleBoldDuotone size={14} />} state="active" />

@@ -98,7 +98,7 @@ export function ProviderSettingsForm({ groups: initialGroups = defaultProviderGr
   const update = (next: ProviderConfig) => setGroups(current => current.map((entry, index) => index === tab ? { ...entry, providers: entry.providers.map(provider => provider.id === next.id ? next : provider) } : entry));
 
   return <div className={`flex min-w-0 flex-col gap-5 ${className}`}>
-    <PageTitleToolbar title="服务配置" subtitle="登录、支付、邮件与存储的第三方服务。每个服务单独启用、单独保存。" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "设置", href: "#settings" }, { label: "服务配置" }]} />} />
+    <PageTitleToolbar title="服务配置" subtitle="登录、支付、邮件与存储的第三方服务。每个服务单独启用、单独保存。" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "设置" }, { label: "服务配置" }]} />} />
     <div className="border-b border-fg-grey-200"><TabBar color="blue" tabs={groups.map((entry, index) => ({ label: entry.label, active: index === tab, badge: entry.providers.filter(provider => provider.enabled).length }))} onChange={setTab} /></div>
     <div className="flex flex-col gap-5">
       {group.providers.map(provider => <ProviderCard key={provider.id} provider={provider} onChange={update} />)}

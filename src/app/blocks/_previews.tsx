@@ -50,6 +50,22 @@ import { LayoutSettings } from "@/blocks/layout-settings/layout-settings";
 import { LayoutImmersive } from "@/blocks/layout-immersive/layout-immersive";
 import { ProviderSettingsForm } from "@/blocks/provider-settings-form/provider-settings-form";
 import { DialogForm } from "@/blocks/dialog-form/dialog-form";
+import { AgentOverview } from "@/blocks/agent-overview/agent-overview";
+import { ClientContext } from "@/blocks/client-context/client-context";
+import { LiveSession } from "@/blocks/live-session/live-session";
+import { MissionControl } from "@/blocks/mission-control/mission-control";
+import { MissionTimeline } from "@/blocks/mission-timeline/mission-timeline";
+import { RevenueChat } from "@/blocks/revenue-chat/revenue-chat";
+import { AgentGallery } from "@/blocks/agent-gallery/agent-gallery";
+import { KpiBoard } from "@/blocks/kpi-board/kpi-board";
+import { MetricsDashboard } from "@/blocks/metrics-dashboard/metrics-dashboard";
+import { RunInspector } from "@/blocks/run-inspector/run-inspector";
+import { TaskBoard } from "@/blocks/task-board/task-board";
+import { WorkflowMonitor } from "@/blocks/workflow-monitor/workflow-monitor";
+import { InvoiceCredit } from "@/blocks/invoice-credit/invoice-credit";
+import { LogoMarquee } from "@/blocks/logo-marquee/logo-marquee";
+import { PricingPlans } from "@/blocks/pricing-plans/pricing-plans";
+import { TestimonialWall } from "@/blocks/testimonial-wall/testimonial-wall";
 import { AiWorkspaceOverview } from "@/blocks/ai-workspace-overview/ai-workspace-overview";
 import { AgentCatalog } from "@/blocks/agent-catalog/agent-catalog";
 import { AgentRun } from "@/blocks/agent-run/agent-run";
@@ -144,6 +160,22 @@ const previews: Record<string, ReactNode> = {
   "layout-immersive": <LayoutImmersive />,
   "provider-settings-form": <ProviderSettingsForm />,
   "dialog-form": <DialogForm />,
+  "agent-overview": <AgentOverview />,
+  "client-context": <ClientContext />,
+  "live-session": <LiveSession />,
+  "mission-control": <MissionControl />,
+  "mission-timeline": <MissionTimeline />,
+  "revenue-chat": <RevenueChat />,
+  "agent-gallery": <AgentGallery />,
+  "kpi-board": <KpiBoard />,
+  "metrics-dashboard": <MetricsDashboard />,
+  "run-inspector": <RunInspector />,
+  "task-board": <TaskBoard />,
+  "workflow-monitor": <WorkflowMonitor />,
+  "invoice-credit": <InvoiceCredit />,
+  "logo-marquee": <LogoMarquee />,
+  "pricing-plans": <PricingPlans />,
+  "testimonial-wall": <TestimonialWall />,
   "ai-workspace-overview": <AiWorkspaceOverview />,
   "agent-catalog": <AgentCatalog />,
   "agent-run": <AgentRun />,

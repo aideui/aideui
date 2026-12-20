@@ -73,7 +73,7 @@ const buttonSizes = {
 } as const;
 
 export type ButtonColor = keyof typeof buttonVariants;
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "hold" | "unstyled";
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "hold" | "unstyled";
 export type ButtonHoldLabels = { idle?: string; done?: string; undo?: string };
 export type ButtonEffect = "glass" | "magnetic" | "ripple" | "roll";
 export type ButtonProps = {
@@ -125,7 +125,7 @@ export function Button({
       className={cn(
         sizeConfig.base,
         paddingClass,
-        buttonVariants[color][variant],
+        variant === "ghost" ? "bg-transparent text-fg-grey-900 enabled:hover:bg-fg-grey-100" : buttonVariants[color][variant],
         "forge-button rounded-full inline-flex justify-center items-center overflow-hidden font-medium tracking-fg",
         hasIcon ? "gap-1" : "gap-2",
         disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer",

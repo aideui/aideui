@@ -492,6 +492,13 @@ test("shell config and static preview routes cover every entry without indexing 
       const dom = new JSDOM(html);
       const selected = dom.window.document.querySelector('a[aria-current="page"]');
       assert.ok(selected.textContent.includes(gallery.shellMenus[entry.shell.menu].items.find(item => item.key === entry.shell.active).label), entry.name);
+      if (entry.shell.menu === "settings") {
+        const links = [...dom.window.document.querySelectorAll('a[href]')].map(link => link.getAttribute('href'));
+        assert.ok(!links.some(href => href.startsWith("#")), entry.name);
+        for (const href of links.filter(value => value.startsWith("/blocks/"))) {
+          assert.ok(catalog.some(block => href === `/blocks/${block.name}/preview`), href);
+        }
+      }
       dom.window.close();
       assert.ok(html.includes(entry.shell.title));
     }

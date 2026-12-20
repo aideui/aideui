@@ -6,7 +6,7 @@ import type { MotionPreference } from "../../../lib/motion";
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useInheritedDisabled } from "../../../internal/disabled-scope";
 import { useReducedMotion } from "../../../internal/motion";
 import { cn } from "../../../lib/utils";
@@ -36,6 +36,7 @@ export type ToggleProps = {
   disabled?: boolean;
   size?: "sm" | "md";
   ariaLabel?: string;
+  descriptionId?: string;
   /** Allow dragging the thumb; clicking and keyboard activation remain available. */
   draggable?: boolean;
   thumbIcon?: ReactNode;
@@ -63,6 +64,7 @@ export function Toggle({
   disabled: ownDisabled = false,
   size = "md",
   ariaLabel = "开关",
+  descriptionId,
   draggable = false,
   thumbIcon,
   name,
@@ -171,6 +173,7 @@ export function Toggle({
       data-draggable={draggable || undefined}
       data-dragging={Boolean(dragView) || undefined}
       aria-label={ariaLabel}
+      aria-describedby={descriptionId}
       onPointerDown={startDrag}
       onPointerMove={moveDrag}
       onPointerUp={endDrag}
@@ -343,6 +346,9 @@ export function CheckboxWithLabel({
   motion = "auto",
   onChange,
   label,
+  description,
+  errorMessage,
+  card = false,
   color = "blue",
   checkboxPosition = "left",
   icon,
@@ -360,6 +366,9 @@ export function CheckboxWithLabel({
   name?: string;
   value?: string;
   label: string;
+  description?: string;
+  errorMessage?: string;
+  card?: boolean;
   color?: ControlColor;
   checkboxPosition?: "left" | "right";
   icon?: ReactNode;
@@ -369,41 +378,47 @@ export function CheckboxWithLabel({
   className?: string;
 }) {
   const disabled = useInheritedDisabled(ownDisabled);
+  const id = useId();
   const accent = formAccents[color];
 
   const checkboxEl = (
-    <span aria-hidden className="w-5 h-5 relative shrink-0">
+    <span aria-hidden className={cn("w-5 h-5 relative shrink-0", errorMessage && "rounded-md outline outline-(--status-red-fg)")}>
       <CheckboxVisual checked={checked} color={color} motion={motion} />
     </span>
   );
 
   const labelEl = (
-    <div className="flex items-start gap-1">
+    <span className="flex min-w-0 items-start gap-1 text-left">
       {icon && (
-        <div className={cn("w-5 h-5 flex items-center justify-center", checked ? accent.text : "text-fg-grey-700")}>
+        <span className={cn("w-5 h-5 flex items-center justify-center", checked ? accent.text : "text-fg-grey-700")}>
           {icon}
-        </div>
+        </span>
       )}
       {avatar && (
         <img className="w-5 h-5 rounded-full" src={avatar} alt="" />
       )}
       {dotColor && (
-        <div className={cn("w-5 h-5 rounded-full", dotColor)} />
+        <span className={cn("w-5 h-5 rounded-full", dotColor)} />
       )}
-      <span
-        className={cn(
+      <span className="flex min-w-0 flex-col gap-0.5 wrap-anywhere">
+        <span id={id} className={cn(
           "text-sm leading-5 tracking-fg",
-          checked ? cn(accent.text, "font-semibold") : "text-fg-grey-700 font-medium",
-        )}
-      >
-        {label}
+          description || errorMessage || card ? "font-medium text-fg-black" : checked ? cn(accent.text, "font-semibold") : "text-fg-grey-700 font-medium",
+        )}>
+          {label}
+        </span>
+        {description && <span id={id + "-description"} className="text-xs text-fg-grey-800">{description}</span>}
+        {errorMessage && <span id={id + "-error"} role="alert" className="text-xs text-(--status-red-fg)">{errorMessage}</span>}
       </span>
-    </div>
+    </span>
   );
 
   return (
     <CheckboxPrimitive.Root
       nativeButton
+      aria-labelledby={id}
+      aria-invalid={errorMessage ? true : undefined}
+      aria-describedby={[description && id + "-description", errorMessage && id + "-error"].filter(Boolean).join(" ") || undefined}
       render={<button type="button" />}
       checked={checked}
       disabled={disabled}
@@ -411,6 +426,7 @@ export function CheckboxWithLabel({
       value={value}
       onCheckedChange={(next) => { if (!disabled) onChange?.(next); }}
       className={cn(
+        card && "w-full border border-fg-grey-200 bg-fg-grey-50 p-3",
         "inline-flex items-start gap-2 overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-blue rounded-md",
         disabled && "opacity-60 cursor-not-allowed",
         !disabled && "cursor-pointer",

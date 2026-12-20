@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { cn } from "../../lib/utils";
 
 // ============================================================
 // NotificationBadge - 圆形数字徽章 (如 "99+")
@@ -18,16 +19,22 @@ export type NotificationBadgeColor = keyof typeof notificationColors;
 export function NotificationBadge({
   children,
   color = "blue",
+  max,
+  className,
 }: {
   children: ReactNode;
   color?: NotificationBadgeColor;
+  /** Cap numeric children visually while retaining the full accessible count. */
+  max?: number;
+  className?: string;
 }) {
+  const capped = typeof children === "number" && max != null && children > max;
   return (
     <span
-      className={`px-1.5 py-0.5 ${notificationColors[color]} rounded-full inline-flex flex-col justify-center items-center gap-2`}
+      className={cn("px-1.5 py-0.5 rounded-full inline-flex flex-col justify-center items-center gap-2", notificationColors[color], className)}
     >
       <span className="text-white text-2xs font-semibold leading-4 tracking-fg">
-        {children}
+        {capped ? <><span aria-hidden="true">{max}+</span><span className="sr-only">{children}</span></> : children}
       </span>
     </span>
   );
@@ -44,30 +51,37 @@ const labelSizes = {
 
 const labelColors = {
   purple: {
+    soft: "bg-fg-violet-50 text-fg-violet-900",
     outline: "bg-fg-violet-100 outline outline-1 outline-offset-[-1px] outline-fg-violet-300 text-fg-violet",
     solid: "bg-fg-violet text-white",
   },
   blue: {
+    soft: "bg-fg-blue-50 text-fg-blue-900",
     outline: "bg-fg-blue-50 outline outline-1 outline-offset-[-1px] outline-fg-blue-200 text-fg-blue",
     solid: "bg-fg-blue text-white",
   },
   cyan: {
+    soft: "bg-fg-cyan-50 text-fg-cyan-900",
     outline: "bg-fg-cyan-50 outline outline-1 outline-offset-[-1px] outline-fg-cyan-100 text-fg-cyan-500",
     solid: "bg-fg-cyan-500 text-white",
   },
   green: {
+    soft: "bg-fg-green-50 text-fg-green-900",
     outline: "bg-fg-green-50 outline outline-1 outline-offset-[-1px] outline-fg-green-200 text-fg-green-500",
     solid: "bg-fg-green-500 text-white",
   },
   red: {
+    soft: "bg-fg-red-50 text-fg-red-900",
     outline: "bg-fg-red-100 outline outline-1 outline-offset-[-1px] outline-fg-red-200 text-fg-red",
     solid: "bg-fg-red text-white",
   },
   yellow: {
+    soft: "bg-fg-yellow-50 text-fg-yellow-900",
     outline: "bg-fg-yellow-50 outline outline-1 outline-offset-[-1px] outline-fg-red-200 text-fg-yellow",
     solid: "bg-fg-yellow text-fg-black",
   },
   gray: {
+    soft: "bg-fg-grey-50 text-fg-grey-900",
     outline: "bg-fg-grey-50 outline outline-1 outline-offset-[-1px] outline-fg-grey-200 text-fg-grey-700",
     solid: "bg-fg-grey-700 text-white",
   },
@@ -75,23 +89,33 @@ const labelColors = {
 
 export type LabelColor = keyof typeof labelColors;
 export type LabelSize = keyof typeof labelSizes;
-export type LabelVariant = "outline" | "solid";
+export type LabelVariant = "outline" | "solid" | "soft";
 
 export function Label({
   children,
   color = "blue",
   size = "md",
   variant = "outline",
+  dot,
+  icon,
+  className,
 }: {
   children: ReactNode;
   color?: LabelColor;
   size?: LabelSize;
   variant?: LabelVariant;
+  dot?: boolean | "live";
+  icon?: ReactNode;
+  className?: string;
 }) {
   return (
     <span
-      className={`${labelSizes[size]} ${labelColors[color][variant]} rounded-full inline-flex flex-col justify-center items-center gap-2`}
+      className={cn(labelSizes[size], labelColors[color][variant], "rounded-full inline-flex justify-center items-center gap-1.5", className)}
     >
+      {dot && <span aria-hidden="true" className="relative size-1.5 shrink-0 rounded-full bg-current">
+        {dot === "live" && <span className="absolute inset-0 rounded-full bg-current motion-safe:animate-ping" />}
+      </span>}
+      {icon && <span aria-hidden="true" className="inline-flex shrink-0">{icon}</span>}
       <span className="font-medium tracking-fg">{children}</span>
     </span>
   );

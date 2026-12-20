@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 
 import {
+  SurfaceCard,
   StatCard,
   ProgressStatCard,
   ImageStatCard,
@@ -37,7 +39,7 @@ const avatarSet = [
 ];
 
 const CODE_IMPORT = `import {
-  StatCard, ProgressStatCard, ImageStatCard,
+  SurfaceCard, StatCard, ProgressStatCard, ImageStatCard,
   LineChartStatCard, WheelChartStatCard, BarChartStatCard,
   BalanceCard, DebitCard, CreditCard,
   ProgressCard, ProjectCard, TaskCard, UserCard,
@@ -366,6 +368,74 @@ const PICK_ROWS: { id: string; card: string; extra: string }[] = [
   { id: "filecard", card: "FileCard", extra: "文件预览。用法和参数在文件卡片页。" },
 ];
 
+const CODE_SURFACE = `"use client";
+import { useState } from "react";
+import { SurfaceCard } from "@aideui/core";
+
+export default function SupportCard() {
+  const [mode, setMode] = useState("draft");
+  const [open, setOpen] = useState(false);
+  const [running, setRunning] = useState(true);
+  return <div className="w-full max-w-sm space-y-4 text-sm text-fg-black">
+    <SurfaceCard title="工单分诊" subtitle="分类新工单，起草首条回复"
+      action={<button type="button" className="text-xs underline" onClick={() => setRunning(!running)}>{running ? "暂停" : "继续"}</button>}
+      footer={<div className="flex items-center justify-between text-xs">
+        <span role="status">{running ? "运行中" : "已暂停"} · {mode === "draft" ? "仅起草" : "自动回复"}</span>
+        <button type="button" className="rounded-lg bg-fg-grey-100 px-3 py-2" aria-expanded={open}
+          onClick={() => setOpen(!open)}>{open ? "收起" : "打开"}</button>
+      </div>}>
+      <dl className="grid grid-cols-3 gap-2">
+        <div><dt className="text-xs text-fg-grey-800">工单</dt><dd>142</dd></div>
+        <div><dt className="text-xs text-fg-grey-800">解决率</dt><dd>96%</dd></div>
+        <div><dt className="text-xs text-fg-grey-800">今日花费</dt><dd>$4.20</dd></div>
+      </dl>
+      {open && <p className="mt-3 text-xs">已解决 136 条，6 条待人工处理。</p>}
+    </SurfaceCard>
+    <div role="group" aria-label="回复方式" className="grid grid-cols-2 gap-2">
+      {[
+        { id: "draft", name: "仅起草", hint: "手动发送每条回复" },
+        { id: "send", name: "自动回复", hint: "退款前先确认" },
+      ].map(item => <SurfaceCard key={item.id} padding="sm"
+        activation={{ label: item.name, selected: mode === item.id, onPress: () => setMode(item.id) }}>
+        <strong>{item.name}</strong>
+        <p className="mt-1 text-xs text-fg-grey-800">{item.hint}</p>
+      </SurfaceCard>)}
+    </div>
+  </div>;
+}`;
+
+function SupportCard() {
+  const [mode, setMode] = useState("draft");
+  const [open, setOpen] = useState(false);
+  const [running, setRunning] = useState(true);
+  return <div className="w-full max-w-sm space-y-4 text-sm text-fg-black">
+    <SurfaceCard title="工单分诊" subtitle="分类新工单，起草首条回复"
+      action={<button type="button" className="text-xs underline" onClick={() => setRunning(!running)}>{running ? "暂停" : "继续"}</button>}
+      footer={<div className="flex items-center justify-between text-xs">
+        <span role="status">{running ? "运行中" : "已暂停"} · {mode === "draft" ? "仅起草" : "自动回复"}</span>
+        <button type="button" className="rounded-lg bg-fg-grey-100 px-3 py-2" aria-expanded={open}
+          onClick={() => setOpen(!open)}>{open ? "收起" : "打开"}</button>
+      </div>}>
+      <dl className="grid grid-cols-3 gap-2">
+        <div><dt className="text-xs text-fg-grey-800">工单</dt><dd>142</dd></div>
+        <div><dt className="text-xs text-fg-grey-800">解决率</dt><dd>96%</dd></div>
+        <div><dt className="text-xs text-fg-grey-800">今日花费</dt><dd>$4.20</dd></div>
+      </dl>
+      {open && <p className="mt-3 text-xs">已解决 136 条，6 条待人工处理。</p>}
+    </SurfaceCard>
+    <div role="group" aria-label="回复方式" className="grid grid-cols-2 gap-2">
+      {[
+        { id: "draft", name: "仅起草", hint: "手动发送每条回复" },
+        { id: "send", name: "自动回复", hint: "退款前先确认" },
+      ].map(item => <SurfaceCard key={item.id} padding="sm"
+        activation={{ label: item.name, selected: mode === item.id, onPress: () => setMode(item.id) }}>
+        <strong>{item.name}</strong>
+        <p className="mt-1 text-xs text-fg-grey-800">{item.hint}</p>
+      </SurfaceCard>)}
+    </div>
+  </div>;
+}
+
 export default function CardCasePage() {
   return (
     <div className="flex flex-col gap-10">
@@ -381,6 +451,9 @@ export default function CardCasePage() {
         <SubSection title="导入" stack>
           <CodeBlock code={CODE_IMPORT} />
         </SubSection>
+        <DocExample id="surfacecard" title="SurfaceCard" summary="用卡头和页脚放独立操作。点击下方整张卡片切换回复方式，仅改变演示状态。" code={CODE_SURFACE} minHeight={400}>
+          <SupportCard />
+        </DocExample>
         <SubSection title="最小示例" stack>
           <PreviewBlock code={CODE_STATCARD_USAGE} minHeight={220}>
             <StatCard
@@ -663,6 +736,12 @@ export default function CardCasePage() {
         title="API"
         description="统计卡片写下指标家族的共用字段。进度、成员和图表统计只列多出来的参数。余额、项目、成员、动态和商品的字段各自独立。"
       >
+        <ApiBlock id="surfacecard" title="SurfaceCard" rows={[
+          { attr: "title / subtitle / action", type: "ReactNode", defaultValue: "—", description: "标题、辅助说明和独立操作。" },
+          { attr: "children / footer", type: "ReactNode", defaultValue: "—", description: "正文与可选页脚。" },
+          { attr: "padding", type: "'none' | 'sm' | 'md' | 'lg'", defaultValue: "'md'", description: "正文内边距。" },
+          { attr: "activation", type: "{ label: string; selected?: boolean; onPress: () => void }", defaultValue: "—", description: "为整卡添加可聚焦按钮，传入 selected 后显示选择状态。卡内按钮和链接仍可独立使用。" },
+        ]} />
         <ApiBlock id="statcard" title="StatCard" rows={STATCARD_PROPS} />
         <ApiBlock id="progressstatcard" title="ProgressStatCard" rows={PROGRESS_STAT_PROPS} />
         <ApiBlock id="imagestatcard" title="ImageStatCard" rows={IMAGE_STAT_PROPS} />

@@ -51,3 +51,8 @@ test('reference describes domain fields rather than built-in String methods', ()
 test('current API reference matches source independently of archived migration snapshots', () => {
   execFileSync(process.execPath, ['scripts/gen-component-docs.mjs', '--check'], { stdio: 'pipe' });
 });
+
+test('the agent dropzone page can render the shared FileUpload reference', () => {
+  assert.deepEqual(data.FileUpload.props.map(p => p.name), comparison.current.components.FileUpload.props.map(p => p.name));
+  assert.ok(data.FileUpload.props.some(prop => prop.name === 'dropzone'));
+});

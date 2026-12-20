@@ -42,3 +42,16 @@ export function useElapsed(startedAt: number | Date | undefined, running: boolea
   }, [running, start]);
   return start === undefined ? undefined : Math.max(0, now - start);
 }
+
+/** Allocate whole percentage points by largest remainder, preserving the input order. */
+export function sharePercentages(values: number[]): number[] {
+  const total = values.reduce((a, b) => a + b, 0);
+  if (!total) return values.map(() => 0);
+  const fractions = values.map(value => value / total * 100);
+  const result = fractions.map(Math.floor);
+  const remaining = 100 - result.reduce((a, b) => a + b, 0);
+  const order = fractions.map((value, index) => ({ index, remainder: value - result[index] }))
+    .sort((a, b) => b.remainder - a.remainder);
+  for (const { index } of order.slice(0, remaining)) result[index]++;
+  return result;
+}

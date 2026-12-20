@@ -1,22 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   MenuItem,
   DropdownPanel,
   DropdownDivider,
   IconTrigger,
   KebabMenu,
+  FilterMenu,
   DropdownMenu,
   ContextMenu,
   Popover,
+  ProfileMenu,
   Button,
   Toggle,
   Menubar,
   NavigationMenu,
 } from "@aideui/core";
 import {
-  HomeBoldDuotone,
+  CalendarLinear, CalendarMinimalisticLinear, SunLinear, DocumentTextLinear, WidgetLinear, Logout3Linear,
+  HomeBoldDuotone, MenuDotsBold, RefreshLinear, LinkLinear, FileTextLinear, DownloadLinear, FolderLinear, PinLinear,
   SettingsBoldDuotone,
   UserBoldDuotone,
   BellBoldDuotone,
@@ -66,23 +69,350 @@ const CODE_KEBAB_USAGE = `<KebabMenu
 />`;
 
 
-const CODE_DROPDOWNMENU_USAGE = `<DropdownMenu
-  trigger={<Button variant="secondary">操作</Button>}
-  items={[
-    { label: "编辑", icon: <PenNewSquareBoldDuotone size={20} />, shortcut: "⌘E" },
-    { label: "创建副本", icon: <CopyBoldDuotone size={20} /> },
-    { type: "submenu", label: "移动到", items: [{ label: "项目 A" }, { label: "项目 B" }] },
-    { type: "group", label: "显示", items: [
-      { type: "checkbox", label: "负责人", checked: showOwner, onCheckedChange: setShowOwner },
+function FilterMenuDemo() {
+  const [value, setValue] = useState(["qualified", "medium", "east"]);
+  return <FilterMenu className="max-w-sm" value={value} onChange={setValue} groups={[
+    { id: "stage", label: "商机阶段", options: [
+      { value: "new", label: "新线索" }, { value: "qualified", label: "已确认需求" },
+      { value: "proposal", label: "已发方案" }, { value: "negotiation", label: "商务谈判" },
     ] },
-    { type: "divider" },
-    { label: "删除", icon: <TrashBinTrashBoldDuotone size={20} />, danger: true },
-  ]}
-/>`;
+    { id: "amount", label: "合同金额", options: [
+      { value: "small", label: "5 万元以下" }, { value: "medium", label: "5 至 20 万元", chipLabel: "金额 5 至 20 万" },
+      { value: "large", label: "20 至 50 万元" }, { value: "enterprise", label: "50 万元以上" },
+    ] },
+    { id: "region", label: "地区", options: [
+      { value: "east", label: "华东" }, { value: "south", label: "华南" },
+      { value: "north", label: "华北" }, { value: "central", label: "华中" }, { value: "west", label: "西部" },
+    ] },
+  ]} />;
+}
 
-const CODE_CONTEXTMENU_USAGE = `<ContextMenu items={[{ label: "复制" }, { label: "重命名" }, { type: "divider" }, { label: "删除", danger: true }]}>
-  <div>在这里点右键</div>
-</ContextMenu>`;
+const CODE_FILTER = `"use client";
+import { useState } from "react";
+import { FilterMenu } from "@aideui/core";
+
+export default function FilterMenuDemo() {
+  const [value, setValue] = useState(["qualified", "medium", "east"]);
+  return <FilterMenu className="max-w-sm" value={value} onChange={setValue} groups={[
+    { id: "stage", label: "商机阶段", options: [
+      { value: "new", label: "新线索" }, { value: "qualified", label: "已确认需求" },
+      { value: "proposal", label: "已发方案" }, { value: "negotiation", label: "商务谈判" },
+    ] },
+    { id: "amount", label: "合同金额", options: [
+      { value: "small", label: "5 万元以下" }, { value: "medium", label: "5 至 20 万元", chipLabel: "金额 5 至 20 万" },
+      { value: "large", label: "20 至 50 万元" }, { value: "enterprise", label: "50 万元以上" },
+    ] },
+    { id: "region", label: "地区", options: [
+      { value: "east", label: "华东" }, { value: "south", label: "华南" },
+      { value: "north", label: "华北" }, { value: "central", label: "华中" }, { value: "west", label: "西部" },
+    ] },
+  ]} />;
+}`;
+
+const CODE_DROPDOWNMENU_USAGE = `"use client";
+import { useState } from "react";
+import { DropdownMenu } from "@aideui/core";
+import { HomeBoldDuotone, MenuDotsBold, RefreshLinear, LinkLinear, CopyBoldDuotone, BellBoldDuotone, TrashBinTrashBoldDuotone } from "@aideui/core/icons";
+
+export default function DropdownMenuDemo() {
+  const initial = [
+    { id: 3, name: "夜间巡检", duration: 362, notify: true, folder: "运维" },
+    { id: 2, name: "文档同步", duration: 128, notify: false, folder: "资料" },
+    { id: 1, name: "更新日志", duration: 708, notify: false, folder: "研发" },
+  ];
+  const [runs, setRuns] = useState(initial);
+  const [sort, setSort] = useState("最新");
+  const [notice, setNotice] = useState("选择一条记录查看操作");
+  const ordered = [...runs].sort((a, b) => sort === "最新" ? b.id - a.id : b.duration - a.duration);
+  const update = (id: number, patch: Partial<typeof initial[number]>) =>
+    setRuns(prev => prev.map(item => item.id === id ? { ...item, ...patch } : item));
+  return <div className="w-full max-w-md space-y-2 text-sm text-fg-black">
+    <div className="flex items-center justify-between text-xs">
+      <strong>运行记录 · {runs.length}</strong>
+      <DropdownMenu glide align="end" trigger={<button type="button" className="rounded-md p-2">排序 · {sort} ⌄</button>}
+        items={["最新", "耗时最长"].map(label => ({ label, onSelect: () => setSort(label) }))} />
+    </div>
+    {ordered.map(run => <div key={run.id} id={"run-" + run.id} className="flex items-center gap-2 rounded-lg bg-fg-grey-50 p-3 target:outline-2 target:outline-fg-blue">
+      <HomeBoldDuotone size={20} />
+      <div className="min-w-0 flex-1">
+        <p className="truncate">{run.name}</p>
+        <p className="text-xs text-fg-grey-800">{run.folder} · {Math.floor(run.duration / 60)} 分 {run.duration % 60} 秒{run.notify && " · 已开启通知"}</p>
+      </div>
+      <DropdownMenu glide align="end" trigger={<button type="button" aria-label={run.name + "的操作"} className="rounded-md p-2 hover:bg-fg-grey-200"><MenuDotsBold size={18} /></button>}
+        items={[
+          { label: "重新运行", icon: <RefreshLinear size={18} />, shortcut: "⌘R", onSelect: () => setNotice("已模拟重新运行 " + run.name) },
+          { label: "创建副本", icon: <CopyBoldDuotone size={18} />, shortcut: "⌘D", onSelect: () => {
+            const id = Math.max(...runs.map(r => r.id)) + 1;
+            setRuns([...runs, { ...run, id, name: run.name + " 副本" }]);
+            setNotice("已创建副本");
+          } },
+          { label: "复制链接", icon: <LinkLinear size={18} />, shortcut: "⌘L", onSelect: async () => {
+            const url = new URL(window.location.href);
+            url.hash = "run-" + run.id;
+            try { await navigator.clipboard.writeText(url.href); setNotice("已复制链接"); }
+            catch { setNotice(url.href); }
+          } },
+          { type: "divider" },
+          { type: "submenu", label: "移动到", icon: <HomeBoldDuotone size={18} />, items: ["运维", "资料", "研发"].map(folder => ({
+            label: folder, disabled: folder === run.folder, onSelect: () => { update(run.id, { folder }); setNotice("已移到" + folder); },
+          })) },
+          { type: "checkbox", label: "完成时通知", icon: <BellBoldDuotone size={18} />, checked: run.notify,
+            onCheckedChange: notify => update(run.id, { notify }) },
+          { type: "divider" },
+          { label: "删除记录", danger: true, icon: <TrashBinTrashBoldDuotone size={18} />, onSelect: () => {
+            setRuns(runs.filter(r => r.id !== run.id));
+            setNotice("已删除 " + run.name);
+          } },
+        ]} />
+    </div>)}
+    <div className="flex justify-between gap-2 text-xs text-fg-grey-800">
+      <p role="status" className="min-w-0 wrap-anywhere">{notice}</p>
+      <button type="button" className="shrink-0 underline" onClick={() => { setRuns(initial); setSort("最新"); setNotice("已重置示例"); }}>重置</button>
+    </div>
+  </div>;
+}`;
+
+const CODE_CONTEXTMENU_USAGE = `"use client";
+import { useEffect, useState } from "react";
+import { ContextMenu } from "@aideui/core";
+import { FileTextLinear, DownloadLinear, LinkLinear, FolderLinear, PinLinear, CopyBoldDuotone, TrashBinTrashBoldDuotone } from "@aideui/core/icons";
+
+export default function ContextMenuDemo() {
+  const [samples] = useState(() => [
+    { name: "工单周报.md", folder: "智能体", text: "# 本周工单\\n已解决 42 项，待跟进 3 项。" },
+    { name: "export.ts", folder: "智能体", text: "export const ticketCount = 45;" },
+    { name: "费用明细.csv", folder: "评估", text: "项目,费用（元）\\n模型调用,320\\n存储,48" },
+    { name: "模型延迟.csv", folder: "实验", text: "模型,延迟（毫秒）\\nAtlas,820\\nScout,630" },
+  ]);
+  type FileRow = (typeof samples)[number];
+  const [files, setFiles] = useState(samples);
+  const [preview, setPreview] = useState<FileRow | null>(null);
+  const [pinned, setPinned] = useState<string[]>([]);
+  const [message, setMessage] = useState("右键、长按或按 Shift+F10 查看操作");
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get("sample");
+    if (!name || window.location.hash !== "#contextmenu") return;
+    const original = samples.find(item => item.name === name.replace(/ 副本 [1-9][0-9]{0,5}(?=\\.[^.]+$)/, ""));
+    if (!original) return;
+    const frame = requestAnimationFrame(() => {
+      const file = { ...original, name };
+      if (original.name !== name) setFiles([...samples, file]);
+      setPreview(file);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [samples]);
+  function removeFile(file: FileRow) {
+    setFiles(prev => prev.filter(item => item !== file));
+    setPinned(prev => prev.filter(name => name !== file.name));
+    if (preview?.name === file.name) setPreview(null);
+  }
+  function download(file: FileRow) {
+    const type = file.name.endsWith(".csv") ? "text/csv" : "text/plain";
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([file.text], { type: type + ";charset=utf-8" }));
+    link.download = file.name;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    setMessage("已请求下载 " + file.name);
+  }
+  async function copyLink(file: FileRow) {
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.searchParams.set("sample", file.name);
+    url.hash = "contextmenu";
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setMessage("已复制链接 · " + file.name);
+    } catch {
+      setMessage("请手动复制链接 " + url.href);
+    }
+  }
+  function duplicate(file: FileRow) {
+    let i = 1;
+    let name: string;
+    do {
+      name = file.name.replace(/( 副本 [0-9]+)?(\\.[^.]+)$/, " 副本 " + i++ + "$2");
+    } while (files.some(item => item.name === name));
+    setFiles([...files, { ...file, name }]);
+    setMessage("已创建 " + name);
+  }
+  const ordered = [...files].sort((a,b) => Number(pinned.includes(b.name)) - Number(pinned.includes(a.name)));
+  return <div className="w-full max-w-sm space-y-2 text-sm text-fg-black">
+    <div className="flex justify-between text-xs">
+      <strong>文件 · {files.length}</strong>
+      <button type="button" className="underline" onClick={() => {
+        setFiles(samples);
+        setPinned([]);
+        setPreview(null);
+        setMessage("已重置示例");
+      }}>重置</button>
+    </div>
+    {ordered.map(file => <ContextMenu key={file.name} areaLabel={file.name}
+      areaClassName="flex items-center gap-3 rounded-lg p-2 hover:bg-fg-grey-50 data-popup-open:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-blue"
+      items={[
+        { label: "打开", icon: <FileTextLinear size={18} />, shortcut: "⌘O",
+          onSelect: () => { setPreview(file); setMessage("预览 · " + file.name); } },
+        { label: "下载", icon: <DownloadLinear size={18} />, onSelect: () => download(file) },
+        { label: "复制链接", icon: <LinkLinear size={18} />, shortcut: "⌘L", onSelect: () => copyLink(file) },
+        { label: "创建副本", icon: <CopyBoldDuotone size={18} />, shortcut: "⌘D", onSelect: () => duplicate(file) },
+        { type: "divider" },
+        { type: "submenu", label: "移动到", icon: <FolderLinear size={18} />, items: ["归档", "草稿"].map(folder => ({
+          label: folder, onSelect: () => { removeFile(file); setMessage(file.name + " 已移到" + folder); },
+        })) },
+        { type: "checkbox", label: "置顶", icon: <PinLinear size={18} />, checked: pinned.includes(file.name),
+          onCheckedChange: checked => setPinned(checked ? [...pinned, file.name] : pinned.filter(name => name !== file.name)) },
+        { type: "divider" },
+        { label: "删除", danger: true, icon: <TrashBinTrashBoldDuotone size={18} />,
+          onSelect: () => { removeFile(file); setMessage("已移除 " + file.name); } },
+      ]}>
+      <span className="shrink-0 rounded-md bg-fg-grey-100 p-1.5"><FileTextLinear size={18} /></span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate">{file.name}</span>
+        <span className="block text-xs text-fg-grey-700">{file.folder} · {new TextEncoder().encode(file.text).length} B</span>
+      </span>
+      {pinned.includes(file.name) && <span className="shrink-0 text-xs">已置顶</span>}
+    </ContextMenu>)}
+    {preview && <div className="rounded-lg bg-fg-grey-50 p-3">
+      <div className="flex justify-between gap-2 text-xs">
+        <strong className="truncate">{preview.name}</strong>
+        <button type="button" className="shrink-0 underline" onClick={() => { setPreview(null); setMessage("已关闭预览"); }}>关闭预览</button>
+      </div>
+      <pre className="mt-2 text-xs whitespace-pre-wrap wrap-anywhere">{preview.text}</pre>
+    </div>}
+    <p role="status" className="text-xs text-fg-grey-800 wrap-anywhere">{message}</p>
+  </div>;
+}`;
+
+const CODE_DIGEST = `"use client";
+import { useEffect, useId, useState } from "react";
+import { Popover, Button } from "@aideui/core";
+import { SunLinear, CalendarLinear, CalendarMinimalisticLinear } from "@aideui/core/icons";
+
+export default function DigestDemo() {
+  const group = useId();
+  const [saved, setSaved] = useState(2);
+  const [draft, setDraft] = useState(saved);
+  const options = [
+    { label: "每天", detail: "每天上午 9 点", Icon: SunLinear },
+    { label: "工作日", detail: "周一至周五上午 9 点", Icon: CalendarMinimalisticLinear },
+    { label: "每周一", detail: "汇总上一周的变更", Icon: CalendarLinear },
+  ];
+  return <div className="w-full max-w-96 rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-32 flex-1">
+        <strong>代码变更摘要</strong>
+        <p className="mt-1 text-xs text-fg-grey-800">汇总已合并的拉取请求，发到团队频道。</p>
+      </div>
+      <Popover align="end" width="270px" title="发送时间" description="智能体按计划生成摘要，完成后自动发送。"
+        onOpenChange={open => { if (open) setDraft(saved); }}
+        trigger={<Button size="sm" variant="tertiary" color="dark" iconLeft={<CalendarLinear />}>{options[saved].label}</Button>}>
+        {close => <>
+          <fieldset>
+            <legend className="sr-only">发送频率</legend>
+            {options.map(({ label, detail, Icon }, i) => <label key={label}
+              className="flex cursor-pointer items-center gap-2 rounded-lg p-2 text-sm text-fg-black hover:bg-fg-grey-50 has-checked:bg-fg-grey-100">
+              <Icon />
+              <span className="flex-1">{label}<span className="block text-xs text-fg-grey-800">{detail}</span></span>
+              <input type="radio" name={group} checked={draft === i} onChange={() => setDraft(i)} className="accent-fg-black" />
+            </label>)}
+          </fieldset>
+          <div className="flex justify-end gap-2">
+            <Button size="sm" color="dark" variant="secondary" onClick={close}>取消</Button>
+            <Button size="sm" color="dark" onClick={() => { setSaved(draft); close(); }}>保存</Button>
+          </div>
+        </>}
+      </Popover>
+    </div>
+    <p className="mt-3 border-t border-fg-grey-200 pt-3 text-xs text-fg-grey-800" role="status">{options[saved].label}发送 · 每次约消耗 40 积分</p>
+  </div>;
+}`;
+
+function DigestDemo() {
+  const group = useId();
+  const [saved, setSaved] = useState(2);
+  const [draft, setDraft] = useState(saved);
+  const options = [
+    { label: "每天", detail: "每天上午 9 点", Icon: SunLinear },
+    { label: "工作日", detail: "周一至周五上午 9 点", Icon: CalendarMinimalisticLinear },
+    { label: "每周一", detail: "汇总上一周的变更", Icon: CalendarLinear },
+  ];
+  return <div className="w-full max-w-96 rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-32 flex-1">
+        <strong>代码变更摘要</strong>
+        <p className="mt-1 text-xs text-fg-grey-800">汇总已合并的拉取请求，发到团队频道。</p>
+      </div>
+      <Popover align="end" width="270px" title="发送时间" description="智能体按计划生成摘要，完成后自动发送。"
+        onOpenChange={open => { if (open) setDraft(saved); }}
+        trigger={<Button size="sm" variant="tertiary" color="dark" iconLeft={<CalendarLinear />}>{options[saved].label}</Button>}>
+        {close => <>
+          <fieldset>
+            <legend className="sr-only">发送频率</legend>
+            {options.map(({ label, detail, Icon }, i) => <label key={label}
+              className="flex cursor-pointer items-center gap-2 rounded-lg p-2 text-sm text-fg-black hover:bg-fg-grey-50 has-checked:bg-fg-grey-100">
+              <Icon />
+              <span className="flex-1">{label}<span className="block text-xs text-fg-grey-800">{detail}</span></span>
+              <input type="radio" name={group} checked={draft === i} onChange={() => setDraft(i)} className="accent-fg-black" />
+            </label>)}
+          </fieldset>
+          <div className="flex justify-end gap-2">
+            <Button size="sm" color="dark" variant="secondary" onClick={close}>取消</Button>
+            <Button size="sm" color="dark" onClick={() => { setSaved(draft); close(); }}>保存</Button>
+          </div>
+        </>}
+      </Popover>
+    </div>
+    <p className="mt-3 border-t border-fg-grey-200 pt-3 text-xs text-fg-grey-800" role="status">{options[saved].label}发送 · 每次约消耗 40 积分</p>
+  </div>;
+}
+
+const CODE_PROFILE = `"use client";
+import { useState } from "react";
+import { ProfileMenu } from "@aideui/core";
+import { SettingsBoldDuotone, DocumentTextLinear, WidgetLinear, Logout3Linear } from "@aideui/core/icons";
+
+export default function ProfileDemo() {
+  const [completed, setCompleted] = useState(3);
+  const [message, setMessage] = useState("");
+  const labels = ["添加头像", "填写个人简介"];
+  return <div className="flex w-full flex-col items-center gap-2">
+    <ProfileMenu name="林娜" email="lena.hartmann@example.com"
+      items={[
+        { label: "设置", icon: <SettingsBoldDuotone />, onSelect: () => setMessage("已选择账户设置") },
+        { label: "文档", icon: <DocumentTextLinear />, onSelect: () => setMessage("已选择帮助文档") },
+        { label: "应用", icon: <WidgetLinear />, badge: "新", onSelect: () => setMessage("已选择应用管理") },
+        { label: "退出登录", icon: <Logout3Linear />, onSelect: () => setMessage("演示模式，当前账户仍保持登录") },
+      ]}
+      setup={{ completed, total: 5, next: completed < 5 ? {
+        label: labels[completed - 3],
+        onSelect: () => { setCompleted(completed + 1); setMessage(completed === 4 ? "资料已完善" : "已添加头像"); },
+      } : undefined }} />
+    <div role="status" className="min-h-5 text-xs text-fg-grey-800">{message}</div>
+    {completed === 5 && <button type="button" className="text-sm text-fg-black underline"
+      onClick={() => { setCompleted(3); setMessage(""); }}>重新演示</button>}
+  </div>;
+}`;
+
+function ProfileDemo() {
+  const [completed, setCompleted] = useState(3);
+  const [message, setMessage] = useState("");
+  const labels = ["添加头像", "填写个人简介"];
+  return <div className="flex w-full flex-col items-center gap-2">
+    <ProfileMenu name="林娜" email="lena.hartmann@example.com"
+      items={[
+        { label: "设置", icon: <SettingsBoldDuotone />, onSelect: () => setMessage("已选择账户设置") },
+        { label: "文档", icon: <DocumentTextLinear />, onSelect: () => setMessage("已选择帮助文档") },
+        { label: "应用", icon: <WidgetLinear />, badge: "新", onSelect: () => setMessage("已选择应用管理") },
+        { label: "退出登录", icon: <Logout3Linear />, onSelect: () => setMessage("演示模式，当前账户仍保持登录") },
+      ]}
+      setup={{ completed, total: 5, next: completed < 5 ? {
+        label: labels[completed - 3],
+        onSelect: () => { setCompleted(completed + 1); setMessage(completed === 4 ? "资料已完善" : "已添加头像"); },
+      } : undefined }} />
+    <div role="status" className="min-h-5 text-xs text-fg-grey-800">{message}</div>
+    {completed === 5 && <button type="button" className="text-sm text-fg-black underline"
+      onClick={() => { setCompleted(3); setMessage(""); }}>重新演示</button>}
+  </div>;
+}
 
 const CODE_POPOVER_USAGE = `<Popover
   title="通知设置"
@@ -123,6 +453,7 @@ const NAVIGATIONMENU_PROPS: ApiTableRow[] = [
 ];
 
 const DROPDOWNMENU_PROPS: ApiTableRow[] = [
+  { attr: "glide", type: "boolean", defaultValue: "false", description: "让高亮背景跟随当前菜单项移动，遵循减少动态效果设置。" },
   { attr: "trigger", type: "ReactElement", defaultValue: "—", description: "打开菜单的元素，需要把 ref 和属性传到 DOM 上（Button、IconTrigger、原生 button 都可以）。" },
   { attr: "items", type: "DropdownMenuEntry[]", defaultValue: "—", description: "普通项 { label, icon?, description?, shortcut?, danger?, disabled?, href?, onSelect? }；另有 checkbox、submenu、group、divider 四种 type。" },
   { attr: "side / align", type: "'top' | 'bottom' | 'left' | 'right' / 'start' | 'center' | 'end'", defaultValue: "'bottom' / 'start'", description: "弹出方向和对齐；空间不够时自动翻转。" },
@@ -132,6 +463,7 @@ const DROPDOWNMENU_PROPS: ApiTableRow[] = [
 ];
 
 const CONTEXTMENU_PROPS: ApiTableRow[] = [
+  { attr: "areaLabel", type: "string", defaultValue: "—", description: "可聚焦区域的无障碍名称。" },
   { attr: "children", type: "ReactNode", defaultValue: "—", description: "右键或长按的区域。" },
   { attr: "items", type: "DropdownMenuEntry[]", defaultValue: "—", description: "同 DropdownMenu。" },
   { attr: "areaClassName", type: "string", defaultValue: "—", description: "区域容器的 class。" },
@@ -242,13 +574,14 @@ export default function MenuCasePage() {
               ]}
             />
           </DocExample>
-          <DocExample id="dropdownmenu" title="DropdownMenu" summary="按钮展开的操作菜单，支持子菜单、分组、勾选和快捷键提示，键盘可全程操作。" code={CODE_DROPDOWNMENU_USAGE} minHeight={180}>
+          <DocExample id="filtermenu" title="分组筛选（FilterMenu）" summary="展开分组勾选多个条件。上下键移动，左右键收起或展开，回车切换选项。可单独移除标签或全部清除。" code={CODE_FILTER} minHeight={390}>
+            <FilterMenuDemo />
+          </DocExample>
+          <DocExample id="dropdownmenu" title="DropdownMenu" summary="按方向键或输入首字定位操作。右侧快捷键仅作提示。运行和通知在本页模拟，副本链接仅在当前页面状态下有效。" code={CODE_DROPDOWNMENU_USAGE} minHeight={180}>
             <DropdownMenuDemo />
           </DocExample>
-          <DocExample id="contextmenu" title="ContextMenu" summary="在区域上右键（触屏长按）弹出菜单。" code={CODE_CONTEXTMENU_USAGE} minHeight={180}>
-            <ContextMenu items={[{ label: "复制", icon: <CopyBoldDuotone size={20} /> }, { label: "重命名", icon: <PenNewSquareBoldDuotone size={20} /> }, { type: "divider" }, { label: "删除", icon: <TrashBinTrashBoldDuotone size={20} />, danger: true }]} areaClassName="flex h-32 w-full max-w-sm items-center justify-center rounded-2xl border border-dashed border-fg-grey-300 text-sm text-fg-grey-700">
-              在这里点右键
-            </ContextMenu>
+          <DocExample id="contextmenu" title="ContextMenu" summary="在文件上右键、长按或按 Shift+F10。可预览、下载或复制示例链接。菜单快捷键仅作提示，文件变更仅在当前页面生效。" code={CODE_CONTEXTMENU_USAGE} minHeight={180}>
+            <ContextMenuDemo />
           </DocExample>
           <DocExample id="menubar" title="Menubar" summary="桌面应用式菜单栏，打开一个后左右键或悬停切换。" code={CODE_MENUBAR_USAGE} minHeight={180}>
             <MenubarDemo />
@@ -263,6 +596,12 @@ export default function MenuCasePage() {
               { label: "文档", href: "#navigationmenu" },
             ]} />
           </DocExample>
+          <DocExample id="digest" apiId="popover" title="摘要排期（Popover）" summary="选择发送频率并保存。取消、按 Esc 或点击浮层外均放弃本次更改。" code={CODE_DIGEST} minHeight={340}>
+            <DigestDemo />
+          </DocExample>
+          <DocExample id="profilemenu" title="个人菜单（ProfileMenu）" summary="账户操作仅在当前示例演示。按下一步更新资料进度，完成后可重新演示。" code={CODE_PROFILE} minHeight={410}>
+            <ProfileDemo />
+          </DocExample>
           <DocExample id="popover" title="Popover" summary="点开的小浮层，放一组设置或说明。" code={CODE_POPOVER_USAGE} minHeight={180}>
             <PopoverDemo />
           </DocExample>
@@ -275,8 +614,24 @@ export default function MenuCasePage() {
         <ApiBlock id="dropdownpanel" title="DropdownPanel" rows={DROPDOWN_PROPS} />
         <ApiBlock id="icontrigger" title="IconTrigger" rows={ICONTRIGGER_PROPS} />
         <ApiBlock id="kebabmenu" title="KebabMenu" rows={KEBAB_PROPS} />
+        <ApiBlock id="filtermenu" title="FilterMenu" rows={[
+          { attr: "groups", type: "FilterMenuGroup[]", defaultValue: "—", description: "每组提供 id、label、options。选项 value 全局唯一，label 为名称，可选 chipLabel 和 disabled。" },
+          { attr: "value / onChange", type: "string[] / (next: string[]) => void", defaultValue: "—", description: "当前勾选值和更新回调。清除时保留禁选项。" },
+          { attr: "defaultExpanded", type: "string[]", defaultValue: "首组", description: "初始展开的组标识。" },
+          { attr: "disabled", type: "boolean", defaultValue: "false", description: "禁用所有操作。" },
+          { attr: "locale", type: "'zh' | 'en'", defaultValue: "'zh'", description: "内置文案语言。" },
+        ]} />
         <ApiBlock id="dropdownmenu" title="DropdownMenu" rows={DROPDOWNMENU_PROPS} />
         <ApiBlock id="contextmenu" title="ContextMenu" rows={CONTEXTMENU_PROPS} />
+        <ApiBlock id="profilemenu" title="ProfileMenu" rows={[
+          { attr: "name", type: "string", defaultValue: "—", description: "用户名称。" },
+          { attr: "email", type: "string", defaultValue: "—", description: "账户邮箱。" },
+          { attr: "trigger", type: "ReactElement", defaultValue: "—", description: "传入头像按钮即可作为下拉浮层使用。上下键、Home 和 End 在操作间移动。" },
+          { attr: "motion", type: "'auto' | 'none'", defaultValue: "'auto'", description: "进度条首次进入视口时填充，跟随系统减少动态效果设置。" },
+          { attr: "avatar", type: "ReactNode", defaultValue: "—", description: "自定义头像。" },
+          { attr: "items", type: "ProfileMenuProps['items']", defaultValue: "—", description: "每项提供唯一标签和 onSelect，可加图标和角标。" },
+          { attr: "setup", type: "ProfileMenuProps['setup']", defaultValue: "—", description: "完成数、总数和下一步操作。全部完成后隐藏下一步。" },
+        ]} />
         <ApiBlock id="popover" title="Popover" rows={POPOVER_PROPS} />
         <ApiBlock id="popconfirm" title="Popconfirm" rows={POPCONFIRM_PROPS} />
         <ApiBlock id="menubar" title="Menubar" rows={MENUBAR_PROPS} />
@@ -286,21 +641,167 @@ export default function MenuCasePage() {
   );
 }
 
-function DropdownMenuDemo() {
-  const [showOwner, setShowOwner] = useState(true);
-  return (
-    <DropdownMenu
-      trigger={<Button variant="secondary">操作</Button>}
+function ContextMenuDemo() {
+  const [samples] = useState(() => [
+    { name: "工单周报.md", folder: "智能体", text: "# 本周工单\n已解决 42 项，待跟进 3 项。" },
+    { name: "export.ts", folder: "智能体", text: "export const ticketCount = 45;" },
+    { name: "费用明细.csv", folder: "评估", text: "项目,费用（元）\n模型调用,320\n存储,48" },
+    { name: "模型延迟.csv", folder: "实验", text: "模型,延迟（毫秒）\nAtlas,820\nScout,630" },
+  ]);
+  type FileRow = (typeof samples)[number];
+  const [files, setFiles] = useState(samples);
+  const [preview, setPreview] = useState<FileRow | null>(null);
+  const [pinned, setPinned] = useState<string[]>([]);
+  const [message, setMessage] = useState("右键、长按或按 Shift+F10 查看操作");
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get("sample");
+    if (!name || window.location.hash !== "#contextmenu") return;
+    const original = samples.find(item => item.name === name.replace(/ 副本 [1-9][0-9]{0,5}(?=\.[^.]+$)/, ""));
+    if (!original) return;
+    const frame = requestAnimationFrame(() => {
+      const file = { ...original, name };
+      if (original.name !== name) setFiles([...samples, file]);
+      setPreview(file);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [samples]);
+  function removeFile(file: FileRow) {
+    setFiles(prev => prev.filter(item => item !== file));
+    setPinned(prev => prev.filter(name => name !== file.name));
+    if (preview?.name === file.name) setPreview(null);
+  }
+  function download(file: FileRow) {
+    const type = file.name.endsWith(".csv") ? "text/csv" : "text/plain";
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([file.text], { type: type + ";charset=utf-8" }));
+    link.download = file.name;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    setMessage("已请求下载 " + file.name);
+  }
+  async function copyLink(file: FileRow) {
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.searchParams.set("sample", file.name);
+    url.hash = "contextmenu";
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setMessage("已复制链接 · " + file.name);
+    } catch {
+      setMessage("请手动复制链接 " + url.href);
+    }
+  }
+  function duplicate(file: FileRow) {
+    let i = 1;
+    let name: string;
+    do {
+      name = file.name.replace(/( 副本 [0-9]+)?(\.[^.]+)$/, " 副本 " + i++ + "$2");
+    } while (files.some(item => item.name === name));
+    setFiles([...files, { ...file, name }]);
+    setMessage("已创建 " + name);
+  }
+  const ordered = [...files].sort((a,b) => Number(pinned.includes(b.name)) - Number(pinned.includes(a.name)));
+  return <div className="w-full max-w-sm space-y-2 text-sm text-fg-black">
+    <div className="flex justify-between text-xs">
+      <strong>文件 · {files.length}</strong>
+      <button type="button" className="underline" onClick={() => {
+        setFiles(samples);
+        setPinned([]);
+        setPreview(null);
+        setMessage("已重置示例");
+      }}>重置</button>
+    </div>
+    {ordered.map(file => <ContextMenu key={file.name} areaLabel={file.name}
+      areaClassName="flex items-center gap-3 rounded-lg p-2 hover:bg-fg-grey-50 data-popup-open:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-blue"
       items={[
-        { label: "编辑", icon: <PenNewSquareBoldDuotone size={20} />, shortcut: "⌘E" },
-        { label: "创建副本", icon: <CopyBoldDuotone size={20} /> },
-        { type: "submenu", label: "移动到", icon: <HomeBoldDuotone size={20} />, items: [{ label: "项目 A" }, { label: "项目 B" }] },
-        { type: "group", label: "显示", items: [{ type: "checkbox", label: "负责人", checked: showOwner, onCheckedChange: setShowOwner }] },
+        { label: "打开", icon: <FileTextLinear size={18} />, shortcut: "⌘O",
+          onSelect: () => { setPreview(file); setMessage("预览 · " + file.name); } },
+        { label: "下载", icon: <DownloadLinear size={18} />, onSelect: () => download(file) },
+        { label: "复制链接", icon: <LinkLinear size={18} />, shortcut: "⌘L", onSelect: () => copyLink(file) },
+        { label: "创建副本", icon: <CopyBoldDuotone size={18} />, shortcut: "⌘D", onSelect: () => duplicate(file) },
         { type: "divider" },
-        { label: "删除", icon: <TrashBinTrashBoldDuotone size={20} />, danger: true },
-      ]}
-    />
-  );
+        { type: "submenu", label: "移动到", icon: <FolderLinear size={18} />, items: ["归档", "草稿"].map(folder => ({
+          label: folder, onSelect: () => { removeFile(file); setMessage(file.name + " 已移到" + folder); },
+        })) },
+        { type: "checkbox", label: "置顶", icon: <PinLinear size={18} />, checked: pinned.includes(file.name),
+          onCheckedChange: checked => setPinned(checked ? [...pinned, file.name] : pinned.filter(name => name !== file.name)) },
+        { type: "divider" },
+        { label: "删除", danger: true, icon: <TrashBinTrashBoldDuotone size={18} />,
+          onSelect: () => { removeFile(file); setMessage("已移除 " + file.name); } },
+      ]}>
+      <span className="shrink-0 rounded-md bg-fg-grey-100 p-1.5"><FileTextLinear size={18} /></span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate">{file.name}</span>
+        <span className="block text-xs text-fg-grey-700">{file.folder} · {new TextEncoder().encode(file.text).length} B</span>
+      </span>
+      {pinned.includes(file.name) && <span className="shrink-0 text-xs">已置顶</span>}
+    </ContextMenu>)}
+    {preview && <div className="rounded-lg bg-fg-grey-50 p-3">
+      <div className="flex justify-between gap-2 text-xs">
+        <strong className="truncate">{preview.name}</strong>
+        <button type="button" className="shrink-0 underline" onClick={() => { setPreview(null); setMessage("已关闭预览"); }}>关闭预览</button>
+      </div>
+      <pre className="mt-2 text-xs whitespace-pre-wrap wrap-anywhere">{preview.text}</pre>
+    </div>}
+    <p role="status" className="text-xs text-fg-grey-800 wrap-anywhere">{message}</p>
+  </div>;
+}
+
+function DropdownMenuDemo() {
+  const initial = [
+    { id: 3, name: "夜间巡检", duration: 362, notify: true, folder: "运维" },
+    { id: 2, name: "文档同步", duration: 128, notify: false, folder: "资料" },
+    { id: 1, name: "更新日志", duration: 708, notify: false, folder: "研发" },
+  ];
+  const [runs, setRuns] = useState(initial);
+  const [sort, setSort] = useState("最新");
+  const [notice, setNotice] = useState("选择一条记录查看操作");
+  const ordered = [...runs].sort((a, b) => sort === "最新" ? b.id - a.id : b.duration - a.duration);
+  const update = (id: number, patch: Partial<typeof initial[number]>) =>
+    setRuns(prev => prev.map(item => item.id === id ? { ...item, ...patch } : item));
+  return <div className="w-full max-w-md space-y-2 text-sm text-fg-black">
+    <div className="flex items-center justify-between text-xs">
+      <strong>运行记录 · {runs.length}</strong>
+      <DropdownMenu glide align="end" trigger={<button type="button" className="rounded-md p-2">排序 · {sort} ⌄</button>}
+        items={["最新", "耗时最长"].map(label => ({ label, onSelect: () => setSort(label) }))} />
+    </div>
+    {ordered.map(run => <div key={run.id} id={"run-" + run.id} className="flex items-center gap-2 rounded-lg bg-fg-grey-50 p-3 target:outline-2 target:outline-fg-blue">
+      <HomeBoldDuotone size={20} />
+      <div className="min-w-0 flex-1">
+        <p className="truncate">{run.name}</p>
+        <p className="text-xs text-fg-grey-800">{run.folder} · {Math.floor(run.duration / 60)} 分 {run.duration % 60} 秒{run.notify && " · 已开启通知"}</p>
+      </div>
+      <DropdownMenu glide align="end" trigger={<button type="button" aria-label={run.name + "的操作"} className="rounded-md p-2 hover:bg-fg-grey-200"><MenuDotsBold size={18} /></button>}
+        items={[
+          { label: "重新运行", icon: <RefreshLinear size={18} />, shortcut: "⌘R", onSelect: () => setNotice("已模拟重新运行 " + run.name) },
+          { label: "创建副本", icon: <CopyBoldDuotone size={18} />, shortcut: "⌘D", onSelect: () => {
+            const id = Math.max(...runs.map(r => r.id)) + 1;
+            setRuns([...runs, { ...run, id, name: run.name + " 副本" }]);
+            setNotice("已创建副本");
+          } },
+          { label: "复制链接", icon: <LinkLinear size={18} />, shortcut: "⌘L", onSelect: async () => {
+            const url = new URL(window.location.href);
+            url.hash = "run-" + run.id;
+            try { await navigator.clipboard.writeText(url.href); setNotice("已复制链接"); }
+            catch { setNotice(url.href); }
+          } },
+          { type: "divider" },
+          { type: "submenu", label: "移动到", icon: <HomeBoldDuotone size={18} />, items: ["运维", "资料", "研发"].map(folder => ({
+            label: folder, disabled: folder === run.folder, onSelect: () => { update(run.id, { folder }); setNotice("已移到" + folder); },
+          })) },
+          { type: "checkbox", label: "完成时通知", icon: <BellBoldDuotone size={18} />, checked: run.notify,
+            onCheckedChange: notify => update(run.id, { notify }) },
+          { type: "divider" },
+          { label: "删除记录", danger: true, icon: <TrashBinTrashBoldDuotone size={18} />, onSelect: () => {
+            setRuns(runs.filter(r => r.id !== run.id));
+            setNotice("已删除 " + run.name);
+          } },
+        ]} />
+    </div>)}
+    <div className="flex justify-between gap-2 text-xs text-fg-grey-800">
+      <p role="status" className="min-w-0 wrap-anywhere">{notice}</p>
+      <button type="button" className="shrink-0 underline" onClick={() => { setRuns(initial); setSort("最新"); setNotice("已重置示例"); }}>重置</button>
+    </div>
+  </div>;
 }
 
 function PopoverDemo() {

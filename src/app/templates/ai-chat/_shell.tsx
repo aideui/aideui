@@ -26,6 +26,20 @@ import { PROJECTS, THREADS } from "./_data";
 
 export const BASE = "/templates/ai-chat";
 
+const workspacePages = [
+  ["overview", "工作台", WidgetLinear],
+  ["start", "助手首页", ChatRoundLineLinear],
+  ["double-sidebar", "项目会话", FolderLinear],
+  ["agents", "创意团队", ChatRoundLineLinear],
+  ["agent-run", "多智能体执行", ChatRoundLineLinear],
+  ["progress", "任务进展", ClockCircleLinear],
+  ["run", "运行详情", ClockCircleLinear],
+  ["spend-planner", "费用规划", WidgetLinear],
+  ["revenue-analyst", "营收分析", WidgetLinear],
+  ["workflow-builder", "流程搭建", WidgetLinear],
+  ["fix-connection", "修复连接", WidgetLinear],
+] as const;
+
 const SidebarContext = createContext<{ sidebarOpen: boolean; setSidebarOpen: (open: boolean) => void }>({ sidebarOpen: true, setSidebarOpen: () => undefined });
 
 export const useSidebar = () => useContext(SidebarContext);
@@ -36,11 +50,11 @@ export function AiChatShell({ children }: { children: ReactNode }) {
   const mobile = useTemplateMobile();
   const [desktopOpen, setDesktopOpen] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const sidebarOpen = !mobile && desktopOpen;
+  const pathname = usePathname();
+  const sidebarOpen = !mobile && desktopOpen && pathname !== BASE + "/double-sidebar";
   const setSidebarOpen = mobile ? setDrawerOpen : setDesktopOpen;
   if (!mobile && drawerOpen) setDrawerOpen(false);
   const router = useRouter();
-  const pathname = usePathname();
   const params = useSearchParams();
   const activeThread = pathname === BASE ? params.get("thread") ?? (params.get("new") ? null : "hero") : null;
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ website: true, console: true });
@@ -78,6 +92,12 @@ export function AiChatShell({ children }: { children: ReactNode }) {
         <NavRow icon={<ClockCircleLinear size={18} />} label="自动化" onClick={() => navigate(`${BASE}/automations`)} active={pathname === `${BASE}/automations`} />
       </nav>
       <div className="mt-5 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2 pb-4">
+        <section className="flex flex-col gap-0.5">
+          <SectionLabel>助手</SectionLabel>
+          {workspacePages.map(([id, label, Icon]) => (
+            <NavRow key={id} icon={<Icon size={18} />} label={label} onClick={() => navigate(BASE + "/" + id)} active={pathname === BASE + "/" + id} />
+          ))}
+        </section>
         <section className="flex flex-col gap-0.5">
           <SectionLabel>项目</SectionLabel>
           {PROJECTS.map((project) => {
@@ -157,6 +177,7 @@ export function AiChatShell({ children }: { children: ReactNode }) {
             ...threads.map((thread) => ({ id: `thread:${thread.id}`, label: thread.title, group: "对话", hint: thread.updated, icon: <ChatRoundLineLinear size={16} /> })),
             ...PROJECTS.map((project) => ({ id: `project:${project.id}`, label: project.name, group: "项目", icon: <FolderLinear size={16} /> })),
             { id: "page:plugins", label: "插件", group: "页面", icon: <WidgetLinear size={16} /> },
+            ...workspacePages.map(([id, label, Icon]) => ({ id: "page:" + id, label, group: "页面", icon: <Icon size={16} /> })),
             { id: "page:automations", label: "自动化", group: "页面", icon: <ClockCircleLinear size={16} /> },
           ]}
           onSelect={(item) => {

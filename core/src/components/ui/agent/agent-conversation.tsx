@@ -19,6 +19,7 @@ import {
   RefreshLinear,
   StarsLinear,
   WidgetLinear,
+  StopBold,
 } from "../../../icons";
 import { useReducedMotion } from "../../../internal/motion";
 import type { MotionPreference } from "../../../lib/motion";
@@ -144,6 +145,12 @@ export type MessageActionsProps = {
   /** Text copied by the copy action; omit to hide copy. */
   copyText?: string;
   onRetry?: () => void;
+  retrying?: boolean;
+  /** A controlled read-aloud action. The host owns playback. */
+  onReadChange?: (reading: boolean) => void;
+  reading?: boolean;
+  /** Wait for explicit submission instead of sending on first selection. */
+  confirmReason?: boolean;
   onFeedback?: (value: MessageFeedback) => void;
   feedback?: MessageFeedback;
   /** Regenerated replies: shows "2/3" with previous and next. `current` is 0-based. */
@@ -162,15 +169,19 @@ export type MessageActionsProps = {
  * Copy, edit, regenerate with a version switcher, and thumbs feedback with reasons for a reply.
  * Each action renders only when wired.
  */
-export function MessageActions({ copyText, onRetry, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons = [], onFeedbackReason, locale = "zh", labels = {}, className }: MessageActionsProps) {
+export function MessageActions({ copyText, onRetry, retrying, reading, onReadChange, confirmReason, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons = [], onFeedbackReason, locale = "zh", labels = {}, className }: MessageActionsProps) {
   const [copied, setCopied] = useState(false);
   const [local, setLocal] = useState<MessageFeedback>(null);
+  const [reason, setReason] = useState("");
+  const readLabel = reading ? pick(locale, "停止朗读", "Stop reading") : pick(locale, "朗读", "Read aloud");
   const [reasonSent, setReasonSent] = useState<string>();
   const feedback = controlled === undefined ? local : controlled;
   const text = { copy: pick(locale, "复制", "Copy"), copied: pick(locale, "已复制", "Copied"), retry: pick(locale, "重新生成", "Regenerate"), up: pick(locale, "有帮助", "Helpful"), down: pick(locale, "没帮助", "Not helpful"), edit: pick(locale, "编辑", "Edit"), previous: pick(locale, "上一版", "Previous version"), next: pick(locale, "下一版", "Next version"), ...labels };
   const button = "inline-flex size-8 items-center justify-center rounded-lg text-fg-grey-700 transition-colors hover:bg-fg-grey-100 hover:text-fg-black aria-pressed:text-fg-blue";
 
   const vote = (value: Exclude<MessageFeedback, null>) => {
+    setReason("");
+    setReasonSent(undefined);
     const next = feedback === value ? null : value;
     if (controlled === undefined) setLocal(next);
     onFeedback?.(next);
@@ -178,7 +189,7 @@ export function MessageActions({ copyText, onRetry, onFeedback, feedback: contro
 
   return (
     <div className={cn("-ml-1.5 flex flex-col gap-1.5", className)}>
-      <div className="flex items-center gap-0.5">
+      <div className="flex flex-wrap items-center gap-0.5">
         {versions && versions.total > 1 && (
           <span className="mr-1 inline-flex items-center text-xs tabular-nums text-fg-grey-700">
             <button type="button" aria-label={text.previous} disabled={versions.current <= 0} onClick={() => versions.onChange(versions.current - 1)} className={cn(button, "size-6 disabled:opacity-40")}><AltArrowLeftLinear size={14} color="currentColor" /></button>
@@ -198,8 +209,8 @@ export function MessageActions({ copyText, onRetry, onFeedback, feedback: contro
           </button>
         )}
         {onRetry && (
-          <button type="button" aria-label={text.retry} title={text.retry} className={button} onClick={onRetry}>
-            <RefreshLinear size={16} color="currentColor" />
+          <button type="button" aria-label={text.retry} title={text.retry} className={button} disabled={retrying} aria-busy={retrying} onClick={onRetry}>
+            <RefreshLinear className={retrying ? "motion-safe:animate-spin" : undefined} size={16} color="currentColor" />
           </button>
         )}
         {onFeedback && (
@@ -212,14 +223,31 @@ export function MessageActions({ copyText, onRetry, onFeedback, feedback: contro
             </TogglePrimitive>
           </>
         )}
+        {onReadChange && (
+          <button type="button" className={button} aria-label={readLabel} title={readLabel} aria-pressed={!!reading} onClick={() => onReadChange(!reading)}>
+            {reading ? <StopBold size={16} color="currentColor" /> : (
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 9h4l5-4v14l-5-4H3z" />
+                <path d="M16 9q2 3 0 6M19 6q4 6 0 12" />
+              </svg>
+            )}
+          </button>
+        )}
       </div>
       {feedback === "down" && feedbackReasons.length > 0 && onFeedbackReason && (
         reasonSent
           ? <p role="status" className="pl-1.5 text-xs text-fg-grey-700">{pick(locale, "收到，谢谢反馈", "Thanks for the feedback")}</p>
-          : <div className="flex flex-wrap gap-1 pl-1.5">
-              {feedbackReasons.map(reason => (
-                <button key={reason} type="button" onClick={() => { setReasonSent(reason); onFeedbackReason(reason); }} className="rounded-full border border-fg-grey-200 px-2.5 py-0.5 text-xs text-fg-grey-900 hover:border-accent hover:text-accent">{reason}</button>
+          : <div className="flex flex-wrap items-center gap-1.5 pl-1.5">
+              {confirmReason && <p className="w-full text-sm font-medium text-fg-black">{pick(locale, "哪里需要改进？", "What went wrong?")}</p>}
+              {feedbackReasons.map(option => (
+                <button key={option} type="button" aria-pressed={confirmReason ? option === reason : undefined}
+                  onClick={() => {
+                    if (confirmReason) setReason(option === reason ? "" : option);
+                    else { setReasonSent(option); onFeedbackReason(option); }
+                  }} className="rounded-full border border-fg-grey-200 px-2.5 py-1 text-xs text-fg-grey-900 hover:border-accent aria-pressed:border-accent aria-pressed:text-accent">{option}</button>
               ))}
+              {confirmReason && <button type="button" disabled={!reason} className="ml-auto rounded-lg bg-fg-black px-3 py-1 text-xs text-white disabled:opacity-40"
+                onClick={() => { setReasonSent(reason); onFeedbackReason(reason); }}>{pick(locale, "发送", "Send")}</button>}
             </div>
       )}
     </div>

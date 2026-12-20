@@ -6,6 +6,7 @@ import { StarsLinear } from "@aideui/core/icons";
 import { PageHeading, Section } from "../components/_shared";
 import { AgentApi } from "./_kit/_agent-api";
 import { AgentPreview } from "./_kit/_agent-entries";
+import { ChatComposerDemo } from "./_kit/_chat-composer-demo";
 import { ChatInputBarCases } from "./_kit/_chat-input-bar-cases";
 import { ChatInputBarDocs } from "./_kit/_chat-input-bar-docs";
 import { ComposerCases } from "./_kit/_composer-cases";
@@ -52,7 +53,7 @@ export function AgentEntryView({ slug, note }: { slug: string; note?: string }) 
         <PageHeading title={entry.title} hint={entry.summary} />
       </div>
       <Section title="演示"><AgentPreview slug={slug} /></Section>
-      {slug === "chat-input-bar" && <><ChatInputBarDocs /><ChatInputBarCases /></>}
+      {slug === "chat-input-bar" && <><Section title="工作区输入框"><ChatComposerDemo /></Section><ChatInputBarDocs /><ChatInputBarCases /></>}
       {slug === "composer" && <ComposerCases />}
       {note && <Section title="什么时候用"><Note markdown={note} /></Section>}
       {entry.apis.length > 0 && <Section title="API">{entry.apis.map(name => <AgentApi key={name} name={name} />)}</Section>}

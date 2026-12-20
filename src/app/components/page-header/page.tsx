@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 
 import { DemoPageHeader } from "./ask-ai-example";
@@ -32,6 +33,42 @@ const CODE_HEADER_TITLE = `<PageHeader
   datePickerLabel="Mar 2026"
   primaryAction={{ label: "新建项目", onClick: () => {} }}
 />`;
+
+const CODE_RUNPATH = `"use client";
+import { useState } from "react";
+import { Breadcrumbs } from "@aideui/core";
+
+export default function RunPathDemo() {
+  const path = ["北辰", "智能体", "支持助手", "运行记录", "运行 #4821 · 汇总第三季度客服工单并排查导出超时"];
+  const [current, setCurrent] = useState(path.length - 1);
+  return <div className="w-full max-w-md rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
+    <Breadcrumbs ariaLabel="运行路径" color="black" maxItems={3} itemsAfterCollapse={2} maxItemWidth={200}
+      items={path.slice(0, current + 1).map((label, i) => ({ label, onClick: () => setCurrent(i) }))} />
+    <div className="mt-3 min-h-24 border-t border-fg-grey-200 pt-4" aria-live="polite">
+      <strong>{path[current]}</strong>
+      {current === path.length - 1
+        ? <p className="mt-1 text-xs text-fg-grey-800">4 分钟前完成 · 调用了 22 次工具</p>
+        : <button type="button" className="mt-2 block cursor-pointer text-xs underline"
+            onClick={() => setCurrent(path.length - 1)}>查看运行 #4821</button>}
+    </div>
+  </div>;
+}`;
+
+function RunPathDemo() {
+  const path = ["北辰", "智能体", "支持助手", "运行记录", "运行 #4821 · 汇总第三季度客服工单并排查导出超时"];
+  const [current, setCurrent] = useState(path.length - 1);
+  return <div className="w-full max-w-md rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
+    <Breadcrumbs ariaLabel="运行路径" color="black" maxItems={3} itemsAfterCollapse={2} maxItemWidth={200}
+      items={path.slice(0, current + 1).map((label, i) => ({ label, onClick: () => setCurrent(i) }))} />
+    <div className="mt-3 min-h-24 border-t border-fg-grey-200 pt-4" aria-live="polite">
+      <strong>{path[current]}</strong>
+      {current === path.length - 1
+        ? <p className="mt-1 text-xs text-fg-grey-800">4 分钟前完成 · 调用了 22 次工具</p>
+        : <button type="button" className="mt-2 block cursor-pointer text-xs underline"
+            onClick={() => setCurrent(path.length - 1)}>查看运行 #4821</button>}
+    </div>
+  </div>;
+}
 
 const CODE_BREADCRUMB_USAGE = `<Breadcrumbs
   items={[
@@ -73,6 +110,7 @@ const HEADER_PROPS: ApiTableRow[] = [
 ];
 
 const BREADCRUMB_PROPS: ApiTableRow[] = [
+  { attr: "maxItemWidth", type: "number", defaultValue: "—", description: "可见路径项的最大宽度（像素）。截断时保留完整标题。" },
   { attr: "items", type: "{ label, href?, onClick? }[]", defaultValue: "—", description: "面包屑链路。最后一项自动渲染为灰色当前页。" },
   { attr: "color", type: "'purple' | 'blue' | 'black'", defaultValue: "'blue'", description: "非末项链接颜色。" },
   { attr: "maxItems", type: "number", defaultValue: "—", description: "折叠阈值，不是最多显示几项：路径项数超过它时，显示首部 itemsBeforeCollapse 项 +「…」+ 尾部 itemsAfterCollapse 项，「…」点开是被折叠项的下拉菜单。折叠藏不掉任何项时照常全部显示；不传则全部显示。" },
@@ -136,6 +174,9 @@ export default function PageHeaderCasePage() {
 
       <Section title="例子" description="面包屑标出从首页到当前页的路径。">
         <ExampleGrid>
+          <DocExample id="runpath" apiId="breadcrumbs" title="运行路径" summary="展开省略号返回中间层级。长标题最多显示 200 像素，悬停可查看全名。" code={CODE_RUNPATH} minHeight={240}>
+            <RunPathDemo />
+          </DocExample>
           <DocExample id="breadcrumbs" title="Breadcrumbs" summary="最后一项是当前页，前面的项可以返回。" code={CODE_BREADCRUMB_USAGE}>
             <Breadcrumbs items={breadcrumbItems} />
           </DocExample>

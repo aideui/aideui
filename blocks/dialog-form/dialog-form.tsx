@@ -101,7 +101,7 @@ export function DialogForm({ departments = defaultDepartments, className = "" }:
   ];
 
   return <div className={`flex min-w-0 flex-col gap-5 ${className}`}>
-    <PageTitleToolbar title="部门管理" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "系统管理", href: "#settings" }, { label: "部门管理" }]} />} actions={<Button color="blue" iconLeft={<PlusIcon size={16} />} onClick={() => setEditing({ title: "新增部门", draft: emptyDraft })}>新增部门</Button>} />
+    <PageTitleToolbar title="部门管理" breadcrumbs={<Breadcrumbs color="blue" items={[{ label: "系统管理" }, { label: "部门管理" }]} />} actions={<Button color="blue" iconLeft={<PlusIcon size={16} />} onClick={() => setEditing({ title: "新增部门", draft: emptyDraft })}>新增部门</Button>} />
     <Toolbar left={<ToolbarSearchInput ariaLabel="搜索部门" placeholder="搜索部门或负责人" value={query} onChange={setQuery} />} right={notice ? <span className="text-sm text-fg-green-700">{notice}</span> : undefined} />
     <DataTable columns={columns} rows={rows} getRowKey={row => row.id} tableMinWidth={860} />
     {editing ? <DepartmentDialog key={editing.id ?? editing.title} title={editing.title} list={list} initial={editing.draft} onClose={() => setEditing(null)} onSave={save} /> : null}

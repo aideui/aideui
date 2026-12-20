@@ -36,13 +36,14 @@ export interface IntegrationsDirectoryProps {
 export function IntegrationsDirectory({ integrations = defaultIntegrations, onConnect, className }: IntegrationsDirectoryProps) {
   const [items, setItems] = useState(integrations);
   const [category, setCategory] = useState("全部");
+  const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
   const [failed, setFailed] = useState<Set<string>>(new Set());
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach(timer => window.clearTimeout(timer)), []);
   const categories = ["全部", "已连接", ...Array.from(new Set(items.map(item => item.category)))];
   const count = (name: string) => name === "全部" ? items.length : name === "已连接" ? items.filter(item => item.state === "connected").length : items.filter(item => item.category === name).length;
-  const visible = items.filter(item => (category === "全部" || (category === "已连接" ? item.state === "connected" : item.category === category)) && `${item.name} ${item.description}`.includes(query.trim()));
+  const visible = items.filter(item => (status==="all" || item.state===status || (status==="available" && item.state==="connecting")) && (category === "全部" || (category === "已连接" ? item.state === "connected" : item.category === category)) && `${item.name} ${item.description}`.toLowerCase().includes(query.trim().toLowerCase()));
   const setState = (id: string, state: IntegrationState) => setItems(current => current.map(item => item.id === id ? { ...item, state } : item));
 
   async function toggle(item: Integration) {
@@ -66,18 +67,24 @@ export function IntegrationsDirectory({ integrations = defaultIntegrations, onCo
     timers.current.push(window.setTimeout(() => setState(item.id, "connected"), 1200));
   }
 
-  return <div className={cn("grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[200px_minmax(0,1fr)]", className)}>
+  return <section aria-label="集成目录" className={cn("grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[200px_minmax(0,1fr)]", className)}>
     <Panel variant="template" title="分类">
-      <ul className="flex flex-col gap-1">{categories.map(name => <li key={name}><Button variant="unstyled" type="button" aria-current={name === category ? "true" : undefined} className={cn("flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors", name === category ? "bg-fg-blue-50 font-semibold text-fg-blue" : "text-fg-grey-700 hover:bg-fg-grey-50")} onClick={() => setCategory(name)}><span>{name}</span><span className="tabular-nums">{count(name)}</span></Button></li>)}</ul>
+      <ul className="flex flex-col gap-1">{categories.map(name => <li key={name}><Button variant="unstyled" type="button" aria-current={name === category ? "true" : undefined} className={cn("flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors", name === category ? "bg-fg-blue-50 font-semibold text-fg-blue" : "text-fg-grey-700 hover:bg-fg-grey-50")} onClick={() => {setCategory(name);if(name==="已连接")setStatus("all");}}><span>{name}</span><span className="tabular-nums">{count(name)}</span></Button></li>)}</ul>
     </Panel>
     <div className="flex min-w-0 flex-col gap-4">
-      <ToolbarSearchInput className="w-full sm:w-80" value={query} onChange={setQuery} placeholder="搜索应用或能力" />
-      {visible.length ? <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">{visible.map(item => <li key={item.id} className="flex flex-col gap-3 rounded-card border border-fg-grey-200 bg-background p-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex-1 basis-44"><ToolbarSearchInput className="w-full" value={query} onChange={setQuery} placeholder="搜索应用或能力" /></div>
+        <select aria-label="连接状态" className="rounded-lg border border-fg-grey-200 bg-background px-2 py-2 text-sm" value={status} onChange={e=>{setStatus(e.target.value);if(category==="已连接")setCategory("全部")}}>
+          <option value="all">全部状态</option><option value="available">未连接</option><option value="connected">已连接</option>
+        </select>
+      </div>
+      <output className="text-sm text-fg-grey-600">{visible.length} 个应用 · 共 {count("已连接")} 个已连接</output>
+      {visible.length ? <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">{visible.map(item => <li key={item.id} className="flex flex-col gap-3 rounded-card border border-fg-grey-200 bg-background p-5 motion-safe:animate-[forge-fade-up_320ms_ease-out]">
         <div className="flex items-center gap-3"><span className={cn("grid size-11 place-items-center rounded-xl text-base font-semibold", item.tone)}>{item.initial}</span><div className="min-w-0 flex-1"><p className="truncate text-base font-semibold text-fg-black">{item.name}</p><p className="text-xs text-fg-grey-700">{item.category}</p></div>{item.state === "connected" && <StatusBadge label="已连接" color="green" variant="soft" />}</div>
         <p className="line-clamp-2 min-h-12 text-sm leading-6 text-fg-grey-700">{item.description}</p>
         {failed.has(item.id) && <p role="alert" className="text-xs text-fg-red">{item.name} 连接失败，请重试</p>}
-        <Button size="sm" variant={item.state === "available" ? "primary" : "tertiary"} disabled={item.state === "connecting"} onClick={() => toggle(item)}>{item.state === "connecting" ? "连接中…" : item.state === "connected" ? "断开连接" : "连接"}</Button>
+        <Button size="sm" variant={item.state === "available" ? "primary" : "tertiary"} loading={item.state === "connecting"} loadingLabel="连接中…" className={cn("mt-auto self-start motion-safe:transition-[width] motion-safe:duration-300",item.state==="connecting"?"w-32":item.state==="connected"?"w-24":"w-20")} onClick={() => toggle(item)}>{item.state === "connecting" ? "连接中…" : item.state === "connected" ? "断开连接" : "连接"}</Button>
       </li>)}</ul> : <p className="rounded-card border border-dashed border-fg-grey-200 py-16 text-center text-sm text-fg-grey-700">没有找到相关应用</p>}
     </div>
-  </div>;
+  </section>;
 }

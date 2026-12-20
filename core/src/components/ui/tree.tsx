@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AltArrowRightLinear } from "../../icons";
+import { MotionPresence } from "../../internal/motion";
 import type { MotionPreference } from "../../lib/motion";
 import { cn } from "../../lib/utils";
 import { CheckboxVisual } from "./checkbox";
@@ -9,6 +10,8 @@ import { CheckboxVisual } from "./checkbox";
 export interface TreeNode {
   id: string;
   label: ReactNode;
+  /** Searchable label for custom node content. */
+  textValue?: string;
   icon?: ReactNode;
   /** Extra text on the right, e.g. a count. */
   meta?: ReactNode;
@@ -20,6 +23,8 @@ export interface TreeProps {
   nodes: TreeNode[];
   /** Accessible name, e.g. "组织架构". */
   ariaLabel: string;
+  /** Draw indentation guides for expanded groups. */
+  guides?: boolean;
   expandedIds?: string[];
   defaultExpandedIds?: string[];
   onExpandedChange?: (ids: string[]) => void;
@@ -51,11 +56,17 @@ function enabledLeaves(node: TreeNode): string[] {
   return node.children.flatMap(enabledLeaves);
 }
 
+// Defer recursion until the presence layer actually mounts the branch.
+function TreeGroup({ render }: { render: () => ReactNode }) {
+  return <ul role="group" className="relative m-0 list-none p-0">{render()}</ul>;
+}
+
 /** Hierarchical list: departments, categories, permissions, folders. Arrow keys follow the WAI-ARIA tree pattern. */
-export function Tree({ nodes, ariaLabel, expandedIds, defaultExpandedIds = [], onExpandedChange, selectedId, onSelect, checkable = false, checkedIds, defaultCheckedIds = [], onCheckedChange, motion = "auto", className }: TreeProps) {
+export function Tree({ nodes, ariaLabel, guides = false, expandedIds, defaultExpandedIds = [], onExpandedChange, selectedId, onSelect, checkable = false, checkedIds, defaultCheckedIds = [], onCheckedChange, motion = "auto", className }: TreeProps) {
   const [expanded, setExpanded] = useControlled(expandedIds, defaultExpandedIds, onExpandedChange);
   const [checked, setChecked] = useControlled(checkedIds, defaultCheckedIds, onCheckedChange);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const search = useRef({ prefix: "", at: 0 });
   const listRef = useRef<HTMLUListElement>(null);
   const expandedSet = useMemo(() => new Set(expanded), [expanded]);
   const checkedSet = useMemo(() => new Set(checked), [checked]);
@@ -131,6 +142,31 @@ export function Tree({ nodes, ariaLabel, expandedIds, defaultExpandedIds = [], o
     const index = rows.findIndex(row => row.node.id === focusId);
     const row = rows[index];
     if (!row) return;
+    if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = event.key.toLocaleLowerCase();
+    if (key === "*") {
+      event.preventDefault();
+      search.current.prefix = "";
+      const siblings = rows.filter(item => item.parentId === row.parentId &&
+        item.hasChildren && !item.node.disabled && !item.expanded);
+      if (siblings.length) setExpanded([...expanded, ...siblings.map(item => item.node.id)]);
+      return;
+    }
+    if (key.length === 1 && key !== " ") {
+      const time = event.timeStamp;
+      const previous = time - search.current.at < 650 ? search.current.prefix : "";
+      const prefix = previous === key ? key : previous + key;
+      search.current = { prefix, at: time };
+      const start = prefix.length === 1 ? index + 1 : index;
+      const hit = [...rows.slice(start), ...rows.slice(0, start)].find(({ node }) => {
+        const text = node.textValue ?? (typeof node.label === "string" ? node.label : "");
+        return !node.disabled && text.trimStart().toLocaleLowerCase().startsWith(prefix);
+      });
+      if (hit) focusRow(hit.node.id);
+      event.preventDefault();
+      return;
+    }
+    search.current.prefix = "";
     let handled = true;
     switch (event.key) {
       case "ArrowDown": focusRow(rows[index + 1]?.node.id); break;
@@ -138,11 +174,12 @@ export function Tree({ nodes, ariaLabel, expandedIds, defaultExpandedIds = [], o
       case "Home": focusRow(rows[0]?.node.id); break;
       case "End": focusRow(rows.at(-1)?.node.id); break;
       case "ArrowRight":
+        if (row.node.disabled) break;
         if (row.hasChildren && !row.expanded) toggleExpanded(row.node.id, true);
         else if (row.expanded) focusRow(rows[index + 1]?.node.id);
         break;
       case "ArrowLeft":
-        if (row.expanded) toggleExpanded(row.node.id, false);
+        if (row.expanded && !row.node.disabled) toggleExpanded(row.node.id, false);
         else focusRow(row.parentId);
         break;
       case "Enter":
@@ -174,17 +211,18 @@ export function Tree({ nodes, ariaLabel, expandedIds, defaultExpandedIds = [], o
         className="outline-none [&:focus-visible>div]:outline-2 [&:focus-visible>div]:outline-offset-[-2px] [&:focus-visible>div]:outline-fg-blue"
       >
         <div
-          onClick={() => { setActiveId(node.id); if (hasChildren && !checkable && !onSelect) toggleExpanded(node.id); activate({ node, depth, parentId: null, expanded: open, hasChildren }); }}
+          onClick={() => { if (node.disabled) return; setActiveId(node.id); if (hasChildren && !checkable && !onSelect) toggleExpanded(node.id); activate({ node, depth, parentId: null, expanded: open, hasChildren }); }}
           className={cn(
             "flex h-9 items-center gap-1.5 rounded-xl pr-3 text-sm leading-5 tracking-fg transition-colors cursor-pointer",
-            selected ? "bg-accent-soft font-medium text-accent" : "text-fg-black hover:bg-fg-grey-100",
+            selected ? (guides ? "bg-fg-grey-100 font-medium text-fg-black" : "bg-accent-soft font-medium text-accent")
+              : "text-fg-black hover:bg-fg-grey-100",
             node.disabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
           )}
           style={{ paddingLeft: 4 + depth * 20 }}
         >
           <span
             aria-hidden
-            onClick={event => { if (hasChildren) { event.stopPropagation(); toggleExpanded(node.id); } }}
+            onClick={event => { if (hasChildren && !node.disabled) { event.stopPropagation(); toggleExpanded(node.id); } }}
             className={cn("flex size-6 shrink-0 items-center justify-center rounded-md text-fg-grey-500", hasChildren && "hover:bg-fg-grey-200 hover:text-fg-black")}
           >
             {hasChildren && <span className="forge-tree-chevron flex" data-open={open || undefined} data-motion={motion}><AltArrowRightLinear size={14} /></span>}
@@ -192,9 +230,14 @@ export function Tree({ nodes, ariaLabel, expandedIds, defaultExpandedIds = [], o
           {state && <span aria-hidden className="relative size-5 shrink-0"><CheckboxVisual checked={state.on} indeterminate={state.partial} motion={motion} /></span>}
           {node.icon && <span aria-hidden className="flex shrink-0 text-fg-grey-700">{node.icon}</span>}
           <span className="min-w-0 flex-1 truncate">{node.label}</span>
-          {node.meta && <span className="shrink-0 text-xs text-fg-grey-500 tabular-nums">{node.meta}</span>}
+          {node.meta && <span className={cn("shrink-0 text-xs tabular-nums", guides ? "text-fg-grey-800" : "text-fg-grey-500")}>{node.meta}</span>}
         </div>
-        {open && <ul role="group" className="m-0 list-none p-0">{renderRows(node.children!, depth + 1)}</ul>}
+        {hasChildren && <MotionPresence open={open} motion={motion} className="forge-tree-branch">
+          <TreeGroup render={() => <>
+            {guides && <li role="presentation" aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-fg-grey-200" style={{ left: 16 + depth * 20 }} />}
+            {renderRows(node.children!, depth + 1)}
+          </>} />
+        </MotionPresence>}
       </li>
     );
   });
