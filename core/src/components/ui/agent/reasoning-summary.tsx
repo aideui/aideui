@@ -73,7 +73,9 @@ export function ReasoningSummary({ steps, plannedMs, modelIcons, locale = "zh", 
   const total = duration(steps);
   const remaining = plannedMs && Number.isFinite(plannedMs) ? Math.max(0, plannedMs - total) : 0;
   // Replay supplies future steps with zero elapsed time so the model list stays stable.
-  const current = remaining ? steps.slice(0, Math.max(1, steps.findLastIndex(step => elapsed(step) > 0) + 1)) : steps;
+  let visibleCount = steps.length;
+  while (remaining && visibleCount > 1 && elapsed(steps[visibleCount - 1]) <= 0) visibleCount--;
+  const current = remaining ? steps.slice(0, visibleCount) : steps;
   const running = remaining ? current.at(-1) : undefined;
   const categories = [...new Set(current.map(step => step.category))];
   const models = [...new Set(steps.map(step => step.model))];

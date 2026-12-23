@@ -93,7 +93,7 @@ export function AgentCrew({ projects, value, onChange, onSteer, handoff, locale 
       running ? "bg-fg-black/[0.06] font-medium text-fg-black" : "bg-fg-grey-100 text-fg-grey-700";
     const percent = Math.max(0, Math.min(100, member.used / Math.max(1,member.limit) * 100));
     const result = member.children?.find(child => child.status === "done" && child.id === handoff?.source)
-      ?? member.children?.findLast(child => child.status === "done");
+      ?? member.children?.slice().reverse().find(child => child.status === "done");
     const idx = members.indexOf(member);
     const info = dialogId+"-"+idx;
     return <div key={member.id} className={cn("flex min-w-0 flex-col gap-2.5", !level && "@min-[704px]:items-center @min-[704px]:gap-10", level === 1 && "@min-[704px]:w-full @min-[704px]:max-w-[236px]")}>
