@@ -58,6 +58,10 @@ test("PlanVsActual forecasts the longest dependency chain and shows both sides o
     assert.match(host.textContent!, /预计完成 0:20/);
     await click(host.querySelectorAll("button")[1]);
     assert.match(host.textContent!, /依赖 Read · 后续 Release/);
+    assert.equal(host.querySelectorAll("button")[1].getAttribute("aria-pressed"), "true");
+    await key('button[aria-pressed="true"]', "Escape");
+    assert.equal(host.querySelector('[role="status"]'), null);
+    assert.equal(host.querySelector('button[aria-pressed="true"]'), null);
   } finally {
     await env.cleanup();
   }
@@ -112,6 +116,15 @@ test("AgentRoadmap connects cross-year forecasts, milestones and waiting tasks",
     assert.equal(document.activeElement, first);
     await click(second);
     assert.equal(second.getAttribute("aria-pressed"), "true");
+    assert.match(host.querySelector('[role="dialog"]')!.textContent!, /复核/);
+    await key('button[aria-pressed="true"]',"Home");
+    assert.ok(document.activeElement===first);
+    assert.match(host.querySelector('[role="dialog"]')!.textContent!, /12\/26/);
+    await key('button[aria-pressed="true"]',"End");
+    assert.ok(document.activeElement===second);
+    await key('button[aria-pressed="true"]',"Escape");
+    assert.ok(!host.querySelector('[role="dialog"]'));
+    assert.ok(document.activeElement===second);
   } finally { await env.cleanup(); }
 });
 
@@ -159,6 +172,96 @@ test("DecisionLoop routes at the threshold, requires every check and resets on p
   } finally { await env.cleanup(); }
 });
 
+test("DecisionLoop steps through paused events, skips rules and bounds adjustments", async () => {
+  const env = setup();
+  const values: number[] = [];
+  const base = { event: "A", model: "Model", review: "Manual", feedback: "Recorded",
+    choices: [{ label: "Pay", action: "Send", score: 1 }], checks: [{ label: "Eligible", passed: true }] };
+  try {
+    await act(async () => env.root.render(<DecisionLoop {...base} locale="en" threshold={1} motion="none"
+      onThresholdChange={value => values.push(value)} events={[{ ...base, event: "B", choices: [{ ...base.choices[0], score: 0.9 }] }]} />));
+    await click(document.querySelector('[aria-label="Next event"]')!);
+    assert.match(document.querySelector('[role="status"]')!.textContent!, /Manual/);
+    assert.match(document.body.textContent!, /Skipped/);
+    await click(document.querySelector('[aria-label="Raise"]')!);
+    await click(document.querySelector('[aria-label="Lower"]')!);
+    assert.deepEqual(values, [0.95]);
+    await click(document.querySelector('button[aria-expanded]')!);
+    await key('button[aria-expanded=true]', "Escape");
+    assert.equal(document.querySelector('button[aria-expanded=true]'), null);
+    await click(document.querySelector('[aria-label="Previous event"]')!);
+    assert.match(document.querySelector('[role="status"]')!.textContent!, /Send/);
+  } finally { await env.cleanup(); }
+});
+
+test("DecisionPipeline inspects calls and switches between completed runs when paused", async () => {
+  const env = setup();
+  try {
+    await act(async () => env.root.render(<DecisionPipeline motion="none" locale="en" runs={["A","B"].map(input => ({
+      input, result: "Outcome " + input, calls: [{ label: "Get", question: "Where?", value: input + "1", durationMs: 10, costUsd: 0.1 }],
+    }))}/>));
+    await click(document.querySelector('[aria-label="Next run"]')!);
+    assert.match(document.querySelector('[role="status"]')!.textContent!, /Outcome B/);
+    await click(document.querySelector('button[aria-expanded]')!);
+    assert.match(document.querySelector("[data-tray]")!.textContent!, /Input · BOutput · B1/);
+    await key("button[aria-expanded=true]", "Escape");
+    assert.equal(document.querySelector("[data-tray]"), null);
+    await click(document.querySelector('[aria-label="Previous run"]')!);
+    assert.match(document.querySelector('[role="status"]')!.textContent!, /Outcome A/);
+  } finally { await env.cleanup(); }
+});
+
+test("DecisionTable navigates rules and discloses unscanned conditions without changing the outcome", async () => {
+  const env = setup();
+  try {
+    await act(async () => env.root.render(<DecisionTable motion="none" request="Order" locale="en"
+      inputs={[{ label: "Value", value: 3 }]} rules={[
+        { conditions: [null], output: "Proceed", next: "A" },
+        { conditions: [{ min: 5 }], output: "Wait", next: "B", note: "Needs review" },
+      ]}/>));
+    await advance();
+    await key('tbody tr[tabindex="0"]',"End");
+    assert.equal(document.activeElement, document.querySelector("tbody tr:last-child"));
+    await key('tbody tr[tabindex="0"]',"Enter");
+    assert.match(document.body.textContent!, /Needs review/);
+    const inside = document.querySelector("div[data-tray] span")!;
+    await act(async () => {
+      inside.dispatchEvent(new window.MouseEvent("pointerdown", { bubbles: true }));
+    });
+    assert.match(document.body.textContent!, /Needs review/);
+    await act(async () => {
+      document.body.dispatchEvent(new window.MouseEvent("pointerdown", { bubbles: true }));
+    });
+    assert.doesNotMatch(document.body.textContent!, /Needs review/);
+    await key('tbody tr[tabindex="0"]',"Enter");
+    assert.match(document.body.textContent!, /Needs review/);
+    await key('tbody tr[tabindex="0"]',"Escape");
+    assert.doesNotMatch(document.body.textContent!, /Needs review/);
+    assert.match(document.querySelector('[role="status"]')!.textContent!, /#1 · Proceed/);
+  } finally { await env.cleanup(); }
+});
+
+test("DecisionTree picks a preview from an inactive branch and sends its entire path", async () => {
+  const env = setup();
+  const calls: string[][] = [];
+  try {
+    await act(async () => env.root.render(<DecisionTree locale="en" nodes={[
+      { id: "start", question: "Pick", branches: [
+        { id: "a", label: "A", consequence: "Stop", recommended: true },
+        { id: "b", label: "B", consequence: "Continue", next: "end" },
+      ] },
+      { id: "end", question: "Finish", branches: [{ id: "c", label: "C", consequence: "Complete" }] },
+    ]} onConfirm={path => calls.push(path)}/>));
+    await click(document.querySelector('[aria-label="Preview · Finish"] button')!);
+    await click(document.querySelector(".forge-button")!);
+    assert.deepEqual(calls, [["b","c"]]);
+    await key('[aria-label="Pick"]', "3");
+    assert.equal(document.activeElement, document.querySelector("textarea"));
+    await key("textarea","Escape");
+    assert.equal(document.querySelector("textarea"), null);
+  } finally { await env.cleanup(); }
+});
+
 test("DecisionPipeline carries values, sums per-run cost and clears the previous result", async () => {
   const env = setup();
   const host = document.getElementById("root")!;
@@ -201,5 +304,41 @@ test("DecisionTable stops at first match, supports open bounds, wildcard and no 
     await act(async () => env.root.render(<DecisionTable request="Bad" inputs={[{ label: "Amount", value: "50" }]}
       rules={[{ conditions: [{ min: 0 }], output: "Bad", next: "Bad" }]} />));
     assert.ok(host.querySelector('[role="alert"]'));
+  } finally { await env.cleanup(); }
+});
+
+test("plan timeline separates finished duration, step cost and invalid timestamps",async()=>{
+  const env=setup();
+  try {
+    const render=(end:number)=>act(async()=>env.root.render(<PlanVsActual now={14000} steps={[
+      {id:"a",label:"Copy",start:0,end,duration:10000,cost:"$0.42"}
+    ]}/>));
+    await render(14000);
+    assert.match(document.body.textContent!,/已完成 0:14/);
+    assert.match(document.querySelector("button")!.textContent!,/\+4秒/);
+    await click(document.querySelector("button")!);
+    assert.match(document.querySelector("[role=status]")!.textContent!,/\$0\.42/);
+    await render(-1);
+    assert.match(document.querySelector("[role=alert]")!.textContent!,/时间/);
+  } finally {await env.cleanup();}
+});
+
+test("DecisionLoop counts known outcomes once per completion and describes open destinations", async () => {
+  const env = setup();
+  try {
+    await act(async () => env.root.render(<DecisionLoop locale="en" source="Intercom" expectedAction="退款" motion="none" event="扣款" model="分类" threshold={0.85}
+      choices={[{ label: "退款", action: "退款", score: .94, count: 41 }]} review="人工" feedback="记录" />));
+    assert.match(document.body.textContent!, /Intercom/);
+    await advance(3);
+    assert.match(document.body.textContent!, /41/);
+    await advance();
+    assert.match(document.body.textContent!, /42/);
+    assert.match(document.body.textContent!, /100% right/);
+    const route = document.querySelectorAll("button[aria-expanded]")[1];
+    await click(route);
+    assert.equal(route.getAttribute("aria-describedby"), document.querySelector("[role=note]")!.id);
+    await key("button[aria-expanded=true]", "Escape");
+    assert.equal(document.querySelector("[role=note]"), null);
+    assert.match(document.body.textContent!, /42/);
   } finally { await env.cleanup(); }
 });

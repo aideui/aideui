@@ -60,7 +60,7 @@ export function Toggle({
   defaultChecked = false,
   motion = "auto",
   onChange,
-  color = "blue",
+  color,
   disabled: ownDisabled = false,
   size = "md",
   ariaLabel = "开关",
@@ -193,9 +193,9 @@ export function Toggle({
       onClickCapture={event => { clickDetail.current = event.detail; }}
       style={draggable ? { touchAction: "pan-y", userSelect: "none" } : undefined}
       className={cn(
-        "forge-toggle p-1 rounded-full inline-flex items-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-blue",
+        "forge-toggle p-1 rounded-full inline-flex items-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         isMd ? "w-9" : "w-8",
-        active ? formAccents[color].bg : "bg-fg-grey-300",
+        active ? color ? formAccents[color].bg : "bg-accent" : "bg-fg-grey-300",
         disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer",
       )}
     >
@@ -222,7 +222,7 @@ export function Toggle({
 export function RadioButton({
   checked = false,
   onChange,
-  color = "blue",
+  color,
   disabled: ownDisabled = false,
   ariaLabel = "单选项",
 }: {
@@ -243,25 +243,25 @@ export function RadioButton({
       onClick={() => onChange?.(true)}
       className={cn(
         "w-5 h-5 rounded-full flex items-center justify-center transition-colors",
-        checked ? cn("p-[5px]", formAccents[color].bg) : "border-2 border-fg-grey-300 bg-background",
+        checked ? cn("p-[5px]", color ? formAccents[color].bg : "bg-accent") : "border-2 border-fg-grey-300 bg-background",
         disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer",
       )}
     >
-      {checked && <div className="w-2.5 h-2.5 bg-white rounded-full" />}
+      {checked && <div className={cn("w-2.5 h-2.5 rounded-full", color ? "bg-white" : "bg-accent-foreground")} />}
     </button>
   );
 }
 
-function RadioVisual({ checked, color }: { checked: boolean; color: ControlColor }) {
+function RadioVisual({ checked, color }: { checked: boolean; color?: ControlColor }) {
   return (
     <span
       aria-hidden
       className={cn(
         "w-5 h-5 rounded-full flex items-center justify-center transition-colors shrink-0",
-        checked ? cn("p-[5px]", formAccents[color].bg) : "border-2 border-fg-grey-300 bg-background",
+        checked ? cn("p-[5px]", color ? formAccents[color].bg : "bg-accent") : "border-2 border-fg-grey-300 bg-background",
       )}
     >
-      {checked && <span className="w-2.5 h-2.5 bg-white rounded-full" />}
+      {checked && <span className={cn("w-2.5 h-2.5 rounded-full", color ? "bg-white" : "bg-accent-foreground")} />}
     </span>
   );
 }
@@ -274,7 +274,7 @@ export function RadioWithLabel({
   checked = false,
   onChange,
   label,
-  color = "blue",
+  color,
   radioPosition = "left",
   dotColor,
   disabled: ownDisabled = false,
@@ -292,7 +292,7 @@ export function RadioWithLabel({
   tabIndex?: number;
 }) {
   const disabled = useInheritedDisabled(ownDisabled);
-  const accent = formAccents[color];
+  const accent = color ? formAccents[color] : { text: "text-accent" };
 
   const radioEl = <RadioVisual checked={checked} color={color} />;
 
@@ -349,7 +349,7 @@ export function CheckboxWithLabel({
   description,
   errorMessage,
   card = false,
-  color = "blue",
+  color,
   checkboxPosition = "left",
   icon,
   avatar,
@@ -379,7 +379,7 @@ export function CheckboxWithLabel({
 }) {
   const disabled = useInheritedDisabled(ownDisabled);
   const id = useId();
-  const accent = formAccents[color];
+  const accent = color ? formAccents[color] : { text: "text-accent" };
 
   const checkboxEl = (
     <span aria-hidden className={cn("w-5 h-5 relative shrink-0", errorMessage && "rounded-md outline outline-(--status-red-fg)")}>
@@ -427,7 +427,7 @@ export function CheckboxWithLabel({
       onCheckedChange={(next) => { if (!disabled) onChange?.(next); }}
       className={cn(
         card && "w-full border border-fg-grey-200 bg-fg-grey-50 p-3",
-        "inline-flex items-start gap-2 overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-blue rounded-md",
+        "inline-flex items-start gap-2 overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md",
         disabled && "opacity-60 cursor-not-allowed",
         !disabled && "cursor-pointer",
         className,

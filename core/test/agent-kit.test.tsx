@@ -92,6 +92,19 @@ test("ChoiceCard keeps its single-question contract", async () => {
   assert.ok(renderToStaticMarkup(<ChoiceCard title="选哪个账号" options={[]} answered="张三" onAnswer={() => undefined} />).includes("张三"));
 });
 
+test("Approval removes permission controls and preview when a request resolves", () => {
+  const props = { title: "简报", icon: <span>信封</span>, permission: <input type="checkbox" />, preview: <p>收件人</p> };
+  const pending = renderToStaticMarkup(<Approval {...props} risk="high" />);
+  assert.match(pending, /outline-fg-red-200/);
+  assert.match(pending, /信封/);
+  assert.match(pending, /checkbox/);
+  for (const state of ["approved", "denied", "expired"] as const) {
+    const receipt = renderToStaticMarkup(<Approval {...props} state={state} />);
+    assert.match(receipt, /role="status"/);
+    assert.doesNotMatch(receipt, /checkbox|收件人|信封/);
+  }
+});
+
 test("Approval offers scopes, asks why on deny and folds when resolved", async () => {
   const calls: unknown[] = [];
   const view = await mount(<Approval title="删除 3 条草稿" risk="high" scopes={["once", "session"]} askDenyReason onApprove={scope => calls.push(scope)} onDeny={reason => calls.push({ reason })} />);
@@ -162,8 +175,14 @@ test("ChangeLedger undoes dependents together", async () => {
     assert.ok(view.html().includes("不可撤销") && view.html().includes("成员"));
     await view.clickText("撤销");
     assert.ok(view.html().includes("会一并撤销"), "dependents are named before undoing");
+    await view.key('[role="alertdialog"] button', "Escape");
+    assert.equal(document.activeElement?.textContent?.trim(), "撤销");
+    assert.equal(undone.length, 0);
+    assert.equal(document.querySelector('[role="alertdialog"]'), null);
+    await view.clickText("撤销");
     await view.clickText("一起撤销 2 项");
     assert.deepEqual(undone, [["role", ["perm"]]]);
+    assert.equal(document.querySelector('[role="alertdialog"]'), null);
   } finally {
     await view.unmount();
   }
@@ -387,6 +406,17 @@ test("AgentPlan reorders by handle, preserves text deletion and blocks blank ste
       rows()[0].dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", altKey: true, bubbles: true }));
     });
     assert.deepEqual(titles(), ["乙", "甲", "丙"]);
+    await view.key("button[draggable]", "ArrowDown");
+    assert.ok(document.activeElement === document.querySelectorAll("button[draggable]")[1]);
+    await act(async () => {
+      const field = rows()[0];
+      field.focus();
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value")!.set!.call(field,"临时标题");
+      field.dispatchEvent(new window.Event("input",{bubbles:true}));
+    });
+    assert.equal(titles()[0],"临时标题");
+    await view.key("li input", "Escape");
+    assert.equal(titles()[0],"乙");
     await view.key("li input", "Delete");
     assert.equal(rows().length, 3);
     const drag = (element: Element, type: string) => {
@@ -463,8 +493,12 @@ test("BlockedOnYou accumulates parallel waits and closes only the approved inter
     await view.clickText("批准");
     assert.deepEqual(decisions, ["review"]);
     assert.match(document.body.textContent ?? "", /1 项待确认 · 累计等待 2 分钟/);
-    assert.equal(document.querySelectorAll("button").length, 1);
+    assert.equal(document.querySelectorAll('button[aria-label^="等待中"]').length, 1);
+    assert.equal(document.querySelectorAll('button[aria-label^="已处理"]').length, 2);
     assert.ok(document.querySelector('button[aria-label*="确认范围"]'));
+    await view.click('button[aria-label*="确认发布"]');
+    assert.match(document.body.textContent ?? "", /答复 00:01/);
+    assert.doesNotMatch(document.body.textContent ?? "", /批准/);
   } finally {
     await view.unmount();
   }
@@ -525,6 +559,12 @@ test("DecisionCard scopes number keys, restores drafts and advances after an ans
   }
   const view = await mount(<Demo />);
   try {
+    await view.key('[role="group"]', "ArrowDown");
+    assert.equal(document.activeElement, document.querySelector('[role="option"]'));
+    await view.key('[role="option"]', "ArrowDown");
+    assert.equal(document.activeElement, document.querySelector("input"));
+    await view.key("input", "ArrowUp");
+    assert.equal(document.activeElement, document.querySelector('[role="option"]'));
     await view.key('[role="group"]', "2");
     const input = document.querySelector("input")!;
     assert.equal(document.activeElement, input);
@@ -645,6 +685,9 @@ test("AutonomySelector keeps high risk locked in every mode", () => {
     const html = renderToStaticMarkup(<AutonomySelector value={value} onChange={() => undefined}
       actions={[{id:"1", label:"发送", risk:"medium"}, {id:"2", label:"付款", risk:"high"}]} />);
     assert.ok(html.includes("始终确认"));
+    const header = html.slice(0, html.indexOf("</header>"));
+    assert.ok(header.includes({ ask: "所有操作都需确认", balanced: "低风险操作自动执行", auto: "高风险和已锁定的操作仍会询问" }[value]));
+    assert.equal(html.match(/aria-checked="true"/g)?.length, 1);
     assert.ok(html.indexOf("付款") > html.indexOf("先问你"));
     assert.equal(html.indexOf("发送") < html.indexOf("先问你"), value === "auto");
   }
@@ -655,4 +698,118 @@ test("AgentTrail renders a waiting ring, a tool icon, and an inline decision", (
     {id:"s", title:"确认", status:"waiting", icon:<span>工具</span>, waiting:<button>提交</button>},
   ]} />);
   assert.ok(html.includes("border-dashed") && html.includes("工具") && html.includes("提交"));
+});
+
+test("checkpoint history exposes the task, failed step and alternate attempt without losing file counts", () => {
+  const html = renderToStaticMarkup(<AgentCheckpoints task="Pricing" cost="$0.63" locale="en" checkpoints={[
+    { id: "a", label: "Start" },
+    { id: "b", label: "Tests", failed: true, files: 1 },
+    { id: "c", parentId: "a", label: "Retry", files: 4, attempt: 2 },
+  ]} />);
+  for (const text of ["Pricing", "$0.63", "Failed", "1 file", "4 files", "Attempt 2", "Abandoned", "Parent Start"]) {
+    assert.ok(html.includes(text), text);
+  }
+  assert.equal((html.match(/aria-current="step"/g) ?? []).length, 1);
+});
+
+test("Reasoning keeps extra sources accessible behind a reversible disclosure", async () => {
+  const sources = Array.from({ length: 7 }, (_, i) => ({ title: "资料" + i, href: "/source/" + i }));
+  const view = await mount(<Reasoning open status="thinking" steps={[{ id: "s", label: "搜索", sources }]} />);
+  try {
+    assert.equal(document.querySelectorAll("a").length, 4);
+    await view.clickText("另有 3 项");
+    assert.equal(document.querySelectorAll("a").length, 7);
+    await view.clickText("收起来源");
+    assert.equal(document.querySelectorAll("a").length, 4);
+  } finally { await view.unmount(); }
+});
+
+test("gate revisions never grant access, Escape returns focus and navigation selects Approve", async () => {
+  const decisions: string[]=[];
+  const view=await mount(<ApprovalGates title="Run" requests={[
+    {id:"a",title:"File",holds:["A","B"]},{id:"b",title:"Mail",message:"Draft"},
+  ]} onDecide={()=>decisions.push("approved")} onRequestChanges={(id,note)=>decisions.push(id+note)}/>);
+  try {
+    await view.click("[data-edit]");
+    await view.key("textarea","Escape");
+    assert.equal(document.activeElement,document.querySelector("[data-edit]"));
+    await view.click("[data-edit]");
+    const field=document.querySelector("textarea")!;
+    await act(async()=>{
+      Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,"value")!.set!.call(field,"narrow scope");
+      field.dispatchEvent(new window.Event("input",{bubbles:true}));
+    });
+    await view.clickText("提交修改要求");
+    assert.deepEqual(decisions,["anarrow scope"]);
+    await view.key("textarea","Escape");
+    await view.key("[data-edit]","ArrowRight");
+    assert.equal(document.activeElement,document.querySelector("[data-approve]"));
+  }finally{await view.unmount();}
+});
+
+test("autonomy uses a roving radio group and respects a pin after a level change",async()=>{
+  function Demo(){
+    const [level,set]=useState<"ask"|"balanced"|"auto">("balanced");
+    return <AutonomySelector value={level} onChange={set} actions={[
+      {id:"read",label:"Read",risk:"low"},{id:"send",label:"Send",risk:"medium"},{id:"pay",label:"Pay",risk:"high"},
+    ]}/>;
+  }
+  const view=await mount(<Demo/>);
+  try{
+    await view.click("[data-lock=read]");
+    assert.equal(document.activeElement,document.querySelector("[data-lock=read]"));
+    await view.key("[aria-checked=true]","ArrowRight");
+    assert.equal(document.activeElement?.textContent,"自动执行");
+    assert.equal(document.querySelectorAll("[role=radio][tabindex='0']").length,1);
+    assert.equal(document.querySelector("[data-lock=read]")?.closest("section")?.ariaLabel,"先问你");
+    assert.equal(document.querySelector("[data-lock=send]")?.closest("section")?.ariaLabel,"自己做");
+    await view.click("[data-lock=pay]");
+    assert.equal(document.querySelector("[data-lock=pay]")?.getAttribute("aria-pressed"),"true");
+  }finally{await view.unmount();}
+});
+
+test("away summary restores the first newly revealed action after folding",async()=>{
+  const view=await mount(<AwaySummary awayFor={1000} limit={1} items={["a","b","c"].map(id=>({id,title:id,kind:"done",onAction:()=>{}}))}/>);
+  try{
+    await view.clickText("再看 2 项");
+    assert.equal(document.activeElement,document.querySelector("[data-away-action=b]"));
+    await view.key("[data-away-action=b]","Escape");
+    assert.equal(document.activeElement,document.querySelector("[data-away-toggle]"));
+    assert.equal(document.querySelector("li"),null);
+    await view.click("[data-away-toggle]");
+    assert.equal(document.activeElement,document.querySelector("[data-away-action=b]"));
+  }finally{await view.unmount();}
+});
+
+test("autonomy keeps refund and payment locked with controlled pins across all keyboard levels",async()=>{
+  const changes:string[][]=[];
+  function Demo(){
+    const [level,setLevel]=useState<"ask"|"balanced"|"auto">("balanced");
+    const [pins,setPins]=useState<string[]>([]);
+    return <AutonomySelector value={level} motion="none" onChange={setLevel} pinned={pins}
+      onPinnedChange={next=>{changes.push(next);setPins(next);}} actions={[
+        {id:"edit",label:"调整成员权限",risk:"medium"},
+        {id:"refund",label:"退款",risk:"high"},{id:"pay",label:"付款",risk:"high"},
+      ]}/>;
+  }
+  const view=await mount(<Demo/>);
+  try{
+    for(const key of ["End","Home","ArrowRight","End"]){
+      await view.key("[aria-checked=true]",key);
+      for(const id of ["refund","pay"]){
+        const selector="[data-lock="+id+"]";
+        await view.click(selector);
+        const lock=document.querySelector(selector)!;
+        assert.equal(lock.getAttribute("aria-disabled"),"true");
+        assert.equal(lock.getAttribute("aria-pressed"),"true");
+        assert.equal(lock.closest("section")?.ariaLabel,"先问你");
+      }
+    }
+    assert.deepEqual(changes,[]);
+    await view.click("[data-lock=edit]");
+    assert.equal(document.activeElement,document.querySelector("[data-lock=edit]"));
+    await view.click("[data-lock=edit]");
+    assert.deepEqual(changes,[["edit"],[]]);
+    assert.equal(document.querySelector("[data-lock=edit]")?.closest("section")?.ariaLabel,"自己做");
+  }finally{await view.unmount();}
 });

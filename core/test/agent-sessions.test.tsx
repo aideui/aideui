@@ -44,6 +44,34 @@ test("ScheduledRuns respects capacity, supports keys, drag and cancellation and 
   } finally { await env.cleanup(); }
 });
 
+test("ScheduledRuns filters by agent without freeing capacity and restores the manual plan", async () => {
+  const env = setup();
+  const tasks = [
+    { id: "A", label: "Review", agent: "Codex", usage: 60 },
+    { id: "B", label: "Ship", agent: "Claude Code", usage: 50 },
+  ];
+  const initial = [{ taskId: "A", usage: 60, session: 0 }, { taskId: "B", usage: 50, session: -1 }];
+  const changes: RunAllocation[][] = [];
+  try {
+    await act(async () => env.root.render(<ScheduledRuns days={["周一"]} tasks={tasks} initial={initial} onChange={value => changes.push(value)} />));
+    const agent = document.querySelector('[aria-label="Claude Code"]')!;
+    await click(agent);
+    assert.equal(agent.getAttribute("aria-pressed"), "true");
+    assert.match(document.body.textContent!, /1 个任务/);
+    assert.equal(document.querySelector('[data-part="0"]'), null);
+    assert.equal(document.querySelector('[role="meter"]')!.getAttribute("aria-valuenow"), "60");
+    await click(document.querySelector('[data-part="1"]')!);
+    assert.ok(document.querySelector<HTMLOptionElement>('option[value="0"]')!.disabled);
+    await click(agent);
+    assert.match(document.body.textContent!, /2 个任务/);
+    const mode = (text: string) => [...document.querySelectorAll("button")].find(button => button.textContent === text)!;
+    await click(mode("自动排期"));
+    assert.match(document.body.textContent!, /已全部排期/);
+    await click(mode("手动"));
+    assert.deepEqual(changes[1], initial);
+  } finally { await env.cleanup(); }
+});
+
 test("SelfReviewLoop stops at first passing score, distinguishes limit from waiting", () => {
   const rounds = [45, 85, 95].map(score => ({ score, draft: "Draft " + score, critique: "Notes" }));
   const render = (limit: number, threshold: number) => renderToStaticMarkup(
@@ -53,6 +81,24 @@ test("SelfReviewLoop stops at first passing score, distinguishes limit from wait
   assert.match(render(2, 90), /Limit reached/);
   assert.match(render(4, 100), /Awaiting rewrite/);
   assert.match(render(0, 85), /role="alert"/);
+});
+
+test("SelfReviewLoop shows round deltas and lets readers inspect each draft without motion", async () => {
+  const env = setup();
+  const rounds = [58, 52, 91, 99].map(score => ({ score, draft: `稿件 ${score}`, critique: `意见 ${score}` }));
+  try {
+    await act(async () => env.root.render(<SelfReviewLoop title="项目周报" rounds={rounds} threshold={85} motion="none" />));
+    assert.equal(document.querySelector('[role="status"]')?.textContent, "第 3 轮通过");
+    assert.equal(document.querySelector('[class*="forge-review-turn"]'), null);
+    const rows = document.querySelectorAll("details");
+    assert.equal(rows.length, 3);
+    assert.match(rows[1].textContent!, /意见 52.*-6/);
+    assert.match(rows[2].textContent!, /意见 91.*\+39/);
+    await click(rows[0].querySelector("summary")!);
+    assert.ok(rows[0].open);
+    assert.equal(rows[0].querySelector("p")?.textContent, "稿件 58");
+    assert.doesNotMatch(document.body.textContent!, /稿件 99|意见 99/);
+  } finally { await env.cleanup(); }
 });
 
 test("ThreatModel flags unredacted crossings even with encryption and lists both directions", async () => {

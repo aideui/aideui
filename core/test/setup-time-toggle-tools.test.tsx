@@ -81,6 +81,30 @@ test("chip group moves focus without selecting and can clear a single choice", a
   assert.deepEqual(values, ["b", null]);
 });
 
+test("run filters keep multiple selections while focus moves in either direction", async t => {
+  const env = setup();
+  t.after(env.cleanup);
+  const changes: string[][] = [];
+  await act(async () => env.root.render(<ToggleGroup multiple variant="chips" ariaLabel="运行状态"
+    defaultValue={["pending"]} onChange={values => changes.push(values)}
+    options={[{ value: "running", label: "运行中" }, { value: "pending", label: "待处理" }, { value: "done", label: "完成" }]} />));
+  const [running, pending, done] = document.querySelectorAll("button");
+  await act(async () => running.focus());
+  await click(running);
+  for (const [from, to] of [[running, pending], [pending, done]]) {
+    await press(from, "ArrowRight");
+    assert.equal(document.activeElement === to, true);
+    assert.equal(changes.length, 1);
+  }
+  assert.equal(done.getAttribute("aria-pressed"), "false");
+  await click(done);
+  await press(done, "ArrowLeft");
+  assert.equal(document.activeElement === pending, true);
+  assert.equal(changes.length, 2);
+  await click(pending);
+  assert.deepEqual(changes.at(-1)?.slice().sort(), ["done", "running"]);
+});
+
 test("grouped shortcuts are linked on keyboard focus and dismissed by Escape", async t => {
   const env = setup();
   t.after(env.cleanup);

@@ -6,7 +6,7 @@ import { HoldButton } from "../../internal/hold-button";
 import type { MotionPreference } from "../../lib/motion";
 import { type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "../../lib/utils";
-import { ActionStatus, useActionEffect, type ActionResult } from "../../internal/action-effect";
+import { accentVariants, ActionStatus, useActionEffect, type ActionResult } from "../../internal/action-effect";
 import { GlassLens } from "../../internal/glass-lens";
 
 // ============================================================
@@ -90,7 +90,7 @@ export type ButtonSize = keyof typeof buttonSizes;
 
 export function Button({
   children,
-  color = "blue",
+  color,
   variant = "primary",
   size = "lg",
   type = "button",
@@ -105,7 +105,7 @@ export function Button({
 }: ButtonProps) {
   const effects = useActionEffect(effect, motion, disabled || loading);
   if (variant === "unstyled") return <button {...props} type={type} disabled={disabled || loading} className={className || undefined} aria-busy={loading || props["aria-busy"] || undefined}>{children}</button>;
-  if (variant === "hold") return <HoldButton {...props} type={type} disabled={disabled || loading} aria-busy={loading || props["aria-busy"]} color={color} size={size} motion={motion} iconLeft={iconLeft} iconRight={iconRight} className={className} holdDuration={holdDuration} onConfirm={onConfirm} onUndo={onUndo} confirmed={confirmed} locale={locale} holdLabels={holdLabels}>{children}</HoldButton>;
+  if (variant === "hold") return <HoldButton {...props} type={type} disabled={disabled || loading} aria-busy={loading || props["aria-busy"]} color={color ?? "blue"} size={size} motion={motion} iconLeft={iconLeft} iconRight={iconRight} className={className} holdDuration={holdDuration} onConfirm={onConfirm} onUndo={onUndo} confirmed={confirmed} locale={locale} holdLabels={holdLabels}>{children}</HoldButton>;
   const sizeConfig = buttonSizes[size];
   const hasIcon = !!(iconLeft || iconRight);
   const paddingClass = iconLeft ? sizeConfig.iconLeft : iconRight ? sizeConfig.iconRight : sizeConfig.noIcon;
@@ -125,7 +125,7 @@ export function Button({
       className={cn(
         sizeConfig.base,
         paddingClass,
-        variant === "ghost" ? "bg-transparent text-fg-grey-900 enabled:hover:bg-fg-grey-100" : buttonVariants[color][variant],
+        variant === "ghost" ? "bg-transparent text-fg-grey-900 enabled:hover:bg-fg-grey-100" : color ? buttonVariants[color][variant] : accentVariants[variant],
         "forge-button rounded-full inline-flex justify-center items-center overflow-hidden font-medium tracking-fg",
         hasIcon ? "gap-1" : "gap-2",
         disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer",

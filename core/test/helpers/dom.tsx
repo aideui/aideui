@@ -37,10 +37,10 @@ export const click = async (node: Element) => {
   });
   await flush();
 };
-export async function type(input: HTMLInputElement, text: string) {
+export async function type(input: HTMLInputElement | HTMLTextAreaElement, text: string) {
   await act(async () => {
     input.focus();
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")!.set!;
+    const setter = Object.getOwnPropertyDescriptor(input instanceof window.HTMLTextAreaElement ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype, "value")!.set!;
     setter.call(input, text);
     input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }));
   });

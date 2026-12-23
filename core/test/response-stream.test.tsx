@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { act } from "react";
-import { ToolCall } from "../src/components/ui/agent/tool-call";
+import { ToolCall, ToolCallGroup } from "../src/components/ui/agent/tool-call";
 import { ResponseStream } from "../src/components/ui/agent/response-stream";
 import { Reasoning } from "../src/components/ui/agent/thinking";
 import { ReasoningSummary } from "../src/components/ui/agent/reasoning-summary";
@@ -21,6 +21,8 @@ test("ResponseStream preserves the exact prefix on stop and failure and only inv
       onDismiss={() => events.push("dismiss")} />));
   try {
     await render("running", "Plan 🧑‍💻");
+    assert.equal(document.querySelector("article")!.getAttribute("aria-label"),"Aide");
+    assert.equal(document.querySelector("kbd")!.textContent,"Esc");
     const input = document.querySelector("input")!;
     await type(input, " now ");
     await act(async () => { input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true })); });
@@ -36,7 +38,11 @@ test("ResponseStream preserves the exact prefix on stop and failure and only inv
     assert.equal(visible(), "Plan 🧑‍💻");
     await click(button("Resume"));
     await render("running", "Plan 🧑‍💻 B");
+    const suffix = document.querySelector(".forge-streaming-body")!.lastChild!;
+    const previousClass = (suffix as HTMLElement).className;
     await render("failed", "Plan 🧑‍💻 B");
+    assert.equal(document.querySelector(".forge-streaming-body")!.lastChild, suffix);
+    assert.equal((suffix as HTMLElement).className, previousClass);
     assert.equal(visible(), "Plan 🧑‍💻 B");
     await click(button("Retry"));
     await render("running", "Plan 🧑‍💻 B.");
@@ -57,8 +63,15 @@ test("ReasoningSummary counts unique sources and highlights both matching model 
     assert.match(document.body.textContent!, /Sources · 1/);
     const segment = document.querySelector<HTMLElement>('[title="Item 0 · 1.2s"]')!;
     await act(async () => segment.focus());
-    assert.match(document.querySelector("summary.bg-accent-soft")!.textContent!, /Model 0/);
-    assert.equal(document.querySelectorAll("li.bg-accent-soft").length, 2);
+    assert.match(document.querySelector("summary.bg-fg-grey-100")!.textContent!, /Model 0/);
+    assert.equal(document.querySelectorAll("li.bg-fg-grey-100").length, 2);
+    await click(button("Steps · 2"));
+    assert.equal(button("Steps · 2").getAttribute("aria-expanded"),"true");
+    await click(button("Sources · 1"));
+    assert.equal(button("Steps · 2").getAttribute("aria-expanded"),"false");
+    assert.equal(button("Sources · 1").getAttribute("aria-expanded"),"true");
+    await press(button("Sources · 1"),"Escape");
+    assert.equal(button("Sources · 1").getAttribute("aria-expanded"),"false");
   } finally { await env.cleanup(); }
 });
 
@@ -75,7 +88,7 @@ test("Reasoning retains the final source panel when collapseOnDone is disabled",
   } finally { await env.cleanup(); }
 });
 
-test("ToolCall highlights JSON, copies untruncated data, clears blue feedback and opens on error", async () => {
+test("ToolCall highlights JSON, copies untruncated data, clears copy feedback and opens on error", async () => {
   const env = setup();
   const result = { ids: Array.from({ length: 10 }, (_, i) => i) };
   let copied = "";
@@ -88,7 +101,7 @@ test("ToolCall highlights JSON, copies untruncated data, clears blue feedback an
     assert.match(pre.textContent!, /…$/);
     await click(button("Copy Result"));
     assert.equal(copied, JSON.stringify(result, null, 2));
-    assert.match(button("Copied").innerHTML, /fg-blue-500/);
+    assert.match(button("Copied").innerHTML, /fg-black/);
     await click(button("Show all"));
     assert.equal(pre.textContent, copied);
     await click(button("Show less"));
@@ -103,4 +116,32 @@ test("ToolCall highlights JSON, copies untruncated data, clears blue feedback an
     else Reflect.deleteProperty(navigator, "clipboard");
     await env.cleanup();
   }
+});
+
+
+test("ToolCallGroup keeps a folded card stack closed on completion and exposes nested disclosures", async () => {
+  const env = setup();
+  const render = (status: "running" | "success") => act(async () => env.root.render(
+    <ToolCallGroup variant="cards" count={2} defaultOpen status={status} motion="none">
+      <ToolCall name="search_web" args={{ query: "CRM" }} result={{ count: 5 }} status="success" motion="none" />
+      <ToolCall name="fetch_page" status={status} duration={1000} result={status === "success" ? { words: 2140 } : undefined} motion="none" />
+    </ToolCallGroup>,
+  ));
+  try {
+    await render("running");
+    const group = document.querySelector("[data-tool-group] > button")!;
+    assert.equal(group.getAttribute("aria-expanded"), "true");
+    await click(group);
+    await render("success");
+    assert.equal(group.getAttribute("aria-expanded"), "false");
+    await click(group);
+    const triggers = document.querySelectorAll("[data-status] > button[aria-expanded]");
+    assert.equal(triggers.length, 2);
+    await click(triggers[0]);
+    assert.match(document.querySelector("pre")!.textContent!, /CRM/);
+    assert.equal(triggers[1].getAttribute("aria-expanded"), "false");
+    await click(triggers[1]);
+    assert.match(document.body.textContent!, /2140/);
+    assert.equal(group.getAttribute("aria-expanded"), "true");
+  } finally { await env.cleanup(); }
 });

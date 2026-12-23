@@ -28,7 +28,7 @@ export function SendButton({
     const stopping = status === "stopping";
     const label = stopping ? stoppingLabel : stopLabel;
     return <motion.button whileTap={reduced ? undefined : { scale: 0.88 }} transition={reduced ? { duration: 0 } : composerMorph} type="button" aria-label={label} title={label} aria-busy={stopping || undefined} disabled={stopping || !onStop}
-      onClick={() => onStop?.()} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fg-black text-white disabled:cursor-not-allowed disabled:opacity-50">
+      onClick={() => onStop?.()} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-foreground text-background disabled:cursor-not-allowed disabled:opacity-50">
       {stopping ? <RefreshLinear size={16} color="currentColor" /> : <StopBold size={16} color="currentColor" />}
     </motion.button>;
   }
@@ -39,10 +39,10 @@ export function SendButton({
         aria-label={sendLabel}
         onClick={onClick}
         disabled={disabled}
-        className="flex h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-white transition hover:brightness-90 disabled:cursor-not-allowed disabled:bg-fg-grey-300"
+        className="flex h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition hover:brightness-90 disabled:cursor-not-allowed disabled:bg-fg-grey-100 disabled:text-fg-grey-600"
       >
         {sendLabel}
-        <ArrowUpLinear size={15} color="var(--fg-white)" />
+        <ArrowUpLinear size={15} color="currentColor" />
       </motion.button>
     );
   }
@@ -53,7 +53,7 @@ export function SendButton({
       title="发送消息"
       onClick={onClick}
       disabled={disabled}
-      className={`forge-composer-send shrink-0 ${compact ? "w-9 h-9" : "w-10 h-10"} bg-accent rounded-full flex items-center justify-center transition hover:brightness-90 disabled:cursor-not-allowed disabled:bg-fg-grey-300`}
+      className={`forge-composer-send shrink-0 ${compact ? "w-9 h-9" : "w-10 h-10"} bg-accent rounded-md flex items-center justify-center transition hover:brightness-90 disabled:cursor-not-allowed disabled:bg-fg-grey-300`}
     >
       <motion.span aria-hidden="true" animate={!disabled && !reduced ? { y: [0, -1.5, 0] } : { y: 0 }} transition={{ duration: reduced ? 0 : 0.35, ease: "easeOut" }}><ArrowUpLinear size={compact ? 16 : 18} color="currentColor" /></motion.span>
     </motion.button>

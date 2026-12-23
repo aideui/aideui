@@ -469,3 +469,32 @@ test("hydrated playback starts from the server prefix and uses the actual motion
     } finally { await env.cleanup(); }
   }
 });
+
+test("a completed transport drains in a hidden tab without waiting for another frame", async () => {
+  const env = setup();
+  let completed = 0;
+  const onDone = () => { completed++; };
+  try {
+    const text = "核对全部订单，包括最后一项。";
+    for (const hideFirst of [false, true]) {
+      const key = String(hideFirst);
+      const before = completed;
+      Object.defineProperty(document, "visibilityState", { configurable: true, value: hideFirst ? "hidden" : "visible" });
+      await env.render({ text, status: "streaming", onDone }, key);
+      assert.equal(env.state(), "streaming");
+      assert.equal(completed, before);
+      await env.render({ text, status: "complete", onDone }, key);
+      if (!hideFirst) {
+        assert.equal(env.state(), "streaming");
+        Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+        await act(async () => { document.dispatchEvent(new Event("visibilitychange")); });
+      }
+      assert.equal(env.text(), text);
+      assert.equal(env.state(), "complete");
+      await env.advance(2000);
+      assert.equal(completed, before + 1);
+    }
+  } finally {
+    await env.cleanup();
+  }
+});

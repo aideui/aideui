@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AgentMessage, ArtifactCard, Conversation, MessageActions, PromptSuggestions } from "../src/components/ui/agent/agent-conversation";
 import { AgentParts, type AgentMessagePart } from "../src/components/ui/agent/agent-parts";
+import { setup } from "./helpers/dom";
 const protocol = "node:";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { test } = require(`${protocol}test`);
@@ -44,6 +45,30 @@ test("renderTool replaces a finished tool call with custom UI", () => {
   assert.ok(html.includes("库存卡片 12"));
   assert.ok(html.includes("getPrice"), "unmatched tools still render as chips");
   assert.ok(!html.includes(">getInventory<"));
+});
+
+test("tool approval shortcuts stay local, preserve approval ids and never turn denial into success", async () => {
+  const env = setup();
+  const responses: unknown[] = [];
+  const request = { type: "tool-invite", state: "approval-requested", toolCallId: "call", input: { team: "设计" }, approval: { id: "invite-1" } };
+  try {
+    await act(async () => env.root.render(<AgentParts parts={[request]} />));
+    assert.match(document.body.textContent!, /等待确认/);
+    assert.equal(document.querySelector("button"), null);
+    await act(async () => env.root.render(<AgentParts parts={[request]} onToolApproval={item => responses.push(item)} />));
+    const allow = document.querySelector<HTMLButtonElement>('[aria-keyshortcuts*="Control+Enter"]')!;
+    const send = (target: Element, key: string, ctrlKey = false, repeat = false) =>
+      target.dispatchEvent(new KeyboardEvent("keydown", { key, ctrlKey, repeat, bubbles: true, cancelable: true }));
+    send(document.body, "Enter", true);
+    send(allow, "Enter", true, true);
+    assert.deepEqual(responses, []);
+    send(allow, "Enter", true);
+    send(allow, "Escape");
+    assert.deepEqual(responses, [{ id: "invite-1", approved: true }, { id: "invite-1", approved: false }]);
+    await act(async () => env.root.render(<AgentParts parts={[{ ...request, state: "output-denied" }]} />));
+    assert.match(document.body.textContent!, /未执行/);
+    assert.doesNotMatch(document.body.textContent!, /调用了 1 次工具/);
+  } finally { await env.cleanup(); }
 });
 
 test("messages, suggestions and artifacts render their states and labels", () => {

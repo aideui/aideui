@@ -35,6 +35,30 @@ test("Research maps each active source to its section and retains completed summ
   } finally { await env.cleanup(); }
 });
 
+test("Research previews and pins sources, requests a section and counts finished work", async () => {
+  const env = setup();
+  const requests: string[] = [];
+  try {
+    await act(async () => env.root.render(<DeepResearchProgress completed={1} onExplore={id => requests.push(id)}
+      sources={[{ id: "a", title: "One", sectionId: "a" }, { id: "b", title: "Two", excerpt: "Summary", sectionId: "b" }]}
+      sections={[{ id: "a", title: "First", words: 580, citations: 6 }, { id: "b", title: "Second" }]} />));
+    const options = document.querySelectorAll('[role="option"]');
+    await press(options[1],"Enter");
+    assert.equal(options[1].getAttribute("aria-selected"),"true");
+    await press(options[1],"Escape");
+    await press(options[0],"End");
+    assert.equal(document.activeElement, options[1]);
+    await press(options[1],"Enter");
+    assert.equal(options[1].getAttribute("aria-selected"),"true");
+    assert.match(document.body.textContent!,/Summary/);
+    await press(options[1],"Escape");
+    assert.doesNotMatch(document.body.textContent!,/Summary/);
+    await click(button("深入调研Second"));
+    assert.deepEqual(requests,["b"]);
+    assert.match(document.body.textContent!,/引用 6字数 580/);
+  } finally { await env.cleanup(); }
+});
+
 test("EmailDraft keeps edits across tone changes, discard, undo and a failed send, locking retries in flight", async () => {
   const env = setup();
   const messages: DraftMessage[] = [];
@@ -47,6 +71,8 @@ test("EmailDraft keeps edits across tone changes, discard, undo and a failed sen
         if (messages.length === 1) throw Error("offline");
         await new Promise<void>(resolve => { finish = resolve; });
       }} />));
+    assert.equal(document.querySelector("textarea"),null);
+    await click(button("Edit text"));
     const area = document.querySelector("textarea")!;
     await act(async () => {
       Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value")!.set!.call(area, "edited");
@@ -91,5 +117,47 @@ test("FileUpload dropzone forwards dropped files, exposes transfer ETA, retry an
     await click(button("Retry upload y.png"));
     await click(button("Remove attachment x.pdf"));
     assert.deepEqual(calls, ["z.txt", "b", "a"]);
+  } finally { await env.cleanup(); }
+});
+
+test("Dropzone rejects oversized and unsupported files without sending them to the host", async () => {
+  const env = setup();
+  const names: string[] = [];
+  try {
+    await act(async () => env.root.render(<FileUpload dropzone accept={[".pdf"]} maxSize={3} locale="en" onUpload={files => names.push(files[0].name)} />));
+    const drop = async (files: File[]) => act(async () => {
+      const event = new window.Event("drop", { bubbles: true, cancelable: true });
+      Object.defineProperty(event, "dataTransfer", { value: { files } });
+      button("Drop files here or browse").dispatchEvent(event);
+    });
+    await drop([new File(["1234"],"large.pdf"), new File(["1"],"bad.txt")]);
+    assert.match(document.body.textContent!, /Too large/);
+    assert.match(document.body.textContent!, /Unsupported type/);
+    assert.equal(document.querySelectorAll('[role="progressbar"]').length,2);
+    await click(button("Remove attachment bad.txt"));
+    assert.equal(document.querySelectorAll('[role="progressbar"]').length,1);
+    await drop([new File(["123"],"exact.PDF")]);
+    assert.deepEqual(names,["exact.PDF"]);
+  } finally { await env.cleanup(); }
+});
+
+test("EmailDraft switches contacts, exits editing and delegates send reversal to the host", async () => {
+  const env = setup();
+  const actions: string[] = [];
+  try {
+    await act(async () => env.root.render(<EmailDraft locale="en" subject="Test" tones={[{id:"friendly",label:"Friendly"}]}
+      recipients={[{id:"a",name:"A",email:"a@example.org"},{id:"b",name:"B",email:"b@example.org"}]}
+      compose={recipient => "Hi " + recipient.name} onSend={message => { actions.push(message.body); }}
+      onUndoSend={() => { actions.push("undo"); }}/>));
+    await click(button("A <a@example.org>"));
+    await click(document.querySelectorAll('[role="option"]')[1]);
+    await click(button("Hi B"));
+    await press(document.querySelector("textarea")!, "Escape");
+    assert.equal(document.querySelector("textarea"), null);
+    await click(button("Send email"));
+    await click(button("Undo"));
+    assert.deepEqual(actions,["Hi B","undo"]);
+    assert.equal(document.activeElement,button("B <b@example.org>"));
+    assert.ok(button("Hi B"));
   } finally { await env.cleanup(); }
 });

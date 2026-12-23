@@ -3,7 +3,7 @@ import { act } from "react";
 import { AgentGraph } from "../src/components/ui/agent/agent-graph";
 import { AgentHandoff } from "../src/components/ui/agent/agent-handoff";
 import { AgentLanes } from "../src/components/ui/agent/agent-observe";
-import { click, setup } from "./helpers/dom";
+import { click, press, setup } from "./helpers/dom";
 
 const protocol = "node:";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -29,17 +29,24 @@ test("responses reverse the graph path and only a waiting agent offers review", 
     await click(button("Writer"));
     await click(button("查看请求"));
     assert.deepEqual(seen, ["a"]);
+    assert.equal(button("Writer").getAttribute("aria-expanded"), "true");
+    await press(button("查看请求"), "Escape");
+    assert.equal(document.querySelector("[role=dialog]"), null);
+    assert.equal(document.activeElement, button("Writer"));
   } finally { await env.cleanup(); }
 });
 
 test("handoff shows absent source items even when the received count matches", async () => {
   const env = setup();
   try {
-    await act(async () => env.root.render(<AgentHandoff agents={["a","b"].map(id => ({ id, name: id, model: "", role: "" }))}
+    const restored: string[][] = [];
+    await act(async () => env.root.render(<AgentHandoff onRestore={(id, item) => restored.push([id, item])} agents={["a","b"].map(id => ({ id, name: id, model: "", role: "" }))}
       transfers={[{ from: "a", to: "b", packets: [{ id: "p", title: "notes", sent: ["plan", "terms"], received: ["plan", "cost"] }] }]} />));
     assert.match(button("notes").textContent!, /缺少 1 项/);
     await click(button("notes"));
     assert.match(button("notes").textContent!, /缺少 · terms/);
+    await click(button("补回"));
+    assert.deepEqual(restored, [["p", "terms"]]);
     await click(button("notes"));
     assert.doesNotMatch(button("notes").textContent!, /terms/);
   } finally { await env.cleanup(); }
@@ -58,6 +65,11 @@ test("lanes link completed upstream work, hide future tasks, and scope approvals
     assert.ok(document.querySelector("path[stroke-dasharray]"));
     assert.equal(button("future"), undefined);
     assert.equal(button("draft").disabled, true);
+    await click(button("send"));
+    assert.equal(document.activeElement, button("批准"));
+    await press(button("批准"), "Escape");
+    assert.equal(document.activeElement, button("send"));
+    assert.equal(document.querySelector("[role=dialog]"), null);
     await click(button("send"));
     await click(button("驳回"));
     assert.equal(button("批准"), undefined);

@@ -36,7 +36,9 @@ test("CommentsPanel does not run edits on submit, separates questions and preven
       { id: "a", author: "A", text: "/edit Update?" }, { id: "b", author: "B", text: "Done?" },
       { id: "c", author: "C", text: "/edit Previous", resolved: true },
     ]} onComment={value => log.push(value)} onResolve={(id, value) => log.push(id + value)} onRunEdit={(id, text) => log.push(id + text)} />));
-    await click(button("Questions"));
+    await press(button("All"), "ArrowRight");
+    assert.equal(document.activeElement, button("Questions"));
+    assert.equal(button("Questions").getAttribute("aria-selected"), "true");
     assert.equal(document.querySelectorAll("li").length, 1);
     const input = document.querySelector("input")!;
     await type(input, "/edit Title");
@@ -49,6 +51,28 @@ test("CommentsPanel does not run edits on submit, separates questions and preven
     assert.equal(button("Run edit").disabled, true);
     await click(button("Reopen"));
     assert.deepEqual(log, ["/edit Title", "aUpdate?", "cfalse"]);
+  } finally { await env.cleanup(); }
+});
+
+test("CommentsPanel only offers undo for applied edits when the host can restore them", async () => {
+  const env = setup();
+  const undo: string[] = [];
+  const render = async (enabled: boolean) => {
+    await act(async () => env.root.render(<CommentsPanel locale="en" comments={[
+      { id: "done", author: "A", text: "/edit Rename", editState: "applied" },
+      { id: "busy", author: "B", text: "/edit Wait", editState: "running" },
+    ]} onComment={() => {}} onResolve={() => {}} onRunEdit={() => assert.fail("must not rerun")}
+      onUndoEdit={enabled ? id => undo.push(id) : undefined} />));
+  };
+  try {
+    await render(false);
+    assert.equal(button("Undo"), undefined);
+    await render(true);
+    assert.equal([...document.querySelectorAll("button")].filter(b => b.textContent === "Undo").length, 1);
+    button("Undo").focus();
+    await click(button("Undo"));
+    assert.equal(document.activeElement, document.querySelector("ol"));
+    assert.deepEqual(undo, ["done"]);
   } finally { await env.cleanup(); }
 });
 

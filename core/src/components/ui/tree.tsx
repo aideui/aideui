@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AltArrowRightLinear } from "../../icons";
 import { MotionPresence } from "../../internal/motion";
 import type { MotionPreference } from "../../lib/motion";
@@ -13,9 +13,13 @@ export interface TreeNode {
   /** Searchable label for custom node content. */
   textValue?: string;
   icon?: ReactNode;
+  /** Optional replacement for the icon while the folder is open. */
+  expandedIcon?: ReactNode;
   /** Extra text on the right, e.g. a count. */
   meta?: ReactNode;
   children?: TreeNode[];
+  /** Expand an empty children array to show this non-selectable message. */
+  emptyContent?: ReactNode;
   disabled?: boolean;
 }
 
@@ -25,6 +29,8 @@ export interface TreeProps {
   ariaLabel: string;
   /** Draw indentation guides for expanded groups. */
   guides?: boolean;
+  /** Use compact 28px rows for a file navigator. */
+  size?: "sm" | "md";
   expandedIds?: string[];
   defaultExpandedIds?: string[];
   onExpandedChange?: (ids: string[]) => void;
@@ -56,13 +62,20 @@ function enabledLeaves(node: TreeNode): string[] {
   return node.children.flatMap(enabledLeaves);
 }
 
+function isBranch(node: TreeNode) {
+  return Boolean(node.children && (node.children.length || node.emptyContent != null));
+}
+
 // Defer recursion until the presence layer actually mounts the branch.
 function TreeGroup({ render }: { render: () => ReactNode }) {
   return <ul role="group" className="relative m-0 list-none p-0">{render()}</ul>;
 }
 
 /** Hierarchical list: departments, categories, permissions, folders. Arrow keys follow the WAI-ARIA tree pattern. */
-export function Tree({ nodes, ariaLabel, guides = false, expandedIds, defaultExpandedIds = [], onExpandedChange, selectedId, onSelect, checkable = false, checkedIds, defaultCheckedIds = [], onCheckedChange, motion = "auto", className }: TreeProps) {
+export function Tree({ nodes, ariaLabel, guides = false, size = "md", expandedIds, defaultExpandedIds = [], onExpandedChange, selectedId, onSelect, checkable = false, checkedIds, defaultCheckedIds = [], onCheckedChange, motion = "auto", className }: TreeProps) {
+  const compact = size === "sm";
+  const treeId = useId();
+  const indent = compact ? 16 : 20;
   const [expanded, setExpanded] = useControlled(expandedIds, defaultExpandedIds, onExpandedChange);
   const [checked, setChecked] = useControlled(checkedIds, defaultCheckedIds, onCheckedChange);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -75,7 +88,7 @@ export function Tree({ nodes, ariaLabel, guides = false, expandedIds, defaultExp
     const out: Row[] = [];
     const walk = (list: TreeNode[], depth: number, parentId: string | null) => {
       for (const node of list) {
-        const hasChildren = Boolean(node.children?.length);
+        const hasChildren = isBranch(node);
         const open = hasChildren && expandedSet.has(node.id);
         out.push({ node, depth, parentId, expanded: open, hasChildren });
         if (open) walk(node.children!, depth + 1, node.id);
@@ -135,6 +148,7 @@ export function Tree({ nodes, ariaLabel, guides = false, expandedIds, defaultExp
   function activate(row: Row) {
     if (row.node.disabled) return;
     if (checkable) toggleCheck(row.node);
+    else if (row.hasChildren && !onSelect) toggleExpanded(row.node.id);
     else onSelect?.(row.node.id, row.node);
   }
 
@@ -176,7 +190,7 @@ export function Tree({ nodes, ariaLabel, guides = false, expandedIds, defaultExp
       case "ArrowRight":
         if (row.node.disabled) break;
         if (row.hasChildren && !row.expanded) toggleExpanded(row.node.id, true);
-        else if (row.expanded) focusRow(rows[index + 1]?.node.id);
+        else if (row.expanded && row.node.children?.length) focusRow(row.node.children[0].id);
         break;
       case "ArrowLeft":
         if (row.expanded && !row.node.disabled) toggleExpanded(row.node.id, false);
@@ -191,9 +205,13 @@ export function Tree({ nodes, ariaLabel, guides = false, expandedIds, defaultExp
     if (handled) event.preventDefault();
   }
 
-  const renderRows = (list: TreeNode[], depth: number): ReactNode => list.map(node => {
-    const hasChildren = Boolean(node.children?.length);
+  const renderRows = (list: TreeNode[], depth: number, parent = treeId): ReactNode => list.map((node, index) => {
+    const rowId = parent + "-" + index;
+    const hasMeta = node.meta != null && typeof node.meta !== "boolean";
+    const title = node.textValue ?? (typeof node.label === "string" ? node.label : undefined);
+    const hasChildren = isBranch(node);
     const open = hasChildren && expandedSet.has(node.id);
+    const icon = open ? node.expandedIcon ?? node.icon : node.icon;
     const state = checkable ? checkState(node) : null;
     const selected = !checkable && selectedId === node.id;
     return (
@@ -202,40 +220,67 @@ export function Tree({ nodes, ariaLabel, guides = false, expandedIds, defaultExp
         role="treeitem"
         data-tree-id={node.id}
         aria-level={depth + 1}
+        aria-posinset={index + 1}
+        aria-setsize={list.length}
+        aria-label={node.textValue}
+        aria-labelledby={node.textValue ? undefined : rowId + "-label"}
+        aria-describedby={[hasMeta && rowId + "-meta", open && !node.children?.length && rowId + "-empty"].filter(Boolean).join(" ") || undefined}
         aria-expanded={hasChildren ? open : undefined}
         aria-selected={checkable ? undefined : selected}
         aria-checked={state ? (state.partial ? "mixed" : state.on) : undefined}
         aria-disabled={node.disabled || undefined}
         tabIndex={node.id === focusId ? 0 : -1}
         onFocus={event => { if (event.target === event.currentTarget) setActiveId(node.id); }}
-        className="outline-none [&:focus-visible>div]:outline-2 [&:focus-visible>div]:outline-offset-[-2px] [&:focus-visible>div]:outline-fg-blue"
+        className={compact
+          ? "outline-none [&:focus-visible>div:first-child]:outline-2 [&:focus-visible>div:first-child]:-outline-offset-2 [&:focus-visible>div:first-child]:outline-foreground"
+          : "outline-none [&:focus-visible>div]:outline-2 [&:focus-visible>div]:outline-offset-[-2px] [&:focus-visible>div]:outline-fg-blue"}
       >
         <div
-          onClick={() => { if (node.disabled) return; setActiveId(node.id); if (hasChildren && !checkable && !onSelect) toggleExpanded(node.id); activate({ node, depth, parentId: null, expanded: open, hasChildren }); }}
+          onClick={() => { if (node.disabled) return; setActiveId(node.id); activate({ node, depth, parentId: null, expanded: open, hasChildren }); }}
           className={cn(
-            "flex h-9 items-center gap-1.5 rounded-xl pr-3 text-sm leading-5 tracking-fg transition-colors cursor-pointer",
-            selected ? (guides ? "bg-fg-grey-100 font-medium text-fg-black" : "bg-accent-soft font-medium text-accent")
-              : "text-fg-black hover:bg-fg-grey-100",
+            "flex cursor-pointer items-center leading-5 transition-colors",
+            compact ? "h-7 gap-1 rounded-md pr-1.5 text-[13px] duration-[90ms] ease-[ease] motion-reduce:transition-none" : "h-9 gap-1.5 rounded-xl pr-3 text-sm tracking-fg",
+            compact ? "text-foreground/[.88]" : "text-fg-black",
+            selected ? (compact ? "bg-foreground/[.06] dark:bg-foreground/[.08]" :
+              guides ? "bg-fg-grey-100 font-medium" : "bg-accent-soft font-medium text-accent")
+              : compact ? "hover:bg-foreground/[.04]" : "hover:bg-fg-grey-100",
+            compact && motion === "none" && "transition-none",
             node.disabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
           )}
-          style={{ paddingLeft: 4 + depth * 20 }}
+          style={{ paddingLeft: (compact ? 6 : 4) + depth * indent }}
         >
           <span
             aria-hidden
-            onClick={event => { if (hasChildren && !node.disabled) { event.stopPropagation(); toggleExpanded(node.id); } }}
-            className={cn("flex size-6 shrink-0 items-center justify-center rounded-md text-fg-grey-500", hasChildren && "hover:bg-fg-grey-200 hover:text-fg-black")}
+            onClick={event => { if (hasChildren && !node.disabled) { event.stopPropagation(); if (compact) focusRow(node.id); toggleExpanded(node.id); } }}
+            className={cn("flex shrink-0 items-center justify-center rounded-md text-fg-grey-500", compact ? "size-4 text-foreground/[.27]" : "size-6", hasChildren && !node.disabled && "hover:bg-fg-grey-200 hover:text-fg-black")}
           >
-            {hasChildren && <span className="forge-tree-chevron flex" data-open={open || undefined} data-motion={motion}><AltArrowRightLinear size={14} /></span>}
+            {hasChildren && <span data-open={open || undefined} data-motion={motion}
+              className={cn("forge-tree-chevron flex", compact && motion === "auto" && "motion-safe:[transition:transform_200ms_cubic-bezier(.25,.9,.3,1)]!")}
+              style={compact ? { rotate: "none", transform: open ? "rotate(90deg)" : "none" } : undefined}>
+              <AltArrowRightLinear size={compact ? 12 : 14} />
+            </span>}
           </span>
           {state && <span aria-hidden className="relative size-5 shrink-0"><CheckboxVisual checked={state.on} indeterminate={state.partial} motion={motion} /></span>}
-          {node.icon && <span aria-hidden className="flex shrink-0 text-fg-grey-700">{node.icon}</span>}
-          <span className="min-w-0 flex-1 truncate">{node.label}</span>
-          {node.meta && <span className={cn("shrink-0 text-xs tabular-nums", guides ? "text-fg-grey-800" : "text-fg-grey-500")}>{node.meta}</span>}
+          {icon && <span aria-hidden className={cn("flex shrink-0", compact ? "mr-1 text-foreground/45" : "text-fg-grey-700", compact && selected && "text-foreground/[.88]")}>{icon}</span>}
+          <span id={rowId + "-label"} dir="auto" title={title} className="min-w-0 flex-1 truncate">{node.label}</span>
+          {hasMeta && <span id={rowId + "-meta"} dir="auto" title={typeof node.meta === "string" ? node.meta : undefined}
+            className={cn("shrink-0 text-xs tabular-nums", compact ? "max-w-[42%] truncate leading-[18px] text-foreground/50" : guides ? "text-fg-grey-800" : "text-fg-grey-500")}>{node.meta}</span>}
         </div>
-        {hasChildren && <MotionPresence open={open} motion={motion} className="forge-tree-branch">
+        {hasChildren && <MotionPresence open={open} motion={motion} className={cn("forge-tree-branch",
+          compact && "grid animate-none! grid-rows-[1fr] overflow-hidden data-[state=closed]:grid-rows-[0fr] [&>ul]:min-h-0",
+          compact && motion === "auto" && "motion-safe:starting:grid-rows-[0fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-[220ms] motion-safe:ease-[cubic-bezier(.25,.9,.3,1)]",
+        )}>
           <TreeGroup render={() => <>
-            {guides && <li role="presentation" aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-fg-grey-200" style={{ left: 16 + depth * 20 }} />}
-            {renderRows(node.children!, depth + 1)}
+            {guides && <li role="presentation" aria-hidden style={{ left: (compact ? 14 : 16) + depth * indent }}
+              className={cn("pointer-events-none absolute inset-y-0 w-px", !compact && "bg-fg-grey-200",
+                compact && (!checkable && node.children!.some(child => child.id === selectedId) ? "bg-foreground/20 dark:bg-foreground/[.24]" : "bg-foreground/[.08]"),
+                compact && motion === "auto" && "motion-safe:transition-colors motion-safe:duration-[160ms] motion-safe:ease-[ease]")} />}
+            {node.children!.length ? renderRows(node.children!, depth + 1, rowId) : (
+              <li id={rowId + "-empty"} role="none" className={cn("flex items-center text-xs leading-[18px] text-foreground/50", compact ? "min-h-7" : "min-h-9")}
+                style={{ paddingLeft: (compact ? 26 : 34) + (depth + 1) * indent }}>
+                {node.emptyContent}
+              </li>
+            )}
           </>} />
         </MotionPresence>}
       </li>

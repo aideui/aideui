@@ -45,6 +45,7 @@ export function StatCard({
   lowerIsBetter = false,
   chart,
   chartPosition = "below",
+  layout = "default",
   href,
   subtitle,
   theme = "white",
@@ -71,6 +72,8 @@ export function StatCard({
   lowerIsBetter?: boolean;
   chart?: ReactNode;
   chartPosition?: "below" | "beside";
+  /** Use a closely grouped value, comparison and sparkline for usage metrics. */
+  layout?: "default" | "usage";
   /** Link the card title and surface to the metric detail. */
   href?: string;
   subtitle?: string;
@@ -93,7 +96,9 @@ export function StatCard({
   const themeKey = resolveCardTheme(theme);
   const cfg = statThemeForDensity(cardThemes[themeKey], density);
   const sz = statCardSizes[size];
-  const isWide = size === "wide";
+  const usage = layout === "usage";
+  const isHan = (label: string) => /^[\p{Script=Han}\s，。、]+$/u.test(label);
+  const isWide = size === "wide" && !usage;
   const isCompact = density === "compact";
   const iconSize = size === "lg" ? 48 : 40;
   const renderedValue = typeof value === "number" && (animateValue || numberFormat)
@@ -102,6 +107,8 @@ export function StatCard({
 
   const trendTheme = lowerIsBetter && cfg.trendDownColor
     ? { ...cfg, trendColor: cfg.trendDownColor, trendDownColor: cfg.trendColor } : cfg;
+  const unchanged = trend === "0%";
+  const changeColor = trendDirection === "down" ? trendTheme.trendDownColor ?? trendTheme.trendColor : trendTheme.trendColor;
   const controls = action ?? (onKebabClick ? <CardKebabButton theme={cfg} onClick={onKebabClick} /> : null);
 
   const actionNode = chart && chartPosition === "beside"
@@ -110,8 +117,8 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-card flex-col justify-start items-start overflow-hidden relative",
-        isCompact ? "gap-3 p-4" : cn("gap-4", sz.wrapper),
+        !usage && "rounded-card", "flex-col justify-start items-start overflow-hidden relative",
+        usage ? "gap-1 rounded-[10px] px-4 pt-3.5 pb-4 shadow-xs" : isCompact ? "gap-3 p-4" : cn("gap-4", sz.wrapper),
         resolveCardWidthClass(isWide ? "full" : width, sz.fixedWidth),
         cfg.bg,
         className,
@@ -143,15 +150,15 @@ export function StatCard({
           </div>
         </>
       ) : (
-        <div className={cn("self-stretch inline-flex justify-start items-start gap-2 relative z-10", isCompact && "grow")}>
-          <div className={cn("flex-1 inline-flex flex-col justify-start items-start min-w-0", isCompact ? "self-stretch gap-3" : "gap-4")}>
+        <div className={cn("self-stretch inline-flex justify-start items-start gap-2 relative z-10", !usage && isCompact && "grow")}>
+          <div className={cn("flex-1 inline-flex flex-col justify-start items-start min-w-0", usage ? "gap-0.5" : isCompact ? "self-stretch gap-3" : "gap-4")}>
             <div className="self-stretch inline-flex justify-start items-center gap-2">
               {icon && <CardIconChip icon={icon} theme={cfg} themeKey={themeKey} variant={badgeVariant} size={iconSize} />}
-              <span className={cn("flex-1 text-sm font-medium leading-5 tracking-fg", isCompact ? "min-w-0 wrap-anywhere" : "truncate", cfg.titleColor)}>
+              <span className={cn(usage ? "flex-1 leading-5" : "flex-1 text-sm font-medium leading-5 tracking-fg", usage ? cn("min-w-0 text-[13px] font-normal wrap-anywhere tracking-normal", isHan(title) && "tracking-[0.04em]") : isCompact ? "min-w-0 wrap-anywhere" : "truncate", cfg.titleColor)}>
                 {href && controls ? <a href={href}>{title}</a> : title}
               </span>
             </div>
-            <div className={cn("self-stretch font-semibold tracking-fg", isCompact && size !== "lg" ? "text-2xl leading-8" : sz.value, isCompact && "mt-auto min-w-0 tabular-nums wrap-anywhere", cfg.valueColor)}>
+            <div className={cn("self-stretch", !usage && "font-semibold tracking-fg", usage ? "flex min-h-8 min-w-0 items-center text-2xl leading-8 font-medium tabular-nums tracking-[-0.01em] wrap-anywhere [&_[data-forge-animated-number]]:tracking-[-0.01em]" : isCompact && size !== "lg" ? "text-2xl leading-8" : sz.value, !usage && isCompact && "mt-auto min-w-0 tabular-nums wrap-anywhere", cfg.valueColor)}>
               {renderedValue}
             </div>
           </div>
@@ -159,8 +166,16 @@ export function StatCard({
         </div>
       )}
 
-      <CardTrend trend={trend} direction={trendDirection} subtitle={subtitle} theme={trendTheme} />
-      {chart && chartPosition === "below" && <div className="relative z-10 self-stretch">{chart}</div>}
+      {usage ? (trend || subtitle) && (
+        <div className="relative z-10 flex min-h-5 flex-wrap items-center gap-1.5 text-xs leading-[18px]">
+          {trend && <span className={cn("inline-flex min-h-5 items-center gap-1 rounded-[5px] px-1.5 font-medium tabular-nums", unchanged ? cfg.subtextColor : cn("bg-current/10", changeColor))}>
+            {!unchanged && <svg aria-hidden viewBox="0 0 8 8" fill="currentColor" className={cn("size-2", trendDirection === "down" && "rotate-180")}><path d="M4 1.2 7.2 6.4H.8Z"/></svg>}
+            {trend}
+          </span>}
+          {subtitle && <span className={cn(cfg.subtextColor, isHan(subtitle) && "tracking-[0.04em]")}>{subtitle}</span>}
+        </div>
+      ) : <CardTrend trend={trend} direction={trendDirection} subtitle={subtitle} theme={trendTheme} />}
+      {chart && chartPosition === "below" && <div className={cn("relative z-10 self-stretch", usage && "mt-2")}>{chart}</div>}
       {href && !controls && <a href={href} aria-label={title} className="absolute inset-0 z-20 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2" />}
     </div>
   );

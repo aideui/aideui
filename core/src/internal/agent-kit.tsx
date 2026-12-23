@@ -10,9 +10,9 @@ import { useReducedMotion } from "./motion";
 
 export type AgentTone = "blue" | "green" | "yellow" | "red" | "grey" | "purple";
 
-// Same soft palette as StatusBadge, inline so it fits a row without StatusBadge's 40px wrapper.
+// Use neutral ink for informational states, retaining semantic colours for outcomes.
 const SOFT: Record<AgentTone, string> = {
-  blue: "bg-fg-blue-50 outline-fg-blue-200 text-fg-blue-500",
+  blue: "bg-fg-grey-100 outline-fg-grey-200 text-fg-black",
   green: "bg-fg-green-50 outline-fg-green-200 text-fg-green-500",
   yellow: "bg-fg-yellow-50 outline-fg-yellow-200 text-fg-yellow-700",
   red: "bg-fg-red-50 outline-fg-red-200 text-fg-red",
@@ -22,7 +22,7 @@ const SOFT: Record<AgentTone, string> = {
 
 export function SoftBadge({ tone = "grey", children, className }: { tone?: AgentTone; children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium leading-4 tracking-fg outline outline-1 outline-offset-[-1px]", SOFT[tone], className)}>
+    <span className={cn("inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[13px] font-medium leading-4 tracking-fg outline outline-1 outline-offset-[-1px]", SOFT[tone], className)}>
       {children}
     </span>
   );
@@ -67,8 +67,8 @@ export function AgentCard({
       {(title || subtitle || action) && (
         <div className={cn("flex items-start justify-between gap-3 border-b border-fg-grey-200", pad, size === "sm" ? "py-3" : "py-4")}>
           <div className="flex min-w-0 flex-col gap-1">
-            {title && <h3 className="text-sm font-medium leading-5 text-fg-black">{title}</h3>}
-            {subtitle && <p className="text-xs font-medium leading-4.5 text-fg-grey-700">{subtitle}</p>}
+            {title && <h3 className="text-sm font-semibold leading-5 text-fg-black">{title}</h3>}
+            {subtitle && <p className="text-[13px] leading-5 text-fg-grey-700">{subtitle}</p>}
           </div>
           {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
         </div>
@@ -83,7 +83,7 @@ export function AgentCard({
 export function CardActions({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="min-w-0 text-xs text-fg-grey-500">{aside}</div>
+      <div className="min-w-0 text-xs text-fg-grey-700">{aside}</div>
       <div className="flex flex-wrap items-center gap-2">{children}</div>
     </div>
   );
@@ -117,20 +117,20 @@ export function Collapse({ open, motion = "auto", children, className }: { open:
 }
 
 export function Spinner({ size = 14, className }: { size?: number; className?: string }) {
-  return <span aria-hidden="true" className={cn("inline-block shrink-0 animate-spin rounded-full border-2 border-fg-blue-100 border-t-accent", className)} style={{ width: size, height: size }} />;
+  return <span aria-hidden="true" className={cn("inline-block shrink-0 animate-spin rounded-full border-2 border-fg-grey-200 border-t-fg-black", className)} style={{ width: size, height: size }} />;
 }
 
 /** Radio or checkbox mark, as in ApprovalCard. */
 export function ChoiceMark({ multiple, on }: { multiple?: boolean; on: boolean }) {
   return (
-    <span className={cn("flex size-4 shrink-0 items-center justify-center outline outline-1 outline-offset-[-1px] transition-colors", multiple ? "rounded-md" : "rounded-full", on ? "bg-accent outline-accent" : "bg-background outline-fg-grey-300")}>
-      {on && <span className={cn("size-1.5 bg-white", !multiple && "rounded-full")} />}
+    <span className={cn("flex size-4 shrink-0 items-center justify-center outline outline-1 outline-offset-[-1px] transition-colors", multiple ? "rounded-md" : "rounded-full", on ? "bg-foreground outline-fg-black" : "bg-background outline-fg-grey-300")}>
+      {on && <span className={cn("size-1.5 bg-background", !multiple && "rounded-full")} />}
     </span>
   );
 }
 
-/** Small accent button used inside agent cards (same as ApprovalCard's submit). */
-export const accentButton = "inline-flex items-center justify-center gap-1.5 rounded-full bg-accent px-3 py-2.5 text-xs font-medium leading-4 tracking-fg text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
+/** Neutral primary action inside Agent cards. */
+export const accentButton = "inline-flex items-center justify-center gap-1.5 rounded-md bg-foreground px-3 py-2 text-sm font-medium leading-5 tracking-fg text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
 
 /** Text input in the TextField look (getFieldClasses: rounded-xl, grey outline, accent on focus). */
 export const fieldInput = "w-full min-w-0 rounded-xl bg-background px-3 py-2.5 text-sm leading-5 tracking-fg text-fg-black outline outline-1 outline-offset-[-1px] outline-fg-grey-200 transition-all placeholder:text-fg-grey-700 focus:outline-accent disabled:cursor-not-allowed disabled:bg-fg-grey-200";
@@ -157,8 +157,8 @@ export function FieldChanges({ fields, empty, className }: { fields: { label: st
   );
 }
 
-/** Second-level action next to accentButton, following the theme accent. */
-export const softAccentButton = "inline-flex items-center justify-center gap-1.5 rounded-full bg-accent-soft px-3 py-2.5 text-xs font-medium leading-4 tracking-fg text-accent transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60";
+/** Second-level action with a neutral surface. */
+export const softAccentButton = "inline-flex items-center justify-center gap-1.5 rounded-md bg-fg-grey-100 px-3 py-2 text-sm font-medium leading-5 tracking-fg text-fg-black transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60";
 
-/** Compact outlined pill for row-level actions (undo, rewind, retry). */
-export const rowAction = "inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-background px-2.5 text-xs font-medium tracking-fg text-fg-black outline outline-1 outline-offset-[-1px] outline-fg-grey-200 transition-colors hover:bg-fg-grey-100 disabled:opacity-50";
+/** Compact outlined button for row-level actions (undo, rewind, retry). */
+export const rowAction = "inline-flex h-7 shrink-0 items-center gap-1 rounded-md bg-background px-2.5 text-[13px] font-medium tracking-fg text-fg-black outline outline-1 outline-offset-[-1px] outline-fg-grey-200 transition-colors hover:bg-fg-grey-100 disabled:opacity-50";

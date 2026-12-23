@@ -31,6 +31,33 @@ test("SetupGuide counts across groups and restores expanded groups after minimiz
   } finally { await env.cleanup(); }
 });
 
+test("SetupGuide distinguishes the next item and lets the host edit and close", async () => {
+  const env = setup();
+  const calls: string[] = [];
+  try {
+    const render = (done: boolean) => act(async () => env.root.render(<SetupGuide locale="en" groups={[
+      { id: "a", title: "Workspace", tasks: [
+        { id: "1", label: "Name", done },
+        { id: "2", label: "Invite", done: false },
+      ] },
+    ]} onToggle={() => undefined} onEdit={() => calls.push("edit")} onClose={() => calls.push("close")} />));
+    await render(false);
+    assert.ok(document.querySelectorAll("label")[1].querySelector(".border-dashed"));
+    await render(true);
+    assert.equal(document.querySelector(".border-dashed"), null);
+    assert.equal(document.querySelector('[role="progressbar"]')?.getAttribute("aria-valuetext"), "1/2");
+    await click(button("Edit"));
+    const toggle = button("Minimize setup guide");
+    toggle.focus();
+    await click(toggle);
+    assert.equal(document.activeElement, toggle);
+    assert.equal(toggle.getAttribute("aria-expanded"), "false");
+    await click(toggle);
+    await click(button("Close setup guide"));
+    assert.deepEqual(calls, ["edit", "close"]);
+  } finally { await env.cleanup(); }
+});
+
 test("TipsPanel only counts confirmed actions and removes completed buttons", async () => {
   const env = setup();
   const calls: string[] = [];
@@ -46,6 +73,26 @@ test("TipsPanel only counts confirmed actions and removes completed buttons", as
     assert.match(document.querySelector('[role="status"]')!.textContent!, /1\/1/);
     await click(button("关闭"));
     assert.deepEqual(calls, ["tip", "close"]);
+  } finally { await env.cleanup(); }
+});
+
+test("TipsPanel keeps the counter and footer outside its scrollable actions", async () => {
+  const env = setup();
+  const actions: string[] = [];
+  try {
+    await act(async () => env.root.render(<TipsPanel locale="en" footerNote="Demo only" tips={[
+      { id: "search", title: "Search", description: <>Press <kbd>⌘ K</kbd></>, action: "Try" },
+      { id: "pro", title: "Upgrade", description: "Team features", action: "Plans", primary: true },
+      { id: "done", title: "Invite", description: "Invite members", action: "Invite", done: true },
+    ]} onAction={id => actions.push(id)} />));
+    assert.equal(document.querySelector('header [role="status"]')?.textContent, "1/3 done");
+    assert.equal(document.querySelector("ul kbd")?.textContent, "⌘ K");
+    assert.equal(document.querySelector("footer")?.textContent, "Demo only");
+    assert.equal(document.querySelectorAll("ul button").length, 2);
+    assert.match(button("Plans").className, /bg-foreground/);
+    await click(button("Plans"));
+    assert.deepEqual(actions, ["pro"]);
+    assert.equal(document.querySelector('[role="status"]')?.textContent, "1/3 done");
   } finally { await env.cleanup(); }
 });
 
@@ -105,5 +152,25 @@ test("WritingAssistant keeps the draft when stopping fails and ignores late resu
     assert.deepEqual(sent, []);
     await click(button("发送"));
     assert.deepEqual(sent, ["核对时间"]);
+  } finally { await env.cleanup(); }
+});
+
+test("WritingAssistant cancels dictation and ignores late transcripts on new chat", async () => {
+  const env = setup();
+  let session: WritingDictation | undefined;
+  let stopped = 0;
+  let reset = 0;
+  try {
+    await act(async () => env.root.render(<WritingAssistant turns={[{id:"a",prompt:"润色",answer:"完成"}]} suggestions={[]}
+      onSend={() => assert.fail("stale transcript")} onNewChat={() => reset++}
+      onDictate={callbacks => { session = callbacks; return { stop() {}, abort() { stopped++; } }; }} />));
+    await click(button("开始听写"));
+    await act(async () => session?.update("草稿"));
+    await click(button("新会话"));
+    await act(async () => session?.finish("旧会话"));
+    assert.equal(reset, 1);
+    assert.equal(stopped, 1);
+    assert.equal(document.querySelector("textarea")?.value, "");
+    assert.equal(document.activeElement, document.querySelector("textarea"));
   } finally { await env.cleanup(); }
 });

@@ -5,6 +5,13 @@ import { CheckCircleLinear, CloseCircleLinear, RefreshLinear } from "../icons";
 import type { MotionPreference } from "../lib/motion";
 import { useReducedMotion } from "./motion";
 
+// Unspecified action colors follow the surrounding accent. Explicit colors retain their own palette.
+export const accentVariants = {
+  primary: "bg-accent text-accent-foreground",
+  secondary: "bg-accent-soft text-accent-soft-foreground",
+  tertiary: "outline outline-1 outline-offset-[-1px] outline-fg-grey-300 text-accent",
+} as const;
+
 export type ActionResult = "idle" | "success" | "error";
 
 /** Pointer effects never own the consumer's operation or its success state. */

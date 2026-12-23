@@ -160,3 +160,23 @@ test("CommandSearch preserves controlled query ownership and disables movement w
     assert.equal(document.querySelector('[role="listbox"]')?.getAttribute("data-motion"), "none");
   } finally { await env.close(); }
 });
+
+test("CommandSearch menu keeps the assistant first without stealing suggestion shortcuts", async () => {
+  const env = await setup();
+  const runs: string[] = [];
+  try {
+    await env.render(<CommandSearch items={items} menuShortcuts onAsk={q => runs.push(q)} onSelect={item => runs.push(item.id)} />);
+    await env.type("设计");
+    assert.equal(document.querySelectorAll('[role="option"]').length, 2);
+    assert.equal(selected()?.textContent, "询问助手「设计」");
+    await env.key("Enter");
+    await env.key("1", { ctrlKey: true });
+    await env.key("Tab");
+    assert.match(selected()?.textContent ?? "", /^设计规范/);
+    await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="执行所选命令"]')!.click());
+    await env.type("未知");
+    assert.equal(document.querySelectorAll('[role="option"]').length, 1);
+    await env.key("Enter");
+    assert.deepEqual(runs, ["设计", "doc-a", "doc-a", "未知"]);
+  } finally { await env.close(); }
+});

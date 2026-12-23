@@ -2,7 +2,7 @@
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import type { MotionPreference } from "../../lib/motion";
-import { ActionStatus, useActionEffect, type ActionResult } from "../../internal/action-effect";
+import { accentVariants, ActionStatus, useActionEffect, type ActionResult } from "../../internal/action-effect";
 import { type ButtonHTMLAttributes, type ReactNode } from "react";
 
 // ============================================================
@@ -89,7 +89,7 @@ export type IconButtonEffect = "send" | "morph" | "bookmark" | "burst";
 
 export function IconButton({
   children,
-  color = "blue",
+  color,
   variant = "primary",
   size = "md",
   shape = "circle",
@@ -109,6 +109,7 @@ export function IconButton({
   className?: string;
   effect?: IconButtonEffect; active?: boolean; loading?: boolean; result?: ActionResult; progress?: number;
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">) {
+  const palette = color || variant === "ghost" ? iconButtonVariants[color ?? "blue"][variant] : accentVariants[variant];
   const effects = useActionEffect(effect, motion, disabled || loading);
   return (
     <ButtonPrimitive
@@ -121,7 +122,7 @@ export function IconButton({
       data-active={active || undefined}
       aria-pressed={active}
       aria-busy={loading || undefined}
-      className={`${iconButtonSizes[size]} ${iconButtonVariants[color][variant]} ${iconButtonShapes[shape]} inline-flex justify-center items-center gap-1 overflow-hidden forge-button ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"} ${className}`}
+      className={`${iconButtonSizes[size]} ${palette} ${iconButtonShapes[shape]} inline-flex justify-center items-center gap-1 overflow-hidden forge-button ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"} ${className}`}
       {...props}
       onClick={(event) => { effects.press(event.currentTarget); props.onClick?.(event); }}
     >

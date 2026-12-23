@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { AgentCard } from "../../../internal/agent-kit";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { RefreshLinear } from "../../../icons";
 import { cn } from "../../../lib/utils";
-import { formatTokens, pick, type AgentLocale } from "./agent-utils";
+import { formatTokens, labelTracking, pick, type AgentLocale } from "./agent-utils";
 
 export type RewindAttempt = {
   id: string;
@@ -18,19 +18,30 @@ export type RewindBranchesProps = {
   now: number;
   duration: number;
   capacity: number;
+  controls?: ReactNode;
   locale?: AgentLocale;
   className?: string;
 };
 
-export function RewindBranches({ title, attempts, now, duration, capacity, locale = "zh", className }: RewindBranchesProps) {
+function AttemptMark({ index, live }: { index: number; live: boolean }) {
+  const marks = ["101111101", "110010111", "101101111"];
+  return <span aria-hidden className="grid size-3.5 shrink-0 grid-cols-3 gap-px">
+    {Array.from(marks[index % marks.length], (bit, i) => <i key={i}
+      className={cn("rounded-[0.5px]", bit === "1" && "bg-current", live && "motion-safe:animate-[forge-pulse-dot_1200ms_ease-in-out_infinite]")}
+      style={{ animationDelay: (i % 3 + Math.floor(i / 3)) * 120 + "ms" }} />)}
+  </span>;
+}
+
+export function RewindBranches({ title, attempts, now, duration, capacity, controls, locale = "zh", className }: RewindBranchesProps) {
   const [highlight, setHighlight] = useState<string>();
   const text = (zh: string, en: string) => pick(locale, zh, en);
+  const [hover, setHover] = useState<string>();
   const time = Math.max(0, Math.min(now, duration));
-  const x = (ms: number) => 100 * ms / Math.max(duration,1);
+  const x = (ms: number) => 100 * Math.min(duration, Math.max(ms, 0)) / Math.max(duration,1);
   const started = attempts.filter(a => a.start <= time);
   const current = started.at(-1);
   const byId = new Map(started.map(a => [a.id,a]));
-  const focused = byId.get(highlight ?? "");
+  const focused = byId.get(hover ?? highlight ?? "");
   // Each ancestor contributes only the prefix retained at the fork.
   function lineage(leaf?: RewindAttempt) {
     const limits = new Map<string,number>();
@@ -53,54 +64,119 @@ export function RewindBranches({ title, attempts, now, duration, capacity, local
   const tokens = (a: RewindAttempt, limit: number) => a.checkpoints.reduce((sum,c) => sum + (c.at <= limit ? c.tokens : 0),0);
   const used = started.reduce((sum,a) => sum + tokens(a, retained.get(a.id) ?? -1),0);
   const discarded = started.reduce((sum,a) => sum + tokens(a,time),0) - used;
-  return <AgentCard title={title} className={cn("w-full", className)}>
-    <div className="mb-4 flex flex-wrap justify-between gap-2 text-xs"><span>{current?.name}</span><span>{time/1000}s / {duration/1000}s</span></div>
-    <div className="overflow-x-auto">
-      <div className="relative mr-6 ml-20 min-w-[24rem] pt-6 text-xs">
-        {[0,25,50,75,100].map(tick => <span key={tick} className="absolute inset-y-0 border-l border-fg-grey-100" style={{ left: tick + "%" }}>
-          <span className="absolute -translate-x-1/2 text-fg-grey-600">{Number((duration * tick / 100000).toFixed(1))}s</span>
-        </span>)}
-        <svg aria-hidden className="absolute top-6 w-full" height={attempts.length*68} viewBox={`0 0 100 ${Math.max(1,attempts.length*68)}`} preserveAspectRatio="none">
-          {attempts.map((a,i) => {
-            const parentIndex = attempts.findIndex(p => p.id === a.from?.attempt);
-            const checkpoint = attempts[parentIndex]?.checkpoints.find(c => c.id === a.from?.checkpoint);
-            if (!checkpoint || a.start > time) return null;
-            const start = x(checkpoint.at), end = x(a.start);
-            const y = parentIndex*68+34, dest = i*68+34;
-            return <path key={a.id} d={`M${start} ${y} C${start} ${dest} ${end} ${dest} ${end} ${dest}`}
-              vectorEffect="non-scaling-stroke" fill="none" strokeWidth="1.5" stroke="currentColor"
-              className={highlighted.has(a.id) || (!focused && retained.has(a.id)) ? "text-fg-blue" : "text-fg-grey-300"} />;
+  const clock = (n: number) => Math.floor(n/60000) + ":" + String(Math.floor(n/1000)%60).padStart(2,"0");
+  // On the 620px minimum track the marker extends about 16px on each side.
+  // Keep the grid line, but hide its rightward timestamp while the marker passes.
+  const tickVisible = (ms: number) => {
+    const distance = (x(time) - x(ms)) * 6.2;
+    return distance < -20 || distance > (duration >= 3600000 ? 78 : 52);
+  };
+  const tick = duration<20000 ? Math.max(1,Math.ceil(duration/4)) : Math.ceil(duration/20000)*5000;
+  const palette = ["text-fg-black", "text-fg-grey-700", "text-fg-grey-800"];
+  const live = time < duration ? current : undefined;
+  const next = live?.checkpoints.find(c => c.at > time);
+  const previous = live?.checkpoints.filter(c => c.at <= time).at(-1)?.at ?? live?.start ?? 0;
+  // A running block is an estimate only; committed totals stay checkpoint-based.
+  const estimate = next ? Math.round(next.tokens * (time - previous) / (next.at - previous)) : 0;
+  const path = focused ? highlighted : retained;
+  const [detail,setDetail] = useState<{attempt:string; checkpoint:string}>();
+  const selected = byId.get(detail?.attempt ?? "")?.checkpoints.find(c => c.id === detail?.checkpoint && c.at <= time);
+  const laneHeight = attempts.length * 52;
+  const track = useRef<HTMLDivElement>(null);
+  const manual = useRef(false);
+  useEffect(()=>{
+    const viewport = track.current;
+    if (!viewport) return;
+    if (time === 0) manual.current = false;
+    if (!manual.current && viewport.scrollWidth > viewport.clientWidth) {
+      viewport.scrollLeft = Math.max(0,(viewport.scrollWidth-152)*time/Math.max(duration,1) - viewport.clientWidth*0.7);
+    }
+  },[time,duration]);
+  return <section aria-label={text("回退分支", "Rewind branches")} className={cn("forge-surface-card w-full min-w-0 max-w-[772px] rounded-xl bg-fg-grey-50 text-[13px] leading-5 text-fg-black tabular-nums ring-1 ring-inset ring-fg-grey-200",className)}
+    onKeyDown={e=>{if(e.key==="Escape"){setHighlight(undefined);setHover(undefined);setDetail(undefined);}}}>
+    <div className="rounded-xl bg-background shadow-sm ring-1 ring-inset ring-fg-grey-200">
+      <header className="flex min-h-[51px] flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-fg-grey-200 py-2 pr-3 pl-4 [&>div]:mt-0">
+        <RefreshLinear size={16} className="text-fg-grey-700" />
+        <h3 className={cn("font-medium [overflow-wrap:anywhere]", labelTracking(title))}>{title}</h3>
+        <span className="mr-auto flex min-w-0 items-center gap-1.5 text-xs leading-[18px] text-fg-grey-700 [overflow-wrap:anywhere]">
+          {live && <i aria-hidden className="size-2.5 shrink-0 rounded-full border border-fg-grey-300 border-t-foreground motion-safe:animate-spin" />}
+          {current?.name} {time >= duration ? text("已完成","complete") : text("进行中","at work")}
+        </span>
+        <span className="rounded-md bg-fg-grey-100 px-[7px] text-xs leading-[18px] font-medium text-fg-grey-700">{clock(time)} / {clock(duration)}</span>{controls}
+      </header>
+      <div ref={track} className="overflow-x-auto" onPointerDown={()=>{manual.current=true;}} onWheel={event=>{if(event.deltaX || event.shiftKey) manual.current=true;}} onFocus={()=>{manual.current=true;}}>
+        <div className="relative mr-[132px] ml-5 min-w-[38.75rem] pt-[30px] pb-4">
+          {Array.from({length:4},(_,i)=>i*tick).filter(t=>t<duration).map(t=><span key={t} aria-hidden className="absolute top-[30px] bottom-4 border-l border-fg-grey-100" style={{left:x(t)+"%"}}>
+            {tickVisible(t) && <span className="absolute -top-6 text-xs leading-[18px] text-fg-grey-700">{clock(t)}</span>}
+          </span>)}
+          <svg aria-hidden className="pointer-events-none absolute top-[30px] w-full" height={laneHeight} viewBox={`0 0 100 ${Math.max(1,laneHeight)}`} preserveAspectRatio="none">
+            {started.map(a=>{
+              const parent = attempts.findIndex(p=>p.id===a.from?.attempt);
+              const fork = attempts[parent]?.checkpoints.find(c=>c.id===a.from?.checkpoint);
+              if (!fork || fork.at>a.start) return null;
+              const y=parent*52+34, dest=attempts.indexOf(a)*52+34;
+              return <path key={a.id} d={`M${x(fork.at)} ${y} C${x(fork.at)} ${dest} ${x(a.start)-2} ${dest} ${x(a.start)} ${dest}`}
+                vectorEffect="non-scaling-stroke" fill="none" strokeWidth="1.5" stroke="currentColor" className={cn("motion-safe:transition-colors motion-safe:duration-300",path.has(a.id)?"text-fg-black":"text-fg-grey-300")} />;
+            })}
+          </svg>
+          {attempts.map((a,i)=>{
+            const end = Math.min(time, attempts[i+1]?.start ?? duration);
+            const cutoff = path.get(a.id) ?? -1;
+            const arrived = a.checkpoints.filter(c=>c.at<=end);
+            const last = arrived.at(-1)?.at ?? a.start;
+            const tone = palette[i%palette.length];
+            return <div key={a.id} className={cn("relative h-[52px] border-b border-fg-grey-100 last:border-0 motion-safe:transition-opacity motion-safe:duration-200", focused && !path.has(a.id) && "opacity-40")}>
+              {a.start <= time && <>
+                <button type="button" aria-pressed={highlighted.has(a.id)} className="absolute top-0.5 -ml-1 flex h-[18px] max-w-28 cursor-pointer items-center gap-1.5 rounded-[5px] pr-1 pl-0.5 text-xs font-medium motion-safe:animate-[forge-fade-up_300ms_ease-out] hover:bg-fg-grey-100 aria-pressed:bg-fg-grey-100"
+                  style={{left:x(a.start)+"%"}}
+                  onMouseEnter={()=>setHover(a.id)} onMouseLeave={()=>setHover(undefined)}
+                  onFocus={()=>setHighlight(a.id)} onBlur={()=>setHighlight(undefined)} onClick={()=>setHighlight(a.id)}>
+                  <AttemptMark index={i} live={live === a} /><span className={cn("truncate", labelTracking(a.name))}>{a.name}</span>
+                </button>
+                {arrived.map((c,j)=>{
+                  const start = arrived[j-1]?.at ?? a.start;
+                  const kept = c.at <= cutoff;
+                  return <button type="button" key={c.id} title={c.label+" · "+formatTokens(c.tokens)} aria-label={c.label+" · "+clock(c.at)}
+                    aria-expanded={detail?.attempt===a.id && selected===c} onClick={()=>setDetail(detail?.attempt===a.id && selected===c ? undefined : {attempt:a.id,checkpoint:c.id})}
+                    className={cn("absolute top-[23px] h-[22px] cursor-pointer truncate rounded-md border px-1.5 text-left text-xs leading-[18px] hover:underline aria-expanded:ring-1 motion-safe:transition-colors motion-safe:duration-[400ms]",
+                      labelTracking(c.label), kept ? cn("border-current/25 bg-current/5",tone) : "border-dashed border-fg-grey-300 bg-fg-grey-50 text-fg-grey-700 line-through")}
+                    style={{left:"calc("+x(start)+"% + 1px)",width:"max(2px, calc("+x(c.at-start)+"% - 2px))"}}>{c.label}</button>;
+                })}
+                {live === a && next && last < end ? <span aria-hidden
+                  className={cn("absolute top-[23px] h-[22px] truncate rounded-md bg-fg-grey-100 text-xs leading-[22px] ring-1 ring-inset ring-fg-grey-300 motion-safe:transition-[width] motion-safe:duration-100 motion-safe:ease-linear", labelTracking(next.label))}
+                  style={{ left:"calc("+x(last)+"% + 1px)", width:"max(0px, calc("+x(end-last)+"% - 2px))", textIndent:7 }}>
+                  {next.label}
+                </span> : last<end && <span aria-hidden className={cn("absolute top-[33px] border-t-2 motion-safe:transition-[width]",cutoff<end ? "border-dashed border-fg-grey-300" : tone)}
+                  style={{left:x(last)+"%",width:x(end-last)+"%"}}/>}
+              </>}
+            </div>;
           })}
-        </svg>
-        {attempts.map((a,i) => {
-          const cutoff = retained.get(a.id) ?? -1;
-          const end = Math.min(time, attempts[i+1]?.start ?? duration);
-          return <div key={a.id} className={cn("relative flex h-[68px] items-center", focused && !highlighted.has(a.id) && "opacity-40")}>
-            <button type="button" disabled={a.start > time} className="absolute -left-20 max-w-20 cursor-pointer truncate rounded-lg px-1 py-2 disabled:opacity-40 aria-pressed:text-fg-blue"
-              aria-pressed={highlighted.has(a.id)} onFocus={() => setHighlight(a.id)} onBlur={() => setHighlight(undefined)}
-              onClick={() => setHighlight(a.id)} onKeyDown={e => { if (e.key === "Escape") setHighlight(undefined); }}>{a.name}</button>
-            {a.start <= time && <>
-              <span className="absolute border-t-2 border-dashed border-fg-grey-300" style={{ left: x(a.start)+"%", width: x(end-a.start)+"%" }} />
-              {cutoff >= a.start && <span className="absolute h-0.5 bg-fg-blue" style={{ left: x(a.start)+"%", width: x(Math.min(cutoff,end)-a.start)+"%" }} />}
-              {a.checkpoints.filter(c => c.at <= time).map(c => <span key={c.id} title={c.label + " · " + c.tokens}
-                className={cn("absolute size-2 -translate-x-1/2 rounded-full bg-fg-blue", c.at > cutoff && "bg-fg-grey-400")}
-                style={{ left: x(c.at)+"%" }}>
-                <span className={cn("absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap", c.at > cutoff && "text-fg-grey-500 line-through")}>{c.label}</span>
-              </span>)}
-            </>}
-          </div>;
-        })}
-        <span className="pointer-events-none absolute inset-y-0 border-l border-fg-blue-300" style={{ left: x(time)+"%" }} />
+          <span className="pointer-events-none absolute top-6 bottom-4 w-px bg-foreground/40 motion-safe:transition-[left] motion-safe:duration-100 motion-safe:ease-linear" style={{left:x(time)+"%"}}>
+            <span className="absolute bottom-full left-1/2 -translate-x-1/2 rounded bg-fg-grey-100 px-1 text-xs leading-[18px] whitespace-nowrap">{text("当前","now")}</span>
+          </span>
+        </div>
       </div>
     </div>
-    <div className="mt-3 space-y-2 rounded-lg bg-fg-grey-50 p-3 text-xs">
-      <output className="flex flex-wrap justify-between gap-2"><span>{text("上下文","Context")} {formatTokens(used)} / {formatTokens(capacity)}</span><span>{text("已丢弃","Discarded")} {formatTokens(discarded)}</span></output>
-      {attempts.map(a => {
-        const n = tokens(a,retained.get(a.id) ?? -1);
-        return <div key={a.id} className="flex items-center gap-2"><span>{a.name}</span><span className="h-1.5 flex-1 rounded-full bg-fg-grey-200">
-          <span className="block h-full rounded-full bg-fg-blue-400 motion-safe:transition-[width]" style={{ width: Math.min(100, n/Math.max(1,capacity)*100)+"%" }} />
-        </span>{formatTokens(n)}</div>;
+    <div className="px-4 pt-2.5 pb-3 text-xs leading-[18px]">
+      <output className="mb-1.5 flex flex-wrap justify-between gap-x-2 text-fg-grey-700">
+        <span>{text("上下文","Context")} {formatTokens(used)} / {formatTokens(capacity)}</span>
+        {discarded > 0 && <span>{text("已丢弃","Discarded")} {formatTokens(discarded)}</span>}
+      </output>
+      {attempts.map((a,i)=>{
+        const n=tokens(a,retained.get(a.id) ?? -1);
+        const pending = live === a ? estimate : 0;
+        return <div key={a.id} className={cn("flex h-[22px] items-center gap-2 motion-safe:transition-opacity motion-safe:duration-[400ms]", a.start > time && "opacity-50")}>
+          <span className={cn("inline-flex",palette[i%palette.length])}><AttemptMark index={i} live={live === a} /></span>
+          <span className="w-[104px] max-w-[30%] truncate text-fg-grey-700">{a.name}</span>
+          <span className="h-[5px] flex-1 overflow-hidden rounded-[3px] bg-fg-grey-200">
+            <span className={cn("block h-full bg-current motion-safe:transition-[width] motion-safe:duration-100 motion-safe:ease-linear",palette[i%palette.length])} style={{width:Math.min(100,(n + pending)/Math.max(1,capacity)*100)+"%"}}/>
+          </span>
+          <span className="min-w-[30px] text-right font-medium" title={pending ? text("含当前步骤的估算用量", "Includes estimated usage for the current step") : undefined}>
+            {a.start<=time ? (pending ? "≈" : "") + formatTokens(n + pending) : "—"}
+          </span>
+        </div>;
       })}
+      {selected && detail && <p role="status" className="mt-2 border-t border-fg-grey-200 pt-2 [overflow-wrap:anywhere]">{selected.label} · {clock(selected.at)} · {formatTokens(selected.tokens)} tokens · {selected.at <= (retained.get(detail.attempt) ?? -1) ? text("已保留","Retained") : text("已丢弃","Discarded")}</p>}
     </div>
-  </AgentCard>;
+  </section>;
 }

@@ -27,7 +27,7 @@ export type CheckboxColor = keyof typeof checkboxColors;
 export function CheckboxVisual({
   checked,
   indeterminate = false,
-  color = "blue",
+  color,
   motion = "auto",
 }: {
   checked: boolean;
@@ -39,9 +39,9 @@ export function CheckboxVisual({
   return (
     <span aria-hidden className="forge-check-visual absolute inset-0" data-motion={motion} data-checked={checked || indeterminate}>
       <span className="absolute inset-0 bg-background rounded-md border-2 border-fg-grey-300" />
-      <span className={cn("forge-check-fill absolute inset-0 rounded-md", checkboxColors[color])} />
+      <span className={cn("forge-check-fill absolute inset-0 rounded-md", color ? checkboxColors[color] : "bg-accent")} />
       <svg className="absolute inset-0 w-5 h-5" viewBox="0 0 20 20" fill="none">
-        <path className="forge-check-tick" pathLength="1" d={indeterminate ? "M6 10H14" : "M5.28 10.36L8.33 13.22L14.72 6.86"} stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path className="forge-check-tick" pathLength="1" d={indeterminate ? "M6 10H14" : "M5.28 10.36L8.33 13.22L14.72 6.86"} stroke={color ? "white" : "var(--accent-foreground)"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
   );
@@ -50,7 +50,7 @@ export function CheckboxVisual({
 export function Checkbox({
   checked = false,
   indeterminate = false,
-  color = "blue",
+  color,
   onChange,
   disabled: ownDisabled = false,
   motion = "auto",
@@ -107,7 +107,7 @@ export function Checkbox({
         if (!disabled) onChange?.(next);
       }}
       className={cn(
-        "w-5 h-5 relative shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-blue",
+        "w-5 h-5 relative shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer",
         className,
       )}

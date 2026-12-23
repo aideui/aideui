@@ -11,6 +11,7 @@ import { Composer, ComposerAction, ComposerHeader, ComposerModelMenu } from "../
 import { RunProgress } from "../src/components/ui/agent/agent-run";
 import { ThinkingTrace } from "../src/components/ui/agent/thinking-trace";
 import { Citation } from "../src/components/ui/agent/cited-answer";
+import { AgentFlowchart } from "../src/components/ui/agent/agent-flowchart";
 import { AgentDiffTable } from "../src/components/ui/agent/agent-diff-table";
 import { InsightCards } from "../src/components/ui/agent/insight-cards";
 import { RecommendationCard } from "../src/components/ui/agent/recommendation-card";
@@ -137,13 +138,19 @@ test("InlineDiff keeps browser shortcuts intact and Enter focuses the explicit d
   t.after(cleanup);
   await act(async () => root.render(<InlineDiff segments={[{ type: "change", id: "a", before: "old", after: "new" }]} />));
   const target = document.querySelector<HTMLElement>('[role="button"]')!;
-  target.focus();
+  await act(async () => target.focus());
   const select = new KeyboardEvent("keydown", { key: "a", ctrlKey: true, cancelable: true, bubbles: true });
   await act(async () => { target.dispatchEvent(select); });
   assert.ok(!select.defaultPrevented);
   await press(target, "Enter");
   assert.equal(document.activeElement?.getAttribute("aria-label"), "接受");
-  await press(target, "r");
+  await press(document.activeElement!, "Escape");
+  assert.equal(document.activeElement, target);
+  assert.equal(target.getAttribute("aria-expanded"), "false");
+  await press(target, " ");
+  assert.equal(document.activeElement?.getAttribute("aria-label"), "接受");
+  await press(document.activeElement!, "r");
+  assert.equal(document.activeElement, target);
   assert.match(target.getAttribute("aria-label")!, /已拒绝/);
 });
 
@@ -161,4 +168,34 @@ test("InsightCards recovers from shrinking data and recommendations disable disc
   await render(1);
   assert.match(document.body.textContent!, /First/);
   assert.ok(!document.querySelector("button:enabled"));
+});
+
+test("workflow keyboard navigation and explicit edges select their actual destination", async t => {
+  const { root, cleanup } = setup();
+  t.after(cleanup);
+  const selected: string[] = [];
+  const nodes = ["A", "B", "C"].map(id => ({ id, title: id, kind: "action" as const }));
+  await act(async () => root.render(<AgentFlowchart nodes={nodes} onSelect={id => selected.push(id)}
+    edges={[{ from: "A", to: "C", label: "direct" }, { from: "A", to: "missing" }]} />));
+  const next = document.querySelectorAll("footer button");
+  assert.equal(next.length, 1);
+  assert.match(next[0].textContent!, /C/);
+  await click(next[0]);
+  const buttons = document.querySelectorAll("li button");
+  assert.equal(document.activeElement, buttons[2]);
+  await press(buttons[2], "ArrowUp");
+  await press(buttons[1], "Home");
+  assert.deepEqual(selected, ["C", "B", "A"]);
+  assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
+});
+
+test("newly supplied table changes are selected without reselecting excluded rows", async t => {
+  const { root, cleanup } = setup();
+  t.after(cleanup);
+  const render = (ids: string[]) => act(async () => root.render(<AgentDiffTable title="审核" columns={[{ key: "value", label: "Value" }]}
+    rows={ids.map(id => ({ id, change: "add", cells: { value: id } }))} />));
+  await render(["one"]);
+  await click(document.querySelector("tbody button")!);
+  await render(["one", "two"]);
+  assert.deepEqual([...document.querySelectorAll("tbody button")].map(button => button.getAttribute("aria-pressed")), ["false", "true"]);
 });

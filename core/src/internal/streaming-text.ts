@@ -224,16 +224,32 @@ export function useStreamingText({ text, streaming, status, reducedMotion, durat
       else finish(now);
     }
 
+    // Chrome suspends animation frames in background tabs. Once the transport
+    // closes, a hidden answer can finish without waiting for a visible frame.
+    function finishHidden() {
+      if (disposed || mode !== "drain" || document.visibilityState !== "hidden") return;
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      if (timer !== undefined) clearTimeout(timer);
+      state.text = text;
+      state.position = text.length;
+      state.revealedAt = null;
+      state.frameAt = null;
+      publish(performance.now());
+    }
+
     // Input transitions must be committed before paint, especially stop and reduced motion.
     const now = performance.now();
     publish(now);
     // Chunks can arrive before every scheduled frame. Advance the same persistent
     // clock here so replacing an effect cannot starve playback by cancelling RAF.
-    if (animated && state.text.length < target) tick(now);
+    if (mode === "drain" && animated) document.addEventListener("visibilitychange", finishHidden);
+    if (mode === "drain" && document.visibilityState === "hidden") finishHidden();
+    else if (animated && state.text.length < target) tick(now);
     else finish(now);
 
     return () => {
       disposed = true;
+      document.removeEventListener("visibilitychange", finishHidden);
       if (frame !== undefined) cancelAnimationFrame(frame);
       if (timer !== undefined) clearTimeout(timer);
     };

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useReducedMotion } from "../../internal/motion";
 import { cn } from "../../lib/utils";
 
 export interface SplitterProps {
@@ -10,6 +11,8 @@ export interface SplitterProps {
   /** First pane size in percent. */
   size?: number;
   defaultSize?: number;
+  /** Arrow key increment in percentage points. Defaults to 2. */
+  keyboardStep?: number;
   onSizeChange?: (size: number) => void;
   min?: number;
   max?: number;
@@ -84,8 +87,10 @@ interface DragGesture {
   released: boolean;
 }
 
-/** Two panes with a draggable divider. Arrow keys resize by 2%, Home/End jump to the limits, Enter collapses the collapsible pane. */
-export function Splitter({ children, orientation = "horizontal", size, defaultSize = 50, onSizeChange, min = 15, max = 85, collapsible, collapsed, defaultCollapsed = false, onCollapsedChange, handleLabel = "调整面板大小", className }: SplitterProps) {
+/** Two panes with a draggable divider. Arrow keys resize by 2% by default, Home/End jump to the limits, Enter collapses the collapsible pane. */
+export function Splitter({ children, orientation = "horizontal", size, defaultSize = 50, keyboardStep = 2, onSizeChange, min = 15, max = 85, collapsible, collapsed, defaultCollapsed = false, onCollapsedChange, handleLabel = "调整面板大小", className }: SplitterProps) {
+  const startId = useId();
+  const reduced = useReducedMotion();
   const [inner, setInner] = useState(defaultSize);
   const [innerCollapsed, setInnerCollapsed] = useState(defaultCollapsed);
   const current = Math.min(max, Math.max(min, size ?? inner));
@@ -128,6 +133,10 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
   }
 
   function animate(drag: DragGesture) {
+    if (reduced) {
+      if (drag.released) finishDrag();
+      return;
+    }
     drag.tween = { from: drag.shown, start: performance.now() };
     if (!drag.frame) drag.frame = requestAnimationFrame(tick);
   }
@@ -160,6 +169,7 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
   }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (event.button > 0 || (gesture.current && !gesture.current.released)) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     if (gesture.current) cancelAnimationFrame(gesture.current.frame);
     const position = isCollapsed ? (collapsible === "end" ? 100 : 0) : current;
@@ -168,9 +178,9 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
     setDragging(true);
   }
 
-  function endDrag() {
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
     const drag = gesture.current;
-    if (!drag || drag.released) return;
+    if (!drag || drag.released || event.pointerId !== drag.pointerId) return;
     drag.released = true;
     setDragging(false);
     // A pane the drag closed reopens later at its pre-drag size, not at the limit it was squeezed to.
@@ -189,7 +199,8 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
     }
     const grow = horizontal ? "ArrowRight" : "ArrowDown";
     const shrink = horizontal ? "ArrowLeft" : "ArrowUp";
-    const next = event.key === grow ? current + 2 : event.key === shrink ? current - 2 : event.key === "Home" ? min : event.key === "End" ? max : null;
+    const step = Number.isFinite(keyboardStep) && keyboardStep >= 0.1 ? keyboardStep : 2;
+    const next = event.key === grow ? current + step : event.key === shrink ? current - step : event.key === "Home" ? min : event.key === "End" ? max : null;
     if (next === null) return;
     event.preventDefault();
     setCollapsed(false);
@@ -200,26 +211,27 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
   const firstStyle: CSSProperties = {
     flexBasis: `${livePosition ?? position}%`,
     flexShrink: 1,
-    transition: livePosition === null && collapsible ? `flex-basis ${TOGGLE_DURATION} ${EASE}` : undefined,
+    transition: !reduced && livePosition === null && collapsible ? `flex-basis ${TOGGLE_DURATION} ${EASE}` : undefined,
   };
   // Content leaves before the pane narrows and returns once it has room, so text never reflows mid-motion.
   const paneContentStyle = (pane: "start" | "end"): CSSProperties | undefined => {
     if (collapsible !== pane) return undefined;
     return {
       opacity: isCollapsed ? 0 : 1,
-      transition: isCollapsed ? `opacity ${CONTENT_FADE} ease-out` : `opacity ${CONTENT_FADE} ease-out ${livePosition === null ? `calc(${TOGGLE_DURATION} - ${CONTENT_FADE})` : "60ms"}`,
+      transition: reduced ? undefined : isCollapsed ? `opacity ${CONTENT_FADE} ease-out` : `opacity ${CONTENT_FADE} ease-out ${livePosition === null ? `calc(${TOGGLE_DURATION} - ${CONTENT_FADE})` : "60ms"}`,
     };
   };
 
   return (
     <div ref={rootRef} className={cn("flex h-full w-full min-h-0 min-w-0", horizontal ? "flex-row" : "flex-col", dragging && "select-none", className)}>
-      <div className="min-h-0 min-w-0 overflow-auto" style={firstStyle} data-collapsed={collapsible === "start" && isCollapsed ? "" : undefined} inert={collapsible === "start" && isCollapsed ? true : undefined} aria-hidden={collapsible === "start" && isCollapsed ? true : undefined}>
+      <div id={startId} className="min-h-0 min-w-0 overflow-auto" style={firstStyle} data-collapsed={collapsible === "start" && isCollapsed ? "" : undefined} inert={collapsible === "start" && isCollapsed ? true : undefined} aria-hidden={collapsible === "start" && isCollapsed ? true : undefined}>
         {collapsible === "start" ? <div className="min-h-full" style={paneContentStyle("start")}>{children[0]}</div> : children[0]}
       </div>
       <div
         role="separator"
         tabIndex={0}
         aria-label={handleLabel}
+        aria-controls={startId}
         aria-orientation={horizontal ? "vertical" : "horizontal"}
         aria-valuenow={position}
         aria-valuemin={collapsible === "start" ? 0 : min}
@@ -234,12 +246,12 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
         onLostPointerCapture={endDrag}
         onDoubleClick={() => { setCollapsed(false); set(defaultSize); }}
         className={cn(
-          "group relative flex shrink-0 items-center justify-center outline-none touch-none",
-          horizontal ? "w-3 cursor-col-resize" : "h-3 cursor-row-resize",
+          "group relative z-[1] flex shrink-0 touch-none items-center justify-center outline-none before:absolute before:inset-0",
+          horizontal ? "w-px cursor-col-resize before:-inset-x-1.5" : "h-px cursor-row-resize before:-inset-y-1.5",
         )}
       >
-        <span aria-hidden className={cn("bg-fg-grey-200 transition-colors group-hover:bg-fg-blue-300 group-focus-visible:bg-fg-blue group-data-dragging:bg-fg-blue", horizontal ? "h-full w-px" : "h-px w-full")} />
-        <span aria-hidden className={cn("absolute rounded-full bg-background outline outline-1 outline-fg-grey-300 group-focus-visible:outline-fg-blue group-data-dragging:outline-fg-blue", horizontal ? "h-8 w-1.5" : "h-1.5 w-8")} />
+        <span aria-hidden className={cn("shrink-0 bg-fg-grey-200 motion-safe:transition-colors group-hover:bg-fg-grey-500 group-focus-visible:bg-foreground group-data-dragging:bg-foreground", horizontal ? "h-full w-px" : "h-px w-full")} />
+        <span aria-hidden className={cn("absolute rounded-sm bg-background ring-1 ring-inset ring-fg-grey-300 group-hover:ring-fg-grey-500 group-focus-visible:ring-foreground group-data-dragging:ring-foreground", horizontal ? "h-6 w-1.5" : "h-1.5 w-6")} />
       </div>
       <div className="min-h-0 min-w-0 flex-1 overflow-auto" data-collapsed={collapsible === "end" && isCollapsed ? "" : undefined} inert={collapsible === "end" && isCollapsed ? true : undefined} aria-hidden={collapsible === "end" && isCollapsed ? true : undefined}>
         {collapsible === "end" ? <div className="min-h-full" style={paneContentStyle("end")}>{children[1]}</div> : children[1]}

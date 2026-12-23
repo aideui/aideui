@@ -39,7 +39,12 @@ test("AgentSteering separates queued and immediate notes, respects composition a
       onPauseChange={value => actions.push(value)} onRemove={id => actions.push(id)} />));
   try {
     await render(0);
-    const input = document.querySelector("input")!;
+    const input = document.querySelector("textarea")!;
+    await type(input, "draft");
+    await act(async()=>{input.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",shiftKey:true,bubbles:true}));});
+    assert.equal(input.value,"draft");
+    await press(input,"Escape");
+    assert.equal(input.value,"");
     await type(input, "  next  ");
     await act(async () => { input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, isComposing: true })); });
     assert.equal(actions.length, 0);
@@ -54,7 +59,7 @@ test("AgentSteering separates queued and immediate notes, respects composition a
     await press(input, "Enter");
     assert.deepEqual(actions, ["next", ["immediate", undefined], ["Check", "q"], "q", true, ["final", undefined]]);
     await render(2);
-    assert.equal(document.querySelector("input"), null);
+    assert.equal(document.querySelector("textarea"), null);
   } finally { await env.cleanup(); }
 });
 
@@ -109,5 +114,48 @@ test("CommandSearch menu scopes digits to visible suggestions, exits at Tab boun
     assert.equal(input.value, "");
     await click(document.querySelector('[aria-label="关闭命令菜单"]')!);
     assert.deepEqual(calls, ["F", "E", "B", "dismiss", "dismiss"]);
+  } finally { await env.cleanup(); }
+});
+
+test("AIAnswer stops at the visible prefix and copies only its citations", async () => {
+  const env = setup();
+  let copied = "";
+  let stops = 0;
+  const sources = [1, 2].map(id => ({ id, title: "Report " + id, domain: "Archive" }));
+  try {
+    await act(async () => env.root.render(<AIAnswer locale="en" question="Summary" wordsPerSecond={8}
+      text={"First[1] " + "middle ".repeat(150) + "Last[2]."} sources={sources}
+      onStop={() => { stops++; }} onCopy={value => { copied = value; }} />));
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 900)); });
+    await click([...document.querySelectorAll("button")].find(b => b.textContent === "Stop")!);
+    assert.equal(stops, 1);
+    await click(document.querySelector<HTMLButtonElement>('[aria-label="Copy answer and sources"]')!);
+    assert.match(copied, /^First\[1\]/);
+    assert.match(copied, /Report 1/);
+    assert.doesNotMatch(copied, /Last|Report 2|\[2\]/);
+  } finally { await env.cleanup(); }
+});
+
+test("CitedAnswer shares a preview between markers and chips and restores keyboard focus", async () => {
+  const env = setup();
+  let copied = "";
+  const sources = [1, 2].map(id => ({ id, title: "Report " + id, domain: "Archive", quote: "Passage " + id }));
+  try {
+    await act(async () => env.root.render(<CitedAnswer locale="en" text="First[1]. Next[2]." sources={sources}
+      onCopyQuote={value => { copied = value; }} />));
+    const marker = document.querySelector<HTMLButtonElement>('[aria-label^="Source 1:"]')!;
+    marker.focus();
+    await click(marker);
+    assert.equal(document.querySelectorAll("figure").length, 1);
+    await click([...document.querySelectorAll("button")].find(b => b.textContent === "Copy quote")!);
+    assert.equal(copied, "Passage 1");
+    await press(marker, "Escape");
+    assert.equal(document.activeElement, marker);
+    assert.equal(document.querySelector("figure"), null);
+    const chips = document.querySelectorAll<HTMLButtonElement>("ol button");
+    await press(chips[0], "ArrowRight");
+    assert.equal(document.activeElement, chips[1]);
+    await click(chips[1]);
+    assert.match(document.querySelector("figure")!.textContent!, /Passage 2/);
   } finally { await env.cleanup(); }
 });

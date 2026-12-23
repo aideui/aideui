@@ -139,8 +139,8 @@ export function AskAi({
         disabled={disabled} onClick={openPanel}
         onPointerEnter={Panel || disabled ? undefined : prefetchPanel}
         onFocus={Panel || disabled ? undefined : prefetchPanel}
-        className={cn(ASK_AI_ENTRY_CLASS, "px-3 md:px-4 hover:shadow-[0_4px_16px_-6px_var(--fg-cyan-500)] aria-expanded:shadow-[0_4px_16px_-6px_var(--fg-blue-500)] focus-visible:ring-2 focus-visible:ring-fg-grey-500 disabled:cursor-not-allowed disabled:opacity-50", className)}>
-        <StarsLinear size={20} color="var(--fg-blue-500)" />
+        className={cn(ASK_AI_ENTRY_CLASS, "px-3 md:px-4 aria-expanded:bg-foreground/80 disabled:cursor-not-allowed disabled:opacity-50", className)}>
+        <StarsLinear size={20} />
         <span className="hidden md:inline text-sm font-medium whitespace-nowrap">{label}</span>
       </button>
       <div className="contents" ref={panelRoot} onKeyDown={event => {
@@ -196,7 +196,7 @@ function PanelPending({ label, accent, state, onRetry, onClose }: {
     <div data-accent={accent} className="contents">
       <aside role="dialog" aria-label={label} aria-busy={state !== "failed"} data-forge-agent="pending" className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[400px] flex-col border-l border-fg-grey-200 bg-background shadow-2xl lg:shadow-none">
         <header className="flex h-12 shrink-0 items-center justify-between border-b border-fg-grey-200 pl-4 pr-2">
-          <span className="flex items-center gap-1.5 text-sm font-medium tracking-fg text-fg-black"><StarsLinear size={16} color="var(--accent)" />{label}</span>
+          <span className="flex items-center gap-1.5 text-sm font-medium tracking-fg text-fg-black"><StarsLinear size={16} />{label}</span>
           <button type="button" aria-label="关闭" title="关闭" onClick={onClose} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-fg-grey-700 transition-colors hover:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-grey-500">
             <PlusLinear size={18} className="rotate-45" />
           </button>

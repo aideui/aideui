@@ -49,3 +49,37 @@ test("promise toasts update one notification and forward the result", async () =
     assert.match(document.body.textContent!, /失败/);
   } finally { await env.cleanup(); }
 });
+
+test("inline toasts stay local, stack newest first and leave the global portal intact", async () => {
+  const env = setup();
+  let local!: ToastApi;
+  let global!: ToastApi;
+  let undo = 0;
+  function Probe({ inline }: { inline: boolean }) {
+    const api = useToast();
+    if (inline) local = api;
+    else global = api;
+    return null;
+  }
+  try {
+    await act(async () => env.root.render(<>
+      <section><ToastProvider inline stacked motion="none"><Probe inline /></ToastProvider></section>
+      <ToastProvider motion="none"><Probe inline={false} /></ToastProvider>
+    </>));
+    await act(async () => {
+      global.toast({ title: "全局", duration: 0 });
+      local.toast({ title: "草稿已保存", description: "报告", duration: 9000 });
+      local.toast({ title: "文件已删除", duration: 0, action: { label: "撤销", onClick: () => { undo++; } } });
+    });
+    const region = document.querySelector("section [role=region]")!;
+    assert.ok(region.hasAttribute("data-stacked"));
+    assert.equal(region.querySelectorAll("[data-toast-id]").length, 2);
+    assert.match(region.querySelector("[data-toast-id]")!.textContent!, /文件已删除/);
+    assert.doesNotMatch(region.textContent!, /全局/);
+    assert.match(document.querySelector(".forge-toast-list.fixed")!.textContent!, /全局/);
+    const action = [...region.querySelectorAll("button")].find(item => item.textContent === "撤销")!;
+    await act(async () => action.click());
+    assert.equal(undo, 1);
+    assert.equal(region.querySelectorAll("[data-toast-id]:not([data-ending-style])").length, 1);
+  } finally { await env.cleanup(); }
+});

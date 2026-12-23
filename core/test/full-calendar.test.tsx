@@ -310,3 +310,54 @@ test("FullCalendar 周视图标题跨月/跨年带准确年月，同月格式不
     }
   }
 });
+
+test("FullCalendar 周一起始时周日归入前一周，跨年往返保持事件列", async () => {
+  const env = await mount({ view: "week", weekStartsOn: 1, year: 2026, month: 0, day: 4,
+    events: [{ day: 4, hour: 9, label: "周日会议", color: "black" }] });
+  try {
+    assert.equal(title(), "2025/12/29–2026/1/4");
+    assert.match(rowCells("09:00")[6], /周日会议/);
+    assert.ok(text().includes("29周一"));
+    await click(nav(/下一周/));
+    assert.equal(title(), "5-11 1月 2026");
+    assert.ok(!text().includes("周日会议"));
+    await click(nav(/上一周/));
+    assert.match(rowCells("09:00")[6], /周日会议/);
+  } finally {
+    await env.cleanup();
+  }
+});
+
+test("FullCalendar 二月首日为周日时，周一起始的月历与年历都将其置于末列", async () => {
+  for (const view of ["month", "year"] as const) {
+    const env = await mount({ view, enableYearView: true, weekStartsOn: 1, year: 2026, month: 1 });
+    try {
+      const grid = document.querySelectorAll<HTMLElement>(".grid-cols-7")[view === "month" ? 0 : 1];
+      assert.equal(grid.children[0].textContent, view === "month" ? "周一" : "一");
+      if (view === "month") assert.equal(grid.children[13].textContent, "1");
+      else assert.equal((grid.children[7] as HTMLElement).style.gridColumnStart, "7");
+    } finally {
+      await env.cleanup();
+    }
+  }
+});
+
+test("FullCalendar 日程键盘聚焦时露出周日并避开固定时间列", async () => {
+  const env = await mount({ schedule: true, view: "week", weekStartsOn: 1, year: 2026, month: 1, day: 5 });
+  try {
+    const timeline = document.querySelector<HTMLElement>('[aria-label="日程时间轴"]')!;
+    const days = timeline.querySelectorAll("button");
+    Object.defineProperties(timeline, { clientWidth: { value: 277 }, scrollWidth: { value: 664 } });
+    timeline.getBoundingClientRect = () => new DOMRect(49, 0, 292, 530); // Includes a 15px vertical scrollbar.
+    days[6].getBoundingClientRect = () => new DOMRect(255.5, 0, 88, 34);
+    days[0].getBoundingClientRect = () => new DOMRect(71, 0, 88, 34);
+    timeline.scrollLeft = 369.5;
+    days[6].focus();
+    assert.equal(timeline.scrollLeft, 387);
+    timeline.scrollLeft = 26;
+    days[0].focus();
+    assert.equal(timeline.scrollLeft, 0);
+  } finally {
+    await env.cleanup();
+  }
+});

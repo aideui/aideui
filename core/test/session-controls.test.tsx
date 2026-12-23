@@ -3,7 +3,7 @@ import { act } from "react";
 import { ContextCompaction, ContextMap } from "../src/components/ui/agent/context-window";
 import { ReactionBar } from "../src/components/ui/agent/reaction-bar";
 import { VoiceSession } from "../src/components/ui/agent/voice-session";
-import { setup, click } from "./helpers/dom";
+import { setup, click, press } from "./helpers/dom";
 
 const protocol = "node:";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -29,6 +29,25 @@ test("ContextCompaction scales token slices, guards pending work and renders the
     assert.match(document.body.textContent!, /摘要 · 差额/);
     assert.match(document.body.textContent!, /剩余 850/);
     assert.doesNotMatch(document.body.textContent!, /提问/);
+  } finally { await env.cleanup(); }
+});
+
+test("ContextCompaction keeps tool details reachable and restores focus on Escape", async () => {
+  const env = setup();
+  try {
+    const apps = Array.from({ length: 14 }, (_, i) => "工具 " + i);
+    await act(async () => env.root.render(<ContextCompaction title="工具" limit={1000} threshold={900}
+      items={[{ id: "tools", kind: "tools", label: "工具清单", tokens: 100, apps }]} />));
+    const trigger = button("工具定义 · 工具清单 · 100");
+    await press(trigger, "Enter");
+    const details = document.getElementById(trigger.getAttribute("aria-controls")!)!;
+    assert.equal(details.querySelectorAll("li").length, 14);
+    assert.equal(details.tabIndex, 0);
+    await act(async () => details.focus());
+    await press(details, "Escape");
+    assert.equal(document.activeElement, trigger);
+    assert.equal(trigger.getAttribute("aria-expanded"), "false");
+    assert.equal(document.getElementById(details.id), null);
   } finally { await env.cleanup(); }
 });
 
@@ -95,5 +114,78 @@ test("VoiceSession totals latency, hides optional metrics and stops controls at 
     assert.deepEqual(calls, [true, false, "stop"]);
     assert.ok(!button("打断"));
     assert.match(document.body.textContent!, /已打断/);
+  } finally { await env.cleanup(); }
+});
+
+test("VoiceSession keeps audio controls host-owned and returns focus after editing its latency target", async () => {
+  const env = setup();
+  const actions: unknown[] = [];
+  try {
+    const render = (budgetMs: number) => act(async () => env.root.render(
+      <VoiceSession title="账单" turn={5} phase="speaking" user={{ name: "小林", transcript: "提问", samples: [.5] }}
+        assistant={{ name: "Atlas", transcript: "回答", samples: [0, .5] }} elapsedMs={97000} medianMs={630}
+        pauseMs={625} latency={[{ label: "模型", ms: 625 }]} budgetMs={budgetMs} onBudgetChange={ms => actions.push(ms)}
+        paused={false} onPauseChange={() => {}} onInterrupt={() => {}}
+        onRecordingChange={enabled => actions.push(["record", enabled])} onNoiseReductionChange={enabled => actions.push(["noise", enabled])}
+        noiseReduction onDownloadRecording={() => actions.push("download")} />));
+    await render(800);
+    assert.match(document.body.textContent!, /余量 175 ms.*01:37.*P50 630 ms/);
+    const trigger = button("会话设置");
+    trigger.focus();
+    await click(trigger);
+    const inputs = document.querySelectorAll<HTMLInputElement>('[role="dialog"] input');
+    assert.equal(inputs.length, 4);
+    await click(inputs[2]);
+    await click(inputs[3]);
+    await click(button("600 ms"));
+    await render(600);
+    assert.match(document.body.textContent!, /超出 25 ms/);
+    await click(button("下载录音"));
+    assert.deepEqual(actions, [["noise", false], ["record", true], 600, "download"]);
+    await press(document.querySelector('[role="dialog"]')!, "Escape");
+    assert.equal(trigger.getAttribute("aria-expanded"), "false");
+    assert.equal(document.activeElement, trigger);
+  } finally { await env.cleanup(); }
+});
+
+test("ContextMap locks historical files and restores removal in the current view", async () => {
+  const env = setup();
+  const file = { id: "a", label: "file", kind: "files" as const, tokens: 200, removable: true };
+  try {
+    await act(async () => env.root.render(<ContextMap value="a" agents={[
+      { id: "a", name: "agent", limit: 1000, before: [file], segments: [{ ...file, tokens: 100 }] },
+    ]} individual onChange={() => {}} onRemove={() => {}} />));
+    await click(button("压缩前"));
+    await click(button("file 200"));
+    assert.ok(!button("移出"));
+    await click(button("压缩后"));
+    await click(button("file 100"));
+    assert.ok(button("移出"));
+  } finally { await env.cleanup(); }
+});
+
+test("ReactionBar animates both toggle directions and only the changed digits", async () => {
+  const env = setup();
+  try {
+    const render = (liked: boolean) => act(async () => env.root.render(
+      <ReactionBar counts={{ like: liked ? 129 : 128 }} active={liked ? ["like"] : []} onToggle={() => {}} />));
+    const calls: [string, number, string][] = [];
+    let cancelled = 0;
+    Object.defineProperty(window.Element.prototype, "animate", {
+      value(this: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
+        calls.push([this.textContent ?? "", Number(options.duration), String(frames[0].transform)]);
+        return { cancel() { cancelled++; } };
+      },
+    });
+    await render(false);
+    assert.deepEqual(calls.splice(0).map(([digit]) => digit), ["1", "2", "8"]);
+    await render(true);
+    await render(true);
+    await render(false);
+    assert.deepEqual(calls, [
+      ["", 320, "scale(1)"], ["9", 400, "translateY(70%)"],
+      ["", 320, "scale(1)"], ["8", 400, "translateY(70%)"],
+    ]);
+    assert.equal(cancelled, 5);
   } finally { await env.cleanup(); }
 });

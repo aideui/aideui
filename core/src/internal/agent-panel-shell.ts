@@ -3,7 +3,7 @@
 import { useLayoutEffect } from "react";
 
 export const PANEL_WIDTH = 400;
-export const ASK_AI_ENTRY_CLASS = "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border-[1.5px] border-transparent px-4 text-sm font-medium tracking-fg text-fg-black transition [background:linear-gradient(var(--background),var(--background))_padding-box,linear-gradient(120deg,var(--fg-blue-500),var(--fg-cyan-500),var(--fg-green-500))_border-box]";
+export const ASK_AI_ENTRY_CLASS = "inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium tracking-fg text-background transition-colors hover:bg-foreground/85 focus-visible:ring-2 focus-visible:ring-fg-grey-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 // Reserve the same space during first load and after the conversation has mounted.
 export function usePanelInset(open: boolean) {

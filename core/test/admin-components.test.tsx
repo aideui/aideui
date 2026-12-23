@@ -206,6 +206,10 @@ test("Splitter collapses and reopens within one drag and keeps the state on rele
     handle.setPointerCapture = () => {};
     const pointer = async (type: string, clientX: number) => { await act(async () => { handle.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX })); }); };
     await pointer("pointerdown", 500);
+    const other = new MouseEvent("pointerup", { bubbles: true });
+    Object.defineProperty(other, "pointerId", { value: 2 });
+    await act(async () => { handle.dispatchEvent(other); });
+    assert.equal(handle.dataset.dragging, "true", "another pointer must not release the divider");
     await pointer("pointermove", 800);
     assert.equal(handle.getAttribute("aria-valuenow"), "70", "held at the detail pane's minimum");
     await pointer("pointermove", 870);

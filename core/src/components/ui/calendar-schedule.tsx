@@ -12,6 +12,7 @@ const tones = {
   green: "bg-fg-green-50 text-fg-green-900 border-fg-green-500",
   red: "bg-fg-red-50 text-fg-red-900 border-fg-red-400",
   cyan: "bg-fg-cyan-50 text-fg-cyan-900 border-fg-cyan-500",
+  orange: "bg-fg-yellow-50 text-fg-yellow-900 border-fg-yellow-600",
   yellow: "bg-fg-yellow-50 text-fg-yellow-900 border-fg-yellow-500",
   black: "bg-fg-grey-100 text-fg-black border-fg-grey-500",
 };
@@ -44,9 +45,9 @@ function layout(events: CalendarEvent[]) {
 function Attendees({ event }: { event: CalendarEvent }) {
   const people = event.attendees ?? (event.avatar ? [{ name: "", src: event.avatar }] : []);
   if (!people.length) return null;
-  return <div className="flex items-center -space-x-1">
+  return <div className="flex min-w-0 items-center -space-x-2 [&>img]:size-5 [&>div]:size-5">
     {people.slice(0, 3).map((p,i) => <Avatar key={i} size="xs" src={p.src} alt={p.name} />)}
-    {people.length > 3 && <span className="pl-2">+{people.length - 3}</span>}
+    {people.length > 3 && <span className="relative inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-background px-0.5 text-[11px] font-medium tabular-nums ring-1 ring-current/15">+{people.length - 3}</span>}
   </div>;
 }
 
@@ -85,17 +86,27 @@ export function CalendarSchedule({ days, now }: {
   const pixels = 2;
   const row = pixels * 60;
   return <>
-    <div className="max-h-[530px] overflow-auto text-xs text-fg-black" tabIndex={0} aria-label="日程时间轴">
-      <div style={{ minWidth: days.length > 1 ? 636 : 0 }}>
+    <div className="max-h-[530px] overflow-auto scroll-pl-12 scroll-pt-9 text-xs text-fg-black" tabIndex={0} aria-label="日程时间轴"
+      onFocusCapture={({ currentTarget, target }) => {
+        // Native focus scrolling can leave part of a day behind the pinned hour column.
+        if (target === currentTarget || !target.matches(":focus-visible") || currentTarget.scrollWidth <= currentTarget.clientWidth) return;
+        const viewport = currentTarget.getBoundingClientRect();
+        const item = target.getBoundingClientRect();
+        const left = viewport.left + 48;
+        const right = viewport.left + currentTarget.clientWidth;
+        if (item.right > right) currentTarget.scrollLeft += item.right - right;
+        else if (item.left < left) currentTarget.scrollLeft -= left - item.left;
+      }}>
+      <div style={{ minWidth: days.length > 1 ? 664 : 0 }}>
         <div className="sticky top-0 z-20 grid border-b border-fg-grey-200 bg-background" style={grid}>
-          <span />
+          <span className="sticky left-0 bg-background" />
           {columns.map((c,i) => <button key={i} type="button" onClick={() => openDay(i)}
             className={cn("px-0.5 py-2 hover:bg-fg-grey-50", c.current && "font-bold text-fg-blue-800")}>
             {c.date.getDate()} 日 · {DAY_NAMES_UPPER[c.date.getDay()]}
           </button>)}
         </div>
         {columns.some(c => c.allDay.length > 0) && <div className="grid border-b border-fg-grey-100" style={grid}>
-          <span className="p-2 text-fg-grey-800">全天</span>
+          <span className="sticky left-0 z-10 bg-background p-2 text-fg-grey-800">全天</span>
           {columns.map((c,i) => <div key={i} className="space-y-1 p-1">
             {c.allDay.map((event,j) => <button key={j} type="button" onClick={() => openDay(i)}
               className="block w-full truncate rounded bg-fg-grey-100 p-1">{event.label}</button>)}
@@ -112,7 +123,7 @@ export function CalendarSchedule({ days, now }: {
               const range = clock(start) + "–" + clock(end);
               return <div key={j} style={{ top: (start - first * 60) * pixels, height: Math.max(16, span) * pixels - 2,
                 left: column * 100 / count + "%", width: 100 / count + "%" }}
-                className={cn("absolute flex flex-col gap-1 overflow-hidden rounded-md border-l-2 px-1 py-1.5", tones[event.color === "orange" ? "red" : event.color])}>
+                className={cn("absolute flex flex-col gap-1 overflow-hidden rounded-md border-l-2 px-1 py-1.5", tones[event.color])}>
                 <button type="button" title={event.label + " " + range} onClick={() => openDay(i)}
                   className="shrink-0 truncate text-left font-medium after:absolute after:inset-0">{event.label}</button>
                 {span >= 25 && <span className="truncate text-[11px]">{range}</span>}

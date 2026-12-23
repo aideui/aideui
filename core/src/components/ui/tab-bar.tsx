@@ -40,7 +40,7 @@ export interface TabItem {
 
 export function TabBar({
   tabs,
-  color = "blue",
+  color,
   surface = "inline",
   appearance = "underline",
   progress,
@@ -60,6 +60,7 @@ export function TabBar({
   motion?: MotionPreference;
   ariaLabel?: string;
 }) {
+  const activeFill = color ? tabBorderColors[color] : "bg-accent";
   const isPage = surface === "page";
   const reduced = useReducedMotion(motion);
   const activeIndex = tabs.findIndex((tab) => tab.active);
@@ -100,7 +101,7 @@ export function TabBar({
           className,
         )}
       >
-        <span aria-hidden ref={indicator} className={cn("forge-moving-indicator forge-tab-indicator", tabBorderColors[color])} style={{ transition: reduced || progress !== undefined ? "none" : "translate 420ms cubic-bezier(.2,.8,.2,1), width 420ms cubic-bezier(.2,.8,.2,1)" }} />
+        <span aria-hidden ref={indicator} className={cn("forge-moving-indicator forge-tab-indicator", activeFill)} style={{ transition: reduced || progress !== undefined ? "none" : "translate 420ms cubic-bezier(.2,.8,.2,1), width 420ms cubic-bezier(.2,.8,.2,1)" }} />
         {tabs.map((tab, index) => (
           <TabsPrimitive.Tab
             key={index}
@@ -112,7 +113,7 @@ export function TabBar({
             className={cn(
               "relative px-4 py-3 text-sm cursor-pointer inline-flex items-center gap-1.5",
               tab.active
-                ? `${tabActiveColors[color]} font-semibold`
+                ? `${color ? tabActiveColors[color] : "text-accent"} font-semibold`
                 : "text-fg-grey-700 font-medium"
             )}
           >
@@ -123,7 +124,7 @@ export function TabBar({
                 className={cn(
                   "px-1.5 py-0.5 rounded-full text-xs font-medium",
                   tab.active
-                    ? `${tabBorderColors[color]} text-white`
+                    ? cn(activeFill, color ? "text-white" : "text-accent-foreground")
                     : "bg-fg-grey-200 text-fg-grey-700"
                 )}
               >

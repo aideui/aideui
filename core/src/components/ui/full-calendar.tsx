@@ -138,6 +138,7 @@ export function FullCalendar({
   day: dayProp,
   events = NO_EVENTS,
   schedule = false,
+  weekStartsOn = 0,
   now,
   detailPanel,
   onCloseDetail,
@@ -154,6 +155,8 @@ export function FullCalendar({
   day?: number;
   events?: CalendarEvent[];
   schedule?: boolean;
+  /** First weekday for week, month and year views. Sunday (0) by default. */
+  weekStartsOn?: 0 | 1;
   /** Override the local clock for demonstrations and replay. */
   now?: Date;
   /** Floating detail overlay. Pass ReactNode to show, omit to hide. */
@@ -199,7 +202,9 @@ export function FullCalendar({
   const bucketFor = (year: number, month: number, day: number) =>
     eventIndex.get(dateKey(year, month, day)) ?? EMPTY_BUCKET;
 
-  const firstDay = getFirstDayOfMonth(yr, mo);
+  const weekdayColumn = (weekday: number) => (weekday - weekStartsOn + 7) % 7;
+  const dayNames = [...DAY_NAMES_UPPER.slice(weekStartsOn), ...DAY_NAMES_UPPER.slice(0, weekStartsOn)];
+  const firstDay = weekdayColumn(getFirstDayOfMonth(yr, mo));
   const prevMonthDays = getDaysInMonth(yr, mo === 0 ? 11 : mo - 1);
   const isTodayCell = (d: number) =>
     today !== null
@@ -234,7 +239,7 @@ export function FullCalendar({
 
   // Week range
   const viewDate = new Date(yr, mo, dy);
-  const ws = new Date(viewDate); ws.setDate(viewDate.getDate() - viewDate.getDay());
+  const ws = new Date(viewDate); ws.setDate(viewDate.getDate() - weekdayColumn(viewDate.getDay()));
   const weekDays = Array.from({ length: 7 }, (_, i) => { const d = new Date(ws); d.setDate(ws.getDate() + i); return d; });
   const timeBuckets = currentView === "week"
     ? weekDays.map((d) => bucketFor(d.getFullYear(), d.getMonth(), d.getDate()))
@@ -289,9 +294,9 @@ export function FullCalendar({
           className="rounded-xl border border-fg-grey-200 p-2 text-xs text-fg-black hover:bg-fg-grey-50">
           <strong>{name}</strong>
           <span className="mt-2 grid grid-cols-7 gap-y-1">
-            {DAY_NAMES_UPPER.map(d => <span key={d} className="text-fg-grey-800">{d.slice(-1)}</span>)}
+            {dayNames.map(d => <span key={d} className="text-fg-grey-800">{d.slice(-1)}</span>)}
             {Array.from({ length: getDaysInMonth(yr, month) }, (_, i) => <span key={i}
-              style={i === 0 ? { gridColumnStart: getFirstDayOfMonth(yr, month) + 1 } : undefined}
+              style={i === 0 ? { gridColumnStart: weekdayColumn(getFirstDayOfMonth(yr, month)) + 1 } : undefined}
               className={cn("rounded", bucketFor(yr, month, i+1).all.length > 0 && "bg-fg-blue-50 font-bold text-fg-blue-800")}>{i+1}</span>)}
           </span>
         </button>)}
@@ -305,7 +310,7 @@ export function FullCalendar({
       {currentView === "month" && (
         <div className={schedule ? "max-h-[530px] overflow-auto" : "contents"}>
         <div className={cn("grid grid-cols-7", schedule && "min-w-[560px]")}>
-          {DAY_NAMES_UPPER.map((d) => (
+          {dayNames.map((d) => (
             <div key={d} className="px-2 py-2 border-b border-fg-grey-200 text-center">
               <span className="text-[10px] font-medium text-fg-grey-700 uppercase tracking-fg">{d}</span>
             </div>
@@ -343,7 +348,7 @@ export function FullCalendar({
                 <div key={i} className="px-1 py-2 text-center border-l border-fg-grey-100">
                   <span className={cn("text-sm font-medium", isT ? accent.text : "text-fg-black")}>{d.getDate()}</span>
                   <br />
-                  <span className={cn("text-[10px] uppercase", isT ? accent.text : "text-fg-grey-500")}>{DAY_NAMES_UPPER[i]}</span>
+                  <span className={cn("text-[10px] uppercase", isT ? accent.text : "text-fg-grey-500")}>{dayNames[i]}</span>
                 </div>
               );
             })}

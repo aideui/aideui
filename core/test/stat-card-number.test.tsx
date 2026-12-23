@@ -100,3 +100,19 @@ for (const [name, Card] of [["StatCard", StatCard], ["LineChartStatCard", LineCh
     }
   });
 }
+
+test("usage metrics keep the direction, invert the assessment and place charts independently of default cards", () => {
+  const props = { title: "错误率", value: 0.0035, numberFormat: { style: "percent" as const, maximumFractionDigits: 2 },
+    trend: "12.3%", lowerIsBetter: true, chart: <svg data-test-chart="trend" />, subtitle: "较上周" };
+  const legacy = renderToString(<StatCard {...props} />);
+  assert.equal(renderToString(<StatCard {...props} layout="default" />), legacy);
+  const usage = renderToString(<StatCard {...props} layout="usage" />);
+  assert.match(usage, /0\.35%/);
+  assert.match(usage, /text-fg-red/);
+  assert.doesNotMatch(usage, /rotate-180/);
+  assert.ok(usage.indexOf("较上周") < usage.indexOf("data-test-chart"));
+  const beside = renderToString(<StatCard {...props} layout="usage" trendDirection="down" chartPosition="beside" />);
+  assert.match(beside, /text-fg-green-500/);
+  assert.match(beside, /rotate-180/);
+  assert.ok(beside.indexOf("data-test-chart") < beside.indexOf("较上周"));
+});

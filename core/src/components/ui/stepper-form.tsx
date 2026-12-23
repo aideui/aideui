@@ -54,7 +54,7 @@ export function StepperForm({ steps, onComplete, success, locale = "zh", motion:
           <div className={cn("h-full origin-left bg-fg-blue", i > index && "scale-x-0", !reduced && "transition-transform duration-300")} />
         </div>
         <span className={cn("flex items-center gap-1 text-xs wrap-anywhere", i === index ? "font-semibold" : "text-fg-grey-800")}>
-          {i < index ? <CheckCircleLinear size={14} aria-label={en ? "Completed" : "已完成"} /> : i + 1}{step.label}
+          {i < index ? <CheckCircleLinear size={14} aria-label={en ? "Completed" : "已完成"} /> : <span className="shrink-0 tabular-nums">{i + 1}</span>}<span className="min-w-0">{step.label}</span>
         </span>
       </li>)}
     </ol>

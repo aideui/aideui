@@ -11,7 +11,7 @@ import { PromptModelMenu } from "../../../internal/prompt-model-menu";
 import { cn } from "../../../lib/utils";
 import type { ChatInputBarQuickAction } from "../chat-input-bar";
 import type { ComposerModel, ComposerStatus } from "../composer-types";
-import { pick, type AgentLocale } from "./agent-utils";
+import { labelTracking, pick, type AgentLocale } from "./agent-utils";
 
 /** Where attached files came from. */
 export type ComposerFileSource = "drop" | "paste" | "picker";
@@ -71,6 +71,8 @@ export type ComposerProps = {
   placeholder?: string;
   /** Cards that fan out above the input on an empty conversation, as in ChatInputBar. */
   quickActions?: ChatInputBarQuickAction[];
+  /** Set false to start with a compact toolbar. The toggle can still open the cards. */
+  defaultQuickActionsOpen?: boolean;
   /** Folds the quick-action cards once the conversation has messages. */
   hasMessages?: boolean;
   /** Keep the draft after sending, e.g. until the host confirms. */
@@ -110,7 +112,7 @@ export type ComposerProps = {
  * ComposerSend and lay them out yourself. Same surface, quick-action fan and send button as
  * ChatInputBar, which stays the ready-made version.
  */
-export function Composer({ children, onSend, value: controlled, onValueChange, status = "idle", onStop, disabled = false, placeholder, quickActions = [], hasMessages = false, keepOnSend = false, restoreOnError = true, hasAttachments = false, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale = "zh", className }: ComposerProps) {
+export function Composer({ children, onSend, value: controlled, onValueChange, status = "idle", onStop, disabled = false, placeholder, quickActions = [], defaultQuickActionsOpen = true, hasMessages = false, keepOnSend = false, restoreOnError = true, hasAttachments = false, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale = "zh", className }: ComposerProps) {
   const [draft, setDraft] = useState("");
   const value = controlled ?? draft;
   const setValue = (next: string) => { if (controlled === undefined) setDraft(next); onValueChange?.(next); };
@@ -125,9 +127,9 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
   const [dragging, setDragging] = useState(false);
   const dragDepth = useRef(0);
   const picker = useRef<HTMLInputElement | null>(null);
-  // The fan follows the conversation: open while empty, folded once it has messages; a toggle holds until that changes.
-  const [quick, setQuick] = useState({ hasMessages, open: !hasMessages });
-  if (quick.hasMessages !== hasMessages) setQuick({ hasMessages, open: !hasMessages });
+  // The fan follows the conversation: optionally open while empty, folded once it has messages; a toggle holds until that changes.
+  const [quick, setQuick] = useState({ hasMessages, open: defaultQuickActionsOpen && !hasMessages });
+  if (quick.hasMessages !== hasMessages) setQuick({ hasMessages, open: defaultQuickActionsOpen && !hasMessages });
   const [selectedId, setSelectedId] = useState<string>();
   const selectedQuick = quickActions.find(action => action.id === selectedId);
   const input = useRef<HTMLTextAreaElement | null>(null);
@@ -242,6 +244,8 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
   return (
     <ComposerContext.Provider value={context}>
       <div
+        role="group"
+        aria-label={pick(locale, "组合输入框", "Message composer")}
         data-has-quick={quickActions.length > 0 || undefined}
         data-quick-open={(quickActions.length > 0 && quickOpen) || undefined}
         data-multiline
@@ -263,7 +267,7 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
           {...dragHandlers}
           data-dragging={dragging || undefined}
           onPointerDown={event => { if (event.target === event.currentTarget) { event.preventDefault(); focusInput(); } }}
-          className="forge-composer-surface relative flex flex-col gap-3 rounded-2xl bg-background p-4 outline outline-1 outline-border"
+          className="forge-composer-surface relative flex min-w-0 flex-col gap-3 rounded-2xl bg-background p-4 outline outline-1 outline-border focus-within:outline-foreground/30"
         >
           {children}
           {takesFiles && (
@@ -278,7 +282,7 @@ export function Composer({ children, onSend, value: controlled, onValueChange, s
             />
           )}
           {takesFiles && dragging && (
-            <div aria-hidden="true" className="forge-composer-drop pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-background/90 text-sm font-medium tracking-fg text-accent outline-dashed outline-2 outline-offset-[-2px] outline-accent">
+            <div aria-hidden="true" className="forge-composer-drop pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-background/90 text-sm font-medium tracking-fg text-foreground outline-dashed outline-2 outline-offset-[-2px] outline-foreground/60">
               {dropLabel ?? pick(locale, "松开即可添加文件", "Drop files to attach")}
             </div>
           )}
@@ -310,7 +314,7 @@ function matchesAccept(file: File, accept: string) {
 
 /** Anything above the input inside the surface: attachments, a reply quote, the prompt queue. */
 export function ComposerHeader({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("flex flex-col gap-2", className)}>{children}</div>;
+  return <div className={cn("flex min-w-0 flex-col gap-2", className)}>{children}</div>;
 }
 
 export type ComposerInputProps = {
@@ -335,13 +339,32 @@ export function ComposerInput({ rows = 2, maxRows = 8, sendOnEnter = true, label
     const element = field.current;
     if (!element) return;
     if (caretToEnd.current) { caretToEnd.current = false; element.setSelectionRange(element.value.length, element.value.length); }
-    element.style.height = "auto";
-    const line = parseFloat(getComputedStyle(element).lineHeight) || 20;
-    element.style.height = `${Math.min(element.scrollHeight, line * maxRows)}px`;
-  }, [value, maxRows]);
+    const fit = () => {
+      element.style.height = "auto";
+      const line = parseFloat(getComputedStyle(element).lineHeight) || 20;
+      element.style.height = `${Math.min(element.scrollHeight, line * maxRows)}px`;
+    };
+    fit();
+    // Selecting a card or resizing the container changes line wrapping without editing the draft.
+    if (typeof ResizeObserver === "undefined") return;
+    let width = element.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (width === element.clientWidth) return;
+      width = element.clientWidth;
+      fit();
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [value, rows, maxRows]);
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.nativeEvent.isComposing) return;
-    if (composer.selectedQuick && (event.key === "Escape" || (event.key === "Backspace" && !value))) { event.preventDefault(); composer.clearQuick(); return; }
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+    if (event.key === "Escape" && composer.quickActions.length && composer.quickOpen) {
+      event.preventDefault();
+      event.stopPropagation();
+      composer.setQuickOpen(false);
+      return;
+    }
+    if (composer.selectedQuick && (event.key === "Escape" || (event.key === "Backspace" && !value))) { event.preventDefault(); event.stopPropagation(); composer.clearQuick(); return; }
     const submit = sendOnEnter ? event.key === "Enter" && !event.shiftKey : event.key === "Enter" && (event.metaKey || event.ctrlKey);
     if (submit) { event.preventDefault(); composer.send(); return; }
     if ((event.key === "ArrowUp" || event.key === "ArrowDown") && !event.shiftKey && !event.altKey && !event.metaKey && !event.ctrlKey) {
@@ -358,7 +381,7 @@ export function ComposerInput({ rows = 2, maxRows = 8, sendOnEnter = true, label
     if (files.length && composer.takeFiles(files, "paste") > 0) event.preventDefault();
   };
   return (
-    <div className="flex min-w-0 items-start gap-2">
+    <div className="flex min-w-0 flex-wrap items-start gap-2">
       <AnimatePresence initial={false}>
         {composer.selectedQuick && (
           <motion.button
@@ -378,6 +401,7 @@ export function ComposerInput({ rows = 2, maxRows = 8, sendOnEnter = true, label
       </AnimatePresence>
       <textarea
         ref={element => { field.current = element; bindInput(element); }}
+        dir="auto"
         rows={rows}
         value={value}
         disabled={composer.disabled}
@@ -386,7 +410,7 @@ export function ComposerInput({ rows = 2, maxRows = 8, sendOnEnter = true, label
         onChange={event => composer.editValue(event.target.value)}
         onKeyDown={onKeyDown}
         onPaste={onPaste}
-        className={cn("min-w-0 flex-1 resize-none bg-transparent text-sm leading-6 tracking-fg text-fg-black outline-none placeholder:text-fg-grey-700 disabled:cursor-not-allowed", className)}
+        className={cn("min-w-0 flex-1 basis-[8rem] resize-none bg-transparent text-sm leading-6 tracking-fg text-fg-black outline-none placeholder:text-fg-grey-600 disabled:cursor-not-allowed", className)}
       />
     </div>
   );
@@ -413,20 +437,44 @@ export type ComposerActionProps = {
 /** A toolbar button: attach, dictate, web search, or the + that brings the quick-action cards back. */
 export function ComposerAction({ label, icon, onClick, toggleQuickActions = false, pickFiles = false, active, showLabel = false }: ComposerActionProps) {
   const composer = useComposer("ComposerAction");
+  const opener = useRef<HTMLButtonElement>(null);
+  const moveToCards = useRef(false);
+  useLayoutEffect(() => {
+    if (!toggleQuickActions || !moveToCards.current) return;
+    moveToCards.current = false;
+    if (composer.quickOpen) opener.current?.closest(".forge-composer-shell")?.querySelector<HTMLButtonElement>(".forge-quick-card:enabled")?.focus();
+  }, [composer.quickOpen, toggleQuickActions]);
   const pressed = toggleQuickActions ? composer.quickOpen : active;
   const press = () => (toggleQuickActions ? composer.setQuickOpen(!composer.quickOpen) : pickFiles ? composer.openFilePicker?.() : onClick?.());
   // A plain action stays a button; an on/off action is a Base UI toggle (aria-pressed).
   const Element = pressed === undefined ? "button" : TogglePrimitive;
   return (
     <Element
+      ref={opener}
+      onKeyDown={event => {
+        if (!toggleQuickActions) return;
+        if (event.key === "ArrowUp") {
+          event.preventDefault();
+          if (composer.quickOpen) opener.current?.closest(".forge-composer-shell")?.querySelector<HTMLButtonElement>(".forge-quick-card:enabled")?.focus();
+          else {
+            moveToCards.current = true;
+            composer.setQuickOpen(true);
+          }
+        } else if (event.key === "Escape" && composer.quickOpen) {
+          event.preventDefault();
+          event.stopPropagation();
+          composer.setQuickOpen(false);
+          composer.focusInput();
+        }
+      }}
       type="button"
       aria-label={label}
       title={label}
       {...(pressed === undefined ? { onClick: press } : { pressed, onPressedChange: press })}
       disabled={composer.disabled || (toggleQuickActions ? !composer.quickActions.length : pickFiles ? !composer.openFilePicker : !onClick)}
-      className={cn("forge-composer-plus inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full text-sm font-medium text-fg-black transition-colors hover:bg-fg-grey-100 aria-pressed:bg-accent-soft aria-pressed:text-accent disabled:opacity-50", showLabel ? "px-3" : "w-9")}
+      className={cn("forge-composer-plus inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg text-[13px] leading-5 font-medium text-fg-grey-700 hover:bg-foreground/5 hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background aria-pressed:hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[background-color,color,scale] motion-safe:duration-[160ms] motion-safe:active:scale-95", showLabel ? "px-2.5" : "w-[34px]", showLabel && labelTracking(label))}
     >
-      {icon ?? <PlusLinear size={18} className={cn("transition-transform", toggleQuickActions && composer.quickOpen && "rotate-45")} />}
+      {icon ?? <PlusLinear size={18} className={cn("motion-safe:transition-transform motion-safe:duration-[200ms]", toggleQuickActions && composer.quickOpen && "rotate-45")} />}
       {showLabel && label}
     </Element>
   );

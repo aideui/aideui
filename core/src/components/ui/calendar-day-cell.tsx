@@ -59,7 +59,7 @@ export function CalendarDayCell({
         <span
           className={cn(
             "w-8 h-8 text-sm inline-flex items-center justify-center rounded-full font-medium",
-            isToday && "bg-accent text-white font-semibold",
+            isToday && "bg-accent text-accent-foreground font-semibold",
             isSelected && !isToday && "bg-accent-soft text-accent font-semibold",
             !isToday && !isSelected && isOtherMonth && "text-fg-grey-500",
             !isToday && !isSelected && !isOtherMonth && "text-fg-black",

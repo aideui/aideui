@@ -20,6 +20,11 @@ test("monitor restricts actions by state and presents the exact command as text"
       <AgentMonitor name="A" model="M" cost={0.25} total={3} run={run} completed={completed} onAction={a => calls.push(a)} />));
     await render({status: "running", step});
     assert.doesNotMatch(document.body.textContent!, /first/);
+    await click(button("收起监控"));
+    assert.equal(button("暂停"), undefined);
+    assert.equal(document.activeElement?.getAttribute("aria-expanded"), "false");
+    await click(document.activeElement!);
+    assert.equal(document.activeElement, button("收起监控"));
     await click(button("完整日志"));
     assert.match(document.body.textContent!, /first/);
     await click(button("暂停"));
@@ -107,4 +112,78 @@ test("recap keeps empty lanes, pages at three events and reveals off-page timeli
     await click(button("回放"));
     assert.notEqual(document.querySelector(".forge-recap-curve"), line);
   } finally { await env.cleanup(); }
+});
+
+test("recap retains lane and action focus when the host confirms a reversible event", async () => {
+  const env=setup();
+  try {
+    const render = (done:boolean) => act(async()=>env.root.render(<AgentRecap start="18:40" end="08:10" onAction={()=>{}}
+      events={[{id:"a",time:"20:00",position:.1,title:"Merge",detail:"Docs",lane:"needs-you",status:done?"done":"needs-you",canUndo:true}]} />));
+    await render(false);
+    assert.match(document.body.textContent!,/13 小时 30 分钟/);
+    await click(button("批准 · Merge"));
+    await render(true);
+    assert.ok(document.activeElement===button("撤销 · Merge"));
+    assert.ok(document.querySelector("section[aria-label='待你处理']")!.contains(document.activeElement));
+  } finally {await env.cleanup();}
+});
+
+test("recap keeps the approved event in place while updating counts and paging its original lane", async () => {
+  const env = setup();
+  const events: RecapEvent[] = Array.from({ length: 4 }, (_, i) => ({
+    id: String(i), title: "Task " + i, detail: "Details", position: i / 4,
+    time: "10:0" + i, lane: "needs-you", status: i === 3 ? "done" : "needs-you",
+    result: i === 3 ? "Approved" : undefined, count: i === 3 ? 38 : undefined,
+  }));
+  try {
+    await act(async () => env.root.render(<AgentRecap locale="en" motion="none" start="09:00" end="11:00" events={events} />));
+    assert.equal(document.querySelector<SVGElement>(".forge-recap-curve")?.style.animation, "none");
+    assert.match(document.querySelector("header")!.textContent!, /1 Done/);
+    assert.match(document.querySelector("h4")!.textContent!, /Needs youIn lane 4/);
+    await click(button("10:03 · Task 3"));
+    assert.match(document.querySelector("li")!.textContent!, /38.*Approved/);
+    await click(button("Next group"));
+    assert.equal(document.querySelectorAll("li").length, 3);
+    assert.equal(button("10:03 · Task 3").getAttribute("aria-pressed"), "false");
+  } finally { await env.cleanup(); }
+});
+
+test("recap keeps the chart page through inline review, closing and approval", async () => {
+  const env = setup();
+  try {
+    const render = (approved: boolean) => act(async () => env.root.render(
+      <AgentRecap start="09:00" end="11:00" motion="none" onAction={()=>{}}
+        events={Array.from({ length: 4 }, (_, i) => ({
+          id: String(i), title: "job"+i, time: "10:0"+i, position: i/4, detail: "detail"+i,
+          lane: "needs-you", canUndo: true, status: approved && i===3 ? "done" : "needs-you",
+        }))} />));
+    await render(false);
+    await click(button("10:03 · job3"));
+    const hide = button("收起 · job3");
+    const detail = document.getElementById(hide.getAttribute("aria-controls")!)!;
+    assert.equal(detail.textContent, "detail3");
+    assert.ok(!detail.classList.contains("absolute"));
+    await click(hide);
+    assert.ok(detail.hidden);
+    assert.equal(document.querySelector("li")?.dataset.event, "3");
+    await click(button("审阅 · job3"));
+    await click(button("批准 · job3"));
+    await render(true);
+    assert.equal(document.activeElement, button("撤销 · job3"));
+  } finally { await env.cleanup(); }
+});
+
+test("controlled queue announces completion and requests opening from the stack", async () => {
+  const env = setup();
+  try {
+    const changes: boolean[] = [];
+    const job = {id:"a",title:"First",description:"Task",duration:1000};
+    await act(async () => env.root.render(<AgentTaskQueue agent="A" current={job} progress={1} completedToday={1}
+      waiting={[{...job,id:"b"}]} open={false} onOpenChange={next=>changes.push(next)}/>));
+    await click(button("展开队列"));
+    assert.deepEqual(changes,[true]);
+    assert.equal(document.querySelectorAll("li").length, 1);
+    assert.match(document.querySelector("[aria-live]")!.textContent!,/First 已完成/);
+    assert.equal(button("展开全部").getAttribute("aria-controls"),document.querySelector("ol")!.id);
+  } finally { env.cleanup(); }
 });

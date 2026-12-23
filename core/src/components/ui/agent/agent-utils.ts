@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 
+/** Give short Han labels breathing room without tracking Latin model names or numeric data. */
+export const labelTracking = (label: unknown) =>
+  typeof label === "string" && /^[\p{Script=Han}\s，。、]+$/u.test(label) ? "tracking-[0.04em]" : undefined;
+
 export type AgentLocale = "zh" | "en";
 
 export const pick = (locale: AgentLocale, zh: string, en: string) => (locale === "en" ? en : zh);

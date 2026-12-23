@@ -21,6 +21,11 @@ test("FeedbackMemory expands older corrections, connects multiple entries to one
     assert.equal(document.querySelectorAll("[data-feedback]").length, 1);
     await click(button("+2 earlier"));
     assert.equal(document.querySelectorAll("svg path").length, 3);
+    const note = document.querySelector<HTMLButtonElement>("[data-feedback]")!;
+    await click(note);
+    assert.equal(document.querySelector("[data-rule] button")?.getAttribute("aria-pressed"),"true");
+    await press(note, "Escape");
+    assert.equal(note.getAttribute("aria-pressed"),"false");
     assert.equal(actions.length, 0);
     await click(button("Keep"));
     await click(button("Forget"));
@@ -37,6 +42,11 @@ test("InlineDiff restores individual decisions after a batch, announces status a
     const [first, second] = document.querySelectorAll('[role="button"]');
     await click(button("Next change"));
     assert.equal(document.activeElement, first);
+    await press(first, "Enter");
+    assert.equal(document.activeElement?.getAttribute("aria-label"), "Accept");
+    await press(document.activeElement!, "Escape");
+    assert.equal(document.activeElement, first);
+    assert.equal(button("Accept").tabIndex, -1);
     await press(first, "y");
     assert.match(document.querySelector("[role=status]")!.textContent!, /accepted 1\/2/);
     assert.ok(first.textContent);
@@ -80,12 +90,21 @@ test("PromptLibrary syncs duplicates, guards blank fields, isolates drafts and u
   const actions: string[] = [];
   try {
     await act(async () => env.root.render(<PromptLibrary locale="en" prompts={[
-      { id: "one", title: "One", template: "{name} and {name}" }, { id: "two", title: "Two", template: "Hello {name}" },
+      { id: "one", title: "One", template: "{name} and {name}", defaultValues: { name: "Lin" } }, { id: "two", title: "Two", template: "Hello {name}" },
     ]} onCopy={text => { actions.push(text); }} onUse={text => actions.push(text)} />));
     const fields = () => document.querySelectorAll<HTMLInputElement>('input[aria-label="name"]');
+    assert.equal(fields()[1].value, "Lin");
+    await type(fields()[0], "");
+    assert.equal(fields()[1].value, "");
+    assert.ok(button("Use prompt").disabled);
     await type(fields()[0], "  ");
     assert.ok(button("Use prompt").disabled);
     await type(fields()[1], " Rio ");
+    assert.equal(fields()[0].value, " Rio ");
+    const search = document.querySelector("input[type=search]")!;
+    await press(search, "ArrowDown");
+    assert.equal(button("Two").getAttribute("aria-pressed"), "true");
+    await press(search, "ArrowDown");
     assert.equal(fields()[0].value, " Rio ");
     await click(button("Two"));
     assert.equal(fields()[0].value, "");
@@ -97,4 +116,30 @@ test("PromptLibrary syncs duplicates, guards blank fields, isolates drafts and u
     assert.match(document.body.textContent!, /No matching templates/);
     assert.equal(button("Use prompt"), undefined);
   } finally { await env.cleanup(); }
+});
+
+test("reopening a declined request never allows it and shows the remaining recipient count", async ()=>{
+  const env=setup();
+  try {
+    const actions:string[]=[];
+    const render=(outcome:PermissionOutcome)=>act(async()=>env.root.render(<PermissionRequest requester="Mail" action="Send" reason="Follow-up"
+      effect="Email" locale="en" riskLabel="External" preview={{label:"Recipients",total:40,items:[{label:"A"},{label:"B"}]}} outcome={outcome}
+      onAllow={()=>actions.push("grant")} onDeny={()=>actions.push("deny")} onRevoke={()=>actions.push("revoke")} onRequestAgain={()=>actions.push("change")}/>));
+    await render({state:"denied"});
+    await click(button("Change"));
+    await render({state:"pending"});
+    assert.match(document.body.textContent!,/38 more/);
+    assert.equal(button("Once").getAttribute("aria-pressed"),"true");
+    await press(button("Once"), "ArrowRight");
+    assert.equal(document.activeElement, button("One hour"));
+    assert.equal(button("One hour").getAttribute("aria-pressed"), "true");
+    assert.match(button("Allow").textContent!, /One hour/);
+    await press(button("One hour"), "End");
+    assert.equal(document.activeElement, button("Always"));
+    await press(button("Always"), "Home");
+    assert.equal(document.activeElement, button("Once"));
+    await press(button("Once"), "ArrowLeft");
+    assert.equal(button("Always").getAttribute("aria-pressed"), "true");
+    assert.deepEqual(actions,["change"]);
+  } finally {await env.cleanup();}
 });

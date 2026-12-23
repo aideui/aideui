@@ -354,3 +354,20 @@ test("Composer drops the drag state when it stops taking files", async () => {
     await env.cleanup();
   }
 });
+
+test("compact composer starts folded and still lets users open quick actions", async () => {
+  const props: Partial<ComposerProps> = { defaultQuickActionsOpen: false, quickActions: [{ id: "report", label: "报表" }] };
+  const env = await render(props, <ComposerAction label="快捷操作" toggleQuickActions />);
+  try {
+    const open = () => document.querySelector(".forge-composer-shell")!.hasAttribute("data-quick-open");
+    assert.equal(open(), false);
+    await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="快捷操作"]')!.click());
+    assert.equal(open(), true);
+    await env.rerender({ ...props, hasMessages: true });
+    assert.equal(open(), false);
+    await env.rerender(props);
+    assert.equal(open(), false);
+  } finally {
+    env.cleanup();
+  }
+});

@@ -15,7 +15,7 @@ test("delegate previews rollover and auto balances remaining workloads", async (
   const env = setup();
   function Demo() {
     const [tasks, set] = useState<DelegateTask[]>([10,20,5].map((minutes,i) => ({ id: String(i), name: "job" + i, minutes })));
-    return <DelegateBoard tasks={tasks} onChange={set} startMinute={1435}
+    return <DelegateBoard motion="none" tasks={tasks} onChange={set} startMinute={1435}
       agents={["Alpha","Beta"].map(id => ({ id, name: id, model: "M", perMinute: 0.1 }))} />;
   }
   try {
@@ -30,9 +30,29 @@ test("delegate previews rollover and auto balances remaining workloads", async (
     assert.equal(document.activeElement, button("job0"));
     await press(button("job0"), "1");
     await click(button("自动分派"));
-    assert.match(button("Alpha").textContent!, /job0.*job2/);
-    assert.match(button("Beta").textContent!, /job1/);
+    assert.match(document.querySelector('ul[aria-label="Alpha"]')!.textContent!, /job0.*job2/);
+    assert.match(document.querySelector('ul[aria-label="Beta"]')!.textContent!, /job1/);
     assert.match(document.body.textContent!, /3\.50/);
+  } finally { await env.cleanup(); }
+});
+
+test("delegate moves queued tasks with shortcuts without duplicating the job", async () => {
+  const env = setup();
+  function Demo() {
+    const [tasks, update] = useState<DelegateTask[]>([{ id: "queued", name: "Reassign", agentId: "Alpha", minutes: 15 }]);
+    return <DelegateBoard tasks={tasks} onChange={update} startMinute={120}
+      agents={["Alpha","Beta"].map(id => ({ id, name: id, model: "M", perMinute: 0.1 }))}/>;
+  }
+  try {
+    await act(async () => env.root.render(<Demo/>));
+    await press(button("Reassign"), "2");
+    assert.equal(document.querySelector('ul[aria-label="Alpha"]')!.childElementCount,0);
+    assert.equal(document.querySelector('ul[aria-label="Beta"]')!.childElementCount,1);
+    await press(button("Reassign"),"Enter");
+    assert.equal(document.activeElement,button("Alpha"));
+    await press(button("Alpha"),"Enter");
+    assert.equal(document.querySelector('ul[aria-label="Alpha"]')!.childElementCount,1);
+    assert.match(document.querySelector('[role="status"]')!.textContent!,/Reassign → Alpha/);
   } finally { await env.cleanup(); }
 });
 
@@ -54,6 +74,21 @@ test("fan out reports failures and retries only the selected task", async () => 
   } finally { await env.cleanup(); }
 });
 
+test("fan-out highlights without removing tasks and retries only failures", async () => {
+  const env = setup();
+  try {
+    const ids: string[] = [];
+    await act(async () => env.root.render(<FanOutGrid title="Batch" cost={2}
+      tasks={[{id:"a",label:"A",state:"failed"},{id:"b",label:"B",state:"pending"},{id:"c",label:"C",state:"failed"}]}
+      onRetry={id => ids.push(id)} />));
+    await click(button("2 失败"));
+    assert.equal(button("2 失败").getAttribute("aria-pressed"), "true");
+    assert.equal(document.querySelectorAll("[role=group] button[data-state]").length, 3);
+    await click(button("重试失败项"));
+    assert.deepEqual(ids, ["a","c"]);
+  } finally { await env.cleanup(); }
+});
+
 test("relay supports manual stepping and restart", async () => {
   const env = setup();
   try {
@@ -62,6 +97,11 @@ test("relay supports manual stepping and restart", async () => {
       events={["A","B"].map((agentId,i) => ({ agentId, seconds: i, cost: i, label: "job" }))} />));
     await click(button("下一步"));
     assert.match(document.querySelector("li[aria-current]")!.textContent!, /A → B/);
+    await click(document.querySelector<HTMLButtonElement>('button[aria-label^="A ·"]')!);
+    assert.match(document.querySelector("[role=status]")!.textContent!, /2 \/ 2/);
+    await click(button("跳转到"));
+    assert.match(document.querySelector("[role=status]")!.textContent!, /1 \/ 2/);
+    await click(button("下一步"));
     await click(button("重播"));
     await click(button("暂停"));
     assert.match(document.querySelector("[role=status]")!.textContent!, /1 \/ 2/);
@@ -80,6 +120,8 @@ test("swimlane approval waits for every predecessor and reports a rejection", as
         onDecision={(...args) => results.push(args)} />));
       assert.equal(Boolean(button("批准")), done);
     }
+    await click(button("AR"));
+    assert.match(document.body.textContent!, /任务3完成2/);
     await click(button("拒绝"));
     assert.deepEqual(results, [["gate",false]]);
   } finally { await env.cleanup(); }

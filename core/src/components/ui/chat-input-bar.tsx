@@ -63,6 +63,8 @@ export function ChatInputBar({
   onSend,
   className = "",
   multiline = false,
+  workspaceFooter, workspaceActions, workspaceDictation,
+  dangerPermission,
   rows = 3,
   toggles,
   sendLabel,
@@ -134,7 +136,7 @@ export function ChatInputBar({
   dictateLabel?: string;
   toolsMenuLabel?: string;
   /** Permission choices are owned and enforced by the caller. */
-  permissions?: ComposerModel[];
+  permissions?: (ComposerModel & { alert?: boolean; description?: string; icon?: ReactNode })[];
   permission?: string;
   onPermissionChange?: (id: string) => void;
   permissionMenuLabel?: string;
@@ -144,7 +146,7 @@ export function ChatInputBar({
   onStop?: () => void;
   stopLabel?: string;
   stoppingLabel?: string;
-  models?: ComposerModel[];
+  models?: (ComposerModel & { icon?: ReactNode })[];
   model?: string;
   onModelChange?: (id: string) => void;
   modelMenuLabel?: string;
@@ -155,6 +157,14 @@ export function ChatInputBar({
   /** message may be empty for attachment-only sends when hasAttachments is true. */
   onSend?: (message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void;
   className?: string;
+  /** Place folder and connection controls below a compact multiline composer. */
+  workspaceFooter?: ReactNode;
+  /** Additional tools in a workspace's Add menu. Supply active for checkbox items. */
+  workspaceActions?: (ChatInputBarToggle & { heading?: string; description?: string })[];
+  /** Host-provided live dictation controls, including cancel and accept. */
+  workspaceDictation?: ReactNode;
+  /** Mark the selected permission as high risk when its id matches. */
+  dangerPermission?: string;
   /** Render a textarea instead of a single-line input */
   multiline?: boolean;
   /** Textarea row count (multiline only) */
@@ -394,10 +404,12 @@ export function ChatInputBar({
 
   const canSend = (value.trim().length > 0 || hasAttachments) && !disabled && !sendDisabled && status === "idle";
 
-  const modelPicker = models.length > 0 ? <PromptModelMenu models={models} model={model} label={modelMenuLabel} disabled={disabled} open={modelOpen} onOpenChange={setModelOpen} onModelChange={onModelChange} /> : null;
-  const permissionPicker = permissions.length ? <PromptModelMenu models={permissions} model={permission} label={permissionMenuLabel} disabled={disabled} open={permissionOpen} onOpenChange={setPermissionOpen} onModelChange={onPermissionChange} /> : null;
+  const detailed = multiline && !!workspaceFooter;
+  const modelPicker = models.length > 0 ? <PromptModelMenu workspace={detailed} models={models} model={model} label={modelMenuLabel} disabled={disabled} open={modelOpen} onOpenChange={setModelOpen} onModelChange={onModelChange} /> : null;
+  const workspace = multiline && workspaceFooter != null;
+  const permissionPicker = permissions.length ? <PromptModelMenu workspace={detailed} permissionIcon={workspace} danger={!!dangerPermission && permission === dangerPermission} models={permissions} model={permission} label={permissionMenuLabel} disabled={disabled} open={permissionOpen} onOpenChange={setPermissionOpen} onModelChange={onPermissionChange} /> : null;
   const extraTools = <>
-    {onDictate && <button type="button" aria-label={dictateLabel} title={dictateLabel} onClick={onDictate} disabled={disabled} className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-fg-grey-100"><MicrophoneLinear size={18} color="currentColor" /></button>}
+    {onDictate && <button type="button" aria-label={dictateLabel} title={dictateLabel} onClick={onDictate} disabled={disabled} className={detailed ? "flex size-7 items-center justify-center rounded-lg text-foreground/45 hover:bg-foreground/5 hover:text-foreground" : "flex h-8 w-8 items-center justify-center rounded-lg hover:bg-fg-grey-100"}><MicrophoneLinear size={18} color="currentColor" /></button>}
   </>;
   const contextPanel = <ComposerContext replyTo={replyTo} onCancelReply={onCancelReply} attachments={attachments} locale={locale} />;
   const voiceControl = onVoiceStart ? <ComposerVoice state={voiceState} level={voiceLevel} onStart={onVoiceStart} onEnd={onVoiceEnd} onCancel={onVoiceCancel} disabled={disabled} locale={locale} motion={motionPreference} /> : null;
@@ -440,7 +452,7 @@ export function ChatInputBar({
   const animatedPlaceholder = <AnimatePresence initial={false} mode={reduced ? "sync" : "popLayout"}>{!value && <motion.span key={inputPlaceholder} aria-hidden="true" className="forge-quick-placeholder"
     initial={reduced ? { opacity: 0 } : { opacity: 0, x: 8, filter: "blur(4px)" }} animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
     exit={reduced ? { opacity: 0 } : { opacity: 0, x: -8, filter: "blur(4px)" }} transition={reduced ? { duration: 0 } : { ...composerMorph, opacity: { duration: 0.22 }, filter: { duration: 0.22 } }}>{inputPlaceholder}</motion.span>}</AnimatePresence>;
-  const toolsMenu = <ComposerToolsMenu label={toolsMenuLabel} attachLabel={attachLabel} sourcesLabel={sourcesLabel} commandsLabel={commandsLabel}
+  const toolsMenu = <ComposerToolsMenu workspaceActions={detailed ? workspaceActions : undefined} label={toolsMenuLabel} attachLabel={attachLabel} sourcesLabel={sourcesLabel} commandsLabel={commandsLabel}
     quickActionsLabel={quickActionsLabel} onQuickActions={quickActions.length ? () => { if (selectedQuick) clearQuick(); else setQuickOpen(!quickOpen); } : undefined}
     // A previous selection's deferred focus must not dismiss the newly opened menu.
     onOpen={() => { cancelInputFocus(); setCaret(inputRef.current?.selectionStart ?? value.length); setMentionOpen(false); setCommandOpen(false); }} disabled={disabled}
@@ -456,12 +468,13 @@ export function ChatInputBar({
         data-has-quick={quickActions.length > 0 || undefined}
         data-quick-open={quickActions.length > 0 && quickOpen || undefined}
         data-multiline={multiline || undefined}
-        className={`forge-composer-shell ${className}`}
+        data-workspace={detailed || undefined}
+        className={`forge-composer-shell ${workspace ? "mx-auto w-full max-w-[560px] rounded-2xl bg-fg-grey-50 text-[13px] shadow-sm [[data-theme=dark]_&]:bg-black/30" : ""} ${className}`}
       >
         {quickTray}
-        <div onPointerDown={focusFromBlankArea} className={`forge-composer-surface relative bg-background rounded-2xl outline outline-1 outline-border ${compact ? "p-3 gap-2" : "p-4 gap-3"} flex flex-col`}>
+        <div onPointerDown={focusFromBlankArea} className={`forge-composer-surface relative bg-background rounded-2xl outline outline-1 outline-border ${workspace ? "px-2.5 pt-3.5 pb-2.5 gap-3.5 text-[13px] [&_.forge-quick-placeholder]:leading-5" : compact ? "p-3 gap-2" : "p-4 gap-3"} flex flex-col`}>
         {contextPanel}{mentionPanel}{commandPanel}
-        <div className="forge-composer-entry">{selectedChip}{sourceChips}<motion.div layout={reduced ? false : "position"} transition={reduced ? { duration: 0 } : composerMorph} className="forge-composer-input-wrap">{animatedPlaceholder}
+        <div className="forge-composer-entry">{selectedChip}{sourceChips}<motion.div layout={reduced || workspace ? false : "position"} transition={reduced ? { duration: 0 } : composerMorph} className="forge-composer-input-wrap">{animatedPlaceholder}
         <textarea
           ref={element => { inputRef.current = element; }}
           aria-haspopup={sources.length || commands.length ? "listbox" : undefined}
@@ -476,14 +489,14 @@ export function ChatInputBar({
           onChange={(e) => updateInput(e.currentTarget, (e.nativeEvent as InputEvent).isComposing)}
           onKeyDown={handleKeyDown}
           placeholder={inputPlaceholder}
-          rows={compact ? 1 : rows}
+          rows={workspace ? 2 : compact ? 1 : rows}
           disabled={disabled}
-          className="w-full resize-none border-0 bg-transparent px-1 py-0 text-[15px] leading-7 text-foreground placeholder:text-transparent focus:outline-none disabled:opacity-50"
+          className={`w-full resize-none border-0 bg-transparent px-1 py-0 text-foreground placeholder:text-transparent focus:outline-none disabled:opacity-50 ${workspace ? "block min-h-10 max-h-40 text-[13px] leading-5 [field-sizing:content]" : "text-[15px] leading-7"}`}
         />
         </motion.div></div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {toolsMenu}
+        <div data-detailed={detailed || undefined} className={workspace ? "flex flex-wrap items-center justify-between gap-2 data-[detailed]:[&_button]:transition-colors data-[detailed]:[&_button]:duration-[160ms] data-[detailed]:[&_.forge-composer-send]:duration-200 data-[detailed]:[&_.forge-composer-send]:ml-0.5 data-[detailed]:[&_.forge-composer-send:disabled]:bg-foreground/[0.06] data-[detailed]:[&_.forge-composer-send:disabled]:text-foreground/30 data-[detailed]:[&_.forge-composer-plus]:text-foreground/45 data-[detailed]:[&_.forge-composer-plus:hover]:text-foreground motion-reduce:[&_button]:transition-none [&_button]:h-7 [&_button]:rounded-lg [&_button]:py-0 [&_button]:text-[13px] [&_button]:leading-5 [&_button>svg]:size-4 [&_.forge-composer-plus]:w-7 [&_.forge-composer-send]:w-7 [&_button[aria-haspopup=menu]]:max-w-32" : "flex flex-wrap items-center justify-between gap-3"}>
+          <div className={workspace ? "flex min-w-0 flex-wrap items-center gap-1" : "flex flex-wrap items-center gap-2"}>
+            {toolsMenu}{workspace && permissionPicker}
             {toggles?.map((t) => (
               <ToggleButton
                 key={t.id}
@@ -497,9 +510,10 @@ export function ChatInputBar({
               </ToggleButton>
             ))}
           </div>
-          <div className="ml-auto flex min-w-0 max-w-full items-center gap-2">{permissionPicker}{modelPicker}{extraTools}{voiceControl}<SendButton {...actionProps} onClick={handleSend} disabled={!canSend} sendLabel={sendLabel} /></div>
+          <div className={workspace ? "ml-auto flex min-w-0 max-w-full flex-wrap items-center gap-1" : "ml-auto flex min-w-0 max-w-full items-center gap-2"}>{detailed && workspaceDictation != null ? workspaceDictation : <>{!workspace && permissionPicker}{modelPicker}{extraTools}{voiceControl}<SendButton {...actionProps} onClick={handleSend} disabled={!canSend} sendLabel={sendLabel} /></>}</div>
         </div>
         </div>
+        {workspace && <div className={`flex min-h-9 min-w-0 items-center justify-between gap-2 text-xs ${detailed ? "px-1.5 text-foreground/45" : "px-2 text-fg-grey-700"}`}>{workspaceFooter}</div>}
       </div>
     );
   }
@@ -568,7 +582,7 @@ function ToggleButton({
       title={label}
       className={
         active
-          ? "flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-medium text-white transition"
+          ? "flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition"
           : "flex items-center gap-1.5 rounded-full bg-fg-grey-100 px-3 py-1.5 text-xs font-medium text-fg-grey-900 transition hover:bg-fg-grey-200"
       }
     >
