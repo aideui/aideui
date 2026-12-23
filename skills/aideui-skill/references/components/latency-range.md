@@ -6,7 +6,7 @@
 ## LatencyRange (value)
 
 ```ts
-({ title, samples, target, windowSize, onOpen, locale, motion, className }: LatencyRangeProps) => JSX.Element
+({ title, samples, target, windowSize, onOpen, expanded, locale, motion, className }: LatencyRangeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16,6 +16,7 @@
 | `target` | 是 | `number` |  |
 | `windowSize` | 否 | `number \| undefined` |  |
 | `onOpen` | 否 | `(() => void) \| undefined` |  |
+| `expanded` | 否 | `boolean \| undefined` | Set only when the open action toggles an inline panel. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -29,6 +30,8 @@ export type LatencyRangeProps = {
   target: number;
   windowSize?: number;
   onOpen?: () => void;
+  /** Set only when the open action toggles an inline panel. */
+  expanded?: boolean;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;
@@ -44,4 +47,4 @@ export type LatencySample = { id: string; hour: string; p50: number; p95: number
 ## 选型
 
 - `LatencyRange` 接收按时间升序排列的小时样本，p50、p95 和 target 均使用毫秒。追加样本时使用稳定且唯一的 id，默认显示最近 16 小时。
-- 悬停、点击或键盘聚焦查看区间。红色表示超过目标的部分，蓝色标记最新样本。
+- 悬停、点击或键盘聚焦查看区间。红色标出超过目标的部分。默认突出最新样本，选择其他时段后显示该时段的 P50 和 P95。

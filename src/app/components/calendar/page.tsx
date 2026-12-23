@@ -63,29 +63,42 @@ import { useState } from "react";
 import { FullCalendar, type CalendarEvent } from "@aideui/core";
 
 export default function MeetingCalendar() {
+  const [view, setView] = useState<"day" | "week" | "month" | "year">("week");
+  const views = [["day", "日"], ["week", "周"], ["month", "月"], ["year", "年"]] as const;
   const [joined, setJoined] = useState("");
   const people = [
     { name: "林悦", src: "/images/blocks/people/lin-yue.jpg" },
     { name: "周远", src: "/images/blocks/people/zhou-yuan.jpg" },
     { name: "苏婉清", src: "/images/blocks/people/su-wanqing.jpg" },
   ];
+  const team = [...people, { name: "蒋雨桐" }, { name: "唐可欣" }];
   const meetings: CalendarEvent[] = [
     { day: 2, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
-    { day: 2, hour: 10, label: "迭代规划", color: "purple", durationMinutes: 90, attendees: people },
-    { day: 3, hour: 9, minute: 30, label: "专注时间", color: "black", durationMinutes: 85 },
+    { day: 2, hour: 10, label: "迭代规划", color: "purple", durationMinutes: 90, attendees: team },
+    { day: 2, hour: 13, label: "和林悦午餐", color: "black" },
+    { day: 3, hour: 9, minute: 30, label: "专注时间", color: "black", durationMinutes: 90 },
     { day: 3, hour: 11, minute: 30, label: "客户回访", color: "cyan", attendees: people.slice(1) },
     { day: 4, hour: 10, label: "设计评审", color: "green", attendees: people.slice(0, 2) },
     { day: 4, hour: 11, minute: 30, label: "新人培训", color: "purple", attendees: people.slice(1) },
     { day: 5, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
-    { day: 5, hour: 11, label: "产品面试", color: "yellow", durationMinutes: 90, attendees: people.slice(0, 1) },
+    { day: 5, hour: 11, label: "产品面试", color: "orange", durationMinutes: 90, attendees: people.slice(0, 1) },
     { day: 6, hour: 10, label: "投资人沟通", color: "red", attendees: people.slice(1) },
+    { day: 6, hour: 13, label: "团队回顾", color: "cyan", attendees: people },
   ];
   const events = meetings.map(m => m.attendees ? { ...m, onJoin: () => setJoined(m.label) } : m);
-  return <div className="w-full min-w-0 space-y-2">
-    <p role="status" className="text-xs text-fg-grey-800">
+  return <div className="@container relative w-full min-w-0 space-y-2">
+    <div role="group" aria-label="选择日历视图" className="absolute top-3 right-4 z-10 hidden gap-0.5 rounded-lg bg-fg-grey-100 p-0.5 @[500px]:flex">
+      {views.map(([key, label]) => <button type="button" key={key} aria-pressed={view === key}
+        onClick={() => setView(key)}
+        className="h-6 min-w-10 cursor-pointer rounded-md px-2 text-xs leading-5 font-medium tracking-[0.04em] text-fg-grey-700 hover:text-foreground focus-visible:outline-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm motion-safe:transition-colors motion-safe:duration-150">
+        {label}
+      </button>)}
+    </div>
+    <FullCalendar schedule enableYearView weekStartsOn={1} color="black" view={view} onViewChange={setView} events={events} now={new Date(2026, 1, 4, 11, 20)}
+      className="rounded-[12px] outline-fg-grey-100 @[500px]:[&>div:first-child]:pr-52 @[500px]:[&>div:first-child>label]:hidden [&_[role=status]]:tracking-normal [&_button]:focus-visible:outline-foreground [&_button.font-bold]:text-foreground [&_button[title]]:tracking-[0.04em]" />
+    <p role="status" className="text-xs leading-[18px] text-fg-grey-600">
       {joined ? "模拟入会 · " + joined : "演示时间固定在 2026 年 2 月 4 日 11:20，入会仅作模拟。"}
     </p>
-    <FullCalendar schedule view="week" events={events} now={new Date(2026, 1, 4, 11, 20)} />
   </div>;
 }`;
 
@@ -123,6 +136,7 @@ const SMALL_PROPS: ApiTableRow[] = [
 ];
 
 const FULL_PROPS: ApiTableRow[] = [
+  { attr: "weekStartsOn", type: "0 | 1", defaultValue: "0", description: "周、月和年视图每周从周日（0）或周一（1）开始。" },
   { attr: "schedule", type: "boolean", defaultValue: "false", description: "会议模式按分钟布置日视图和周视图。点击日期或会议查看当日日程，月视图点击日期进入日视图。" },
   { attr: "now", type: "Date", defaultValue: "本地时间", description: "固定演示时钟，同时决定今天和当前时间线。" },
   { attr: "events[].minute / durationMinutes", type: "number", defaultValue: "0 / 60", description: "开始分钟和持续分钟数，跨日时仅显示当天部分。" },
@@ -152,29 +166,42 @@ const smallEvents = [
 ];
 
 function MeetingCalendar() {
+  const [view, setView] = useState<"day" | "week" | "month" | "year">("week");
+  const views = [["day", "日"], ["week", "周"], ["month", "月"], ["year", "年"]] as const;
   const [joined, setJoined] = useState("");
   const people = [
     { name: "林悦", src: "/images/blocks/people/lin-yue.jpg" },
     { name: "周远", src: "/images/blocks/people/zhou-yuan.jpg" },
     { name: "苏婉清", src: "/images/blocks/people/su-wanqing.jpg" },
   ];
+  const team = [...people, { name: "蒋雨桐" }, { name: "唐可欣" }];
   const meetings: CalendarEvent[] = [
     { day: 2, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
-    { day: 2, hour: 10, label: "迭代规划", color: "purple", durationMinutes: 90, attendees: people },
-    { day: 3, hour: 9, minute: 30, label: "专注时间", color: "black", durationMinutes: 85 },
+    { day: 2, hour: 10, label: "迭代规划", color: "purple", durationMinutes: 90, attendees: team },
+    { day: 2, hour: 13, label: "和林悦午餐", color: "black" },
+    { day: 3, hour: 9, minute: 30, label: "专注时间", color: "black", durationMinutes: 90 },
     { day: 3, hour: 11, minute: 30, label: "客户回访", color: "cyan", attendees: people.slice(1) },
     { day: 4, hour: 10, label: "设计评审", color: "green", attendees: people.slice(0, 2) },
     { day: 4, hour: 11, minute: 30, label: "新人培训", color: "purple", attendees: people.slice(1) },
     { day: 5, hour: 9, label: "站会", color: "blue", durationMinutes: 20 },
-    { day: 5, hour: 11, label: "产品面试", color: "yellow", durationMinutes: 90, attendees: people.slice(0, 1) },
+    { day: 5, hour: 11, label: "产品面试", color: "orange", durationMinutes: 90, attendees: people.slice(0, 1) },
     { day: 6, hour: 10, label: "投资人沟通", color: "red", attendees: people.slice(1) },
+    { day: 6, hour: 13, label: "团队回顾", color: "cyan", attendees: people },
   ];
   const events = meetings.map(m => m.attendees ? { ...m, onJoin: () => setJoined(m.label) } : m);
-  return <div className="w-full min-w-0 space-y-2">
-    <p role="status" className="text-xs text-fg-grey-800">
+  return <div className="@container relative w-full min-w-0 space-y-2">
+    <div role="group" aria-label="选择日历视图" className="absolute top-3 right-4 z-10 hidden gap-0.5 rounded-lg bg-fg-grey-100 p-0.5 @[500px]:flex">
+      {views.map(([key, label]) => <button type="button" key={key} aria-pressed={view === key}
+        onClick={() => setView(key)}
+        className="h-6 min-w-10 cursor-pointer rounded-md px-2 text-xs leading-5 font-medium tracking-[0.04em] text-fg-grey-700 hover:text-foreground focus-visible:outline-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm motion-safe:transition-colors motion-safe:duration-150">
+        {label}
+      </button>)}
+    </div>
+    <FullCalendar schedule enableYearView weekStartsOn={1} color="black" view={view} onViewChange={setView} events={events} now={new Date(2026, 1, 4, 11, 20)}
+      className="rounded-[12px] outline-fg-grey-100 @[500px]:[&>div:first-child]:pr-52 @[500px]:[&>div:first-child>label]:hidden [&_[role=status]]:tracking-normal [&_button]:focus-visible:outline-foreground [&_button.font-bold]:text-foreground [&_button[title]]:tracking-[0.04em]" />
+    <p role="status" className="text-xs leading-[18px] text-fg-grey-600">
       {joined ? "模拟入会 · " + joined : "演示时间固定在 2026 年 2 月 4 日 11:20，入会仅作模拟。"}
     </p>
-    <FullCalendar schedule view="week" events={events} now={new Date(2026, 1, 4, 11, 20)} />
   </div>;
 }
 

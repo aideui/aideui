@@ -6,7 +6,7 @@
 ## AgentStateMachine (value)
 
 ```ts
-({ title, states, transitions, current, onDecision, locale, className }: AgentStateMachineProps) => JSX.Element
+({ title, model, toolIcons, states, transitions, current, lastTransition, outcome, onDecision, onInspectChange, motion, locale, className }: AgentStateMachineProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,6 +15,12 @@
 | `states` | 是 | `AgentStateNode[]` |  |
 | `transitions` | 是 | `AgentTransition[]` |  |
 | `current` | 是 | `string` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `toolIcons` | 否 | `Record<string, ReactNode> \| undefined` |  |
+| `outcome` | 否 | `"done" \| "halted" \| undefined` |  |
+| `lastTransition` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
+| `onInspectChange` | 否 | `((open: boolean) => void) \| undefined` |  |
 | `onDecision` | 否 | `((state: AgentStateNode, approved: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -27,6 +33,12 @@ export type AgentStateMachineProps = {
   states: AgentStateNode[];
   transitions: AgentTransition[];
   current: string;
+  model?: string;
+  toolIcons?: Record<string, ReactNode>;
+  outcome?: "done" | "halted";
+  lastTransition?: string;
+  motion?: "auto" | "none";
+  onInspectChange?: (open: boolean) => void;
   onDecision?: (state: AgentStateNode, approved: boolean) => void;
   locale?: AgentLocale;
   className?: string;
@@ -44,7 +56,9 @@ export type AgentStateNode = {
   visits: number;
   duration: number;
   tool?: string;
+  tools?: string[];
   waiting?: boolean;
+  failed?: boolean;
   detail?: string;
 };
 ```

@@ -6,7 +6,7 @@
 ## VoiceSession (value)
 
 ```ts
-({ title, turn, phase, user, assistant, pauseMs, latency, budgetMs, paused, onPauseChange, onInterrupt, locale, className }: VoiceSessionProps) => JSX.Element
+({ title, turn, phase, user, assistant, assistantFirst, pauseMs, latency, budgetMs, onBudgetChange, elapsedMs, medianMs, noiseReduction, onNoiseReductionChange, recording, onRecordingChange, onDownloadRecording, paused, onPauseChange, onInterrupt, locale, motion, className, }: VoiceSessionProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -17,12 +17,22 @@
 | `user` | 是 | `VoiceTrack` |  |
 | `assistant` | 是 | `VoiceTrack` |  |
 | `pauseMs` | 是 | `number` |  |
-| `latency` | 是 | `{ label: string; ms: number; }[]` | Ordered latency measurements in milliseconds. |
+| `latency` | 是 | `{ label: string; ms: number; icon?: ReactNode; }[]` | Ordered latency measurements in milliseconds. |
 | `budgetMs` | 是 | `number` |  |
+| `onBudgetChange` | 否 | `((ms: number) => void) \| undefined` |  |
+| `elapsedMs` | 否 | `number \| undefined` |  |
+| `medianMs` | 否 | `number \| undefined` |  |
+| `noiseReduction` | 否 | `boolean \| undefined` |  |
+| `onNoiseReductionChange` | 否 | `((enabled: boolean) => void) \| undefined` |  |
+| `recording` | 否 | `boolean \| undefined` | The host owns all audio. This component never requests microphone access. |
+| `onRecordingChange` | 否 | `((enabled: boolean) => void) \| undefined` |  |
+| `onDownloadRecording` | 否 | `(() => void) \| undefined` |  |
+| `assistantFirst` | 否 | `boolean \| undefined` | Put the assistant's previous reply before the current user turn. |
 | `paused` | 是 | `boolean` |  |
 | `onPauseChange` | 是 | `(paused: boolean) => void` |  |
 | `onInterrupt` | 是 | `() => void` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## VoiceSessionProps (type)
@@ -36,12 +46,24 @@ export type VoiceSessionProps = {
   assistant: VoiceTrack;
   pauseMs: number;
   /** Ordered latency measurements in milliseconds. */
-  latency: { label: string; ms: number }[];
+  latency: { label: string; ms: number; icon?: ReactNode }[];
   budgetMs: number;
+  onBudgetChange?: (ms: number) => void;
+  elapsedMs?: number;
+  medianMs?: number;
+  noiseReduction?: boolean;
+  onNoiseReductionChange?: (enabled: boolean) => void;
+  /** The host owns all audio. This component never requests microphone access. */
+  recording?: boolean;
+  onRecordingChange?: (enabled: boolean) => void;
+  onDownloadRecording?: () => void;
+  /** Put the assistant's previous reply before the current user turn. */
+  assistantFirst?: boolean;
   paused: boolean;
   onPauseChange: (paused: boolean) => void;
   onInterrupt: () => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -52,6 +74,9 @@ export type VoiceSessionProps = {
 export type VoiceTrack = {
   name: string;
   transcript: string;
+  /** Upcoming words are dimmed and excluded from the copied transcript. */
+  upcoming?: string;
+  avatar?: ReactNode;
   /** Normalized amplitudes from 0 to 1, one per time slot. */
   samples: number[];
 };

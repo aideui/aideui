@@ -6,7 +6,7 @@
 ## ExperimentCard (value)
 
 ```ts
-({ title, subtitle, metrics, variants, winner, onWinnerChange, locale, motion, className }: ExperimentCardProps) => JSX.Element
+(props: ExperimentCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,7 +15,18 @@
 | `subtitle` | 否 | `ReactNode` |  |
 | `metrics` | 是 | `ExperimentMetric[]` |  |
 | `variants` | 是 | `ExperimentVariant[]` |  |
+| `status` | 否 | `string \| undefined` |  |
+| `trigger` | 否 | `"hover" \| "click" \| undefined` |  |
+| `open` | 否 | `boolean \| undefined` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `metric` | 否 | `string \| undefined` |  |
+| `defaultMetric` | 否 | `string \| undefined` |  |
+| `onMetricChange` | 否 | `((id: string) => void) \| undefined` |  |
 | `winner` | 否 | `string \| undefined` |  |
+| `defaultWinner` | 否 | `string \| undefined` |  |
+| `onClearWinner` | 否 | `(() => void) \| undefined` |  |
+| `action` | 否 | `{ label: string; onClick: (variant: ExperimentVariant) => void; } \| undefined` |  |
 | `onWinnerChange` | 否 | `((id: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -29,7 +40,18 @@ export type ExperimentCardProps = {
   subtitle?: ReactNode;
   metrics: ExperimentMetric[];
   variants: ExperimentVariant[];
+  status?: string;
+  trigger?: "hover" | "click";
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  metric?: string;
+  defaultMetric?: string;
+  onMetricChange?: (id: string) => void;
   winner?: string;
+  defaultWinner?: string;
+  onClearWinner?: () => void;
+  action?: { label: string; onClick: (variant: ExperimentVariant) => void };
   onWinnerChange?: (id: string) => void;
   locale?: AgentLocale;
   motion?: MotionPreference;

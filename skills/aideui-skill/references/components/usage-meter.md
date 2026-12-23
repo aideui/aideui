@@ -45,7 +45,10 @@ export type UsagePeriod = {
   credits: number;
   categories: { name: string; used: number }[];
   daily: TrendPoint[];
-  limits: { name: string; used: number; max: number }[];
+  /** Reserve empty bars for days that have not elapsed yet. */
+  dailySlots?: number;
+  /** Use Infinity for an unlimited resource. */
+  limits: { name: string; used: number; max: number; unit?: string }[];
 };
 ```
 

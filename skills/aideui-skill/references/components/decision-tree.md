@@ -10,6 +10,8 @@ export type DecisionBranch = {
   id: string;
   label: string;
   consequence: string;
+  icon?: ReactNode;
+  services?: ReactNode;
   risk?: ApprovalRisk;
   recommended?: boolean;
   /** ID of the next question. Omit to finish this path. */
@@ -24,6 +26,9 @@ export type DecisionNode = {
   id: string;
   question: string;
   detail?: string;
+  agent?: string;
+  model?: string;
+  risk?: ApprovalRisk;
   branches: DecisionBranch[];
 };
 ```
@@ -31,15 +36,17 @@ export type DecisionNode = {
 ## DecisionTree (value)
 
 ```ts
-({ title, nodes, onConfirm, busy, locale, className }: DecisionTreeProps) => JSX.Element
+({ title, queue, nodes, onConfirm, busy, motion, locale, className }: DecisionTreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 否 | `ReactNode` |  |
+| `queue` | 否 | `{ index: number; count: number; onChange: (index: number) => void; } \| undefined` | Optional host-managed queue. Indices are zero-based. |
 | `nodes` | 是 | `DecisionNode[]` | The first node is the root. Node IDs must be unique. |
 | `onConfirm` | 是 | `(path: string[], custom?: string) => void` | Receives the selected branch IDs in order, or an empty path with a custom plan. |
 | `busy` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -48,11 +55,14 @@ export type DecisionNode = {
 ```ts
 export type DecisionTreeProps = {
   title?: ReactNode;
+  /** Optional host-managed queue. Indices are zero-based. */
+  queue?: { index: number; count: number; onChange: (index: number) => void };
   /** The first node is the root. Node IDs must be unique. */
   nodes: DecisionNode[];
   /** Receives the selected branch IDs in order, or an empty path with a custom plan. */
   onConfirm: (path: string[], custom?: string) => void;
   busy?: boolean;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };

@@ -10,6 +10,7 @@ export type RerankChunk = {
   id: string;
   title: string;
   excerpt: string;
+  source?: "document" | "thread";
   similarity: number;
   relevance: number;
 };
@@ -56,3 +57,4 @@ export type RerankListProps = {
 - 用 `RerankList` 比较检索结果的初始相似度和重排相关度。两种分数均按 0 到 1 传入。
 - `evaluated` 表示按原始检索顺序已完成打分的片段数。未完成的片段暂按相似度排列。
 - 暂停或完成后可展开片段，用上下键逐条检查。`keep` 控制提示词选取数量。
+- 未评分的行显示初始相似度。展开行可核对两种分数，箭头表示相对原检索顺序的名次变化。

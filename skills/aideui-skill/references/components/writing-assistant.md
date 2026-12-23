@@ -6,7 +6,7 @@
 ## WritingAssistant (value)
 
 ```ts
-({ turns, suggestions, onSend, onDictate, title, welcome, locale, className }: WritingAssistantProps) => JSX.Element
+({ turns, suggestions, onSend, onDictate, onNewChat, title, welcome, locale, motion, className }: WritingAssistantProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,9 +15,11 @@
 | `suggestions` | 是 | `string[]` |  |
 | `onSend` | 是 | `(prompt: string) => void` |  |
 | `onDictate` | 否 | `((events: WritingDictation) => { stop: () => void; abort: () => void; }) \| undefined` | Start recognition only on user request. Return controls to finish or abort. |
+| `onNewChat` | 否 | `(() => void) \| undefined` | Clear the conversation in the host and reset the local draft. |
 | `title` | 否 | `string \| undefined` |  |
 | `welcome` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## WritingAssistantProps (type)
@@ -29,9 +31,12 @@ export type WritingAssistantProps = {
   onSend: (prompt: string) => void;
   /** Start recognition only on user request. Return controls to finish or abort. */
   onDictate?: (events: WritingDictation) => { stop: () => void; abort: () => void };
+  /** Clear the conversation in the host and reset the local draft. */
+  onNewChat?: () => void;
   title?: string;
   welcome?: string;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```

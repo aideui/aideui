@@ -6,7 +6,7 @@
 ## DelegateBoard (value)
 
 ```ts
-({ tasks, agents, startMinute, onChange, locale, className }: DelegateBoardProps) => JSX.Element
+({ tasks, agents, startMinute, onChange, motion, actions, locale, className }: DelegateBoardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,6 +14,8 @@
 | `tasks` | 是 | `DelegateTask[]` |  |
 | `agents` | 是 | `{ id: string; name: string; model: string; perMinute: number; icon?: ReactNode; }[]` |  |
 | `startMinute` | 是 | `number` | Minutes since midnight at the start of the queue. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `actions` | 否 | `ReactNode` |  |
 | `onChange` | 是 | `(tasks: DelegateTask[]) => void` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -26,6 +28,8 @@ export type DelegateBoardProps = {
   agents: { id: string; name: string; model: string; perMinute: number; icon?: ReactNode }[];
   /** Minutes since midnight at the start of the queue. */
   startMinute: number;
+  motion?: MotionPreference;
+  actions?: ReactNode;
   onChange: (tasks: DelegateTask[]) => void;
   locale?: AgentLocale;
   className?: string;
@@ -35,7 +39,7 @@ export type DelegateBoardProps = {
 ## DelegateTask (type)
 
 ```ts
-export type DelegateTask = { id: string; name: string; minutes: number; agentId?: string };
+export type DelegateTask = { id: string; name: string; minutes: number; agentId?: string; remainingMinutes?: number; tools?: ReactNode };
 ```
 
 ## 选型

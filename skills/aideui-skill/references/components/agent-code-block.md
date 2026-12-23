@@ -6,7 +6,7 @@
 ## AgentCodeBlock (value)
 
 ```ts
-({ filename, lines, highlightLines, lineNumbers, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, className, }: { filename: string; lines?: string[]; highlightLines?: readonly number[]; lineNumbers?: boolean; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; className?: string; }) => JSX.Element
+({ filename, lines, highlightLines, lineNumbers, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, motion, className, }: { filename: string; lines?: string[]; highlightLines?: readonly number[]; lineNumbers?: boolean; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -27,6 +27,7 @@
 | `collapsedRangeIds` | 否 | `string[] \| undefined` |  |
 | `defaultCollapsedRangeIds` | 否 | `string[] \| undefined` |  |
 | `onCollapsedRangeIdsChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentCodeDiffRow (type)

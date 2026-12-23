@@ -6,12 +6,15 @@
 ## AgentInbox (value)
 
 ```ts
-({ view, tasks, title, onApprove, onReject, onRetry, onOpen, locale, motion, size, className }: AgentInboxProps) => JSX.Element
+({ view, tasks, defaultOpenId, expandedId, onExpandedChange, title, onApprove, onReject, onRetry, onOpen, locale, motion, size, className }: AgentInboxProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `view` | 否 | `"list" \| "board" \| undefined` | Board groups tasks by state. List keeps the status filters. |
+| `view` | 否 | `"list" \| "board" \| "grouped" \| undefined` | Board groups tasks by state. List keeps the status filters. |
+| `defaultOpenId` | 否 | `string \| undefined` |  |
+| `expandedId` | 否 | `string \| null \| undefined` | Set to null to collapse all task details in controlled mode. |
+| `onExpandedChange` | 否 | `((id: string \| null) => void) \| undefined` |  |
 | `tasks` | 是 | `InboxTask[]` |  |
 | `title` | 否 | `ReactNode` |  |
 | `onApprove` | 否 | `((id: string) => void) \| undefined` |  |
@@ -28,7 +31,11 @@
 ```ts
 export type AgentInboxProps = {
   /** Board groups tasks by state. List keeps the status filters. */
-  view?: "list" | "board";
+  view?: "list" | "board" | "grouped";
+  defaultOpenId?: string;
+  /** Set to null to collapse all task details in controlled mode. */
+  expandedId?: string | null;
+  onExpandedChange?: (id: string | null) => void;
   tasks: InboxTask[];
   title?: ReactNode;
   onApprove?: (id: string) => void;
@@ -52,6 +59,7 @@ export type AgentTaskState = "running" | "needs-you" | "failed" | "done";
 
 ```ts
 export type AwayItem = {
+  busy?: boolean;
   id: string;
   title: string;
   kind: "needs-you" | "failed" | "done";
@@ -64,16 +72,20 @@ export type AwayItem = {
 ## AwaySummary (value)
 
 ```ts
-({ awayFor, items, limit, onDismiss, locale, size, className }: AwaySummaryProps) => JSX.Element
+({ awayFor, items, collapsed, defaultCollapsed, onCollapsedChange, limit, onDismiss, locale, motion, size, className }: AwaySummaryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `collapsed` | 否 | `boolean \| undefined` |  |
+| `defaultCollapsed` | 否 | `boolean \| undefined` |  |
+| `onCollapsedChange` | 否 | `((collapsed: boolean) => void) \| undefined` |  |
 | `awayFor` | 是 | `number` | How long the user was away, in milliseconds. |
 | `items` | 是 | `AwayItem[]` |  |
 | `limit` | 否 | `number \| undefined` | Initially show this many items in priority order. |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -81,6 +93,9 @@ export type AwayItem = {
 
 ```ts
 export type AwaySummaryProps = {
+  collapsed?: boolean;
+  defaultCollapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
   /** How long the user was away, in milliseconds. */
   awayFor: number;
   items: AwayItem[];
@@ -88,6 +103,7 @@ export type AwaySummaryProps = {
   limit?: number;
   onDismiss?: () => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   size?: "md" | "sm";
   className?: string;
 };
@@ -108,18 +124,23 @@ export type InboxTask = {
   summary?: string;
   /** The last few things it did, shown when the row opens. */
   recent?: string[];
+  model?: string;
+  searches?: number;
+  toolCalls?: number;
+  recentTimes?: string[];
 };
 ```
 
 ## RunningNow (value)
 
 ```ts
-({ tasks, onOpen, onPausedChange, onOpenTasks, locale, className }: RunningNowProps) => JSX.Element | null
+({ tasks, defaultOpen, onOpen, onPausedChange, onOpenTasks, locale, className }: RunningNowProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `tasks` | 是 | `(InboxTask & { paused?: boolean; step?: number; total?: number; })[]` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
 | `onPausedChange` | 否 | `((id: string, paused: boolean) => void) \| undefined` |  |
 | `onOpenTasks` | 否 | `(() => void) \| undefined` |  |
 | `onOpen` | 否 | `((id: string) => void) \| undefined` |  |
@@ -131,6 +152,7 @@ export type InboxTask = {
 ```ts
 export type RunningNowProps = {
   tasks: (InboxTask & { paused?: boolean; step?: number; total?: number })[];
+  defaultOpen?: boolean;
   onPausedChange?: (id: string, paused: boolean) => void;
   onOpenTasks?: () => void;
   onOpen?: (id: string) => void;
@@ -141,9 +163,11 @@ export type RunningNowProps = {
 
 ## 选型
 
-- 后台任务列表或按状态分栏的看板（`view="board"`）（批准、驳回、重试）→ `AgentInbox`
+- 用 `AgentInbox` 展示后台任务。board 按状态分栏，grouped 按状态纵向分组，list 显示筛选后的任务。
+- 处理批准、驳回和重试后，更新对应任务的状态和处理记录。
 - 顶栏的运行状态 → `RunningNow`
 - 用户回来时的摘要 → `AwaySummary`。limit 控制初始条数，优先显示待确认和失败记录。
+- 按 Esc 或点击“知道了”折叠摘要。再次打开时焦点会回到先前的操作。通过 collapsed 和 onCollapsedChange 控制折叠状态。
 
 不要用：
 - 一次对话里的步骤 → `AgentTrail`

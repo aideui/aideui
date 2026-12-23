@@ -6,7 +6,7 @@
 ## AgentBoard (value)
 
 ```ts
-({ agents, projects, outputs, onOpen, onReview, locale, className }: AgentBoardProps) => JSX.Element
+({ agents, projects, outputs, onOpen, highlight, onReview, locale, motion, className }: AgentBoardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,8 +15,10 @@
 | `projects` | 是 | `AgentBoardProject[]` |  |
 | `outputs` | 是 | `AgentBoardCard[]` |  |
 | `onOpen` | 否 | `((kind: "agent" \| "project" \| "output", id: string) => void) \| undefined` |  |
+| `highlight` | 否 | `{ kind: "agent" \| "project" \| "output"; id: string; } \| null \| undefined` | Pin a card and its path even when focus leaves the board. |
 | `onReview` | 否 | `((projectId: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentBoardCard (type)
@@ -37,6 +39,10 @@ export type AgentBoardProject = AgentBoardCard & {
   agentIds: string[];
   outputIds: string[];
   update: string;
+  /** Recent updates, oldest to newest, identified by author. */
+  activity?: string[];
+  /** Total including updates no longer in the recent history. */
+  updateCount?: number;
   /** Change to replay the project's connector animation. */
   revision?: string | number;
   needsReview?: boolean;
@@ -51,8 +57,11 @@ export type AgentBoardProps = {
   projects: AgentBoardProject[];
   outputs: AgentBoardCard[];
   onOpen?: (kind: "agent" | "project" | "output", id: string) => void;
+  /** Pin a card and its path even when focus leaves the board. */
+  highlight?: { kind: "agent" | "project" | "output"; id: string } | null;
   onReview?: (projectId: string) => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```

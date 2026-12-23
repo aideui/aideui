@@ -58,7 +58,7 @@ export type ReasoningProps = {
 ## ReasoningSource (type)
 
 ```ts
-export type ReasoningSource = { title: string; href?: string; domain?: string };
+export type ReasoningSource = { title: string; href?: string; domain?: string; icon?: ReactNode };
 ```
 
 ## ReasoningStatus (type)
@@ -83,7 +83,7 @@ export type ReasoningStep = {
 ## ThinkingIndicator (value)
 
 ```ts
-({ label, phases, phase: controlledPhase, phaseDuration, loop, done, doneLabel, startedAt, locale, size, className, }: ThinkingIndicatorProps) => JSX.Element
+({ label, phases, phase: controlledPhase, phaseDuration, loop, done, doneLabel, motion, variant, startedAt, locale, size, className, }: ThinkingIndicatorProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -94,6 +94,8 @@ export type ReasoningStep = {
 | `loop` | 否 | `boolean \| undefined` | Restart the automatic sequence after its last label. |
 | `done` | 否 | `boolean \| undefined` | Stop the sequence and announce completion. |
 | `doneLabel` | 否 | `string \| undefined` | Text announced on completion. |
+| `variant` | 否 | `"pill" \| "plain" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `phaseDuration` | 否 | `number \| undefined` | Milliseconds per phase. |
 | `startedAt` | 否 | `number \| Date \| undefined` | Shows a live timer from this moment. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -116,6 +118,8 @@ export type ThinkingIndicatorProps = {
   done?: boolean;
   /** Text announced on completion. */
   doneLabel?: string;
+  variant?: "pill" | "plain";
+  motion?: MotionPreference;
   /** Milliseconds per phase. */
   phaseDuration?: number;
   /** Shows a live timer from this moment. */

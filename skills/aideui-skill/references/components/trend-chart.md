@@ -41,7 +41,7 @@ export type TrendChartProps = {
 ## TrendPoint (type)
 
 ```ts
-export type TrendPoint = { label: string; value: number; previous?: number };
+export type TrendPoint = { label: string; detailLabel?: string; value: number; previous?: number };
 ```
 
 ## 选型

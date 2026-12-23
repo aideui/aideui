@@ -12,7 +12,7 @@ export type ProjectTask = { id: string; title: string; member: string; done: boo
 ## ProjectTaskCard (value)
 
 ```ts
-({ title, due, tasks, status, onStatusChange, onToggle, onOpen, locale, className }: ProjectTaskCardProps) => JSX.Element
+({ title, due, tasks, status, onStatusChange, onToggle, onOpen, defaultExpanded, locale, className }: ProjectTaskCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,9 +20,10 @@ export type ProjectTask = { id: string; title: string; member: string; done: boo
 | `title` | 是 | `string` |  |
 | `due` | 是 | `string` |  |
 | `tasks` | 是 | `ProjectTask[]` |  |
-| `status` | 是 | `"done" \| "running" \| "planned"` |  |
+| `status` | 是 | `"done" \| "running" \| "review" \| "planned"` |  |
 | `onStatusChange` | 是 | `(status: ProjectTaskCardProps["status"]) => void` |  |
 | `onToggle` | 是 | `(id: string) => void` |  |
+| `defaultExpanded` | 否 | `boolean \| undefined` |  |
 | `onOpen` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -34,9 +35,10 @@ export type ProjectTaskCardProps = {
   title: string;
   due: string;
   tasks: ProjectTask[];
-  status: "planned" | "running" | "done";
+  status: "planned" | "running" | "review" | "done";
   onStatusChange: (status: ProjectTaskCardProps["status"]) => void;
   onToggle: (id: string) => void;
+  defaultExpanded?: boolean;
   onOpen?: () => void;
   locale?: AgentLocale;
   className?: string;
@@ -47,3 +49,4 @@ export type ProjectTaskCardProps = {
 
 - 悬停或点击展开任务，通过分段进度环、成员筛选和状态选择器核对项目进展。
 - 用于单项目任务交互。概览卡片继续用 ProjectCard。
+- 项目状态包括未开始、进行中、审核中和已完成。选择状态通过 onStatusChange 交给宿主保存，成员筛选只影响可见任务。Esc 先关闭状态选项，再收起任务列表。

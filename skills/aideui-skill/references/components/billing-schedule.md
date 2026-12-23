@@ -19,6 +19,7 @@ export type BillingItem = {
 
 ```ts
 export type BillingPhase = {
+  phase?: string;
   start: string;
   months: number | "milestone";
   items: BillingItem[];
@@ -30,7 +31,7 @@ export type BillingPhase = {
 ## BillingSchedule (value)
 
 ```ts
-({ title, value, onChange, currency, locale, className }: BillingScheduleProps) => JSX.Element
+({ title, value, onChange, catalog, motion, currency, locale, className }: BillingScheduleProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -38,7 +39,9 @@ export type BillingPhase = {
 | `title` | 是 | `ReactNode` |  |
 | `value` | 是 | `BillingPhase` |  |
 | `onChange` | 是 | `(value: BillingPhase) => void` |  |
+| `catalog` | 否 | `Omit<BillingItem, "id">[] \| undefined` |  |
 | `currency` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -49,7 +52,9 @@ export type BillingScheduleProps = {
   title: ReactNode;
   value: BillingPhase;
   onChange: (value: BillingPhase) => void;
+  catalog?: Omit<BillingItem, "id">[];
   currency?: string;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };

@@ -79,9 +79,9 @@ export default function WorkFieldsDemo() {
   const [visible, setVisible] = useState(false);
   const invalid = !!email && !/^[^@\\s]+@[^@\\s]+[.][^@\\s]+$/.test(email);
   const sample = "demo_workspace_42";
-  return <div className="grid grid-cols-1 w-full max-w-md gap-4 text-sm">
-    <TextField height={36} label="工作区名称" maxLength={32} value={name} onChange={setName}
-      headerAction={<span className="text-xs text-fg-grey-700">{name.length}/32</span>}
+  return <div className="grid w-full max-w-[360px] grid-cols-1 gap-4 rounded-[10px] bg-background p-4 text-[13px] leading-5 shadow-xs ring-1 ring-fg-grey-200 sm:p-5 [&_label]:text-[13px]">
+    <div className="grid gap-1">
+    <TextField color="black" height={32} label="工作区名称" maxLength={32} value={name} onChange={setName}
       onKeyDown={event => {
         if (event.key === "Escape" && !event.nativeEvent.isComposing) setName("");
       }}
@@ -89,17 +89,19 @@ export default function WorkFieldsDemo() {
         event.currentTarget.closest("div")?.querySelector("input")?.focus();
         setName("");
       }}><CloseCircleLinear size={16} /></button>} />
+      <span className="text-right text-xs leading-[18px] text-fg-grey-700 tabular-nums">{name.length}/32</span>
+    </div>
     <div className="grid grid-cols-1 gap-1">
-      <TextField height={28} label="工作区网址" defaultValue="maya-labs" suffix=".example.com" />
+      <TextField color="black" height={32} label="工作区网址" defaultValue="maya-labs" suffix=".example.com" />
       <span className="text-xs text-fg-grey-700">使用小写字母、数字和短横线</span>
     </div>
-    <TextField height={32} type="email" label="账单邮箱（选填）" value={email} onChange={setEmail}
+    <TextField color="black" height={32} type="email" label="账单邮箱（选填）" value={email} onChange={setEmail}
       state={invalid ? "error" : "idle"} errorMessage="请输入完整邮箱，如 maya@example.com" />
-    <TextField height={36} label="密码" type={visible ? "text" : "password"} autoComplete="new-password" defaultValue="sample-only"
+    <TextField color="black" height={32} label="密码" type={visible ? "text" : "password"} autoComplete="new-password" defaultValue="sample-only"
       suffix={<button type="button" className="cursor-pointer" aria-label={visible ? "隐藏密码" : "显示密码"} onClick={() => setVisible(!visible)}>
         {visible ? <EyeClosedLinear size={16} /> : <EyeLinear size={16} />}
       </button>} />
-    <TextField height={36} label="示例 API 密钥" value={sample} readOnly suffix={<CopyButton value={sample} ariaLabel="复制示例密钥" />} />
+    <TextField color="black" height={32} className="bg-fg-grey-50" inputClassName="font-mono text-xs" label="示例 API 密钥" value={sample} readOnly suffix={<CopyButton value={sample} ariaLabel="复制示例密钥" />} />
   </div>;
 }`;
 
@@ -109,9 +111,9 @@ function WorkFieldsDemo() {
   const [visible, setVisible] = useState(false);
   const invalid = !!email && !/^[^@\s]+@[^@\s]+[.][^@\s]+$/.test(email);
   const sample = "demo_workspace_42";
-  return <div className="grid grid-cols-1 w-full max-w-md gap-4 text-sm">
-    <TextField height={36} label="工作区名称" maxLength={32} value={name} onChange={setName}
-      headerAction={<span className="text-xs text-fg-grey-700">{name.length}/32</span>}
+  return <div className="grid w-full max-w-[360px] grid-cols-1 gap-4 rounded-[10px] bg-background p-4 text-[13px] leading-5 shadow-xs ring-1 ring-fg-grey-200 sm:p-5 [&_label]:text-[13px]">
+    <div className="grid gap-1">
+    <TextField color="black" height={32} label="工作区名称" maxLength={32} value={name} onChange={setName}
       onKeyDown={event => {
         if (event.key === "Escape" && !event.nativeEvent.isComposing) setName("");
       }}
@@ -119,17 +121,19 @@ function WorkFieldsDemo() {
         event.currentTarget.closest("div")?.querySelector("input")?.focus();
         setName("");
       }}><CloseCircleLinear size={16} /></button>} />
+      <span className="text-right text-xs leading-[18px] text-fg-grey-700 tabular-nums">{name.length}/32</span>
+    </div>
     <div className="grid grid-cols-1 gap-1">
-      <TextField height={28} label="工作区网址" defaultValue="maya-labs" suffix=".example.com" />
+      <TextField color="black" height={32} label="工作区网址" defaultValue="maya-labs" suffix=".example.com" />
       <span className="text-xs text-fg-grey-700">使用小写字母、数字和短横线</span>
     </div>
-    <TextField height={32} type="email" label="账单邮箱（选填）" value={email} onChange={setEmail}
+    <TextField color="black" height={32} type="email" label="账单邮箱（选填）" value={email} onChange={setEmail}
       state={invalid ? "error" : "idle"} errorMessage="请输入完整邮箱，如 maya@example.com" />
-    <TextField height={36} label="密码" type={visible ? "text" : "password"} autoComplete="new-password" defaultValue="sample-only"
+    <TextField color="black" height={32} label="密码" type={visible ? "text" : "password"} autoComplete="new-password" defaultValue="sample-only"
       suffix={<button type="button" className="cursor-pointer" aria-label={visible ? "隐藏密码" : "显示密码"} onClick={() => setVisible(!visible)}>
         {visible ? <EyeClosedLinear size={16} /> : <EyeLinear size={16} />}
       </button>} />
-    <TextField height={36} label="示例 API 密钥" value={sample} readOnly suffix={<CopyButton value={sample} ariaLabel="复制示例密钥" />} />
+    <TextField color="black" height={32} className="bg-fg-grey-50" inputClassName="font-mono text-xs" label="示例 API 密钥" value={sample} readOnly suffix={<CopyButton value={sample} ariaLabel="复制示例密钥" />} />
   </div>;
 }
 
@@ -147,13 +151,13 @@ export default function ContextNotesDemo() {
     setSent(note.trim());
     setNote("");
   }
-  return <div className="grid w-full max-w-md gap-5">
+  return <div className="grid w-full max-w-[400px] gap-4 rounded-[10px] bg-background p-4 shadow-xs ring-1 ring-fg-grey-200 sm:p-5">
     <div className="grid gap-1.5">
-      <TextArea label="公司背景" rows={large ? 9 : 3} value={context} maxLength={2000} onChange={setContext}
-        headerAction={<button type="button" className="cursor-pointer text-xs text-fg-blue" aria-expanded={large} onClick={() => setLarge(!large)}>{large ? "收起" : "展开编辑"}</button>} />
+      <TextArea label="公司背景" rows={large ? 10 : 7} color="black" className="rounded-lg px-3! py-2!" textareaClassName="text-[13px]! leading-5!" value={context} maxLength={2000} onChange={setContext}
+        headerAction={<button type="button" className="cursor-pointer text-xs tracking-[0.04em] text-foreground underline underline-offset-2" aria-expanded={large} onClick={() => setLarge(!large)}>{large ? "收起" : "展开编辑"}</button>} />
       <div className="flex justify-between text-xs text-fg-grey-700">应用于工作区内的对话<span>{context.length}/2,000</span></div>
     </div>
-    <TextArea label="给审核人的备注（选填）" placeholder="有哪些需要重点关注的地方？" rows={2} value={note} onChange={setNote}
+    <TextArea label="给审核人的备注（选填）" color="black" className="rounded-lg px-3! py-1.5!" textareaClassName="text-[13px]! leading-5!" placeholder="有哪些需要重点关注的地方？" rows={2} value={note} onChange={setNote}
       onKeyDown={event => {
         if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.nativeEvent.isComposing) {
           event.preventDefault();
@@ -162,7 +166,7 @@ export default function ContextNotesDemo() {
       }} />
     <div className="flex items-center justify-between gap-2 text-xs text-fg-grey-700">
       <span role="status" className="min-w-0 truncate">{sent ? "已模拟发送 · " + sent : "⌘ Enter 发送"}</span>
-      <button type="button" disabled={!note.trim()} className="shrink-0 cursor-pointer text-fg-blue disabled:opacity-50" onClick={send}>发送</button>
+      <button type="button" disabled={!note.trim()} className="shrink-0 cursor-pointer text-foreground disabled:opacity-50" onClick={send}>发送</button>
     </div>
   </div>;
 }`;
@@ -177,13 +181,13 @@ function ContextNotesDemo() {
     setSent(note.trim());
     setNote("");
   }
-  return <div className="grid w-full max-w-md gap-5">
+  return <div className="grid w-full max-w-[400px] gap-4 rounded-[10px] bg-background p-4 shadow-xs ring-1 ring-fg-grey-200 sm:p-5">
     <div className="grid gap-1.5">
-      <TextArea label="公司背景" rows={large ? 9 : 3} value={context} maxLength={2000} onChange={setContext}
-        headerAction={<button type="button" className="cursor-pointer text-xs text-fg-blue" aria-expanded={large} onClick={() => setLarge(!large)}>{large ? "收起" : "展开编辑"}</button>} />
+      <TextArea label="公司背景" rows={large ? 10 : 7} color="black" className="rounded-lg px-3! py-2!" textareaClassName="text-[13px]! leading-5!" value={context} maxLength={2000} onChange={setContext}
+        headerAction={<button type="button" className="cursor-pointer text-xs tracking-[0.04em] text-foreground underline underline-offset-2" aria-expanded={large} onClick={() => setLarge(!large)}>{large ? "收起" : "展开编辑"}</button>} />
       <div className="flex justify-between text-xs text-fg-grey-700">应用于工作区内的对话<span>{context.length}/2,000</span></div>
     </div>
-    <TextArea label="给审核人的备注（选填）" placeholder="有哪些需要重点关注的地方？" rows={2} value={note} onChange={setNote}
+    <TextArea label="给审核人的备注（选填）" color="black" className="rounded-lg px-3! py-1.5!" textareaClassName="text-[13px]! leading-5!" placeholder="有哪些需要重点关注的地方？" rows={2} value={note} onChange={setNote}
       onKeyDown={event => {
         if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !event.nativeEvent.isComposing) {
           event.preventDefault();
@@ -192,7 +196,7 @@ function ContextNotesDemo() {
       }} />
     <div className="flex items-center justify-between gap-2 text-xs text-fg-grey-700">
       <span role="status" className="min-w-0 truncate">{sent ? "已模拟发送 · " + sent : "⌘ Enter 发送"}</span>
-      <button type="button" disabled={!note.trim()} className="shrink-0 cursor-pointer text-fg-blue disabled:opacity-50" onClick={send}>发送</button>
+      <button type="button" disabled={!note.trim()} className="shrink-0 cursor-pointer text-foreground disabled:opacity-50" onClick={send}>发送</button>
     </div>
   </div>;
 }
@@ -205,16 +209,16 @@ export default function AlertsDemo() {
   const id = useId();
   const [compact, setCompact] = useState(false);
   const rows = [
-    ["每日简报", "汇总待审批事项、已完成和失败的任务"],
+    ["每日简报", "汇总待审批、已完成和失败的任务"],
     ["用量周报", "每周一发送积分和运行时长统计"],
     ["夜间静默", "移动端推送延后到次日早晨"],
     ["消息提示音", "需要安装桌面应用"],
   ];
-  return <div className="grid w-full max-w-md gap-4 text-sm">
-    <div className="divide-y divide-fg-grey-100">
+  return <div className="grid w-full max-w-[400px] gap-4 text-[13px] leading-5 [&_.forge-toggle[aria-checked=false]_.forge-toggle-thumb]:bg-white">
+    <div className="divide-y divide-fg-grey-100 rounded-[10px] bg-background px-4 py-1 shadow-xs ring-1 ring-fg-grey-200">
       {rows.map(([name, hint], index) =>
         <label key={name} className={"flex items-center justify-between gap-3 " + (compact ? "py-1" : "py-3") + (index === 3 ? " opacity-60" : " cursor-pointer")}>
-          <span className="grid gap-1">{name}<span id={id + index} className="text-xs text-fg-grey-700">{hint}</span></span>
+          <span className="grid min-w-0 gap-0.5"><span className="tracking-[0.04em]">{name}</span><span id={id + index} className="text-xs leading-[18px] text-fg-grey-700">{hint}</span></span>
           <Toggle ariaLabel={name} descriptionId={id + index} defaultChecked={index % 2 === 0} disabled={index === 3} />
         </label>)}
     </div>
@@ -226,16 +230,16 @@ function AlertsDemo() {
   const id = useId();
   const [compact, setCompact] = useState(false);
   const rows = [
-    ["每日简报", "汇总待审批事项、已完成和失败的任务"],
+    ["每日简报", "汇总待审批、已完成和失败的任务"],
     ["用量周报", "每周一发送积分和运行时长统计"],
     ["夜间静默", "移动端推送延后到次日早晨"],
     ["消息提示音", "需要安装桌面应用"],
   ];
-  return <div className="grid w-full max-w-md gap-4 text-sm">
-    <div className="divide-y divide-fg-grey-100">
+  return <div className="grid w-full max-w-[400px] gap-4 text-[13px] leading-5 [&_.forge-toggle[aria-checked=false]_.forge-toggle-thumb]:bg-white">
+    <div className="divide-y divide-fg-grey-100 rounded-[10px] bg-background px-4 py-1 shadow-xs ring-1 ring-fg-grey-200">
       {rows.map(([name, hint], index) =>
         <label key={name} className={"flex items-center justify-between gap-3 " + (compact ? "py-1" : "py-3") + (index === 3 ? " opacity-60" : " cursor-pointer")}>
-          <span className="grid gap-1">{name}<span id={id + index} className="text-xs text-fg-grey-700">{hint}</span></span>
+          <span className="grid min-w-0 gap-0.5"><span className="tracking-[0.04em]">{name}</span><span id={id + index} className="text-xs leading-[18px] text-fg-grey-700">{hint}</span></span>
           <Toggle ariaLabel={name} descriptionId={id + index} defaultChecked={index % 2 === 0} disabled={index === 3} />
         </label>)}
     </div>
@@ -254,18 +258,18 @@ export default function ModelSelectDemo() {
   const [zone, setZone] = useState("");
   return <div className="flex w-full max-w-md flex-col gap-5">
     <div className="grid gap-1.5">
-      <SelectOption label="角色" width="100%" value={role} onChange={setRole} options={[
+      <SelectOption label="角色" color="black" width="100%" value={role} onChange={setRole} options={[
         { value: "design", label: "Design", description: "设计界面与原型", icon: <PenLinear /> },
         { value: "engineering", label: "Engineering", description: "开发与审查代码", icon: <StarsLinear /> },
         { value: "product", label: "Product", description: "整理需求与排期", icon: <ClockCircleLinear /> },
       ]} />
       <span className="text-xs text-fg-grey-700">角色决定新建任务时推荐的工具。</span>
     </div>
-    <SelectOption label="默认模型" width="100%" value={model} onChange={setModel} options={[
+    <SelectOption label="默认模型" color="black" width="100%" value={model} onChange={setModel} options={[
       { value: "auto", label: "Auto", description: "按任务自动选择", icon: <StarsLinear /> },
       { value: "sonnet", label: "Claude Sonnet", description: "适合长文与代码", icon: <PenLinear /> },
     ]} />
-    <SelectOption label="时区 *" width="100%" placeholder="选择时区" state={zone ? "idle" : "error"} errorMessage="请选择时区" value={zone} onChange={setZone}
+    <SelectOption label="时区 *" color="black" width="100%" placeholder="选择时区" state={zone ? "idle" : "error"} errorMessage="请选择时区" value={zone} onChange={setZone}
       options={["Asia/Shanghai", "Europe/Paris", "America/New_York"].map(value => ({ value, label: value, icon: <ClockCircleLinear /> }))} />
   </div>;
 }`;
@@ -276,18 +280,18 @@ function ModelSelectDemo() {
   const [zone, setZone] = useState("");
   return <div className="flex w-full max-w-md flex-col gap-5">
     <div className="grid gap-1.5">
-      <SelectOption label="角色" width="100%" value={role} onChange={setRole} options={[
+      <SelectOption label="角色" color="black" width="100%" value={role} onChange={setRole} options={[
         { value: "design", label: "Design", description: "设计界面与原型", icon: <PenLinear /> },
         { value: "engineering", label: "Engineering", description: "开发与审查代码", icon: <StarsLinear /> },
         { value: "product", label: "Product", description: "整理需求与排期", icon: <ClockCircleLinear /> },
       ]} />
       <span className="text-xs text-fg-grey-700">角色决定新建任务时推荐的工具。</span>
     </div>
-    <SelectOption label="默认模型" width="100%" value={model} onChange={setModel} options={[
+    <SelectOption label="默认模型" color="black" width="100%" value={model} onChange={setModel} options={[
       { value: "auto", label: "Auto", description: "按任务自动选择", icon: <StarsLinear /> },
       { value: "sonnet", label: "Claude Sonnet", description: "适合长文与代码", icon: <PenLinear /> },
     ]} />
-    <SelectOption label="时区 *" width="100%" placeholder="选择时区" state={zone ? "idle" : "error"} errorMessage="请选择时区" value={zone} onChange={setZone}
+    <SelectOption label="时区 *" color="black" width="100%" placeholder="选择时区" state={zone ? "idle" : "error"} errorMessage="请选择时区" value={zone} onChange={setZone}
       options={["Asia/Shanghai", "Europe/Paris", "America/New_York"].map(value => ({ value, label: value, icon: <ClockCircleLinear /> }))} />
   </div>;
 }
@@ -300,19 +304,21 @@ export default function AgentFieldsDemo() {
   const [name, setName] = useState("版本说明助手");
   const [brief, setBrief] = useState("根据合并记录整理用户可见的功能变化。");
   const [model, setModel] = useState("sonnet");
-  const [budget, setBudget] = useState("80");
-  return <Form validationMode="onChange" className="w-full max-w-md">
-    <FormField name="agentName" label="智能体名称" marker="required" description="运行记录中显示的名称" count={{ current: name.length, max: 40 }} messages={{ valueMissing: "请输入名称" }}>
-      <TextField required maxLength={40} value={name} onChange={setName} />
+  const [budget, setBudget] = useState("140");
+  const [initialErrors] = useState({ budget: "预算不能超过 100 美元" });
+  return <Form validationMode="onChange" errors={initialErrors}
+    className="w-full max-w-[360px] gap-4 rounded-[10px] bg-background p-4 shadow-xs ring-1 ring-fg-grey-200 sm:p-5 [&_label]:text-[13px] [&_label]:tracking-[0.04em] [&_label_span]:tracking-normal [&_.forge-motion-trigger]:h-8 [&_.forge-motion-trigger]:rounded-lg [&_.forge-motion-trigger]:px-2.5 [&_.forge-motion-trigger]:py-1">
+    <FormField name="agentName" label="智能体名称" marker="required" count={{ current: name.length, max: 40 }} messages={{ valueMissing: "请输入名称" }}>
+      <TextField height={32} color="black" required maxLength={40} value={name} onChange={setName} />
     </FormField>
     <FormField name="model" label="模型" description="用于生成每次发布的说明">
-      <SelectOption width="100%" value={model} onChange={setModel} options={[{ value: "sonnet", label: "Claude Sonnet" }, { value: "auto", label: "自动" }]} />
+      <SelectOption width="100%" value={model} color="black" onChange={setModel} options={[{ value: "sonnet", label: "Claude Sonnet" }, { value: "auto", label: "自动" }]} />
     </FormField>
     <FormField name="budget" label="预算（美元）" description="每次运行最多 100 美元" messages={{ rangeOverflow: "预算不能超过 100 美元", rangeUnderflow: "预算不能为负数" }}>
-      <TextField type="number" min={0} max={100} value={budget} onChange={setBudget} />
+      <TextField height={32} color="black" type="number" min={0} max={100} value={budget} onChange={setBudget} />
     </FormField>
     <FormField name="brief" label="任务说明" marker="optional" count={{ current: brief.length, max: 280 }}>
-      <TextArea rows={2} maxLength={280} value={brief} onChange={setBrief} />
+      <TextArea color="black" className="rounded-lg px-2.5 py-1.5" rows={2} maxLength={280} value={brief} onChange={setBrief} />
     </FormField>
   </Form>;
 }`;
@@ -321,19 +327,21 @@ function AgentFieldsDemo() {
   const [name, setName] = useState("版本说明助手");
   const [brief, setBrief] = useState("根据合并记录整理用户可见的功能变化。");
   const [model, setModel] = useState("sonnet");
-  const [budget, setBudget] = useState("80");
-  return <Form validationMode="onChange" className="w-full max-w-md">
-    <FormField name="agentName" label="智能体名称" marker="required" description="运行记录中显示的名称" count={{ current: name.length, max: 40 }} messages={{ valueMissing: "请输入名称" }}>
-      <TextField required maxLength={40} value={name} onChange={setName} />
+  const [budget, setBudget] = useState("140");
+  const [initialErrors] = useState({ budget: "预算不能超过 100 美元" });
+  return <Form validationMode="onChange" errors={initialErrors}
+    className="w-full max-w-[360px] gap-4 rounded-[10px] bg-background p-4 shadow-xs ring-1 ring-fg-grey-200 sm:p-5 [&_label]:text-[13px] [&_label]:tracking-[0.04em] [&_label_span]:tracking-normal [&_.forge-motion-trigger]:h-8 [&_.forge-motion-trigger]:rounded-lg [&_.forge-motion-trigger]:px-2.5 [&_.forge-motion-trigger]:py-1">
+    <FormField name="agentName" label="智能体名称" marker="required" count={{ current: name.length, max: 40 }} messages={{ valueMissing: "请输入名称" }}>
+      <TextField height={32} color="black" required maxLength={40} value={name} onChange={setName} />
     </FormField>
     <FormField name="model" label="模型" description="用于生成每次发布的说明">
-      <SelectOption width="100%" value={model} onChange={setModel} options={[{ value: "sonnet", label: "Claude Sonnet" }, { value: "auto", label: "自动" }]} />
+      <SelectOption width="100%" value={model} color="black" onChange={setModel} options={[{ value: "sonnet", label: "Claude Sonnet" }, { value: "auto", label: "自动" }]} />
     </FormField>
     <FormField name="budget" label="预算（美元）" description="每次运行最多 100 美元" messages={{ rangeOverflow: "预算不能超过 100 美元", rangeUnderflow: "预算不能为负数" }}>
-      <TextField type="number" min={0} max={100} value={budget} onChange={setBudget} />
+      <TextField height={32} color="black" type="number" min={0} max={100} value={budget} onChange={setBudget} />
     </FormField>
     <FormField name="brief" label="任务说明" marker="optional" count={{ current: brief.length, max: 280 }}>
-      <TextArea rows={2} maxLength={280} value={brief} onChange={setBrief} />
+      <TextArea color="black" className="rounded-lg px-2.5 py-1.5" rows={2} maxLength={280} value={brief} onChange={setBrief} />
     </FormField>
   </Form>;
 }
@@ -350,18 +358,25 @@ export default function ComboboxDemo() {
     { value: "priya", label: "Priya Raman", group: "设计", description: "品牌设计师", icon: <Avatar initials="PR" size="xs" color="red" /> },
     { value: "sara", label: "Sara Green", group: "研发", description: "工程师", icon: <Avatar initials="SG" size="xs" /> },
     { value: "leo", label: "Leo Martins", group: "研发", description: "前端开发", icon: <Avatar initials="LM" size="xs" /> },
+    { value: "nina", label: "Nina Petrova", group: "研发", description: "后端开发", icon: <Avatar initials="NP" size="xs" /> },
+    { value: "tom", label: "Tom Becker", group: "研发", description: "iOS 开发", icon: <Avatar initials="TB" size="xs" /> },
     { value: "mina", label: "Mina Young", group: "产品", description: "产品经理", icon: <Avatar initials="MY" size="xs" color="purple" /> },
   ]);
   return <div className="flex w-full max-w-sm flex-col gap-4">
-    <Combobox label="负责人" options={people} highlightMatches placeholder="搜索负责人" />
-    <Combobox multiple label="评审人" options={people} value={reviewers} onChange={setReviewers}
+    <Combobox multiple label="评审人" color="black" options={people} value={reviewers} onChange={setReviewers}
       placeholder="搜索或创建评审人" highlightMatches
-      footer={"已选 " + reviewers.length + " 人 · ↑↓ 移动 · Enter 选择"}
+      footer={<div className="flex flex-wrap items-center justify-between gap-1 text-xs leading-[18px]">
+        <span>已选 {reviewers.length} 人</span>
+        <span className="flex items-center gap-1 [&_kbd]:rounded [&_kbd]:px-1 [&_kbd]:font-sans [&_kbd]:ring-1 [&_kbd]:ring-fg-grey-200">
+          <kbd>↑</kbd><kbd>↓</kbd> 移动 <kbd>↵</kbd> 切换
+        </span>
+      </div>}
       onCreate={name => {
         const item = { value: "new-" + people.length, label: name, group: "新增", icon: <Avatar initials={name.slice(0, 1)} size="xs" /> };
         setPeople(prev => [...prev, item]);
         return item;
       }} />
+    <Combobox label="负责人" color="black" options={people} highlightMatches placeholder="搜索负责人" />
   </div>;
 }`;
 
@@ -381,22 +396,22 @@ import { NumberField } from "@aideui/core";
 export default function NumberFieldDemo() {
   return <div className="@container w-full max-w-sm space-y-4">
     <div>
-      <NumberField label="单次运行上限" controls="end" min={1000} max={128000} step={1000}
+      <NumberField label="单次运行上限" color="black" controls="end" min={1000} max={128000} step={1000}
         largeStep={10000} defaultValue={32000} suffix="tokens" format={{ useGrouping: true }} />
       <p className="mt-1 text-xs text-fg-grey-800">按 Page Up 增加 10,000。</p>
     </div>
     <div>
-      <NumberField label="单次预算" controls="end" min={0} max={100} step={1} defaultValue={25}
+      <NumberField label="单次预算" color="black" controls="end" min={0} max={100} step={1} defaultValue={25}
         format={{ style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }} />
       <p className="mt-1 text-xs text-fg-grey-800">每次最多 100 美元。</p>
     </div>
     <div className="grid gap-3 @[320px]:grid-cols-2">
       <div className="min-w-0">
-        <NumberField label="并行智能体" controls="end" min={1} max={8} defaultValue={3} />
+        <NumberField label="并行智能体" color="black" controls="end" min={1} max={8} defaultValue={3} />
         <p className="mt-1 text-xs text-fg-grey-800">最多 8 个</p>
       </div>
       <div className="min-w-0">
-        <NumberField label="温度" controls="end" min={0} max={2} step={0.1} largeStep={0.5} defaultValue={0.7} />
+        <NumberField label="温度" color="black" controls="end" min={0} max={2} step={0.1} largeStep={0.5} defaultValue={0.7} />
         <p className="mt-1 text-xs text-fg-grey-800">范围 0 至 2</p>
       </div>
     </div>
@@ -406,17 +421,19 @@ export default function NumberFieldDemo() {
 const CODE_COMPACT_OTP = `"use client";
 import { useEffect, useState } from "react";
 import { OtpInput } from "@aideui/core";
+import { LetterBoldDuotone } from "@aideui/core/icons";
 
 export default function CompactOtpDemo() {
   const [tries, setTries] = useState(3);
   const [verified, setVerified] = useState(false);
   const [round, setRound] = useState(0);
   const [deadline, setDeadline] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(30);
   useEffect(() => {
-    if (!deadline || verified) return;
+    if (verified) return;
+    const expires = deadline || Date.now() + 30000;
     const timer = window.setInterval(() => {
-      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      const remaining = Math.max(0, Math.ceil((expires - Date.now()) / 1000));
       setSeconds(remaining);
       if (!remaining) window.clearInterval(timer);
     }, 1000);
@@ -429,11 +446,15 @@ export default function CompactOtpDemo() {
     setSeconds(30);
     setVerified(false);
   }
-  return <div className="w-full max-w-sm space-y-4 text-center text-sm text-fg-black">
-    <div>
-      <strong>查看邮箱</strong>
-      <p className="mt-1 text-xs text-fg-grey-800">输入发送至 maya@example.com 的六位验证码。</p>
+  return <div className="w-full max-w-[400px] space-y-4 rounded-[10px] bg-background pt-6 text-center text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+    <div className="px-2">
+      <span aria-hidden="true" className="mx-auto mb-3 grid size-9 place-items-center rounded-[10px] text-fg-grey-700 shadow-xs ring-1 ring-fg-grey-200">
+        <LetterBoldDuotone size={16} />
+      </span>
+      <strong className="text-[15px] leading-6 font-medium tracking-[0.04em]">查看邮箱</strong>
+      <p className="mt-0.5 text-xs leading-[18px] text-fg-grey-800">输入发至 maya@example.com 的验证码</p>
     </div>
+    <div className="mx-auto max-w-[312px] px-2">
     <OtpInput key={round} variant="compact" clearOnError={false} disabled={tries === 0}
       hint="支持粘贴完整验证码" errorLabel={tries ? "验证码有误，还可尝试 " + tries + " 次" : "尝试次数已用完，请重新发送"}
       verify={code => {
@@ -441,9 +462,13 @@ export default function CompactOtpDemo() {
         setTries(n => Math.max(0, n - 1));
         return false;
       }} onSuccess={() => setVerified(true)} />
-    <button type="button" className="text-xs underline disabled:no-underline" disabled={!verified && seconds > 0}
-      onClick={reset}>{verified ? "重新演示" : seconds ? seconds + " 秒后可重发" : "重新发送"}</button>
-    <p className="border-t border-fg-grey-200 pt-3 text-xs text-fg-grey-800">演示码 482 913 · 仅本页模拟</p>
+    </div>
+    <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs leading-[18px]">
+      {!verified && <span className="text-fg-grey-700">没收到验证码？</span>}
+      <button type="button" className="underline tabular-nums disabled:no-underline" disabled={!verified && seconds > 0}
+        onClick={reset}>{verified ? "重新演示" : seconds ? "重发倒计时 0:" + String(seconds).padStart(2,"0") : "重新发送"}</button>
+    </div>
+    <p className="border-t border-fg-grey-200 py-2.5 text-xs leading-4 text-fg-grey-800">演示码 482 913 · 仅本页模拟</p>
   </div>;
 }`;
 
@@ -632,13 +657,13 @@ export default function DatepickerDemo() {
   const [stop, setStop] = useState<Date>();
   const weekend = (date: Date) => [0, 6].includes(date.getDay());
   return <div className="flex w-full max-w-xs flex-col gap-3">
-    <Datepicker label="首次运行" color="black" value={day} minDate={new Date(2026, 11, 1)} disabledDate={weekend}
+    <Datepicker label="首次运行" className="w-full rounded-lg px-2.5! py-1.5! [&>span:first-child]:text-[13px]! [&>span:last-child]:order-first [&_svg]:size-4!" color="black" value={day} minDate={new Date(2026, 11, 1)} disabledDate={weekend}
       onChange={next => {
         setDay(next);
         if (stop && next > stop) setStop(undefined);
       }} />
     <p className="text-xs text-fg-grey-800">研究助手仅在周一至周五运行。</p>
-    <Datepicker label="停止日期（可选）" color="black" placeholder="持续运行" minDate={day} disabledDate={weekend} value={stop} onChange={setStop} />
+    <Datepicker label="停止日期（可选）" className="w-full rounded-lg px-2.5! py-1.5! [&>span:first-child]:text-[13px]! [&>span:last-child]:order-first [&_svg]:size-4!" color="black" placeholder="持续运行" minDate={day} disabledDate={weekend} value={stop} onChange={setStop} />
     {stop && <button type="button" className="self-start text-xs text-fg-black underline" onClick={() => setStop(undefined)}>清除停止日期</button>}
   </div>;
 }`;
@@ -653,7 +678,7 @@ export default function DateRangeDemo() {
   const [comparison, setComparison] = useState<"off" | "previous" | "year">("off");
   const [summary, setSummary] = useState("");
   return <div className="flex w-full max-w-sm flex-col gap-3">
-    <Datepicker label="统计周期" mode="range" color="black" rangeStart={range.start} rangeEnd={range.end}
+    <Datepicker label="统计周期" className="max-w-full rounded-lg px-2.5! py-1.5! [&>span:first-child]:text-[13px]! [&>span:last-child]:order-first [&_svg]:size-4!" mode="range" color="black" rangeStart={range.start} rangeEnd={range.end}
       periodComparison={comparison}
       onRangeChange={(start, end) => { if (end) setRange({ start, end }); }}
       onComparisonChange={(mode, dates) => {
@@ -690,9 +715,9 @@ import { CheckboxGroup, CheckboxWithLabel } from "@aideui/core";
 export default function PreferencesDemo() {
   const [keep, setKeep] = useState(true);
   const [agreed, setAgreed] = useState(false);
-  return <div className="flex w-full max-w-80 flex-col gap-4 rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
-    <strong>邮件通知</strong>
-    <CheckboxGroup ariaLabel="邮件通知" selectAllLabel="全部通知" defaultValue={["mention"]} options={[
+  return <div className="flex w-full max-w-[360px] flex-col gap-4 rounded-[10px] bg-background p-4 text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200 sm:p-5 [&_[aria-invalid=true]_.forge-check-visual>span:first-child]:border-(--status-red-fg)!">
+    <strong className="font-medium tracking-[0.04em]">邮件通知</strong>
+    <CheckboxGroup ariaLabel="邮件通知" color="black" className="[&_.forge-check-fill]:bg-foreground! [&_.forge-check-tick]:stroke-background" selectAllLabel="全部通知" defaultValue={["mention"]} options={[
       { value: "mention", label: "有人提到我", description: "在对话或文件中提及我时通知。" },
       { value: "approval", label: "等待审批", description: "智能体需要我确认后才能继续。" },
       { value: "weekly", label: "每周摘要" },
@@ -705,9 +730,9 @@ export default function PreferencesDemo() {
 function PreferencesDemo() {
   const [keep, setKeep] = useState(true);
   const [agreed, setAgreed] = useState(false);
-  return <div className="flex w-full max-w-80 flex-col gap-4 rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
-    <strong>邮件通知</strong>
-    <CheckboxGroup ariaLabel="邮件通知" selectAllLabel="全部通知" defaultValue={["mention"]} options={[
+  return <div className="flex w-full max-w-[360px] flex-col gap-4 rounded-[10px] bg-background p-4 text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200 sm:p-5 [&_[aria-invalid=true]_.forge-check-visual>span:first-child]:border-(--status-red-fg)!">
+    <strong className="font-medium tracking-[0.04em]">邮件通知</strong>
+    <CheckboxGroup ariaLabel="邮件通知" color="black" className="[&_.forge-check-fill]:bg-foreground! [&_.forge-check-tick]:stroke-background" selectAllLabel="全部通知" defaultValue={["mention"]} options={[
       { value: "mention", label: "有人提到我", description: "在对话或文件中提及我时通知。" },
       { value: "approval", label: "等待审批", description: "智能体需要我确认后才能继续。" },
       { value: "weekly", label: "每周摘要" },
@@ -783,36 +808,49 @@ const FILEUPLOAD_PROPS: ApiTableRow[] = [
 const CODE_AGENTCOLOR = `"use client";
 import { useState } from "react";
 import { ColorPopover } from "@aideui/core";
+import { StarsLinear } from "@aideui/core/icons";
 
 export default function AgentColorDemo() {
   const [saved, setSaved] = useState("#A556F5FF");
   const [preview, setPreview] = useState(saved);
-  return <div className="w-full max-w-96 rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <strong>调研助手</strong>
-      <ColorPopover label="智能体标识色" alpha value={saved} onPreview={setPreview} onChange={setSaved} />
+  return <div className="@container w-full max-w-[420px] rounded-[10px] bg-background text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex min-h-16 flex-wrap items-center gap-2.5 px-3 py-3 @min-[320px]:px-4">
+      <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-lg bg-current/10" style={{ color: preview }}>
+        <StarsLinear size={16} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <strong className="font-medium tracking-[0.04em]">调研助手</strong>
+        <p className="mt-0.5 text-xs leading-[18px] text-fg-grey-700">用于任务、提及和看板</p>
+      </div>
+      <ColorPopover label="智能体标识色" className="ml-auto gap-1.5 rounded-md py-1 [&>span]:size-4" alpha value={saved} onPreview={setPreview} onChange={setSaved} />
     </div>
-    <div className="my-4 flex items-center gap-2 border-y border-fg-grey-200 py-4 text-xs">
-      <span aria-hidden className="size-4 shrink-0 rounded-full" style={{ backgroundColor: preview }} />
-      调研助手已完成报告
+    <div className="flex min-h-10 items-center gap-2 border-t border-fg-grey-100 px-3 py-2 text-xs leading-[18px] @min-[320px]:px-4">
+      <span aria-hidden="true" className="size-4 shrink-0" style={{ color: preview }}><StarsLinear size={16} /></span>
+      <span>调研助手已完成报告</span>
+      <span role="status" className="ml-auto text-right text-fg-grey-700">已保存 {saved}</span>
     </div>
-    <p role="status" className="text-xs text-fg-grey-800">已保存 {saved}</p>
   </div>;
 }`;
 
 function AgentColorDemo() {
   const [saved, setSaved] = useState("#A556F5FF");
   const [preview, setPreview] = useState(saved);
-  return <div className="w-full max-w-96 rounded-xl border border-fg-grey-200 bg-background p-4 text-sm text-fg-black">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <strong>调研助手</strong>
-      <ColorPopover label="智能体标识色" alpha value={saved} onPreview={setPreview} onChange={setSaved} />
+  return <div className="@container w-full max-w-[420px] rounded-[10px] bg-background text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex min-h-16 flex-wrap items-center gap-2.5 px-3 py-3 @min-[320px]:px-4">
+      <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-lg bg-current/10" style={{ color: preview }}>
+        <StarsLinear size={16} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <strong className="font-medium tracking-[0.04em]">调研助手</strong>
+        <p className="mt-0.5 text-xs leading-[18px] text-fg-grey-700">用于任务、提及和看板</p>
+      </div>
+      <ColorPopover label="智能体标识色" className="ml-auto gap-1.5 rounded-md py-1 [&>span]:size-4" alpha value={saved} onPreview={setPreview} onChange={setSaved} />
     </div>
-    <div className="my-4 flex items-center gap-2 border-y border-fg-grey-200 py-4 text-xs">
-      <span aria-hidden className="size-4 shrink-0 rounded-full" style={{ backgroundColor: preview }} />
-      调研助手已完成报告
+    <div className="flex min-h-10 items-center gap-2 border-t border-fg-grey-100 px-3 py-2 text-xs leading-[18px] @min-[320px]:px-4">
+      <span aria-hidden="true" className="size-4 shrink-0" style={{ color: preview }}><StarsLinear size={16} /></span>
+      <span>调研助手已完成报告</span>
+      <span role="status" className="ml-auto text-right text-fg-grey-700">已保存 {saved}</span>
     </div>
-    <p role="status" className="text-xs text-fg-grey-800">已保存 {saved}</p>
   </div>;
 }
 
@@ -862,13 +900,13 @@ function DatepickerDemo() {
   const [stop, setStop] = useState<Date>();
   const weekend = (date: Date) => [0, 6].includes(date.getDay());
   return <div className="flex w-full max-w-xs flex-col gap-3">
-    <Datepicker label="首次运行" color="black" value={day} minDate={new Date(2026, 11, 1)} disabledDate={weekend}
+    <Datepicker label="首次运行" className="w-full rounded-lg px-2.5! py-1.5! [&>span:first-child]:text-[13px]! [&>span:last-child]:order-first [&_svg]:size-4!" color="black" value={day} minDate={new Date(2026, 11, 1)} disabledDate={weekend}
       onChange={next => {
         setDay(next);
         if (stop && next > stop) setStop(undefined);
       }} />
     <p className="text-xs text-fg-grey-800">研究助手仅在周一至周五运行。</p>
-    <Datepicker label="停止日期（可选）" color="black" placeholder="持续运行" minDate={day} disabledDate={weekend} value={stop} onChange={setStop} />
+    <Datepicker label="停止日期（可选）" className="w-full rounded-lg px-2.5! py-1.5! [&>span:first-child]:text-[13px]! [&>span:last-child]:order-first [&_svg]:size-4!" color="black" placeholder="持续运行" minDate={day} disabledDate={weekend} value={stop} onChange={setStop} />
     {stop && <button type="button" className="self-start text-xs text-fg-black underline" onClick={() => setStop(undefined)}>清除停止日期</button>}
   </div>;
 }
@@ -878,7 +916,7 @@ function DateRangeDemo() {
   const [comparison, setComparison] = useState<"off" | "previous" | "year">("off");
   const [summary, setSummary] = useState("");
   return <div className="flex w-full max-w-sm flex-col gap-3">
-    <Datepicker label="统计周期" mode="range" color="black" rangeStart={range.start} rangeEnd={range.end}
+    <Datepicker label="统计周期" className="max-w-full rounded-lg px-2.5! py-1.5! [&>span:first-child]:text-[13px]! [&>span:last-child]:order-first [&_svg]:size-4!" mode="range" color="black" rangeStart={range.start} rangeEnd={range.end}
       periodComparison={comparison}
       onRangeChange={(start, end) => { if (end) setRange({ start, end }); }}
       onComparisonChange={(mode, dates) => {
@@ -926,7 +964,7 @@ export default function InputFieldCasePage() {
             <TextField aria-label="胶囊输入示例" shape="pill" placeholder="胶囊" className="w-56" />
           </div>
         </DocExample>
-        <ExampleGrid>
+        <ExampleGrid minItemWidth={420}>
           <DocExample id="textarea" title="TextArea" summary="多行文本，标题写在输入区上方。" code={CODE_TA_USAGE}>
             <div className="flex flex-col gap-3">
               <TextArea aria-label="内容" placeholder="请输入内容…" className="w-full" />
@@ -1086,18 +1124,25 @@ function ComboboxDemo() {
     { value: "priya", label: "Priya Raman", group: "设计", description: "品牌设计师", icon: <Avatar initials="PR" size="xs" color="red" /> },
     { value: "sara", label: "Sara Green", group: "研发", description: "工程师", icon: <Avatar initials="SG" size="xs" /> },
     { value: "leo", label: "Leo Martins", group: "研发", description: "前端开发", icon: <Avatar initials="LM" size="xs" /> },
+    { value: "nina", label: "Nina Petrova", group: "研发", description: "后端开发", icon: <Avatar initials="NP" size="xs" /> },
+    { value: "tom", label: "Tom Becker", group: "研发", description: "iOS 开发", icon: <Avatar initials="TB" size="xs" /> },
     { value: "mina", label: "Mina Young", group: "产品", description: "产品经理", icon: <Avatar initials="MY" size="xs" color="purple" /> },
   ]);
   return <div className="flex w-full max-w-sm flex-col gap-4">
-    <Combobox label="负责人" options={people} highlightMatches placeholder="搜索负责人" />
-    <Combobox multiple label="评审人" options={people} value={reviewers} onChange={setReviewers}
+    <Combobox multiple label="评审人" color="black" options={people} value={reviewers} onChange={setReviewers}
       placeholder="搜索或创建评审人" highlightMatches
-      footer={"已选 " + reviewers.length + " 人 · ↑↓ 移动 · Enter 选择"}
+      footer={<div className="flex flex-wrap items-center justify-between gap-1 text-xs leading-[18px]">
+        <span>已选 {reviewers.length} 人</span>
+        <span className="flex items-center gap-1 [&_kbd]:rounded [&_kbd]:px-1 [&_kbd]:font-sans [&_kbd]:ring-1 [&_kbd]:ring-fg-grey-200">
+          <kbd>↑</kbd><kbd>↓</kbd> 移动 <kbd>↵</kbd> 切换
+        </span>
+      </div>}
       onCreate={name => {
         const item = { value: "new-" + people.length, label: name, group: "新增", icon: <Avatar initials={name.slice(0, 1)} size="xs" /> };
         setPeople(prev => [...prev, item]);
         return item;
       }} />
+    <Combobox label="负责人" color="black" options={people} highlightMatches placeholder="搜索负责人" />
   </div>;
 }
 
@@ -1113,22 +1158,22 @@ function AutocompleteDemo() {
 function NumberFieldDemo() {
   return <div className="@container w-full max-w-sm space-y-4">
     <div>
-      <NumberField label="单次运行上限" controls="end" min={1000} max={128000} step={1000}
+      <NumberField label="单次运行上限" color="black" controls="end" min={1000} max={128000} step={1000}
         largeStep={10000} defaultValue={32000} suffix="tokens" format={{ useGrouping: true }} />
       <p className="mt-1 text-xs text-fg-grey-800">按 Page Up 增加 10,000。</p>
     </div>
     <div>
-      <NumberField label="单次预算" controls="end" min={0} max={100} step={1} defaultValue={25}
+      <NumberField label="单次预算" color="black" controls="end" min={0} max={100} step={1} defaultValue={25}
         format={{ style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }} />
       <p className="mt-1 text-xs text-fg-grey-800">每次最多 100 美元。</p>
     </div>
     <div className="grid gap-3 @[320px]:grid-cols-2">
       <div className="min-w-0">
-        <NumberField label="并行智能体" controls="end" min={1} max={8} defaultValue={3} />
+        <NumberField label="并行智能体" color="black" controls="end" min={1} max={8} defaultValue={3} />
         <p className="mt-1 text-xs text-fg-grey-800">最多 8 个</p>
       </div>
       <div className="min-w-0">
-        <NumberField label="温度" controls="end" min={0} max={2} step={0.1} largeStep={0.5} defaultValue={0.7} />
+        <NumberField label="温度" color="black" controls="end" min={0} max={2} step={0.1} largeStep={0.5} defaultValue={0.7} />
         <p className="mt-1 text-xs text-fg-grey-800">范围 0 至 2</p>
       </div>
     </div>
@@ -1140,11 +1185,12 @@ function CompactOtpDemo() {
   const [verified, setVerified] = useState(false);
   const [round, setRound] = useState(0);
   const [deadline, setDeadline] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(30);
   useEffect(() => {
-    if (!deadline || verified) return;
+    if (verified) return;
+    const expires = deadline || Date.now() + 30000;
     const timer = window.setInterval(() => {
-      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      const remaining = Math.max(0, Math.ceil((expires - Date.now()) / 1000));
       setSeconds(remaining);
       if (!remaining) window.clearInterval(timer);
     }, 1000);
@@ -1157,11 +1203,15 @@ function CompactOtpDemo() {
     setSeconds(30);
     setVerified(false);
   }
-  return <div className="w-full max-w-sm space-y-4 text-center text-sm text-fg-black">
-    <div>
-      <strong>查看邮箱</strong>
-      <p className="mt-1 text-xs text-fg-grey-800">输入发送至 maya@example.com 的六位验证码。</p>
+  return <div className="w-full max-w-[400px] space-y-4 rounded-[10px] bg-background pt-6 text-center text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+    <div className="px-2">
+      <span aria-hidden="true" className="mx-auto mb-3 grid size-9 place-items-center rounded-[10px] text-fg-grey-700 shadow-xs ring-1 ring-fg-grey-200">
+        <LetterBoldDuotone size={16} />
+      </span>
+      <strong className="text-[15px] leading-6 font-medium tracking-[0.04em]">查看邮箱</strong>
+      <p className="mt-0.5 text-xs leading-[18px] text-fg-grey-800">输入发至 maya@example.com 的验证码</p>
     </div>
+    <div className="mx-auto max-w-[312px] px-2">
     <OtpInput key={round} variant="compact" clearOnError={false} disabled={tries === 0}
       hint="支持粘贴完整验证码" errorLabel={tries ? "验证码有误，还可尝试 " + tries + " 次" : "尝试次数已用完，请重新发送"}
       verify={code => {
@@ -1169,9 +1219,13 @@ function CompactOtpDemo() {
         setTries(n => Math.max(0, n - 1));
         return false;
       }} onSuccess={() => setVerified(true)} />
-    <button type="button" className="text-xs underline disabled:no-underline" disabled={!verified && seconds > 0}
-      onClick={reset}>{verified ? "重新演示" : seconds ? seconds + " 秒后可重发" : "重新发送"}</button>
-    <p className="border-t border-fg-grey-200 pt-3 text-xs text-fg-grey-800">演示码 482 913 · 仅本页模拟</p>
+    </div>
+    <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs leading-[18px]">
+      {!verified && <span className="text-fg-grey-700">没收到验证码？</span>}
+      <button type="button" className="underline tabular-nums disabled:no-underline" disabled={!verified && seconds > 0}
+        onClick={reset}>{verified ? "重新演示" : seconds ? "重发倒计时 0:" + String(seconds).padStart(2,"0") : "重新发送"}</button>
+    </div>
+    <p className="border-t border-fg-grey-200 py-2.5 text-xs leading-4 text-fg-grey-800">演示码 482 913 · 仅本页模拟</p>
   </div>;
 }
 

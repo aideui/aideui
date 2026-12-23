@@ -6,7 +6,7 @@
 ## DiffTimeline (value)
 
 ```ts
-({ edits, title, autoPlay, motion, locale, className }: DiffTimelineProps) => JSX.Element
+({ edits, title, autoPlay, maxRows, durationSeconds, motion, locale, className }: DiffTimelineProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,6 +14,8 @@
 | `edits` | 是 | `TimelineEdit[]` |  |
 | `title` | 否 | `ReactNode` |  |
 | `autoPlay` | 否 | `boolean \| undefined` |  |
+| `maxRows` | 否 | `number \| undefined` |  |
+| `durationSeconds` | 否 | `number \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -25,6 +27,8 @@ export type DiffTimelineProps = {
   edits: TimelineEdit[];
   title?: ReactNode;
   autoPlay?: boolean;
+  maxRows?: number;
+  durationSeconds?: number;
   motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
@@ -41,5 +45,8 @@ export type TimelineEdit = {
   /** Each entry represents one line, without a diff prefix. */
   added: string[];
   removed: string[];
+  /** Full counts when added/removed contain only the excerpt shown on hover. */
+  lineCounts?: { added: number; removed: number };
+  binary?: boolean;
 };
 ```

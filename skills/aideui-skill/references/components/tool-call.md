@@ -6,7 +6,7 @@
 ## ToolCall (value)
 
 ```ts
-({ name, title, summary, status, args, result, error, startedAt, duration, icon, details, onRetry, approvalReason, onApprove, onDeny, defaultOpen, openOnError, variant, locale, motion, size, className }: ToolCallProps) => JSX.Element
+({ name, title, summary, status, args, result, error, startedAt, duration, icon, details, onRetry, approvalReason, approvalBusy, onApprove, onDeny, defaultOpen, openOnError, variant, locale, motion, size, className }: ToolCallProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,10 +20,11 @@
 | `error` | 否 | `string \| undefined` |  |
 | `startedAt` | 否 | `number \| Date \| undefined` | Start time, for the live timer while running. |
 | `duration` | 否 | `number \| undefined` | Final duration in milliseconds. |
-| `icon` | 否 | `ReactNode` | Replaces the check once the call has finished, e.g. the tool's logo. |
+| `icon` | 否 | `ReactNode` | Tool icon in the card header. In rows it replaces the success check. |
 | `details` | 否 | `ReactNode` | Custom body shown when the row opens, instead of the argument and result blocks. |
 | `onRetry` | 否 | `(() => void) \| undefined` | Shown on errors. |
 | `approvalReason` | 否 | `ReactNode` | Why the agent wants to run this; shown while awaiting approval. |
+| `approvalBusy` | 否 | `boolean \| undefined` | A decision has been sent. Keep its arguments visible while waiting for the host. |
 | `onApprove` | 否 | `(() => void) \| undefined` |  |
 | `onDeny` | 否 | `(() => void) \| undefined` |  |
 | `defaultOpen` | 否 | `boolean \| undefined` |  |
@@ -37,7 +38,7 @@
 ## ToolCallGroup (value)
 
 ```ts
-({ children, label, count, status, statusLabel, defaultOpen, locale, motion, className }: ToolCallGroupProps) => JSX.Element
+({ children, label, count, variant, status, statusLabel, defaultOpen, locale, motion, className }: ToolCallGroupProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -46,6 +47,7 @@
 | `label` | 否 | `ReactNode` | e.g. "调用了 3 次工具"; defaults from `count`. |
 | `count` | 否 | `number \| undefined` |  |
 | `status` | 否 | `"idle" \| "success" \| "error" \| "running" \| "cancelled" \| undefined` |  |
+| `variant` | 否 | `"rows" \| "cards" \| undefined` | Space outlined ToolCall cards apart, or keep plain rows together. |
 | `statusLabel` | 否 | `ReactNode` | Replaces the status word after the label, e.g. "执行失败". |
 | `defaultOpen` | 否 | `boolean \| undefined` | Uncontrolled default; the group opens itself unless everything succeeded. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -61,6 +63,8 @@ export type ToolCallGroupProps = {
   label?: ReactNode;
   count?: number;
   status?: "idle" | "running" | "success" | "error" | "cancelled";
+  /** Space outlined ToolCall cards apart, or keep plain rows together. */
+  variant?: "rows" | "cards";
   /** Replaces the status word after the label, e.g. "执行失败". */
   statusLabel?: ReactNode;
   /** Uncontrolled default; the group opens itself unless everything succeeded. */
@@ -89,7 +93,7 @@ export type ToolCallProps = {
   startedAt?: number | Date;
   /** Final duration in milliseconds. */
   duration?: number;
-  /** Replaces the check once the call has finished, e.g. the tool's logo. */
+  /** Tool icon in the card header. In rows it replaces the success check. */
   icon?: ReactNode;
   /** Custom body shown when the row opens, instead of the argument and result blocks. */
   details?: ReactNode;
@@ -97,6 +101,8 @@ export type ToolCallProps = {
   onRetry?: () => void;
   /** Why the agent wants to run this; shown while awaiting approval. */
   approvalReason?: ReactNode;
+  /** A decision has been sent. Keep its arguments visible while waiting for the host. */
+  approvalBusy?: boolean;
   onApprove?: () => void;
   onDeny?: () => void;
   defaultOpen?: boolean;

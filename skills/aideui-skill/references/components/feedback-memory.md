@@ -6,7 +6,7 @@
 ## FeedbackMemory (value)
 
 ```ts
-({ feedback, rules, limit, onDecide, locale, className }: FeedbackMemoryProps) => JSX.Element
+({ feedback, rules, limit, defaultExpanded, onDecide, locale, motion, className }: FeedbackMemoryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,8 +14,10 @@
 | `feedback` | 是 | `MemoryFeedback[]` | Oldest first. Multiple corrections can contribute to the same rule. |
 | `rules` | 是 | `FeedbackRule[]` |  |
 | `limit` | 否 | `number \| undefined` |  |
+| `defaultExpanded` | 否 | `boolean \| undefined` | Show all corrections initially, retaining the option to collapse to limit. |
 | `onDecide` | 是 | `(ruleId: string, decision: "kept" \| "forgotten") => void` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## FeedbackMemoryProps (type)
@@ -26,8 +28,11 @@ export type FeedbackMemoryProps = {
   feedback: MemoryFeedback[];
   rules: FeedbackRule[];
   limit?: number;
+  /** Show all corrections initially, retaining the option to collapse to limit. */
+  defaultExpanded?: boolean;
   onDecide: (ruleId: string, decision: "kept" | "forgotten") => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -41,7 +46,7 @@ export type FeedbackRule = { id: string; text: string; category?: string; uses?:
 ## MemoryFeedback (type)
 
 ```ts
-export type MemoryFeedback = { id: string; ruleId: string; author: string; text: string; time?: string };
+export type MemoryFeedback = { id: string; ruleId: string; author: string; text: string; time?: string; source?: string; sourceIcon?: ReactNode; learning?: boolean };
 ```
 
 ## 选型

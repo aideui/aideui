@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" data-accent="blue" className="h-full" style={fontVariables} suppressHydrationWarning>
+    <html lang="zh-CN" data-accent="black" className="h-full" style={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>

@@ -6,11 +6,12 @@
 ## AgentPlan (value)
 
 ```ts
-({ title, description, steps, mode, onChange, onApprove, onCancel, onRetryFrom, approveLabel, locale, motion, size, className }: AgentPlanProps) => JSX.Element
+({ estimate, title, description, steps, mode, onChange, onApprove, onCancel, onRetryFrom, onRestart, approveLabel, locale, motion, size, className }: AgentPlanProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `estimate` | 否 | `ReactNode` |  |
 | `title` | 否 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
 | `steps` | 是 | `PlanStep[]` |  |
@@ -19,6 +20,7 @@
 | `onApprove` | 否 | `(() => void) \| undefined` |  |
 | `onCancel` | 否 | `(() => void) \| undefined` |  |
 | `onRetryFrom` | 否 | `((stepId: string) => void) \| undefined` | Re-run from a failed step. |
+| `onRestart` | 否 | `(() => void) \| undefined` | Return to the editor after the run or while it is in progress. |
 | `approveLabel` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -29,6 +31,7 @@
 
 ```ts
 export type AgentPlanProps = {
+  estimate?: ReactNode;
   title?: ReactNode;
   description?: ReactNode;
   steps: PlanStep[];
@@ -40,6 +43,8 @@ export type AgentPlanProps = {
   onCancel?: () => void;
   /** Re-run from a failed step. */
   onRetryFrom?: (stepId: string) => void;
+  /** Return to the editor after the run or while it is in progress. */
+  onRestart?: () => void;
   approveLabel?: string;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -57,15 +62,18 @@ export type AgentStepStatus = "pending" | "running" | "waiting" | "done" | "fail
 ## AgentTrail (value)
 
 ```ts
-({ title, steps, collapseAfter, locale, size, className }: AgentTrailProps) => JSX.Element
+({ title, steps, agent, onDecision, collapseAfter, locale, size, motion, className }: AgentTrailProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `agent` | 否 | `ReactNode` |  |
+| `onDecision` | 否 | `((step: TrailStep, approved: boolean) => void) \| undefined` |  |
 | `title` | 是 | `ReactNode` |  |
 | `steps` | 是 | `TrailStep[]` |  |
 | `collapseAfter` | 否 | `number \| undefined` | Folds finished steps into one line when there are more than this. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -73,11 +81,14 @@ export type AgentStepStatus = "pending" | "running" | "waiting" | "done" | "fail
 
 ```ts
 export type AgentTrailProps = {
+  agent?: ReactNode;
+  onDecision?: (step: TrailStep, approved: boolean) => void;
   title: ReactNode;
   steps: TrailStep[];
   /** Folds finished steps into one line when there are more than this. */
   collapseAfter?: number;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   size?: "md" | "sm";
   className?: string;
 };
@@ -90,6 +101,7 @@ export type PlanStep = {
   id: string;
   title: string;
   detail?: string;
+  tool?: string;
   status?: AgentStepStatus;
   startedAt?: number | Date;
   duration?: number;
@@ -135,14 +147,16 @@ export type TrailStep = {
 ## TrailSubstep (type)
 
 ```ts
-export type TrailSubstep = { id: string; title: string; status: AgentStepStatus; duration?: number };
+export type TrailSubstep = { detail?: string; id: string; title: string; status: AgentStepStatus; duration?: number };
 ```
 
 ## 选型
 
-- 执行前给用户改计划 → `AgentPlan`
+- 用 `AgentPlan` 在执行前审阅步骤。可拖动调序，也可以聚焦步骤序号后按 Alt 和方向键调序，按 Enter 编辑名称。执行失败时用 `onRetryFrom` 从失败步骤重试。
 - 执行中看步骤、子步骤和等待确认 → `AgentTrail`。用 icon 标记工具，waiting 承载审批操作。
 - AideUI Agent 运行时的步骤 → `RunProgress`
 
 不要用：
 - 单次工具调用 → `ToolCall`
+
+- 有子步骤的行可以展开或收起，超过五项时先显示当前步骤附近的内容。用 onDecision 处理简短的批准与拒绝，复杂审批可直接传入 waiting 内容。

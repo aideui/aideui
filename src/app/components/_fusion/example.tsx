@@ -26,5 +26,5 @@ export function FusionExample(props: FusionExampleProps) {
   else if (has(compositionIds, id)) example = <CompositionExamples {...props} />;
   else if (id === "040") example = <SidebarExample locale={locale} color={color} motion={motion} />;
   else example = <MigrationPreview kind={item.kind as MigrationPreviewKind} locale={locale} color={color} motion={motion} hideControls />;
-  return <MotionConfig reducedMotion={motion === "none" ? "always" : "user"}><div data-fusion-react={id} data-motion={motion} lang={locale === "zh" ? "zh-CN" : "en"} className="forge-fusion-example w-full min-w-0 text-sm text-fg-black" style={{ "--accent": color === "blue" ? "var(--fg-blue)" : color === "purple" ? "var(--fg-violet)" : "var(--fg-black)" } as React.CSSProperties}>{example}</div></MotionConfig>;
+  return <MotionConfig reducedMotion={motion === "none" ? "always" : "user"}><div data-fusion-react={id} data-motion={motion} lang={locale === "zh" ? "zh-CN" : "en"} className="forge-fusion-example w-full min-w-0 text-sm text-fg-black" data-accent={color}>{example}</div></MotionConfig>;
 }

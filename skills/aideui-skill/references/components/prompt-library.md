@@ -38,6 +38,8 @@ export type SavedPrompt = {
   category?: string;
   /** Single braces denote inline variables. Repeated names share one value. */
   template: string;
+  /** Initial variable values. Clearing a field overrides its default with an empty string. */
+  defaultValues?: Record<string, string>;
 };
 ```
 
@@ -45,3 +47,4 @@ export type SavedPrompt = {
 
 - 需要从常用模板生成完整指令时，使用 `PromptLibrary`。用单层花括号标记变量，如“整理{项目}的{季度}摘要”。
 - 同一模板中同名变量同步更新。全部填好才能复制或使用，宿主通过 `onUse` 接收文本和所选模板。
+- 搜索框中可用上下键切换模板。底部 token 数按字符估算，实际用量以模型分词结果为准。

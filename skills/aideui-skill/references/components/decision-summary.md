@@ -6,7 +6,7 @@
 ## ChangeSummary (value)
 
 ```ts
-({ items, title, period, locale, motion, className }: ChangeSummaryProps) => JSX.Element
+({ items, title, period, icon, locale, motion, className }: ChangeSummaryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,6 +14,7 @@
 | `items` | 是 | `MetricChange[]` |  |
 | `title` | 否 | `ReactNode` |  |
 | `period` | 否 | `ReactNode` |  |
+| `icon` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -25,6 +26,7 @@ export type ChangeSummaryProps = {
   items: MetricChange[];
   title?: ReactNode;
   period?: ReactNode;
+  icon?: ReactNode;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;

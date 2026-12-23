@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: e3609daff7edfcf762728e5406957c77d820e2b25386b442040e6e7c43ec24a3
+Source fingerprint: e17f8184a09d15718eee98294db530059a8e3c7b0d0b7b1cefdcc76830a0580b
 
 中文入口：采用正文与英文入口完全同源，保留 API 原名。
 
@@ -290,7 +290,7 @@ export function ModuleOverview() {
 ## 规范依据
 
 [对应规范](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/admin-module-playbook.md) · [统一审计清单](https://github.com/aideui/aideui/blob/main/skills/aideui-skill/references/audit-checklist.md)
-## Public exports (1181, values and types distinguished)
+## Public exports (1212, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -359,10 +359,15 @@ export function ModuleOverview() {
 - AgentGraph [value] — core/src/components/ui/agent/agent-graph.tsx
 - AgentGraphNode [type] — core/src/components/ui/agent/agent-graph.tsx
 - AgentGraphProps [type] — core/src/components/ui/agent/agent-graph.tsx
+- AgentGroup [value] — core/src/components/ui/agent/agent-group.tsx
+- AgentGroupMember [type] — core/src/components/ui/agent/agent-group.tsx
+- AgentGroupProps [type] — core/src/components/ui/agent/agent-group.tsx
 - AgentHandoff [value] — core/src/components/ui/agent/agent-handoff.tsx
 - AgentHandoffProps [type] — core/src/components/ui/agent/agent-handoff.tsx
 - AgentInbox [value] — core/src/components/ui/agent/agent-ops.tsx
 - AgentInboxProps [type] — core/src/components/ui/agent/agent-ops.tsx
+- AgentIsland [value] — core/src/components/ui/agent/agent-island.tsx
+- AgentIslandProps [type] — core/src/components/ui/agent/agent-island.tsx
 - AgentIssue [type] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStack [value] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStackProps [type] — core/src/components/ui/agent/agent-issue-stack.tsx
@@ -409,15 +414,21 @@ export function ModuleOverview() {
 - AgentSteering [value] — core/src/components/ui/agent/agent-steering.tsx
 - AgentSteeringProps [type] — core/src/components/ui/agent/agent-steering.tsx
 - AgentStepStatus [type] — core/src/components/ui/agent/agent-run.tsx
+- AgentSwimlaneCard [value] — core/src/components/ui/agent/agent-swimlane-card.tsx
+- AgentSwimlaneCardProps [type] — core/src/components/ui/agent/agent-swimlane-card.tsx
 - AgentTableColumn [type] — core/src/lib/agent-control.ts
 - AgentTableControl [type] — core/src/lib/agent-control.ts
 - AgentTask [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskCard [value] — core/src/components/ui/agent/agent-task-card.tsx
+- AgentTaskCardProps [type] — core/src/components/ui/agent/agent-task-card.tsx
 - AgentTaskChild [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskMember [type] — core/src/components/ui/agent/agent-task-card.tsx
 - AgentTaskQueue [value] — core/src/components/ui/agent/agent-task-queue.tsx
 - AgentTaskQueueProps [type] — core/src/components/ui/agent/agent-task-queue.tsx
 - AgentTaskRows [value] — core/src/components/ui/agent/agent-task-rows.tsx
 - AgentTaskState [type] — core/src/components/ui/agent/agent-ops.tsx
 - AgentTaskStatus [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskStep [type] — core/src/components/ui/agent/agent-task-card.tsx
 - AgentTimeSplit [value] — core/src/components/ui/agent/agent-time-split.tsx
 - AgentTimeSplitProps [type] — core/src/components/ui/agent/agent-time-split.tsx
 - AgentTiming [value] — core/src/components/ui/agent/agent-timing.tsx
@@ -539,6 +550,8 @@ export function ModuleOverview() {
 - ButtonProps [type] — core/src/components/ui/button.tsx
 - ButtonSize [type] — core/src/components/ui/button.tsx
 - ButtonVariant [type] — core/src/components/ui/button.tsx
+- CacheFlow [value] — core/src/components/ui/agent/cache-flow.tsx
+- CacheFlowProps [type] — core/src/components/ui/agent/cache-flow.tsx
 - CalendarCard [value] — core/src/components/ui/calendar-card.tsx
 - CalendarCardLabels [type] — core/src/components/ui/calendar-card.tsx
 - CalendarCardProps [type] — core/src/components/ui/calendar-card.tsx
@@ -691,6 +704,8 @@ export function ModuleOverview() {
 - ComputerField [type] — core/src/components/ui/agent/computer-use.tsx
 - ComputerUse [value] — core/src/components/ui/agent/computer-use.tsx
 - ComputerUseProps [type] — core/src/components/ui/agent/computer-use.tsx
+- ConfidenceGate [value] — core/src/components/ui/agent/confidence-gate.tsx
+- ConfidenceGateProps [type] — core/src/components/ui/agent/confidence-gate.tsx
 - ConfirmationDialog [value] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogColor [type] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogLayout [type] — core/src/components/ui/confirmation-dialog.tsx
@@ -901,9 +916,12 @@ export function ModuleOverview() {
 - GuardrailSample [type] — core/src/components/ui/agent/guardrail-funnel.tsx
 - GuardrailStage [type] — core/src/components/ui/agent/guardrail-funnel.tsx
 - HalfDonutChart [value] — core/src/components/ui/charts/half-donut-chart.tsx
+- HandoffAgent [type] — core/src/components/ui/agent/handoff-request.tsx
 - HandoffPacket [type] — core/src/components/ui/agent/agent-handoff.tsx
 - HandoffRelay [value] — core/src/components/ui/agent/handoff-relay.tsx
 - HandoffRelayProps [type] — core/src/components/ui/agent/handoff-relay.tsx
+- HandoffRequest [value] — core/src/components/ui/agent/handoff-request.tsx
+- HandoffRequestProps [type] — core/src/components/ui/agent/handoff-request.tsx
 - HandoffStep [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
 - HandoffSwimlanes [value] — core/src/components/ui/agent/handoff-swimlanes.tsx
 - HandoffSwimlanesProps [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
@@ -981,6 +999,8 @@ export function ModuleOverview() {
 - LedgerEntry [type] — core/src/components/ui/agent/agent-governance.tsx
 - LedgerField [type] — core/src/components/ui/agent/agent-governance.tsx
 - LegacyCardTheme [type] — core/src/components/ui/card-utils.tsx
+- LensCall [type] — core/src/internal/tool-call-lens.ts
+- LensPeriod [type] — core/src/internal/tool-call-lens.ts
 - LineChartColor [type] — core/src/components/ui/line-chart-stat-card.tsx
 - LineChartStatCard [value] — core/src/components/ui/line-chart-stat-card.tsx
 - LineChartStatCardProps [type] — core/src/components/ui/line-chart-stat-card.tsx
@@ -1001,7 +1021,12 @@ export function ModuleOverview() {
 - LoadingOverlay [value] — core/src/components/ui/feedback.tsx
 - LoadingProps [type] — core/src/components/ui/feedback.tsx
 - LoopVisit [type] — core/src/components/ui/agent/agent-loop.tsx
+- MailCompose [value] — core/src/components/ui/agent/mail-compose.tsx
+- MailComposeProps [type] — core/src/components/ui/agent/mail-compose.tsx
+- MailDraft [type] — core/src/components/ui/agent/mail-compose.tsx
+- MailPerson [type] — core/src/components/ui/agent/mail-compose.tsx
 - MailroomItem [type] — core/src/components/ui/agent/agent-mailroom.tsx
+- MailSegment [type] — core/src/components/ui/agent/mail-compose.tsx
 - MapCard [value] — core/src/components/ui/map-card.tsx
 - MapContinent [type] — core/src/components/ui/map-card.tsx
 - MapRegion [type] — core/src/components/ui/map-card.tsx
@@ -1040,6 +1065,8 @@ export function ModuleOverview() {
 - MetroStop [type] — core/src/components/ui/agent/agent-metro-map.tsx
 - Modal [value] — core/src/components/ui/modal.tsx
 - ModalProps [type] — core/src/components/ui/modal.tsx
+- ModelCascade [value] — core/src/components/ui/agent/model-cascade.tsx
+- ModelCascadeProps [type] — core/src/components/ui/agent/model-cascade.tsx
 - ModelChoice [type] — core/src/components/ui/agent/model-picker.tsx
 - ModelEffort [type] — core/src/components/ui/agent/model-picker.tsx
 - ModelFit [value] — core/src/components/ui/agent/model-fit.tsx
@@ -1229,6 +1256,7 @@ export function ModuleOverview() {
 - RoadmapTask [type] — core/src/components/ui/agent/agent-roadmap.tsx
 - RootCauseTree [value] — core/src/components/ui/agent/root-cause-tree.tsx
 - RootCauseTreeProps [type] — core/src/components/ui/agent/root-cause-tree.tsx
+- RoutingInput [type] — core/src/components/ui/agent/routing-parts.tsx
 - RoutingPolicy [type] — core/src/components/ui/agent/model-router.tsx
 - RunAllocation [type] — core/src/components/ui/agent/scheduled-runs.tsx
 - RunControls [value] — core/src/components/ui/agent/composer-parts.tsx
@@ -1317,6 +1345,7 @@ export function ModuleOverview() {
 - StyledLink [value] — core/src/components/ui/link.tsx
 - SurfaceCard [value] — core/src/components/ui/surface-card.tsx
 - SurfaceCardPadding [type] — core/src/components/ui/surface-card.tsx
+- SwimlaneStep [type] — core/src/components/ui/agent/agent-swimlane-card.tsx
 - TabBar [value] — core/src/components/ui/tab-bar.tsx
 - TabBarColor [type] — core/src/components/ui/tab-bar.tsx
 - TabBarSurface [type] — core/src/components/ui/tab-bar.tsx
@@ -1409,6 +1438,8 @@ export function ModuleOverview() {
 - ToolCall [value] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallGroup [value] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallGroupProps [type] — core/src/components/ui/agent/tool-call.tsx
+- ToolCallLens [value] — core/src/components/ui/agent/tool-call-lens.tsx
+- ToolCallLensProps [type] — core/src/components/ui/agent/tool-call-lens.tsx
 - ToolCallProps [type] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallsNetwork [value] — core/src/components/ui/agent/tool-calls-network.tsx
 - ToolCallsNetworkProps [type] — core/src/components/ui/agent/tool-calls-network.tsx
@@ -4963,7 +4994,7 @@ export default function Example() {
 
 | Prop | 必填 | Type |
 |---|---|---|
-| metrics | 否 | `({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import("@aideui/core").MotionPreference; trend?: string; trendDirection?: import("@aideui/core").TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" \| "beside"; href?: string; subtitle?: string; theme?: import("@aideui/core").CardTheme \| ("dark" \| "orange"); size?: import("@aideui/core").StatCardSize; icon?: ReactNode; badgeVariant?: import("@aideui/core").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import("@aideui/core").CardDensity; width?: import("@aideui/core").CardWidth; className?: string; } & { id: string; visualization?: "line" \| "bar"; data?: number[]; })[] \| undefined` |
+| metrics | 否 | `({ title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: import("@aideui/core").MotionPreference; trend?: string; trendDirection?: import("@aideui/core").TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" \| "beside"; layout?: "default" \| "usage"; href?: string; subtitle?: string; theme?: import("@aideui/core").CardTheme \| ("dark" \| "orange"); size?: import("@aideui/core").StatCardSize; icon?: ReactNode; badgeVariant?: import("@aideui/core").CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: import("@aideui/core").CardDensity; width?: import("@aideui/core").CardWidth; className?: string; } & { id: string; visualization?: "line" \| "bar"; data?: number[]; })[] \| undefined` |
 | children | 否 | `ReactNode` |
 | className | 否 | `string \| undefined` |
 | variant | 否 | `"chart" \| "plain" \| undefined` |

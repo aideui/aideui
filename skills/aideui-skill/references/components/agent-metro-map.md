@@ -6,7 +6,7 @@
 ## AgentMetroMap (value)
 
 ```ts
-({ title, stops, lines, onDecision, locale, motion, className }: AgentMetroMapProps) => JSX.Element
+({ title, stops: rawStops, lines: rawLines, onDecision, locale, motion, className }: AgentMetroMapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -36,7 +36,16 @@ export type AgentMetroMapProps = {
 ## MetroLine (type)
 
 ```ts
-export type MetroLine = { id: string; label: string; stops: string[]; running?: boolean };
+export type MetroLine = {
+  id: string;
+  label: string;
+  model?: string;
+  stops: string[];
+  running?: boolean;
+  /** Current stop ID. Without it a running line advances automatically. */
+  at?: string;
+  idle?: boolean;
+};
 ```
 
 ## MetroStop (type)
@@ -49,6 +58,7 @@ export type MetroStop = {
   y: number;
   below?: boolean;
   detail?: string;
+  side?: "left" | "right" | "above-left" | "above-right";
   status?: "waiting" | "approved" | "rejected";
 };
 ```
@@ -57,3 +67,4 @@ export type MetroStop = {
 
 - 用 `AgentMetroMap` 展示智能体交接。站点坐标按百分比传入，线路按先后顺序引用站点 id，多个线路共享的站点代表交接。
 - `running` 控制列车动画。待审批站点通过 `onDecision` 通知宿主，审批结果以宿主返回的状态为准。
+- 用 `at` 指定线路当前所在的站点。不同线路交接时复用同一个站点编号，便于在站点详情中核对各条线路的进度。

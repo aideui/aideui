@@ -23,6 +23,7 @@ export type AccessTool = {
   id: string;
   name: string;
   icon?: ReactNode;
+  context?: string;
   allowed: boolean;
   calls: AccessCall[];
 };
@@ -31,12 +32,13 @@ export type AccessTool = {
 ## ToolAccessMap (value)
 
 ```ts
-({ agents, onReplay, locale, className }: ToolAccessMapProps) => JSX.Element | null
+({ agents, initialAgentId, onReplay, locale, className }: ToolAccessMapProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `agents` | 是 | `{ id: string; name: string; model: string; task: string; tools: AccessTool[]; }[]` |  |
+| `agents` | 是 | `{ id: string; name: string; model: string; task: string; tools: AccessTool[]; icon?: ReactNode; running?: boolean; }[]` |  |
+| `initialAgentId` | 否 | `string \| undefined` |  |
 | `onReplay` | 否 | `((agentId: string, toolId: string, callId: string, input?: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -45,7 +47,8 @@ export type AccessTool = {
 
 ```ts
 export type ToolAccessMapProps = {
-  agents: { id: string; name: string; model: string; task: string; tools: AccessTool[] }[];
+  agents: { id: string; name: string; model: string; task: string; tools: AccessTool[]; icon?: ReactNode; running?: boolean }[];
+  initialAgentId?: string;
   onReplay?: (agentId: string, toolId: string, callId: string, input?: string) => void;
   locale?: AgentLocale;
   className?: string;

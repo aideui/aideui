@@ -1,6 +1,6 @@
 # AideUI 公开导出清单
 
-由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.16.0，共 1181 项（区分 value/type，不将类型误称为可渲染组件）。
+由 `scripts/gen-component-docs.mjs` 从 `core/src/index.ts` 生成；core 0.16.0，共 1212 项（区分 value/type，不将类型误称为可渲染组件）。
 
 [机器清单](inventory.json) · [选型与规范](../../skills/aideui-skill/SKILL.md)
 
@@ -73,10 +73,15 @@
 | AgentGraph | value | [源码](../../core/src/components/ui/agent/agent-graph.tsx) | [agent-graph](../../skills/aideui-skill/references/components/agent-graph.md) |
 | AgentGraphNode | type | [源码](../../core/src/components/ui/agent/agent-graph.tsx) | [agent-graph](../../skills/aideui-skill/references/components/agent-graph.md) |
 | AgentGraphProps | type | [源码](../../core/src/components/ui/agent/agent-graph.tsx) | [agent-graph](../../skills/aideui-skill/references/components/agent-graph.md) |
+| AgentGroup | value | [源码](../../core/src/components/ui/agent/agent-group.tsx) | [agent-group](../../skills/aideui-skill/references/components/agent-group.md) |
+| AgentGroupMember | type | [源码](../../core/src/components/ui/agent/agent-group.tsx) | [agent-group](../../skills/aideui-skill/references/components/agent-group.md) |
+| AgentGroupProps | type | [源码](../../core/src/components/ui/agent/agent-group.tsx) | [agent-group](../../skills/aideui-skill/references/components/agent-group.md) |
 | AgentHandoff | value | [源码](../../core/src/components/ui/agent/agent-handoff.tsx) | [agent-handoff](../../skills/aideui-skill/references/components/agent-handoff.md) |
 | AgentHandoffProps | type | [源码](../../core/src/components/ui/agent/agent-handoff.tsx) | [agent-handoff](../../skills/aideui-skill/references/components/agent-handoff.md) |
 | AgentInbox | value | [源码](../../core/src/components/ui/agent/agent-ops.tsx) | [agent-ops](../../skills/aideui-skill/references/components/agent-ops.md) |
 | AgentInboxProps | type | [源码](../../core/src/components/ui/agent/agent-ops.tsx) | [agent-ops](../../skills/aideui-skill/references/components/agent-ops.md) |
+| AgentIsland | value | [源码](../../core/src/components/ui/agent/agent-island.tsx) | [agent-island](../../skills/aideui-skill/references/components/agent-island.md) |
+| AgentIslandProps | type | [源码](../../core/src/components/ui/agent/agent-island.tsx) | [agent-island](../../skills/aideui-skill/references/components/agent-island.md) |
 | AgentIssue | type | [源码](../../core/src/components/ui/agent/agent-issue-stack.tsx) | [agent-issue-stack](../../skills/aideui-skill/references/components/agent-issue-stack.md) |
 | AgentIssueStack | value | [源码](../../core/src/components/ui/agent/agent-issue-stack.tsx) | [agent-issue-stack](../../skills/aideui-skill/references/components/agent-issue-stack.md) |
 | AgentIssueStackProps | type | [源码](../../core/src/components/ui/agent/agent-issue-stack.tsx) | [agent-issue-stack](../../skills/aideui-skill/references/components/agent-issue-stack.md) |
@@ -123,15 +128,21 @@
 | AgentSteering | value | [源码](../../core/src/components/ui/agent/agent-steering.tsx) | [agent-steering](../../skills/aideui-skill/references/components/agent-steering.md) |
 | AgentSteeringProps | type | [源码](../../core/src/components/ui/agent/agent-steering.tsx) | [agent-steering](../../skills/aideui-skill/references/components/agent-steering.md) |
 | AgentStepStatus | type | [源码](../../core/src/components/ui/agent/agent-run.tsx) | [agent-run](../../skills/aideui-skill/references/components/agent-run.md) |
+| AgentSwimlaneCard | value | [源码](../../core/src/components/ui/agent/agent-swimlane-card.tsx) | [agent-swimlane-card](../../skills/aideui-skill/references/components/agent-swimlane-card.md) |
+| AgentSwimlaneCardProps | type | [源码](../../core/src/components/ui/agent/agent-swimlane-card.tsx) | [agent-swimlane-card](../../skills/aideui-skill/references/components/agent-swimlane-card.md) |
 | AgentTableColumn | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/aideui-skill/references/components/agent-control.md) |
 | AgentTableControl | type | [源码](../../core/src/lib/agent-control.ts) | [agent-control](../../skills/aideui-skill/references/components/agent-control.md) |
 | AgentTask | type | [源码](../../core/src/components/ui/agent/agent-task-rows.tsx) | [agent-task-rows](../../skills/aideui-skill/references/components/agent-task-rows.md) |
+| AgentTaskCard | value | [源码](../../core/src/components/ui/agent/agent-task-card.tsx) | [agent-task-card](../../skills/aideui-skill/references/components/agent-task-card.md) |
+| AgentTaskCardProps | type | [源码](../../core/src/components/ui/agent/agent-task-card.tsx) | [agent-task-card](../../skills/aideui-skill/references/components/agent-task-card.md) |
 | AgentTaskChild | type | [源码](../../core/src/components/ui/agent/agent-task-rows.tsx) | [agent-task-rows](../../skills/aideui-skill/references/components/agent-task-rows.md) |
+| AgentTaskMember | type | [源码](../../core/src/components/ui/agent/agent-task-card.tsx) | [agent-task-card](../../skills/aideui-skill/references/components/agent-task-card.md) |
 | AgentTaskQueue | value | [源码](../../core/src/components/ui/agent/agent-task-queue.tsx) | [agent-task-queue](../../skills/aideui-skill/references/components/agent-task-queue.md) |
 | AgentTaskQueueProps | type | [源码](../../core/src/components/ui/agent/agent-task-queue.tsx) | [agent-task-queue](../../skills/aideui-skill/references/components/agent-task-queue.md) |
 | AgentTaskRows | value | [源码](../../core/src/components/ui/agent/agent-task-rows.tsx) | [agent-task-rows](../../skills/aideui-skill/references/components/agent-task-rows.md) |
 | AgentTaskState | type | [源码](../../core/src/components/ui/agent/agent-ops.tsx) | [agent-ops](../../skills/aideui-skill/references/components/agent-ops.md) |
 | AgentTaskStatus | type | [源码](../../core/src/components/ui/agent/agent-task-rows.tsx) | [agent-task-rows](../../skills/aideui-skill/references/components/agent-task-rows.md) |
+| AgentTaskStep | type | [源码](../../core/src/components/ui/agent/agent-task-card.tsx) | [agent-task-card](../../skills/aideui-skill/references/components/agent-task-card.md) |
 | AgentTimeSplit | value | [源码](../../core/src/components/ui/agent/agent-time-split.tsx) | [agent-time-split](../../skills/aideui-skill/references/components/agent-time-split.md) |
 | AgentTimeSplitProps | type | [源码](../../core/src/components/ui/agent/agent-time-split.tsx) | [agent-time-split](../../skills/aideui-skill/references/components/agent-time-split.md) |
 | AgentTiming | value | [源码](../../core/src/components/ui/agent/agent-timing.tsx) | [agent-timing](../../skills/aideui-skill/references/components/agent-timing.md) |
@@ -253,6 +264,8 @@
 | ButtonProps | type | [源码](../../core/src/components/ui/button.tsx) | [button](../../skills/aideui-skill/references/components/button.md) |
 | ButtonSize | type | [源码](../../core/src/components/ui/button.tsx) | [button](../../skills/aideui-skill/references/components/button.md) |
 | ButtonVariant | type | [源码](../../core/src/components/ui/button.tsx) | [button](../../skills/aideui-skill/references/components/button.md) |
+| CacheFlow | value | [源码](../../core/src/components/ui/agent/cache-flow.tsx) | [cache-flow](../../skills/aideui-skill/references/components/cache-flow.md) |
+| CacheFlowProps | type | [源码](../../core/src/components/ui/agent/cache-flow.tsx) | [cache-flow](../../skills/aideui-skill/references/components/cache-flow.md) |
 | CalendarCard | value | [源码](../../core/src/components/ui/calendar-card.tsx) | [calendar-card](../../skills/aideui-skill/references/components/calendar-card.md) |
 | CalendarCardLabels | type | [源码](../../core/src/components/ui/calendar-card.tsx) | [calendar-card](../../skills/aideui-skill/references/components/calendar-card.md) |
 | CalendarCardProps | type | [源码](../../core/src/components/ui/calendar-card.tsx) | [calendar-card](../../skills/aideui-skill/references/components/calendar-card.md) |
@@ -405,6 +418,8 @@
 | ComputerField | type | [源码](../../core/src/components/ui/agent/computer-use.tsx) | [computer-use](../../skills/aideui-skill/references/components/computer-use.md) |
 | ComputerUse | value | [源码](../../core/src/components/ui/agent/computer-use.tsx) | [computer-use](../../skills/aideui-skill/references/components/computer-use.md) |
 | ComputerUseProps | type | [源码](../../core/src/components/ui/agent/computer-use.tsx) | [computer-use](../../skills/aideui-skill/references/components/computer-use.md) |
+| ConfidenceGate | value | [源码](../../core/src/components/ui/agent/confidence-gate.tsx) | [confidence-gate](../../skills/aideui-skill/references/components/confidence-gate.md) |
+| ConfidenceGateProps | type | [源码](../../core/src/components/ui/agent/confidence-gate.tsx) | [confidence-gate](../../skills/aideui-skill/references/components/confidence-gate.md) |
 | ConfirmationDialog | value | [源码](../../core/src/components/ui/confirmation-dialog.tsx) | [confirmation-dialog](../../skills/aideui-skill/references/components/confirmation-dialog.md) |
 | ConfirmationDialogColor | type | [源码](../../core/src/components/ui/confirmation-dialog.tsx) | [confirmation-dialog](../../skills/aideui-skill/references/components/confirmation-dialog.md) |
 | ConfirmationDialogLayout | type | [源码](../../core/src/components/ui/confirmation-dialog.tsx) | [confirmation-dialog](../../skills/aideui-skill/references/components/confirmation-dialog.md) |
@@ -615,9 +630,12 @@
 | GuardrailSample | type | [源码](../../core/src/components/ui/agent/guardrail-funnel.tsx) | [guardrail-funnel](../../skills/aideui-skill/references/components/guardrail-funnel.md) |
 | GuardrailStage | type | [源码](../../core/src/components/ui/agent/guardrail-funnel.tsx) | [guardrail-funnel](../../skills/aideui-skill/references/components/guardrail-funnel.md) |
 | HalfDonutChart | value | [源码](../../core/src/components/ui/charts/half-donut-chart.tsx) | [half-donut-chart](../../skills/aideui-skill/references/components/half-donut-chart.md) |
+| HandoffAgent | type | [源码](../../core/src/components/ui/agent/handoff-request.tsx) | [handoff-request](../../skills/aideui-skill/references/components/handoff-request.md) |
 | HandoffPacket | type | [源码](../../core/src/components/ui/agent/agent-handoff.tsx) | [agent-handoff](../../skills/aideui-skill/references/components/agent-handoff.md) |
 | HandoffRelay | value | [源码](../../core/src/components/ui/agent/handoff-relay.tsx) | [handoff-relay](../../skills/aideui-skill/references/components/handoff-relay.md) |
 | HandoffRelayProps | type | [源码](../../core/src/components/ui/agent/handoff-relay.tsx) | [handoff-relay](../../skills/aideui-skill/references/components/handoff-relay.md) |
+| HandoffRequest | value | [源码](../../core/src/components/ui/agent/handoff-request.tsx) | [handoff-request](../../skills/aideui-skill/references/components/handoff-request.md) |
+| HandoffRequestProps | type | [源码](../../core/src/components/ui/agent/handoff-request.tsx) | [handoff-request](../../skills/aideui-skill/references/components/handoff-request.md) |
 | HandoffStep | type | [源码](../../core/src/components/ui/agent/handoff-swimlanes.tsx) | [handoff-swimlanes](../../skills/aideui-skill/references/components/handoff-swimlanes.md) |
 | HandoffSwimlanes | value | [源码](../../core/src/components/ui/agent/handoff-swimlanes.tsx) | [handoff-swimlanes](../../skills/aideui-skill/references/components/handoff-swimlanes.md) |
 | HandoffSwimlanesProps | type | [源码](../../core/src/components/ui/agent/handoff-swimlanes.tsx) | [handoff-swimlanes](../../skills/aideui-skill/references/components/handoff-swimlanes.md) |
@@ -695,6 +713,8 @@
 | LedgerEntry | type | [源码](../../core/src/components/ui/agent/agent-governance.tsx) | [agent-governance](../../skills/aideui-skill/references/components/agent-governance.md) |
 | LedgerField | type | [源码](../../core/src/components/ui/agent/agent-governance.tsx) | [agent-governance](../../skills/aideui-skill/references/components/agent-governance.md) |
 | LegacyCardTheme | type | [源码](../../core/src/components/ui/card-utils.tsx) | [card-utils](../../skills/aideui-skill/references/components/card-utils.md) |
+| LensCall | type | [源码](../../core/src/internal/tool-call-lens.ts) | [tool-call-lens](../../skills/aideui-skill/references/components/tool-call-lens.md) |
+| LensPeriod | type | [源码](../../core/src/internal/tool-call-lens.ts) | [tool-call-lens](../../skills/aideui-skill/references/components/tool-call-lens.md) |
 | LineChartColor | type | [源码](../../core/src/components/ui/line-chart-stat-card.tsx) | [line-chart-stat-card](../../skills/aideui-skill/references/components/line-chart-stat-card.md) |
 | LineChartStatCard | value | [源码](../../core/src/components/ui/line-chart-stat-card.tsx) | [line-chart-stat-card](../../skills/aideui-skill/references/components/line-chart-stat-card.md) |
 | LineChartStatCardProps | type | [源码](../../core/src/components/ui/line-chart-stat-card.tsx) | [line-chart-stat-card](../../skills/aideui-skill/references/components/line-chart-stat-card.md) |
@@ -715,7 +735,12 @@
 | LoadingOverlay | value | [源码](../../core/src/components/ui/feedback.tsx) | [feedback](../../skills/aideui-skill/references/components/feedback.md) |
 | LoadingProps | type | [源码](../../core/src/components/ui/feedback.tsx) | [feedback](../../skills/aideui-skill/references/components/feedback.md) |
 | LoopVisit | type | [源码](../../core/src/components/ui/agent/agent-loop.tsx) | [agent-loop](../../skills/aideui-skill/references/components/agent-loop.md) |
+| MailCompose | value | [源码](../../core/src/components/ui/agent/mail-compose.tsx) | [mail-compose](../../skills/aideui-skill/references/components/mail-compose.md) |
+| MailComposeProps | type | [源码](../../core/src/components/ui/agent/mail-compose.tsx) | [mail-compose](../../skills/aideui-skill/references/components/mail-compose.md) |
+| MailDraft | type | [源码](../../core/src/components/ui/agent/mail-compose.tsx) | [mail-compose](../../skills/aideui-skill/references/components/mail-compose.md) |
+| MailPerson | type | [源码](../../core/src/components/ui/agent/mail-compose.tsx) | [mail-compose](../../skills/aideui-skill/references/components/mail-compose.md) |
 | MailroomItem | type | [源码](../../core/src/components/ui/agent/agent-mailroom.tsx) | [agent-mailroom](../../skills/aideui-skill/references/components/agent-mailroom.md) |
+| MailSegment | type | [源码](../../core/src/components/ui/agent/mail-compose.tsx) | [mail-compose](../../skills/aideui-skill/references/components/mail-compose.md) |
 | MapCard | value | [源码](../../core/src/components/ui/map-card.tsx) | [map-card](../../skills/aideui-skill/references/components/map-card.md) |
 | MapContinent | type | [源码](../../core/src/components/ui/map-card.tsx) | [map-card](../../skills/aideui-skill/references/components/map-card.md) |
 | MapRegion | type | [源码](../../core/src/components/ui/map-card.tsx) | [map-card](../../skills/aideui-skill/references/components/map-card.md) |
@@ -754,6 +779,8 @@
 | MetroStop | type | [源码](../../core/src/components/ui/agent/agent-metro-map.tsx) | [agent-metro-map](../../skills/aideui-skill/references/components/agent-metro-map.md) |
 | Modal | value | [源码](../../core/src/components/ui/modal.tsx) | [modal](../../skills/aideui-skill/references/components/modal.md) |
 | ModalProps | type | [源码](../../core/src/components/ui/modal.tsx) | [modal](../../skills/aideui-skill/references/components/modal.md) |
+| ModelCascade | value | [源码](../../core/src/components/ui/agent/model-cascade.tsx) | [model-cascade](../../skills/aideui-skill/references/components/model-cascade.md) |
+| ModelCascadeProps | type | [源码](../../core/src/components/ui/agent/model-cascade.tsx) | [model-cascade](../../skills/aideui-skill/references/components/model-cascade.md) |
 | ModelChoice | type | [源码](../../core/src/components/ui/agent/model-picker.tsx) | [model-picker](../../skills/aideui-skill/references/components/model-picker.md) |
 | ModelEffort | type | [源码](../../core/src/components/ui/agent/model-picker.tsx) | [model-picker](../../skills/aideui-skill/references/components/model-picker.md) |
 | ModelFit | value | [源码](../../core/src/components/ui/agent/model-fit.tsx) | [model-fit](../../skills/aideui-skill/references/components/model-fit.md) |
@@ -943,6 +970,7 @@
 | RoadmapTask | type | [源码](../../core/src/components/ui/agent/agent-roadmap.tsx) | [agent-roadmap](../../skills/aideui-skill/references/components/agent-roadmap.md) |
 | RootCauseTree | value | [源码](../../core/src/components/ui/agent/root-cause-tree.tsx) | [root-cause-tree](../../skills/aideui-skill/references/components/root-cause-tree.md) |
 | RootCauseTreeProps | type | [源码](../../core/src/components/ui/agent/root-cause-tree.tsx) | [root-cause-tree](../../skills/aideui-skill/references/components/root-cause-tree.md) |
+| RoutingInput | type | [源码](../../core/src/components/ui/agent/routing-parts.tsx) | [routing-parts](../../skills/aideui-skill/references/components/routing-parts.md) |
 | RoutingPolicy | type | [源码](../../core/src/components/ui/agent/model-router.tsx) | [model-router](../../skills/aideui-skill/references/components/model-router.md) |
 | RunAllocation | type | [源码](../../core/src/components/ui/agent/scheduled-runs.tsx) | [scheduled-runs](../../skills/aideui-skill/references/components/scheduled-runs.md) |
 | RunControls | value | [源码](../../core/src/components/ui/agent/composer-parts.tsx) | [composer-parts](../../skills/aideui-skill/references/components/composer-parts.md) |
@@ -1031,6 +1059,7 @@
 | StyledLink | value | [源码](../../core/src/components/ui/link.tsx) | [link](../../skills/aideui-skill/references/components/link.md) |
 | SurfaceCard | value | [源码](../../core/src/components/ui/surface-card.tsx) | [surface-card](../../skills/aideui-skill/references/components/surface-card.md) |
 | SurfaceCardPadding | type | [源码](../../core/src/components/ui/surface-card.tsx) | [surface-card](../../skills/aideui-skill/references/components/surface-card.md) |
+| SwimlaneStep | type | [源码](../../core/src/components/ui/agent/agent-swimlane-card.tsx) | [agent-swimlane-card](../../skills/aideui-skill/references/components/agent-swimlane-card.md) |
 | TabBar | value | [源码](../../core/src/components/ui/tab-bar.tsx) | [tab-bar](../../skills/aideui-skill/references/components/tab-bar.md) |
 | TabBarColor | type | [源码](../../core/src/components/ui/tab-bar.tsx) | [tab-bar](../../skills/aideui-skill/references/components/tab-bar.md) |
 | TabBarSurface | type | [源码](../../core/src/components/ui/tab-bar.tsx) | [tab-bar](../../skills/aideui-skill/references/components/tab-bar.md) |
@@ -1123,6 +1152,8 @@
 | ToolCall | value | [源码](../../core/src/components/ui/agent/tool-call.tsx) | [tool-call](../../skills/aideui-skill/references/components/tool-call.md) |
 | ToolCallGroup | value | [源码](../../core/src/components/ui/agent/tool-call.tsx) | [tool-call](../../skills/aideui-skill/references/components/tool-call.md) |
 | ToolCallGroupProps | type | [源码](../../core/src/components/ui/agent/tool-call.tsx) | [tool-call](../../skills/aideui-skill/references/components/tool-call.md) |
+| ToolCallLens | value | [源码](../../core/src/components/ui/agent/tool-call-lens.tsx) | [tool-call-lens](../../skills/aideui-skill/references/components/tool-call-lens.md) |
+| ToolCallLensProps | type | [源码](../../core/src/components/ui/agent/tool-call-lens.tsx) | [tool-call-lens](../../skills/aideui-skill/references/components/tool-call-lens.md) |
 | ToolCallProps | type | [源码](../../core/src/components/ui/agent/tool-call.tsx) | [tool-call](../../skills/aideui-skill/references/components/tool-call.md) |
 | ToolCallsNetwork | value | [源码](../../core/src/components/ui/agent/tool-calls-network.tsx) | [tool-calls-network](../../skills/aideui-skill/references/components/tool-calls-network.md) |
 | ToolCallsNetworkProps | type | [源码](../../core/src/components/ui/agent/tool-calls-network.tsx) | [tool-calls-network](../../skills/aideui-skill/references/components/tool-calls-network.md) |

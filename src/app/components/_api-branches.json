@@ -1,4 +1,238 @@
 {
+  "AgentTimeSplit": {
+    "props": [
+      {
+        "name": "title",
+        "optional": false,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "ticks",
+        "optional": true,
+        "type": "number | undefined",
+        "description": "Number of marks in the strip, constrained to 12–160."
+      },
+      {
+        "name": "live",
+        "optional": true,
+        "type": "boolean | undefined",
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "optional": true,
+        "type": "ReactNode",
+        "description": ""
+      },
+      {
+        "name": "formatDuration",
+        "optional": true,
+        "type": "((ms: number) => string) | undefined",
+        "description": ""
+      },
+      {
+        "name": "href",
+        "optional": true,
+        "type": "string | undefined",
+        "description": "Navigation destination. Takes precedence over onOpen."
+      },
+      {
+        "name": "onOpen",
+        "optional": true,
+        "type": "(() => void) | undefined",
+        "description": ""
+      },
+      {
+        "name": "locale",
+        "optional": true,
+        "type": "AgentLocale | undefined",
+        "description": ""
+      },
+      {
+        "name": "motion",
+        "optional": true,
+        "type": "MotionPreference | undefined",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "optional": true,
+        "type": "string | undefined",
+        "description": ""
+      },
+      {
+        "name": "minutes",
+        "optional": true,
+        "type": "{ working: number; tools: number; waiting: number; idle: number; }",
+        "description": ""
+      },
+      {
+        "name": "slices",
+        "optional": true,
+        "type": "{ id: string; label: string; ms: number; color?: string; }[]",
+        "description": ""
+      }
+    ],
+    "branches": [
+      {
+        "label": "分支 1",
+        "props": [
+          {
+            "name": "title",
+            "optional": false,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "ticks",
+            "optional": true,
+            "type": "number | undefined",
+            "description": "Number of marks in the strip, constrained to 12–160."
+          },
+          {
+            "name": "live",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "icon",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "formatDuration",
+            "optional": true,
+            "type": "((ms: number) => string) | undefined",
+            "description": ""
+          },
+          {
+            "name": "href",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Navigation destination. Takes precedence over onOpen."
+          },
+          {
+            "name": "onOpen",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "locale",
+            "optional": true,
+            "type": "AgentLocale | undefined",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "minutes",
+            "optional": false,
+            "type": "{ working: number; tools: number; waiting: number; idle: number; }",
+            "description": ""
+          },
+          {
+            "name": "slices",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          }
+        ]
+      },
+      {
+        "label": "分支 2",
+        "props": [
+          {
+            "name": "title",
+            "optional": false,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "ticks",
+            "optional": true,
+            "type": "number | undefined",
+            "description": "Number of marks in the strip, constrained to 12–160."
+          },
+          {
+            "name": "live",
+            "optional": true,
+            "type": "boolean | undefined",
+            "description": ""
+          },
+          {
+            "name": "icon",
+            "optional": true,
+            "type": "ReactNode",
+            "description": ""
+          },
+          {
+            "name": "formatDuration",
+            "optional": true,
+            "type": "((ms: number) => string) | undefined",
+            "description": ""
+          },
+          {
+            "name": "href",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "Navigation destination. Takes precedence over onOpen."
+          },
+          {
+            "name": "onOpen",
+            "optional": true,
+            "type": "(() => void) | undefined",
+            "description": ""
+          },
+          {
+            "name": "locale",
+            "optional": true,
+            "type": "AgentLocale | undefined",
+            "description": ""
+          },
+          {
+            "name": "motion",
+            "optional": true,
+            "type": "MotionPreference | undefined",
+            "description": ""
+          },
+          {
+            "name": "className",
+            "optional": true,
+            "type": "string | undefined",
+            "description": ""
+          },
+          {
+            "name": "slices",
+            "optional": false,
+            "type": "{ id: string; label: string; ms: number; color?: string; }[]",
+            "description": ""
+          },
+          {
+            "name": "minutes",
+            "optional": true,
+            "type": "never",
+            "description": "",
+            "forbidden": true
+          }
+        ]
+      }
+    ]
+  },
   "Combobox": {
     "props": [
       {
@@ -450,6 +684,12 @@
         "description": ""
       },
       {
+        "name": "weekStartsOn",
+        "optional": true,
+        "type": "0 | 1 | undefined",
+        "description": "First weekday for week, month and year views. Sunday (0) by default."
+      },
+      {
         "name": "now",
         "optional": true,
         "type": "Date | undefined",
@@ -543,6 +783,12 @@
             "optional": true,
             "type": "boolean | undefined",
             "description": ""
+          },
+          {
+            "name": "weekStartsOn",
+            "optional": true,
+            "type": "0 | 1 | undefined",
+            "description": "First weekday for week, month and year views. Sunday (0) by default."
           },
           {
             "name": "now",
@@ -640,6 +886,12 @@
             "description": ""
           },
           {
+            "name": "weekStartsOn",
+            "optional": true,
+            "type": "0 | 1 | undefined",
+            "description": "First weekday for week, month and year views. Sunday (0) by default."
+          },
+          {
             "name": "now",
             "optional": true,
             "type": "Date | undefined",
@@ -733,6 +985,12 @@
             "optional": true,
             "type": "boolean | undefined",
             "description": ""
+          },
+          {
+            "name": "weekStartsOn",
+            "optional": true,
+            "type": "0 | 1 | undefined",
+            "description": "First weekday for week, month and year views. Sunday (0) by default."
           },
           {
             "name": "now",

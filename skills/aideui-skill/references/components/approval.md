@@ -6,7 +6,7 @@
 ## Approval (value)
 
 ```ts
-({ title, description, requester, risk, fields, preview, scopes, state, result, onEdit, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
+({ title, description, requester, risk, icon, permission, fields, preview, scopes, state, result, onEdit, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,6 +15,8 @@
 | `description` | 否 | `ReactNode` | Why the agent wants it, or what else it affects. |
 | `requester` | 否 | `ReactNode` | Who asks, e.g. the agent's name. |
 | `risk` | 否 | `ApprovalRisk \| undefined` |  |
+| `icon` | 否 | `ReactNode` | Identifies the operation or tool being authorized. |
+| `permission` | 否 | `ReactNode` | Optional permission control. The caller owns its value and the offered scopes. |
 | `fields` | 否 | `ApprovalField[] \| undefined` | Field changes, shown as before → after. |
 | `preview` | 否 | `ReactNode` | Any preview: a diff, a draft, a record. |
 | `scopes` | 否 | `ApprovalScope[] \| undefined` | Offer standing permission, e.g. ["once", "session", "always"]. Without it there is one approve button and `onApprove` receives "once". |
@@ -49,6 +51,10 @@ export type ApprovalProps = {
   /** Who asks, e.g. the agent's name. */
   requester?: ReactNode;
   risk?: ApprovalRisk;
+  /** Identifies the operation or tool being authorized. */
+  icon?: ReactNode;
+  /** Optional permission control. The caller owns its value and the offered scopes. */
+  permission?: ReactNode;
   /** Field changes, shown as before → after. */
   fields?: ApprovalField[];
   /** Any preview: a diff, a draft, a record. */

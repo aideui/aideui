@@ -12,6 +12,8 @@ export type HandoffStep = {
   /** Zero-based column. Dependencies must occupy earlier columns. */
   column: number;
   label: string;
+  description?: string;
+  durationSeconds?: number;
   after?: string[];
   approval?: boolean;
   state: "pending" | "running" | "done" | "rejected";
@@ -21,15 +23,17 @@ export type HandoffStep = {
 ## HandoffSwimlanes (value)
 
 ```ts
-({ title, lanes, steps, onDecision, locale, className }: HandoffSwimlanesProps) => JSX.Element
+({ title, lanes, steps, onDecision, endLabel, motion, locale, className }: HandoffSwimlanesProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
-| `lanes` | 是 | `{ id: string; name: string; role: string; }[]` |  |
+| `lanes` | 是 | `{ id: string; name: string; role: string; kind?: "person" \| "agent" \| "tool"; icon?: ReactNode; }[]` |  |
 | `steps` | 是 | `HandoffStep[]` |  |
 | `onDecision` | 否 | `((id: string, approve: boolean) => void) \| undefined` |  |
+| `endLabel` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -38,9 +42,11 @@ export type HandoffStep = {
 ```ts
 export type HandoffSwimlanesProps = {
   title: string;
-  lanes: { id: string; name: string; role: string }[];
+  lanes: { id: string; name: string; role: string; kind?: "person" | "agent" | "tool"; icon?: ReactNode }[];
   steps: HandoffStep[];
   onDecision?: (id: string, approve: boolean) => void;
+  endLabel?: string;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };

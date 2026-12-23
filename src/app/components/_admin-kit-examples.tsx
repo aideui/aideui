@@ -51,11 +51,14 @@ export default function InviteesDemo() {
   const [emails, setEmails] = useState(["maya@example.com", "jon@example.com"]);
   return <div className="grid w-full max-w-md gap-5 text-sm">
     <div className="grid gap-1.5">
-      <TagInput label="邀请成员" keyboardSelection pasteWhitespace max={10} value={emails} onChange={setEmails}
+      <TagInput color="black" label="邀请成员" keyboardSelection pasteWhitespace max={10} value={emails} onChange={setEmails}
         validate={email => /^[^@\\s]+@[^@\\s]+[.][^@\\s]+$/.test(email) ? null : "请检查邮箱地址"} />
       <div className="flex justify-between gap-2 text-xs text-fg-grey-700">逗号、空格或换行分隔<span>{emails.length}/10</span></div>
     </div>
-    <TagInput label="标签（选填）" keyboardSelection defaultValue={["新手引导", "Q4 launch"]} />
+    <div className="grid gap-1.5">
+      <TagInput color="black" label="标签（选填）" keyboardSelection defaultValue={["新手引导", "Q4 launch"]} />
+      <p className="text-xs leading-[18px] text-fg-grey-700">输入后按回车或逗号添加标签。</p>
+    </div>
   </div>;
 }`;
 
@@ -63,11 +66,14 @@ function InviteesDemo() {
   const [emails, setEmails] = useState(["maya@example.com", "jon@example.com"]);
   return <div className="grid w-full max-w-md gap-5 text-sm">
     <div className="grid gap-1.5">
-      <TagInput label="邀请成员" keyboardSelection pasteWhitespace max={10} value={emails} onChange={setEmails}
+      <TagInput color="black" label="邀请成员" keyboardSelection pasteWhitespace max={10} value={emails} onChange={setEmails}
         validate={email => /^[^@\s]+@[^@\s]+[.][^@\s]+$/.test(email) ? null : "请检查邮箱地址"} />
       <div className="flex justify-between gap-2 text-xs text-fg-grey-700">逗号、空格或换行分隔<span>{emails.length}/10</span></div>
     </div>
-    <TagInput label="标签（选填）" keyboardSelection defaultValue={["新手引导", "Q4 launch"]} />
+    <div className="grid gap-1.5">
+      <TagInput color="black" label="标签（选填）" keyboardSelection defaultValue={["新手引导", "Q4 launch"]} />
+      <p className="text-xs leading-[18px] text-fg-grey-700">输入后按回车或逗号添加标签。</p>
+    </div>
   </div>;
 }
 
@@ -77,40 +83,44 @@ import { Spinner } from "@aideui/core";
 
 export default function CheckSpinDemo() {
   const [running, setRunning] = useState(true);
-  return <div className="grid w-full max-w-sm gap-3 text-sm">
-    <div className="flex items-center justify-between">
-      <strong>检查 {running ? "3/4" : "4/4"}</strong>
-      <button type="button" className="inline-flex h-8 w-24 cursor-pointer items-center justify-center gap-2 rounded-lg border border-fg-grey-200" onClick={() => setRunning(!running)}>
+  return <div className="grid w-full max-w-[360px] gap-5 text-[13px] leading-5">
+    <div className="rounded-[10px] bg-background pb-2 shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex h-12 items-center justify-between pr-2.5 pl-4">
+      <strong className="font-medium tracking-[0.04em]">检查 <span className="ml-1 text-xs font-normal tracking-normal text-fg-grey-700 tabular-nums">{running ? "3/4" : "4/4"}</span></strong>
+      <button type="button" aria-label={running ? "运行中，点击完成本轮检查" : "重新检查"} className="inline-flex h-7 w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-md border border-fg-grey-200 hover:bg-fg-grey-100" onClick={() => setRunning(!running)}>
         {running && <Spinner size={14} />}{running ? "运行中" : "重新检查"}
       </button>
     </div>
     {["类型检查", "代码规范", "单元测试", "模型评估"].map((label, i) =>
-      <div key={label} className="flex items-center gap-2 border-t border-fg-grey-100 pt-2">
-        {i === 3 && running ? <Spinner size={16} /> : <span className="w-4 text-fg-green-500">✓</span>}
-        {label}<span className="ml-auto text-xs text-fg-grey-700">{i === 3 && running ? "进行中" : [12, 8, 41, 19][i] + " 秒"}</span>
+      <div key={label} className="flex h-10 items-center gap-2 border-t border-fg-grey-100 px-4">
+        {i === 3 && running ? <Spinner size={16} /> : <span className="w-4 text-center text-fg-grey-700">✓</span>}
+        {label}<span className="ml-auto text-xs text-fg-grey-700">{i === 3 && running ? "进行中" : ["12 秒", "8 秒", "41 秒", "1 分 04 秒"][i]}</span>
       </div>)}
-    <div className="mt-2 flex items-end justify-center gap-5 text-xs text-fg-grey-700">
-      {[12, 14, 16, 20].map(size => <span key={size} className="grid justify-items-center gap-1"><Spinner size={size} />{size}</span>)}
+    </div>
+    <div className="flex items-end justify-center gap-7 text-xs text-fg-grey-700">
+      {[12, 14, 16, 20].map(size => <span key={size} className="grid justify-items-center gap-1.5"><span className="grid size-6 place-items-center"><Spinner size={size} /></span>{size}</span>)}
     </div>
   </div>;
 }`;
 
 function CheckSpinDemo() {
   const [running, setRunning] = useState(true);
-  return <div className="grid w-full max-w-sm gap-3 text-sm">
-    <div className="flex items-center justify-between">
-      <strong>检查 {running ? "3/4" : "4/4"}</strong>
-      <button type="button" className="inline-flex h-8 w-24 cursor-pointer items-center justify-center gap-2 rounded-lg border border-fg-grey-200" onClick={() => setRunning(!running)}>
+  return <div className="grid w-full max-w-[360px] gap-5 text-[13px] leading-5">
+    <div className="rounded-[10px] bg-background pb-2 shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex h-12 items-center justify-between pr-2.5 pl-4">
+      <strong className="font-medium tracking-[0.04em]">检查 <span className="ml-1 text-xs font-normal tracking-normal text-fg-grey-700 tabular-nums">{running ? "3/4" : "4/4"}</span></strong>
+      <button type="button" aria-label={running ? "运行中，点击完成本轮检查" : "重新检查"} className="inline-flex h-7 w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-md border border-fg-grey-200 hover:bg-fg-grey-100" onClick={() => setRunning(!running)}>
         {running && <Spinner size={14} />}{running ? "运行中" : "重新检查"}
       </button>
     </div>
     {["类型检查", "代码规范", "单元测试", "模型评估"].map((label, i) =>
-      <div key={label} className="flex items-center gap-2 border-t border-fg-grey-100 pt-2">
-        {i === 3 && running ? <Spinner size={16} /> : <span className="w-4 text-fg-green-500">✓</span>}
-        {label}<span className="ml-auto text-xs text-fg-grey-700">{i === 3 && running ? "进行中" : [12, 8, 41, 19][i] + " 秒"}</span>
+      <div key={label} className="flex h-10 items-center gap-2 border-t border-fg-grey-100 px-4">
+        {i === 3 && running ? <Spinner size={16} /> : <span className="w-4 text-center text-fg-grey-700">✓</span>}
+        {label}<span className="ml-auto text-xs text-fg-grey-700">{i === 3 && running ? "进行中" : ["12 秒", "8 秒", "41 秒", "1 分 04 秒"][i]}</span>
       </div>)}
-    <div className="mt-2 flex items-end justify-center gap-5 text-xs text-fg-grey-700">
-      {[12, 14, 16, 20].map(size => <span key={size} className="grid justify-items-center gap-1"><Spinner size={size} />{size}</span>)}
+    </div>
+    <div className="flex items-end justify-center gap-7 text-xs text-fg-grey-700">
+      {[12, 14, 16, 20].map(size => <span key={size} className="grid justify-items-center gap-1.5"><span className="grid size-6 place-items-center"><Spinner size={size} /></span>{size}</span>)}
     </div>
   </div>;
 }
@@ -123,13 +133,13 @@ export default function HistoryLinesDemo() {
     { day: "今天", rows: [["同步发票", "14:02 · 3 分钟"], ["草拟客服回复", "11:40 · 58 秒"]] },
     { day: "更早", rows: [["用量周报", "周一 · 4 分钟"], ["迁移回调地址", "周日 · 失败"]] },
   ];
-  return <div className="grid w-full max-w-md gap-4 text-sm">
-    <div className="flex flex-wrap items-center gap-1 text-xs text-fg-grey-700">
-      <strong className="mr-auto text-fg-black">运行历史</strong>22 次<Separator decorative orientation="vertical" />1 次失败<Separator decorative orientation="vertical" />41 分钟
+  return <div className="w-full max-w-[400px] rounded-[10px] bg-background pb-1.5 text-[13px] leading-5 shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex min-h-12 flex-wrap items-center gap-1 border-b border-fg-grey-100 px-4 text-xs text-fg-grey-700">
+      <strong className="mr-auto font-medium tracking-[0.04em] text-fg-black">运行历史</strong>12 次<Separator decorative orientation="vertical" className="h-4 self-center!" />1 次失败<Separator decorative orientation="vertical" className="h-4 self-center!" />41 分钟
     </div>
-    {groups.map(({ day, rows }) => <div key={day} className="grid gap-3">
-      <Separator label={day} />
-      {rows.map(([title, time]) => <div key={title} className="flex flex-wrap items-center justify-between gap-1">
+    {groups.map(({ day, rows }) => <div key={day} className="px-4">
+      <div className="grid min-h-[30px] items-center"><Separator label={day} /></div>
+      {rows.map(([title, time]) => <div key={title} className="flex min-h-10 flex-wrap items-center justify-between gap-1">
         {title}<span className={time.includes("失败") ? "text-xs text-fg-red" : "text-xs text-fg-grey-700"}>{time}</span>
       </div>)}
     </div>)}
@@ -141,13 +151,13 @@ function HistoryLinesDemo() {
     { day: "今天", rows: [["同步发票", "14:02 · 3 分钟"], ["草拟客服回复", "11:40 · 58 秒"]] },
     { day: "更早", rows: [["用量周报", "周一 · 4 分钟"], ["迁移回调地址", "周日 · 失败"]] },
   ];
-  return <div className="grid w-full max-w-md gap-4 text-sm">
-    <div className="flex flex-wrap items-center gap-1 text-xs text-fg-grey-700">
-      <strong className="mr-auto text-fg-black">运行历史</strong>22 次<Separator decorative orientation="vertical" />1 次失败<Separator decorative orientation="vertical" />41 分钟
+  return <div className="w-full max-w-[400px] rounded-[10px] bg-background pb-1.5 text-[13px] leading-5 shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex min-h-12 flex-wrap items-center gap-1 border-b border-fg-grey-100 px-4 text-xs text-fg-grey-700">
+      <strong className="mr-auto font-medium tracking-[0.04em] text-fg-black">运行历史</strong>12 次<Separator decorative orientation="vertical" className="h-4 self-center!" />1 次失败<Separator decorative orientation="vertical" className="h-4 self-center!" />41 分钟
     </div>
-    {groups.map(({ day, rows }) => <div key={day} className="grid gap-3">
-      <Separator label={day} />
-      {rows.map(([title, time]) => <div key={title} className="flex flex-wrap items-center justify-between gap-1">
+    {groups.map(({ day, rows }) => <div key={day} className="px-4">
+      <div className="grid min-h-[30px] items-center"><Separator label={day} /></div>
+      {rows.map(([title, time]) => <div key={title} className="flex min-h-10 flex-wrap items-center justify-between gap-1">
         {title}<span className={time.includes("失败") ? "text-xs text-fg-red" : "text-xs text-fg-grey-700"}>{time}</span>
       </div>)}
     </div>)}
@@ -172,18 +182,18 @@ export default function RecentRunsDemo() {
     ["生成周报", "合并项目更新", "1 小时前"],
     ["检查数据质量", "核对缺失字段", "昨天"],
   ];
-  const row = "flex h-16 items-center gap-3 border-t border-fg-grey-100 px-3";
-  return <div className="w-full max-w-96 rounded-2xl border border-fg-grey-200 bg-background text-sm text-fg-black">
-    <div className="flex items-center justify-between gap-2 p-3">
-      <strong>最近运行</strong>
-      <ButtonGroup ariaLabel="显示状态" variant="raised" activeIndex={loading ? 1 : 0}
+  const row = "flex h-14 items-center gap-3 border-t border-fg-grey-100 px-4";
+  return <div className="w-full max-w-[420px] rounded-[10px] bg-background pb-2 text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex h-12 items-center justify-between gap-2 pr-2.5 pl-4">
+      <strong className="font-medium tracking-[0.04em]">最近运行</strong>
+      <ButtonGroup ariaLabel="显示状态" className="rounded-lg p-0.5 [&>button]:h-6 [&>button]:py-0.5" variant="raised" activeIndex={loading ? 1 : 0}
         items={[{ label: "数据" }, { label: "加载中" }]} onChange={i => setLoading(i === 1)} />
     </div>
     <Loading loading={loading} label="正在加载最近运行" fallback={
       <div>{runs.map(([title], i) => <div className={row} key={title}>
         <Skeleton shape="rect" width={16} height={16} className="rounded-md" />
         <div className="flex-1"><Skeleton lines={2} height={8} width={[ "75%", "62%", "68%", "80%", "52%" ][i]} /></div>
-        <Skeleton shape="rect" width={30} height={8} />
+        <Skeleton shape="rect" width={24} height={8} />
       </div>)}</div>
     }>
       <ul>{runs.map(([title, detail, time]) => <li key={title} className={row}>
@@ -204,18 +214,18 @@ function RecentRunsDemo() {
     ["生成周报", "合并项目更新", "1 小时前"],
     ["检查数据质量", "核对缺失字段", "昨天"],
   ];
-  const row = "flex h-16 items-center gap-3 border-t border-fg-grey-100 px-3";
-  return <div className="w-full max-w-96 rounded-2xl border border-fg-grey-200 bg-background text-sm text-fg-black">
-    <div className="flex items-center justify-between gap-2 p-3">
-      <strong>最近运行</strong>
-      <ButtonGroup ariaLabel="显示状态" variant="raised" activeIndex={loading ? 1 : 0}
+  const row = "flex h-14 items-center gap-3 border-t border-fg-grey-100 px-4";
+  return <div className="w-full max-w-[420px] rounded-[10px] bg-background pb-2 text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+    <div className="flex h-12 items-center justify-between gap-2 pr-2.5 pl-4">
+      <strong className="font-medium tracking-[0.04em]">最近运行</strong>
+      <ButtonGroup ariaLabel="显示状态" className="rounded-lg p-0.5 [&>button]:h-6 [&>button]:py-0.5" variant="raised" activeIndex={loading ? 1 : 0}
         items={[{ label: "数据" }, { label: "加载中" }]} onChange={i => setLoading(i === 1)} />
     </div>
     <Loading loading={loading} label="正在加载最近运行" fallback={
       <div>{runs.map(([title], i) => <div className={row} key={title}>
         <Skeleton shape="rect" width={16} height={16} className="rounded-md" />
         <div className="flex-1"><Skeleton lines={2} height={8} width={[ "75%", "62%", "68%", "80%", "52%" ][i]} /></div>
-        <Skeleton shape="rect" width={30} height={8} />
+        <Skeleton shape="rect" width={24} height={8} />
       </div>)}</div>
     }>
       <ul>{runs.map(([title, detail, time]) => <li key={title} className={row}>
@@ -372,7 +382,7 @@ export function FeedbackKitExamples() {
   return (
     <>
       <Section title="页面反馈" description="提示条、加载、空状态和结果页。">
-        <ExampleGrid>
+        <ExampleGrid minItemWidth={420}>
           <DocExample id="alert" title="Alert" summary="页面或区块内的提示：说明、成功、警告、错误。可带操作和关闭。" code={CODE_ALERT} minHeight={260}>
             <div className="flex w-full flex-col gap-3">
               <Alert tone="warning" title="套餐即将到期" action={<Button size="sm" variant="secondary" color="grey">续费</Button>} closable>还剩 3 天，到期后成员将无法上传文件。</Alert>
@@ -641,7 +651,7 @@ export function DataDisplayKitExamples() {
   return (
     <>
       <Section title="详情与结构" description="详情字段、时间线、树、标签、快捷键、分割线和可拖拽分栏。">
-        <ExampleGrid>
+        <ExampleGrid minItemWidth={420}>
           <DocExample id="descriptions" title="Descriptions" summary="一条记录的字段：订单、客户、成员。" code={CODE_DESCRIPTIONS} minHeight={280}>
             <Descriptions title="订单信息" variant="bordered" columns={2} items={[
               { label: "订单号", value: <span className="inline-flex items-center gap-1">SO-20261123-0042<CopyButton value="SO-20261123-0042" /></span> },
@@ -834,9 +844,9 @@ import { TimeCombobox } from "@aideui/core";
 export default function ScheduleDemo() {
   const [start, setStart] = useState<string | null>("09:30");
   const [limit, setLimit] = useState<string | null>(null);
-  return <div className="w-full max-w-80 space-y-4 rounded-2xl border border-fg-grey-200 bg-background p-4 text-xs text-fg-grey-800">
+  return <div className="w-full max-w-[300px] space-y-5 rounded-[10px] bg-background p-5 text-xs leading-[18px] text-fg-grey-800 shadow-xs ring-1 ring-fg-grey-200">
     <div className="space-y-2">
-      <TimeCombobox label="运行时间" hour12 value={start} min="07:00" max="22:00" onChange={next => {
+      <TimeCombobox label="运行时间" value={start} min="07:00" max="22:00" onChange={next => {
         setStart(next);
         if (next && limit && next > limit) setLimit(null);
       }} />
@@ -844,7 +854,7 @@ export default function ScheduleDemo() {
     </div>
     <div className="space-y-2">
       <TimeCombobox label="最晚开始时间（可选）" value={limit} min={start ?? "07:00"} max="23:00" onChange={setLimit} />
-      <p>{limit ? "超过 " + limit + " 后顺延到下一个工作日。" : "不限制最晚开始时间。"}</p>
+      <p>{limit ? "超过 " + limit + " 后顺延到下一个工作日。" : "不限制最晚开始时间。设置后，超时的运行顺延至下一个工作日。"}</p>
     </div>
   </div>;
 }`;
@@ -852,9 +862,9 @@ export default function ScheduleDemo() {
 function ScheduleDemo() {
   const [start, setStart] = useState<string | null>("09:30");
   const [limit, setLimit] = useState<string | null>(null);
-  return <div className="w-full max-w-80 space-y-4 rounded-2xl border border-fg-grey-200 bg-background p-4 text-xs text-fg-grey-800">
+  return <div className="w-full max-w-[300px] space-y-5 rounded-[10px] bg-background p-5 text-xs leading-[18px] text-fg-grey-800 shadow-xs ring-1 ring-fg-grey-200">
     <div className="space-y-2">
-      <TimeCombobox label="运行时间" hour12 value={start} min="07:00" max="22:00" onChange={next => {
+      <TimeCombobox label="运行时间" value={start} min="07:00" max="22:00" onChange={next => {
         setStart(next);
         if (next && limit && next > limit) setLimit(null);
       }} />
@@ -862,7 +872,7 @@ function ScheduleDemo() {
     </div>
     <div className="space-y-2">
       <TimeCombobox label="最晚开始时间（可选）" value={limit} min={start ?? "07:00"} max="23:00" onChange={setLimit} />
-      <p>{limit ? "超过 " + limit + " 后顺延到下一个工作日。" : "不限制最晚开始时间。"}</p>
+      <p>{limit ? "超过 " + limit + " 后顺延到下一个工作日。" : "不限制最晚开始时间。设置后，超时的运行顺延至下一个工作日。"}</p>
     </div>
   </div>;
 }
@@ -906,7 +916,7 @@ export function FormKitExamples() {
   return (
     <>
       <Section title="更多选择" description="级联、时间、日期时间、期间、树形选择、多值输入和穿梭框。">
-        <ExampleGrid>
+        <ExampleGrid minItemWidth={420}>
           <DocExample id="cascader" title="Cascader" summary="逐级选择：省市区、类目。" code={CODE_CASCADER} minHeight={200}>
             <Cascader label="所在地区" options={regions} value={region} onChange={setRegion} />
           </DocExample>

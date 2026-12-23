@@ -29,7 +29,7 @@ export function VisibleExample({ id, settings, epoch }: { id: string; settings: 
 export function FusionFamilyExamples({ family }: { family?: string } = {}) {
   const pathname = usePathname();
   const [locale, setLocale] = useState<FusionSettings["locale"]>("zh");
-  const [color, setColor] = useState<FusionSettings["color"]>("blue");
+  const [color, setColor] = useState<FusionSettings["color"]>("black");
   const [motion, setMotion] = useState<FusionSettings["motion"]>("auto");
   const [epochs, setEpochs] = useState<Record<string, number>>({});
   const parts = pathname.split("/").filter(Boolean);

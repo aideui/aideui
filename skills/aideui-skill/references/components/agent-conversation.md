@@ -6,12 +6,14 @@
 ## AgentMessage (value)
 
 ```ts
-({ role, children, name, avatar, time, actions, className }: AgentMessageProps) => JSX.Element
+({ role, children, name, avatar, time, actions, layout, motion, className }: AgentMessageProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `role` | 是 | `AgentMessageRole` |  |
+| `layout` | 否 | `"chat" \| "thread" \| undefined` | Thread keeps the author and time above each turn, including user messages. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `children` | 是 | `ReactNode` |  |
 | `name` | 否 | `string \| undefined` |  |
 | `avatar` | 否 | `ReactNode` |  |
@@ -24,6 +26,9 @@
 ```ts
 export type AgentMessageProps = {
   role: AgentMessageRole;
+  /** Thread keeps the author and time above each turn, including user messages. */
+  layout?: "chat" | "thread";
+  motion?: MotionPreference;
   children: ReactNode;
   name?: string;
   avatar?: ReactNode;
@@ -43,7 +48,7 @@ export type AgentMessageRole = "user" | "assistant";
 ## ArtifactCard (value)
 
 ```ts
-({ title, kind, meta, status, onOpen, onDownload, locale, labels, className }: ArtifactCardProps) => JSX.Element
+({ title, kind, meta, status, variant, expanded, controls, motion, onOpen, onDownload, locale, labels, className }: ArtifactCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -52,6 +57,10 @@ export type AgentMessageRole = "user" | "assistant";
 | `kind` | 否 | `ArtifactKind \| undefined` |  |
 | `meta` | 否 | `string \| undefined` | Short line under the title, e.g. "Markdown · 2.4 KB". |
 | `status` | 否 | `ArtifactStatus \| undefined` |  |
+| `variant` | 否 | `"row" \| "card" \| undefined` | Compact row for a group of outputs in a shared card. |
+| `expanded` | 否 | `boolean \| undefined` | For a host-rendered inline preview. Omit for external file actions. |
+| `controls` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `onOpen` | 否 | `(() => void) \| undefined` |  |
 | `onDownload` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `Locale \| undefined` |  |
@@ -67,6 +76,12 @@ export type ArtifactCardProps = {
   /** Short line under the title, e.g. "Markdown · 2.4 KB". */
   meta?: string;
   status?: ArtifactStatus;
+  /** Compact row for a group of outputs in a shared card. */
+  variant?: "card" | "row";
+  /** For a host-rendered inline preview. Omit for external file actions. */
+  expanded?: boolean;
+  controls?: string;
+  motion?: MotionPreference;
   onOpen?: () => void;
   onDownload?: () => void;
   locale?: Locale;
@@ -119,7 +134,7 @@ export type ConversationProps = {
 ## MessageActions (value)
 
 ```ts
-({ copyText, onRetry, retrying, reading, onReadChange, confirmReason, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
+({ copyText, onRetry, retrying, reading, readDisabled, onReadChange, confirmReason, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, feedbackDetailReason, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -129,12 +144,14 @@ export type ConversationProps = {
 | `retrying` | 否 | `boolean \| undefined` |  |
 | `onReadChange` | 否 | `((reading: boolean) => void) \| undefined` | A controlled read-aloud action. The host owns playback. |
 | `reading` | 否 | `boolean \| undefined` |  |
+| `readDisabled` | 否 | `boolean \| undefined` |  |
 | `confirmReason` | 否 | `boolean \| undefined` | Wait for explicit submission instead of sending on first selection. |
 | `onFeedback` | 否 | `((value: MessageFeedback) => void) \| undefined` |  |
 | `feedback` | 否 | `MessageFeedback \| undefined` |  |
 | `versions` | 否 | `{ current: number; total: number; onChange: (index: number) => void; } \| undefined` | Regenerated replies: shows "2/3" with previous and next. `current` is 0-based. |
 | `onEdit` | 否 | `(() => void) \| undefined` | Edit and resend; usually on the user's message. |
 | `feedbackReasons` | 否 | `string[] \| undefined` | Offered after a thumbs down, e.g. ["没回答问题", "数据不对", "太长"]. |
+| `feedbackDetailReason` | 否 | `string \| undefined` | With confirmReason, this option accepts an optional comment appended to the submitted reason. |
 | `onFeedbackReason` | 否 | `((reason: string) => void) \| undefined` |  |
 | `locale` | 否 | `Locale \| undefined` |  |
 | `labels` | 否 | `Partial<Record<"next" \| "previous" \| "copy" \| "up" \| "down" \| "copied" \| "retry" \| "edit", string>> \| undefined` |  |
@@ -151,6 +168,7 @@ export type MessageActionsProps = {
   /** A controlled read-aloud action. The host owns playback. */
   onReadChange?: (reading: boolean) => void;
   reading?: boolean;
+  readDisabled?: boolean;
   /** Wait for explicit submission instead of sending on first selection. */
   confirmReason?: boolean;
   onFeedback?: (value: MessageFeedback) => void;
@@ -161,6 +179,8 @@ export type MessageActionsProps = {
   onEdit?: () => void;
   /** Offered after a thumbs down, e.g. ["没回答问题", "数据不对", "太长"]. */
   feedbackReasons?: string[];
+  /** With confirmReason, this option accepts an optional comment appended to the submitted reason. */
+  feedbackDetailReason?: string;
   onFeedbackReason?: (reason: string) => void;
   locale?: Locale;
   labels?: Partial<Record<"copy" | "copied" | "retry" | "up" | "down" | "edit" | "previous" | "next", string>>;

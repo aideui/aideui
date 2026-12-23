@@ -9,18 +9,21 @@
 export type FallbackAttempt = {
   id: string;
   model: string;
+  icon?: ReactNode;
   provider?: string;
   status: "pending" | "running" | "failed" | "success";
   duration?: number;
   cost?: number;
   reason?: string;
+  /** Fraction completed by the current attempt, between 0 and 1. */
+  progress?: number;
 };
 ```
 
 ## FallbackChain (value)
 
 ```ts
-({ title, attempts, response, locale, className }: FallbackChainProps) => JSX.Element
+({ title, attempts, response, responseTokens, collapseResponse, durationScaleMs, request, route, motion, locale, className }: FallbackChainProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -28,6 +31,12 @@ export type FallbackAttempt = {
 | `title` | 是 | `ReactNode` |  |
 | `attempts` | 是 | `FallbackAttempt[]` |  |
 | `response` | 否 | `ReactNode` |  |
+| `responseTokens` | 否 | `number \| undefined` |  |
+| `collapseResponse` | 否 | `boolean \| undefined` |  |
+| `durationScaleMs` | 否 | `number \| undefined` | Optional common time scale for comparing elapsed durations instead of progress. |
+| `route` | 否 | `string \| undefined` |  |
+| `request` | 否 | `ReactNode` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -38,6 +47,13 @@ export type FallbackChainProps = {
   title: ReactNode;
   attempts: FallbackAttempt[];
   response?: ReactNode;
+  responseTokens?: number;
+  collapseResponse?: boolean;
+  /** Optional common time scale for comparing elapsed durations instead of progress. */
+  durationScaleMs?: number;
+  route?: string;
+  request?: ReactNode;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };

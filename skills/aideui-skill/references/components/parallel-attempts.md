@@ -9,6 +9,8 @@
 export type ParallelAttempt = {
   id: string;
   model: string;
+  icon?: ReactNode;
+  elapsedSeconds?: number;
   strategy: string;
   status: string;
   progress: number;
@@ -55,3 +57,4 @@ export type ParallelAttemptsProps = {
 - 用 `ParallelAttempts` 比较同一任务的多个候选方案。进度按 0 到 100 传入，费用填写当前累计数。
 - 成功方案达到 100 且收到评分后参与排名。失败项计入费用，不能被采用。
 - 全部尝试结束后由用户选择，宿主通过 `onSelect` 接收 ID 并更新 `selected`。
+- elapsedSeconds 记录各方案耗时。桌面端悬停或将焦点移入已评分的成功方案可选择采用，触屏直接显示操作。

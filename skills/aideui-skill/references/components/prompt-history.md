@@ -51,6 +51,8 @@ export type PromptRevision = {
   id: string;
   text: string;
   file?: string;
+  /** Attachment names in display order. Falls back to file when empty. */
+  files?: string[];
   cost?: string;
   answer?: string;
 };
@@ -60,3 +62,4 @@ export type PromptRevision = {
 
 - 在原位置修改并重发提示词，保留历史版本和对应回答。
 - 重发回调接收条目 ID、源版本 ID 和新文本。追加版本并更新 current，保留旧版本供切回。
+- 点击当前提示词可编辑，按 Escape 取消。用行末按钮展开当前版本的回答。

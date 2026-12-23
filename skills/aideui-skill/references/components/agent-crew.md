@@ -6,7 +6,7 @@
 ## AgentCrew (value)
 
 ```ts
-({ projects, value, onChange, onSteer, handoff, locale, className }: AgentCrewProps) => JSX.Element | null
+({ projects, value, onChange, onSteer, handoff, locale, motion, className }: AgentCrewProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,8 +15,9 @@
 | `value` | 是 | `string` |  |
 | `onChange` | 是 | `(projectId: string) => void` |  |
 | `onSteer` | 否 | `((projectId: string, memberId: string, instruction: CrewInstruction) => void) \| undefined` |  |
-| `handoff` | 否 | `{ id: string; target: string; } \| undefined` | A new ID replays the handoff along the target member's incoming edge. |
+| `handoff` | 否 | `{ id: string; target: string; source?: string; } \| undefined` | A new ID replays the handoff. Specify a child as source for a return trip. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentCrewProps (type)
@@ -27,9 +28,10 @@ export type AgentCrewProps = {
   value: string;
   onChange: (projectId: string) => void;
   onSteer?: (projectId: string, memberId: string, instruction: CrewInstruction) => void;
-  /** A new ID replays the handoff along the target member's incoming edge. */
-  handoff?: { id: string; target: string };
+  /** A new ID replays the handoff. Specify a child as source for a return trip. */
+  handoff?: { id: string; target: string; source?: string };
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -64,6 +66,7 @@ export type CrewMember = Omit<TreeAgent, "children"> & {
   tools: string[];
   paused?: boolean;
   detail?: string;
+  model?: string;
   children?: CrewMember[];
 };
 ```
@@ -76,5 +79,6 @@ export type CrewProject = { id: string; title: string; root: CrewMember };
 
 ## 选型
 
-- 切换项目查看任务分工、占用与工具，在成员详情中补充指令或暂停任务。
-- 项目内成员 ID 唯一。收到交接事件时传入新事件 ID 与目标成员 ID。处理指令时同时核对项目与成员，暂停和继续由调用方回填。
+- 需要追踪谁分派了任务、谁回传了结果时，用团队树展示上下级关系。打开成员详情可查看工具用量、发送指令或暂停任务。
+- 同一项目内的成员 ID 必须唯一。每次交接使用新的 `handoff.id`，用 `source` 指定发起成员，用 `target` 指定接收成员。
+- 处理 `onSteer` 时同时核对项目与成员，并将暂停或继续后的状态写回 `projects`。

@@ -40,7 +40,7 @@ export type MeteringDay = {
   id: string;
   date: string;
   volume: number;
-  categories: { label: string; events: number }[];
+  categories: { label: string; events: number; icon?: ReactNode }[];
 };
 ```
 

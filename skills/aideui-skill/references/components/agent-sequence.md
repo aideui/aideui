@@ -6,7 +6,7 @@
 ## AgentSequence (value)
 
 ```ts
-({ title, participants, messages, locale, className }: AgentSequenceProps) => JSX.Element
+({ title, participants, messages, locale, motion, className }: AgentSequenceProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,6 +15,7 @@
 | `participants` | 是 | `SequenceParticipant[]` |  |
 | `messages` | 是 | `SequenceMessage[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentSequenceProps (type)
@@ -25,6 +26,7 @@ export type AgentSequenceProps = {
   participants: SequenceParticipant[];
   messages: SequenceMessage[];
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -49,7 +51,7 @@ export type SequenceMessage = {
 ## SequenceParticipant (type)
 
 ```ts
-export type SequenceParticipant = { id: string; name: string; model?: string; detail?: string };
+export type SequenceParticipant = { id: string; name: string; icon?: ReactNode; model?: string; detail?: string };
 ```
 
 ## 选型

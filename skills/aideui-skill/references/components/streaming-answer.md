@@ -6,12 +6,13 @@
 ## StreamingAnswer (value)
 
 ```ts
-({ text, locale, streaming, status, format, animation, size, duration, motion, sources, sourcesLabel, followUps, followUpsLabel, onFollowUp, onDone, className, }: StreamingAnswerProps) => JSX.Element
+({ text, question, locale, streaming, status, format, animation, size, duration, motion, sources, sourcesLabel, followUps, followUpsLabel, onFollowUp, onDone, className, }: StreamingAnswerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `text` | 是 | `string` |  |
+| `question` | 否 | `string \| undefined` | Display a question and source cards above the answer instead of a compact transcript. |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `streaming` | 否 | `boolean \| undefined` | Replay a complete string. For a live response, use status instead. |
 | `status` | 否 | `StreamingAnswerStatus \| undefined` | Transport state. Complete drains the display buffer; stopped freezes it. |
@@ -33,6 +34,8 @@
 ```ts
 export type StreamingAnswerProps = {
   text: string;
+  /** Display a question and source cards above the answer instead of a compact transcript. */
+  question?: string;
   locale?: "zh" | "en";
   /** Replay a complete string. For a live response, use status instead. */
   streaming?: boolean;
@@ -68,6 +71,9 @@ export type StreamingAnswerStatus = "streaming" | "complete" | "stopped";
 ```ts
 export type StreamingSource = {
   name: string;
+  icon?: ReactNode;
+  /** Supporting detail shown when the source list is expanded. */
+  note?: string;
   domain?: string;
   href?: string;
 };

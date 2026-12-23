@@ -9,7 +9,7 @@
 export type PanelTip = {
   id: string;
   title: string;
-  description: string;
+  description: ReactNode;
   action: string;
   done?: boolean;
   primary?: boolean;
@@ -29,12 +29,13 @@ export type SetupGroup = {
 ## SetupGuide (value)
 
 ```ts
-({ groups, onToggle, title, onEdit, onClose, locale, className }: SetupGuideProps) => JSX.Element
+({ groups, sequential, onToggle, title, onEdit, onClose, locale, className }: SetupGuideProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `groups` | 是 | `SetupGroup[]` |  |
+| `sequential` | 否 | `boolean \| undefined` | Only the first unfinished task in each group is available. Completed tasks can still be unchecked. |
 | `onToggle` | 是 | `(groupId: string, taskId: string, done: boolean) => void` |  |
 | `title` | 否 | `string \| undefined` |  |
 | `onEdit` | 否 | `(() => void) \| undefined` |  |
@@ -47,6 +48,8 @@ export type SetupGroup = {
 ```ts
 export type SetupGuideProps = {
   groups: SetupGroup[];
+  /** Only the first unfinished task in each group is available. Completed tasks can still be unchecked. */
+  sequential?: boolean;
   onToggle: (groupId: string, taskId: string, done: boolean) => void;
   title?: string;
   onEdit?: () => void;
@@ -59,12 +62,13 @@ export type SetupGuideProps = {
 ## TipsPanel (value)
 
 ```ts
-({ tips, onAction, onClose, locale, className }: TipsPanelProps) => JSX.Element
+({ tips, onAction, onClose, footerNote, locale, className }: TipsPanelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `tips` | 是 | `PanelTip[]` |  |
+| `footerNote` | 否 | `ReactNode` |  |
 | `onAction` | 是 | `(id: string) => void` | Mark the tip complete in the parent after its action succeeds. |
 | `onClose` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -75,6 +79,7 @@ export type SetupGuideProps = {
 ```ts
 export type TipsPanelProps = {
   tips: PanelTip[];
+  footerNote?: ReactNode;
   /** Mark the tip complete in the parent after its action succeeds. */
   onAction: (id: string) => void;
   onClose?: () => void;

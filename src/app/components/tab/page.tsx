@@ -48,7 +48,7 @@ const TABBAR_PROPS: ApiTableRow[] = [
   {
     attr: "color",
     type: "'purple' | 'blue' | 'black'",
-    defaultValue: "'blue'",
+    defaultValue: "跟随主题主色",
     description: "选中态主色。",
   },
   {
@@ -70,24 +70,27 @@ import { ToggleGroup } from "@aideui/core";
 import { CodeLinear, ListCheckLinear } from "@aideui/core/icons";
 
 export default function RunFiltersDemo() {
-  return <div className="w-full max-w-md space-y-4 rounded-2xl border border-fg-grey-200 bg-background p-4 text-xs text-fg-grey-800">
+  return <div className="w-full max-w-[440px] space-y-4 rounded-[10px] bg-background px-4 py-5 text-xs text-fg-grey-700 shadow-xs ring-1 ring-fg-grey-200 sm:px-5 [&_button:focus-visible]:outline-foreground [&_button]:motion-reduce:transition-none">
     <div className="space-y-2">
-      <p>显示运行记录</p>
-      <ToggleGroup multiple variant="chips" size="sm" ariaLabel="运行状态" defaultValue={["attention"]} options={[
+      <p className="tracking-[0.04em]">显示运行记录</p>
+      <ToggleGroup multiple variant="chips" size="sm" ariaLabel="运行状态" defaultValue={["running", "attention"]}
+        className="gap-1.5 [&>button]:rounded-md [&>button]:px-2 [&>button]:text-[13px] [&>button]:tracking-[0.04em] [&>button]:ring-1 [&>button]:ring-fg-grey-200 [&>button[data-pressed]]:bg-fg-grey-100" options={[
         { value: "running", label: "运行中" }, { value: "attention", label: "待处理" },
         { value: "done", label: "完成" }, { value: "failed", label: "失败" },
       ]} />
     </div>
     <div className="space-y-2 border-t border-fg-grey-200 pt-3">
-      <p>提示词格式</p>
-      <ToggleGroup multiple size="sm" ariaLabel="提示词格式" options={[
+      <p className="tracking-[0.04em]">提示词格式</p>
+      <ToggleGroup multiple size="sm" ariaLabel="提示词格式" defaultValue={["bold"]}
+        className="gap-0 rounded-md p-0.5 [&>button]:size-6 [&>button]:rounded [&>button]:px-0 [&>button:focus-visible]:-outline-offset-2 [&_svg]:size-3.5" options={[
         { value: "bold", icon: <b>B</b>, ariaLabel: "加粗" }, { value: "italic", icon: <i>I</i>, ariaLabel: "斜体" },
         { value: "code", icon: <CodeLinear />, ariaLabel: "代码" }, { value: "list", icon: <ListCheckLinear />, ariaLabel: "列表" },
       ]} />
     </div>
     <div className="space-y-2 border-t border-fg-grey-200 pt-3">
       <p>分组方式 · 再次点击取消分组</p>
-      <ToggleGroup variant="chips" size="sm" ariaLabel="分组方式" defaultValue="agent" options={[
+      <ToggleGroup variant="chips" size="sm" ariaLabel="分组方式" defaultValue="agent"
+        className="[&>button]:h-6 [&>button]:rounded-md [&>button]:px-2 [&>button]:tracking-[0.04em] [&>button]:ring-1 [&>button]:ring-fg-grey-200 [&>button[data-pressed]]:bg-fg-grey-100" options={[
         { value: "agent", label: "智能体" }, { value: "model", label: "模型" }, { value: "day", label: "日期" },
       ]} />
     </div>
@@ -95,24 +98,27 @@ export default function RunFiltersDemo() {
 }`;
 
 function RunFiltersDemo() {
-  return <div className="w-full max-w-md space-y-4 rounded-2xl border border-fg-grey-200 bg-background p-4 text-xs text-fg-grey-800">
+  return <div className="w-full max-w-[440px] space-y-4 rounded-[10px] bg-background px-4 py-5 text-xs text-fg-grey-700 shadow-xs ring-1 ring-fg-grey-200 sm:px-5 [&_button:focus-visible]:outline-foreground [&_button]:motion-reduce:transition-none">
     <div className="space-y-2">
-      <p>显示运行记录</p>
-      <ToggleGroup multiple variant="chips" size="sm" ariaLabel="运行状态" defaultValue={["attention"]} options={[
+      <p className="tracking-[0.04em]">显示运行记录</p>
+      <ToggleGroup multiple variant="chips" size="sm" ariaLabel="运行状态" defaultValue={["running", "attention"]}
+        className="gap-1.5 [&>button]:rounded-md [&>button]:px-2 [&>button]:text-[13px] [&>button]:tracking-[0.04em] [&>button]:ring-1 [&>button]:ring-fg-grey-200 [&>button[data-pressed]]:bg-fg-grey-100" options={[
         { value: "running", label: "运行中" }, { value: "attention", label: "待处理" },
         { value: "done", label: "完成" }, { value: "failed", label: "失败" },
       ]} />
     </div>
     <div className="space-y-2 border-t border-fg-grey-200 pt-3">
-      <p>提示词格式</p>
-      <ToggleGroup multiple size="sm" ariaLabel="提示词格式" options={[
+      <p className="tracking-[0.04em]">提示词格式</p>
+      <ToggleGroup multiple size="sm" ariaLabel="提示词格式" defaultValue={["bold"]}
+        className="gap-0 rounded-md p-0.5 [&>button]:size-6 [&>button]:rounded [&>button]:px-0 [&>button:focus-visible]:-outline-offset-2 [&_svg]:size-3.5" options={[
         { value: "bold", icon: <b>B</b>, ariaLabel: "加粗" }, { value: "italic", icon: <i>I</i>, ariaLabel: "斜体" },
         { value: "code", icon: <CodeLinear />, ariaLabel: "代码" }, { value: "list", icon: <ListCheckLinear />, ariaLabel: "列表" },
       ]} />
     </div>
     <div className="space-y-2 border-t border-fg-grey-200 pt-3">
       <p>分组方式 · 再次点击取消分组</p>
-      <ToggleGroup variant="chips" size="sm" ariaLabel="分组方式" defaultValue="agent" options={[
+      <ToggleGroup variant="chips" size="sm" ariaLabel="分组方式" defaultValue="agent"
+        className="[&>button]:h-6 [&>button]:rounded-md [&>button]:px-2 [&>button]:tracking-[0.04em] [&>button]:ring-1 [&>button]:ring-fg-grey-200 [&>button[data-pressed]]:bg-fg-grey-100" options={[
         { value: "agent", label: "智能体" }, { value: "model", label: "模型" }, { value: "day", label: "日期" },
       ]} />
     </div>
@@ -167,7 +173,7 @@ export default function TabCasePage() {
 
         <SubSection title="颜色" stack>
           <p className="text-sm leading-[1.7] text-fg-grey-900">
-            3 种主色：<InlineCode>purple</InlineCode>（默认）/ <InlineCode>blue</InlineCode> / <InlineCode>black</InlineCode>。
+            默认跟随主题主色。也可以将 <InlineCode>color</InlineCode> 设为 <InlineCode>purple</InlineCode>、<InlineCode>blue</InlineCode> 或 <InlineCode>black</InlineCode>。
           </p>
           <PreviewBlock code={CODE_TABBAR_COLORS} minHeight={200}>
             <div className="flex w-full flex-col items-stretch gap-4">

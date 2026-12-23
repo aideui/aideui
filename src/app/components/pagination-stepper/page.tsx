@@ -85,25 +85,36 @@ export default function SetupDemo() {
   const [plan, setPlan] = useState(0);
   const [created, setCreated] = useState("");
   const plans = ["基础版", "团队版", "企业版"];
-  return <StepperForm onComplete={() => setCreated(name.trim())} success={created + " 已完成设置（仅演示）"}
+  return <StepperForm
+    className="max-w-[480px]! rounded-[10px]! border-0 px-4 pt-4 pb-2.5 text-[13px] leading-5 shadow-xs ring-1 ring-fg-grey-200 sm:px-5
+      [&_ol]:mb-4 [&_ol_li>div]:mb-1 [&_ol_li>div]:h-0.5 [&_ol_li>div>div]:bg-foreground [&_ol_li>span]:tracking-[0.04em]
+      [&_h3]:font-medium [&_h3]:tracking-[0.04em] [&_h3+p]:mt-0.5 [&_h3+p]:leading-[18px]
+      [&_label]:text-xs [&_label]:leading-4 [&_label]:tracking-[0.04em]
+      [&_form>div:last-child]:pt-2.5 [&_form>div:last-child>button]:min-h-7 [&_form>div:last-child>button]:rounded-md [&_form>div:last-child>button]:py-1.5 [&_form>div:last-child>button]:tracking-[0.04em]
+      [&_button[type=submit]]:bg-foreground [&_button[type=submit]]:text-background"
+    onComplete={() => setCreated(name.trim())} success={created + " 已完成设置（仅演示）"}
     steps={[
       { id: "workspace", label: "空间", title: "命名工作区", description: "团队的项目和调研记录将保存在这里。",
         validate: () => !name.trim() ? "请填写工作区名称" : !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ? "地址请用小写字母或数字，单词之间可加短横线" : undefined,
         content: <>
-          <TextField label="工作区名称" required value={name} onChange={setName} />
-          <TextField label="工作区地址" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={slug} onChange={setSlug} />
-          <p className="text-xs text-fg-grey-800 wrap-anywhere">aide.example.com/{slug}</p>
+          <TextField label="工作区名称" height={32} color="black" className="rounded-lg" inputClassName="text-[13px]" required value={name} onChange={setName} />
+          <div className="grid min-w-0 grid-cols-1 gap-1">
+            <TextField label="工作区地址" height={32} color="black" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={slug} onChange={setSlug}
+              className="gap-0 rounded-lg [&>span:first-child]:w-auto" inputClassName="text-[13px]"
+              iconLeft={<span className="text-xs whitespace-nowrap text-fg-grey-700">aide.example.com/</span>} />
+            <p className="text-xs leading-[18px] text-fg-grey-700">可用小写字母、数字和连字符。</p>
+          </div>
         </> },
       { id: "team", label: "团队", title: "设置团队", validate: () => team.trim() ? undefined : "请填写团队名称",
-        content: <TextField label="团队名称" required value={team} onChange={setTeam} /> },
+        content: <TextField label="团队名称" height={32} color="black" className="rounded-lg" inputClassName="text-[13px]" required value={team} onChange={setTeam} /> },
       { id: "plan", label: "方案", title: "选择方案", description: "此处仅演示选择，不会产生费用。",
-        content: <ButtonGroup ariaLabel="选择方案" variant="raised" items={plans.map(label => ({ label }))} activeIndex={plan} onChange={setPlan} /> },
+        content: <ButtonGroup ariaLabel="选择方案" color="black" className="max-w-full overflow-x-auto" variant="raised" items={plans.map(label => ({ label }))} activeIndex={plan} onChange={setPlan} /> },
       { id: "review", label: "核对", title: "核对设置", content: edit => <>
         {[[ "workspace", "工作区", name.trim() + " · " + slug ], [ "team", "团队", team.trim() ], [ "plan", "方案", plans[plan] ]].map(([id, label, text]) =>
           <div key={id} className="flex items-center gap-3">
             <span className="text-fg-grey-800">{label}</span>
             <strong className="min-w-0 flex-1 wrap-anywhere">{text}</strong>
-            <button type="button" className="cursor-pointer text-xs underline" aria-label={"编辑" + label} onClick={() => edit(id)}>编辑</button>
+            <button type="button" className="shrink-0 cursor-pointer text-xs tracking-[0.04em] underline" aria-label={"编辑" + label} onClick={() => edit(id)}>编辑</button>
           </div>)}
       </> },
     ]} />;
@@ -116,25 +127,36 @@ function SetupDemo() {
   const [plan, setPlan] = useState(0);
   const [created, setCreated] = useState("");
   const plans = ["基础版", "团队版", "企业版"];
-  return <StepperForm onComplete={() => setCreated(name.trim())} success={created + " 已完成设置（仅演示）"}
+  return <StepperForm
+    className="max-w-[480px]! rounded-[10px]! border-0 px-4 pt-4 pb-2.5 text-[13px] leading-5 shadow-xs ring-1 ring-fg-grey-200 sm:px-5
+      [&_ol]:mb-4 [&_ol_li>div]:mb-1 [&_ol_li>div]:h-0.5 [&_ol_li>div>div]:bg-foreground [&_ol_li>span]:tracking-[0.04em]
+      [&_h3]:font-medium [&_h3]:tracking-[0.04em] [&_h3+p]:mt-0.5 [&_h3+p]:leading-[18px]
+      [&_label]:text-xs [&_label]:leading-4 [&_label]:tracking-[0.04em]
+      [&_form>div:last-child]:pt-2.5 [&_form>div:last-child>button]:min-h-7 [&_form>div:last-child>button]:rounded-md [&_form>div:last-child>button]:py-1.5 [&_form>div:last-child>button]:tracking-[0.04em]
+      [&_button[type=submit]]:bg-foreground [&_button[type=submit]]:text-background"
+    onComplete={() => setCreated(name.trim())} success={created + " 已完成设置（仅演示）"}
     steps={[
       { id: "workspace", label: "空间", title: "命名工作区", description: "团队的项目和调研记录将保存在这里。",
         validate: () => !name.trim() ? "请填写工作区名称" : !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ? "地址请用小写字母或数字，单词之间可加短横线" : undefined,
         content: <>
-          <TextField label="工作区名称" required value={name} onChange={setName} />
-          <TextField label="工作区地址" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={slug} onChange={setSlug} />
-          <p className="text-xs text-fg-grey-800 wrap-anywhere">aide.example.com/{slug}</p>
+          <TextField label="工作区名称" height={32} color="black" className="rounded-lg" inputClassName="text-[13px]" required value={name} onChange={setName} />
+          <div className="grid min-w-0 grid-cols-1 gap-1">
+            <TextField label="工作区地址" height={32} color="black" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={slug} onChange={setSlug}
+              className="gap-0 rounded-lg [&>span:first-child]:w-auto" inputClassName="text-[13px]"
+              iconLeft={<span className="text-xs whitespace-nowrap text-fg-grey-700">aide.example.com/</span>} />
+            <p className="text-xs leading-[18px] text-fg-grey-700">可用小写字母、数字和连字符。</p>
+          </div>
         </> },
       { id: "team", label: "团队", title: "设置团队", validate: () => team.trim() ? undefined : "请填写团队名称",
-        content: <TextField label="团队名称" required value={team} onChange={setTeam} /> },
+        content: <TextField label="团队名称" height={32} color="black" className="rounded-lg" inputClassName="text-[13px]" required value={team} onChange={setTeam} /> },
       { id: "plan", label: "方案", title: "选择方案", description: "此处仅演示选择，不会产生费用。",
-        content: <ButtonGroup ariaLabel="选择方案" variant="raised" items={plans.map(label => ({ label }))} activeIndex={plan} onChange={setPlan} /> },
+        content: <ButtonGroup ariaLabel="选择方案" color="black" className="max-w-full overflow-x-auto" variant="raised" items={plans.map(label => ({ label }))} activeIndex={plan} onChange={setPlan} /> },
       { id: "review", label: "核对", title: "核对设置", content: edit => <>
         {[[ "workspace", "工作区", name.trim() + " · " + slug ], [ "team", "团队", team.trim() ], [ "plan", "方案", plans[plan] ]].map(([id, label, text]) =>
           <div key={id} className="flex items-center gap-3">
             <span className="text-fg-grey-800">{label}</span>
             <strong className="min-w-0 flex-1 wrap-anywhere">{text}</strong>
-            <button type="button" className="cursor-pointer text-xs underline" aria-label={"编辑" + label} onClick={() => edit(id)}>编辑</button>
+            <button type="button" className="shrink-0 cursor-pointer text-xs tracking-[0.04em] underline" aria-label={"编辑" + label} onClick={() => edit(id)}>编辑</button>
           </div>)}
       </> },
     ]} />;
@@ -196,7 +218,7 @@ export default function PaginationStepperCasePage() {
         <DocExample id="runpages" apiId="pagination" title="运行记录分页" summary="切换每页条数会回到第一页。点击末页可查看不足一页的记录。" code={CODE_RUNPAGES} minHeight={435}>
           <RunPagesDemo />
         </DocExample>
-        <ExampleGrid>
+        <ExampleGrid minItemWidth={420}>
           <DocExample id="setupform" apiId="stepperform" title="工作区设置（StepperForm）" summary="按回车继续。核对时可返回修改，确认只在当前示例生效。" code={CODE_SETUP} minHeight={410}>
             <SetupDemo />
           </DocExample>

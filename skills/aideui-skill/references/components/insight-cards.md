@@ -18,7 +18,7 @@ export type InsightCard = {
 ## InsightCards (value)
 
 ```ts
-({ cards, locale, index: controlledIndex, onIndexChange, onAsk, previousInsightLabel, nextInsightLabel, className, }: { cards: InsightCard[]; locale?: "zh" | "en"; index?: number; onIndexChange?: (index: number) => void; onAsk?: (prompt: string, card: InsightCard) => void; previousInsightLabel?: string; nextInsightLabel?: string; className?: string; }) => JSX.Element | null
+({ cards, locale, index: controlledIndex, onIndexChange, onAsk, previousInsightLabel, nextInsightLabel, motion, className, }: { cards: InsightCard[]; locale?: "zh" | "en"; index?: number; onIndexChange?: (index: number) => void; onAsk?: (prompt: string, card: InsightCard) => void; previousInsightLabel?: string; nextInsightLabel?: string; motion?: MotionPreference; className?: string; }) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -30,6 +30,7 @@ export type InsightCard = {
 | `onAsk` | 否 | `((prompt: string, card: InsightCard) => void) \| undefined` |  |
 | `previousInsightLabel` | 否 | `string \| undefined` |  |
 | `nextInsightLabel` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## InsightChart (type)

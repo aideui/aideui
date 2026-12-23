@@ -6,7 +6,7 @@
 ## AgentSteering (value)
 
 ```ts
-({ steps, current, paused, queue, onPauseChange, onQueue, onInterrupt, onRemove, title, locale, className }: AgentSteeringProps) => JSX.Element
+({ model, motion: preference, placeholder, onDraftChange, elapsedMs, steps, current, paused, queue, onPauseChange, onQueue, onInterrupt, onRemove, title, locale, className }: AgentSteeringProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,6 +20,11 @@
 | `onInterrupt` | 是 | `(text: string, queuedId?: string) => void` | A queued note carries its ID so the host can remove it atomically. |
 | `onRemove` | 是 | `(id: string) => void` |  |
 | `title` | 否 | `ReactNode` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `elapsedMs` | 否 | `number \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
+| `placeholder` | 否 | `string \| undefined` |  |
+| `onDraftChange` | 否 | `((draft: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -38,6 +43,11 @@ export type AgentSteeringProps = {
   onInterrupt: (text: string, queuedId?: string) => void;
   onRemove: (id: string) => void;
   title?: ReactNode;
+  model?: string;
+  elapsedMs?: number;
+  motion?: "auto" | "none";
+  placeholder?: string;
+  onDraftChange?: (draft: string) => void;
   locale?: AgentLocale;
   className?: string;
 };
@@ -46,7 +56,7 @@ export type AgentSteeringProps = {
 ## SteeringNote (type)
 
 ```ts
-export type SteeringNote = { id: string; text: string };
+export type SteeringNote = { id: string; text: string; interrupted?: boolean };
 ```
 
 ## SteeringStep (type)
@@ -59,3 +69,9 @@ export type SteeringStep = {
   applied?: SteeringNote[];
 };
 ```
+
+## 选型
+
+- 用 `AgentSteering` 在任务运行时调整指令。`current` 从 0 开始，等于 `steps.length` 时任务结束。步骤耗时 `durationMs` 和总耗时 `elapsedMs` 均用毫秒。
+- 按回车将指令排到下一步，按 ⌘ / Ctrl + 回车立即应用。最后一步没有后续步骤，直接应用指令。
+- 宿主负责保存队列和执行结果。立即应用已排队的指令时，按 `onInterrupt(text, queuedId)` 中的编号移除队列项，并把指令记入当前步骤的 `applied`，避免下次重复执行。

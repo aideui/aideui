@@ -97,7 +97,7 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 ## RunControls (value)
 
 ```ts
-({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, onQueue, mode, onModeChange, locale, motion, className }: RunControlsProps) => JSX.Element
+(props: RunControlsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -112,8 +112,11 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 | `onRetry` | 否 | `(() => void) \| undefined` |  |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
 | `onQueue` | 否 | `((note: string) => void) \| undefined` | Enable the integrated composer. Alt/Option + Enter queues a later turn. |
+| `multiline` | 否 | `boolean \| undefined` | Use a two-line composer with Shift + Enter for newlines in standalone controls. |
 | `mode` | 否 | `"chat" \| "act" \| undefined` | Host-controlled run mode. Changing the UI alone never grants write permission. |
 | `onModeChange` | 否 | `((mode: "chat" \| "act") => void) \| undefined` |  |
+| `modeExtra` | 否 | `ReactNode` | Host-owned permission selector or other controls beside the run mode. |
+| `progress` | 否 | `number \| undefined` | Completion percentage reported by the host (0–100). |
 | `onSteer` | 否 | `((note: string) => void) \| undefined` | Provide additional instructions to the current run. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -137,9 +140,15 @@ export type RunControlsProps = {
   onDismiss?: () => void;
   /** Enable the integrated composer. Alt/Option + Enter queues a later turn. */
   onQueue?: (note: string) => void;
+  /** Use a two-line composer with Shift + Enter for newlines in standalone controls. */
+  multiline?: boolean;
   /** Host-controlled run mode. Changing the UI alone never grants write permission. */
   mode?: "chat" | "act";
   onModeChange?: (mode: "chat" | "act") => void;
+  /** Host-owned permission selector or other controls beside the run mode. */
+  modeExtra?: ReactNode;
+  /** Completion percentage reported by the host (0–100). */
+  progress?: number;
   /** Provide additional instructions to the current run. */
   onSteer?: (note: string) => void;
   locale?: AgentLocale;

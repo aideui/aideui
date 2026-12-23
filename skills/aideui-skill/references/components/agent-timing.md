@@ -6,7 +6,7 @@
 ## AgentTiming (value)
 
 ```ts
-({ title, lanes, handoffs, now, duration, locale, className }: AgentTimingProps) => JSX.Element
+({ title, lanes, handoffs, now, duration, locale, motion, className }: AgentTimingProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -17,6 +17,7 @@
 | `now` | 是 | `number` |  |
 | `duration` | 是 | `number` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentTimingProps (type)
@@ -29,6 +30,7 @@ export type AgentTimingProps = {
   now: number;
   duration: number;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -36,7 +38,7 @@ export type AgentTimingProps = {
 ## TimingHandoff (type)
 
 ```ts
-export type TimingHandoff = { id: string; from: string; to: string; at: number };
+export type TimingHandoff = { id: string; from: string; to: string; at: number; label?: string };
 ```
 
 ## TimingLane (type)
@@ -45,7 +47,8 @@ export type TimingHandoff = { id: string; from: string; to: string; at: number }
 export type TimingLane = {
   id: string;
   name: string;
-  intervals: { id: string; start: number; end: number; kind: "thinking" | "tool" | "waiting"; label: string; detail?: string }[];
+  person?: boolean;
+  intervals: { id: string; start: number; end?: number; kind: "thinking" | "tool" | "waiting"; label: string; detail?: string }[];
 };
 ```
 
@@ -53,3 +56,4 @@ export type TimingLane = {
 
 - 用 `AgentTiming` 对照多个智能体的活动时间和交接时刻。所有时间使用毫秒，每条泳道按顺序提供不重叠的时间段。
 - now 控制已展示的波形与交接。悬停或聚焦时间段可查看当前累计时长，Esc 关闭详情。
+- 用 Tab 进入图表，左右键切换同一泳道的步骤，上下键跳到相邻泳道中开始时间最接近的步骤。Home 和 End 分别跳到本行首尾。

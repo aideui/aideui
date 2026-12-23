@@ -6,7 +6,7 @@
 ## AgentWelcome (value)
 
 ```ts
-({ title, description, icon, footer, size, className }: AgentWelcomeProps) => JSX.Element
+({ title, description, icon, action, footer, size, className }: AgentWelcomeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,6 +14,7 @@
 | `title` | 是 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
 | `icon` | 否 | `ReactNode` |  |
+| `action` | 否 | `ReactNode` | An optional primary action in the greeting, such as opening a new chat. |
 | `footer` | 否 | `ReactNode` | Anything under the greeting, e.g. recent conversations. Starter tasks belong in ChatInputBar's quickActions. |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -25,6 +26,8 @@ export type AgentWelcomeProps = {
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
+  /** An optional primary action in the greeting, such as opening a new chat. */
+  action?: ReactNode;
   /** Anything under the greeting, e.g. recent conversations. Starter tasks belong in ChatInputBar's quickActions. */
   footer?: ReactNode;
   size?: "md" | "sm";

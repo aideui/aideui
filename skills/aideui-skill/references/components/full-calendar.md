@@ -35,7 +35,7 @@ export type CalendarView = "month" | "week" | "day";
 ## FullCalendar (value)
 
 ```ts
-({ view, color, year: yearProp, month: monthProp, day: dayProp, events, schedule, now, detailPanel, onCloseDetail, onViewChange, enableYearView, onEdit, onMore, className, }: ViewOptions & { color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; schedule?: boolean; now?: Date; detailPanel?: ReactNode; onCloseDetail?: () => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
+({ view, color, year: yearProp, month: monthProp, day: dayProp, events, schedule, weekStartsOn, now, detailPanel, onCloseDetail, onViewChange, enableYearView, onEdit, onMore, className, }: ViewOptions & { color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; schedule?: boolean; weekStartsOn?: 0 | 1; now?: Date; detailPanel?: ReactNode; onCloseDetail?: () => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
 ```
 
 按使用方式选择一组参数。每组只列出该分支声明的字段。
@@ -53,6 +53,7 @@ export type CalendarView = "month" | "week" | "day";
 | `day` | 选填 | `number \| undefined` |  |
 | `events` | 选填 | `CalendarEvent[] \| undefined` |  |
 | `schedule` | 选填 | `boolean \| undefined` |  |
+| `weekStartsOn` | 选填 | `0 \| 1 \| undefined` | First weekday for week, month and year views. Sunday (0) by default. |
 | `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
 | `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
 | `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
@@ -73,6 +74,7 @@ export type CalendarView = "month" | "week" | "day";
 | `day` | 选填 | `number \| undefined` |  |
 | `events` | 选填 | `CalendarEvent[] \| undefined` |  |
 | `schedule` | 选填 | `boolean \| undefined` |  |
+| `weekStartsOn` | 选填 | `0 \| 1 \| undefined` | First weekday for week, month and year views. Sunday (0) by default. |
 | `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
 | `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
 | `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
@@ -93,6 +95,7 @@ export type CalendarView = "month" | "week" | "day";
 | `day` | 选填 | `number \| undefined` |  |
 | `events` | 选填 | `CalendarEvent[] \| undefined` |  |
 | `schedule` | 选填 | `boolean \| undefined` |  |
+| `weekStartsOn` | 选填 | `0 \| 1 \| undefined` | First weekday for week, month and year views. Sunday (0) by default. |
 | `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
 | `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
 | `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |

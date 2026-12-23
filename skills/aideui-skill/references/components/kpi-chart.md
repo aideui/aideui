@@ -6,7 +6,7 @@
 ## KpiChart (value)
 
 ```ts
-({ title, value, change, dates, series, formatOptions, locale, className }: KpiChartProps) => JSX.Element
+({ title, value, change, dates, dateLabels, series, formatOptions, numberLocale, locale, motion, className }: KpiChartProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,9 +15,12 @@
 | `value` | 是 | `number` |  |
 | `change` | 否 | `number \| undefined` |  |
 | `dates` | 是 | `string[]` |  |
+| `dateLabels` | 否 | `string[] \| undefined` | Optional full dates for the tooltip and spoken values. |
 | `series` | 是 | `KpiSeries[]` |  |
 | `formatOptions` | 否 | `Intl.NumberFormatOptions \| undefined` |  |
+| `numberLocale` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## KpiChartProps (type)
@@ -28,9 +31,13 @@ export type KpiChartProps = {
   value: number;
   change?: number;
   dates: string[];
+  /** Optional full dates for the tooltip and spoken values. */
+  dateLabels?: string[];
   series: KpiSeries[];
   formatOptions?: Intl.NumberFormatOptions;
+  numberLocale?: string;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```

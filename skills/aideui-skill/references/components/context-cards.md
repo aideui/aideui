@@ -6,7 +6,7 @@
 ## ContextCards (value)
 
 ```ts
-({ chunks, locale, total, allChunksLabel, charactersLabel, className, }: { chunks: ContextChunk[]; locale?: "zh" | "en"; total?: number; allChunksLabel?: string; charactersLabel?: string; className?: string; }) => JSX.Element
+({ chunks, locale, total, allChunksLabel, charactersLabel, motion, className, }: { chunks: ContextChunk[]; locale?: "zh" | "en"; total?: number; allChunksLabel?: string; charactersLabel?: string; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16,6 +16,7 @@
 | `total` | 否 | `number \| undefined` |  |
 | `allChunksLabel` | 否 | `string \| undefined` |  |
 | `charactersLabel` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## ContextChunk (type)
@@ -28,5 +29,7 @@ export type ContextChunk = {
   sourceLabel?: string;
   sourceKind?: string;
   charCount?: number;
+  /** Optional longer source passage containing this exact excerpt. */
+  sourceText?: string;
 };
 ```

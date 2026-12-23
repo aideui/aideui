@@ -39,7 +39,7 @@ export function SiteHeader({ tone = "default" }: { tone?: "default" | "blend" })
         </div>
 
         {/* Right column: aligns with main content (px-8 lg:px-12) */}
-        <div className="flex min-w-0 flex-1 items-center gap-3 pr-3 sm:gap-6 sm:px-8 lg:px-12">
+        <div className="flex min-w-0 flex-1 items-center gap-3 pe-3 max-[345px]:gap-1 sm:gap-6 sm:px-8 lg:px-12">
           <nav aria-label="主导航" className="flex min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap sm:gap-7">
             {tabs.map((t) => {
               const active = [t.href, "also" in t ? t.also : undefined].some(

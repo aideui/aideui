@@ -6,13 +6,14 @@
 ## ModelUsage (value)
 
 ```ts
-({ title, records, previous, currency, locale, motion, className }: ModelUsageProps) => JSX.Element
+({ title, records, providerIcon, previous, currency, locale, motion, className }: ModelUsageProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `records` | 是 | `ModelUsageRecord[]` |  |
+| `providerIcon` | 否 | `((provider: string) => ReactNode) \| undefined` |  |
 | `currency` | 否 | `string \| undefined` |  |
 | `previous` | 否 | `Partial<Record<Metric, number>> \| undefined` | Previous totals for the same reporting interval. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -25,6 +26,7 @@
 export type ModelUsageProps = {
   title: ReactNode;
   records: ModelUsageRecord[];
+  providerIcon?: (provider: string) => ReactNode;
   currency?: string;
   /** Previous totals for the same reporting interval. */
   previous?: Partial<Record<Metric, number>>;

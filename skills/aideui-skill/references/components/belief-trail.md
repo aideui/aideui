@@ -14,18 +14,21 @@ export type BeliefSource = {
   /** Probability of a yes answer, from zero to one. */
   probability: number;
   href?: string;
+  icon?: ReactNode;
 };
 ```
 
 ## BeliefTrail (value)
 
 ```ts
-({ question, sources, read, locale, motion, className }: BeliefTrailProps) => JSX.Element
+({ question, prior, sources, expected, read, locale, motion, className }: BeliefTrailProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `question` | 是 | `ReactNode` |  |
+| `prior` | 否 | `number \| undefined` |  |
+| `expected` | 否 | `number \| undefined` |  |
 | `sources` | 是 | `BeliefSource[]` |  |
 | `read` | 否 | `number \| undefined` | Number of sources already read. Omit to show the final conclusion. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -37,6 +40,8 @@ export type BeliefSource = {
 ```ts
 export type BeliefTrailProps = {
   question: ReactNode;
+  prior?: number;
+  expected?: number;
   sources: BeliefSource[];
   /** Number of sources already read. Omit to show the final conclusion. */
   read?: number;

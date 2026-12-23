@@ -6,7 +6,7 @@
 ## Citation (value)
 
 ```ts
-({ source, active, expanded, onExpand, onActiveChange, locale }: CitationProps) => JSX.Element
+(props: CitationProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,6 +14,7 @@
 | `source` | 是 | `CitationSource` |  |
 | `active` | 否 | `boolean \| undefined` |  |
 | `expanded` | 否 | `boolean \| undefined` |  |
+| `controls` | 否 | `string \| undefined` |  |
 | `onExpand` | 否 | `(() => void) \| undefined` |  |
 | `onActiveChange` | 否 | `((active: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -25,6 +26,7 @@ export type CitationProps = {
   source: CitationSource;
   active?: boolean;
   expanded?: boolean;
+  controls?: string;
   onExpand?: () => void;
   onActiveChange?: (active: boolean) => void;
   locale?: AgentLocale;
@@ -41,6 +43,11 @@ export type CitationSource = {
   href?: string;
   /** e.g. "docs.example.com" or "订单中心". */
   domain?: string;
+  /** Display date of publication, already formatted for the selected locale. */
+  date?: string;
+  tone?: "gray" | "green";
+  /** Optional identity mark shared by tiles, chips and the source stack. */
+  icon?: typeof DocumentTextLinear;
   /** The passage the claim rests on, shown in the preview. */
   quote?: string;
   /** Literal phrases to mark in the expanded passage. Defaults to shared words and numbers. */
@@ -51,7 +58,7 @@ export type CitationSource = {
 ## CitedAnswer (value)
 
 ```ts
-({ text, sources, hideSourceList, defaultSourcesOpen, sourcesLabel, locale, motion, size, className }: CitedAnswerProps) => JSX.Element
+({ text, sources, hideSourceList, defaultSourcesOpen, defaultSourceId, sourcesLabel, pagesRead, onFollowUp, onCopyQuote, locale, motion, size, className }: CitedAnswerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -60,7 +67,11 @@ export type CitationSource = {
 | `sources` | 是 | `CitationSource[]` |  |
 | `hideSourceList` | 否 | `boolean \| undefined` | Hide the source list under the answer. |
 | `defaultSourcesOpen` | 否 | `boolean \| undefined` | Whether the source list starts open. |
+| `defaultSourceId` | 否 | `number \| undefined` | Initially show the quote for the first sentence citing this source ID. |
 | `sourcesLabel` | 否 | `string \| undefined` |  |
+| `pagesRead` | 否 | `number \| undefined` | Number of pages consulted, including pages not cited. |
+| `onFollowUp` | 否 | `((source?: CitationSource) => void) \| undefined` |  |
+| `onCopyQuote` | 否 | `((quote: string) => void \| Promise<void>) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
@@ -77,7 +88,13 @@ export type CitedAnswerProps = {
   hideSourceList?: boolean;
   /** Whether the source list starts open. */
   defaultSourcesOpen?: boolean;
+  /** Initially show the quote for the first sentence citing this source ID. */
+  defaultSourceId?: number;
   sourcesLabel?: string;
+  /** Number of pages consulted, including pages not cited. */
+  pagesRead?: number;
+  onFollowUp?: (source?: CitationSource) => void;
+  onCopyQuote?: (quote: string) => void | Promise<void>;
   locale?: AgentLocale;
   motion?: MotionPreference;
   size?: "md" | "sm";

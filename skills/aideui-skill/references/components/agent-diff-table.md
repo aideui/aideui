@@ -31,7 +31,7 @@ export type AgentDiffRow = {
 ## AgentDiffTable (value)
 
 ```ts
-({ title, locale, columns, rows, applyLabel, appliedLabel, onApply, toggleHint, formatApplyLabel, formatAppliedLabel, className, }: { title: string; locale?: "zh" | "en"; columns: AgentDiffColumn[]; rows: AgentDiffRow[]; applyLabel?: string; appliedLabel?: string; onApply?: (includedIds: string[]) => void; toggleHint?: string; formatApplyLabel?: (count: number) => string; formatAppliedLabel?: (count: number) => string; className?: string; }) => JSX.Element
+({ title, locale, columns, rows, applyLabel, appliedLabel, onApply, toggleHint, formatApplyLabel, formatAppliedLabel, motion, className, }: { title: string; locale?: "zh" | "en"; columns: AgentDiffColumn[]; rows: AgentDiffRow[]; applyLabel?: string; appliedLabel?: string; onApply?: (includedIds: string[]) => void; toggleHint?: string; formatApplyLabel?: (count: number) => string; formatAppliedLabel?: (count: number) => string; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -46,4 +46,5 @@ export type AgentDiffRow = {
 | `toggleHint` | 否 | `string \| undefined` |  |
 | `formatApplyLabel` | 否 | `((count: number) => string) \| undefined` | Format the complete button text, including count and pluralization. |
 | `formatAppliedLabel` | 否 | `((count: number) => string) \| undefined` | Format the complete completion text, including count. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |

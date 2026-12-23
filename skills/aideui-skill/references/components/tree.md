@@ -6,7 +6,7 @@
 ## Tree (value)
 
 ```ts
-({ nodes, ariaLabel, guides, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
+({ nodes, ariaLabel, guides, size, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,6 +14,7 @@
 | `nodes` | 是 | `TreeNode[]` |  |
 | `ariaLabel` | 是 | `string` | Accessible name, e.g. "组织架构". |
 | `guides` | 否 | `boolean \| undefined` | Draw indentation guides for expanded groups. |
+| `size` | 否 | `"md" \| "sm" \| undefined` | Use compact 28px rows for a file navigator. |
 | `expandedIds` | 否 | `string[] \| undefined` |  |
 | `defaultExpandedIds` | 否 | `string[] \| undefined` |  |
 | `onExpandedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
@@ -35,9 +36,13 @@ export interface TreeNode {
   /** Searchable label for custom node content. */
   textValue?: string;
   icon?: ReactNode;
+  /** Optional replacement for the icon while the folder is open. */
+  expandedIcon?: ReactNode;
   /** Extra text on the right, e.g. a count. */
   meta?: ReactNode;
   children?: TreeNode[];
+  /** Expand an empty children array to show this non-selectable message. */
+  emptyContent?: ReactNode;
   disabled?: boolean;
 }
 ```
@@ -51,6 +56,8 @@ export interface TreeProps {
   ariaLabel: string;
   /** Draw indentation guides for expanded groups. */
   guides?: boolean;
+  /** Use compact 28px rows for a file navigator. */
+  size?: "sm" | "md";
   expandedIds?: string[];
   defaultExpandedIds?: string[];
   onExpandedChange?: (ids: string[]) => void;

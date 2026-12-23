@@ -18,7 +18,7 @@ export type AgentConflict = {
 ## AgentOverlapMap (value)
 
 ```ts
-({ title, agents, conflicts, locale, className }: AgentOverlapMapProps) => JSX.Element
+({ title, agents, conflicts, locale, motion: preference, className }: AgentOverlapMapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -26,6 +26,7 @@ export type AgentConflict = {
 | `title` | 是 | `ReactNode` |  |
 | `agents` | 是 | `OverlapAgent[]` |  |
 | `conflicts` | 是 | `AgentConflict[]` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -36,6 +37,7 @@ export type AgentOverlapMapProps = {
   title: ReactNode;
   agents: OverlapAgent[];
   conflicts: AgentConflict[];
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -44,7 +46,7 @@ export type AgentOverlapMapProps = {
 ## OverlapAgent (type)
 
 ```ts
-export type OverlapAgent = { id: string; name: string; model: string; side: "left" | "right" };
+export type OverlapAgent = { id: string; name: string; model: string; logo?: ReactNode; side: "left" | "right" };
 ```
 
 ## 选型

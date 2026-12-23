@@ -24,7 +24,7 @@ export type ConversationItem = {
 ## ConversationList (value)
 
 ```ts
-({ items, currentId, onSelect, onNew, onRename, onDelete, onPin, searchAfter, now: fixedNow, locale, motion, className }: ConversationListProps) => JSX.Element
+({ items, currentId, onSelect, onNew, onRename, onDelete, onPin, searchAfter, standalone, now: fixedNow, locale, motion, className }: ConversationListProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -37,6 +37,7 @@ export type ConversationItem = {
 | `onDelete` | 否 | `((id: string) => void) \| undefined` |  |
 | `onPin` | 否 | `((id: string, pinned: boolean) => void) \| undefined` |  |
 | `searchAfter` | 否 | `number \| undefined` | Shows a search field once there are more items than this. |
+| `standalone` | 否 | `boolean \| undefined` | Show the history heading, selected conversation and date-group timeline outside a panel. |
 | `now` | 否 | `number \| undefined` | Reference time for the groups; pass it when rendering on the server. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -55,6 +56,8 @@ export type ConversationListProps = {
   onPin?: (id: string, pinned: boolean) => void;
   /** Shows a search field once there are more items than this. */
   searchAfter?: number;
+  /** Show the history heading, selected conversation and date-group timeline outside a panel. */
+  standalone?: boolean;
   /** Reference time for the groups; pass it when rendering on the server. */
   now?: number;
   locale?: AgentLocale;

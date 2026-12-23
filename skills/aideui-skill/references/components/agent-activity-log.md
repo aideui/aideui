@@ -6,14 +6,17 @@
 ## AgentActivityLog (value)
 
 ```ts
-({ title, entries, onDecision, locale, className }: AgentActivityLogProps) => JSX.Element
+({ title, entries, streaming, action, onDecision, motion, locale, className }: AgentActivityLogProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
 | `entries` | 是 | `AgentLogEntry[]` |  |
+| `streaming` | 否 | `boolean \| undefined` |  |
+| `action` | 否 | `ReactNode` |  |
 | `onDecision` | 否 | `((id: string, choice: "approved" \| "deferred") => void) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -23,7 +26,10 @@
 export type AgentActivityLogProps = {
   title: string;
   entries: AgentLogEntry[];
+  streaming?: boolean;
+  action?: ReactNode;
   onDecision?: (id: string, choice: "approved" | "deferred") => void;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -41,7 +47,12 @@ export type AgentLogEntry = {
   agent: string;
   text: string;
   time: string;
-  chip?: { label: string; href?: string };
+  chip?: { label: string; href?: string; icon?: ReactNode };
+  quote?: string;
+  result?: string;
+  status?: "running" | "done" | "failed";
+  /** Short description announced before the event. */
+  kind?: string;
   decision?: "pending" | "approved" | "deferred";
 };
 ```

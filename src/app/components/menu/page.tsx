@@ -129,16 +129,16 @@ export default function DropdownMenuDemo() {
   return <div className="w-full max-w-md space-y-2 text-sm text-fg-black">
     <div className="flex items-center justify-between text-xs">
       <strong>运行记录 · {runs.length}</strong>
-      <DropdownMenu glide align="end" trigger={<button type="button" className="rounded-md p-2">排序 · {sort} ⌄</button>}
+      <DropdownMenu accent="black" glide align="end" trigger={<button type="button" className="rounded-md p-2">排序 · {sort} ⌄</button>}
         items={["最新", "耗时最长"].map(label => ({ label, onSelect: () => setSort(label) }))} />
     </div>
-    {ordered.map(run => <div key={run.id} id={"run-" + run.id} className="flex items-center gap-2 rounded-lg bg-fg-grey-50 p-3 target:outline-2 target:outline-fg-blue">
+    {ordered.map(run => <div key={run.id} id={"run-" + run.id} className="flex items-center gap-2 rounded-lg bg-fg-grey-50 p-3 target:outline-2 target:outline-foreground">
       <HomeBoldDuotone size={20} />
       <div className="min-w-0 flex-1">
         <p className="truncate">{run.name}</p>
         <p className="text-xs text-fg-grey-800">{run.folder} · {Math.floor(run.duration / 60)} 分 {run.duration % 60} 秒{run.notify && " · 已开启通知"}</p>
       </div>
-      <DropdownMenu glide align="end" trigger={<button type="button" aria-label={run.name + "的操作"} className="rounded-md p-2 hover:bg-fg-grey-200"><MenuDotsBold size={18} /></button>}
+      <DropdownMenu accent="black" glide align="end" trigger={<button type="button" aria-label={run.name + "的操作"} className="rounded-md p-2 hover:bg-fg-grey-200"><MenuDotsBold size={18} /></button>}
         items={[
           { label: "重新运行", icon: <RefreshLinear size={18} />, shortcut: "⌘R", onSelect: () => setNotice("已模拟重新运行 " + run.name) },
           { label: "创建副本", icon: <CopyBoldDuotone size={18} />, shortcut: "⌘D", onSelect: () => {
@@ -246,8 +246,8 @@ export default function ContextMenuDemo() {
         setMessage("已重置示例");
       }}>重置</button>
     </div>
-    {ordered.map(file => <ContextMenu key={file.name} areaLabel={file.name}
-      areaClassName="flex items-center gap-3 rounded-lg p-2 hover:bg-fg-grey-50 data-popup-open:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-blue"
+    {ordered.map(file => <ContextMenu accent="black" key={file.name} areaLabel={file.name}
+      areaClassName="flex items-center gap-3 rounded-lg p-2 hover:bg-fg-grey-50 data-popup-open:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-foreground"
       items={[
         { label: "打开", icon: <FileTextLinear size={18} />, shortcut: "⌘O",
           onSelect: () => { setPreview(file); setMessage("预览 · " + file.name); } },
@@ -300,11 +300,11 @@ export default function DigestDemo() {
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-32 flex-1">
         <strong>代码变更摘要</strong>
-        <p className="mt-1 text-xs text-fg-grey-800">汇总已合并的拉取请求，发到团队频道。</p>
+        <p className="mt-0.5 text-xs leading-[18px] text-fg-grey-800">汇总已合并的拉取请求，发到团队频道。</p>
       </div>
       <Popover align="end" width="270px" title="发送时间" description="智能体按计划生成摘要，完成后自动发送。"
         onOpenChange={open => { if (open) setDraft(saved); }}
-        trigger={<Button size="sm" variant="tertiary" color="dark" iconLeft={<CalendarLinear />}>{options[saved].label}</Button>}>
+        trigger={<Button size="sm" variant="tertiary" color="black" iconLeft={<CalendarLinear />}>{options[saved].label}</Button>}>
         {close => <>
           <fieldset>
             <legend className="sr-only">发送频率</legend>
@@ -316,8 +316,8 @@ export default function DigestDemo() {
             </label>)}
           </fieldset>
           <div className="flex justify-end gap-2">
-            <Button size="sm" color="dark" variant="secondary" onClick={close}>取消</Button>
-            <Button size="sm" color="dark" onClick={() => { setSaved(draft); close(); }}>保存</Button>
+            <Button size="sm" color="black" variant="secondary" onClick={close}>取消</Button>
+            <Button size="sm" className="bg-foreground! text-background!" onClick={() => { setSaved(draft); close(); }}>保存</Button>
           </div>
         </>}
       </Popover>
@@ -339,11 +339,11 @@ function DigestDemo() {
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-32 flex-1">
         <strong>代码变更摘要</strong>
-        <p className="mt-1 text-xs text-fg-grey-800">汇总已合并的拉取请求，发到团队频道。</p>
+        <p className="mt-0.5 text-xs leading-[18px] text-fg-grey-800">汇总已合并的拉取请求，发到团队频道。</p>
       </div>
       <Popover align="end" width="270px" title="发送时间" description="智能体按计划生成摘要，完成后自动发送。"
         onOpenChange={open => { if (open) setDraft(saved); }}
-        trigger={<Button size="sm" variant="tertiary" color="dark" iconLeft={<CalendarLinear />}>{options[saved].label}</Button>}>
+        trigger={<Button size="sm" variant="tertiary" color="black" iconLeft={<CalendarLinear />}>{options[saved].label}</Button>}>
         {close => <>
           <fieldset>
             <legend className="sr-only">发送频率</legend>
@@ -355,8 +355,8 @@ function DigestDemo() {
             </label>)}
           </fieldset>
           <div className="flex justify-end gap-2">
-            <Button size="sm" color="dark" variant="secondary" onClick={close}>取消</Button>
-            <Button size="sm" color="dark" onClick={() => { setSaved(draft); close(); }}>保存</Button>
+            <Button size="sm" color="black" variant="secondary" onClick={close}>取消</Button>
+            <Button size="sm" className="bg-foreground! text-background!" onClick={() => { setSaved(draft); close(); }}>保存</Button>
           </div>
         </>}
       </Popover>
@@ -551,7 +551,7 @@ export default function MenuCasePage() {
       </Section>
 
       <Section title="例子" description="下拉面板、图标按钮和三点菜单是三种打开方式。">
-        <ExampleGrid>
+        <ExampleGrid minItemWidth={420}>
           <DocExample id="dropdownpanel" title="DropdownPanel" summary="把多行选项和分隔线收成一块下拉面板。" code={CODE_DROPDOWN_USAGE} minHeight={300}>
             <DropdownPanel>
               <MenuItem lead={{ kind: "icon", icon: <HomeBoldDuotone size={20} /> }} label="首页" />
@@ -710,8 +710,8 @@ function ContextMenuDemo() {
         setMessage("已重置示例");
       }}>重置</button>
     </div>
-    {ordered.map(file => <ContextMenu key={file.name} areaLabel={file.name}
-      areaClassName="flex items-center gap-3 rounded-lg p-2 hover:bg-fg-grey-50 data-popup-open:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-fg-blue"
+    {ordered.map(file => <ContextMenu accent="black" key={file.name} areaLabel={file.name}
+      areaClassName="flex items-center gap-3 rounded-lg p-2 hover:bg-fg-grey-50 data-popup-open:bg-fg-grey-100 focus-visible:outline-2 focus-visible:outline-foreground"
       items={[
         { label: "打开", icon: <FileTextLinear size={18} />, shortcut: "⌘O",
           onSelect: () => { setPreview(file); setMessage("预览 · " + file.name); } },
@@ -761,16 +761,16 @@ function DropdownMenuDemo() {
   return <div className="w-full max-w-md space-y-2 text-sm text-fg-black">
     <div className="flex items-center justify-between text-xs">
       <strong>运行记录 · {runs.length}</strong>
-      <DropdownMenu glide align="end" trigger={<button type="button" className="rounded-md p-2">排序 · {sort} ⌄</button>}
+      <DropdownMenu accent="black" glide align="end" trigger={<button type="button" className="rounded-md p-2">排序 · {sort} ⌄</button>}
         items={["最新", "耗时最长"].map(label => ({ label, onSelect: () => setSort(label) }))} />
     </div>
-    {ordered.map(run => <div key={run.id} id={"run-" + run.id} className="flex items-center gap-2 rounded-lg bg-fg-grey-50 p-3 target:outline-2 target:outline-fg-blue">
+    {ordered.map(run => <div key={run.id} id={"run-" + run.id} className="flex items-center gap-2 rounded-lg bg-fg-grey-50 p-3 target:outline-2 target:outline-foreground">
       <HomeBoldDuotone size={20} />
       <div className="min-w-0 flex-1">
         <p className="truncate">{run.name}</p>
         <p className="text-xs text-fg-grey-800">{run.folder} · {Math.floor(run.duration / 60)} 分 {run.duration % 60} 秒{run.notify && " · 已开启通知"}</p>
       </div>
-      <DropdownMenu glide align="end" trigger={<button type="button" aria-label={run.name + "的操作"} className="rounded-md p-2 hover:bg-fg-grey-200"><MenuDotsBold size={18} /></button>}
+      <DropdownMenu accent="black" glide align="end" trigger={<button type="button" aria-label={run.name + "的操作"} className="rounded-md p-2 hover:bg-fg-grey-200"><MenuDotsBold size={18} /></button>}
         items={[
           { label: "重新运行", icon: <RefreshLinear size={18} />, shortcut: "⌘R", onSelect: () => setNotice("已模拟重新运行 " + run.name) },
           { label: "创建副本", icon: <CopyBoldDuotone size={18} />, shortcut: "⌘D", onSelect: () => {

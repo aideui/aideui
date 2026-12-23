@@ -23,7 +23,7 @@ export function MigrationPreview({ kind, locale: localeProp, color: colorProp, m
   hideControls?: boolean;
 }) {
   const [localLocale, setLocale] = useState<"zh" | "en">("zh");
-  const [localColor, setColor] = useState<"blue" | "purple" | "black">("blue");
+  const [localColor, setColor] = useState<"blue" | "purple" | "black">("black");
   const [localMotion, setMotion] = useState<"auto" | "none">("auto");
   const locale = localeProp ?? localLocale;
   const color = colorProp ?? localColor;

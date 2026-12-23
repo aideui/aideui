@@ -15,6 +15,8 @@ function comparable(file, content) {
   return content;
 }
 function save(file, content) {
+  // TypeScript may qualify imported types with the local checkout path.
+  content = content.replaceAll(root.replaceAll('\\', '/') + '/', '');
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(file) || comparable(file, fs.readFileSync(file, 'utf8')) !== comparable(file, content)) throw new Error(`接口清单已过期，请运行 node scripts/audit-public-api-comparison.mjs：${file}`);
   } else fs.writeFileSync(file, content);

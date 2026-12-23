@@ -90,7 +90,7 @@ export function CopyPageMenu() {
   const pill = "flex h-9 shrink-0 items-center gap-2 bg-fg-grey-100 px-4 text-sm font-semibold text-fg-black transition-colors hover:bg-fg-grey-200";
 
   return (
-    <div ref={root} className="relative flex shrink-0 items-center gap-2" aria-live="polite">
+    <div ref={root} className="relative flex max-w-full flex-wrap items-center gap-2" aria-live="polite">
       <button type="button" onClick={() => copy("prompt", () => prompt.current.text ?? prompt.current.pending ?? taskPrompt())} className={`${pill} rounded-full`}>
         <StarsLinear size={14} color="currentColor" />
         {label("prompt", "复制提示词")}
@@ -99,7 +99,7 @@ export function CopyPageMenu() {
         <button
           type="button"
           onClick={() => copy("page", pageMarkdown)}
-          className={`${pill} rounded-l-full`}
+          className={`${pill} rounded-s-full`}
         >
           <CopyLinear size={14} color="currentColor" />
           {label("page", "复制页面")}
@@ -110,13 +110,13 @@ export function CopyPageMenu() {
           aria-expanded={open}
           aria-haspopup="menu"
           onClick={() => setOpen((value) => !value)}
-          className={`${pill} rounded-r-full px-3`}
+          className={`${pill} rounded-e-full px-3`}
         >
           <AltArrowDownLinear size={14} color="currentColor" />
         </button>
       </div>
       {open && (
-        <div role="menu" className="absolute right-0 top-full z-30 mt-2">
+        <div role="menu" className="absolute end-0 top-full z-30 mt-2">
           <DropdownPanel width="w-56">
             <MenuItem className="w-full" lead={{ kind: "icon", icon: <ArrowRightUpLinear size={18} color="currentColor" /> }} label="在 Claude 中打开" onClick={() => openIn("https://claude.ai/new?q=")} />
             <MenuItem className="w-full" lead={{ kind: "icon", icon: <ArrowRightUpLinear size={18} color="currentColor" /> }} label="在 ChatGPT 中打开" onClick={() => openIn("https://chatgpt.com/?q=")} />

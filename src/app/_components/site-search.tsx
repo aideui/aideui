@@ -56,12 +56,12 @@ export function SiteSearch() {
         {menu && (
           <button
             type="button"
-            className="inline-flex h-9 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-fg-grey-900 hover:bg-black/[0.04] lg:hidden"
+            className="inline-flex h-9 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-fg-grey-900 hover:bg-black/[0.04] max-[345px]:w-9 max-[345px]:justify-center lg:hidden"
             aria-expanded={panel === "menu"}
             onClick={() => setPanel(panel === "menu" ? null : "menu")}
           >
             <HamburgerMenuLinear size={16} color="currentColor" />
-            <span>目录</span>
+            <span className="max-[345px]:sr-only">目录</span>
           </button>
         )}
         <button

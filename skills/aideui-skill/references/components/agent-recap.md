@@ -6,7 +6,7 @@
 ## AgentRecap (value)
 
 ```ts
-({ start, end, events, onAction, locale, className }: AgentRecapProps) => JSX.Element
+({ start, end, events, onAction, motion, locale, className }: AgentRecapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16,6 +16,7 @@
 | `events` | 是 | `RecapEvent[]` |  |
 | `onAction` | 否 | `((id: string, action: "approve" \| "retry" \| "undo") => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentRecapProps (type)
@@ -27,6 +28,7 @@ export type AgentRecapProps = {
   events: RecapEvent[];
   onAction?: (id: string, action: "approve" | "retry" | "undo") => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -40,6 +42,13 @@ export type RecapEvent = {
   detail: string;
   icon?: ReactNode;
   time: string;
+  dateTime?: string;
+  /** Optional condensed result for the closed card. */
+  summary?: string;
+  count?: number;
+  /** Keep an acted-on event in its original lane until the next recap. */
+  lane?: "needs-you" | "failed" | "done";
+  result?: string;
   /** Relative position in the displayed period, from 0 to 1. */
   position: number;
   status: "needs-you" | "failed" | "done";

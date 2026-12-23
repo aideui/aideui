@@ -16,6 +16,8 @@ export type BuilderStep = {
   id: string;
   title: string;
   detail?: string;
+  description?: string;
+  kind?: "agent" | "email" | "message" | "record" | "http" | "wait" | "action";
   branches?: [BuilderPath, BuilderPath];
 };
 ```
@@ -23,7 +25,7 @@ export type BuilderStep = {
 ## FlowBuilder (value)
 
 ```ts
-({ title, trigger, steps, onChange, onTestStep, locale, className }: FlowBuilderProps) => JSX.Element
+({ title, trigger, steps, onChange, defaultChoices, defaultCompleted, motion, actions, onTestStep, locale, className }: FlowBuilderProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -32,6 +34,10 @@ export type BuilderStep = {
 | `trigger` | 是 | `BuilderStep` |  |
 | `steps` | 是 | `BuilderStep[]` |  |
 | `onChange` | 否 | `((steps: BuilderStep[]) => void) \| undefined` |  |
+| `defaultCompleted` | 否 | `boolean \| undefined` | Start with a previously completed path without dispatching test callbacks. |
+| `defaultChoices` | 否 | `Record<string, 0 \| 1> \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `actions` | 否 | `ReactNode` |  |
 | `onTestStep` | 否 | `((step: BuilderStep) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -44,6 +50,11 @@ export type FlowBuilderProps = {
   trigger: BuilderStep;
   steps: BuilderStep[];
   onChange?: (steps: BuilderStep[]) => void;
+  /** Start with a previously completed path without dispatching test callbacks. */
+  defaultCompleted?: boolean;
+  defaultChoices?: Record<string, 0 | 1>;
+  motion?: MotionPreference;
+  actions?: ReactNode;
   onTestStep?: (step: BuilderStep) => void;
   locale?: AgentLocale;
   className?: string;

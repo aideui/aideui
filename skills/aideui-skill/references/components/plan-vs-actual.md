@@ -46,5 +46,7 @@ export type TimedPlanStep = {
   /** Actual offsets in milliseconds since the run started. */
   start?: number;
   end?: number;
+  /** Actual cost shown when inspecting the step. */
+  cost?: ReactNode;
 };
 ```

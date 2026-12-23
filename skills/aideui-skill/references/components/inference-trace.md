@@ -18,17 +18,19 @@ export type InferenceStage = {
 ## InferenceTrace (value)
 
 ```ts
-({ title, subtitle, stages, elapsed, firstToken, tokens, duration, finished, motion, locale, className }: InferenceTraceProps) => JSX.Element
+({ title, subtitle, icon, stages, elapsed, firstToken, tokens, tokensPerSecond, duration, finished, motion, locale, className }: InferenceTraceProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `subtitle` | 否 | `ReactNode` |  |
+| `icon` | 否 | `ReactNode` |  |
 | `stages` | 是 | `InferenceStage[]` |  |
 | `elapsed` | 是 | `number` |  |
 | `firstToken` | 否 | `number \| undefined` |  |
 | `tokens` | 是 | `number` |  |
+| `tokensPerSecond` | 否 | `number \| undefined` | Measured throughput. If omitted, calculate the average after the first token. |
 | `duration` | 否 | `number \| undefined` |  |
 | `finished` | 否 | `boolean \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -41,10 +43,13 @@ export type InferenceStage = {
 export type InferenceTraceProps = {
   title: ReactNode;
   subtitle?: ReactNode;
+  icon?: ReactNode;
   stages: InferenceStage[];
   elapsed: number;
   firstToken?: number;
   tokens: number;
+  /** Measured throughput. If omitted, calculate the average after the first token. */
+  tokensPerSecond?: number;
   duration?: number;
   finished?: boolean;
   motion?: MotionPreference;

@@ -33,6 +33,8 @@ export interface FileItem {
   /** Estimated seconds remaining, supplied by the transfer service. */
   remainingSeconds?: number;
   errorMessage?: string;
+  /** Hide Retry for permanent failures in the dropzone, such as rejected files. */
+  retryable?: boolean;
 }
 ```
 
@@ -57,13 +59,19 @@ export type FileState = "uploaded" | "success" | "uploading" | "error";
 ## FileUpload (value)
 
 ```ts
-({ files, dropzone, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; dropzone?: boolean; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
+({ files, dropzone, previewCount, accept, maxSize, hint, emptyAction, onClear, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; dropzone?: boolean; previewCount?: number; accept?: string[]; maxSize?: number; hint?: string; emptyAction?: ReactNode; onClear?: () => void; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `files` | 否 | `FileItem[] \| undefined` |  |
 | `dropzone` | 否 | `boolean \| undefined` | Show a full-width drag target with a fan of file icons. |
+| `previewCount` | 否 | `number \| undefined` | Preview a drag without sending any files. Actual drag events take precedence. |
+| `accept` | 否 | `string[] \| undefined` | Allowed extensions in dropzone mode, for example [".pdf", ".png"]. |
+| `maxSize` | 否 | `number \| undefined` | Per-file byte limit for the dropzone. |
+| `hint` | 否 | `string \| undefined` |  |
+| `emptyAction` | 否 | `ReactNode` |  |
+| `onClear` | 否 | `(() => void) \| undefined` |  |
 | `label` | 否 | `string \| undefined` |  |
 | `buttonLabel` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |

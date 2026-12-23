@@ -43,7 +43,7 @@ export type PermissionOutcome = { state: "pending" | "denied" | "revoked" | "exp
 ## PermissionRequest (value)
 
 ```ts
-({ requester, action, reason, effect, outcome, onAllow, onDeny, onRevoke, busy, locale, className }: PermissionRequestProps) => JSX.Element
+({ requester, action, reason, effect, riskLabel, preview, onRequestAgain, outcome, onAllow, onDeny, onRevoke, busy, locale, className }: PermissionRequestProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -52,6 +52,9 @@ export type PermissionOutcome = { state: "pending" | "denied" | "revoked" | "exp
 | `action` | 是 | `string` |  |
 | `reason` | 是 | `string` |  |
 | `effect` | 是 | `string` |  |
+| `riskLabel` | 否 | `string \| undefined` |  |
+| `preview` | 否 | `{ label: string; total?: number; items: { label: string; detail?: string; }[]; } \| undefined` |  |
+| `onRequestAgain` | 否 | `(() => void) \| undefined` | Return to a fresh pending request. Does not grant access. |
 | `outcome` | 是 | `PermissionOutcome` | The host owns the decision, access checks and expiry. Hourly grants use a Unix timestamp in milliseconds. |
 | `onAllow` | 是 | `(duration: PermissionDuration) => void` |  |
 | `onDeny` | 是 | `() => void` |  |
@@ -68,6 +71,14 @@ export type PermissionRequestProps = {
   action: string;
   reason: string;
   effect: string;
+  riskLabel?: string;
+  preview?: {
+    label: string;
+    total?: number;
+    items: { label: string; detail?: string }[];
+  };
+  /** Return to a fresh pending request. Does not grant access. */
+  onRequestAgain?: () => void;
   /** The host owns the decision, access checks and expiry. Hourly grants use a Unix timestamp in milliseconds. */
   outcome: PermissionOutcome;
   onAllow: (duration: PermissionDuration) => void;
@@ -83,3 +94,4 @@ export type PermissionRequestProps = {
 
 - 需要针对一项具体操作选择有效期时，使用 `PermissionRequest`。每次新请求使用不同的 `key`，默认仅允许一次。
 - 服务端负责授权、到期和撤销。将已确认的结果传入 `outcome`，小时授权使用毫秒时间戳 `expiresAt`。等待响应时传入 `busy`。
+- 通过 preview 提供受影响对象的总数、名称及补充信息。riskLabel 来自宿主。重新请求只返回选择界面，不能据此授权。

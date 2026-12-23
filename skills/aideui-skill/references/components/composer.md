@@ -6,7 +6,7 @@
 ## Composer (value)
 
 ```ts
-({ children, onSend, value: controlled, onValueChange, status, onStop, disabled, placeholder, quickActions, hasMessages, keepOnSend, restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale, className }: ComposerProps) => JSX.Element
+({ children, onSend, value: controlled, onValueChange, status, onStop, disabled, placeholder, quickActions, defaultQuickActionsOpen, hasMessages, keepOnSend, restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale, className }: ComposerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,6 +20,7 @@
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `placeholder` | 否 | `string \| undefined` |  |
 | `quickActions` | 否 | `ChatInputBarQuickAction[] \| undefined` | Cards that fan out above the input on an empty conversation, as in ChatInputBar. |
+| `defaultQuickActionsOpen` | 否 | `boolean \| undefined` | Set false to start with a compact toolbar. The toggle can still open the cards. |
 | `hasMessages` | 否 | `boolean \| undefined` | Folds the quick-action cards once the conversation has messages. |
 | `keepOnSend` | 否 | `boolean \| undefined` | Keep the draft after sending, e.g. until the host confirms. |
 | `restoreOnError` | 否 | `boolean \| undefined` | When onSend returns a promise that rejects, put the text and quick action back, but only for the latest send and only if nothing was edited since. The composer only puts the draft back: the error is rethrown and still surfaces as an unhandled rejection, so the host should show it. Defaults to true; false leaves the promise untouched. |
@@ -164,6 +165,8 @@ export type ComposerProps = {
   placeholder?: string;
   /** Cards that fan out above the input on an empty conversation, as in ChatInputBar. */
   quickActions?: ChatInputBarQuickAction[];
+  /** Set false to start with a compact toolbar. The toggle can still open the cards. */
+  defaultQuickActionsOpen?: boolean;
   /** Folds the quick-action cards once the conversation has messages. */
   hasMessages?: boolean;
   /** Keep the draft after sending, e.g. until the host confirms. */

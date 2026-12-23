@@ -22,7 +22,7 @@ export type ThreatFlow = {
 ## ThreatModel (value)
 
 ```ts
-({ zones, flows, onMarkFixed, title, locale, className }: ThreatModelProps) => JSX.Element
+({ zones, flows, onMarkFixed, title, overview, locale, className }: ThreatModelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -31,6 +31,7 @@ export type ThreatFlow = {
 | `flows` | 是 | `ThreatFlow[]` |  |
 | `onMarkFixed` | 否 | `((id: string) => void) \| undefined` |  |
 | `title` | 否 | `ReactNode` |  |
+| `overview` | 否 | `boolean \| undefined` | Start with the graph and open details when a node or flow is selected. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -42,6 +43,8 @@ export type ThreatModelProps = {
   flows: ThreatFlow[];
   onMarkFixed?: (id: string) => void;
   title?: ReactNode;
+  /** Start with the graph and open details when a node or flow is selected. */
+  overview?: boolean;
   locale?: AgentLocale;
   className?: string;
 };
@@ -53,6 +56,18 @@ export type ThreatModelProps = {
 export type TrustZone = {
   id: string;
   label: string;
-  nodes: { id: string; label: string; detail?: string }[];
+  nodes: {
+    id: string;
+    label: string;
+    detail?: string;
+    kind?: "person" | "agent" | "store" | "service" | "payment" | "chat";
+    note?: string;
+  }[];
 };
 ```
+
+## 选型
+
+- 用 `ThreatModel` 检查不同信任区之间的数据传输。节点的 `kind` 决定图标，`note` 展示部署位置、保存期限等补充信息。
+- 默认展示首条未处理风险。传入 `overview` 先看全图，点击节点查看流入和流出，点击连线图标查看传输与脱敏详情。按 Esc 关闭浮层并返回触发按钮。
+- 未加密传输、个人信息未经脱敏跨区传输都会提示风险。`onMarkFixed` 通知宿主，宿主更新 `fixed` 后保留原始记录。标记本身不会更改传输配置。

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { StarsLinear } from "@aideui/core/icons";
-import { PageHeading, Section } from "../components/_shared";
+import { CopyPageMenu } from "../_components/copy-page-menu";
+import { componentLabel } from "../components/_labels";
+import { Section } from "../components/_shared";
 import { AgentApi } from "./_kit/_agent-api";
 import { AgentPreview } from "./_kit/_agent-entries";
 import { ChatComposerDemo } from "./_kit/_chat-composer-demo";
@@ -45,14 +46,22 @@ export function AgentEntryView({ slug, note }: { slug: string; note?: string }) 
   const previous = AGENT_ENTRIES[index - 1];
   const next = AGENT_ENTRIES[index + 1];
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-3">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border-[1.5px] border-transparent px-3 py-1 text-xs font-semibold text-fg-black [background:linear-gradient(var(--background),var(--background))_padding-box,linear-gradient(120deg,var(--fg-blue-500),var(--fg-cyan-500),var(--fg-green-500))_border-box]">
-          <StarsLinear size={14} color="var(--fg-blue-500)" />AideUI Agent · {entry.group}
-        </span>
-        <PageHeading title={entry.title} hint={entry.summary} />
-      </div>
-      <Section title="演示"><AgentPreview slug={slug} /></Section>
+    <div className="mx-auto flex w-[min(100%,894px)] flex-col gap-8">
+      <header className="flex flex-col gap-2">
+        <nav aria-label="组件路径" className="flex flex-wrap items-center gap-2 text-xs text-fg-grey-700">
+          <Link href="/agent" className="hover:text-fg-black">AideUI Agent</Link>
+          <span aria-hidden="true">›</span>
+          <span>{entry.group}</span>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page" className="text-fg-black">{entry.title}</span>
+        </nav>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="min-w-0 text-[28px] leading-[1.375] font-semibold tracking-fg text-fg-black wrap-anywhere sm:text-[32px]">{componentLabel(entry.title)}</h1>
+          <CopyPageMenu />
+        </div>
+        <p className="max-w-3xl text-base leading-6 text-fg-grey-800">{entry.summary}</p>
+      </header>
+      <AgentPreview key={slug} slug={slug} />
       {slug === "chat-input-bar" && <><Section title="工作区输入框"><ChatComposerDemo /></Section><ChatInputBarDocs /><ChatInputBarCases /></>}
       {slug === "composer" && <ComposerCases />}
       {note && <Section title="什么时候用"><Note markdown={note} /></Section>}

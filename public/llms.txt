@@ -37,7 +37,7 @@
 - [图表](https://aideui.com/components/chart.md): DonutChart、ChartCard、ChartListItem、ChartTooltip、ChartLegendItem
 - [列表](https://aideui.com/components/list.md): ListItem、DescriptionItem、ListGroup、Label、ContactItem
 - [卡片](https://aideui.com/components/card.md): SurfaceCard、LineChartStatCard、StatCard、ProgressStatCard、ImageStatCard
-- [徽章与标签](https://aideui.com/components/badge.md): NotificationBadge、Label、CircleIcon、ArtisticIcon
+- [徽章与标签](https://aideui.com/components/badge.md): NotificationBadge、CircleIcon、ArtisticIcon、Label
 - [实用组件](https://aideui.com/components/other-widget.md): AgentCodeBlock、ScrollArea、CurrencyConverter、RatingThumbs、RatingStars
 - [日历与日程](https://aideui.com/components/calendar.md): CalendarCard、EventTag、CalendarDayCell、EventCard、SmallCalendar
 - [地图](https://aideui.com/components/map.md): MapCard

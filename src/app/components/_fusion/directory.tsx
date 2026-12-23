@@ -11,7 +11,7 @@ import { MagnifierBoldIcon } from "@solar-icons/react";
 
 export function InteractionDirectory() {
   const [locale, setLocale] = useState<FusionSettings["locale"]>("zh");
-  const [color, setColor] = useState<FusionSettings["color"]>("blue");
+  const [color, setColor] = useState<FusionSettings["color"]>("black");
   const [motion, setMotion] = useState<FusionSettings["motion"]>("auto");
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("all");

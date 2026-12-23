@@ -2,13 +2,13 @@
 
 Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: e3609daff7edfcf762728e5406957c77d820e2b25386b442040e6e7c43ec24a3
+Source fingerprint: e17f8184a09d15718eee98294db530059a8e3c7b0d0b7b1cefdcc76830a0580b
 
 ## Adopted rules / 采用规则
 
 Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks are implemented as copyable project source in blocks/ with public/r registry items, not core exports; install one with `npx shadcn@latest add https://aideui.com/r/<name>.json`. Default status: soft StatusBadge; categories/roles use plain text. Default accent/focus: blue; purple/black optional. Icons: @aideui/core/icons. Missing capabilities: AIDEUI-GAP, ask before adding public primitives. In AideUI Starter use its host skills for routes, permission and data integration.
 
-## Public exports (1181, values and types distinguished)
+## Public exports (1212, values and types distinguished)
 
 - AccentColor [type] — core/src/components/ui/accent-utils.ts
 - accentColors [value] — core/src/components/ui/accent-utils.ts
@@ -77,10 +77,15 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - AgentGraph [value] — core/src/components/ui/agent/agent-graph.tsx
 - AgentGraphNode [type] — core/src/components/ui/agent/agent-graph.tsx
 - AgentGraphProps [type] — core/src/components/ui/agent/agent-graph.tsx
+- AgentGroup [value] — core/src/components/ui/agent/agent-group.tsx
+- AgentGroupMember [type] — core/src/components/ui/agent/agent-group.tsx
+- AgentGroupProps [type] — core/src/components/ui/agent/agent-group.tsx
 - AgentHandoff [value] — core/src/components/ui/agent/agent-handoff.tsx
 - AgentHandoffProps [type] — core/src/components/ui/agent/agent-handoff.tsx
 - AgentInbox [value] — core/src/components/ui/agent/agent-ops.tsx
 - AgentInboxProps [type] — core/src/components/ui/agent/agent-ops.tsx
+- AgentIsland [value] — core/src/components/ui/agent/agent-island.tsx
+- AgentIslandProps [type] — core/src/components/ui/agent/agent-island.tsx
 - AgentIssue [type] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStack [value] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStackProps [type] — core/src/components/ui/agent/agent-issue-stack.tsx
@@ -127,15 +132,21 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - AgentSteering [value] — core/src/components/ui/agent/agent-steering.tsx
 - AgentSteeringProps [type] — core/src/components/ui/agent/agent-steering.tsx
 - AgentStepStatus [type] — core/src/components/ui/agent/agent-run.tsx
+- AgentSwimlaneCard [value] — core/src/components/ui/agent/agent-swimlane-card.tsx
+- AgentSwimlaneCardProps [type] — core/src/components/ui/agent/agent-swimlane-card.tsx
 - AgentTableColumn [type] — core/src/lib/agent-control.ts
 - AgentTableControl [type] — core/src/lib/agent-control.ts
 - AgentTask [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskCard [value] — core/src/components/ui/agent/agent-task-card.tsx
+- AgentTaskCardProps [type] — core/src/components/ui/agent/agent-task-card.tsx
 - AgentTaskChild [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskMember [type] — core/src/components/ui/agent/agent-task-card.tsx
 - AgentTaskQueue [value] — core/src/components/ui/agent/agent-task-queue.tsx
 - AgentTaskQueueProps [type] — core/src/components/ui/agent/agent-task-queue.tsx
 - AgentTaskRows [value] — core/src/components/ui/agent/agent-task-rows.tsx
 - AgentTaskState [type] — core/src/components/ui/agent/agent-ops.tsx
 - AgentTaskStatus [type] — core/src/components/ui/agent/agent-task-rows.tsx
+- AgentTaskStep [type] — core/src/components/ui/agent/agent-task-card.tsx
 - AgentTimeSplit [value] — core/src/components/ui/agent/agent-time-split.tsx
 - AgentTimeSplitProps [type] — core/src/components/ui/agent/agent-time-split.tsx
 - AgentTiming [value] — core/src/components/ui/agent/agent-timing.tsx
@@ -257,6 +268,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - ButtonProps [type] — core/src/components/ui/button.tsx
 - ButtonSize [type] — core/src/components/ui/button.tsx
 - ButtonVariant [type] — core/src/components/ui/button.tsx
+- CacheFlow [value] — core/src/components/ui/agent/cache-flow.tsx
+- CacheFlowProps [type] — core/src/components/ui/agent/cache-flow.tsx
 - CalendarCard [value] — core/src/components/ui/calendar-card.tsx
 - CalendarCardLabels [type] — core/src/components/ui/calendar-card.tsx
 - CalendarCardProps [type] — core/src/components/ui/calendar-card.tsx
@@ -409,6 +422,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - ComputerField [type] — core/src/components/ui/agent/computer-use.tsx
 - ComputerUse [value] — core/src/components/ui/agent/computer-use.tsx
 - ComputerUseProps [type] — core/src/components/ui/agent/computer-use.tsx
+- ConfidenceGate [value] — core/src/components/ui/agent/confidence-gate.tsx
+- ConfidenceGateProps [type] — core/src/components/ui/agent/confidence-gate.tsx
 - ConfirmationDialog [value] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogColor [type] — core/src/components/ui/confirmation-dialog.tsx
 - ConfirmationDialogLayout [type] — core/src/components/ui/confirmation-dialog.tsx
@@ -619,9 +634,12 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - GuardrailSample [type] — core/src/components/ui/agent/guardrail-funnel.tsx
 - GuardrailStage [type] — core/src/components/ui/agent/guardrail-funnel.tsx
 - HalfDonutChart [value] — core/src/components/ui/charts/half-donut-chart.tsx
+- HandoffAgent [type] — core/src/components/ui/agent/handoff-request.tsx
 - HandoffPacket [type] — core/src/components/ui/agent/agent-handoff.tsx
 - HandoffRelay [value] — core/src/components/ui/agent/handoff-relay.tsx
 - HandoffRelayProps [type] — core/src/components/ui/agent/handoff-relay.tsx
+- HandoffRequest [value] — core/src/components/ui/agent/handoff-request.tsx
+- HandoffRequestProps [type] — core/src/components/ui/agent/handoff-request.tsx
 - HandoffStep [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
 - HandoffSwimlanes [value] — core/src/components/ui/agent/handoff-swimlanes.tsx
 - HandoffSwimlanesProps [type] — core/src/components/ui/agent/handoff-swimlanes.tsx
@@ -699,6 +717,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - LedgerEntry [type] — core/src/components/ui/agent/agent-governance.tsx
 - LedgerField [type] — core/src/components/ui/agent/agent-governance.tsx
 - LegacyCardTheme [type] — core/src/components/ui/card-utils.tsx
+- LensCall [type] — core/src/internal/tool-call-lens.ts
+- LensPeriod [type] — core/src/internal/tool-call-lens.ts
 - LineChartColor [type] — core/src/components/ui/line-chart-stat-card.tsx
 - LineChartStatCard [value] — core/src/components/ui/line-chart-stat-card.tsx
 - LineChartStatCardProps [type] — core/src/components/ui/line-chart-stat-card.tsx
@@ -719,7 +739,12 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - LoadingOverlay [value] — core/src/components/ui/feedback.tsx
 - LoadingProps [type] — core/src/components/ui/feedback.tsx
 - LoopVisit [type] — core/src/components/ui/agent/agent-loop.tsx
+- MailCompose [value] — core/src/components/ui/agent/mail-compose.tsx
+- MailComposeProps [type] — core/src/components/ui/agent/mail-compose.tsx
+- MailDraft [type] — core/src/components/ui/agent/mail-compose.tsx
+- MailPerson [type] — core/src/components/ui/agent/mail-compose.tsx
 - MailroomItem [type] — core/src/components/ui/agent/agent-mailroom.tsx
+- MailSegment [type] — core/src/components/ui/agent/mail-compose.tsx
 - MapCard [value] — core/src/components/ui/map-card.tsx
 - MapContinent [type] — core/src/components/ui/map-card.tsx
 - MapRegion [type] — core/src/components/ui/map-card.tsx
@@ -758,6 +783,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - MetroStop [type] — core/src/components/ui/agent/agent-metro-map.tsx
 - Modal [value] — core/src/components/ui/modal.tsx
 - ModalProps [type] — core/src/components/ui/modal.tsx
+- ModelCascade [value] — core/src/components/ui/agent/model-cascade.tsx
+- ModelCascadeProps [type] — core/src/components/ui/agent/model-cascade.tsx
 - ModelChoice [type] — core/src/components/ui/agent/model-picker.tsx
 - ModelEffort [type] — core/src/components/ui/agent/model-picker.tsx
 - ModelFit [value] — core/src/components/ui/agent/model-fit.tsx
@@ -947,6 +974,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - RoadmapTask [type] — core/src/components/ui/agent/agent-roadmap.tsx
 - RootCauseTree [value] — core/src/components/ui/agent/root-cause-tree.tsx
 - RootCauseTreeProps [type] — core/src/components/ui/agent/root-cause-tree.tsx
+- RoutingInput [type] — core/src/components/ui/agent/routing-parts.tsx
 - RoutingPolicy [type] — core/src/components/ui/agent/model-router.tsx
 - RunAllocation [type] — core/src/components/ui/agent/scheduled-runs.tsx
 - RunControls [value] — core/src/components/ui/agent/composer-parts.tsx
@@ -1035,6 +1063,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - StyledLink [value] — core/src/components/ui/link.tsx
 - SurfaceCard [value] — core/src/components/ui/surface-card.tsx
 - SurfaceCardPadding [type] — core/src/components/ui/surface-card.tsx
+- SwimlaneStep [type] — core/src/components/ui/agent/agent-swimlane-card.tsx
 - TabBar [value] — core/src/components/ui/tab-bar.tsx
 - TabBarColor [type] — core/src/components/ui/tab-bar.tsx
 - TabBarSurface [type] — core/src/components/ui/tab-bar.tsx
@@ -1127,6 +1156,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - ToolCall [value] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallGroup [value] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallGroupProps [type] — core/src/components/ui/agent/tool-call.tsx
+- ToolCallLens [value] — core/src/components/ui/agent/tool-call-lens.tsx
+- ToolCallLensProps [type] — core/src/components/ui/agent/tool-call-lens.tsx
 - ToolCallProps [type] — core/src/components/ui/agent/tool-call.tsx
 - ToolCallsNetwork [value] — core/src/components/ui/agent/tool-calls-network.tsx
 - ToolCallsNetworkProps [type] — core/src/components/ui/agent/tool-calls-network.tsx
@@ -1395,14 +1426,17 @@ Source: skills/aideui-skill/references/components/agent-activity-log.md
 ## AgentActivityLog (value)
 
 ```ts
-({ title, entries, onDecision, locale, className }: AgentActivityLogProps) => JSX.Element
+({ title, entries, streaming, action, onDecision, motion, locale, className }: AgentActivityLogProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
 | `entries` | 是 | `AgentLogEntry[]` |  |
+| `streaming` | 否 | `boolean \| undefined` |  |
+| `action` | 否 | `ReactNode` |  |
 | `onDecision` | 否 | `((id: string, choice: "approved" \| "deferred") => void) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -1412,7 +1446,10 @@ Source: skills/aideui-skill/references/components/agent-activity-log.md
 export type AgentActivityLogProps = {
   title: string;
   entries: AgentLogEntry[];
+  streaming?: boolean;
+  action?: ReactNode;
   onDecision?: (id: string, choice: "approved" | "deferred") => void;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -1430,7 +1467,12 @@ export type AgentLogEntry = {
   agent: string;
   text: string;
   time: string;
-  chip?: { label: string; href?: string };
+  chip?: { label: string; href?: string; icon?: ReactNode };
+  quote?: string;
+  result?: string;
+  status?: "running" | "done" | "failed";
+  /** Short description announced before the event. */
+  kind?: string;
   decision?: "pending" | "approved" | "deferred";
 };
 ```
@@ -1452,7 +1494,7 @@ Source: skills/aideui-skill/references/components/agent-board.md
 ## AgentBoard (value)
 
 ```ts
-({ agents, projects, outputs, onOpen, onReview, locale, className }: AgentBoardProps) => JSX.Element
+({ agents, projects, outputs, onOpen, highlight, onReview, locale, motion, className }: AgentBoardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -1461,8 +1503,10 @@ Source: skills/aideui-skill/references/components/agent-board.md
 | `projects` | 是 | `AgentBoardProject[]` |  |
 | `outputs` | 是 | `AgentBoardCard[]` |  |
 | `onOpen` | 否 | `((kind: "agent" \| "project" \| "output", id: string) => void) \| undefined` |  |
+| `highlight` | 否 | `{ kind: "agent" \| "project" \| "output"; id: string; } \| null \| undefined` | Pin a card and its path even when focus leaves the board. |
 | `onReview` | 否 | `((projectId: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentBoardCard (type)
@@ -1483,6 +1527,10 @@ export type AgentBoardProject = AgentBoardCard & {
   agentIds: string[];
   outputIds: string[];
   update: string;
+  /** Recent updates, oldest to newest, identified by author. */
+  activity?: string[];
+  /** Total including updates no longer in the recent history. */
+  updateCount?: number;
   /** Change to replay the project's connector animation. */
   revision?: string | number;
   needsReview?: boolean;
@@ -1497,8 +1545,11 @@ export type AgentBoardProps = {
   projects: AgentBoardProject[];
   outputs: AgentBoardCard[];
   onOpen?: (kind: "agent" | "project" | "output", id: string) => void;
+  /** Pin a card and its path even when focus leaves the board. */
+  highlight?: { kind: "agent" | "project" | "output"; id: string } | null;
   onReview?: (projectId: string) => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -1528,13 +1579,15 @@ export type AgentBranch = {
   start: number;
   end: number;
   tokens: number;
+  /** Optional timed work blocks. The original task remains the accessible summary. */
+  tasks?: { label: string; start: number; end: number; tokens?: number; failed?: boolean }[];
 };
 ```
 
 ## AgentBranches (value)
 
 ```ts
-({ title, lead, leadTokens, contextLimit, duration, elapsed, groups, locale, className }: AgentBranchesProps) => JSX.Element | null
+({ title, lead, leadTokens, contextLimit, duration, elapsed, groups, windowSeconds, loop, playing, onPlayingChange, onSeek, leadTasks, locale, className }: AgentBranchesProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -1546,6 +1599,12 @@ export type AgentBranch = {
 | `duration` | 是 | `number` |  |
 | `elapsed` | 是 | `number` |  |
 | `groups` | 是 | `AgentBranch[][]` | Each group forks together and rejoins when its last agent finishes. |
+| `windowSeconds` | 否 | `number \| undefined` | A trailing time window in seconds. Omit to show the complete run. |
+| `loop` | 否 | `boolean \| undefined` | Fill the leading edge of the timeline with the preceding cycle during replay. |
+| `playing` | 否 | `boolean \| undefined` |  |
+| `onPlayingChange` | 否 | `((playing: boolean) => void) \| undefined` |  |
+| `onSeek` | 否 | `((seconds: number) => void) \| undefined` |  |
+| `leadTasks` | 否 | `string[] \| undefined` | Labels for the lead segments before, between and after forks. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -1561,6 +1620,15 @@ export type AgentBranchesProps = {
   elapsed: number;
   /** Each group forks together and rejoins when its last agent finishes. */
   groups: AgentBranch[][];
+  /** A trailing time window in seconds. Omit to show the complete run. */
+  windowSeconds?: number;
+  /** Fill the leading edge of the timeline with the preceding cycle during replay. */
+  loop?: boolean;
+  playing?: boolean;
+  onPlayingChange?: (playing: boolean) => void;
+  onSeek?: (seconds: number) => void;
+  /** Labels for the lead segments before, between and after forks. */
+  leadTasks?: string[];
   locale?: AgentLocale;
   className?: string;
 };
@@ -1583,7 +1651,7 @@ Source: skills/aideui-skill/references/components/agent-code-block.md
 ## AgentCodeBlock (value)
 
 ```ts
-({ filename, lines, highlightLines, lineNumbers, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, className, }: { filename: string; lines?: string[]; highlightLines?: readonly number[]; lineNumbers?: boolean; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; className?: string; }) => JSX.Element
+({ filename, lines, highlightLines, lineNumbers, diff, view: controlledView, onViewChange, locale, codeLabel, diffLabel, copyLabel, copiedLabel, foldRanges, collapsedRangeIds, defaultCollapsedRangeIds, onCollapsedRangeIdsChange, motion, className, }: { filename: string; lines?: string[]; highlightLines?: readonly number[]; lineNumbers?: boolean; diff?: AgentCodeDiffRow[]; view?: "code" | "diff"; onViewChange?: (view: "code" | "diff") => void; locale?: "zh" | "en"; codeLabel?: string; diffLabel?: string; copyLabel?: string; copiedLabel?: string; foldRanges?: AgentCodeFoldRange[]; collapsedRangeIds?: string[]; defaultCollapsedRangeIds?: string[]; onCollapsedRangeIdsChange?: (ids: string[]) => void; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -1604,6 +1672,7 @@ Source: skills/aideui-skill/references/components/agent-code-block.md
 | `collapsedRangeIds` | 否 | `string[] \| undefined` |  |
 | `defaultCollapsedRangeIds` | 否 | `string[] \| undefined` |  |
 | `onCollapsedRangeIdsChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentCodeDiffRow (type)
@@ -1657,15 +1726,17 @@ Source: skills/aideui-skill/references/components/agent-consensus.md
 ## AgentConsensus (value)
 
 ```ts
-({ question, agents, options, rounds, locale, className }: AgentConsensusProps) => JSX.Element | null
+({ question, agents, options, rounds, autoPlay, loop, locale, className }: AgentConsensusProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `question` | 是 | `string` |  |
 | `agents` | 是 | `{ id: string; name: string; }[]` |  |
-| `options` | 是 | `{ id: string; name: string; hint?: string; }[]` |  |
+| `options` | 是 | `{ id: string; name: string; hint?: string; hintIcon?: ReactNode; }[]` |  |
 | `rounds` | 是 | `ConsensusVote[][]` |  |
+| `autoPlay` | 否 | `boolean \| undefined` | Reveal ballots in order. Manual round navigation stops playback. |
+| `loop` | 否 | `boolean \| undefined` | Restart automatic playback after holding the final result. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -1675,8 +1746,12 @@ Source: skills/aideui-skill/references/components/agent-consensus.md
 export type AgentConsensusProps = {
   question: string;
   agents: { id: string; name: string }[];
-  options: { id: string; name: string; hint?: string }[];
+  options: { id: string; name: string; hint?: string; hintIcon?: ReactNode }[];
   rounds: ConsensusVote[][];
+  /** Reveal ballots in order. Manual round navigation stops playback. */
+  autoPlay?: boolean;
+  /** Restart automatic playback after holding the final result. */
+  loop?: boolean;
   locale?: AgentLocale;
   className?: string;
 };
@@ -1690,8 +1765,9 @@ export type ConsensusVote = { agentId: string; optionId: string; reason: string 
 
 ## 选型
 
-- 比较多个助手的逐轮投票，查看改票与异议理由。
-- 票数超过全部助手一半才算多数，未投票的助手单独标出。点击助手查看理由。
+- 多位助手在同一组选项中投票时，用连线追踪每一票的去向。选择助手可查看当轮理由。
+- 票数超过全部助手的一半才算多数，未投票的助手也计入总人数。
+- 按轮次传入 `rounds`，用 `agentId` 和 `optionId` 关联助手与选项。设置 `autoPlay` 和 `loop` 可循环演示。手动切轮会停止自动播放。
 
 ---
 
@@ -1887,12 +1963,14 @@ Source: skills/aideui-skill/references/components/agent-conversation.md
 ## AgentMessage (value)
 
 ```ts
-({ role, children, name, avatar, time, actions, className }: AgentMessageProps) => JSX.Element
+({ role, children, name, avatar, time, actions, layout, motion, className }: AgentMessageProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `role` | 是 | `AgentMessageRole` |  |
+| `layout` | 否 | `"chat" \| "thread" \| undefined` | Thread keeps the author and time above each turn, including user messages. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `children` | 是 | `ReactNode` |  |
 | `name` | 否 | `string \| undefined` |  |
 | `avatar` | 否 | `ReactNode` |  |
@@ -1905,6 +1983,9 @@ Source: skills/aideui-skill/references/components/agent-conversation.md
 ```ts
 export type AgentMessageProps = {
   role: AgentMessageRole;
+  /** Thread keeps the author and time above each turn, including user messages. */
+  layout?: "chat" | "thread";
+  motion?: MotionPreference;
   children: ReactNode;
   name?: string;
   avatar?: ReactNode;
@@ -1924,7 +2005,7 @@ export type AgentMessageRole = "user" | "assistant";
 ## ArtifactCard (value)
 
 ```ts
-({ title, kind, meta, status, onOpen, onDownload, locale, labels, className }: ArtifactCardProps) => JSX.Element
+({ title, kind, meta, status, variant, expanded, controls, motion, onOpen, onDownload, locale, labels, className }: ArtifactCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -1933,6 +2014,10 @@ export type AgentMessageRole = "user" | "assistant";
 | `kind` | 否 | `ArtifactKind \| undefined` |  |
 | `meta` | 否 | `string \| undefined` | Short line under the title, e.g. "Markdown · 2.4 KB". |
 | `status` | 否 | `ArtifactStatus \| undefined` |  |
+| `variant` | 否 | `"row" \| "card" \| undefined` | Compact row for a group of outputs in a shared card. |
+| `expanded` | 否 | `boolean \| undefined` | For a host-rendered inline preview. Omit for external file actions. |
+| `controls` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `onOpen` | 否 | `(() => void) \| undefined` |  |
 | `onDownload` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `Locale \| undefined` |  |
@@ -1948,6 +2033,12 @@ export type ArtifactCardProps = {
   /** Short line under the title, e.g. "Markdown · 2.4 KB". */
   meta?: string;
   status?: ArtifactStatus;
+  /** Compact row for a group of outputs in a shared card. */
+  variant?: "card" | "row";
+  /** For a host-rendered inline preview. Omit for external file actions. */
+  expanded?: boolean;
+  controls?: string;
+  motion?: MotionPreference;
   onOpen?: () => void;
   onDownload?: () => void;
   locale?: Locale;
@@ -2000,7 +2091,7 @@ export type ConversationProps = {
 ## MessageActions (value)
 
 ```ts
-({ copyText, onRetry, retrying, reading, onReadChange, confirmReason, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
+({ copyText, onRetry, retrying, reading, readDisabled, onReadChange, confirmReason, onFeedback, feedback: controlled, versions, onEdit, feedbackReasons, feedbackDetailReason, onFeedbackReason, locale, labels, className }: MessageActionsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2010,12 +2101,14 @@ export type ConversationProps = {
 | `retrying` | 否 | `boolean \| undefined` |  |
 | `onReadChange` | 否 | `((reading: boolean) => void) \| undefined` | A controlled read-aloud action. The host owns playback. |
 | `reading` | 否 | `boolean \| undefined` |  |
+| `readDisabled` | 否 | `boolean \| undefined` |  |
 | `confirmReason` | 否 | `boolean \| undefined` | Wait for explicit submission instead of sending on first selection. |
 | `onFeedback` | 否 | `((value: MessageFeedback) => void) \| undefined` |  |
 | `feedback` | 否 | `MessageFeedback \| undefined` |  |
 | `versions` | 否 | `{ current: number; total: number; onChange: (index: number) => void; } \| undefined` | Regenerated replies: shows "2/3" with previous and next. `current` is 0-based. |
 | `onEdit` | 否 | `(() => void) \| undefined` | Edit and resend; usually on the user's message. |
 | `feedbackReasons` | 否 | `string[] \| undefined` | Offered after a thumbs down, e.g. ["没回答问题", "数据不对", "太长"]. |
+| `feedbackDetailReason` | 否 | `string \| undefined` | With confirmReason, this option accepts an optional comment appended to the submitted reason. |
 | `onFeedbackReason` | 否 | `((reason: string) => void) \| undefined` |  |
 | `locale` | 否 | `Locale \| undefined` |  |
 | `labels` | 否 | `Partial<Record<"next" \| "previous" \| "copy" \| "up" \| "down" \| "copied" \| "retry" \| "edit", string>> \| undefined` |  |
@@ -2032,6 +2125,7 @@ export type MessageActionsProps = {
   /** A controlled read-aloud action. The host owns playback. */
   onReadChange?: (reading: boolean) => void;
   reading?: boolean;
+  readDisabled?: boolean;
   /** Wait for explicit submission instead of sending on first selection. */
   confirmReason?: boolean;
   onFeedback?: (value: MessageFeedback) => void;
@@ -2042,6 +2136,8 @@ export type MessageActionsProps = {
   onEdit?: () => void;
   /** Offered after a thumbs down, e.g. ["没回答问题", "数据不对", "太长"]. */
   feedbackReasons?: string[];
+  /** With confirmReason, this option accepts an optional comment appended to the submitted reason. */
+  feedbackDetailReason?: string;
   onFeedbackReason?: (reason: string) => void;
   locale?: Locale;
   labels?: Partial<Record<"copy" | "copied" | "retry" | "up" | "down" | "edit" | "previous" | "next", string>>;
@@ -2100,7 +2196,7 @@ Source: skills/aideui-skill/references/components/agent-crew.md
 ## AgentCrew (value)
 
 ```ts
-({ projects, value, onChange, onSteer, handoff, locale, className }: AgentCrewProps) => JSX.Element | null
+({ projects, value, onChange, onSteer, handoff, locale, motion, className }: AgentCrewProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2109,8 +2205,9 @@ Source: skills/aideui-skill/references/components/agent-crew.md
 | `value` | 是 | `string` |  |
 | `onChange` | 是 | `(projectId: string) => void` |  |
 | `onSteer` | 否 | `((projectId: string, memberId: string, instruction: CrewInstruction) => void) \| undefined` |  |
-| `handoff` | 否 | `{ id: string; target: string; } \| undefined` | A new ID replays the handoff along the target member's incoming edge. |
+| `handoff` | 否 | `{ id: string; target: string; source?: string; } \| undefined` | A new ID replays the handoff. Specify a child as source for a return trip. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentCrewProps (type)
@@ -2121,9 +2218,10 @@ export type AgentCrewProps = {
   value: string;
   onChange: (projectId: string) => void;
   onSteer?: (projectId: string, memberId: string, instruction: CrewInstruction) => void;
-  /** A new ID replays the handoff along the target member's incoming edge. */
-  handoff?: { id: string; target: string };
+  /** A new ID replays the handoff. Specify a child as source for a return trip. */
+  handoff?: { id: string; target: string; source?: string };
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -2158,6 +2256,7 @@ export type CrewMember = Omit<TreeAgent, "children"> & {
   tools: string[];
   paused?: boolean;
   detail?: string;
+  model?: string;
   children?: CrewMember[];
 };
 ```
@@ -2170,8 +2269,9 @@ export type CrewProject = { id: string; title: string; root: CrewMember };
 
 ## 选型
 
-- 切换项目查看任务分工、占用与工具，在成员详情中补充指令或暂停任务。
-- 项目内成员 ID 唯一。收到交接事件时传入新事件 ID 与目标成员 ID。处理指令时同时核对项目与成员，暂停和继续由调用方回填。
+- 需要追踪谁分派了任务、谁回传了结果时，用团队树展示上下级关系。打开成员详情可查看工具用量、发送指令或暂停任务。
+- 同一项目内的成员 ID 必须唯一。每次交接使用新的 `handoff.id`，用 `source` 指定发起成员，用 `target` 指定接收成员。
+- 处理 `onSteer` 时同时核对项目与成员，并将暂停或继续后的状态写回 `projects`。
 
 ---
 
@@ -2185,7 +2285,7 @@ Source: skills/aideui-skill/references/components/agent-cursors.md
 ## AgentCursors (value)
 
 ```ts
-({ title, suggestions, layout, preview, onAccept, locale, className }: AgentCursorsProps) => JSX.Element
+({ title, suggestions, layout, preview, renderDocument, renderTable, onReject, onAccept, locale, className }: AgentCursorsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2194,6 +2294,9 @@ Source: skills/aideui-skill/references/components/agent-cursors.md
 | `suggestions` | 是 | `CursorSuggestion[]` |  |
 | `layout` | 否 | `"document" \| "table" \| undefined` |  |
 | `preview` | 否 | `ReactNode` |  |
+| `renderDocument` | 否 | `((edit: (id: string) => ReactNode) => ReactNode) \| undefined` | Place each suggestion at the text it edits by calling edit(id) in the document. |
+| `renderTable` | 否 | `((edit: (id: string) => ReactNode) => ReactNode) \| undefined` | Render anchored changes inside cells while retaining native table semantics and scrolling. |
+| `onReject` | 否 | `((id: string) => void) \| undefined` |  |
 | `onAccept` | 否 | `((ids: string[]) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -2206,6 +2309,11 @@ export type AgentCursorsProps = {
   suggestions: CursorSuggestion[];
   layout?: "document" | "table";
   preview?: ReactNode;
+  /** Place each suggestion at the text it edits by calling edit(id) in the document. */
+  renderDocument?: (edit: (id: string) => ReactNode) => ReactNode;
+  /** Render anchored changes inside cells while retaining native table semantics and scrolling. */
+  renderTable?: (edit: (id: string) => ReactNode) => ReactNode;
+  onReject?: (id: string) => void;
   onAccept?: (ids: string[]) => void;
   locale?: AgentLocale;
   className?: string;
@@ -2224,13 +2332,20 @@ export type CursorSuggestion = {
   before: string;
   after: string;
   accepted?: boolean;
+  rejected?: boolean;
+  activity?: string;
+  /** Optional playback fraction. Zero waits, one leaves a reviewable edit. */
+  progress?: number;
+  /** Inline note on the original text. Resolving it preserves the text. An empty original displays a comment pin in anchored layouts. */
+  commentOnly?: boolean;
 };
 ```
 
 ## 选型
 
-- 在文档或表格中展示多位助手的逐字建议、费用和批注。
-- 按建议 ID 采纳，切换布局时由调用方保留采纳结果。
+- 多位助手同时编辑文档或表格时，可在原文旁核对修改建议、批注和费用。
+- 在 `renderDocument` 或 `renderTable` 中调用 `edit(id)`，将建议放到对应的段落或单元格。播放中可用 `progress` 表示输入进度。
+- `onAccept` 接收建议 ID 数组，`onReject` 接收单个 ID。切换布局时根据 ID 保留已经采纳或拒绝的结果。
 
 ---
 
@@ -2269,7 +2384,7 @@ export type AgentDiffRow = {
 ## AgentDiffTable (value)
 
 ```ts
-({ title, locale, columns, rows, applyLabel, appliedLabel, onApply, toggleHint, formatApplyLabel, formatAppliedLabel, className, }: { title: string; locale?: "zh" | "en"; columns: AgentDiffColumn[]; rows: AgentDiffRow[]; applyLabel?: string; appliedLabel?: string; onApply?: (includedIds: string[]) => void; toggleHint?: string; formatApplyLabel?: (count: number) => string; formatAppliedLabel?: (count: number) => string; className?: string; }) => JSX.Element
+({ title, locale, columns, rows, applyLabel, appliedLabel, onApply, toggleHint, formatApplyLabel, formatAppliedLabel, motion, className, }: { title: string; locale?: "zh" | "en"; columns: AgentDiffColumn[]; rows: AgentDiffRow[]; applyLabel?: string; appliedLabel?: string; onApply?: (includedIds: string[]) => void; toggleHint?: string; formatApplyLabel?: (count: number) => string; formatAppliedLabel?: (count: number) => string; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2284,6 +2399,7 @@ export type AgentDiffRow = {
 | `toggleHint` | 否 | `string \| undefined` |  |
 | `formatApplyLabel` | 否 | `((count: number) => string) \| undefined` | Format the complete button text, including count and pluralization. |
 | `formatAppliedLabel` | 否 | `((count: number) => string) \| undefined` | Format the complete completion text, including count. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ---
@@ -2298,7 +2414,7 @@ Source: skills/aideui-skill/references/components/agent-finder.md
 ## AgentFinder (value)
 
 ```ts
-({ title, entries, onAction, description, locale, className }: AgentFinderProps) => JSX.Element
+({ title, entries, onAction, description, locale, motion, className }: AgentFinderProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2308,6 +2424,7 @@ Source: skills/aideui-skill/references/components/agent-finder.md
 | `onAction` | 否 | `((entry: FinderEntry, action: "pause" \| "restart" \| "retry" \| "remove") => void) \| undefined` |  |
 | `description` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentFinderProps (type)
@@ -2319,6 +2436,7 @@ export type AgentFinderProps = {
   onAction?: (entry: FinderEntry, action: "pause" | "restart" | "retry" | "remove") => void;
   description?: string;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -2330,6 +2448,10 @@ export type FinderEntry = {
   id: string;
   name: string;
   tokens: number;
+  cost?: number;
+  model?: string;
+  /** Fraction from 0 to 1 when completion is known. */
+  progress?: number;
   status: "done" | "running" | "failed" | "paused";
 } & ({ kind: "agent"; children: FinderEntry[] } | { kind: "call"; input: string; output: string });
 ```
@@ -2343,6 +2465,9 @@ export type FinderEntry = {
 | `id` | 必填 | `string` |  |
 | `name` | 必填 | `string` |  |
 | `tokens` | 必填 | `number` |  |
+| `cost` | 选填 | `number \| undefined` |  |
+| `model` | 选填 | `string \| undefined` |  |
+| `progress` | 选填 | `number \| undefined` | Fraction from 0 to 1 when completion is known. |
 | `status` | 必填 | `"done" \| "failed" \| "running" \| "paused"` |  |
 | `kind` | 必填 | `"agent"` |  |
 | `children` | 必填 | `FinderEntry[]` |  |
@@ -2354,6 +2479,9 @@ export type FinderEntry = {
 | `id` | 必填 | `string` |  |
 | `name` | 必填 | `string` |  |
 | `tokens` | 必填 | `number` |  |
+| `cost` | 选填 | `number \| undefined` |  |
+| `model` | 选填 | `string \| undefined` |  |
+| `progress` | 选填 | `number \| undefined` | Fraction from 0 to 1 when completion is known. |
 | `status` | 必填 | `"done" \| "failed" \| "running" \| "paused"` |  |
 | `kind` | 必填 | `"call"` |  |
 | `input` | 必填 | `string` |  |
@@ -2361,8 +2489,9 @@ export type FinderEntry = {
 
 ## 选型
 
-- 像浏览文件夹一样查找子助手和工具调用，快速查看请求与返回内容。
-- 名称筛选限当前目录，统计包含后代。条目 ID 全局唯一，令牌用量传自身消耗，避免重复计算。
+- 如果已知任务名称，先在当前目录搜索。需要比较任务进度、模型和用量时，切换到列表视图。
+- 单击进入助手目录，或打开工具调用查看请求和返回结果。键盘操作时，用方向键移动焦点，按空格预览。
+- 每个条目的 ID 必须全局唯一。`progress` 取 0 到 1，`tokens` 只填条目自身用量。目录会自动汇总下级用量。
 
 ---
 
@@ -2376,7 +2505,7 @@ Source: skills/aideui-skill/references/components/agent-findings.md
 ## AgentCheck (type)
 
 ```ts
-export type AgentCheck = { id: string; name: string; task: string; completed: number; total: number };
+export type AgentCheck = { id: string; name: string; task: string; completed: number; total: number; icon?: ReactNode; model?: string };
 ```
 
 ## AgentFinding (type)
@@ -2395,34 +2524,42 @@ export type AgentFinding = {
 ## AgentFindings (value)
 
 ```ts
-({ agents, findings, limit, locale, className }: AgentFindingsProps) => JSX.Element
+({ agents, findings, title, onOpen, limit, locale, motion, className }: AgentFindingsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `agents` | 是 | `AgentCheck[]` |  |
+| `title` | 否 | `string \| undefined` |  |
+| `onOpen` | 否 | `((finding: AgentFinding) => void) \| undefined` | Receive the opened finding in place of the default detail dialog. |
 | `findings` | 是 | `AgentFinding[]` | Newest first. Counts include findings outside the visible feed. |
 | `limit` | 否 | `number \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 
 ## AgentFindingsProps (type)
 
 ```ts
 export type AgentFindingsProps = {
   agents: AgentCheck[];
+  title?: string;
+  /** Receive the opened finding in place of the default detail dialog. */
+  onOpen?: (finding: AgentFinding) => void;
   /** Newest first. Counts include findings outside the visible feed. */
   findings: AgentFinding[];
   limit?: number;
   locale?: AgentLocale;
   className?: string;
+  motion?: MotionPreference;
 };
 ```
 
 ## 选型
 
-- 汇总多位助手的检查进度、告警和最新发现。
-- 按时间倒序传入发现，列表显示上限不影响告警总数。
+- 多位助手同时检查同一个项目时，先看总进度和严重告警，再选择助手查看对应的发现。
+- 按时间从新到旧传入 `findings`，用 `agentId` 关联检查助手。`limit` 只控制显示条数，筛选不会改变全部告警的统计。
+- 默认点击发现会打开详情。若需要跳转到代码或自定义处理流程，传入 `onOpen`。
 
 ---
 
@@ -2436,7 +2573,7 @@ Source: skills/aideui-skill/references/components/agent-flame-graph.md
 ## AgentFlameGraph (value)
 
 ```ts
-({ title, root, onRetry, locale, className }: AgentFlameGraphProps) => JSX.Element
+({ title, root, onRetry, locale, motion, className }: AgentFlameGraphProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2445,6 +2582,7 @@ Source: skills/aideui-skill/references/components/agent-flame-graph.md
 | `root` | 是 | `FlameSpan` |  |
 | `onRetry` | 否 | `((span: FlameSpan) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentFlameGraphProps (type)
@@ -2455,6 +2593,7 @@ export type AgentFlameGraphProps = {
   root: FlameSpan;
   onRetry?: (span: FlameSpan) => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -2466,17 +2605,22 @@ export type FlameSpan = {
   id: string;
   label: string;
   ms: number;
+  /** Milliseconds from the start of the parent span. Only used by the time axis. */
+  startMs?: number;
   tokens: number;
   cost: number;
   failed?: boolean;
+  kind?: "agent" | "model" | "tool";
+  running?: boolean;
   children?: FlameSpan[];
 };
 ```
 
 ## 选型
 
-- 用 `AgentFlameGraph` 查看调用树。`root` 的每个节点使用唯一 id，ms、tokens、cost 均包含子调用。
-- 点击色块放大，点击路径返回上层。搜索的占比按当前视图宽度计算，命中父子节点只算一次。失败节点由 `onRetry` 请求重试。
+- 要定位慢调用或高成本步骤，先切换耗时、用量或费用，再选择色块放大分支。沿上方路径返回父级。
+- 每个调用节点使用唯一的 `id`。`ms`、`tokens` 和 `cost` 均包含子调用。搜索占比按当前视图计算，父子同时命中时只统计一次。
+- 放大失败的调用后，可通过 `onRetry` 请求重试。由调用方把新的运行状态写回调用树。
 
 ---
 
@@ -2490,14 +2634,17 @@ Source: skills/aideui-skill/references/components/agent-fleet.md
 ## AgentFleet (value)
 
 ```ts
-({ agents, onAnswer, onTaskAction, locale, className }: AgentFleetProps) => JSX.Element
+({ agents, defaultAgentId, cycleMs, onAnswer, onTaskAction, motion: preference, locale, className }: AgentFleetProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `agents` | 是 | `FleetAgent[]` |  |
+| `defaultAgentId` | 否 | `string \| undefined` |  |
+| `cycleMs` | 否 | `number \| undefined` | Milliseconds between lead changes. Selecting a lead stops rotation. |
 | `onTaskAction` | 否 | `((id: string, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` |  |
 | `onAnswer` | 否 | `((id: string) => void) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -2506,8 +2653,12 @@ Source: skills/aideui-skill/references/components/agent-fleet.md
 ```ts
 export type AgentFleetProps = {
   agents: FleetAgent[];
+  defaultAgentId?: string;
+  /** Milliseconds between lead changes. Selecting a lead stops rotation. */
+  cycleMs?: number;
   onTaskAction?: (id: string, action: "approve" | "reject" | "retry" | "dismiss") => void;
   onAnswer?: (id: string) => void;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -2522,7 +2673,10 @@ export type FleetAgent = {
   name: string;
   model: string;
   task: string;
-  status: "running" | "needs-you" | "done" | "failed";
+  status: "running" | "needs-you" | "done" | "failed" | "queued";
+  avatar?: ReactNode;
+  tools?: ReactNode[];
+  steps?: string[];
   cost: number;
   duration: number;
   taskCount?: number;
@@ -2532,8 +2686,8 @@ export type FleetAgent = {
 
 ## 选型
 
-- 按负责人汇总团队状态与费用，切换查看子助手分工并回复待处理问题。
-- 每个节点使用全局唯一 ID，费用只传本节点消耗，避免重复汇总。
+- 按负责人查看子助手的任务和费用，处理待确认或失败的任务。
+- 每个助手使用唯一 ID。费用只传该助手自身消耗，父级会汇总下属费用。
 
 ---
 
@@ -2547,7 +2701,7 @@ Source: skills/aideui-skill/references/components/agent-flowchart.md
 ## AgentFlowchart (value)
 
 ```ts
-({ locale, title, nodes, edges, selectedId: controlledId, onSelect, kindLabels, selectedLabel, nextLabel, className, }: { title?: string; locale?: "zh" | "en"; nodes: AgentFlowNode[]; edges?: AgentFlowEdge[]; selectedId?: string; onSelect?: (id: string) => void; kindLabels?: Partial<Record<AgentFlowNode["kind"], string>>; selectedLabel?: string; nextLabel?: string; className?: string; }) => JSX.Element
+({ locale, title, nodes, edges, selectedId: controlledId, onSelect, kindLabels, selectedLabel, nextLabel, action, note, renderInsert, motion, className, }: { title?: string; locale?: "zh" | "en"; nodes: AgentFlowNode[]; edges?: AgentFlowEdge[]; selectedId?: string; onSelect?: (id: string) => void; kindLabels?: Partial<Record<AgentFlowNode["kind"], string>>; selectedLabel?: string; nextLabel?: string; action?: ReactNode; note?: ReactNode; renderInsert?: (after: AgentFlowNode, before?: AgentFlowNode) => ReactNode; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2561,6 +2715,10 @@ Source: skills/aideui-skill/references/components/agent-flowchart.md
 | `kindLabels` | 否 | `Partial<Record<AgentFlowKind, string>> \| undefined` |  |
 | `selectedLabel` | 否 | `string \| undefined` |  |
 | `nextLabel` | 否 | `string \| undefined` |  |
+| `action` | 否 | `ReactNode` | Optional controls alongside the workflow title. |
+| `note` | 否 | `ReactNode` | Optional run summary to display alongside the current selection. |
+| `renderInsert` | 否 | `((after: AgentFlowNode, before?: AgentFlowNode) => ReactNode) \| undefined` | An insertion control between two steps or at the end of a branch. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentFlowEdge (type)
@@ -2587,6 +2745,12 @@ export type AgentFlowNode = {
   kind: AgentFlowKind;
   title: string;
   body?: string;
+  detail?: string;
+  icon?: ReactNode;
+  /** Terminal branch label. Put branch steps after the common sequence. */
+  branch?: string;
+  status?: "ready" | "running" | "passed" | "skipped";
+  elapsed?: string;
   x?: number;
   y?: number;
 };
@@ -2604,17 +2768,20 @@ Source: skills/aideui-skill/references/components/agent-governance.md
 ## AgentCheckpoints (value)
 
 ```ts
-({ checkpoints, currentId, onRewind, title, locale, size, className }: AgentCheckpointsProps) => JSX.Element
+({ checkpoints, task, cost, currentId, onRewind, title, locale, size, motion: preference, className }: AgentCheckpointsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `checkpoints` | 是 | `Checkpoint[]` |  |
+| `task` | 否 | `string \| undefined` | Task name and a formatted cumulative cost, when available. |
+| `cost` | 否 | `string \| undefined` |  |
 | `currentId` | 否 | `string \| undefined` |  |
 | `onRewind` | 否 | `((id: string) => void) \| undefined` | Go back to this point; the next attempt branches from it. |
 | `title` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentCheckpointsProps (type)
@@ -2622,12 +2789,16 @@ Source: skills/aideui-skill/references/components/agent-governance.md
 ```ts
 export type AgentCheckpointsProps = {
   checkpoints: Checkpoint[];
+  /** Task name and a formatted cumulative cost, when available. */
+  task?: string;
+  cost?: string;
   currentId?: string;
   /** Go back to this point; the next attempt branches from it. */
   onRewind?: (id: string) => void;
   title?: ReactNode;
   locale?: AgentLocale;
   size?: "md" | "sm";
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -2635,7 +2806,7 @@ export type AgentCheckpointsProps = {
 ## AutonomyAction (type)
 
 ```ts
-export type AutonomyAction = { id: string; label: string; icon?: ReactNode; risk: "low" | "medium" | "high" };
+export type AutonomyAction = { detail?: string; id: string; label: string; icon?: ReactNode; risk: "low" | "medium" | "high" };
 ```
 
 ## AutonomyLevel (type)
@@ -2647,11 +2818,16 @@ export type AutonomyLevel = "ask" | "balanced" | "auto";
 ## AutonomySelector (value)
 
 ```ts
-({ value, onChange, actions, title, locale, size, className }: AutonomySelectorProps) => JSX.Element
+({ value, onChange, motion: preference, pinned, defaultPinned, onPinnedChange, subtitle, actions, title, locale, size, className }: AutonomySelectorProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `pinned` | 否 | `string[] \| undefined` |  |
+| `defaultPinned` | 否 | `string[] \| undefined` |  |
+| `onPinnedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
+| `subtitle` | 否 | `ReactNode` |  |
 | `value` | 是 | `AutonomyLevel` |  |
 | `onChange` | 是 | `(value: AutonomyLevel) => void` |  |
 | `actions` | 否 | `AutonomyAction[] \| undefined` | Example actions, sorted by what this level lets the agent do on its own. |
@@ -2664,6 +2840,11 @@ export type AutonomyLevel = "ask" | "balanced" | "auto";
 
 ```ts
 export type AutonomySelectorProps = {
+  motion?: MotionPreference;
+  pinned?: string[];
+  defaultPinned?: string[];
+  onPinnedChange?: (ids: string[]) => void;
+  subtitle?: ReactNode;
   value: AutonomyLevel;
   onChange: (value: AutonomyLevel) => void;
   /** Example actions, sorted by what this level lets the agent do on its own. */
@@ -2678,7 +2859,7 @@ export type AutonomySelectorProps = {
 ## ChangeLedger (value)
 
 ```ts
-({ entries, title, onUndo, onRedo, locale, motion, size, className }: ChangeLedgerProps) => JSX.Element
+({ entries, title, onUndo, onRedo, locale, motion: preference, size, className }: ChangeLedgerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2712,6 +2893,14 @@ export type ChangeLedgerProps = {
 
 ```ts
 export type Checkpoint = {
+  /** Small tool or source mark beside the checkpoint. */
+  icon?: ReactNode;
+  /** Number of files changed at this step. */
+  files?: number;
+  failed?: boolean;
+  stopped?: boolean;
+  /** Marks the first checkpoint in a new attempt. */
+  attempt?: number;
   id: string;
   label: string;
   detail?: string;
@@ -2732,6 +2921,7 @@ export type LedgerEntry = {
   title: string;
   /** Where, e.g. "账号管理" or a record number. */
   target?: string;
+  icon?: ReactNode;
   fields?: LedgerField[];
   time?: string;
   /** Who made it, e.g. the agent's name. */
@@ -2750,9 +2940,10 @@ export type LedgerField = { label: string; before?: string; after: string };
 
 ## 选型
 
-- 智能体改过的数据和撤销 → `ChangeLedger`。用 `dependsOn` 描述依赖，标记为 `irreversible` 的记录会保留，撤销回调只接收可撤销项。
+- 用 `ChangeLedger` 对比改动前后的内容。用 `dependsOn` 声明依赖，`onUndo` 分别接收选中项 ID 和需要一起撤销的后续项 ID。已发送的邮件等无法收回的操作应标记为 `irreversible`。
 - 回到某一步重来 → `AgentCheckpoints`
 - 智能体能自己做多少 → `AutonomySelector`。高风险动作在三档中都需要确认。
+- 方向键切换自主程度。锁定操作后，即使切到自动执行也要先询问。用 pinned 与 onPinnedChange 保存锁定项。
 
 不要用：
 - 单次确认 → `Approval`
@@ -2769,7 +2960,7 @@ Source: skills/aideui-skill/references/components/agent-graph.md
 ## AgentGraph (value)
 
 ```ts
-({ nodes, connections, event, callsPerMinute, cost, onReview, locale, className }: AgentGraphProps) => JSX.Element
+({ nodes, connections, event, callsPerMinute, cost, onReview, onInspect, motion, locale, className }: AgentGraphProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -2780,8 +2971,10 @@ Source: skills/aideui-skill/references/components/agent-graph.md
 | `callsPerMinute` | 否 | `number \| undefined` |  |
 | `cost` | 否 | `string \| undefined` |  |
 | `onReview` | 否 | `((id: string) => void) \| undefined` |  |
+| `onInspect` | 否 | `((id?: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 
 ## AgentGraphNode (type)
 
@@ -2796,6 +2989,13 @@ export type AgentGraphNode = {
   x: number;
   y: number;
   needsYou?: boolean;
+  status?: "idle" | "working" | "done" | "error";
+  activity?: string;
+  /** Metrics for this node alone. Network totals stay in the header. */
+  cost?: string;
+  callsPerMinute?: number;
+  /** Play the exit while the caller retains this node for another 420ms. */
+  leaving?: boolean;
 };
 ```
 
@@ -2810,15 +3010,72 @@ export type AgentGraphProps = {
   callsPerMinute?: number;
   cost?: string;
   onReview?: (id: string) => void;
+  onInspect?: (id?: string) => void;
   locale?: AgentLocale;
   className?: string;
+  motion?: MotionPreference;
 };
 ```
 
 ## 选型
 
-- 查看助手、工具和用户之间的调用与返回，定位等待确认的助手。
-- 坐标用百分比表示。每次请求或返回传入新的事件编号和方向，确认操作由调用方处理。
+- 沿连线追踪调用和返回，查看助手在等谁确认、哪一步失败。
+- 节点位置用画布宽高的百分比表示。每次调用或返回都要更新事件 ID，即使连续调用同一个工具。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-group.md
+
+# agent-group
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-group.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentGroup (value)
+
+```ts
+({ title, lead, members, message, expanded, defaultExpanded, onExpandedChange, locale, motion, className }: AgentGroupProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `lead` | 是 | `Identity` |  |
+| `members` | 是 | `AgentGroupMember[]` |  |
+| `message` | 否 | `{ from: string; to: string; text: string; } \| undefined` |  |
+| `expanded` | 否 | `boolean \| undefined` |  |
+| `defaultExpanded` | 否 | `boolean \| undefined` |  |
+| `onExpandedChange` | 否 | `((expanded: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentGroupMember (type)
+
+```ts
+export type AgentGroupMember = Identity & {
+  id: string;
+  task: string;
+  status: "queued" | "working" | "done" | "error";
+};
+```
+
+## AgentGroupProps (type)
+
+```ts
+export type AgentGroupProps = {
+  title: string;
+  lead: Identity;
+  members: AgentGroupMember[];
+  message?: { from: string; to: string; text: string };
+  expanded?: boolean;
+  defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
 
 ---
 
@@ -2832,15 +3089,18 @@ Source: skills/aideui-skill/references/components/agent-handoff.md
 ## AgentHandoff (value)
 
 ```ts
-({ agents, transfers, waiting, onAssign, locale, className }: AgentHandoffProps) => JSX.Element | null
+({ agents, transfers, waiting, compactQueue, onAssign, onRestore, motion: preference, locale, className }: AgentHandoffProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `agents` | 是 | `{ id: string; name: string; model: string; role: string; task?: string; cost?: string; }[]` |  |
+| `agents` | 是 | `{ id: string; name: string; model: string; role: string; task?: string; activity?: string; cost?: string; }[]` |  |
 | `waiting` | 否 | `{ id: string; title: string; }[] \| undefined` |  |
+| `compactQueue` | 否 | `boolean \| undefined` | Place the assignment list inside the first agent’s task disclosure. |
 | `onAssign` | 否 | `((taskId: string, agentId: string) => void) \| undefined` |  |
+| `onRestore` | 否 | `((packetId: string, item: string) => void) \| undefined` |  |
 | `transfers` | 是 | `{ from: string; to: string; packets: HandoffPacket[]; }[]` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -2848,10 +3108,14 @@ Source: skills/aideui-skill/references/components/agent-handoff.md
 
 ```ts
 export type AgentHandoffProps = {
-  agents: { id: string; name: string; model: string; role: string; task?: string; cost?: string }[];
+  agents: { id: string; name: string; model: string; role: string; task?: string; activity?: string; cost?: string }[];
   waiting?: { id: string; title: string }[];
+  /** Place the assignment list inside the first agent’s task disclosure. */
+  compactQueue?: boolean;
   onAssign?: (taskId: string, agentId: string) => void;
+  onRestore?: (packetId: string, item: string) => void;
   transfers: { from: string; to: string; packets: HandoffPacket[] }[];
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -2866,13 +3130,70 @@ export type HandoffPacket = {
   /** Content offered and actually received by the next agent. */
   sent: string[];
   received: string[];
+  status?: string;
+  passing?: boolean;
 };
 ```
 
 ## 选型
 
-- 对照相邻助手发出的材料和实际收到的材料，展开查看缺失项。
-- 每个交接包使用唯一编号。以条目名称逐项核对，不推断内容含义。
+- 沿交接顺序核对发出和收到的材料，找出漏传项并补发。
+- 每个交接包使用唯一 ID。按名称逐项比对材料，补发成功后更新接收方的清单。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-island.md
+
+# agent-island
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-island.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentIsland (value)
+
+```ts
+({ name, label, motion, steps, status, elapsed, progress, summary, open, defaultOpen, onOpenChange, onPauseChange, onStop, locale, className }: AgentIslandProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `name` | 是 | `string` |  |
+| `label` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `steps` | 是 | `{ id: string; label: string; detail?: string; icon?: ReactNode; }[]` |  |
+| `status` | 否 | `"error" \| "done" \| "stopped" \| "working" \| "paused" \| undefined` |  |
+| `elapsed` | 否 | `number \| undefined` |  |
+| `progress` | 否 | `number \| undefined` |  |
+| `summary` | 否 | `string \| undefined` |  |
+| `open` | 否 | `boolean \| undefined` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `onPauseChange` | 否 | `((paused: boolean) => void) \| undefined` |  |
+| `onStop` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentIslandProps (type)
+
+```ts
+export type AgentIslandProps = {
+  name: string;
+  label?: string;
+  motion?: MotionPreference;
+  steps: { id: string; label: string; detail?: string; icon?: ReactNode }[];
+  status?: "working" | "paused" | "done" | "stopped" | "error";
+  elapsed?: number;
+  progress?: number;
+  summary?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onPauseChange?: (paused: boolean) => void;
+  onStop?: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
 
 ---
 
@@ -2897,21 +3218,25 @@ export type AgentIssue = {
   status: string;
   time: string;
   pullRequest?: { label: string; href: string };
+  diff?: { added: number; removed: number };
 };
 ```
 
 ## AgentIssueStack (value)
 
 ```ts
-({ issues, variant, onChange, locale, className }: AgentIssueStackProps) => JSX.Element
+({ issues, variant, defaultAutoPlay, onChange, onOpen, locale, motion: preference, className }: AgentIssueStackProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `issues` | 是 | `AgentIssue[]` |  |
 | `variant` | 否 | `"stack" \| "cycle" \| undefined` |  |
+| `defaultAutoPlay` | 否 | `boolean \| undefined` | Start rotating automatically. Users can also start or stop rotation manually. |
 | `onChange` | 否 | `((id: string) => void) \| undefined` |  |
+| `onOpen` | 否 | `((issue: AgentIssue) => void) \| undefined` | Show local change details instead of navigating to the pull request. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentIssueStackProps (type)
@@ -2920,16 +3245,21 @@ export type AgentIssue = {
 export type AgentIssueStackProps = {
   issues: AgentIssue[];
   variant?: "stack" | "cycle";
+  /** Start rotating automatically. Users can also start or stop rotation manually. */
+  defaultAutoPlay?: boolean;
   onChange?: (id: string) => void;
+  /** Show local change details instead of navigating to the pull request. */
+  onOpen?: (issue: AgentIssue) => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
 
 ## 选型
 
-- 用堆叠或循环视图逐条核对问题、影响人数、关联变更和处理进度。
-- 适合逐条浏览。需要筛选、批量操作时选用表格。
+- 逐条查看问题、影响人数和处理进度，切换到循环视图可预览前后两条。
+- 用 stack 手动翻页，用 cycle 连续浏览。需要筛选或批量处理时选用表格。
 
 ---
 
@@ -2943,18 +3273,22 @@ Source: skills/aideui-skill/references/components/agent-loop.md
 ## AgentLoop (value)
 
 ```ts
-({ title, stages, visits, returns, artifacts, complete, locale, className }: AgentLoopProps) => JSX.Element | null
+({ title, subtitle, actions, stages, visits, returns, artifacts, onInspect, complete, locale, motion, className }: AgentLoopProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
-| `stages` | 是 | `{ id: string; name: string; icon?: ReactNode; }[]` |  |
+| `subtitle` | 否 | `string \| undefined` |  |
+| `actions` | 否 | `ReactNode` |  |
+| `stages` | 是 | `{ id: string; name: string; icon?: ReactNode; model?: string; tools?: string[]; }[]` |  |
 | `visits` | 是 | `LoopVisit[]` | Ordered visits through the current stage, including repeated visits. |
 | `returns` | 是 | `{ from: string; to: string; reason: string; }[]` |  |
-| `artifacts` | 是 | `{ id: string; name: string; stageId: string; preview: ReactNode; detail: string; }[]` |  |
+| `artifacts` | 是 | `{ id: string; name: string; stageId: string; preview: ReactNode; detail: string; status?: "pending" \| "pass" \| "fail"; kind?: string; icon?: ReactNode; }[]` |  |
+| `onInspect` | 否 | `((opened: boolean) => void) \| undefined` |  |
 | `complete` | 否 | `boolean \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentLoopProps (type)
@@ -2962,13 +3296,17 @@ Source: skills/aideui-skill/references/components/agent-loop.md
 ```ts
 export type AgentLoopProps = {
   title: string;
-  stages: { id: string; name: string; icon?: ReactNode }[];
+  subtitle?: string;
+  actions?: ReactNode;
+  stages: { id: string; name: string; icon?: ReactNode; model?: string; tools?: string[] }[];
   /** Ordered visits through the current stage, including repeated visits. */
   visits: LoopVisit[];
   returns: { from: string; to: string; reason: string }[];
-  artifacts: { id: string; name: string; stageId: string; preview: ReactNode; detail: string }[];
+  artifacts: { id: string; name: string; stageId: string; preview: ReactNode; detail: string; status?: "pending" | "pass" | "fail"; kind?: string; icon?: ReactNode }[];
+  onInspect?: (opened: boolean) => void;
   complete?: boolean;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -2981,13 +3319,15 @@ export type LoopVisit = {
   task: string;
   tokens: number;
   seconds: number;
+  /** Fraction of this visit completed, from zero to one. */
+  progress?: number;
 };
 ```
 
 ## 选型
 
-- 展示每一步的执行与返工次数，查看各阶段产生的交付物。
-- 按执行顺序传入每次访问，回退到前序阶段会增加轮次。交付物预览应使用非交互内容。
+- 查看每轮返工的原因和耗时，逐项核对构建日志、页面截图与检查结果。
+- 按执行顺序传入 visits，重复进入同一阶段也要保留。用 returns 关联退回原因和目标阶段。交付物缩略图使用非交互内容。
 
 ---
 
@@ -3001,15 +3341,18 @@ Source: skills/aideui-skill/references/components/agent-mailroom.md
 ## AgentMailroom (value)
 
 ```ts
-({ items, teams, movedId, onAssign, locale, className }: AgentMailroomProps) => JSX.Element
+({ items, teams, movedId, onAssign, controls, onInspectChange, motion, locale, className }: AgentMailroomProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `items` | 是 | `MailroomItem[]` |  |
-| `teams` | 是 | `{ id: string; name: string; }[]` |  |
+| `teams` | 是 | `{ id: string; name: string; additionalCount?: number; }[]` |  |
+| `controls` | 否 | `ReactNode` |  |
+| `onInspectChange` | 否 | `((open: boolean) => void) \| undefined` |  |
 | `movedId` | 否 | `string \| undefined` | Most recently moved item, used to animate the delivery path. |
 | `onAssign` | 否 | `((itemId: string, teamId: string) => void) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -3018,10 +3361,13 @@ Source: skills/aideui-skill/references/components/agent-mailroom.md
 ```ts
 export type AgentMailroomProps = {
   items: MailroomItem[];
-  teams: { id: string; name: string }[];
+  teams: { id: string; name: string; additionalCount?: number }[];
+  controls?: ReactNode;
+  onInspectChange?: (open: boolean) => void;
   /** Most recently moved item, used to animate the delivery path. */
   movedId?: string;
   onAssign?: (itemId: string, teamId: string) => void;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -3038,13 +3384,18 @@ export type MailroomItem = {
   status: "inbox" | "reading" | "review" | "assigned";
   teamId?: string;
   reason?: string;
+  agent?: string;
+  age?: string;
+  message?: string;
+  /** Set during the brief delivery stage while the item is still on the dispatcher. */
+  delivering?: boolean;
 };
 ```
 
 ## 选型
 
-- 将邮件、聊天和工单分到对应团队，无法判断的消息交给你选择。
-- 由调用方提供分类结果和队列状态。选择待判断的消息后可手动分派，未找到接收团队的消息仍保留在待判断区。
+- 跟踪邮件、聊天和工单的分派过程，查看分派依据，手动处理去向不明的消息。
+- 由调用方维护队列和分类结果。收到 onAssign 后更新对应消息的接收团队。没有匹配团队时，将消息留在待判断区。
 
 ---
 
@@ -3058,7 +3409,7 @@ Source: skills/aideui-skill/references/components/agent-metro-map.md
 ## AgentMetroMap (value)
 
 ```ts
-({ title, stops, lines, onDecision, locale, motion, className }: AgentMetroMapProps) => JSX.Element
+({ title, stops: rawStops, lines: rawLines, onDecision, locale, motion, className }: AgentMetroMapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3088,7 +3439,16 @@ export type AgentMetroMapProps = {
 ## MetroLine (type)
 
 ```ts
-export type MetroLine = { id: string; label: string; stops: string[]; running?: boolean };
+export type MetroLine = {
+  id: string;
+  label: string;
+  model?: string;
+  stops: string[];
+  running?: boolean;
+  /** Current stop ID. Without it a running line advances automatically. */
+  at?: string;
+  idle?: boolean;
+};
 ```
 
 ## MetroStop (type)
@@ -3101,6 +3461,7 @@ export type MetroStop = {
   y: number;
   below?: boolean;
   detail?: string;
+  side?: "left" | "right" | "above-left" | "above-right";
   status?: "waiting" | "approved" | "rejected";
 };
 ```
@@ -3109,6 +3470,7 @@ export type MetroStop = {
 
 - 用 `AgentMetroMap` 展示智能体交接。站点坐标按百分比传入，线路按先后顺序引用站点 id，多个线路共享的站点代表交接。
 - `running` 控制列车动画。待审批站点通过 `onDecision` 通知宿主，审批结果以宿主返回的状态为准。
+- 用 `at` 指定线路当前所在的站点。不同线路交接时复用同一个站点编号，便于在站点详情中核对各条线路的进度。
 
 ---
 
@@ -3122,7 +3484,7 @@ Source: skills/aideui-skill/references/components/agent-monitor.md
 ## AgentMonitor (value)
 
 ```ts
-({ name, model, cost, completed, total, run, onAction, locale, className }: AgentMonitorProps) => JSX.Element
+({ name, model, cost, completed, total, run, onAction, onRetry, visibleSteps, summary, elapsedMs, onInspect, locale, motion, className }: AgentMonitorProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3132,9 +3494,15 @@ Source: skills/aideui-skill/references/components/agent-monitor.md
 | `cost` | 是 | `number` |  |
 | `completed` | 是 | `MonitorStep[]` |  |
 | `total` | 是 | `number` |  |
-| `run` | 是 | `{ status: "running" \| "paused"; step: MonitorStep; } \| { status: "approval"; step: MonitorStep; command: string; } \| { status: "done" \| "cancelled"; }` |  |
+| `visibleSteps` | 否 | `number \| undefined` |  |
+| `summary` | 否 | `string \| undefined` |  |
+| `elapsedMs` | 否 | `number \| undefined` |  |
+| `onInspect` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `onRetry` | 否 | `(() => void) \| undefined` |  |
+| `run` | 是 | `{ status: "running" \| "paused"; step: MonitorStep; } \| { status: "approval"; step: MonitorStep; command: string; } \| { status: "done" \| "cancelled" \| "failed" \| "idle"; }` |  |
 | `onAction` | 否 | `((action: "pause" \| "resume" \| "cancel" \| "approve" \| "reject") => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentMonitorProps (type)
@@ -3146,11 +3514,17 @@ export type AgentMonitorProps = {
   cost: number;
   completed: MonitorStep[];
   total: number;
+  visibleSteps?: number;
+  summary?: string;
+  elapsedMs?: number;
+  onInspect?: (open: boolean) => void;
+  onRetry?: () => void;
   run: { status: "running" | "paused"; step: MonitorStep }
     | { status: "approval"; step: MonitorStep; command: string }
-    | { status: "done" | "cancelled" };
+    | { status: "done" | "cancelled" | "failed" | "idle" };
   onAction?: (action: "pause" | "resume" | "cancel" | "approve" | "reject") => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -3158,13 +3532,14 @@ export type AgentMonitorProps = {
 ## MonitorStep (type)
 
 ```ts
-export type MonitorStep = { id: string; title: string; icon?: ReactNode; duration: number };
+export type MonitorStep = { id: string; title: string; icon?: ReactNode; duration: number; detail?: string; failed?: boolean };
 ```
 
 ## 选型
 
 - 查看助手当前步骤、用时和费用，展开工具日志，在执行前核准具体命令。
 - 由宿主维护毫秒耗时和运行状态，批准回调只表示用户意图，执行前由宿主核验命令与权限。
+- 用 `visibleSteps` 限制卡片内的近期记录数，完整历史仍传给 `completed`。用 `elapsedMs` 传入本次运行的总耗时，单步耗时写在 `duration` 中。
 
 ---
 
@@ -3178,20 +3553,22 @@ Source: skills/aideui-skill/references/components/agent-observe.md
 ## AgentLanes (value)
 
 ```ts
-({ lanes, blocks, now, duration, onDecision, onSelect, title, locale, size, className }: AgentLanesProps) => JSX.Element
+({ lanes, blocks, now, duration, windowControls, onDecision, onSelect, title, locale, size, motion, className }: AgentLanesProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `lanes` | 是 | `{ id: string; name: string; model?: string; icon?: ReactNode; }[]` |  |
 | `blocks` | 是 | `LaneBlock[]` |  |
-| `now` | 是 | `number` | Milliseconds since the start of the window. |
-| `duration` | 否 | `number \| undefined` | Optional fixed timeline window in milliseconds. |
+| `now` | 是 | `number` | Milliseconds since the run began. |
+| `duration` | 否 | `number \| undefined` | Fixed timeline window in milliseconds. It follows now once the run exceeds this duration. |
+| `windowControls` | 否 | `ReactNode` |  |
 | `onDecision` | 否 | `((id: string, approved: boolean) => void) \| undefined` |  |
 | `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
 | `title` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentLanesProps (type)
@@ -3200,15 +3577,17 @@ Source: skills/aideui-skill/references/components/agent-observe.md
 export type AgentLanesProps = {
   lanes: { id: string; name: string; model?: string; icon?: ReactNode }[];
   blocks: LaneBlock[];
-  /** Milliseconds since the start of the window. */
+  /** Milliseconds since the run began. */
   now: number;
-  /** Optional fixed timeline window in milliseconds. */
+  /** Fixed timeline window in milliseconds. It follows now once the run exceeds this duration. */
   duration?: number;
+  windowControls?: ReactNode;
   onDecision?: (id: string, approved: boolean) => void;
   onSelect?: (id: string) => void;
   title?: ReactNode;
   locale?: AgentLocale;
   size?: "md" | "sm";
+  motion?: import("../../../lib/motion").MotionPreference;
   className?: string;
 };
 ```
@@ -3216,12 +3595,16 @@ export type AgentLanesProps = {
 ## AgentTree (value)
 
 ```ts
-({ root, selectedId, onSelect, onAction, layout, currency, locale, className }: AgentTreeProps) => JSX.Element
+(props: AgentTreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `motion` | 否 | `MotionPreference \| undefined` | Motion preference for the branching tree layout. |
 | `root` | 是 | `TreeAgent` |  |
+| `collapsed` | 否 | `string[] \| undefined` |  |
+| `defaultCollapsed` | 否 | `string[] \| undefined` |  |
+| `onCollapsedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
 | `layout` | 否 | `"list" \| "tree" \| undefined` |  |
 | `onAction` | 否 | `((agent: TreeAgent, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` |  |
 | `selectedId` | 否 | `string \| undefined` |  |
@@ -3234,7 +3617,12 @@ export type AgentLanesProps = {
 
 ```ts
 export type AgentTreeProps = {
+  /** Motion preference for the branching tree layout. */
+  motion?: import("../../../lib/motion").MotionPreference;
   root: TreeAgent;
+  collapsed?: string[];
+  defaultCollapsed?: string[];
+  onCollapsedChange?: (ids: string[]) => void;
   layout?: "list" | "tree";
   onAction?: (agent: TreeAgent, action: "approve" | "reject" | "retry" | "dismiss") => void;
   selectedId?: string;
@@ -3281,6 +3669,14 @@ export type ContextSegmentKind = "system" | "tools" | "memory" | "files" | "chat
 | `variant` | 否 | `"inline" \| "card" \| "matrix" \| undefined` | inline: a small ring for the composer toolbar that opens the breakdown. |
 | `compacting` | 否 | `boolean \| undefined` | Highlight the conversation during asynchronous compaction. |
 | `model` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` | Disable matrix transitions and animated numbers for static previews. |
+| `matrixCells` | 否 | `number \| undefined` |  |
+| `matrixColumns` | 否 | `number \| undefined` |  |
+| `filesOpen` | 否 | `boolean \| undefined` | Control matrix file disclosure, or omit for native disclosure state. |
+| `onFilesOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `warnAt` | 否 | `number \| undefined` |  |
+| `savedTokens` | 否 | `number \| undefined` |  |
+| `toolbar` | 否 | `ReactNode` |  |
 | `onNewChat` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
@@ -3304,6 +3700,16 @@ export type ContextUsageProps = {
   /** Highlight the conversation during asynchronous compaction. */
   compacting?: boolean;
   model?: string;
+  /** Disable matrix transitions and animated numbers for static previews. */
+  motion?: import("../../../lib/motion").MotionPreference;
+  matrixCells?: number;
+  matrixColumns?: number;
+  /** Control matrix file disclosure, or omit for native disclosure state. */
+  filesOpen?: boolean;
+  onFilesOpenChange?: (open: boolean) => void;
+  warnAt?: number;
+  savedTokens?: number;
+  toolbar?: ReactNode;
   onNewChat?: () => void;
   locale?: AgentLocale;
   size?: "md" | "sm";
@@ -3320,7 +3726,9 @@ export type LaneBlock = {
   /** Id of the upstream block that handed this task over. */
   fromId?: string;
   title: string;
-  /** Milliseconds from the start of the window. */
+  description?: ReactNode;
+  tools?: ReactNode;
+  /** Milliseconds since the run began. */
   start: number;
   /** Omit while it is still running; it then grows to `now`. */
   end?: number;
@@ -3334,6 +3742,8 @@ export type LaneBlock = {
 export type TraceSpan = {
   id: string;
   name: string;
+  detail?: string;
+  icon?: ReactNode;
   kind: "llm" | "tool" | "agent" | "other";
   /** Milliseconds from the start of the run. */
   start: number;
@@ -3349,12 +3759,13 @@ export type TraceSpan = {
 ## TraceWaterfall (value)
 
 ```ts
-({ spans, windowMs, now, selectedId, onSelect, title, currency, locale, size, className }: TraceWaterfallProps) => JSX.Element
+({ spans, defaultCollapsed, windowMs, now, selectedId, onSelect, title, currency, locale, size, className }: TraceWaterfallProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `spans` | 是 | `TraceSpan[]` |  |
+| `defaultCollapsed` | 否 | `string[] \| undefined` | Initially fold these spans while keeping their descendants in totals. |
 | `windowMs` | 否 | `number \| undefined` | Optional sliding time window in milliseconds. |
 | `now` | 否 | `number \| undefined` | Milliseconds since the start, for spans still running. |
 | `selectedId` | 否 | `string \| undefined` |  |
@@ -3370,6 +3781,8 @@ export type TraceSpan = {
 ```ts
 export type TraceWaterfallProps = {
   spans: TraceSpan[];
+  /** Initially fold these spans while keeping their descendants in totals. */
+  defaultCollapsed?: string[];
   /** Optional sliding time window in milliseconds. */
   windowMs?: number;
   /** Milliseconds since the start, for spans still running. */
@@ -3398,6 +3811,8 @@ export type TreeAgent = {
   activity?: string;
   cost?: number;
   duration?: number;
+  avatar?: ReactNode;
+  toolMarks?: ReactNode[];
   children?: TreeAgent[];
 };
 ```
@@ -3411,6 +3826,7 @@ export type TreeAgentStatus = "running" | "waiting" | "done" | "failed" | "idle"
 ## 选型
 
 - 上下文占用和压缩 → `ContextUsage`。用 `variant="matrix"` 查看各类占用格，逐个移出文件。压缩期间传入 `compacting`，完成后更新对话的 tokens。
+- `ContextUsage` 的矩阵模式默认按 36 列显示 216 格。展开文件组可移出允许移除的文件。压缩后传入 `savedTokens` 显示节省量。
 - 一次运行的耗时和花费 → `TraceWaterfall`
 - 多智能体分工 → `AgentTree`；时间线 → `AgentLanes`
 
@@ -3425,6 +3841,8 @@ export type TreeAgentStatus = "running" | "waiting" | "done" | "failed" | "idle"
 
 `AgentTree` 默认用列表展示。使用 `layout="tree"` 查看横向分支，费用包含后代节点。传入 `detail` 展示详情，使用 `onAction` 处理待确认节点的批准与拒绝、失败节点的重试与忽略。业务状态由宿主回传。
 
+- 树形布局在宽度不足 560px 时缩进排列。collapsed 和 onCollapsedChange 用于控制分支折叠，顶部汇总包含已收起的子节点。
+
 ---
 
 Source: skills/aideui-skill/references/components/agent-ops.md
@@ -3437,12 +3855,15 @@ Source: skills/aideui-skill/references/components/agent-ops.md
 ## AgentInbox (value)
 
 ```ts
-({ view, tasks, title, onApprove, onReject, onRetry, onOpen, locale, motion, size, className }: AgentInboxProps) => JSX.Element
+({ view, tasks, defaultOpenId, expandedId, onExpandedChange, title, onApprove, onReject, onRetry, onOpen, locale, motion, size, className }: AgentInboxProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `view` | 否 | `"list" \| "board" \| undefined` | Board groups tasks by state. List keeps the status filters. |
+| `view` | 否 | `"list" \| "board" \| "grouped" \| undefined` | Board groups tasks by state. List keeps the status filters. |
+| `defaultOpenId` | 否 | `string \| undefined` |  |
+| `expandedId` | 否 | `string \| null \| undefined` | Set to null to collapse all task details in controlled mode. |
+| `onExpandedChange` | 否 | `((id: string \| null) => void) \| undefined` |  |
 | `tasks` | 是 | `InboxTask[]` |  |
 | `title` | 否 | `ReactNode` |  |
 | `onApprove` | 否 | `((id: string) => void) \| undefined` |  |
@@ -3459,7 +3880,11 @@ Source: skills/aideui-skill/references/components/agent-ops.md
 ```ts
 export type AgentInboxProps = {
   /** Board groups tasks by state. List keeps the status filters. */
-  view?: "list" | "board";
+  view?: "list" | "board" | "grouped";
+  defaultOpenId?: string;
+  /** Set to null to collapse all task details in controlled mode. */
+  expandedId?: string | null;
+  onExpandedChange?: (id: string | null) => void;
   tasks: InboxTask[];
   title?: ReactNode;
   onApprove?: (id: string) => void;
@@ -3483,6 +3908,7 @@ export type AgentTaskState = "running" | "needs-you" | "failed" | "done";
 
 ```ts
 export type AwayItem = {
+  busy?: boolean;
   id: string;
   title: string;
   kind: "needs-you" | "failed" | "done";
@@ -3495,16 +3921,20 @@ export type AwayItem = {
 ## AwaySummary (value)
 
 ```ts
-({ awayFor, items, limit, onDismiss, locale, size, className }: AwaySummaryProps) => JSX.Element
+({ awayFor, items, collapsed, defaultCollapsed, onCollapsedChange, limit, onDismiss, locale, motion, size, className }: AwaySummaryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `collapsed` | 否 | `boolean \| undefined` |  |
+| `defaultCollapsed` | 否 | `boolean \| undefined` |  |
+| `onCollapsedChange` | 否 | `((collapsed: boolean) => void) \| undefined` |  |
 | `awayFor` | 是 | `number` | How long the user was away, in milliseconds. |
 | `items` | 是 | `AwayItem[]` |  |
 | `limit` | 否 | `number \| undefined` | Initially show this many items in priority order. |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -3512,6 +3942,9 @@ export type AwayItem = {
 
 ```ts
 export type AwaySummaryProps = {
+  collapsed?: boolean;
+  defaultCollapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
   /** How long the user was away, in milliseconds. */
   awayFor: number;
   items: AwayItem[];
@@ -3519,6 +3952,7 @@ export type AwaySummaryProps = {
   limit?: number;
   onDismiss?: () => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   size?: "md" | "sm";
   className?: string;
 };
@@ -3539,18 +3973,23 @@ export type InboxTask = {
   summary?: string;
   /** The last few things it did, shown when the row opens. */
   recent?: string[];
+  model?: string;
+  searches?: number;
+  toolCalls?: number;
+  recentTimes?: string[];
 };
 ```
 
 ## RunningNow (value)
 
 ```ts
-({ tasks, onOpen, onPausedChange, onOpenTasks, locale, className }: RunningNowProps) => JSX.Element | null
+({ tasks, defaultOpen, onOpen, onPausedChange, onOpenTasks, locale, className }: RunningNowProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `tasks` | 是 | `(InboxTask & { paused?: boolean; step?: number; total?: number; })[]` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
 | `onPausedChange` | 否 | `((id: string, paused: boolean) => void) \| undefined` |  |
 | `onOpenTasks` | 否 | `(() => void) \| undefined` |  |
 | `onOpen` | 否 | `((id: string) => void) \| undefined` |  |
@@ -3562,6 +4001,7 @@ export type InboxTask = {
 ```ts
 export type RunningNowProps = {
   tasks: (InboxTask & { paused?: boolean; step?: number; total?: number })[];
+  defaultOpen?: boolean;
   onPausedChange?: (id: string, paused: boolean) => void;
   onOpenTasks?: () => void;
   onOpen?: (id: string) => void;
@@ -3572,9 +4012,11 @@ export type RunningNowProps = {
 
 ## 选型
 
-- 后台任务列表或按状态分栏的看板（`view="board"`）（批准、驳回、重试）→ `AgentInbox`
+- 用 `AgentInbox` 展示后台任务。board 按状态分栏，grouped 按状态纵向分组，list 显示筛选后的任务。
+- 处理批准、驳回和重试后，更新对应任务的状态和处理记录。
 - 顶栏的运行状态 → `RunningNow`
 - 用户回来时的摘要 → `AwaySummary`。limit 控制初始条数，优先显示待确认和失败记录。
+- 按 Esc 或点击“知道了”折叠摘要。再次打开时焦点会回到先前的操作。通过 collapsed 和 onCollapsedChange 控制折叠状态。
 
 不要用：
 - 一次对话里的步骤 → `AgentTrail`
@@ -3591,15 +4033,17 @@ Source: skills/aideui-skill/references/components/agent-org-chart.md
 ## AgentOrgChart (value)
 
 ```ts
-({ title, root, onEscalate, onResolve, locale, className }: AgentOrgChartProps) => JSX.Element
+({ title, root, onEscalate, onResolve, onInspectChange, motion, locale, className }: AgentOrgChartProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
 | `root` | 是 | `OrgPerson` |  |
+| `onInspectChange` | 否 | `((open: boolean) => void) \| undefined` |  |
 | `onResolve` | 否 | `((agentId: string, reply?: string) => void) \| undefined` |  |
 | `onEscalate` | 否 | `((agentId: string, ownerId: string) => void) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -3609,8 +4053,10 @@ Source: skills/aideui-skill/references/components/agent-org-chart.md
 export type AgentOrgChartProps = {
   title: string;
   root: OrgPerson;
+  onInspectChange?: (open: boolean) => void;
   onResolve?: (agentId: string, reply?: string) => void;
   onEscalate?: (agentId: string, ownerId: string) => void;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -3619,7 +4065,7 @@ export type AgentOrgChartProps = {
 ## OrgAssistant (type)
 
 ```ts
-export type OrgAssistant = { id: string; name: string; model: string; status: "working" | "idle" | "waiting"; request?: string };
+export type OrgAssistant = { id: string; name: string; model: string; status: "working" | "idle" | "waiting"; request?: string; task?: string; tools?: string[]; agents?: OrgAssistant[] };
 ```
 
 ## OrgPerson (type)
@@ -3632,6 +4078,7 @@ export type OrgPerson = { id: string; name: string; role: string; avatar?: strin
 
 - 查看团队汇报关系和助手归属，将等待处理的事项转交给负责人。
 - 每个助手挂在直接负责人的 agents 下。转交时回传助手和负责人的编号，由业务端处理通知。
+- 人员之间的汇报关系写入 `reports`。使用 `onResolve` 接收助手编号和可选回复，并由宿主更新对应助手的状态。
 
 ---
 
@@ -3657,7 +4104,7 @@ export type AgentConflict = {
 ## AgentOverlapMap (value)
 
 ```ts
-({ title, agents, conflicts, locale, className }: AgentOverlapMapProps) => JSX.Element
+({ title, agents, conflicts, locale, motion: preference, className }: AgentOverlapMapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3665,6 +4112,7 @@ export type AgentConflict = {
 | `title` | 是 | `ReactNode` |  |
 | `agents` | 是 | `OverlapAgent[]` |  |
 | `conflicts` | 是 | `AgentConflict[]` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -3675,6 +4123,7 @@ export type AgentOverlapMapProps = {
   title: ReactNode;
   agents: OverlapAgent[];
   conflicts: AgentConflict[];
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -3683,7 +4132,7 @@ export type AgentOverlapMapProps = {
 ## OverlapAgent (type)
 
 ```ts
-export type OverlapAgent = { id: string; name: string; model: string; side: "left" | "right" };
+export type OverlapAgent = { id: string; name: string; model: string; logo?: ReactNode; side: "left" | "right" };
 ```
 
 ## 选型
@@ -3730,7 +4179,7 @@ Source: skills/aideui-skill/references/components/agent-panel.md
 | `onDeleteSession` | 否 | `((id: string) => void) \| undefined` |  |
 | `onPinSession` | 否 | `((id: string, pinned: boolean) => void) \| undefined` |  |
 | `notice` | 否 | `ReactNode` | Above the composer: errors, attachments, notices. |
-| `composer` | 是 | `ReactNode \| { locale?: "zh" \| "en"; motion?: MotionPreference; replyTo?: ComposerReply; onCancelReply?: () => void; attachments?: ReactNode; hasAttachments?: boolean; voiceState?: ComposerVoiceState; voiceLevel?: number; onVoiceStart?: () => void; onVoiceEnd?: () => void; onVoiceCancel?: () => void; quickActions?: ChatInputBarQuickAction[]; quickActionsLabel?: string; hasMessages?: boolean; defaultQuickActionsOpen?: boolean; removeQuickActionLabel?: string; onQuickActionChange?: (action: ChatInputBarQuickAction \| null) => void; commands?: ComposerCommand[]; commandsLabel?: string; emptyCommandsLabel?: string; connectedLabel?: string; onDictate?: () => void; dictateLabel?: string; toolsMenuLabel?: string; permissions?: ComposerModel[]; permission?: string; onPermissionChange?: (id: string) => void; permissionMenuLabel?: string; color?: AccentColor; status?: ComposerStatus; onStop?: () => void; stopLabel?: string; stoppingLabel?: string; models?: ComposerModel[]; model?: string; onModelChange?: (id: string) => void; modelMenuLabel?: string; placeholder?: string; value?: string; onChange?: (value: string) => void; onSend?: (message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void; className?: string; multiline?: boolean; rows?: number; toggles?: ChatInputBarToggle[]; sendLabel?: string; showAttachment?: boolean; onAttach?: () => void; attachLabel?: string; sendOnEnter?: boolean; disabled?: boolean; sendDisabled?: boolean; inputLabel?: string; clearOnSend?: boolean; density?: "default" \| "compact"; sources?: ComposerSource[]; selectedSources?: ComposerSource[]; defaultSelectedSources?: ComposerSource[]; onSourcesChange?: (sources: ComposerSource[]) => void; removeSourceLabel?: string; sourcesLabel?: string; emptySourcesLabel?: string; }` | ChatInputBar props, or your own composer. Quick-action cards (`quickActions`) open on an empty chat and fold once it has messages. |
+| `composer` | 是 | `ReactNode \| { locale?: "zh" \| "en"; motion?: MotionPreference; replyTo?: ComposerReply; onCancelReply?: () => void; attachments?: ReactNode; hasAttachments?: boolean; voiceState?: ComposerVoiceState; voiceLevel?: number; onVoiceStart?: () => void; onVoiceEnd?: () => void; onVoiceCancel?: () => void; quickActions?: ChatInputBarQuickAction[]; quickActionsLabel?: string; hasMessages?: boolean; defaultQuickActionsOpen?: boolean; removeQuickActionLabel?: string; onQuickActionChange?: (action: ChatInputBarQuickAction \| null) => void; commands?: ComposerCommand[]; commandsLabel?: string; emptyCommandsLabel?: string; connectedLabel?: string; onDictate?: () => void; dictateLabel?: string; toolsMenuLabel?: string; permissions?: (ComposerModel & { alert?: boolean; description?: string; icon?: ReactNode; })[]; permission?: string; onPermissionChange?: (id: string) => void; permissionMenuLabel?: string; color?: AccentColor; status?: ComposerStatus; onStop?: () => void; stopLabel?: string; stoppingLabel?: string; models?: (ComposerModel & { icon?: ReactNode; })[]; model?: string; onModelChange?: (id: string) => void; modelMenuLabel?: string; placeholder?: string; value?: string; onChange?: (value: string) => void; onSend?: (message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void; className?: string; workspaceFooter?: ReactNode; workspaceActions?: (ChatInputBarToggle & { heading?: string; description?: string; })[]; workspaceDictation?: ReactNode; dangerPermission?: string; multiline?: boolean; rows?: number; toggles?: ChatInputBarToggle[]; sendLabel?: string; showAttachment?: boolean; onAttach?: () => void; attachLabel?: string; sendOnEnter?: boolean; disabled?: boolean; sendDisabled?: boolean; inputLabel?: string; clearOnSend?: boolean; density?: "default" \| "compact"; sources?: ComposerSource[]; selectedSources?: ComposerSource[]; defaultSelectedSources?: ComposerSource[]; onSourcesChange?: (sources: ComposerSource[]) => void; removeSourceLabel?: string; sourcesLabel?: string; emptySourcesLabel?: string; }` | ChatInputBar props, or your own composer. Quick-action cards (`quickActions`) open on an empty chat and fold once it has messages. |
 
 ## AgentPanelProps (type)
 
@@ -3871,7 +4320,7 @@ export type AgentMessagePart =
 ## AgentParts (value)
 
 ```ts
-({ parts, status, renderTool, onOpenFile, onToolApproval, locale, size, className }: AgentPartsProps) => JSX.Element
+({ parts, status, renderTool, toolMeta, motion, onOpenFile, onToolApproval, pendingApprovalId, locale, size, className }: AgentPartsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3879,8 +4328,11 @@ export type AgentMessagePart =
 | `parts` | 是 | `AgentMessagePart[]` |  |
 | `status` | 否 | `"error" \| "streaming" \| "ready" \| "submitted" \| undefined` | `useChat` status; "streaming" keeps the last text part animating. |
 | `renderTool` | 否 | `Record<string, (part: AgentToolPart) => ReactNode> \| undefined` | Generative UI: render a tool result with your own component, keyed by tool name. Return null to fall back. |
+| `toolMeta` | 否 | `Record<string, { icon?: ReactNode; summary?: string; duration?: number; }> \| undefined` | Optional card presentation keyed by toolCallId. Duration is in milliseconds. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `onOpenFile` | 否 | `((part: { url: string; filename?: string; mediaType: string; }) => void) \| undefined` |  |
 | `onToolApproval` | 否 | `((response: AgentToolApprovalResponse) => void) \| undefined` | Answer a tool approval request; pass `addToolApprovalResponse` from `useChat`. Without it the request shows as waiting. |
+| `pendingApprovalId` | 否 | `string \| undefined` | Lock only the request whose decision is currently being submitted. |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` | sm suits side panels: 14px answer text, tool calls as a plain list that folds once they finish. |
 | `className` | 否 | `string \| undefined` |  |
@@ -3894,9 +4346,14 @@ export type AgentPartsProps = {
   status?: "submitted" | "streaming" | "ready" | "error";
   /** Generative UI: render a tool result with your own component, keyed by tool name. Return null to fall back. */
   renderTool?: Record<string, (part: AgentToolPart) => ReactNode>;
+  /** Optional card presentation keyed by toolCallId. Duration is in milliseconds. */
+  toolMeta?: Record<string, { icon?: ReactNode; summary?: string; duration?: number }>;
+  motion?: MotionPreference;
   onOpenFile?: (part: { url: string; filename?: string; mediaType: string }) => void;
   /** Answer a tool approval request; pass `addToolApprovalResponse` from `useChat`. Without it the request shows as waiting. */
   onToolApproval?: (response: AgentToolApprovalResponse) => void;
+  /** Lock only the request whose decision is currently being submitted. */
+  pendingApprovalId?: string;
   locale?: "zh" | "en";
   /** sm suits side panels: 14px answer text, tool calls as a plain list that folds once they finish. */
   size?: "md" | "sm";
@@ -3956,7 +4413,7 @@ Source: skills/aideui-skill/references/components/agent-queue.md
 ## AgentQueue (value)
 
 ```ts
-({ title, jobs, workers, maxWorkers, paused, onReplay, onPausedChange, onWorkersChange, depth, throughput, waitP95, locale, motion, className }: AgentQueueProps) => JSX.Element
+({ title, workerNames, workerIcons, limitedFor, limitedHistory, jobs, workers, maxWorkers, paused, onReplay, onCancel, onMoveToFront, onPausedChange, onWorkersChange, depth, throughput, waitP95, locale, motion, className }: AgentQueueProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -3964,9 +4421,15 @@ Source: skills/aideui-skill/references/components/agent-queue.md
 | `title` | 是 | `ReactNode` |  |
 | `jobs` | 是 | `AgentQueueJob[]` |  |
 | `workers` | 是 | `number` |  |
+| `workerNames` | 否 | `string[] \| undefined` |  |
+| `workerIcons` | 否 | `ReactNode[] \| undefined` |  |
+| `limitedFor` | 否 | `number \| undefined` |  |
+| `limitedHistory` | 否 | `boolean[] \| undefined` |  |
 | `maxWorkers` | 否 | `number \| undefined` |  |
 | `paused` | 是 | `boolean` |  |
 | `onReplay` | 否 | `(() => void) \| undefined` |  |
+| `onCancel` | 否 | `((id: string) => void) \| undefined` |  |
+| `onMoveToFront` | 否 | `((id: string) => void) \| undefined` |  |
 | `onPausedChange` | 是 | `(paused: boolean) => void` |  |
 | `onWorkersChange` | 是 | `(workers: number) => void` |  |
 | `depth` | 是 | `number[]` |  |
@@ -3984,9 +4447,16 @@ export type AgentQueueJob = {
   title: string;
   status: "waiting" | "running" | "done" | "failed";
   high?: boolean;
+  kind?: "tool" | "model";
   worker?: number;
   progress?: number;
   detail?: string;
+  seconds?: number;
+  waited?: number;
+  attempt?: number;
+  maxAttempts?: number;
+  source?: string;
+  icon?: ReactNode;
 };
 ```
 
@@ -3997,9 +4467,15 @@ export type AgentQueueProps = {
   title: ReactNode;
   jobs: AgentQueueJob[];
   workers: number;
+  workerNames?: string[];
+  workerIcons?: ReactNode[];
+  limitedFor?: number;
+  limitedHistory?: boolean[];
   maxWorkers?: number;
   paused: boolean;
   onReplay?: () => void;
+  onCancel?: (id:string) => void;
+  onMoveToFront?: (id:string) => void;
   onPausedChange: (paused: boolean) => void;
   onWorkersChange: (workers: number) => void;
   depth: number[];
@@ -4016,6 +4492,7 @@ export type AgentQueueProps = {
 - 用 `AgentQueue` 展示并发作业，单个智能体的待办排序可用 `AgentTaskQueue`。
 - 使用稳定的作业 id，工作位编号从 1 开始，progress 范围为 0 到 100。throughput 为每分钟作业数，waitP95 以秒为单位。
 - 高优先级作业在排队列优先显示。暂停和并发调整由宿主执行，点击作业可跟踪其最终状态。
+- 暂停时停止分配新作业，已开始的作业可以继续完成。`onMoveToFront` 只处理等待中的作业，`onCancel` 可取消排队或执行中的作业。宿主更新队列和计数后再回传。
 
 ---
 
@@ -4029,7 +4506,7 @@ Source: skills/aideui-skill/references/components/agent-recap.md
 ## AgentRecap (value)
 
 ```ts
-({ start, end, events, onAction, locale, className }: AgentRecapProps) => JSX.Element
+({ start, end, events, onAction, motion, locale, className }: AgentRecapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4039,6 +4516,7 @@ Source: skills/aideui-skill/references/components/agent-recap.md
 | `events` | 是 | `RecapEvent[]` |  |
 | `onAction` | 否 | `((id: string, action: "approve" \| "retry" \| "undo") => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentRecapProps (type)
@@ -4050,6 +4528,7 @@ export type AgentRecapProps = {
   events: RecapEvent[];
   onAction?: (id: string, action: "approve" | "retry" | "undo") => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -4063,6 +4542,13 @@ export type RecapEvent = {
   detail: string;
   icon?: ReactNode;
   time: string;
+  dateTime?: string;
+  /** Optional condensed result for the closed card. */
+  summary?: string;
+  count?: number;
+  /** Keep an acted-on event in its original lane until the next recap. */
+  lane?: "needs-you" | "failed" | "done";
+  result?: string;
   /** Relative position in the displayed period, from 0 to 1. */
   position: number;
   status: "needs-you" | "failed" | "done";
@@ -4088,7 +4574,7 @@ Source: skills/aideui-skill/references/components/agent-roadmap.md
 ## AgentRoadmap (value)
 
 ```ts
-({ tasks, today, title, locale, className }: AgentRoadmapProps) => JSX.Element
+({ tasks, today, title, locale, motion: preference, className }: AgentRoadmapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4097,6 +4583,7 @@ Source: skills/aideui-skill/references/components/agent-roadmap.md
 | `today` | 是 | `string` | Reference date in YYYY-MM-DD format. |
 | `title` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentRoadmapProps (type)
@@ -4108,6 +4595,7 @@ export type AgentRoadmapProps = {
   today: string;
   title?: ReactNode;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -4118,6 +4606,8 @@ export type AgentRoadmapProps = {
 export type RoadmapTask = {
   id: string;
   label: string;
+  agent?: string;
+  icon?: ReactNode;
   /** Inclusive calendar dates, YYYY-MM-DD. */
   start: string;
   due: string;
@@ -4126,11 +4616,19 @@ export type RoadmapTask = {
   /** Percentage completed, 0–100. */
   progress: number;
   waitingFor?: string;
+  /** Optional progress description and current activity displayed in the task inspector. */
+  summary?: string;
+  activity?: string;
   /** IDs of earlier rows. */
   dependsOn?: string[];
   milestones?: string[];
 };
 ```
+
+## 选型
+
+- 用 `AgentRoadmap` 比较计划日期、预计完成日期和实际进度。日期使用 YYYY-MM-DD，`progress` 为 0 到 100 的百分比。
+- `dependsOn` 引用前面任务的编号，`milestones` 列出里程碑日期。任务受阻时用 `waitingFor` 说明在等什么。
 
 ---
 
@@ -4144,19 +4642,27 @@ Source: skills/aideui-skill/references/components/agent-router.md
 ## AgentRouter (value)
 
 ```ts
-({ title, count, request, model, confidence, threshold, destination, agents, locale, className }: AgentRouterProps) => JSX.Element
+({ history, motion, phase, controls, onInspectChange, onReroute, assignedTo, layout, title, count, request, model, confidence, threshold, destination, agents, locale, className }: AgentRouterProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
+| `phase` | 否 | `"queued" \| "review" \| "routing" \| "routed" \| undefined` |  |
+| `controls` | 否 | `ReactNode` |  |
+| `onInspectChange` | 否 | `((open: boolean) => void) \| undefined` |  |
 | `count` | 是 | `number` |  |
-| `request` | 是 | `{ id: string; subject: string; sender: string; body: string; }` |  |
+| `request` | 是 | `RequestCard` |  |
+| `history` | 否 | `(RequestCard & { destination: string; confidence: number; reason?: string; processing?: boolean; })[] \| undefined` | Previously classified requests shown in the destination lanes. |
+| `onReroute` | 否 | `((requestId: string, agentId: string) => void) \| undefined` |  |
+| `assignedTo` | 否 | `string \| undefined` | Explicit manual assignment, independent of model confidence. |
+| `layout` | 否 | `"lanes" \| "columns" \| undefined` |  |
 | `model` | 是 | `string` |  |
 | `confidence` | 是 | `number` | Confidence between 0 and 1. Uncertain or unknown destinations go to review. |
 | `threshold` | 否 | `number \| undefined` |  |
 | `destination` | 否 | `string \| undefined` |  |
-| `agents` | 是 | `{ id: string; name: string; model: string; queue: number; activity: string; score?: number; reason?: string; }[]` |  |
+| `agents` | 是 | `{ id: string; name: string; model: string; queue: number; activity: string; working?: boolean; score?: number; reason?: string; }[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -4165,14 +4671,24 @@ Source: skills/aideui-skill/references/components/agent-router.md
 ```ts
 export type AgentRouterProps = {
   title: string;
+  motion?: "auto" | "none";
+  phase?: "queued" | "routing" | "review" | "routed";
+  controls?: ReactNode;
+  onInspectChange?: (open:boolean) => void;
   count: number;
-  request: { id: string; subject: string; sender: string; body: string };
+  request: RequestCard;
+  /** Previously classified requests shown in the destination lanes. */
+  history?: (RequestCard & { destination: string; confidence: number; reason?: string; processing?: boolean })[];
+  onReroute?: (requestId: string, agentId: string) => void;
+  /** Explicit manual assignment, independent of model confidence. */
+  assignedTo?: string;
+  layout?: "lanes" | "columns";
   model: string;
   /** Confidence between 0 and 1. Uncertain or unknown destinations go to review. */
   confidence: number;
   threshold?: number;
   destination?: string;
-  agents: { id: string; name: string; model: string; queue: number; activity: string; score?: number; reason?: string }[];
+  agents: { id: string; name: string; model: string; queue: number; activity: string; working?: boolean; score?: number; reason?: string }[];
   locale?: AgentLocale;
   className?: string;
 };
@@ -4180,8 +4696,9 @@ export type AgentRouterProps = {
 
 ## 选型
 
-- 按置信度展示请求去向、人工复核和各助手队列。
+- 用 `history` 展示已分派的请求，`confidence` 和 `threshold` 都取 0 到 1 之间的数。
 - 低于阈值或目标失效时转到人工复核。由业务侧传入实际队列。
+- 手动改派时，`onReroute` 返回请求和助手编号。由宿主更新历史记录或当前请求的 `assignedTo`，并同步更新队列。
 
 ---
 
@@ -4195,11 +4712,12 @@ Source: skills/aideui-skill/references/components/agent-run.md
 ## AgentPlan (value)
 
 ```ts
-({ title, description, steps, mode, onChange, onApprove, onCancel, onRetryFrom, approveLabel, locale, motion, size, className }: AgentPlanProps) => JSX.Element
+({ estimate, title, description, steps, mode, onChange, onApprove, onCancel, onRetryFrom, onRestart, approveLabel, locale, motion, size, className }: AgentPlanProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `estimate` | 否 | `ReactNode` |  |
 | `title` | 否 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
 | `steps` | 是 | `PlanStep[]` |  |
@@ -4208,6 +4726,7 @@ Source: skills/aideui-skill/references/components/agent-run.md
 | `onApprove` | 否 | `(() => void) \| undefined` |  |
 | `onCancel` | 否 | `(() => void) \| undefined` |  |
 | `onRetryFrom` | 否 | `((stepId: string) => void) \| undefined` | Re-run from a failed step. |
+| `onRestart` | 否 | `(() => void) \| undefined` | Return to the editor after the run or while it is in progress. |
 | `approveLabel` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -4218,6 +4737,7 @@ Source: skills/aideui-skill/references/components/agent-run.md
 
 ```ts
 export type AgentPlanProps = {
+  estimate?: ReactNode;
   title?: ReactNode;
   description?: ReactNode;
   steps: PlanStep[];
@@ -4229,6 +4749,8 @@ export type AgentPlanProps = {
   onCancel?: () => void;
   /** Re-run from a failed step. */
   onRetryFrom?: (stepId: string) => void;
+  /** Return to the editor after the run or while it is in progress. */
+  onRestart?: () => void;
   approveLabel?: string;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -4246,15 +4768,18 @@ export type AgentStepStatus = "pending" | "running" | "waiting" | "done" | "fail
 ## AgentTrail (value)
 
 ```ts
-({ title, steps, collapseAfter, locale, size, className }: AgentTrailProps) => JSX.Element
+({ title, steps, agent, onDecision, collapseAfter, locale, size, motion, className }: AgentTrailProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `agent` | 否 | `ReactNode` |  |
+| `onDecision` | 否 | `((step: TrailStep, approved: boolean) => void) \| undefined` |  |
 | `title` | 是 | `ReactNode` |  |
 | `steps` | 是 | `TrailStep[]` |  |
 | `collapseAfter` | 否 | `number \| undefined` | Folds finished steps into one line when there are more than this. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -4262,11 +4787,14 @@ export type AgentStepStatus = "pending" | "running" | "waiting" | "done" | "fail
 
 ```ts
 export type AgentTrailProps = {
+  agent?: ReactNode;
+  onDecision?: (step: TrailStep, approved: boolean) => void;
   title: ReactNode;
   steps: TrailStep[];
   /** Folds finished steps into one line when there are more than this. */
   collapseAfter?: number;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   size?: "md" | "sm";
   className?: string;
 };
@@ -4279,6 +4807,7 @@ export type PlanStep = {
   id: string;
   title: string;
   detail?: string;
+  tool?: string;
   status?: AgentStepStatus;
   startedAt?: number | Date;
   duration?: number;
@@ -4324,17 +4853,19 @@ export type TrailStep = {
 ## TrailSubstep (type)
 
 ```ts
-export type TrailSubstep = { id: string; title: string; status: AgentStepStatus; duration?: number };
+export type TrailSubstep = { detail?: string; id: string; title: string; status: AgentStepStatus; duration?: number };
 ```
 
 ## 选型
 
-- 执行前给用户改计划 → `AgentPlan`
+- 用 `AgentPlan` 在执行前审阅步骤。可拖动调序，也可以聚焦步骤序号后按 Alt 和方向键调序，按 Enter 编辑名称。执行失败时用 `onRetryFrom` 从失败步骤重试。
 - 执行中看步骤、子步骤和等待确认 → `AgentTrail`。用 icon 标记工具，waiting 承载审批操作。
 - AideUI Agent 运行时的步骤 → `RunProgress`
 
 不要用：
 - 单次工具调用 → `ToolCall`
+
+- 有子步骤的行可以展开或收起，超过五项时先显示当前步骤附近的内容。用 onDecision 处理简短的批准与拒绝，复杂审批可直接传入 waiting 内容。
 
 ---
 
@@ -4348,7 +4879,7 @@ Source: skills/aideui-skill/references/components/agent-sequence.md
 ## AgentSequence (value)
 
 ```ts
-({ title, participants, messages, locale, className }: AgentSequenceProps) => JSX.Element
+({ title, participants, messages, locale, motion, className }: AgentSequenceProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4357,6 +4888,7 @@ Source: skills/aideui-skill/references/components/agent-sequence.md
 | `participants` | 是 | `SequenceParticipant[]` |  |
 | `messages` | 是 | `SequenceMessage[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentSequenceProps (type)
@@ -4367,6 +4899,7 @@ export type AgentSequenceProps = {
   participants: SequenceParticipant[];
   messages: SequenceMessage[];
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -4391,7 +4924,7 @@ export type SequenceMessage = {
 ## SequenceParticipant (type)
 
 ```ts
-export type SequenceParticipant = { id: string; name: string; model?: string; detail?: string };
+export type SequenceParticipant = { id: string; name: string; icon?: ReactNode; model?: string; detail?: string };
 ```
 
 ## 选型
@@ -4411,7 +4944,7 @@ Source: skills/aideui-skill/references/components/agent-state-machine.md
 ## AgentStateMachine (value)
 
 ```ts
-({ title, states, transitions, current, onDecision, locale, className }: AgentStateMachineProps) => JSX.Element
+({ title, model, toolIcons, states, transitions, current, lastTransition, outcome, onDecision, onInspectChange, motion, locale, className }: AgentStateMachineProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4420,6 +4953,12 @@ Source: skills/aideui-skill/references/components/agent-state-machine.md
 | `states` | 是 | `AgentStateNode[]` |  |
 | `transitions` | 是 | `AgentTransition[]` |  |
 | `current` | 是 | `string` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `toolIcons` | 否 | `Record<string, ReactNode> \| undefined` |  |
+| `outcome` | 否 | `"done" \| "halted" \| undefined` |  |
+| `lastTransition` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
+| `onInspectChange` | 否 | `((open: boolean) => void) \| undefined` |  |
 | `onDecision` | 否 | `((state: AgentStateNode, approved: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -4432,6 +4971,12 @@ export type AgentStateMachineProps = {
   states: AgentStateNode[];
   transitions: AgentTransition[];
   current: string;
+  model?: string;
+  toolIcons?: Record<string, ReactNode>;
+  outcome?: "done" | "halted";
+  lastTransition?: string;
+  motion?: "auto" | "none";
+  onInspectChange?: (open: boolean) => void;
   onDecision?: (state: AgentStateNode, approved: boolean) => void;
   locale?: AgentLocale;
   className?: string;
@@ -4449,7 +4994,9 @@ export type AgentStateNode = {
   visits: number;
   duration: number;
   tool?: string;
+  tools?: string[];
   waiting?: boolean;
+  failed?: boolean;
   detail?: string;
 };
 ```
@@ -4477,7 +5024,7 @@ Source: skills/aideui-skill/references/components/agent-steering.md
 ## AgentSteering (value)
 
 ```ts
-({ steps, current, paused, queue, onPauseChange, onQueue, onInterrupt, onRemove, title, locale, className }: AgentSteeringProps) => JSX.Element
+({ model, motion: preference, placeholder, onDraftChange, elapsedMs, steps, current, paused, queue, onPauseChange, onQueue, onInterrupt, onRemove, title, locale, className }: AgentSteeringProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4491,6 +5038,11 @@ Source: skills/aideui-skill/references/components/agent-steering.md
 | `onInterrupt` | 是 | `(text: string, queuedId?: string) => void` | A queued note carries its ID so the host can remove it atomically. |
 | `onRemove` | 是 | `(id: string) => void` |  |
 | `title` | 否 | `ReactNode` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `elapsedMs` | 否 | `number \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
+| `placeholder` | 否 | `string \| undefined` |  |
+| `onDraftChange` | 否 | `((draft: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -4509,6 +5061,11 @@ export type AgentSteeringProps = {
   onInterrupt: (text: string, queuedId?: string) => void;
   onRemove: (id: string) => void;
   title?: ReactNode;
+  model?: string;
+  elapsedMs?: number;
+  motion?: "auto" | "none";
+  placeholder?: string;
+  onDraftChange?: (draft: string) => void;
   locale?: AgentLocale;
   className?: string;
 };
@@ -4517,7 +5074,7 @@ export type AgentSteeringProps = {
 ## SteeringNote (type)
 
 ```ts
-export type SteeringNote = { id: string; text: string };
+export type SteeringNote = { id: string; text: string; interrupted?: boolean };
 ```
 
 ## SteeringStep (type)
@@ -4531,6 +5088,158 @@ export type SteeringStep = {
 };
 ```
 
+## 选型
+
+- 用 `AgentSteering` 在任务运行时调整指令。`current` 从 0 开始，等于 `steps.length` 时任务结束。步骤耗时 `durationMs` 和总耗时 `elapsedMs` 均用毫秒。
+- 按回车将指令排到下一步，按 ⌘ / Ctrl + 回车立即应用。最后一步没有后续步骤，直接应用指令。
+- 宿主负责保存队列和执行结果。立即应用已排队的指令时，按 `onInterrupt(text, queuedId)` 中的编号移除队列项，并把指令记入当前步骤的 `applied`，避免下次重复执行。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-swimlane-card.md
+
+# agent-swimlane-card
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-swimlane-card.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentSwimlaneCard (value)
+
+```ts
+({ title, icon, color, agents, steps, runtime, span, priority, menu, open, defaultOpen, onOpenChange, motion: preference, locale, className }: AgentSwimlaneCardProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `color` | 否 | `string \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+| `title` | 是 | `string` |  |
+| `menu` | 否 | `{ id: string; label: string; danger?: boolean; onSelect?: () => void; }[] \| undefined` |  |
+| `open` | 否 | `boolean \| undefined` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `priority` | 否 | `"high" \| "low" \| "medium" \| "urgent" \| undefined` |  |
+| `runtime` | 否 | `number \| undefined` | Elapsed seconds. Omit to show status instead. |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `agents` | 是 | `AgentTaskMember[]` |  |
+| `steps` | 是 | `SwimlaneStep[]` |  |
+| `span` | 否 | `number \| undefined` | Visible time window in seconds. |
+
+## AgentSwimlaneCardProps (type)
+
+```ts
+export type AgentSwimlaneCardProps = Omit<AgentTaskCardProps, "subtasks" | "agents" | "status"> & {
+  agents: AgentTaskMember[];
+  steps: SwimlaneStep[];
+  /** Visible time window in seconds. */
+  span?: number;
+};
+```
+
+## SwimlaneStep (type)
+
+```ts
+export type SwimlaneStep = {
+  id: string;
+  agentId: string;
+  label: string;
+  /** Seconds since the run began. */
+  start: number;
+  end: number;
+  /** IDs of preceding steps handing work to this step. */
+  from?: string[];
+  icon?: ReactNode;
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/agent-task-card.md
+
+# agent-task-card
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-task-card.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentTaskCard (value)
+
+```ts
+({ title, icon, color, subtasks, agents, priority, runtime, status, menu, open, defaultOpen, onOpenChange, locale, motion: preference, className }: AgentTaskCardProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `color` | 否 | `string \| undefined` |  |
+| `subtasks` | 是 | `AgentTaskStep[]` |  |
+| `agents` | 否 | `AgentTaskMember[] \| undefined` |  |
+| `priority` | 否 | `"high" \| "low" \| "medium" \| "urgent" \| undefined` |  |
+| `runtime` | 否 | `number \| undefined` | Elapsed seconds. Omit to show status instead. |
+| `status` | 否 | `"done" \| "todo" \| "in-progress" \| "in-review" \| undefined` |  |
+| `menu` | 否 | `{ id: string; label: string; danger?: boolean; onSelect?: () => void; }[] \| undefined` |  |
+| `open` | 否 | `boolean \| undefined` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentTaskCardProps (type)
+
+```ts
+export type AgentTaskCardProps = {
+  title: string;
+  icon?: ReactNode;
+  color?: string;
+  subtasks: AgentTaskStep[];
+  agents?: AgentTaskMember[];
+  priority?: "urgent" | "high" | "medium" | "low";
+  /** Elapsed seconds. Omit to show status instead. */
+  runtime?: number;
+  status?: "todo" | "in-progress" | "in-review" | "done";
+  menu?: { id: string; label: string; danger?: boolean; onSelect?: () => void }[];
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## AgentTaskMember (type)
+
+```ts
+export type AgentTaskMember = { id: string; name: string; color?: string; logo?: ReactNode };
+```
+
+## AgentTaskStep (type)
+
+```ts
+export type AgentTaskStep = {
+  id: string;
+  label: string;
+  done?: boolean;
+  working?: boolean;
+  /** Fraction of this working step completed, between zero and one. */
+  progress?: number;
+  activity?: ReactNode[];
+  agent?: string;
+  /** Reason for retrying. A retry branches the steps below it. */
+  retry?: string;
+  retries?: number;
+};
+```
+
+## 选型
+
+- 用 AgentTaskCard 查看一项任务由哪些智能体执行、当前进度和重试原因。子任务随执行状态更新。
+- 每个子任务权重相同。运行中的 progress 取 0 到 1，runtime 按秒传入。未提供时长时显示任务状态。
+- 需要手动勾选子任务或筛选成员时，使用 ProjectTaskCard。需要并排跟踪多个任务时，使用 AgentBoard。
+
 ---
 
 Source: skills/aideui-skill/references/components/agent-task-queue.md
@@ -4543,12 +5252,17 @@ Source: skills/aideui-skill/references/components/agent-task-queue.md
 ## AgentTaskQueue (value)
 
 ```ts
-({ agent, current, waiting, completedToday, onRemove, onReorder, locale, className }: AgentTaskQueueProps) => JSX.Element
+({ agent, progress, motion, open, defaultOpen, onOpenChange, onHoldChange, current, waiting, completedToday, onRemove, onReorder, locale, className }: AgentTaskQueueProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `agent` | 是 | `string` |  |
+| `progress` | 否 | `number \| undefined` |  |
+| `open` | 否 | `boolean \| undefined` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `onHoldChange` | 否 | `((held: boolean) => void) \| undefined` |  |
 | `current` | 否 | `QueueJob \| undefined` | Duration is elapsed time for the current job and estimated time for waiting jobs. |
 | `waiting` | 是 | `QueueJob[]` |  |
 | `completedToday` | 是 | `number` |  |
@@ -4556,12 +5270,18 @@ Source: skills/aideui-skill/references/components/agent-task-queue.md
 | `onReorder` | 否 | `((jobs: QueueJob[]) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 
 ## AgentTaskQueueProps (type)
 
 ```ts
 export type AgentTaskQueueProps = {
   agent: string;
+  progress?: number;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onHoldChange?: (held: boolean) => void;
   /** Duration is elapsed time for the current job and estimated time for waiting jobs. */
   current?: QueueJob;
   waiting: QueueJob[];
@@ -4570,19 +5290,21 @@ export type AgentTaskQueueProps = {
   onReorder?: (jobs: QueueJob[]) => void;
   locale?: AgentLocale;
   className?: string;
+  motion?: MotionPreference;
 };
 ```
 
 ## QueueJob (type)
 
 ```ts
-export type QueueJob = { id: string; title: string; description: string; duration: number; tools?: number };
+export type QueueJob = { id: string; title: string; description: string; duration: number; tools?: number; icon?: ReactNode };
 ```
 
 ## 选型
 
 - 展示单个助手正在执行的任务，展开查看等待时长并拖动调整顺序。
 - 当前任务和待执行数组分开传入。等待项可用按钮、拖动或 Alt 加上下方向键调整顺序。
+- 通过 progress 传入 0 到 1 的进度。可用 open 和 onOpenChange 控制展开，并用 onHoldChange 在用户查看列表时暂停推进。
 
 ---
 
@@ -4657,40 +5379,109 @@ Source: skills/aideui-skill/references/components/agent-time-split.md
 ## AgentTimeSplit (value)
 
 ```ts
-({ title, minutes, href, onOpen, locale, motion, className }: AgentTimeSplitProps) => JSX.Element
+({ title, minutes, slices, ticks, live, icon, formatDuration, href, onOpen, locale, motion, className }: AgentTimeSplitProps) => JSX.Element
 ```
 
-| 属性 | 必填 | 类型 | 说明 |
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
 |---|---|---|---|
-| `title` | 是 | `ReactNode` |  |
-| `minutes` | 是 | `{ working: number; tools: number; waiting: number; idle: number; }` | Non-negative minutes in each activity. |
-| `href` | 否 | `string \| undefined` | Navigation destination. Takes precedence over onOpen. |
-| `onOpen` | 否 | `(() => void) \| undefined` |  |
-| `locale` | 否 | `AgentLocale \| undefined` |  |
-| `motion` | 否 | `MotionPreference \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
+| `title` | 必填 | `ReactNode` |  |
+| `ticks` | 选填 | `number \| undefined` | Number of marks in the strip, constrained to 12–160. |
+| `live` | 选填 | `boolean \| undefined` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `formatDuration` | 选填 | `((ms: number) => string) \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Navigation destination. Takes precedence over onOpen. |
+| `onOpen` | 选填 | `(() => void) \| undefined` |  |
+| `locale` | 选填 | `AgentLocale \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `minutes` | 必填 | `{ working: number; tools: number; waiting: number; idle: number; }` |  |
+| `slices` | 不传 | `never` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 必填 | `ReactNode` |  |
+| `ticks` | 选填 | `number \| undefined` | Number of marks in the strip, constrained to 12–160. |
+| `live` | 选填 | `boolean \| undefined` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `formatDuration` | 选填 | `((ms: number) => string) \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Navigation destination. Takes precedence over onOpen. |
+| `onOpen` | 选填 | `(() => void) \| undefined` |  |
+| `locale` | 选填 | `AgentLocale \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `slices` | 必填 | `{ id: string; label: string; ms: number; color?: string; }[]` |  |
+| `minutes` | 不传 | `never` |  |
 
 ## AgentTimeSplitProps (type)
 
 ```ts
 export type AgentTimeSplitProps = {
   title: ReactNode;
-  /** Non-negative minutes in each activity. */
-  minutes: { working: number; tools: number; waiting: number; idle: number };
+  /** Number of marks in the strip, constrained to 12–160. */
+  ticks?: number;
+  live?: boolean;
+  icon?: ReactNode;
+  formatDuration?: (ms: number) => string;
   /** Navigation destination. Takes precedence over onOpen. */
   href?: string;
   onOpen?: () => void;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;
-};
+} & (
+  | { minutes: { working: number; tools: number; waiting: number; idle: number }; slices?: never }
+  | { slices: { id: string; label: string; ms: number; color?: string }[]; minutes?: never }
+);
 ```
+
+按使用方式选择一组参数。每组只列出该分支声明的字段。
+
+### `分支 1`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 必填 | `ReactNode` |  |
+| `ticks` | 选填 | `number \| undefined` | Number of marks in the strip, constrained to 12–160. |
+| `live` | 选填 | `boolean \| undefined` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `formatDuration` | 选填 | `((ms: number) => string) \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Navigation destination. Takes precedence over onOpen. |
+| `onOpen` | 选填 | `(() => void) \| undefined` |  |
+| `locale` | 选填 | `AgentLocale \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `minutes` | 必填 | `{ working: number; tools: number; waiting: number; idle: number; }` |  |
+| `slices` | 不传 | `never` |  |
+
+### `分支 2`
+
+| 属性 | 要求 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 必填 | `ReactNode` |  |
+| `ticks` | 选填 | `number \| undefined` | Number of marks in the strip, constrained to 12–160. |
+| `live` | 选填 | `boolean \| undefined` |  |
+| `icon` | 选填 | `ReactNode` |  |
+| `formatDuration` | 选填 | `((ms: number) => string) \| undefined` |  |
+| `href` | 选填 | `string \| undefined` | Navigation destination. Takes precedence over onOpen. |
+| `onOpen` | 选填 | `(() => void) \| undefined` |  |
+| `locale` | 选填 | `AgentLocale \| undefined` |  |
+| `motion` | 选填 | `MotionPreference \| undefined` |  |
+| `className` | 选填 | `string \| undefined` |  |
+| `slices` | 必填 | `{ id: string; label: string; ms: number; color?: string; }[]` |  |
+| `minutes` | 不传 | `never` |  |
 
 ## 选型
 
 - 用 `AgentTimeSplit` 查看一天或一周里工作、工具调用、等待确认和空闲各占多久。
 - 传入同一统计周期内互不重叠的分钟数。刻度按比例取整，短时段的准确时长可看下方数字。
 - 用 `href` 或 `onOpen` 打开运行明细。需要比较每一步的实际耗时与计划时，用 `PlanVsActual`。
+- 自定义分类可改用 slices 数组，每项包含 id、label 和毫秒数 ms。ticks 控制刻度数，范围为 12 到 160。live 会突出工作段的最后一格。
 
 ---
 
@@ -4704,7 +5495,7 @@ Source: skills/aideui-skill/references/components/agent-timing.md
 ## AgentTiming (value)
 
 ```ts
-({ title, lanes, handoffs, now, duration, locale, className }: AgentTimingProps) => JSX.Element
+({ title, lanes, handoffs, now, duration, locale, motion, className }: AgentTimingProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4715,6 +5506,7 @@ Source: skills/aideui-skill/references/components/agent-timing.md
 | `now` | 是 | `number` |  |
 | `duration` | 是 | `number` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentTimingProps (type)
@@ -4727,6 +5519,7 @@ export type AgentTimingProps = {
   now: number;
   duration: number;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -4734,7 +5527,7 @@ export type AgentTimingProps = {
 ## TimingHandoff (type)
 
 ```ts
-export type TimingHandoff = { id: string; from: string; to: string; at: number };
+export type TimingHandoff = { id: string; from: string; to: string; at: number; label?: string };
 ```
 
 ## TimingLane (type)
@@ -4743,7 +5536,8 @@ export type TimingHandoff = { id: string; from: string; to: string; at: number }
 export type TimingLane = {
   id: string;
   name: string;
-  intervals: { id: string; start: number; end: number; kind: "thinking" | "tool" | "waiting"; label: string; detail?: string }[];
+  person?: boolean;
+  intervals: { id: string; start: number; end?: number; kind: "thinking" | "tool" | "waiting"; label: string; detail?: string }[];
 };
 ```
 
@@ -4751,6 +5545,7 @@ export type TimingLane = {
 
 - 用 `AgentTiming` 对照多个智能体的活动时间和交接时刻。所有时间使用毫秒，每条泳道按顺序提供不重叠的时间段。
 - now 控制已展示的波形与交接。悬停或聚焦时间段可查看当前累计时长，Esc 关闭详情。
+- 用 Tab 进入图表，左右键切换同一泳道的步骤，上下键跳到相邻泳道中开始时间最接近的步骤。Home 和 End 分别跳到本行首尾。
 
 ---
 
@@ -4764,7 +5559,7 @@ Source: skills/aideui-skill/references/components/agent-welcome.md
 ## AgentWelcome (value)
 
 ```ts
-({ title, description, icon, footer, size, className }: AgentWelcomeProps) => JSX.Element
+({ title, description, icon, action, footer, size, className }: AgentWelcomeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4772,6 +5567,7 @@ Source: skills/aideui-skill/references/components/agent-welcome.md
 | `title` | 是 | `ReactNode` |  |
 | `description` | 否 | `ReactNode` |  |
 | `icon` | 否 | `ReactNode` |  |
+| `action` | 否 | `ReactNode` | An optional primary action in the greeting, such as opening a new chat. |
 | `footer` | 否 | `ReactNode` | Anything under the greeting, e.g. recent conversations. Starter tasks belong in ChatInputBar's quickActions. |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -4783,6 +5579,8 @@ export type AgentWelcomeProps = {
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
+  /** An optional primary action in the greeting, such as opening a new chat. */
+  action?: ReactNode;
   /** Anything under the greeting, e.g. recent conversations. Starter tasks belong in ChatInputBar's quickActions. */
   footer?: ReactNode;
   size?: "md" | "sm";
@@ -4809,7 +5607,7 @@ Source: skills/aideui-skill/references/components/agent-workbench.md
 ## AgentWorkbench (value)
 
 ```ts
-({ requester, avatar, prompt, assistant, files, tools, steps, complete, locale, className }: AgentWorkbenchProps) => JSX.Element
+({ requester, avatar, prompt, assistant, subtitle, model, approvalPolicy, startedAt, onInspectChange, motion, files, tools, steps, complete, locale, className }: AgentWorkbenchProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -4818,8 +5616,14 @@ Source: skills/aideui-skill/references/components/agent-workbench.md
 | `avatar` | 否 | `ReactNode` |  |
 | `prompt` | 是 | `string` |  |
 | `assistant` | 是 | `string` |  |
+| `subtitle` | 否 | `string \| undefined` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `approvalPolicy` | 否 | `string \| undefined` |  |
+| `startedAt` | 否 | `string \| undefined` |  |
+| `onInspectChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
 | `files` | 是 | `{ name: string; detail: string; }[]` |  |
-| `tools` | 是 | `{ id: string; icon?: ReactNode; name: string; scope: string; activity: string; }[]` |  |
+| `tools` | 是 | `{ id: string; icon?: ReactNode; name: string; scope: string; activity: string; when?: string; }[]` |  |
 | `steps` | 是 | `{ label: string; toolId?: string; file?: string; }[]` | Chronological history. The last step is current until complete. |
 | `complete` | 否 | `boolean \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -4833,8 +5637,14 @@ export type AgentWorkbenchProps = {
   avatar?: ReactNode;
   prompt: string;
   assistant: string;
+  subtitle?: string;
+  model?: string;
+  approvalPolicy?: string;
+  startedAt?: string;
+  onInspectChange?: (open: boolean) => void;
+  motion?: "auto" | "none";
   files: { name: string; detail: string }[];
-  tools: { id: string; icon?: ReactNode; name: string; scope: string; activity: string }[];
+  tools: { id: string; icon?: ReactNode; name: string; scope: string; activity: string; when?: string }[];
   /** Chronological history. The last step is current until complete. */
   steps: { label: string; toolId?: string; file?: string }[];
   complete?: boolean;
@@ -4847,6 +5657,7 @@ export type AgentWorkbenchProps = {
 
 - 展示委托人、文件、处理步骤和当前调用的工具。
 - 按时间顺序传入步骤，完成时传 complete 结束调用提示。
+- 工作区保留最近三步。点击助手、文件或工具查看对应记录，按 Esc 关闭详情。宽度不足 720px 时改为单列。
 
 ---
 
@@ -4869,10 +5680,14 @@ Source: skills/aideui-skill/references/components/ai-answer.md
 | `text` | 是 | `string` | Plain answer with numbered references such as [1]. |
 | `sources` | 是 | `CitationSource[]` |  |
 | `wordsPerSecond` | 否 | `number \| undefined` | Words per second during replay. Set to zero to show the full text. |
+| `citationStyle` | 否 | `"number" \| "domain" \| undefined` | Display the source domain in place of a numbered inline marker. |
 | `followUps` | 否 | `string[] \| undefined` |  |
 | `onFollowUp` | 否 | `((question: string) => void) \| undefined` |  |
 | `onFeedback` | 否 | `((rating: "up" \| "down" \| null) => void) \| undefined` |  |
 | `onRegenerate` | 否 | `(() => void) \| undefined` |  |
+| `onStop` | 否 | `(() => void) \| undefined` | Cancel the caller's stream and retain the visible prefix. |
+| `feedbackReasons` | 否 | `string[] \| undefined` |  |
+| `onFeedbackReason` | 否 | `((reason: string) => void) \| undefined` |  |
 | `onCopy` | 否 | `((content: string) => void \| Promise<void>) \| undefined` | Override clipboard handling with the full answer and numbered bibliography. |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -4888,10 +5703,16 @@ export type AIAnswerProps = {
   sources: CitationSource[];
   /** Words per second during replay. Set to zero to show the full text. */
   wordsPerSecond?: number;
+  /** Display the source domain in place of a numbered inline marker. */
+  citationStyle?: "number" | "domain";
   followUps?: string[];
   onFollowUp?: (question: string) => void;
   onFeedback?: (rating: "up" | "down" | null) => void;
   onRegenerate?: () => void;
+  /** Cancel the caller's stream and retain the visible prefix. */
+  onStop?: () => void;
+  feedbackReasons?: string[];
+  onFeedbackReason?: (reason: string) => void;
   /** Override clipboard handling with the full answer and numbered bibliography. */
   onCopy?: (content: string) => void | Promise<void>;
   motion?: MotionPreference;
@@ -5171,7 +5992,7 @@ Source: skills/aideui-skill/references/components/approval.md
 ## Approval (value)
 
 ```ts
-({ title, description, requester, risk, fields, preview, scopes, state, result, onEdit, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
+({ title, description, requester, risk, icon, permission, fields, preview, scopes, state, result, onEdit, onApprove, onDeny, askDenyReason, expiresIn, onExpire, approveLabel, denyLabel, locale, size, className }: ApprovalProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -5180,6 +6001,8 @@ Source: skills/aideui-skill/references/components/approval.md
 | `description` | 否 | `ReactNode` | Why the agent wants it, or what else it affects. |
 | `requester` | 否 | `ReactNode` | Who asks, e.g. the agent's name. |
 | `risk` | 否 | `ApprovalRisk \| undefined` |  |
+| `icon` | 否 | `ReactNode` | Identifies the operation or tool being authorized. |
+| `permission` | 否 | `ReactNode` | Optional permission control. The caller owns its value and the offered scopes. |
 | `fields` | 否 | `ApprovalField[] \| undefined` | Field changes, shown as before → after. |
 | `preview` | 否 | `ReactNode` | Any preview: a diff, a draft, a record. |
 | `scopes` | 否 | `ApprovalScope[] \| undefined` | Offer standing permission, e.g. ["once", "session", "always"]. Without it there is one approve button and `onApprove` receives "once". |
@@ -5214,6 +6037,10 @@ export type ApprovalProps = {
   /** Who asks, e.g. the agent's name. */
   requester?: ReactNode;
   risk?: ApprovalRisk;
+  /** Identifies the operation or tool being authorized. */
+  icon?: ReactNode;
+  /** Optional permission control. The caller owns its value and the offered scopes. */
+  permission?: ReactNode;
   /** Field changes, shown as before → after. */
   fields?: ApprovalField[];
   /** Any preview: a diff, a draft, a record. */
@@ -5374,7 +6201,7 @@ Source: skills/aideui-skill/references/components/approval-gates.md
 ## ApprovalGates (value)
 
 ```ts
-({ title, requests, onDecide, busy, locale, className }: ApprovalGatesProps) => JSX.Element
+({ title, requests, onDecide, onRequestChanges, busy, locale, motion, className }: ApprovalGatesProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -5382,7 +6209,9 @@ Source: skills/aideui-skill/references/components/approval-gates.md
 | `title` | 是 | `ReactNode` |  |
 | `requests` | 是 | `GateRequest[]` | Host-owned requests. Keep decided entries in the list for review. |
 | `onDecide` | 是 | `(id: string, decision: "approved" \| "denied", message?: string) => void` | The host records the decision and the exact content reviewed. |
+| `onRequestChanges` | 否 | `((id: string, note: string) => void) \| undefined` | Request a revision without approving the proposed change. |
 | `busy` | 否 | `boolean \| undefined` | Lock the queue while a decision is being saved. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -5395,8 +6224,11 @@ export type ApprovalGatesProps = {
   requests: GateRequest[];
   /** The host records the decision and the exact content reviewed. */
   onDecide: (id: string, decision: "approved" | "denied", message?: string) => void;
+  /** Request a revision without approving the proposed change. */
+  onRequestChanges?: (id: string, note: string) => void;
   /** Lock the queue while a decision is being saved. */
   busy?: boolean;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -5416,9 +6248,21 @@ export type GateRequest = {
   /** Editable content. Omit for a read-only change set. */
   message?: string;
   blockedStep?: string;
-  decision?: "approved" | "denied";
+  holds?: string[];
+  reason?: string;
+  when?: string;
+  file?: string;
+  changes?: { kind: "added" | "removed" | "context"; text: string }[];
+  note?: string;
+  decision?: "approved" | "denied" | "changes";
 };
 ```
+
+## 选型
+
+- 同一任务有多项请求需要逐条审批时，使用 ApprovalGates。左右方向键切换请求，已处理的记录可以展开查看。
+- 通过 holds 列出依赖该审批的步骤。文本请求可以编辑后允许，文件变更可通过 onRequestChanges 单独提交修改要求。
+- 保存期间设置 busy 防止重复操作。实际审批结果和历史记录由调用方维护。
 
 ---
 
@@ -6049,18 +6893,21 @@ export type BeliefSource = {
   /** Probability of a yes answer, from zero to one. */
   probability: number;
   href?: string;
+  icon?: ReactNode;
 };
 ```
 
 ## BeliefTrail (value)
 
 ```ts
-({ question, sources, read, locale, motion, className }: BeliefTrailProps) => JSX.Element
+({ question, prior, sources, expected, read, locale, motion, className }: BeliefTrailProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `question` | 是 | `ReactNode` |  |
+| `prior` | 否 | `number \| undefined` |  |
+| `expected` | 否 | `number \| undefined` |  |
 | `sources` | 是 | `BeliefSource[]` |  |
 | `read` | 否 | `number \| undefined` | Number of sources already read. Omit to show the final conclusion. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -6072,6 +6919,8 @@ export type BeliefSource = {
 ```ts
 export type BeliefTrailProps = {
   question: ReactNode;
+  prior?: number;
+  expected?: number;
   sources: BeliefSource[];
   /** Number of sources already read. Omit to show the final conclusion. */
   read?: number;
@@ -6112,6 +6961,7 @@ export type BillingItem = {
 
 ```ts
 export type BillingPhase = {
+  phase?: string;
   start: string;
   months: number | "milestone";
   items: BillingItem[];
@@ -6123,7 +6973,7 @@ export type BillingPhase = {
 ## BillingSchedule (value)
 
 ```ts
-({ title, value, onChange, currency, locale, className }: BillingScheduleProps) => JSX.Element
+({ title, value, onChange, catalog, motion, currency, locale, className }: BillingScheduleProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -6131,7 +6981,9 @@ export type BillingPhase = {
 | `title` | 是 | `ReactNode` |  |
 | `value` | 是 | `BillingPhase` |  |
 | `onChange` | 是 | `(value: BillingPhase) => void` |  |
+| `catalog` | 否 | `Omit<BillingItem, "id">[] \| undefined` |  |
 | `currency` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -6142,7 +6994,9 @@ export type BillingScheduleProps = {
   title: ReactNode;
   value: BillingPhase;
   onChange: (value: BillingPhase) => void;
+  catalog?: Omit<BillingItem, "id">[];
   currency?: string;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -6165,7 +7019,7 @@ Source: skills/aideui-skill/references/components/blocked-on-you.md
 ## BlockedOnYou (value)
 
 ```ts
-({ title, lanes, blocks, now, windowMs, startMinute, onApprove, busy, locale, className }: BlockedOnYouProps) => JSX.Element
+({ title, lanes, blocks, now, windowMs, startMinute, onApprove, busy, locale, motion, className }: BlockedOnYouProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -6176,9 +7030,10 @@ Source: skills/aideui-skill/references/components/blocked-on-you.md
 | `now` | 是 | `number` | Elapsed milliseconds, updated by the host. |
 | `windowMs` | 否 | `number \| undefined` | Visible range in milliseconds, including future space. |
 | `startMinute` | 否 | `number \| undefined` | Minute of day at the left edge, e.g. 540 for 09:00. |
-| `onApprove` | 是 | `(id: string) => void` | Record the end time on the matching waiting block after approval succeeds. |
+| `onApprove` | 否 | `((id: string) => void) \| undefined` | Record the end time on the matching waiting block after approval succeeds. |
 | `busy` | 否 | `boolean \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## BlockedOnYouProps (type)
@@ -6196,9 +7051,10 @@ export type BlockedOnYouProps = {
   /** Minute of day at the left edge, e.g. 540 for 09:00. */
   startMinute?: number;
   /** Record the end time on the matching waiting block after approval succeeds. */
-  onApprove: (id: string) => void;
+  onApprove?: (id: string) => void;
   busy?: boolean;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -6263,13 +7119,17 @@ Source: skills/aideui-skill/references/components/breakdown-chart.md
 ## BreakdownChart (value)
 
 ```ts
-({ title, records, locale, motion, className }: BreakdownChartProps) => JSX.Element
+({ title, records, icons, defaultMeasure, defaultSlice, defaultSegment, locale, motion, className }: BreakdownChartProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `records` | 是 | `BreakdownRecord[]` |  |
+| `icons` | 否 | `Record<string, Record<string, ReactNode>> \| undefined` | Optional marks keyed by dimension and then value. |
+| `defaultMeasure` | 否 | `string \| undefined` |  |
+| `defaultSlice` | 否 | `string \| undefined` |  |
+| `defaultSegment` | 否 | `string \| undefined` | Use "none" for unstacked totals. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -6280,6 +7140,12 @@ Source: skills/aideui-skill/references/components/breakdown-chart.md
 export type BreakdownChartProps = {
   title: ReactNode;
   records: BreakdownRecord[];
+  /** Optional marks keyed by dimension and then value. */
+  icons?: Record<string, Record<string, ReactNode>>;
+  defaultMeasure?: string;
+  defaultSlice?: string;
+  /** Use "none" for unstacked totals. */
+  defaultSegment?: string;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;
@@ -6299,7 +7165,7 @@ export type BreakdownRecord = {
 ## 选型
 
 - 用 `BreakdownChart` 查看任务、工时等可相加指标在不同分组中的构成。
-- 每条记录提供至少两个维度和一个非负指标。维度名和指标名会直接显示在选择器中。相同分组、分段的值相加。
+- 每条记录提供至少一个维度和一个非负指标。仅有一个维度或选择“不分段”时显示分组总量。维度名和指标名会直接显示在选择器中。相同分组、分段的值相加。
 - 关闭图例会同时移除对应的柱段、表格列及其对总数的贡献。
 
 ---
@@ -6761,6 +7627,52 @@ export type ButtonGroupShape = "rounded" | "pill";
 
 ---
 
+Source: skills/aideui-skill/references/components/cache-flow.md
+
+# cache-flow
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/cache-flow.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## CacheFlow (value)
+
+```ts
+({ title, subtitle, ranges, range, defaultRange, onRangeChange, locale, motion, className }: CacheFlowProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `title` | 是 | `string` |  |
+| `subtitle` | 否 | `string \| undefined` |  |
+| `ranges` | 是 | `{ id: string; label: string; description: string; previousHitRate?: number; sources: { id: string; label: string; icon?: ReactNode; rate: number; hitRate: number; }[]; models: { id: string; label: string; share: number; errorRate: number; }[]; }[]` |  |
+| `range` | 否 | `string \| undefined` |  |
+| `defaultRange` | 否 | `string \| undefined` |  |
+| `onRangeChange` | 否 | `((id: string) => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## CacheFlowProps (type)
+
+```ts
+export type CacheFlowProps = {
+  title: string;
+  subtitle?: string;
+  ranges: { id: string; label: string; description: string; previousHitRate?: number;
+    sources: { id: string; label: string; icon?: ReactNode; rate: number; hitRate: number }[];
+    models: { id: string; label: string; share: number; errorRate: number }[];
+  }[];
+  range?: string;
+  defaultRange?: string;
+  onRangeChange?: (id: string) => void;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/calendar-card.md
 
 # calendar-card
@@ -7218,7 +8130,7 @@ Source: skills/aideui-skill/references/components/case-model.md
 ## CaseModel (value)
 
 ```ts
-({ stages, completed, planned, onAction, locale, className }: CaseModelProps) => JSX.Element
+({ stages, motion, completed, planned, documents, onInspect, onAction, locale, className }: CaseModelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -7226,8 +8138,11 @@ Source: skills/aideui-skill/references/components/case-model.md
 | `stages` | 是 | `CaseStage[]` |  |
 | `completed` | 是 | `string[]` |  |
 | `planned` | 是 | `string[]` |  |
+| `documents` | 否 | `{ id: string; label: string; received: boolean; }[] \| undefined` | Named external prerequisites, such as documents received by the case. |
+| `onInspect` | 否 | `((id?: string) => void) \| undefined` | Hold a host-driven run during inspection. Actions move inside the detail card. |
 | `onAction` | 否 | `((id: string, action: "plan" \| "complete") => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## CaseModelProps (type)
@@ -7237,8 +8152,13 @@ export type CaseModelProps = {
   stages: CaseStage[];
   completed: string[];
   planned: string[];
+  /** Named external prerequisites, such as documents received by the case. */
+  documents?: { id: string; label: string; received: boolean }[];
+  /** Hold a host-driven run during inspection. Actions move inside the detail card. */
+  onInspect?: (id?: string) => void;
   onAction?: (id: string, action: "plan" | "complete") => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -7264,6 +8184,9 @@ export type CaseTask = {
   requires?: string[];
   optional?: boolean;
   manual?: boolean;
+  icon?: ReactNode;
+  /** Time spent on this step, in seconds. */
+  seconds?: number;
 };
 ```
 
@@ -7271,6 +8194,8 @@ export type CaseTask = {
 
 - 按前置条件推进多阶段案例，安排可选任务，查看人工确认和里程碑。
 - 任务和里程碑使用全局唯一的编号。已计划的可选任务也要完成，阶段才能结束。
+- 点击任务或里程碑查看已满足和仍在等待的条件。演示在详情打开时暂停，人工复核需要主动确认。
+- documents 中的材料通过编号参与前置条件判断。使用 onInspect 在查看详情时暂停外部计时。
 
 ---
 
@@ -7469,7 +8394,7 @@ Source: skills/aideui-skill/references/components/chat-input-bar.md
 ## ChatInputBar (value)
 
 ```ts
-({ locale, motion: motionPreference, replyTo, onCancelReply, attachments, hasAttachments, voiceState, voiceLevel, onVoiceStart, onVoiceEnd, onVoiceCancel, quickActions, quickActionsLabel, defaultQuickActionsOpen, hasMessages, removeQuickActionLabel, onQuickActionChange, placeholder, value: controlledValue, onChange, onSend, className, multiline, rows, toggles, sendLabel, showAttachment, onAttach, attachLabel, sendOnEnter, disabled, status, onStop, stopLabel, stoppingLabel, models, model, onModelChange, modelMenuLabel, sendDisabled, inputLabel, clearOnSend, density, sources, selectedSources: controlledSources, defaultSelectedSources, onSourcesChange, removeSourceLabel, sourcesLabel, commands, commandsLabel, emptyCommandsLabel, connectedLabel, onDictate, dictateLabel, toolsMenuLabel, permissions, permission, onPermissionChange, permissionMenuLabel, color, emptySourcesLabel, }: { locale?: "zh" | "en"; motion?: MotionPreference; replyTo?: ComposerReply; onCancelReply?: () => void; attachments?: ReactNode; hasAttachments?: boolean; voiceState?: ComposerVoiceState; voiceLevel?: number; onVoiceStart?: () => void; onVoiceEnd?: () => void; onVoiceCancel?: () => void; quickActions?: ChatInputBarQuickAction[]; quickActionsLabel?: string; hasMessages?: boolean; defaultQuickActionsOpen?: boolean; removeQuickActionLabel?: string; onQuickActionChange?: (action: ChatInputBarQuickAction | null) => void; commands?: ComposerCommand[]; commandsLabel?: string; emptyCommandsLabel?: string; connectedLabel?: string; onDictate?: () => void; dictateLabel?: string; toolsMenuLabel?: string; permissions?: ComposerModel[]; permission?: string; onPermissionChange?: (id: string) => void; permissionMenuLabel?: string; color?: AccentColor; status?: ComposerStatus; onStop?: () => void; stopLabel?: string; stoppingLabel?: string; models?: ComposerModel[]; model?: string; onModelChange?: (id: string) => void; modelMenuLabel?: string; placeholder?: string; value?: string; onChange?: (value: string) => void; onSend?: (message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void; className?: string; multiline?: boolean; rows?: number; toggles?: ChatInputBarToggle[]; sendLabel?: string; showAttachment?: boolean; onAttach?: () => void; attachLabel?: string; sendOnEnter?: boolean; disabled?: boolean; sendDisabled?: boolean; inputLabel?: string; clearOnSend?: boolean; density?: "default" | "compact"; sources?: ComposerSource[]; selectedSources?: ComposerSource[]; defaultSelectedSources?: ComposerSource[]; onSourcesChange?: (sources: ComposerSource[]) => void; removeSourceLabel?: string; sourcesLabel?: string; emptySourcesLabel?: string; }) => JSX.Element
+({ locale, motion: motionPreference, replyTo, onCancelReply, attachments, hasAttachments, voiceState, voiceLevel, onVoiceStart, onVoiceEnd, onVoiceCancel, quickActions, quickActionsLabel, defaultQuickActionsOpen, hasMessages, removeQuickActionLabel, onQuickActionChange, placeholder, value: controlledValue, onChange, onSend, className, multiline, workspaceFooter, workspaceActions, workspaceDictation, dangerPermission, rows, toggles, sendLabel, showAttachment, onAttach, attachLabel, sendOnEnter, disabled, status, onStop, stopLabel, stoppingLabel, models, model, onModelChange, modelMenuLabel, sendDisabled, inputLabel, clearOnSend, density, sources, selectedSources: controlledSources, defaultSelectedSources, onSourcesChange, removeSourceLabel, sourcesLabel, commands, commandsLabel, emptyCommandsLabel, connectedLabel, onDictate, dictateLabel, toolsMenuLabel, permissions, permission, onPermissionChange, permissionMenuLabel, color, emptySourcesLabel, }: { locale?: "zh" | "en"; motion?: MotionPreference; replyTo?: ComposerReply; onCancelReply?: () => void; attachments?: ReactNode; hasAttachments?: boolean; voiceState?: ComposerVoiceState; voiceLevel?: number; onVoiceStart?: () => void; onVoiceEnd?: () => void; onVoiceCancel?: () => void; quickActions?: ChatInputBarQuickAction[]; quickActionsLabel?: string; hasMessages?: boolean; defaultQuickActionsOpen?: boolean; removeQuickActionLabel?: string; onQuickActionChange?: (action: ChatInputBarQuickAction | null) => void; commands?: ComposerCommand[]; commandsLabel?: string; emptyCommandsLabel?: string; connectedLabel?: string; onDictate?: () => void; dictateLabel?: string; toolsMenuLabel?: string; permissions?: (ComposerModel & { alert?: boolean; description?: string; icon?: ReactNode; })[]; permission?: string; onPermissionChange?: (id: string) => void; permissionMenuLabel?: string; color?: AccentColor; status?: ComposerStatus; onStop?: () => void; stopLabel?: string; stoppingLabel?: string; models?: (ComposerModel & { icon?: ReactNode; })[]; model?: string; onModelChange?: (id: string) => void; modelMenuLabel?: string; placeholder?: string; value?: string; onChange?: (value: string) => void; onSend?: (message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void; className?: string; workspaceFooter?: ReactNode; workspaceActions?: (ChatInputBarToggle & { heading?: string; description?: string; })[]; workspaceDictation?: ReactNode; dangerPermission?: string; multiline?: boolean; rows?: number; toggles?: ChatInputBarToggle[]; sendLabel?: string; showAttachment?: boolean; onAttach?: () => void; attachLabel?: string; sendOnEnter?: boolean; disabled?: boolean; sendDisabled?: boolean; inputLabel?: string; clearOnSend?: boolean; density?: "default" | "compact"; sources?: ComposerSource[]; selectedSources?: ComposerSource[]; defaultSelectedSources?: ComposerSource[]; onSourcesChange?: (sources: ComposerSource[]) => void; removeSourceLabel?: string; sourcesLabel?: string; emptySourcesLabel?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -7498,7 +8423,7 @@ Source: skills/aideui-skill/references/components/chat-input-bar.md
 | `onDictate` | 否 | `(() => void) \| undefined` |  |
 | `dictateLabel` | 否 | `string \| undefined` |  |
 | `toolsMenuLabel` | 否 | `string \| undefined` |  |
-| `permissions` | 否 | `ComposerModel[] \| undefined` | Permission choices are owned and enforced by the caller. |
+| `permissions` | 否 | `(ComposerModel & { alert?: boolean; description?: string; icon?: ReactNode; })[] \| undefined` | Permission choices are owned and enforced by the caller. |
 | `permission` | 否 | `string \| undefined` |  |
 | `onPermissionChange` | 否 | `((id: string) => void) \| undefined` |  |
 | `permissionMenuLabel` | 否 | `string \| undefined` |  |
@@ -7507,7 +8432,7 @@ Source: skills/aideui-skill/references/components/chat-input-bar.md
 | `onStop` | 否 | `(() => void) \| undefined` | Request cancellation; caller confirms stopping, then idle. |
 | `stopLabel` | 否 | `string \| undefined` |  |
 | `stoppingLabel` | 否 | `string \| undefined` |  |
-| `models` | 否 | `ComposerModel[] \| undefined` |  |
+| `models` | 否 | `(ComposerModel & { icon?: ReactNode; })[] \| undefined` |  |
 | `model` | 否 | `string \| undefined` |  |
 | `onModelChange` | 否 | `((id: string) => void) \| undefined` |  |
 | `modelMenuLabel` | 否 | `string \| undefined` |  |
@@ -7516,6 +8441,10 @@ Source: skills/aideui-skill/references/components/chat-input-bar.md
 | `onChange` | 否 | `((value: string) => void) \| undefined` |  |
 | `onSend` | 否 | `((message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void) \| undefined` | message may be empty for attachment-only sends when hasAttachments is true. |
 | `className` | 否 | `string \| undefined` |  |
+| `workspaceFooter` | 否 | `ReactNode` | Place folder and connection controls below a compact multiline composer. |
+| `workspaceActions` | 否 | `(ChatInputBarToggle & { heading?: string; description?: string; })[] \| undefined` | Additional tools in a workspace's Add menu. Supply active for checkbox items. |
+| `workspaceDictation` | 否 | `ReactNode` | Host-provided live dictation controls, including cancel and accept. |
+| `dangerPermission` | 否 | `string \| undefined` | Mark the selected permission as high risk when its id matches. |
 | `multiline` | 否 | `boolean \| undefined` | Render a textarea instead of a single-line input |
 | `rows` | 否 | `number \| undefined` | Textarea row count (multiline only) |
 | `toggles` | 否 | `ChatInputBarToggle[] \| undefined` | Footer toggle chips (e.g. Deep think, Web search). Attachment and context actions remain in the plus menu. |
@@ -8527,7 +9456,7 @@ Source: skills/aideui-skill/references/components/cited-answer.md
 ## Citation (value)
 
 ```ts
-({ source, active, expanded, onExpand, onActiveChange, locale }: CitationProps) => JSX.Element
+(props: CitationProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -8535,6 +9464,7 @@ Source: skills/aideui-skill/references/components/cited-answer.md
 | `source` | 是 | `CitationSource` |  |
 | `active` | 否 | `boolean \| undefined` |  |
 | `expanded` | 否 | `boolean \| undefined` |  |
+| `controls` | 否 | `string \| undefined` |  |
 | `onExpand` | 否 | `(() => void) \| undefined` |  |
 | `onActiveChange` | 否 | `((active: boolean) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -8546,6 +9476,7 @@ export type CitationProps = {
   source: CitationSource;
   active?: boolean;
   expanded?: boolean;
+  controls?: string;
   onExpand?: () => void;
   onActiveChange?: (active: boolean) => void;
   locale?: AgentLocale;
@@ -8562,6 +9493,11 @@ export type CitationSource = {
   href?: string;
   /** e.g. "docs.example.com" or "订单中心". */
   domain?: string;
+  /** Display date of publication, already formatted for the selected locale. */
+  date?: string;
+  tone?: "gray" | "green";
+  /** Optional identity mark shared by tiles, chips and the source stack. */
+  icon?: typeof DocumentTextLinear;
   /** The passage the claim rests on, shown in the preview. */
   quote?: string;
   /** Literal phrases to mark in the expanded passage. Defaults to shared words and numbers. */
@@ -8572,7 +9508,7 @@ export type CitationSource = {
 ## CitedAnswer (value)
 
 ```ts
-({ text, sources, hideSourceList, defaultSourcesOpen, sourcesLabel, locale, motion, size, className }: CitedAnswerProps) => JSX.Element
+({ text, sources, hideSourceList, defaultSourcesOpen, defaultSourceId, sourcesLabel, pagesRead, onFollowUp, onCopyQuote, locale, motion, size, className }: CitedAnswerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -8581,7 +9517,11 @@ export type CitationSource = {
 | `sources` | 是 | `CitationSource[]` |  |
 | `hideSourceList` | 否 | `boolean \| undefined` | Hide the source list under the answer. |
 | `defaultSourcesOpen` | 否 | `boolean \| undefined` | Whether the source list starts open. |
+| `defaultSourceId` | 否 | `number \| undefined` | Initially show the quote for the first sentence citing this source ID. |
 | `sourcesLabel` | 否 | `string \| undefined` |  |
+| `pagesRead` | 否 | `number \| undefined` | Number of pages consulted, including pages not cited. |
+| `onFollowUp` | 否 | `((source?: CitationSource) => void) \| undefined` |  |
+| `onCopyQuote` | 否 | `((quote: string) => void \| Promise<void>) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
@@ -8598,7 +9538,13 @@ export type CitedAnswerProps = {
   hideSourceList?: boolean;
   /** Whether the source list starts open. */
   defaultSourcesOpen?: boolean;
+  /** Initially show the quote for the first sentence citing this source ID. */
+  defaultSourceId?: number;
   sourcesLabel?: string;
+  /** Number of pages consulted, including pages not cited. */
+  pagesRead?: number;
+  onFollowUp?: (source?: CitationSource) => void;
+  onCopyQuote?: (quote: string) => void | Promise<void>;
   locale?: AgentLocale;
   motion?: MotionPreference;
   size?: "md" | "sm";
@@ -8632,7 +9578,11 @@ export type CollaborationMessage = {
   to: string;
   time: string;
   body: string;
-  kind?: "question" | "handoff";
+  kind?: "question" | "handoff" | "spawn";
+  replyTo?: string;
+  typing?: boolean;
+  details?: ReactNode;
+  previews?: Record<string, ReactNode>;
   quote?: string;
   files?: string[];
 };
@@ -8641,7 +9591,7 @@ export type CollaborationMessage = {
 ## CollaborationStream (value)
 
 ```ts
-({ members, messages, live, onSend, locale, className }: CollaborationStreamProps) => JSX.Element
+({ members, messages, live, onSend, broadcast, self, maxHeight, locale, motion, className }: CollaborationStreamProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -8649,8 +9599,12 @@ export type CollaborationMessage = {
 | `members` | 是 | `{ id: string; name: string; icon?: ReactNode; }[]` |  |
 | `messages` | 是 | `CollaborationMessage[]` |  |
 | `live` | 否 | `boolean \| undefined` |  |
-| `onSend` | 否 | `((recipient: string, body: string) => void) \| undefined` |  |
+| `self` | 否 | `string \| undefined` |  |
+| `maxHeight` | 否 | `number \| undefined` |  |
+| `broadcast` | 否 | `string \| undefined` | Optional recipient used when the message is not addressed to a member. |
+| `onSend` | 否 | `((recipient: string, body: string, replyTo?: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## CollaborationStreamProps (type)
@@ -8660,8 +9614,13 @@ export type CollaborationStreamProps = {
   members: { id: string; name: string; icon?: ReactNode }[];
   messages: CollaborationMessage[];
   live?: boolean;
-  onSend?: (recipient: string, body: string) => void;
+  self?: string;
+  maxHeight?: number;
+  /** Optional recipient used when the message is not addressed to a member. */
+  broadcast?: string;
+  onSend?: (recipient: string, body: string, replyTo?: string) => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -8670,6 +9629,8 @@ export type CollaborationStreamProps = {
 
 - 按成员筛选双向消息，区分交接、提问和文件。
 - 提供 onSend 开启定向回复，由业务侧维护消息列表。
+- 设置 `broadcast` 才能向全体发送。输入 @ 筛选成员，方向键选择，回车确认，Shift 加回车换行。
+- 回复时 `onSend` 的第三个参数为原消息 ID。改选其他收件人时会取消引用。
 
 ---
 
@@ -8932,7 +9893,7 @@ Source: skills/aideui-skill/references/components/command-search.md
 ## CommandSearch (value)
 
 ```ts
-({ items, placeholder, emptyLabel, query: controlledQuery, onQueryChange, onSelect, menuShortcuts, onDismiss, groupLabel, locale, color, motion, autoFocus, className, }: { items: CommandSearchItem[]; placeholder?: string; emptyLabel?: string; query?: string; onQueryChange?: (query: string) => void; menuShortcuts?: boolean; onDismiss?: () => void; onSelect?: (item: CommandSearchItem) => void; groupLabel?: string; locale?: "zh" | "en"; color?: AccentColor; motion?: MotionPreference; autoFocus?: boolean; className?: string; }) => JSX.Element
+({ items, placeholder, emptyLabel, query: controlledQuery, onQueryChange, onSelect, menuShortcuts, onAsk, showOpenShortcut, onDismiss, groupLabel, locale, color, motion, autoFocus, className, }: { items: CommandSearchItem[]; placeholder?: string; emptyLabel?: string; query?: string; onQueryChange?: (query: string) => void; menuShortcuts?: boolean; onAsk?: (query: string) => void; showOpenShortcut?: boolean; onDismiss?: () => void; onSelect?: (item: CommandSearchItem) => void; groupLabel?: string; locale?: "zh" | "en"; color?: AccentColor; motion?: MotionPreference; autoFocus?: boolean; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -8943,6 +9904,8 @@ Source: skills/aideui-skill/references/components/command-search.md
 | `query` | 否 | `string \| undefined` |  |
 | `onQueryChange` | 否 | `((query: string) => void) \| undefined` |  |
 | `menuShortcuts` | 否 | `boolean \| undefined` | While focused, Tab moves between groups and Cmd/Ctrl+1…5 runs a first-group suggestion. |
+| `onAsk` | 否 | `((query: string) => void) \| undefined` | Offer the typed question above matches in shortcut menus, otherwise only when no command matches. |
+| `showOpenShortcut` | 否 | `boolean \| undefined` | Show the shortcut when the host registers Cmd/Ctrl+K. |
 | `onDismiss` | 否 | `(() => void) \| undefined` | Escape clears the query first, then requests dismissal. |
 | `onSelect` | 否 | `((item: CommandSearchItem) => void) \| undefined` |  |
 | `groupLabel` | 否 | `string \| undefined` | Heading for items without an explicit group. |
@@ -8967,6 +9930,12 @@ export type CommandSearchItem = {
   shortcut?: string;
 };
 ```
+
+## 选型
+
+- 用 `CommandSearch` 快速查找并执行命令。按分组组织候选项，将常用操作放在前面。
+- 开启 `menuShortcuts` 后，用 Tab 跳转分组。同时提供 `onAsk` 时，输入后首项为询问助手，下方列出匹配命令。
+- 由宿主页面注册打开菜单的快捷键，关闭后将焦点交还触发按钮。
 
 ---
 
@@ -9036,18 +10005,20 @@ Source: skills/aideui-skill/references/components/comment-thread.md
 ## CommentsPanel (value)
 
 ```ts
-({ comments, onClose, onComment, onResolve, onRunEdit, locale, className }: CommentsPanelProps) => JSX.Element
+({ comments, title, onClose, onComment, onResolve, onRunEdit, onUndoEdit, locale, className }: CommentsPanelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `comments` | 是 | `DiscussionComment[]` |  |
+| `title` | 否 | `string \| undefined` |  |
 | `onClose` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `onComment` | 是 | `(text: string) => void` |  |
 | `onResolve` | 是 | `(id: string, resolved: boolean) => void` |  |
 | `onRunEdit` | 是 | `(id: string, instruction: string) => void` | Only invoked on an explicit click, never on submission of a comment. |
+| `onUndoEdit` | 否 | `((id: string) => void) \| undefined` |  |
 
 ## CommentsPanelProps (type)
 
@@ -9057,22 +10028,26 @@ export type CommentsPanelProps = DiscussionProps & {
   onResolve: (id: string, resolved: boolean) => void;
   /** Only invoked on an explicit click, never on submission of a comment. */
   onRunEdit: (id: string, instruction: string) => void;
+  onUndoEdit?: (id: string) => void;
 };
 ```
 
 ## CommentThread (value)
 
 ```ts
-({ comments, assistant, onReply, onClose, locale, className }: CommentThreadProps) => JSX.Element
+({ comments, title, thinking, assistant, onReply, onClose, motion, locale, className }: CommentThreadProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `comments` | 是 | `DiscussionComment[]` |  |
+| `title` | 否 | `string \| undefined` |  |
 | `onClose` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `assistant` | 否 | `string \| undefined` | Mention handle without the leading |
+| `thinking` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `onReply` | 是 | `(text: string, mentioned: boolean) => void` |  |
 
 ## CommentThreadProps (type)
@@ -9081,6 +10056,8 @@ export type CommentsPanelProps = DiscussionProps & {
 export type CommentThreadProps = DiscussionProps & {
   /** Mention handle without the leading @. */
   assistant?: string;
+  thinking?: boolean;
+  motion?: MotionPreference;
   onReply: (text: string, mentioned: boolean) => void;
 };
 ```
@@ -9093,6 +10070,9 @@ export type DiscussionComment = {
   author: string;
   text: string;
   time?: string;
+  /** ISO timestamp. Entries without one retain the supplied newest-first order. */
+  createdAt?: string;
+  avatar?: ReactNode;
   assistant?: boolean;
   details?: string;
   resolved?: boolean;
@@ -9124,6 +10104,12 @@ export type CommitEntry = {
   time: string;
   kind?: "fix" | "release" | "feature" | "merge";
   details?: ReactNode;
+  coAuthor?: string;
+  files?: number;
+  added?: number;
+  removed?: number;
+  pending?: boolean;
+  tag?: string;
   children?: CommitEntry[];
 };
 ```
@@ -9131,13 +10117,17 @@ export type CommitEntry = {
 ## CommitTrail (value)
 
 ```ts
-({ branch, commits, committing, defaultExpanded, locale, motion, className }: CommitTrailProps) => JSX.Element
+({ branch, commits, branches, onBranchChange, refs, maxHeight, committing, defaultExpanded, locale, motion, className }: CommitTrailProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `branch` | 是 | `string` |  |
 | `commits` | 是 | `CommitEntry[]` |  |
+| `branches` | 否 | `string[] \| undefined` |  |
+| `onBranchChange` | 否 | `((branch: string) => void) \| undefined` |  |
+| `refs` | 否 | `Record<string, string> \| undefined` |  |
+| `maxHeight` | 否 | `number \| undefined` |  |
 | `committing` | 否 | `boolean \| undefined` |  |
 | `defaultExpanded` | 否 | `string[] \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -9150,6 +10140,10 @@ export type CommitEntry = {
 export type CommitTrailProps = {
   branch: string;
   commits: CommitEntry[];
+  branches?: string[];
+  onBranchChange?: (branch: string) => void;
+  refs?: Record<string, string>;
+  maxHeight?: number;
   committing?: boolean;
   defaultExpanded?: string[];
   locale?: AgentLocale;
@@ -9163,6 +10157,7 @@ export type CommitTrailProps = {
 - 用 `CommitTrail` 查看分支的提交历史。按从新到旧排列，用 `children` 表示合并带来的提交。
 - 整棵历史使用唯一提交 ID。`defaultExpanded` 决定首次展开的提交，`committing` 表示有新提交正在写入。
 - 展开后显示作者和补充说明。需要逐行审查代码改动时，用 `InlineDiff`。
+- 配合 `branches` 和 `onBranchChange` 切换分支，由调用方更新 `branch` 和 `commits`。方向键逐条浏览，回车展开，Esc 收起详情。
 
 ---
 
@@ -9187,7 +10182,7 @@ export type BreakdownPeriod = {
 ## CompactBreakdown (value)
 
 ```ts
-({ title, periods, defaultPeriod, formatOptions, onPeriodChange, locale, motion, className }: CompactBreakdownProps) => JSX.Element
+({ title, periods, defaultPeriod, period: controlled, totalLabel, footer, formatOptions, onPeriodChange, locale, motion, className }: CompactBreakdownProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -9195,6 +10190,9 @@ export type BreakdownPeriod = {
 | `title` | 是 | `ReactNode` |  |
 | `periods` | 是 | `BreakdownPeriod[]` |  |
 | `defaultPeriod` | 否 | `string \| undefined` |  |
+| `period` | 否 | `string \| undefined` |  |
+| `totalLabel` | 否 | `string \| undefined` |  |
+| `footer` | 否 | `ReactNode` |  |
 | `formatOptions` | 否 | `Intl.NumberFormatOptions \| undefined` |  |
 | `onPeriodChange` | 否 | `((label: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -9208,6 +10206,9 @@ export type CompactBreakdownProps = {
   title: ReactNode;
   periods: BreakdownPeriod[];
   defaultPeriod?: string;
+  period?: string;
+  totalLabel?: string;
+  footer?: ReactNode;
   formatOptions?: Intl.NumberFormatOptions;
   onPeriodChange?: (label: string) => void;
   locale?: AgentLocale;
@@ -9221,6 +10222,7 @@ export type CompactBreakdownProps = {
 - 用 `CompactBreakdown` 展示同一指标在不同周期的构成。每个周期内的数值应为可相加的非负数。
 - 各周期用同一 ID 指向同一个渠道，确保换位时颜色和数字能连续过渡。
 - `change` 使用百分数，传 8.1 表示增长 8.1%。
+- 方向键、Home 和 End 切换周期，聚焦渠道查看金额与占比。用 `period` 控制选中项，用 `totalLabel` 说明总计，传入 `footer={null}` 隐藏末行。
 
 ---
 
@@ -9234,7 +10236,7 @@ Source: skills/aideui-skill/references/components/composer.md
 ## Composer (value)
 
 ```ts
-({ children, onSend, value: controlled, onValueChange, status, onStop, disabled, placeholder, quickActions, hasMessages, keepOnSend, restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale, className }: ComposerProps) => JSX.Element
+({ children, onSend, value: controlled, onValueChange, status, onStop, disabled, placeholder, quickActions, defaultQuickActionsOpen, hasMessages, keepOnSend, restoreOnError, hasAttachments, onFiles, accept, maxFiles, maxFileSize, onFilesRejected, dropLabel, history, locale, className }: ComposerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -9248,6 +10250,7 @@ Source: skills/aideui-skill/references/components/composer.md
 | `disabled` | 否 | `boolean \| undefined` |  |
 | `placeholder` | 否 | `string \| undefined` |  |
 | `quickActions` | 否 | `ChatInputBarQuickAction[] \| undefined` | Cards that fan out above the input on an empty conversation, as in ChatInputBar. |
+| `defaultQuickActionsOpen` | 否 | `boolean \| undefined` | Set false to start with a compact toolbar. The toggle can still open the cards. |
 | `hasMessages` | 否 | `boolean \| undefined` | Folds the quick-action cards once the conversation has messages. |
 | `keepOnSend` | 否 | `boolean \| undefined` | Keep the draft after sending, e.g. until the host confirms. |
 | `restoreOnError` | 否 | `boolean \| undefined` | When onSend returns a promise that rejects, put the text and quick action back, but only for the latest send and only if nothing was edited since. The composer only puts the draft back: the error is rethrown and still surfaces as an unhandled rejection, so the host should show it. Defaults to true; false leaves the promise untouched. |
@@ -9392,6 +10395,8 @@ export type ComposerProps = {
   placeholder?: string;
   /** Cards that fan out above the input on an empty conversation, as in ChatInputBar. */
   quickActions?: ChatInputBarQuickAction[];
+  /** Set false to start with a compact toolbar. The toggle can still open the cards. */
+  defaultQuickActionsOpen?: boolean;
   /** Folds the quick-action cards once the conversation has messages. */
   hasMessages?: boolean;
   /** Keep the draft after sending, e.g. until the host confirms. */
@@ -9562,7 +10567,7 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 ## RunControls (value)
 
 ```ts
-({ status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onSteer, onQueue, mode, onModeChange, locale, motion, className }: RunControlsProps) => JSX.Element
+(props: RunControlsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -9577,8 +10582,11 @@ export type QueuedPrompt = { id: string; text: string; attachments?: number };
 | `onRetry` | 否 | `(() => void) \| undefined` |  |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
 | `onQueue` | 否 | `((note: string) => void) \| undefined` | Enable the integrated composer. Alt/Option + Enter queues a later turn. |
+| `multiline` | 否 | `boolean \| undefined` | Use a two-line composer with Shift + Enter for newlines in standalone controls. |
 | `mode` | 否 | `"chat" \| "act" \| undefined` | Host-controlled run mode. Changing the UI alone never grants write permission. |
 | `onModeChange` | 否 | `((mode: "chat" \| "act") => void) \| undefined` |  |
+| `modeExtra` | 否 | `ReactNode` | Host-owned permission selector or other controls beside the run mode. |
+| `progress` | 否 | `number \| undefined` | Completion percentage reported by the host (0–100). |
 | `onSteer` | 否 | `((note: string) => void) \| undefined` | Provide additional instructions to the current run. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -9602,9 +10610,15 @@ export type RunControlsProps = {
   onDismiss?: () => void;
   /** Enable the integrated composer. Alt/Option + Enter queues a later turn. */
   onQueue?: (note: string) => void;
+  /** Use a two-line composer with Shift + Enter for newlines in standalone controls. */
+  multiline?: boolean;
   /** Host-controlled run mode. Changing the UI alone never grants write permission. */
   mode?: "chat" | "act";
   onModeChange?: (mode: "chat" | "act") => void;
+  /** Host-owned permission selector or other controls beside the run mode. */
+  modeExtra?: ReactNode;
+  /** Completion percentage reported by the host (0–100). */
+  progress?: number;
   /** Provide additional instructions to the current run. */
   onSteer?: (note: string) => void;
   locale?: AgentLocale;
@@ -9682,13 +10696,17 @@ export type ComputerField = { id: string; label: string; value: string; action: 
 ## ComputerUse (value)
 
 ```ts
-({ title, location, fields, current, manual, onManualChange, onChange, locale, className }: ComputerUseProps) => JSX.Element
+({ title, location, model, children, cursor, failed, fields, current, manual, onManualChange, onChange, locale, className }: ComputerUseProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
 | `location` | 是 | `string` |  |
+| `model` | 否 | `ReactNode` |  |
+| `children` | 否 | `ReactNode` |  |
+| `cursor` | 否 | `{ x: number; y: number; click?: number; } \| undefined` |  |
+| `failed` | 否 | `boolean \| undefined` |  |
 | `fields` | 是 | `ComputerField[]` |  |
 | `current` | 是 | `number` | Index of the current target. Pass fields.length when finished. |
 | `manual` | 是 | `boolean` |  |
@@ -9703,6 +10721,10 @@ export type ComputerField = { id: string; label: string; value: string; action: 
 export type ComputerUseProps = {
   title: string;
   location: string;
+  model?: ReactNode;
+  children?: ReactNode;
+  cursor?: { x: number; y: number; click?: number };
+  failed?: boolean;
   fields: ComputerField[];
   /** Index of the current target. Pass fields.length when finished. */
   current: number;
@@ -9718,6 +10740,59 @@ export type ComputerUseProps = {
 
 - 观察助手逐项填写表单，随时接管修改，再交还助手继续。演示不会打开外部网站。
 - 用 `current` 标出当前目标。接管后暂停自动操作并允许人工编辑，交还时沿用已填内容。
+- 可用 `children` 自定义浏览器内容，`cursor` 按窗口百分比定位。自定义页面由宿主管理输入、暂停与恢复，`failed` 标识操作停止。
+
+---
+
+Source: skills/aideui-skill/references/components/confidence-gate.md
+
+# confidence-gate
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/confidence-gate.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ConfidenceGate (value)
+
+```ts
+({ decisions, agent, threshold, defaultThreshold, min, onThresholdChange, window, locale, motion: preference, className }: ConfidenceGateProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `decisions` | 是 | `(RoutingInput & { score: number; correct?: boolean; })[]` | Oldest first. Unknown outcomes do not contribute to accuracy or caught errors. |
+| `agent` | 是 | `{ name: string; description: string; }` |  |
+| `threshold` | 否 | `number \| undefined` |  |
+| `defaultThreshold` | 否 | `number \| undefined` |  |
+| `min` | 否 | `number \| undefined` |  |
+| `onThresholdChange` | 否 | `((value: number) => void) \| undefined` |  |
+| `window` | 否 | `number \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ConfidenceGateProps (type)
+
+```ts
+export type ConfidenceGateProps = {
+  /** Oldest first. Unknown outcomes do not contribute to accuracy or caught errors. */
+  decisions: (RoutingInput & { score: number; correct?: boolean })[];
+  agent: { name: string; description: string };
+  threshold?: number;
+  defaultThreshold?: number;
+  min?: number;
+  onThresholdChange?: (value: number) => void;
+  window?: number;
+  locale?: AgentLocale;
+  motion?: MotionPreference;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `ConfidenceGate` 比较不同阈值下的自动处理量和人工复核量。拖动阈值线，或聚焦后按方向键微调。
+- 将 `decisions` 按时间从早到晚排列。分数等于或高于阈值时自动处理。准确率只统计已知结果的自动处理项。
+- 使用 `defaultThreshold` 设置初值。需要在多个视图间同步时，传入 `threshold` 并在 `onThresholdChange` 中更新它。
 
 ---
 
@@ -9786,26 +10861,30 @@ Source: skills/aideui-skill/references/components/conflict-radar.md
 export type ConflictFile = {
   path: string;
   /** One proposed change per agent. */
-  changes: { agent: string; summary: string }[];
+  changes: { agent: string; summary: string; lines?: [number, number]; writing?: boolean }[];
 };
 ```
 
 ## ConflictRadar (value)
 
 ```ts
-({ title, agents, files, pending, choices, onChoose, onMerge, disabled, locale, className }: ConflictRadarProps) => JSX.Element
+({ title, agents, descriptions, merged, onReset, files, pending, choices, onChoose, onMerge, disabled, locale, motion, className }: ConflictRadarProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `agents` | 是 | `string[]` |  |
+| `descriptions` | 否 | `Record<string, string> \| undefined` |  |
+| `merged` | 否 | `boolean \| undefined` |  |
+| `onReset` | 否 | `(() => void) \| undefined` |  |
 | `files` | 是 | `ConflictFile[]` |  |
 | `pending` | 否 | `string[] \| undefined` | Agents still working. Merge stays unavailable until they finish. |
 | `choices` | 是 | `Record<string, string>` |  |
 | `onChoose` | 是 | `(path: string, agent: string) => void` |  |
 | `onMerge` | 是 | `(resolved: Record<string, string>) => void` |  |
 | `disabled` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -9815,6 +10894,9 @@ export type ConflictFile = {
 export type ConflictRadarProps = {
   title: ReactNode;
   agents: string[];
+  descriptions?: Record<string, string>;
+  merged?: boolean;
+  onReset?: () => void;
   files: ConflictFile[];
   /** Agents still working. Merge stays unavailable until they finish. */
   pending?: string[];
@@ -9822,6 +10904,7 @@ export type ConflictRadarProps = {
   onChoose: (path: string, agent: string) => void;
   onMerge: (resolved: Record<string, string>) => void;
   disabled?: boolean;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -9832,6 +10915,7 @@ export type ConflictRadarProps = {
 - 用 `ConflictRadar` 检查并行分支改动。每个文件只列一次，每个智能体提供一个方案。
 - `choices` 用文件路径映射到选中的智能体。工作尚未结束时传入 `pending`，提交期间传入 `disabled`。
 - `onMerge` 只回传当前冲突文件的选择。实际写入由宿主处理，收到新版本时应重新核对选择。
+- `lines` 为包含首尾的行号区间。同文件内各改动范围互不相交时无需选择。省略范围时按整文件比较。任一改动仍标记为 `writing` 时不能合并。
 
 ---
 
@@ -9880,7 +10964,7 @@ Source: skills/aideui-skill/references/components/context-cards.md
 ## ContextCards (value)
 
 ```ts
-({ chunks, locale, total, allChunksLabel, charactersLabel, className, }: { chunks: ContextChunk[]; locale?: "zh" | "en"; total?: number; allChunksLabel?: string; charactersLabel?: string; className?: string; }) => JSX.Element
+({ chunks, locale, total, allChunksLabel, charactersLabel, motion, className, }: { chunks: ContextChunk[]; locale?: "zh" | "en"; total?: number; allChunksLabel?: string; charactersLabel?: string; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -9890,6 +10974,7 @@ Source: skills/aideui-skill/references/components/context-cards.md
 | `total` | 否 | `number \| undefined` |  |
 | `allChunksLabel` | 否 | `string \| undefined` |  |
 | `charactersLabel` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## ContextChunk (type)
@@ -9902,6 +10987,8 @@ export type ContextChunk = {
   sourceLabel?: string;
   sourceKind?: string;
   charCount?: number;
+  /** Optional longer source passage containing this exact excerpt. */
+  sourceText?: string;
 };
 ```
 
@@ -9917,7 +11004,7 @@ Source: skills/aideui-skill/references/components/context-relay.md
 ## ContextRelay (value)
 
 ```ts
-({ tasks, completed, splitAt, limit, note, transferred, agent, locale, className }: ContextRelayProps) => JSX.Element
+({ tasks, completed, splitAt, limit, note, transferred, agent, model, initialTokens, noteTokens, writingNote, readingNote, usage, warnAt, motion: preference, paused, onTogglePause, onReplay, locale, className }: ContextRelayProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -9929,6 +11016,17 @@ Source: skills/aideui-skill/references/components/context-relay.md
 | `note` | 是 | `string` |  |
 | `transferred` | 是 | `boolean` | Only true once the receiving instance has accepted the handoff. |
 | `agent` | 否 | `string \| undefined` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `initialTokens` | 否 | `number \| undefined` |  |
+| `noteTokens` | 否 | `number \| undefined` |  |
+| `writingNote` | 否 | `boolean \| undefined` | Hold back the note while the outgoing agent writes it. |
+| `readingNote` | 否 | `boolean \| undefined` | The receiving instance can read the note before accepting ownership. |
+| `usage` | 否 | `readonly [number, number] \| undefined` | Live context usage, including work in progress. |
+| `warnAt` | 否 | `number \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `paused` | 否 | `boolean \| undefined` |  |
+| `onTogglePause` | 否 | `(() => void) \| undefined` |  |
+| `onReplay` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -9945,6 +11043,20 @@ export type ContextRelayProps = {
   /** Only true once the receiving instance has accepted the handoff. */
   transferred: boolean;
   agent?: string;
+  model?: string;
+  initialTokens?: number;
+  noteTokens?: number;
+  /** Hold back the note while the outgoing agent writes it. */
+  writingNote?: boolean;
+  /** The receiving instance can read the note before accepting ownership. */
+  readingNote?: boolean;
+  /** Live context usage, including work in progress. */
+  usage?: readonly [number, number];
+  warnAt?: number;
+  motion?: MotionPreference;
+  paused?: boolean;
+  onTogglePause?: () => void;
+  onReplay?: () => void;
   locale?: AgentLocale;
   className?: string;
 };
@@ -9953,13 +11065,23 @@ export type ContextRelayProps = {
 ## RelayTask (type)
 
 ```ts
-export type RelayTask = { id: string; label: string; tokens: number; source?: string };
+export type RelayTask = {
+  id: string;
+  label: string;
+  tokens: number;
+  source?: string;
+  icon?: ReactNode;
+  kind?: "web" | "reviews" | "table" | "file";
+  tag?: string;
+  tagTone?: "neutral" | "violet" | "cyan";
+};
 ```
 
 ## 选型
 
 - 上下文用满后，未完成的任务连同交接说明转入下一个实例。
 - 传入有序队列和第一项待转移任务的位置 `splitAt`。收到新实例的确认后再将 `transferred` 设为真。
+- `initialTokens` 表示首个实例已有的用量，`noteTokens` 表示接收交接说明的开销。演示暂停时由宿主停止推进任务。
 
 ---
 
@@ -9973,7 +11095,7 @@ Source: skills/aideui-skill/references/components/context-window.md
 ## ContextCompaction (value)
 
 ```ts
-({ title, items, limit, threshold, compacting, onCompact, locale, className }: ContextCompactionProps) => JSX.Element
+({ title, model, items, limit, threshold, rows, motion, compacting, onCompact, onReplay, locale, className }: ContextCompactionProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -9982,7 +11104,11 @@ Source: skills/aideui-skill/references/components/context-window.md
 | `items` | 是 | `ContextSlice[]` |  |
 | `limit` | 是 | `number` |  |
 | `threshold` | 是 | `number` | Token count at which the host starts automatic compaction. |
-| `compacting` | 否 | `boolean \| undefined` |  |
+| `compacting` | 否 | `boolean \| string[] \| undefined` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `rows` | 否 | `number \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
+| `onReplay` | 否 | `(() => void) \| undefined` |  |
 | `onCompact` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -9996,7 +11122,11 @@ export type ContextCompactionProps = {
   limit: number;
   /** Token count at which the host starts automatic compaction. */
   threshold: number;
-  compacting?: boolean;
+  compacting?: boolean | string[];
+  model?: string;
+  rows?: number;
+  motion?: "auto" | "none";
+  onReplay?: () => void;
   onCompact?: () => void;
   locale?: AgentLocale;
   className?: string;
@@ -10006,7 +11136,7 @@ export type ContextCompactionProps = {
 ## ContextMap (value)
 
 ```ts
-({ agents, value, onChange, onRemove, locale, className }: ContextMapProps) => JSX.Element | null
+({ agents, value, onChange, onRemove, onCompact, onReset, individual, compacting, locale, className }: ContextMapProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -10014,6 +11144,10 @@ export type ContextCompactionProps = {
 | `agents` | 是 | `ContextMapAgent[]` |  |
 | `value` | 是 | `string` |  |
 | `onChange` | 是 | `(agentId: string) => void` |  |
+| `individual` | 否 | `boolean \| undefined` |  |
+| `compacting` | 否 | `boolean \| undefined` |  |
+| `onCompact` | 否 | `(() => void) \| undefined` |  |
+| `onReset` | 否 | `(() => void) \| undefined` |  |
 | `onRemove` | 否 | `((agentId: string, segmentId: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -10021,7 +11155,7 @@ export type ContextCompactionProps = {
 ## ContextMapAgent (type)
 
 ```ts
-export type ContextMapAgent = { id: string; name: string; limit: number; segments: ContextSegment[] };
+export type ContextMapAgent = { id: string; name: string; limit: number; segments: ContextSegment[]; before?: ContextSegment[] };
 ```
 
 ## ContextMapProps (type)
@@ -10031,6 +11165,10 @@ export type ContextMapProps = {
   agents: ContextMapAgent[];
   value: string;
   onChange: (agentId: string) => void;
+  individual?: boolean;
+  compacting?: boolean;
+  onCompact?: () => void;
+  onReset?: () => void;
   onRemove?: (agentId: string, segmentId: string) => void;
   locale?: AgentLocale;
   className?: string;
@@ -10041,7 +11179,12 @@ export type ContextMapProps = {
 
 ```ts
 export type ContextSlice = Omit<ContextSegment, "kind"> & {
-  kind: ContextSegmentKind | "user" | "assistant" | "summary";
+  kind: ContextSegmentKind | "user" | "assistant" | "summary" | "tool";
+  apps?: string[];
+  appActions?: ToolAction[];
+  action?: ToolAction;
+  before?: number;
+  count?: number;
 };
 ```
 
@@ -10075,7 +11218,7 @@ export type ConversationItem = {
 ## ConversationList (value)
 
 ```ts
-({ items, currentId, onSelect, onNew, onRename, onDelete, onPin, searchAfter, now: fixedNow, locale, motion, className }: ConversationListProps) => JSX.Element
+({ items, currentId, onSelect, onNew, onRename, onDelete, onPin, searchAfter, standalone, now: fixedNow, locale, motion, className }: ConversationListProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -10088,6 +11231,7 @@ export type ConversationItem = {
 | `onDelete` | 否 | `((id: string) => void) \| undefined` |  |
 | `onPin` | 否 | `((id: string, pinned: boolean) => void) \| undefined` |  |
 | `searchAfter` | 否 | `number \| undefined` | Shows a search field once there are more items than this. |
+| `standalone` | 否 | `boolean \| undefined` | Show the history heading, selected conversation and date-group timeline outside a panel. |
 | `now` | 否 | `number \| undefined` | Reference time for the groups; pass it when rendering on the server. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -10106,6 +11250,8 @@ export type ConversationListProps = {
   onPin?: (id: string, pinned: boolean) => void;
   /** Shows a search field once there are more items than this. */
   searchAfter?: number;
+  /** Show the history heading, selected conversation and date-group timeline outside a panel. */
+  standalone?: boolean;
   /** Reference time for the groups; pass it when rendering on the server. */
   now?: number;
   locale?: AgentLocale;
@@ -10142,6 +11288,10 @@ export type CostStep = {
   output: number;
   duration: number;
   running?: boolean;
+  model?: string;
+  request?: string;
+  response?: string;
+  error?: string;
   children?: CostStep[];
 };
 ```
@@ -10149,13 +11299,20 @@ export type CostStep = {
 ## CostWaterfall (value)
 
 ```ts
-({ title, steps, locale, className, motion }: CostWaterfallProps) => JSX.Element
+({ title, task, steps, order, defaultCollapsed, defaultOpenId, maxHeight, mode, onModeChange, locale, className, motion }: CostWaterfallProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `steps` | 是 | `CostStep[]` |  |
+| `task` | 否 | `string \| undefined` |  |
+| `order` | 否 | `"rank" \| "run" \| undefined` |  |
+| `defaultCollapsed` | 否 | `string[] \| undefined` |  |
+| `defaultOpenId` | 否 | `string \| undefined` |  |
+| `maxHeight` | 否 | `number \| undefined` |  |
+| `mode` | 否 | `"tokens" \| "cost" \| undefined` |  |
+| `onModeChange` | 否 | `((mode: "cost" \| "tokens") => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -10166,6 +11323,13 @@ export type CostStep = {
 export type CostWaterfallProps = {
   title: ReactNode;
   steps: CostStep[];
+  task?: string;
+  order?: "rank" | "run";
+  defaultCollapsed?: string[];
+  defaultOpenId?: string;
+  maxHeight?: number;
+  mode?: "cost" | "tokens";
+  onModeChange?: (mode: "cost" | "tokens") => void;
   locale?: AgentLocale;
   className?: string;
   motion?: MotionPreference;
@@ -10176,6 +11340,7 @@ export type CostWaterfallProps = {
 
 - 用 `CostWaterfall` 按费用或 Token 用量排序。`cost` 以美元为单位，`duration` 为毫秒。父项包含子项费用与用量，避免重复统计。
 - 运行时更新 steps，完成后允许折叠子调用。长记录在卡片内滚动。
+- 设置 `order="run"` 按执行顺序累计展示，负费用会使累计值回退。方向键浏览步骤或展开子任务，回车查看请求与结果，Esc 关闭详情。
 
 ---
 
@@ -10223,7 +11388,7 @@ Source: skills/aideui-skill/references/components/critical-path.md
 ## CriticalPath (value)
 
 ```ts
-({ title, spans, step, locale, className }: CriticalPathProps) => JSX.Element
+({ title, spans, lanes, agentIcons, hint, step, motion, locale, className }: CriticalPathProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -10231,7 +11396,11 @@ Source: skills/aideui-skill/references/components/critical-path.md
 | `title` | 是 | `ReactNode` |  |
 | `spans` | 是 | `CriticalSpan[]` |  |
 | `step` | 否 | `number \| undefined` |  |
+| `lanes` | 否 | `boolean \| undefined` | Group by agent, run each lane serially and use timeline keyboard navigation. |
+| `hint` | 否 | `ReactNode` |  |
+| `agentIcons` | 否 | `Record<string, ReactNode> \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## CriticalPathProps (type)
@@ -10241,7 +11410,12 @@ export type CriticalPathProps = {
   title: ReactNode;
   spans: CriticalSpan[];
   step?: number;
+  /** Group by agent, run each lane serially and use timeline keyboard navigation. */
+  lanes?: boolean;
+  hint?: ReactNode;
+  agentIcons?: Record<string, ReactNode>;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -10249,13 +11423,14 @@ export type CriticalPathProps = {
 ## CriticalSpan (type)
 
 ```ts
-export type CriticalSpan = { id: string; agent: string; label: string; duration: number; after?: string[] };
+export type CriticalSpan = { id: string; agent: string; label: string; duration: number; after?: string[]; wait?: number; kind?: "tool" | "model" | "agent"; failed?: boolean; detail?: string; icon?: ReactNode };
 ```
 
 ## 选型
 
 - 用 `CriticalPath` 预演依赖变动。`after` 是前置任务 id 列表，时长和步长均为毫秒。任务在全部前置完成后立即开始，同一智能体串行作业也需显式传入依赖。
 - 拖动末端或用方向键调整，Home 和 End 到达上下限。并列最长路径同时高亮，重置恢复原始时长。切换运行时使用不同的 React key。
+- 开启 `lanes` 后，同名助手按输入顺序串行处理。用 `wait` 保留依赖就绪之后的等待毫秒数。方向键浏览任务，Shift 加左右方向键调整时长，Alt 加上下方向键移动任务，R 重置。
 
 ---
 
@@ -11438,13 +12613,13 @@ Source: skills/aideui-skill/references/components/decision-playback.md
 ## DecisionCall (type)
 
 ```ts
-export type DecisionCall = { label: string; question: string; value: string; durationMs: number; costUsd: number };
+export type DecisionCall = { kind?: string; confidence?: number; wireValue?: string; label: string; question: string; value: string; durationMs: number; costUsd: number };
 ```
 
 ## DecisionChoice (type)
 
 ```ts
-export type DecisionChoice = { label: string; score: number; action: string; count?: number };
+export type DecisionChoice = { label: string; score: number; action: string; destination?: string; count?: number };
 ```
 
 ## DecisionCondition (type)
@@ -11461,7 +12636,7 @@ export type DecisionCondition = null | string[] | {
 ## DecisionLoop (value)
 
 ```ts
-({ event, model, choices, threshold, checks, review, feedback, locale, title, ...options }: DecisionLoopProps) => JSX.Element
+(props: DecisionLoopProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11472,26 +12647,30 @@ export type DecisionCondition = null | string[] | {
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `event` | 是 | `string` |  |
+| `source` | 否 | `string \| undefined` |  |
+| `expectedAction` | 否 | `string \| undefined` | Known outcome for simulated routing statistics. Omit when unknown. |
 | `model` | 是 | `string` |  |
+| `modelName` | 否 | `string \| undefined` |  |
 | `choices` | 是 | `DecisionChoice[]` | Highest score wins. Ties preserve input order. |
-| `threshold` | 是 | `number` | Minimum automatic score, from 0 to 1. |
+| `subject` | 否 | `string \| undefined` |  |
+| `tags` | 否 | `string[] \| undefined` |  |
 | `checks` | 否 | `{ label: string; passed: boolean; }[] \| undefined` |  |
 | `review` | 是 | `string` |  |
 | `feedback` | 是 | `string` |  |
+| `reviewCount` | 否 | `number \| undefined` |  |
+| `threshold` | 是 | `number` | Minimum automatic score, from 0 to 1. |
+| `onThresholdChange` | 否 | `((threshold: number) => void) \| undefined` |  |
+| `events` | 否 | `RoutingEvent[] \| undefined` | Additional events share the same threshold and loop after feedback. |
 
 ## DecisionLoopProps (type)
 
 ```ts
-export type DecisionLoopProps = PlaybackOptions & {
-  event: string;
-  model: string;
-  /** Highest score wins. Ties preserve input order. */
-  choices: DecisionChoice[];
+export type DecisionLoopProps = PlaybackOptions & RoutingEvent & {
   /** Minimum automatic score, from 0 to 1. */
   threshold: number;
-  checks?: { label: string; passed: boolean }[];
-  review: string;
-  feedback: string;
+  onThresholdChange?: (threshold: number) => void;
+  /** Additional events share the same threshold and loop after feedback. */
+  events?: RoutingEvent[];
 };
 ```
 
@@ -11509,29 +12688,30 @@ export type DecisionLoopProps = PlaybackOptions & {
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `runs` | 是 | `DecisionRun[]` |  |
+| `initialStep` | 否 | `number \| undefined` |  |
 
 ## DecisionPipelineProps (type)
 
 ```ts
-export type DecisionPipelineProps = PlaybackOptions & { runs: DecisionRun[] };
+export type DecisionPipelineProps = PlaybackOptions & { runs: DecisionRun[]; initialStep?: number };
 ```
 
 ## DecisionRule (type)
 
 ```ts
-export type DecisionRule = { conditions: DecisionCondition[]; output: string; next: string };
+export type DecisionRule = { tone?: "green" | "red" | "yellow"; note?: string; nextIcon?: ReactNode; conditions: DecisionCondition[]; output: string; next: string };
 ```
 
 ## DecisionRun (type)
 
 ```ts
-export type DecisionRun = { input: string; calls: DecisionCall[]; result: string };
+export type DecisionRun = { subject?: string; source?: string; action?: string; destination?: string; input: string; calls: DecisionCall[]; result: string };
 ```
 
 ## DecisionTable (value)
 
 ```ts
-({ request, inputs, rules, locale, title, ...options }: DecisionTableProps) => JSX.Element
+(props: DecisionTableProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11542,7 +12722,12 @@ export type DecisionRun = { input: string; calls: DecisionCall[]; result: string
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `request` | 是 | `string` |  |
-| `inputs` | 是 | `{ label: string; value: string \| number; }[]` |  |
+| `sourceIcon` | 否 | `ReactNode` |  |
+| `version` | 否 | `string \| undefined` |  |
+| `recent` | 否 | `ReactNode` |  |
+| `inputs` | 是 | `{ label: string; value: string \| number; display?: string; }[]` | Display values are presentation-only. Conditions always evaluate value. |
+| `showResult` | 否 | `boolean \| undefined` | Render the completed evaluation without playback. |
+| `onNextRequest` | 否 | `(() => void) \| undefined` | Called after the result has been visible for 3.8 s during automatic playback. |
 | `rules` | 是 | `DecisionRule[]` | First matching rule wins. Conditions follow the order of inputs. |
 
 ## DecisionTableProps (type)
@@ -11550,7 +12735,15 @@ export type DecisionRun = { input: string; calls: DecisionCall[]; result: string
 ```ts
 export type DecisionTableProps = PlaybackOptions & {
   request: string;
-  inputs: { label: string; value: string | number }[];
+  sourceIcon?: ReactNode;
+  version?: string;
+  recent?: ReactNode;
+  /** Display values are presentation-only. Conditions always evaluate value. */
+  inputs: { label: string; value: string | number; display?: string }[];
+  /** Render the completed evaluation without playback. */
+  showResult?: boolean;
+  /** Called after the result has been visible for 3.8 s during automatic playback. */
+  onNextRequest?: () => void;
   /** First matching rule wins. Conditions follow the order of inputs. */
   rules: DecisionRule[];
 };
@@ -11568,7 +12761,7 @@ Source: skills/aideui-skill/references/components/decision-summary.md
 ## ChangeSummary (value)
 
 ```ts
-({ items, title, period, locale, motion, className }: ChangeSummaryProps) => JSX.Element
+({ items, title, period, icon, locale, motion, className }: ChangeSummaryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11576,6 +12769,7 @@ Source: skills/aideui-skill/references/components/decision-summary.md
 | `items` | 是 | `MetricChange[]` |  |
 | `title` | 否 | `ReactNode` |  |
 | `period` | 否 | `ReactNode` |  |
+| `icon` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -11587,6 +12781,7 @@ export type ChangeSummaryProps = {
   items: MetricChange[];
   title?: ReactNode;
   period?: ReactNode;
+  icon?: ReactNode;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;
@@ -11664,6 +12859,8 @@ export type DecisionBranch = {
   id: string;
   label: string;
   consequence: string;
+  icon?: ReactNode;
+  services?: ReactNode;
   risk?: ApprovalRisk;
   recommended?: boolean;
   /** ID of the next question. Omit to finish this path. */
@@ -11678,6 +12875,9 @@ export type DecisionNode = {
   id: string;
   question: string;
   detail?: string;
+  agent?: string;
+  model?: string;
+  risk?: ApprovalRisk;
   branches: DecisionBranch[];
 };
 ```
@@ -11685,15 +12885,17 @@ export type DecisionNode = {
 ## DecisionTree (value)
 
 ```ts
-({ title, nodes, onConfirm, busy, locale, className }: DecisionTreeProps) => JSX.Element
+({ title, queue, nodes, onConfirm, busy, motion, locale, className }: DecisionTreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 否 | `ReactNode` |  |
+| `queue` | 否 | `{ index: number; count: number; onChange: (index: number) => void; } \| undefined` | Optional host-managed queue. Indices are zero-based. |
 | `nodes` | 是 | `DecisionNode[]` | The first node is the root. Node IDs must be unique. |
 | `onConfirm` | 是 | `(path: string[], custom?: string) => void` | Receives the selected branch IDs in order, or an empty path with a custom plan. |
 | `busy` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -11702,11 +12904,14 @@ export type DecisionNode = {
 ```ts
 export type DecisionTreeProps = {
   title?: ReactNode;
+  /** Optional host-managed queue. Indices are zero-based. */
+  queue?: { index: number; count: number; onChange: (index: number) => void };
   /** The first node is the root. Node IDs must be unique. */
   nodes: DecisionNode[];
   /** Receives the selected branch IDs in order, or an empty path with a custom plan. */
   onConfirm: (path: string[], custom?: string) => void;
   busy?: boolean;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -11724,7 +12929,7 @@ Source: skills/aideui-skill/references/components/deep-research-progress.md
 ## DeepResearchProgress (value)
 
 ```ts
-({ sources, sections, completed, stopped, onStop, title, locale, className }: DeepResearchProgressProps) => JSX.Element
+({ motion, sources, sections, completed, discovered, stopped, model, elapsedSeconds, onOpen, onExplore, onStop, title, locale, className }: DeepResearchProgressProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11732,7 +12937,13 @@ Source: skills/aideui-skill/references/components/deep-research-progress.md
 | `sources` | 是 | `ResearchSource[]` |  |
 | `sections` | 是 | `ResearchSection[]` |  |
 | `completed` | 是 | `number` | Number of sources already processed, in reading order. |
+| `discovered` | 否 | `number \| undefined` | Limit the visible queue while sources are being discovered. |
 | `stopped` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `elapsedSeconds` | 否 | `number \| undefined` |  |
+| `onOpen` | 否 | `(() => void) \| undefined` |  |
+| `onExplore` | 否 | `((sectionId: string) => void) \| undefined` |  |
 | `onStop` | 否 | `(() => void) \| undefined` |  |
 | `title` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -11746,7 +12957,14 @@ export type DeepResearchProgressProps = {
   sections: ResearchSection[];
   /** Number of sources already processed, in reading order. */
   completed: number;
+  /** Limit the visible queue while sources are being discovered. */
+  discovered?: number;
   stopped?: boolean;
+  motion?: import("../../../lib/motion").MotionPreference;
+  model?: string;
+  elapsedSeconds?: number;
+  onOpen?: () => void;
+  onExplore?: (sectionId: string) => void;
   onStop?: () => void;
   title?: string;
   locale?: AgentLocale;
@@ -11757,13 +12975,19 @@ export type DeepResearchProgressProps = {
 ## ResearchSection (type)
 
 ```ts
-export type ResearchSection = { id: string; title: string; summary?: string };
+export type ResearchSection = {
+  id: string; title: string; summary?: string; words?: number; citations?: number; deeper?: boolean;
+  /** Already processed sources cited here in addition to this chapter's reading queue. */
+  referenceIds?: string[];
+  /** Confirmed draft length before the chapter is complete. */
+  draftWords?: number;
+};
 ```
 
 ## ResearchSource (type)
 
 ```ts
-export type ResearchSource = { id: string; title: string; domain?: string; sectionId: string };
+export type ResearchSource = { id: string; title: string; domain?: string; icon?: ReactNode; excerpt?: string; skipped?: boolean; sectionId: string };
 ```
 
 ## 选型
@@ -11784,7 +13008,7 @@ Source: skills/aideui-skill/references/components/delegate-board.md
 ## DelegateBoard (value)
 
 ```ts
-({ tasks, agents, startMinute, onChange, locale, className }: DelegateBoardProps) => JSX.Element
+({ tasks, agents, startMinute, onChange, motion, actions, locale, className }: DelegateBoardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11792,6 +13016,8 @@ Source: skills/aideui-skill/references/components/delegate-board.md
 | `tasks` | 是 | `DelegateTask[]` |  |
 | `agents` | 是 | `{ id: string; name: string; model: string; perMinute: number; icon?: ReactNode; }[]` |  |
 | `startMinute` | 是 | `number` | Minutes since midnight at the start of the queue. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `actions` | 否 | `ReactNode` |  |
 | `onChange` | 是 | `(tasks: DelegateTask[]) => void` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -11804,6 +13030,8 @@ export type DelegateBoardProps = {
   agents: { id: string; name: string; model: string; perMinute: number; icon?: ReactNode }[];
   /** Minutes since midnight at the start of the queue. */
   startMinute: number;
+  motion?: MotionPreference;
+  actions?: ReactNode;
   onChange: (tasks: DelegateTask[]) => void;
   locale?: AgentLocale;
   className?: string;
@@ -11813,7 +13041,7 @@ export type DelegateBoardProps = {
 ## DelegateTask (type)
 
 ```ts
-export type DelegateTask = { id: string; name: string; minutes: number; agentId?: string };
+export type DelegateTask = { id: string; name: string; minutes: number; agentId?: string; remainingMinutes?: number; tools?: ReactNode };
 ```
 
 ## 选型
@@ -11833,7 +13061,7 @@ Source: skills/aideui-skill/references/components/diff-timeline.md
 ## DiffTimeline (value)
 
 ```ts
-({ edits, title, autoPlay, motion, locale, className }: DiffTimelineProps) => JSX.Element
+({ edits, title, autoPlay, maxRows, durationSeconds, motion, locale, className }: DiffTimelineProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -11841,6 +13069,8 @@ Source: skills/aideui-skill/references/components/diff-timeline.md
 | `edits` | 是 | `TimelineEdit[]` |  |
 | `title` | 否 | `ReactNode` |  |
 | `autoPlay` | 否 | `boolean \| undefined` |  |
+| `maxRows` | 否 | `number \| undefined` |  |
+| `durationSeconds` | 否 | `number \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -11852,6 +13082,8 @@ export type DiffTimelineProps = {
   edits: TimelineEdit[];
   title?: ReactNode;
   autoPlay?: boolean;
+  maxRows?: number;
+  durationSeconds?: number;
   motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
@@ -11868,6 +13100,9 @@ export type TimelineEdit = {
   /** Each entry represents one line, without a diff prefix. */
   added: string[];
   removed: string[];
+  /** Full counts when added/removed contain only the excerpt shown on hover. */
+  lineCounts?: { added: number; removed: number };
+  binary?: boolean;
 };
 ```
 
@@ -12351,18 +13586,24 @@ export type DraftTone = { id: string; label: string };
 ## EmailDraft (value)
 
 ```ts
-({ subject, recipients, tones, compose, attachments, onSend, locale, className }: EmailDraftProps) => JSX.Element
+({ subject, record, agent, onDiscard, onUndoSend, recipients, tones, compose, bodyAction, attachments, onSend, locale, motion, className }: EmailDraftProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `subject` | 是 | `string` |  |
+| `record` | 否 | `{ reference: string; account: string; badge: string; amount: string; } \| undefined` |  |
+| `agent` | 否 | `string \| undefined` |  |
+| `onDiscard` | 否 | `(() => void) \| undefined` |  |
+| `onUndoSend` | 否 | `(() => void \| Promise<void>) \| undefined` | Only offer undo when the host can reverse a completed send. |
 | `recipients` | 是 | `DraftRecipient[]` |  |
 | `tones` | 是 | `DraftTone[]` |  |
 | `compose` | 是 | `(recipient: DraftRecipient, tone: DraftTone) => string` | Generate the initial body for a pairing. Switching back restores its edits. |
+| `bodyAction` | 否 | `{ label: string; onClick: () => void; } \| undefined` | Make the final phrase actionable while keeping the editable body plain text. |
 | `attachments` | 否 | `string[] \| undefined` |  |
 | `onSend` | 是 | `(message: DraftMessage) => void \| Promise<void>` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## EmailDraftProps (type)
@@ -12370,13 +13611,21 @@ export type DraftTone = { id: string; label: string };
 ```ts
 export type EmailDraftProps = {
   subject: string;
+  record?: { reference: string; account: string; badge: string; amount: string };
+  agent?: string;
+  onDiscard?: () => void;
+  /** Only offer undo when the host can reverse a completed send. */
+  onUndoSend?: () => void | Promise<void>;
   recipients: DraftRecipient[];
   tones: DraftTone[];
   /** Generate the initial body for a pairing. Switching back restores its edits. */
   compose: (recipient: DraftRecipient, tone: DraftTone) => string;
+  /** Make the final phrase actionable while keeping the editable body plain text. */
+  bodyAction?: { label: string; onClick: () => void };
   attachments?: string[];
   onSend: (message: DraftMessage) => void | Promise<void>;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -12481,7 +13730,7 @@ Source: skills/aideui-skill/references/components/experiment-card.md
 ## ExperimentCard (value)
 
 ```ts
-({ title, subtitle, metrics, variants, winner, onWinnerChange, locale, motion, className }: ExperimentCardProps) => JSX.Element
+(props: ExperimentCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -12490,7 +13739,18 @@ Source: skills/aideui-skill/references/components/experiment-card.md
 | `subtitle` | 否 | `ReactNode` |  |
 | `metrics` | 是 | `ExperimentMetric[]` |  |
 | `variants` | 是 | `ExperimentVariant[]` |  |
+| `status` | 否 | `string \| undefined` |  |
+| `trigger` | 否 | `"hover" \| "click" \| undefined` |  |
+| `open` | 否 | `boolean \| undefined` |  |
+| `defaultOpen` | 否 | `boolean \| undefined` |  |
+| `onOpenChange` | 否 | `((open: boolean) => void) \| undefined` |  |
+| `metric` | 否 | `string \| undefined` |  |
+| `defaultMetric` | 否 | `string \| undefined` |  |
+| `onMetricChange` | 否 | `((id: string) => void) \| undefined` |  |
 | `winner` | 否 | `string \| undefined` |  |
+| `defaultWinner` | 否 | `string \| undefined` |  |
+| `onClearWinner` | 否 | `(() => void) \| undefined` |  |
+| `action` | 否 | `{ label: string; onClick: (variant: ExperimentVariant) => void; } \| undefined` |  |
 | `onWinnerChange` | 否 | `((id: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -12504,7 +13764,18 @@ export type ExperimentCardProps = {
   subtitle?: ReactNode;
   metrics: ExperimentMetric[];
   variants: ExperimentVariant[];
+  status?: string;
+  trigger?: "hover" | "click";
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  metric?: string;
+  defaultMetric?: string;
+  onMetricChange?: (id: string) => void;
   winner?: string;
+  defaultWinner?: string;
+  onClearWinner?: () => void;
+  action?: { label: string; onClick: (variant: ExperimentVariant) => void };
   onWinnerChange?: (id: string) => void;
   locale?: AgentLocale;
   motion?: MotionPreference;
@@ -12541,7 +13812,16 @@ Source: skills/aideui-skill/references/components/extraction-review.md
 ## ExtractionDocument (type)
 
 ```ts
-export type ExtractionDocument = { id: string; title: string; text: string; fields: ExtractionField[] };
+export type ExtractionDocument = {
+  id: string;
+  title: string;
+  text: string;
+  fields: ExtractionField[];
+  channel?: string;
+  subject?: string;
+  metadata?: string;
+  icon?: ReactNode;
+};
 ```
 
 ## ExtractionField (type)
@@ -12553,6 +13833,10 @@ export type ExtractionField = {
   value: string;
   /** Unique passage in the source text. */
   quote: string;
+  /** Origin and lookup steps for fields enriched outside the document. */
+  source?: string;
+  trail?: string[];
+  avoided?: number;
   type: string;
   status?: "verified" | "wrong";
   correction?: string;
@@ -12562,12 +13846,13 @@ export type ExtractionField = {
 ## ExtractionReview (value)
 
 ```ts
-({ documents, onReview, locale, className }: ExtractionReviewProps) => JSX.Element
+({ documents, onReview, animate, locale, className }: ExtractionReviewProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `documents` | 是 | `ExtractionDocument[]` |  |
+| `animate` | 否 | `boolean \| undefined` | Reveal fields progressively on document changes. |
 | `onReview` | 否 | `((documentId: string, fieldId: string, correction: string \| null) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -12577,6 +13862,8 @@ export type ExtractionField = {
 ```ts
 export type ExtractionReviewProps = {
   documents: ExtractionDocument[];
+  /** Reveal fields progressively on document changes. */
+  animate?: boolean;
   onReview?: (documentId: string, fieldId: string, correction: string | null) => void;
   locale?: AgentLocale;
   className?: string;
@@ -12603,18 +13890,21 @@ Source: skills/aideui-skill/references/components/fallback-chain.md
 export type FallbackAttempt = {
   id: string;
   model: string;
+  icon?: ReactNode;
   provider?: string;
   status: "pending" | "running" | "failed" | "success";
   duration?: number;
   cost?: number;
   reason?: string;
+  /** Fraction completed by the current attempt, between 0 and 1. */
+  progress?: number;
 };
 ```
 
 ## FallbackChain (value)
 
 ```ts
-({ title, attempts, response, locale, className }: FallbackChainProps) => JSX.Element
+({ title, attempts, response, responseTokens, collapseResponse, durationScaleMs, request, route, motion, locale, className }: FallbackChainProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -12622,6 +13912,12 @@ export type FallbackAttempt = {
 | `title` | 是 | `ReactNode` |  |
 | `attempts` | 是 | `FallbackAttempt[]` |  |
 | `response` | 否 | `ReactNode` |  |
+| `responseTokens` | 否 | `number \| undefined` |  |
+| `collapseResponse` | 否 | `boolean \| undefined` |  |
+| `durationScaleMs` | 否 | `number \| undefined` | Optional common time scale for comparing elapsed durations instead of progress. |
+| `route` | 否 | `string \| undefined` |  |
+| `request` | 否 | `ReactNode` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -12632,6 +13928,13 @@ export type FallbackChainProps = {
   title: ReactNode;
   attempts: FallbackAttempt[];
   response?: ReactNode;
+  responseTokens?: number;
+  collapseResponse?: boolean;
+  /** Optional common time scale for comparing elapsed durations instead of progress. */
+  durationScaleMs?: number;
+  route?: string;
+  request?: ReactNode;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -12654,16 +13957,19 @@ Source: skills/aideui-skill/references/components/fan-out-grid.md
 ## FanOutGrid (value)
 
 ```ts
-({ title, tasks, cost, secondsLeft, onRetry, locale, className }: FanOutGridProps) => JSX.Element
+({ title, tasks, cost, secondsLeft, elapsedSeconds, onRetry, paused, motion, locale, className }: FanOutGridProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
-| `tasks` | 是 | `{ id: string; label: string; state: keyof typeof colors; }[]` |  |
+| `tasks` | 是 | `{ id: string; label: string; state: State; meta?: string; result?: string; }[]` |  |
 | `cost` | 是 | `number` |  |
 | `secondsLeft` | 否 | `number \| undefined` |  |
+| `elapsedSeconds` | 否 | `number \| undefined` |  |
 | `onRetry` | 否 | `((id: string) => void) \| undefined` |  |
+| `paused` | 否 | `boolean \| undefined` | Pause the activity sheen while retaining interaction feedback. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -12672,10 +13978,14 @@ Source: skills/aideui-skill/references/components/fan-out-grid.md
 ```ts
 export type FanOutGridProps = {
   title: string;
-  tasks: { id: string; label: string; state: keyof typeof colors }[];
+  tasks: { id: string; label: string; state: State; meta?: string; result?: string }[];
   cost: number;
   secondsLeft?: number;
+  elapsedSeconds?: number;
   onRetry?: (id: string) => void;
+  /** Pause the activity sheen while retaining interaction feedback. */
+  paused?: boolean;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -12909,7 +14219,7 @@ Source: skills/aideui-skill/references/components/feedback-memory.md
 ## FeedbackMemory (value)
 
 ```ts
-({ feedback, rules, limit, onDecide, locale, className }: FeedbackMemoryProps) => JSX.Element
+({ feedback, rules, limit, defaultExpanded, onDecide, locale, motion, className }: FeedbackMemoryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -12917,8 +14227,10 @@ Source: skills/aideui-skill/references/components/feedback-memory.md
 | `feedback` | 是 | `MemoryFeedback[]` | Oldest first. Multiple corrections can contribute to the same rule. |
 | `rules` | 是 | `FeedbackRule[]` |  |
 | `limit` | 否 | `number \| undefined` |  |
+| `defaultExpanded` | 否 | `boolean \| undefined` | Show all corrections initially, retaining the option to collapse to limit. |
 | `onDecide` | 是 | `(ruleId: string, decision: "kept" \| "forgotten") => void` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## FeedbackMemoryProps (type)
@@ -12929,8 +14241,11 @@ export type FeedbackMemoryProps = {
   feedback: MemoryFeedback[];
   rules: FeedbackRule[];
   limit?: number;
+  /** Show all corrections initially, retaining the option to collapse to limit. */
+  defaultExpanded?: boolean;
   onDecide: (ruleId: string, decision: "kept" | "forgotten") => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -12944,7 +14259,7 @@ export type FeedbackRule = { id: string; text: string; category?: string; uses?:
 ## MemoryFeedback (type)
 
 ```ts
-export type MemoryFeedback = { id: string; ruleId: string; author: string; text: string; time?: string };
+export type MemoryFeedback = { id: string; ruleId: string; author: string; text: string; time?: string; source?: string; sourceIcon?: ReactNode; learning?: boolean };
 ```
 
 ## 选型
@@ -13337,6 +14652,8 @@ export interface FileItem {
   /** Estimated seconds remaining, supplied by the transfer service. */
   remainingSeconds?: number;
   errorMessage?: string;
+  /** Hide Retry for permanent failures in the dropzone, such as rejected files. */
+  retryable?: boolean;
 }
 ```
 
@@ -13361,13 +14678,19 @@ export type FileState = "uploaded" | "success" | "uploading" | "error";
 ## FileUpload (value)
 
 ```ts
-({ files, dropzone, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; dropzone?: boolean; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
+({ files, dropzone, previewCount, accept, maxSize, hint, emptyAction, onClear, label, buttonLabel, locale, color, onUpload, onRemove, onRetry, className, }: { files?: FileItem[]; dropzone?: boolean; previewCount?: number; accept?: string[]; maxSize?: number; hint?: string; emptyAction?: ReactNode; onClear?: () => void; label?: string; buttonLabel?: string; locale?: "zh" | "en"; color?: FileUploadColor; onUpload?: (files: FileList) => void; onRemove?: (id: string) => void; onRetry?: (id: string) => void; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `files` | 否 | `FileItem[] \| undefined` |  |
 | `dropzone` | 否 | `boolean \| undefined` | Show a full-width drag target with a fan of file icons. |
+| `previewCount` | 否 | `number \| undefined` | Preview a drag without sending any files. Actual drag events take precedence. |
+| `accept` | 否 | `string[] \| undefined` | Allowed extensions in dropzone mode, for example [".pdf", ".png"]. |
+| `maxSize` | 否 | `number \| undefined` | Per-file byte limit for the dropzone. |
+| `hint` | 否 | `string \| undefined` |  |
+| `emptyAction` | 否 | `ReactNode` |  |
+| `onClear` | 否 | `(() => void) \| undefined` |  |
 | `label` | 否 | `string \| undefined` |  |
 | `buttonLabel` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
@@ -13637,6 +14960,8 @@ export type BuilderStep = {
   id: string;
   title: string;
   detail?: string;
+  description?: string;
+  kind?: "agent" | "email" | "message" | "record" | "http" | "wait" | "action";
   branches?: [BuilderPath, BuilderPath];
 };
 ```
@@ -13644,7 +14969,7 @@ export type BuilderStep = {
 ## FlowBuilder (value)
 
 ```ts
-({ title, trigger, steps, onChange, onTestStep, locale, className }: FlowBuilderProps) => JSX.Element
+({ title, trigger, steps, onChange, defaultChoices, defaultCompleted, motion, actions, onTestStep, locale, className }: FlowBuilderProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -13653,6 +14978,10 @@ export type BuilderStep = {
 | `trigger` | 是 | `BuilderStep` |  |
 | `steps` | 是 | `BuilderStep[]` |  |
 | `onChange` | 否 | `((steps: BuilderStep[]) => void) \| undefined` |  |
+| `defaultCompleted` | 否 | `boolean \| undefined` | Start with a previously completed path without dispatching test callbacks. |
+| `defaultChoices` | 否 | `Record<string, 0 \| 1> \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `actions` | 否 | `ReactNode` |  |
 | `onTestStep` | 否 | `((step: BuilderStep) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -13665,6 +14994,11 @@ export type FlowBuilderProps = {
   trigger: BuilderStep;
   steps: BuilderStep[];
   onChange?: (steps: BuilderStep[]) => void;
+  /** Start with a previously completed path without dispatching test callbacks. */
+  defaultCompleted?: boolean;
+  defaultChoices?: Record<string, 0 | 1>;
+  motion?: MotionPreference;
+  actions?: ReactNode;
   onTestStep?: (step: BuilderStep) => void;
   locale?: AgentLocale;
   className?: string;
@@ -13950,7 +15284,7 @@ export type CalendarView = "month" | "week" | "day";
 ## FullCalendar (value)
 
 ```ts
-({ view, color, year: yearProp, month: monthProp, day: dayProp, events, schedule, now, detailPanel, onCloseDetail, onViewChange, enableYearView, onEdit, onMore, className, }: ViewOptions & { color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; schedule?: boolean; now?: Date; detailPanel?: ReactNode; onCloseDetail?: () => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
+({ view, color, year: yearProp, month: monthProp, day: dayProp, events, schedule, weekStartsOn, now, detailPanel, onCloseDetail, onViewChange, enableYearView, onEdit, onMore, className, }: ViewOptions & { color?: AccentColor; year?: number; month?: number; day?: number; events?: CalendarEvent[]; schedule?: boolean; weekStartsOn?: 0 | 1; now?: Date; detailPanel?: ReactNode; onCloseDetail?: () => void; onEdit?: () => void; onMore?: () => void; className?: string; }) => JSX.Element
 ```
 
 按使用方式选择一组参数。每组只列出该分支声明的字段。
@@ -13968,6 +15302,7 @@ export type CalendarView = "month" | "week" | "day";
 | `day` | 选填 | `number \| undefined` |  |
 | `events` | 选填 | `CalendarEvent[] \| undefined` |  |
 | `schedule` | 选填 | `boolean \| undefined` |  |
+| `weekStartsOn` | 选填 | `0 \| 1 \| undefined` | First weekday for week, month and year views. Sunday (0) by default. |
 | `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
 | `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
 | `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
@@ -13988,6 +15323,7 @@ export type CalendarView = "month" | "week" | "day";
 | `day` | 选填 | `number \| undefined` |  |
 | `events` | 选填 | `CalendarEvent[] \| undefined` |  |
 | `schedule` | 选填 | `boolean \| undefined` |  |
+| `weekStartsOn` | 选填 | `0 \| 1 \| undefined` | First weekday for week, month and year views. Sunday (0) by default. |
 | `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
 | `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
 | `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
@@ -14008,6 +15344,7 @@ export type CalendarView = "month" | "week" | "day";
 | `day` | 选填 | `number \| undefined` |  |
 | `events` | 选填 | `CalendarEvent[] \| undefined` |  |
 | `schedule` | 选填 | `boolean \| undefined` |  |
+| `weekStartsOn` | 选填 | `0 \| 1 \| undefined` | First weekday for week, month and year views. Sunday (0) by default. |
 | `now` | 选填 | `Date \| undefined` | Override the local clock for demonstrations and replay. |
 | `detailPanel` | 选填 | `ReactNode` | Floating detail overlay. Pass ReactNode to show, omit to hide. |
 | `onCloseDetail` | 选填 | `(() => void) \| undefined` |  |
@@ -14679,12 +16016,16 @@ Source: skills/aideui-skill/references/components/guardrail-funnel.md
 ## GuardrailFunnel (value)
 
 ```ts
-({ ranges, onAllowOnce, title, locale, className }: GuardrailFunnelProps) => JSX.Element
+({ ranges, onAllowOnce, title, agent, status, motion, defaultRange, locale, className }: GuardrailFunnelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `ranges` | 是 | `GuardrailRange[]` |  |
+| `agent` | 否 | `string \| undefined` |  |
+| `status` | 否 | `ReactNode` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `defaultRange` | 否 | `string \| undefined` |  |
 | `onAllowOnce` | 否 | `((requestId: string) => Promise<void>) \| undefined` | Only exposed for eligible denied tool calls. The host authorizes and consumes the grant. |
 | `title` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -14695,6 +16036,10 @@ Source: skills/aideui-skill/references/components/guardrail-funnel.md
 ```ts
 export type GuardrailFunnelProps = {
   ranges: GuardrailRange[];
+  agent?: string;
+  status?: ReactNode;
+  motion?: MotionPreference;
+  defaultRange?: string;
   /** Only exposed for eligible denied tool calls. The host authorizes and consumes the grant. */
   onAllowOnce?: (requestId: string) => Promise<void>;
   title?: ReactNode;
@@ -14707,6 +16052,8 @@ export type GuardrailFunnelProps = {
 
 ```ts
 export type GuardrailRange = {
+  channels?: Breakdown[];
+  delivery?: Breakdown[];
   id: string;
   label: string;
   requests: number;
@@ -14721,8 +16068,14 @@ export type GuardrailSample = {
   /** Stable request ID shared by overlapping time ranges. */
   id: string;
   summary: string;
+  /** Literal fragment to mark in the summary. */
+  highlight?: string;
+  icon?: ReactNode;
   reason: string;
+  time?: string;
   allowOnce?: boolean;
+  /** Separate review action for blocked input or output. Never uses the tool grant callback. */
+  review?: { label: string; accepted: string; onConfirm: (id: string) => Promise<void> };
 };
 ```
 
@@ -14736,6 +16089,7 @@ export type GuardrailStage = {
   /** Redacted requests continue through the funnel. */
   affected: number;
   samples: GuardrailSample[];
+  hint?: string;
 };
 ```
 
@@ -14776,15 +16130,19 @@ Source: skills/aideui-skill/references/components/handoff-relay.md
 ## HandoffRelay (value)
 
 ```ts
-({ title, agents, events, intervalMs, locale, className }: HandoffRelayProps) => JSX.Element
+({ title, agents, events, intervalMs, autoPlay, previewAt, result, loop, locale, className }: HandoffRelayProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
-| `agents` | 是 | `{ id: string; name: string; role: string; mark: string; }[]` |  |
-| `events` | 是 | `{ agentId: string; label: string; seconds: number; cost: number; }[]` | Ordered events, each with the cumulative elapsed time and cost. |
-| `intervalMs` | 否 | `number \| undefined` |  |
+| `agents` | 是 | `{ id: string; name: string; role: string; mark: string; model?: string; activity?: string; tools?: ReactNode; }[]` |  |
+| `events` | 是 | `{ agentId: string; label: string; seconds: number; cost: number; icon?: ReactNode; note?: string; }[]` | Ordered events, each with the cumulative elapsed time and cost. |
+| `intervalMs` | 否 | `number \| undefined` | Fixed step duration in milliseconds. Autoplay otherwise uses recorded timestamps. |
+| `autoPlay` | 否 | `boolean \| undefined` | Start playback on mount unless the viewer requests reduced motion. |
+| `result` | 否 | `string \| undefined` | Optional completion label, e.g. "Approved". |
+| `loop` | 否 | `boolean \| undefined` | Replay after five seconds in autoplay mode. |
+| `previewAt` | 否 | `number \| undefined` | Inert thumbnail at a recorded second, without any playback timers. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -14793,10 +16151,19 @@ Source: skills/aideui-skill/references/components/handoff-relay.md
 ```ts
 export type HandoffRelayProps = {
   title: string;
-  agents: { id: string; name: string; role: string; mark: string }[];
+  agents: { id: string; name: string; role: string; mark: string; model?: string; activity?: string; tools?: ReactNode }[];
   /** Ordered events, each with the cumulative elapsed time and cost. */
-  events: { agentId: string; label: string; seconds: number; cost: number }[];
+  events: { agentId: string; label: string; seconds: number; cost: number; icon?: ReactNode; note?: string }[];
+  /** Fixed step duration in milliseconds. Autoplay otherwise uses recorded timestamps. */
   intervalMs?: number;
+  /** Start playback on mount unless the viewer requests reduced motion. */
+  autoPlay?: boolean;
+  /** Optional completion label, e.g. "Approved". */
+  result?: string;
+  /** Replay after five seconds in autoplay mode. */
+  loop?: boolean;
+  /** Inert thumbnail at a recorded second, without any playback timers. */
+  previewAt?: number;
   locale?: AgentLocale;
   className?: string;
 };
@@ -14806,6 +16173,80 @@ export type HandoffRelayProps = {
 
 - 按时间顺序回放助手之间的交接和执行日志。
 - 按接力顺序排列助手。传入累计时间、费用和九位二进制图案，切换任务时更换 key。
+
+---
+
+Source: skills/aideui-skill/references/components/handoff-request.md
+
+# handoff-request
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/handoff-request.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## HandoffAgent (type)
+
+```ts
+export type HandoffAgent = {
+  id: string;
+  name: string;
+  logo?: ReactNode;
+  color?: string;
+};
+```
+
+## HandoffRequest (value)
+
+```ts
+(props: HandoffRequestProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `customer` | 是 | `string` |  |
+| `topic` | 否 | `string \| undefined` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `ticket` | 否 | `string \| number \| undefined` |  |
+| `channel` | 否 | `string \| undefined` |  |
+| `channelIcon` | 否 | `ReactNode` |  |
+| `waitingSince` | 否 | `number \| Date \| undefined` | Escalation time as a Date or Unix timestamp in milliseconds. |
+| `previewAt` | 否 | `number \| undefined` | Freeze elapsed time at this Unix timestamp (milliseconds) for static previews. |
+| `agents` | 否 | `HandoffAgent[] \| undefined` |  |
+| `taken` | 否 | `boolean \| undefined` |  |
+| `defaultTaken` | 否 | `boolean \| undefined` |  |
+| `onTakeOver` | 否 | `(() => void \| Promise<void>) \| undefined` |  |
+| `onHandBack` | 否 | `(() => void \| Promise<void>) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## HandoffRequestProps (type)
+
+```ts
+export type HandoffRequestProps = {
+  customer: string;
+  topic?: string;
+  icon?: ReactNode;
+  ticket?: string | number;
+  channel?: string;
+  channelIcon?: ReactNode;
+  /** Escalation time as a Date or Unix timestamp in milliseconds. */
+  waitingSince?: number | Date;
+  /** Freeze elapsed time at this Unix timestamp (milliseconds) for static previews. */
+  previewAt?: number;
+  agents?: HandoffAgent[];
+  taken?: boolean;
+  defaultTaken?: boolean;
+  onTakeOver?: () => void | Promise<void>;
+  onHandBack?: () => void | Promise<void>;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 客户需要人工协助时，在收件箱或对话上方展示等待时长、渠道和参与过的助手。助手之间的任务移交使用 `AgentHandoff`。
+- 将请求人工协助的时间传给 `waitingSince`。在 `onTakeOver` 与 `onHandBack` 中返回分配或释放会话的 Promise，等待期间按钮会锁定，失败后可以重试。
+- 由服务端决定当前归属时传入 `taken`，请求完成后同步归属。切换工单时更新 `ticket` 和等待时间。
 
 ---
 
@@ -14825,6 +16266,8 @@ export type HandoffStep = {
   /** Zero-based column. Dependencies must occupy earlier columns. */
   column: number;
   label: string;
+  description?: string;
+  durationSeconds?: number;
   after?: string[];
   approval?: boolean;
   state: "pending" | "running" | "done" | "rejected";
@@ -14834,15 +16277,17 @@ export type HandoffStep = {
 ## HandoffSwimlanes (value)
 
 ```ts
-({ title, lanes, steps, onDecision, locale, className }: HandoffSwimlanesProps) => JSX.Element
+({ title, lanes, steps, onDecision, endLabel, motion, locale, className }: HandoffSwimlanesProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
-| `lanes` | 是 | `{ id: string; name: string; role: string; }[]` |  |
+| `lanes` | 是 | `{ id: string; name: string; role: string; kind?: "person" \| "agent" \| "tool"; icon?: ReactNode; }[]` |  |
 | `steps` | 是 | `HandoffStep[]` |  |
 | `onDecision` | 否 | `((id: string, approve: boolean) => void) \| undefined` |  |
+| `endLabel` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -14851,9 +16296,11 @@ export type HandoffStep = {
 ```ts
 export type HandoffSwimlanesProps = {
   title: string;
-  lanes: { id: string; name: string; role: string }[];
+  lanes: { id: string; name: string; role: string; kind?: "person" | "agent" | "tool"; icon?: ReactNode }[];
   steps: HandoffStep[];
   onDecision?: (id: string, approve: boolean) => void;
+  endLabel?: string;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -15632,17 +17079,19 @@ export type InferenceStage = {
 ## InferenceTrace (value)
 
 ```ts
-({ title, subtitle, stages, elapsed, firstToken, tokens, duration, finished, motion, locale, className }: InferenceTraceProps) => JSX.Element
+({ title, subtitle, icon, stages, elapsed, firstToken, tokens, tokensPerSecond, duration, finished, motion, locale, className }: InferenceTraceProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `subtitle` | 否 | `ReactNode` |  |
+| `icon` | 否 | `ReactNode` |  |
 | `stages` | 是 | `InferenceStage[]` |  |
 | `elapsed` | 是 | `number` |  |
 | `firstToken` | 否 | `number \| undefined` |  |
 | `tokens` | 是 | `number` |  |
+| `tokensPerSecond` | 否 | `number \| undefined` | Measured throughput. If omitted, calculate the average after the first token. |
 | `duration` | 否 | `number \| undefined` |  |
 | `finished` | 否 | `boolean \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
@@ -15655,10 +17104,13 @@ export type InferenceStage = {
 export type InferenceTraceProps = {
   title: ReactNode;
   subtitle?: ReactNode;
+  icon?: ReactNode;
   stages: InferenceStage[];
   elapsed: number;
   firstToken?: number;
   tokens: number;
+  /** Measured throughput. If omitted, calculate the average after the first token. */
+  tokensPerSecond?: number;
   duration?: number;
   finished?: boolean;
   motion?: MotionPreference;
@@ -15715,7 +17167,7 @@ Source: skills/aideui-skill/references/components/inline-diff.md
 ## InlineDiff (value)
 
 ```ts
-({ segments, title, onApply, onDecisionsChange, applyLabel, locale, size, className }: InlineDiffProps) => JSX.Element
+({ segments, title, onApply, onDecisionsChange, applyLabel, defaultOpenId, previewDecisions, locale, size, className }: InlineDiffProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15725,6 +17177,8 @@ Source: skills/aideui-skill/references/components/inline-diff.md
 | `onApply` | 否 | `((text: string, decisions: Record<string, InlineDiffDecision>) => void) \| undefined` | Called with the text that results from the current decisions. |
 | `onDecisionsChange` | 否 | `((decisions: Record<string, InlineDiffDecision>) => void) \| undefined` |  |
 | `applyLabel` | 否 | `string \| undefined` |  |
+| `defaultOpenId` | 否 | `string \| undefined` | Show one suggestion's actions on mount without moving keyboard focus. |
+| `previewDecisions` | 否 | `readonly ("accepted" \| "rejected")[] \| undefined` | Optional demonstration sequence. Stops on interaction and never calls change or apply callbacks. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -15745,6 +17199,10 @@ export type InlineDiffProps = {
   onApply?: (text: string, decisions: Record<string, InlineDiffDecision>) => void;
   onDecisionsChange?: (decisions: Record<string, InlineDiffDecision>) => void;
   applyLabel?: string;
+  /** Show one suggestion's actions on mount without moving keyboard focus. */
+  defaultOpenId?: string;
+  /** Optional demonstration sequence. Stops on interaction and never calls change or apply callbacks. */
+  previewDecisions?: readonly ("accepted" | "rejected")[];
   locale?: AgentLocale;
   size?: "md" | "sm";
   className?: string;
@@ -15817,7 +17275,7 @@ export type InsightCard = {
 ## InsightCards (value)
 
 ```ts
-({ cards, locale, index: controlledIndex, onIndexChange, onAsk, previousInsightLabel, nextInsightLabel, className, }: { cards: InsightCard[]; locale?: "zh" | "en"; index?: number; onIndexChange?: (index: number) => void; onAsk?: (prompt: string, card: InsightCard) => void; previousInsightLabel?: string; nextInsightLabel?: string; className?: string; }) => JSX.Element | null
+({ cards, locale, index: controlledIndex, onIndexChange, onAsk, previousInsightLabel, nextInsightLabel, motion, className, }: { cards: InsightCard[]; locale?: "zh" | "en"; index?: number; onIndexChange?: (index: number) => void; onAsk?: (prompt: string, card: InsightCard) => void; previousInsightLabel?: string; nextInsightLabel?: string; motion?: MotionPreference; className?: string; }) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15829,6 +17287,7 @@ export type InsightCard = {
 | `onAsk` | 否 | `((prompt: string, card: InsightCard) => void) \| undefined` |  |
 | `previousInsightLabel` | 否 | `string \| undefined` |  |
 | `nextInsightLabel` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## InsightChart (type)
@@ -15897,7 +17356,7 @@ export type IntegrationConfig = { enabled: boolean; site: string; timezone: stri
 ## IntegrationPicker (value)
 
 ```ts
-({ services, onToggle, onExplore, host, locale, className }: IntegrationPickerProps) => JSX.Element
+({ services, onToggle, onExplore, onNavigate, host, hostIcon, motion, locale, className }: IntegrationPickerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15905,7 +17364,10 @@ export type IntegrationConfig = { enabled: boolean; site: string; timezone: stri
 | `services` | 是 | `IntegrationService[]` |  |
 | `onToggle` | 是 | `(id: string, connected: boolean) => void` |  |
 | `onExplore` | 否 | `((id: string) => void) \| undefined` |  |
+| `onNavigate` | 否 | `(() => void) \| undefined` | Called when navigating or clearing selection, independently of toggles. |
 | `host` | 否 | `string \| undefined` |  |
+| `hostIcon` | 否 | `ReactNode` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -15916,7 +17378,11 @@ export type IntegrationPickerProps = {
   services: IntegrationService[];
   onToggle: (id: string, connected: boolean) => void;
   onExplore?: (id: string) => void;
+  /** Called when navigating or clearing selection, independently of toggles. */
+  onNavigate?: () => void;
   host?: string;
+  hostIcon?: ReactNode;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -15929,6 +17395,7 @@ export type IntegrationService = {
   id: string;
   name: string;
   category: string;
+  domain?: string;
   icon?: ReactNode;
   connected: boolean;
   description: string;
@@ -15939,7 +17406,7 @@ export type IntegrationService = {
 ## IntegrationSettings (value)
 
 ```ts
-({ name, icon, connectedAt, saved, timezones, onSave, onGenerate, locale, className }: IntegrationSettingsProps) => JSX.Element
+({ name, icon, connectedAt, count, saved, timezones, timezoneLabels, onSave, onGenerate, motion, locale, className }: IntegrationSettingsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15947,10 +17414,13 @@ export type IntegrationService = {
 | `name` | 是 | `string` |  |
 | `icon` | 否 | `ReactNode` |  |
 | `connectedAt` | 是 | `string` |  |
+| `count` | 否 | `number \| undefined` |  |
 | `saved` | 是 | `IntegrationConfig` |  |
 | `timezones` | 是 | `string[]` |  |
+| `timezoneLabels` | 否 | `Record<string, string> \| undefined` |  |
 | `onSave` | 是 | `(config: IntegrationConfig, replacementKey?: string) => void` |  |
 | `onGenerate` | 否 | `(() => string) \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -15961,10 +17431,13 @@ export type IntegrationSettingsProps = {
   name: string;
   icon?: ReactNode;
   connectedAt: string;
+  count?: number;
   saved: IntegrationConfig;
   timezones: string[];
+  timezoneLabels?: Record<string, string>;
   onSave: (config: IntegrationConfig, replacementKey?: string) => void;
   onGenerate?: () => string;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };
@@ -15982,13 +17455,13 @@ Source: skills/aideui-skill/references/components/judge-bracket.md
 ## JudgeAnswer (type)
 
 ```ts
-export type JudgeAnswer = { id: string; name: string; answer: string };
+export type JudgeAnswer = { id: string; name: string; answer: string; icon?: ReactNode; meta?: string };
 ```
 
 ## JudgeBracket (value)
 
 ```ts
-({ title, answers, verdicts, locale, className }: JudgeBracketProps) => JSX.Element
+({ title, answers, verdicts, judging, onUse, locale, className }: JudgeBracketProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15996,6 +17469,8 @@ export type JudgeAnswer = { id: string; name: string; answer: string };
 | `title` | 是 | `ReactNode` |  |
 | `answers` | 是 | `JudgeAnswer[]` |  |
 | `verdicts` | 是 | `JudgeVerdict[]` |  |
+| `judging` | 否 | `string \| undefined` | Name of the judge currently comparing the next undecided match. |
+| `onUse` | 否 | `((answer: JudgeAnswer) => void) \| undefined` | Explicitly select the winning answer in the final. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -16006,6 +17481,10 @@ export type JudgeBracketProps = {
   title: ReactNode;
   answers: JudgeAnswer[];
   verdicts: JudgeVerdict[];
+  /** Name of the judge currently comparing the next undecided match. */
+  judging?: string;
+  /** Explicitly select the winning answer in the final. */
+  onUse?: (answer: JudgeAnswer) => void;
   locale?: AgentLocale;
   className?: string;
 };
@@ -16014,7 +17493,7 @@ export type JudgeBracketProps = {
 ## JudgeVerdict (type)
 
 ```ts
-export type JudgeVerdict = { round: number; match: number; winner: string; reason: string };
+export type JudgeVerdict = { round: number; match: number; winner: string; reason: string; scores?: [number, number]; judge?: string };
 ```
 
 ## 选型
@@ -16081,7 +17560,7 @@ Source: skills/aideui-skill/references/components/kpi-chart.md
 ## KpiChart (value)
 
 ```ts
-({ title, value, change, dates, series, formatOptions, locale, className }: KpiChartProps) => JSX.Element
+({ title, value, change, dates, dateLabels, series, formatOptions, numberLocale, locale, motion, className }: KpiChartProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16090,9 +17569,12 @@ Source: skills/aideui-skill/references/components/kpi-chart.md
 | `value` | 是 | `number` |  |
 | `change` | 否 | `number \| undefined` |  |
 | `dates` | 是 | `string[]` |  |
+| `dateLabels` | 否 | `string[] \| undefined` | Optional full dates for the tooltip and spoken values. |
 | `series` | 是 | `KpiSeries[]` |  |
 | `formatOptions` | 否 | `Intl.NumberFormatOptions \| undefined` |  |
+| `numberLocale` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## KpiChartProps (type)
@@ -16103,9 +17585,13 @@ export type KpiChartProps = {
   value: number;
   change?: number;
   dates: string[];
+  /** Optional full dates for the tooltip and spoken values. */
+  dateLabels?: string[];
   series: KpiSeries[];
   formatOptions?: Intl.NumberFormatOptions;
+  numberLocale?: string;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -16134,7 +17620,7 @@ Source: skills/aideui-skill/references/components/latency-range.md
 ## LatencyRange (value)
 
 ```ts
-({ title, samples, target, windowSize, onOpen, locale, motion, className }: LatencyRangeProps) => JSX.Element
+({ title, samples, target, windowSize, onOpen, expanded, locale, motion, className }: LatencyRangeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16144,6 +17630,7 @@ Source: skills/aideui-skill/references/components/latency-range.md
 | `target` | 是 | `number` |  |
 | `windowSize` | 否 | `number \| undefined` |  |
 | `onOpen` | 否 | `(() => void) \| undefined` |  |
+| `expanded` | 否 | `boolean \| undefined` | Set only when the open action toggles an inline panel. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -16157,6 +17644,8 @@ export type LatencyRangeProps = {
   target: number;
   windowSize?: number;
   onOpen?: () => void;
+  /** Set only when the open action toggles an inline panel. */
+  expanded?: boolean;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;
@@ -16172,7 +17661,7 @@ export type LatencySample = { id: string; hour: string; p50: number; p95: number
 ## 选型
 
 - `LatencyRange` 接收按时间升序排列的小时样本，p50、p95 和 target 均使用毫秒。追加样本时使用稳定且唯一的 id，默认显示最近 16 小时。
-- 悬停、点击或键盘聚焦查看区间。红色表示超过目标的部分，蓝色标记最新样本。
+- 悬停、点击或键盘聚焦查看区间。红色标出超过目标的部分。默认突出最新样本，选择其他时段后显示该时段的 P50 和 P95。
 
 ---
 
@@ -16545,6 +18034,91 @@ export type ListItemLead =
 
 ---
 
+Source: skills/aideui-skill/references/components/mail-compose.md
+
+# mail-compose
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/mail-compose.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## MailCompose (value)
+
+```ts
+({ from, to, contacts, subject, lines, writing, speed, activity, models, model, onModelChange, onDraft, onPrompt, onWritten, onChange, onRecipientsChange, onAttach, onSend, onDiscard, locale, className }: MailComposeProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `from` | 是 | `MailPerson` |  |
+| `to` | 是 | `MailPerson[]` |  |
+| `contacts` | 否 | `MailPerson[] \| undefined` |  |
+| `subject` | 是 | `string` |  |
+| `lines` | 是 | `MailSegment[][]` |  |
+| `writing` | 否 | `boolean \| undefined` |  |
+| `speed` | 否 | `number \| undefined` |  |
+| `activity` | 否 | `string \| undefined` |  |
+| `models` | 否 | `string[] \| undefined` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `onModelChange` | 否 | `((name: string) => void) \| undefined` |  |
+| `onDraft` | 否 | `(() => void) \| undefined` |  |
+| `onPrompt` | 否 | `((prompt: string) => void) \| undefined` |  |
+| `onWritten` | 否 | `(() => void) \| undefined` |  |
+| `onChange` | 否 | `((draft: MailDraft) => void) \| undefined` |  |
+| `onRecipientsChange` | 否 | `((to: MailPerson[]) => void) \| undefined` |  |
+| `onAttach` | 否 | `((files: File[]) => void) \| undefined` |  |
+| `onSend` | 否 | `((mail: MailDraft & { to: MailPerson[]; model?: string; files: File[]; }) => void) \| undefined` |  |
+| `onDiscard` | 否 | `(() => void) \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## MailComposeProps (type)
+
+```ts
+export type MailComposeProps = {
+  from: MailPerson;
+  to: MailPerson[];
+  contacts?: MailPerson[];
+  subject: string;
+  lines: MailSegment[][];
+  writing?: boolean;
+  speed?: number;
+  activity?: string;
+  models?: string[];
+  model?: string;
+  onModelChange?: (name: string) => void;
+  onDraft?: () => void;
+  onPrompt?: (prompt: string) => void;
+  onWritten?: () => void;
+  onChange?: (draft: MailDraft) => void;
+  onRecipientsChange?: (to: MailPerson[]) => void;
+  onAttach?: (files: File[]) => void;
+  onSend?: (mail: MailDraft & { to: MailPerson[]; model?: string; files: File[] }) => void;
+  onDiscard?: () => void;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## MailDraft (type)
+
+```ts
+export type MailDraft = { subject: string; text: string };
+```
+
+## MailPerson (type)
+
+```ts
+export type MailPerson = { id: string; name: string; email: string; avatar?: ReactNode };
+```
+
+## MailSegment (type)
+
+```ts
+export type MailSegment = string | { variable: string } | { chip: string; href?: string };
+```
+
+---
+
 Source: skills/aideui-skill/references/components/map-card.md
 
 # map-card
@@ -16678,7 +18252,7 @@ Source: skills/aideui-skill/references/components/memory-graph.md
 ## MemoryGraph (value)
 
 ```ts
-({ agent, memories, tools, activeTool, onSelectTool, disabledMemories, disabledTools, onToggleMemory, onToggleTool, onForget, onFiles, onConnect, locale, className }: MemoryGraphProps) => JSX.Element
+({ agent, memories, tools, activeTool, activeMemory, onSelectTool, disabledMemories, disabledTools, onToggleMemory, onToggleTool, onForget, onFiles, onConnect, locale, className }: MemoryGraphProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16687,6 +18261,7 @@ Source: skills/aideui-skill/references/components/memory-graph.md
 | `memories` | 是 | `MemorySource[]` |  |
 | `tools` | 是 | `MemoryTool[]` |  |
 | `activeTool` | 否 | `string \| undefined` |  |
+| `activeMemory` | 否 | `string \| undefined` |  |
 | `disabledMemories` | 否 | `string[] \| undefined` |  |
 | `disabledTools` | 否 | `string[] \| undefined` |  |
 | `onToggleMemory` | 否 | `((id: string) => void) \| undefined` |  |
@@ -16706,6 +18281,7 @@ export type MemoryGraphProps = {
   memories: MemorySource[];
   tools: MemoryTool[];
   activeTool?: string;
+  activeMemory?: string;
   disabledMemories?: string[];
   disabledTools?: string[];
   onToggleMemory?: (id: string) => void;
@@ -16722,19 +18298,20 @@ export type MemoryGraphProps = {
 ## MemorySource (type)
 
 ```ts
-export type MemorySource = { id: string; fact: string; context: string; source: string; icon?: ReactNode };
+export type MemorySource = { id: string; fact: string; context: string; source: string; learned?: string; uses?: number; outdated?: boolean; icon?: ReactNode };
 ```
 
 ## MemoryTool (type)
 
 ```ts
-export type MemoryTool = { id: string; name: string; access: string; activity: string; time: string; icon?: ReactNode };
+export type MemoryTool = { id: string; name: string; access: string; activity: string; time: string; calls?: number; icon?: ReactNode };
 ```
 
 ## 选型
 
 - 围绕助手展示记忆来源、工具权限和使用记录，高亮当前工具的调用路径。
 - 工具选择回调仅表示选中，实际访问受宿主授权控制。
+- 点选记忆或工具查看详情。点选助手可使用宿主提供的添加文件和连接工具操作。窄屏以列表展示。
 
 ---
 
@@ -16997,7 +18574,7 @@ export type MeteringDay = {
   id: string;
   date: string;
   volume: number;
-  categories: { label: string; events: number }[];
+  categories: { label: string; events: number; icon?: ReactNode }[];
 };
 ```
 
@@ -17060,6 +18637,52 @@ export interface ModalProps {
 
 ---
 
+Source: skills/aideui-skill/references/components/model-cascade.md
+
+# model-cascade
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/model-cascade.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## ModelCascade (value)
+
+```ts
+({ tiers, requests, pending, modelCostsOnly, preview, baseline, window, locale, className }: ModelCascadeProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `tiers` | 是 | `{ id: string; name: string; description: string; latencyMs: number; costPer1k: number; human?: boolean; }[]` | Tiers in execution order. Human costs are also supplied per thousand. |
+| `requests` | 是 | `(RoutingInput & { tier: string; })[]` |  |
+| `pending` | 否 | `(RoutingInput & { tier?: string; }) \| undefined` | An in-flight request is not yet included in the rolling totals. |
+| `modelCostsOnly` | 否 | `boolean \| undefined` | Keep per-review fees visible but exclude them from model spending. |
+| `preview` | 否 | `boolean \| undefined` |  |
+| `baseline` | 否 | `string \| undefined` |  |
+| `window` | 否 | `number \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ModelCascadeProps (type)
+
+```ts
+export type ModelCascadeProps = {
+  /** Tiers in execution order. Human costs are also supplied per thousand. */
+  tiers: { id: string; name: string; description: string; latencyMs: number; costPer1k: number; human?: boolean }[];
+  requests: (RoutingInput & { tier: string })[];
+  /** An in-flight request is not yet included in the rolling totals. */
+  pending?: RoutingInput & { tier?: string };
+  /** Keep per-review fees visible but exclude them from model spending. */
+  modelCostsOnly?: boolean;
+  preview?: boolean;
+  baseline?: string;
+  window?: number;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+---
+
 Source: skills/aideui-skill/references/components/model-fit.md
 
 # model-fit
@@ -17070,12 +18693,14 @@ Source: skills/aideui-skill/references/components/model-fit.md
 ## ModelFit (value)
 
 ```ts
-({ title, total, available, models, quantizations, initialQuantization, onQuantizationChange, locale, className }: ModelFitProps) => JSX.Element
+({ title, deviceIcon, preview, total, available, models, quantizations, initialQuantization, onQuantizationChange, locale, className }: ModelFitProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
+| `deviceIcon` | 否 | `ReactNode` |  |
+| `preview` | 否 | `boolean \| undefined` |  |
 | `total` | 是 | `number` |  |
 | `available` | 是 | `number` |  |
 | `models` | 是 | `ModelProfile[]` |  |
@@ -17090,6 +18715,8 @@ Source: skills/aideui-skill/references/components/model-fit.md
 ```ts
 export type ModelFitProps = {
   title: ReactNode;
+  deviceIcon?: ReactNode;
+  preview?: boolean;
   total: number;
   available: number;
   models: ModelProfile[];
@@ -17107,6 +18734,9 @@ export type ModelFitProps = {
 export type ModelProfile = {
   id: string;
   name: string;
+  icon?: ReactNode;
+  parameters?: string;
+  contextWindow?: string;
   /** Estimated total runtime memory in GB by quantization. */
   requirements: Partial<Record<string, number>>;
 };
@@ -17114,7 +18744,7 @@ export type ModelProfile = {
 
 ## 选型
 
-- `ModelFit` 以 GB 比较可用内存 available 与各精度下的估算值 requirements。竖线表示可用容量，条长以总内存为基准。
+- `ModelFit` 以 GB 比较可用内存 available 与各精度下的估算值 requirements。竖线表示可用容量，条长使用统一刻度，基准取总内存和首档最大估算值的 1.06 倍中的较大值。超出刻度时条形封顶，以数字为准。
 - 缺失估算单独标注。该组件不读取设备信息，内存满足要求不保证硬件与运行时兼容。
 
 ---
@@ -17197,18 +18827,22 @@ Source: skills/aideui-skill/references/components/model-pull.md
 ## ModelLayer (type)
 
 ```ts
-export type ModelLayer = { id: string; name: string; size: number; received: number };
+export type ModelLayer = { id: string; name: string; part?: string; icon?: ReactNode; size: number; received: number };
 ```
 
 ## ModelPull (value)
 
 ```ts
-({ title, layers, stage, bytesPerSecond, error, onRun, onRetry, locale, className }: ModelPullProps) => JSX.Element
+({ icon, verifiedLayers, loadPercent, motion, title, layers, stage, bytesPerSecond, error, onRun, onRetry, locale, className }: ModelPullProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `verifiedLayers` | 否 | `number \| undefined` |  |
+| `loadPercent` | 否 | `number \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
 | `layers` | 是 | `ModelLayer[]` |  |
 | `stage` | 是 | `"idle" \| "failed" \| "ready" \| "pull" \| "verify" \| "load"` |  |
 | `bytesPerSecond` | 否 | `number \| undefined` |  |
@@ -17223,6 +18857,10 @@ export type ModelLayer = { id: string; name: string; size: number; received: num
 ```ts
 export type ModelPullProps = {
   title: ReactNode;
+  icon?: ReactNode;
+  verifiedLayers?: number;
+  loadPercent?: number;
+  motion?: "none" | "auto";
   layers: ModelLayer[];
   stage: "idle" | "pull" | "verify" | "load" | "ready" | "failed";
   bytesPerSecond?: number;
@@ -17251,13 +18889,13 @@ Source: skills/aideui-skill/references/components/model-router.md
 ## ModelRoute (type)
 
 ```ts
-export type ModelRoute = { id: string; name: string; price: number; p95: number };
+export type ModelRoute = { id: string; name: string; icon?: ReactNode; price: number; p95: number };
 ```
 
 ## ModelRouter (value)
 
 ```ts
-({ title, routes, policies, initialPolicy, initialFallback, onDeploy, locale, motion, className }: ModelRouterProps) => JSX.Element
+({ title, routes, policies, initialPolicy, initialFallback, initialSource, environment, version, onDeploy, locale, motion, className }: ModelRouterProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -17267,7 +18905,10 @@ export type ModelRoute = { id: string; name: string; price: number; p95: number 
 | `policies` | 是 | `RoutingPolicy[]` |  |
 | `initialPolicy` | 否 | `string \| undefined` |  |
 | `initialFallback` | 否 | `string \| undefined` |  |
-| `onDeploy` | 否 | `((config: { policy: string; fallback: string; shares: Record<string, number>; }) => Promise<void>) \| undefined` |  |
+| `initialSource` | 否 | `string \| undefined` | Opt into per-route failover and a live policy baseline. |
+| `environment` | 否 | `string \| undefined` |  |
+| `version` | 否 | `number \| undefined` | Host-provided revision of the active policy. |
+| `onDeploy` | 否 | `((config: { policy: string; fallback: string; source?: string; fallbackEnabled?: boolean; shares: Record<string, number>; }) => Promise<void>) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -17281,7 +18922,12 @@ export type ModelRouterProps = {
   policies: RoutingPolicy[];
   initialPolicy?: string;
   initialFallback?: string;
-  onDeploy?: (config: { policy: string; fallback: string; shares: Record<string, number> }) => Promise<void>;
+  /** Opt into per-route failover and a live policy baseline. */
+  initialSource?: string;
+  environment?: string;
+  /** Host-provided revision of the active policy. */
+  version?: number;
+  onDeploy?: (config: { policy: string; fallback: string; source?: string; fallbackEnabled?: boolean; shares: Record<string, number> }) => Promise<void>;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;
@@ -17298,6 +18944,7 @@ export type RoutingPolicy = { id: string; label: string; weights: Record<string,
 
 - `ModelRouter` 将策略权重正规化为流量比例。每千 Token 的美元价格按未取整比例加权，延迟 p95 单位为毫秒。
 - 更换回退模型后通过 onDeploy 提交策略、备用模型和 0 到 1 之间的份额。提交中锁定配置，失败允许重试。演示使用本地计时器。
+- 指定 initialSource 时，以初始策略为已生效状态。回退开启时，故障模型与备用模型必须不同。部署回调会额外收到 source 和 fallbackEnabled，关闭回退时宿主应忽略备用模型。部署成功后可还原到最近一次生效的配置。
 
 ---
 
@@ -17311,13 +18958,14 @@ Source: skills/aideui-skill/references/components/model-usage.md
 ## ModelUsage (value)
 
 ```ts
-({ title, records, previous, currency, locale, motion, className }: ModelUsageProps) => JSX.Element
+({ title, records, providerIcon, previous, currency, locale, motion, className }: ModelUsageProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `records` | 是 | `ModelUsageRecord[]` |  |
+| `providerIcon` | 否 | `((provider: string) => ReactNode) \| undefined` |  |
 | `currency` | 否 | `string \| undefined` |  |
 | `previous` | 否 | `Partial<Record<Metric, number>> \| undefined` | Previous totals for the same reporting interval. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -17330,6 +18978,7 @@ Source: skills/aideui-skill/references/components/model-usage.md
 export type ModelUsageProps = {
   title: ReactNode;
   records: ModelUsageRecord[];
+  providerIcon?: (provider: string) => ReactNode;
   currency?: string;
   /** Previous totals for the same reporting interval. */
   previous?: Partial<Record<Metric, number>>;
@@ -17668,7 +19317,7 @@ Source: skills/aideui-skill/references/components/onboarding.md
 export type PanelTip = {
   id: string;
   title: string;
-  description: string;
+  description: ReactNode;
   action: string;
   done?: boolean;
   primary?: boolean;
@@ -17688,12 +19337,13 @@ export type SetupGroup = {
 ## SetupGuide (value)
 
 ```ts
-({ groups, onToggle, title, onEdit, onClose, locale, className }: SetupGuideProps) => JSX.Element
+({ groups, sequential, onToggle, title, onEdit, onClose, locale, className }: SetupGuideProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `groups` | 是 | `SetupGroup[]` |  |
+| `sequential` | 否 | `boolean \| undefined` | Only the first unfinished task in each group is available. Completed tasks can still be unchecked. |
 | `onToggle` | 是 | `(groupId: string, taskId: string, done: boolean) => void` |  |
 | `title` | 否 | `string \| undefined` |  |
 | `onEdit` | 否 | `(() => void) \| undefined` |  |
@@ -17706,6 +19356,8 @@ export type SetupGroup = {
 ```ts
 export type SetupGuideProps = {
   groups: SetupGroup[];
+  /** Only the first unfinished task in each group is available. Completed tasks can still be unchecked. */
+  sequential?: boolean;
   onToggle: (groupId: string, taskId: string, done: boolean) => void;
   title?: string;
   onEdit?: () => void;
@@ -17718,12 +19370,13 @@ export type SetupGuideProps = {
 ## TipsPanel (value)
 
 ```ts
-({ tips, onAction, onClose, locale, className }: TipsPanelProps) => JSX.Element
+({ tips, onAction, onClose, footerNote, locale, className }: TipsPanelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `tips` | 是 | `PanelTip[]` |  |
+| `footerNote` | 否 | `ReactNode` |  |
 | `onAction` | 是 | `(id: string) => void` | Mark the tip complete in the parent after its action succeeds. |
 | `onClose` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -17734,6 +19387,7 @@ export type SetupGuideProps = {
 ```ts
 export type TipsPanelProps = {
   tips: PanelTip[];
+  footerNote?: ReactNode;
   /** Mark the tip complete in the parent after its action succeeds. */
   onAction: (id: string) => void;
   onClose?: () => void;
@@ -18406,6 +20060,8 @@ Source: skills/aideui-skill/references/components/parallel-attempts.md
 export type ParallelAttempt = {
   id: string;
   model: string;
+  icon?: ReactNode;
+  elapsedSeconds?: number;
   strategy: string;
   status: string;
   progress: number;
@@ -18452,6 +20108,7 @@ export type ParallelAttemptsProps = {
 - 用 `ParallelAttempts` 比较同一任务的多个候选方案。进度按 0 到 100 传入，费用填写当前累计数。
 - 成功方案达到 100 且收到评分后参与排名。失败项计入费用，不能被采用。
 - 全部尝试结束后由用户选择，宿主通过 `onSelect` 接收 ID 并更新 `selected`。
+- elapsedSeconds 记录各方案耗时。桌面端悬停或将焦点移入已评分的成功方案可选择采用，触屏直接显示操作。
 
 ---
 
@@ -18570,7 +20227,7 @@ export type PermissionOutcome = { state: "pending" | "denied" | "revoked" | "exp
 ## PermissionRequest (value)
 
 ```ts
-({ requester, action, reason, effect, outcome, onAllow, onDeny, onRevoke, busy, locale, className }: PermissionRequestProps) => JSX.Element
+({ requester, action, reason, effect, riskLabel, preview, onRequestAgain, outcome, onAllow, onDeny, onRevoke, busy, locale, className }: PermissionRequestProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -18579,6 +20236,9 @@ export type PermissionOutcome = { state: "pending" | "denied" | "revoked" | "exp
 | `action` | 是 | `string` |  |
 | `reason` | 是 | `string` |  |
 | `effect` | 是 | `string` |  |
+| `riskLabel` | 否 | `string \| undefined` |  |
+| `preview` | 否 | `{ label: string; total?: number; items: { label: string; detail?: string; }[]; } \| undefined` |  |
+| `onRequestAgain` | 否 | `(() => void) \| undefined` | Return to a fresh pending request. Does not grant access. |
 | `outcome` | 是 | `PermissionOutcome` | The host owns the decision, access checks and expiry. Hourly grants use a Unix timestamp in milliseconds. |
 | `onAllow` | 是 | `(duration: PermissionDuration) => void` |  |
 | `onDeny` | 是 | `() => void` |  |
@@ -18595,6 +20255,14 @@ export type PermissionRequestProps = {
   action: string;
   reason: string;
   effect: string;
+  riskLabel?: string;
+  preview?: {
+    label: string;
+    total?: number;
+    items: { label: string; detail?: string }[];
+  };
+  /** Return to a fresh pending request. Does not grant access. */
+  onRequestAgain?: () => void;
   /** The host owns the decision, access checks and expiry. Hourly grants use a Unix timestamp in milliseconds. */
   outcome: PermissionOutcome;
   onAllow: (duration: PermissionDuration) => void;
@@ -18610,6 +20278,7 @@ export type PermissionRequestProps = {
 
 - 需要针对一项具体操作选择有效期时，使用 `PermissionRequest`。每次新请求使用不同的 `key`，默认仅允许一次。
 - 服务端负责授权、到期和撤销。将已确认的结果传入 `outcome`，小时授权使用毫秒时间戳 `expiresAt`。等待响应时传入 `busy`。
+- 通过 preview 提供受影响对象的总数、名称及补充信息。riskLabel 来自宿主。重新请求只返回选择界面，不能据此授权。
 
 ---
 
@@ -18672,6 +20341,7 @@ export type PetriStep = Position & { agent: string; inputs: string[]; outputs: s
 
 - 用 `PetriNet` 表达并行任务汇合。places 与 steps 通过行列定位，输入和输出通过位置 id 关联。重复输入需要相应数量的 Token。
 - onFire 返回步骤及新标记，宿主更新 places。intervalMs 控制自动触发间隔，暂停时可手动触发。human 步骤只允许人工批准。
+- 每步显示当前可用输入与所需总数。节点详情中可检查输入、产出和手动触发条件。窄屏可在图内横向滚动。
 
 ---
 
@@ -18786,6 +20456,8 @@ export type TimedPlanStep = {
   /** Actual offsets in milliseconds since the run started. */
   start?: number;
   end?: number;
+  /** Actual cost shown when inspecting the step. */
+  cost?: ReactNode;
 };
 ```
 
@@ -19354,7 +21026,7 @@ export type ProjectTask = { id: string; title: string; member: string; done: boo
 ## ProjectTaskCard (value)
 
 ```ts
-({ title, due, tasks, status, onStatusChange, onToggle, onOpen, locale, className }: ProjectTaskCardProps) => JSX.Element
+({ title, due, tasks, status, onStatusChange, onToggle, onOpen, defaultExpanded, locale, className }: ProjectTaskCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -19362,9 +21034,10 @@ export type ProjectTask = { id: string; title: string; member: string; done: boo
 | `title` | 是 | `string` |  |
 | `due` | 是 | `string` |  |
 | `tasks` | 是 | `ProjectTask[]` |  |
-| `status` | 是 | `"done" \| "running" \| "planned"` |  |
+| `status` | 是 | `"done" \| "running" \| "review" \| "planned"` |  |
 | `onStatusChange` | 是 | `(status: ProjectTaskCardProps["status"]) => void` |  |
 | `onToggle` | 是 | `(id: string) => void` |  |
+| `defaultExpanded` | 否 | `boolean \| undefined` |  |
 | `onOpen` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -19376,9 +21049,10 @@ export type ProjectTaskCardProps = {
   title: string;
   due: string;
   tasks: ProjectTask[];
-  status: "planned" | "running" | "done";
+  status: "planned" | "running" | "review" | "done";
   onStatusChange: (status: ProjectTaskCardProps["status"]) => void;
   onToggle: (id: string) => void;
+  defaultExpanded?: boolean;
   onOpen?: () => void;
   locale?: AgentLocale;
   className?: string;
@@ -19389,6 +21063,7 @@ export type ProjectTaskCardProps = {
 
 - 悬停或点击展开任务，通过分段进度环、成员筛选和状态选择器核对项目进展。
 - 用于单项目任务交互。概览卡片继续用 ProjectCard。
+- 项目状态包括未开始、进行中、审核中和已完成。选择状态通过 onStatusChange 交给宿主保存，成员筛选只影响可见任务。Esc 先关闭状态选项，再收起任务列表。
 
 ---
 
@@ -19447,6 +21122,8 @@ export type PromptRevision = {
   id: string;
   text: string;
   file?: string;
+  /** Attachment names in display order. Falls back to file when empty. */
+  files?: string[];
   cost?: string;
   answer?: string;
 };
@@ -19456,6 +21133,7 @@ export type PromptRevision = {
 
 - 在原位置修改并重发提示词，保留历史版本和对应回答。
 - 重发回调接收条目 ID、源版本 ID 和新文本。追加版本并更新 current，保留旧版本供切回。
+- 点击当前提示词可编辑，按 Escape 取消。用行末按钮展开当前版本的回答。
 
 ---
 
@@ -19501,6 +21179,8 @@ export type SavedPrompt = {
   category?: string;
   /** Single braces denote inline variables. Repeated names share one value. */
   template: string;
+  /** Initial variable values. Clearing a field overrides its default with an empty string. */
+  defaultValues?: Record<string, string>;
 };
 ```
 
@@ -19508,6 +21188,7 @@ export type SavedPrompt = {
 
 - 需要从常用模板生成完整指令时，使用 `PromptLibrary`。用单层花括号标记变量，如“整理{项目}的{季度}摘要”。
 - 同一模板中同名变量同步更新。全部填好才能复制或使用，宿主通过 `onUse` 接收文本和所选模板。
+- 搜索框中可用上下键切换模板。底部 token 数按字符估算，实际用量以模型分词结果为准。
 
 ---
 
@@ -19547,11 +21228,14 @@ export type ChoiceAnswer = { optionId: string } | { optionIds: string[] } | { te
 ## ChoiceCard (value)
 
 ```ts
-({ title, options, multiple, allowText, disabled, answered, onAnswer, onCancel, locale }: ChoiceCardProps) => JSX.Element
+({ title, task, facts, motion, options, multiple, allowText, disabled, answered, onAnswer, onCancel, locale }: ChoiceCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `task` | 否 | `string \| undefined` | Context and facts to review before choosing a candidate. |
+| `facts` | 否 | `{ label: string; value: ReactNode; }[] \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `title` | 是 | `string` |  |
 | `options` | 是 | `ChoiceOption[]` |  |
 | `multiple` | 否 | `boolean \| undefined` |  |
@@ -19566,6 +21250,10 @@ export type ChoiceAnswer = { optionId: string } | { optionIds: string[] } | { te
 
 ```ts
 export type ChoiceCardProps = {
+  /** Context and facts to review before choosing a candidate. */
+  task?: string;
+  facts?: { label: string; value: ReactNode }[];
+  motion?: MotionPreference;
   title: string;
   options: ChoiceOption[];
   multiple?: boolean;
@@ -19588,7 +21276,7 @@ export type ChoiceOption = { id: string; label: string; description?: string };
 ## Question (value)
 
 ```ts
-({ questions, onSubmit, onCancel, skippable, answers: answered, confirm, disabled, submitLabel, labels, locale, size, className }: QuestionProps) => JSX.Element | null
+(props: QuestionProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -19604,6 +21292,7 @@ export type ChoiceOption = { id: string; label: string; description?: string };
 | `labels` | 否 | `Partial<Record<"submit" \| "next" \| "previous" \| "sent" \| "skip" \| "skipSubmit" \| "continue" \| "cancel" \| "skipped", string>> \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## QuestionAnswer (type)
@@ -19671,6 +21360,7 @@ export type QuestionProps = {
   labels?: QuestionLabels;
   locale?: AgentLocale;
   size?: "md" | "sm";
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -19711,7 +21401,7 @@ export type PlannedRun = {
 ## RateLimitPlanner (value)
 
 ```ts
-({ title, runs, limit, onChange, onAdd, locale, motion, className }: RateLimitPlannerProps) => JSX.Element
+({ title, runs, limit, onChange, onAdd, onRemove, forecastPercent, locale, motion, className }: RateLimitPlannerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -19721,6 +21411,8 @@ export type PlannedRun = {
 | `limit` | 是 | `number` |  |
 | `onChange` | 是 | `(runs: PlannedRun[]) => void` |  |
 | `onAdd` | 否 | `(() => void) \| undefined` |  |
+| `onRemove` | 否 | `((id: string) => void) \| undefined` |  |
+| `forecastPercent` | 否 | `number \| undefined` | Optional percentage change to apply to the forecast only. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -19734,6 +21426,9 @@ export type RateLimitPlannerProps = {
   limit: number;
   onChange: (runs: PlannedRun[]) => void;
   onAdd?: () => void;
+  onRemove?: (id: string) => void;
+  /** Optional percentage change to apply to the forecast only. */
+  forecastPercent?: number;
   locale?: AgentLocale;
   motion?: MotionPreference;
   className?: string;
@@ -19745,6 +21440,7 @@ export type RateLimitPlannerProps = {
 - 用 `RateLimitPlanner` 预估一天内的并发负载。每个任务按恒定的每分钟用量计算，日内按 15 分钟对齐，跨日任务需先拆分。
 - 拖动或用方向键调整开始时间。自动错峰按用量从高到低安排任务，仅当预计峰值下降时改变排程，仍可能存在超限时段。
 - `onChange` 返回新排程，是否持久化由宿主决定。
+- 传入 onRemove 可按 ID 删除任务。forecastPercent 仅用于估算峰值变化，不影响实际排程或超限判断。
 
 ---
 
@@ -19844,6 +21540,7 @@ export type ReactionKind = "like" | "comment" | "repost" | "share";
 
 - 在同一行展示点赞、评论、转发和分享，计数逐位滚动。
 - 由调用方控制 active 与 counts。省略某个计数时只显示图标。对外分享应先由业务页面确认对象和范围。
+- 选中状态使用黑白反差，计数使用非负整数。减少动态效果时直接更新数字。
 
 ---
 
@@ -19870,12 +21567,14 @@ export type ReasoningActivity = {
 ## ReasoningSummary (value)
 
 ```ts
-({ steps, locale, className }: ReasoningSummaryProps) => JSX.Element
+({ steps, plannedMs, modelIcons, locale, className }: ReasoningSummaryProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `steps` | 是 | `ReasoningActivity[]` | Chronological public activity records, one per segment. |
+| `plannedMs` | 否 | `number \| undefined` | Total planned duration in ms when showing a replay in progress. |
+| `modelIcons` | 否 | `Record<string, ReactNode> \| undefined` | Optional model marks keyed by the displayed model name. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -19885,6 +21584,10 @@ export type ReasoningActivity = {
 export type ReasoningSummaryProps = {
   /** Chronological public activity records, one per segment. */
   steps: ReasoningActivity[];
+  /** Total planned duration in ms when showing a replay in progress. */
+  plannedMs?: number;
+  /** Optional model marks keyed by the displayed model name. */
+  modelIcons?: Record<string, ReactNode>;
   locale?: AgentLocale;
   className?: string;
 };
@@ -19894,6 +21597,7 @@ export type ReasoningSummaryProps = {
 
 - 回答结束后，需要解释各类工作花了多久、查过哪些资料时，使用 `ReasoningSummary`。按顺序传入用户可见的步骤和耗时。
 - 总时长按步骤累加。并发任务应先在宿主中处理时间重叠，避免把累计工时误读为实际等待时间。
+- 聚焦时间段或点击分类可突出相关模型、步骤与来源。回放时传入 plannedMs 表示预计总毫秒数，剩余时间以浅灰显示。
 
 ---
 
@@ -19907,18 +21611,19 @@ Source: skills/aideui-skill/references/components/recommendation-card.md
 ## RecommendationCard (value)
 
 ```ts
-({ title, locale, body, confidence, confidenceLabel, alternatives, selectedAlternativeId, acceptLabel, onAccept, accepted, onUndo, compact, onSelectAlternative, confidenceLabels, alternativesLabel, className, }: { title: string; locale?: "zh" | "en"; body: string; confidence?: RecommendationConfidence; confidenceLabel?: string; alternatives?: RecommendationOption[]; selectedAlternativeId?: string; acceptLabel?: string; accepted?: boolean; onUndo?: () => void; compact?: boolean; onAccept?: () => void; onSelectAlternative?: (id: string) => void; confidenceLabels?: Partial<Record<RecommendationConfidence, string>>; alternativesLabel?: string; className?: string; }) => JSX.Element
+({ title, locale, body, confidence, confidenceLabel, alternatives, selectedAlternativeId, recommendedAlternativeId, acceptLabel, onAccept, accepted, onUndo, compact, onSelectAlternative, confidenceLabels, alternativesLabel, className, }: { title: string; locale?: "zh" | "en"; body: ReactNode; confidence?: RecommendationConfidence; confidenceLabel?: string; alternatives?: RecommendationOption[]; selectedAlternativeId?: string; recommendedAlternativeId?: string; acceptLabel?: string; accepted?: boolean; onUndo?: () => void; compact?: boolean; onAccept?: () => void; onSelectAlternative?: (id: string) => void; confidenceLabels?: Partial<Record<RecommendationConfidence, string>>; alternativesLabel?: string; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
-| `body` | 是 | `string` |  |
+| `body` | 是 | `ReactNode` |  |
 | `confidence` | 否 | `RecommendationConfidence \| undefined` |  |
 | `confidenceLabel` | 否 | `string \| undefined` |  |
 | `alternatives` | 否 | `RecommendationOption[] \| undefined` |  |
 | `selectedAlternativeId` | 否 | `string \| undefined` |  |
+| `recommendedAlternativeId` | 否 | `string \| undefined` |  |
 | `acceptLabel` | 否 | `string \| undefined` |  |
 | `accepted` | 否 | `boolean \| undefined` |  |
 | `onUndo` | 否 | `(() => void) \| undefined` |  |
@@ -19948,13 +21653,10 @@ export type RecommendationOption = {
 
 ## 选型
 
-- 一个推荐方案 + 置信度 + 可替换的备选 → `RecommendationCard`
-
-不要用：
-- 要用户确认执行 → `Approval`
-- 几个平级选项让用户挑 → `Question`
-
-使用 compact 收起备选，切换后同步更新正文和置信度。由调用方保存 accepted 并通过 onUndo 恢复选择。
+- 用 `RecommendationCard` 展示一个主推方案、判断依据和可替换选项。正文 `body` 支持强调当前方案名。
+- 紧凑模式 `compact` 可折叠正文，操作栏保留。传入 `recommendedAlternativeId` 标记原推荐，`selectedAlternativeId` 表示当前选择。备选菜单支持方向键切换和 Esc 关闭。
+- 在 `onSelectAlternative` 中同步更新当前选择、正文、置信度和接受按钮。由调用方保存 `accepted`，通过 `onUndo` 恢复选择。
+- 涉及执行授权时用 `Approval`。多个平级选项交给用户决定时用 `Question`。
 
 ---
 
@@ -19980,12 +21682,13 @@ export type RepoFile = { path: string; lines: number; additions?: number; deleti
 ## RepoMap (value)
 
 ```ts
-({ title, files, agents, locale, className }: RepoMapProps) => JSX.Element
+({ title, branch, files, agents, locale, className }: RepoMapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
+| `branch` | 否 | `string \| undefined` |  |
 | `files` | 是 | `RepoFile[]` |  |
 | `agents` | 是 | `RepoAgent[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -19994,13 +21697,14 @@ export type RepoFile = { path: string; lines: number; additions?: number; deleti
 ## RepoMapProps (type)
 
 ```ts
-export type RepoMapProps = { title: ReactNode; files: RepoFile[]; agents: RepoAgent[]; locale?: AgentLocale; className?: string };
+export type RepoMapProps = { title: ReactNode; branch?: string; files: RepoFile[]; agents: RepoAgent[]; locale?: AgentLocale; className?: string };
 ```
 
 ## 选型
 
 - 用 `RepoMap` 展示文件行数和改动。文件 path 唯一，editors 保留修改者，智能体 path 表示当前所在文件。
 - 点击智能体淡化无关文件，使用方向键切换文件，Home 和 End 到首尾，Esc 关闭详情。
+- 可用 branch 展示分支。地图按目录分组，色块表示历史修改，移动标记表示当前所在文件。
 
 ---
 
@@ -20018,6 +21722,7 @@ export type RerankChunk = {
   id: string;
   title: string;
   excerpt: string;
+  source?: "document" | "thread";
   similarity: number;
   relevance: number;
 };
@@ -20064,6 +21769,7 @@ export type RerankListProps = {
 - 用 `RerankList` 比较检索结果的初始相似度和重排相关度。两种分数均按 0 到 1 传入。
 - `evaluated` 表示按原始检索顺序已完成打分的片段数。未完成的片段暂按相似度排列。
 - 暂停或完成后可展开片段，用上下键逐条检查。`keep` 控制提示词选取数量。
+- 未评分的行显示初始相似度。展开行可核对两种分数，箭头表示相对原检索顺序的名次变化。
 
 ---
 
@@ -20077,7 +21783,7 @@ Source: skills/aideui-skill/references/components/response-stream.md
 ## ResponseStream (value)
 
 ```ts
-({ question, text, queue, onRemove, className, locale, ...controls }: ResponseStreamProps) => JSX.Element
+({ question, assistantName, text, queue, onRemove, className, locale, ...controls }: ResponseStreamProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20092,13 +21798,17 @@ Source: skills/aideui-skill/references/components/response-stream.md
 | `onRetry` | 否 | `(() => void) \| undefined` |  |
 | `onDismiss` | 否 | `(() => void) \| undefined` |  |
 | `onQueue` | 否 | `((note: string) => void) \| undefined` | Enable the integrated composer. Alt/Option + Enter queues a later turn. |
+| `multiline` | 否 | `boolean \| undefined` | Use a two-line composer with Shift + Enter for newlines in standalone controls. |
 | `mode` | 否 | `"chat" \| "act" \| undefined` | Host-controlled run mode. Changing the UI alone never grants write permission. |
 | `onModeChange` | 否 | `((mode: "chat" \| "act") => void) \| undefined` |  |
+| `modeExtra` | 否 | `ReactNode` | Host-owned permission selector or other controls beside the run mode. |
+| `progress` | 否 | `number \| undefined` | Completion percentage reported by the host (0–100). |
 | `onSteer` | 否 | `((note: string) => void) \| undefined` | Provide additional instructions to the current run. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `question` | 是 | `string` |  |
+| `assistantName` | 否 | `string \| undefined` |  |
 | `text` | 是 | `string` | Exact prefix delivered by the transport. Retain this value on interruption and append on resume. |
 | `queue` | 否 | `QueuedPrompt[] \| undefined` |  |
 | `onRemove` | 否 | `((id: string) => void) \| undefined` |  |
@@ -20108,6 +21818,7 @@ Source: skills/aideui-skill/references/components/response-stream.md
 ```ts
 export type ResponseStreamProps = RunControlsProps & {
   question: string;
+  assistantName?: string;
   /** Exact prefix delivered by the transport. Retain this value on interruption and append on resume. */
   text: string;
   queue?: QueuedPrompt[];
@@ -20119,6 +21830,7 @@ export type ResponseStreamProps = RunControlsProps & {
 
 - 需要把问题、逐步接收的回答、运行控制与下一问队列放在一起时，使用 `ResponseStream`。
 - 停止和失败时保留当前文本和断点。继续或重试时从已确认位置追加，完成后按顺序取出下一问。由宿主维护每轮记录。
+- 可通过 assistantName 指定回答者名称。焦点在组件内时按 Esc 停止生成，Alt 或 Option 加回车将问题排入队列。
 
 ---
 
@@ -20170,6 +21882,14 @@ export type ReviewRequest = {
   id: string;
   title: string;
   source?: string;
+  /** Agent mark used in the queue and detail heading. */
+  icon?: ReactNode;
+  /** Supporting document names, in display order. */
+  sources?: string[];
+  model?: string;
+  category?: string;
+  ageMinutes?: number;
+  context?: string;
   risk: ApprovalRisk;
   content: string;
   /** First exact match in content is highlighted. */
@@ -20182,6 +21902,10 @@ export type ReviewRequest = {
 ```ts
 export type ReviewResult = { id: string; action: "approve" | "reject"; content: string; reason?: string };
 ```
+
+## 选型
+
+- 用 ReviewCenter 按风险排序待审项目。宿主保存决定后再移除对应记录，仅在支持撤销时传入 onUndo。编辑或选择拒绝原因期间不能切换项目。
 
 ---
 
@@ -20264,7 +21988,7 @@ export type RewindAttempt = {
 ## RewindBranches (value)
 
 ```ts
-({ title, attempts, now, duration, capacity, locale, className }: RewindBranchesProps) => JSX.Element
+({ title, attempts, now, duration, capacity, controls, locale, className }: RewindBranchesProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20274,6 +21998,7 @@ export type RewindAttempt = {
 | `now` | 是 | `number` |  |
 | `duration` | 是 | `number` |  |
 | `capacity` | 是 | `number` |  |
+| `controls` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -20286,6 +22011,7 @@ export type RewindBranchesProps = {
   now: number;
   duration: number;
   capacity: number;
+  controls?: ReactNode;
   locale?: AgentLocale;
   className?: string;
 };
@@ -20295,6 +22021,7 @@ export type RewindBranchesProps = {
 
 - 用 `RewindBranches` 展示检查点回退。尝试按开始时间排序，检查点时间均从运行起点算起，单位为毫秒，tokens 为每个检查点的增量。
 - from 指向父尝试和检查点。回退后仅保留祖先分支至对应检查点的上下文，聚焦尝试名查看祖先。
+- 点击检查点查看增量及保留状态，按 Esc 清除选择。可通过 controls 传入回放控制。
 
 ---
 
@@ -20312,6 +22039,9 @@ export type CauseNode = {
   id: string;
   label: string;
   source?: string;
+  files?: string[];
+  detail?: string;
+  diff?: { before: string; after: string };
   state: "failure" | "pending" | "checking" | "excluded" | "confirmed";
   evidence?: ReactNode;
   operator?: "AND" | "OR";
@@ -20322,13 +22052,16 @@ export type CauseNode = {
 ## RootCauseTree (value)
 
 ```ts
-({ title, root, locale, className }: RootCauseTreeProps) => JSX.Element
+({ title, root, follow, onRetry, onFix, locale, className }: RootCauseTreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `root` | 是 | `CauseNode` |  |
+| `follow` | 否 | `boolean \| undefined` | Show current evidence until the user selects or dismisses a node. |
+| `onRetry` | 否 | `((node: CauseNode) => void) \| undefined` |  |
+| `onFix` | 否 | `((node: CauseNode) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -20338,6 +22071,10 @@ export type CauseNode = {
 export type RootCauseTreeProps = {
   title: ReactNode;
   root: CauseNode;
+  /** Show current evidence until the user selects or dismisses a node. */
+  follow?: boolean;
+  onRetry?: (node: CauseNode) => void;
+  onFix?: (node: CauseNode) => void;
   locale?: AgentLocale;
   className?: string;
 };
@@ -20347,6 +22084,23 @@ export type RootCauseTreeProps = {
 
 - 用 `RootCauseTree` 展示故障与假设的关系。状态由宿主检查结果驱动，AND 和 OR 描述子假设关系。
 - 上下键访问父子节点，左右键切换同层节点。按 Enter 展开证据，Esc 收起。未检查或检查中不会展示结论。
+- files 展示证据路径，diff 展示建议的前后差异。仅在完整路径确认后才提供修复入口，由宿主处理 onFix。
+- 开启 follow 后，证据跟随当前检查项。手动选择或收起后停止跟随。
+
+---
+
+Source: skills/aideui-skill/references/components/routing-parts.md
+
+# routing-parts
+
+自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/routing-parts.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## RoutingInput (type)
+
+```ts
+export type RoutingInput = { id: string; source: string; title: string; text: string; output: string; icon?: ReactNode };
+```
 
 ---
 
@@ -20398,7 +22152,9 @@ export type RunTransitProps = {
 
 - 用 `RunTransit` 展示跨系统迁移、批量导入等有明确起点和终点的任务。
 - 宿主更新百分比和剩余秒数。失败时保留最后的进度并停止光带，完成时填满。
-- 可提供 `href` 跳转至运行明细。
+- `from` 和 `to` 的 `region` 可标明环境或区域。卡片最大宽度为 500px，窄容器中剩余时间移到两端信息下方。
+- 传入 `href` 后，标题栏显示「打开」入口，跳转至运行明细。
+- 使用 `motion="none"` 可关闭光带和宽度过渡，进度值仍随宿主更新。
 
 ---
 
@@ -20459,6 +22215,8 @@ export type RunWindowProps = {
 - 用 `RunWindow` 设置一天内单个任务允许运行的时段。所有时间都按从零点起算的分钟数传入。
 - `range` 指定可选区间，`step` 从区间起点开始对齐。中间手柄移动整个时段，左右手柄分别调整开始和结束时间。
 - 可用左右键按步长移动，Home 和 End 到达边界，拖动途中按 Esc 取消。
+- 传入 `now` 显示当前时刻、窗口内已过的比例及距开始时间或运行状态。时间由调用方更新，`href` 可链接到任务详情。
+- 上下键也可按步长调整。窄屏、短时段或靠近边界时，起止时间合并居中显示，底部仍保留任务名和时长。
 
 ---
 
@@ -20483,7 +22241,7 @@ export type RunAllocation = {
 ## ScheduledRuns (value)
 
 ```ts
-({ days, hours, tasks, initial, onChange, title, locale, className }: ScheduledRunsProps) => JSX.Element
+({ days, hours, tasks, initial, onChange, title, currentSession, locale, className }: ScheduledRunsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20494,6 +22252,7 @@ export type RunAllocation = {
 | `initial` | 否 | `RunAllocation[] \| undefined` | Initial placement. Remount with a new key for a different task set. |
 | `onChange` | 否 | `((schedule: RunAllocation[]) => void) \| undefined` |  |
 | `title` | 否 | `ReactNode` |  |
+| `currentSession` | 否 | `number \| undefined` | Zero-based session starting at the current time marker. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -20509,6 +22268,8 @@ export type ScheduledRunsProps = {
   initial?: RunAllocation[];
   onChange?: (schedule: RunAllocation[]) => void;
   title?: ReactNode;
+  /** Zero-based session starting at the current time marker. */
+  currentSession?: number;
   locale?: AgentLocale;
   className?: string;
 };
@@ -20521,10 +22282,22 @@ export type ScheduledTask = {
   id: string;
   label: string;
   detail?: string;
+  /** Agent name used to filter the board. */
+  agent?: string;
+  /** Short metadata such as a file or issue count. */
+  stats?: string;
+  icon?: ReactNode;
   /** Positive integer usage points. Each five-hour session holds 100 points. */
   usage: number;
 };
 ```
+
+## 选型
+
+- 用 `ScheduledRuns` 安排多个任务。每个时段长 5 小时、额度 100%，按天依次编号，`-1` 为待排期。传入 `currentSession` 可在指定时段起点标出当前时间。
+- 任务可带 `agent`、`icon` 和 `stats`。点击代理切换筛选，隐藏任务仍占用额度。窄屏横向滚动查看所有日期。
+- 自动排期会对全部任务重新分配并在必要时拆分，超出总额度的部分留在待排区。切回手动可恢复自动排期前的安排。直接移动任务则以当前结果继续手动编辑。
+- 点击或回车展开详情和移动菜单，也可拖动卡片。用空格拿起，方向键选择目标，再按空格放下，Esc 取消。
 
 ---
 
@@ -20899,6 +22672,13 @@ export type SelfReviewLoopProps = {
 };
 ```
 
+## 选型
+
+- 用 `SelfReviewLoop` 展示同一稿件经过多轮起草、评审和改写后的变化。每轮提供稿件、评语和 0 到 100 的评分。
+- `threshold` 是通过分数，`limit` 是轮次上限。首次达标即停止展示后续轮次。未达标且用尽轮次时提示人工复核。
+- 每行显示评语、与上一轮的分差和得分。点击行或聚焦后按 Enter、空格可展开稿件。左侧最多绘制最近六轮，所有已展示轮次均可在列表中展开。
+- 使用 `motion="none"` 可直接显示结果。
+
 ---
 
 Source: skills/aideui-skill/references/components/sidebar-menu.md
@@ -21220,12 +23000,16 @@ Source: skills/aideui-skill/references/components/source-map.md
 ## SourceMap (value)
 
 ```ts
-({ title, text, fields, locale, className }: SourceMapProps) => JSX.Element
+({ title, heading, metadata, actions, navigation, text, fields, locale, className }: SourceMapProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
+| `heading` | 否 | `ReactNode` | Optional document heading and metadata, separate from the quoted body. |
+| `metadata` | 否 | `ReactNode` |  |
+| `actions` | 否 | `ReactNode` | Host-owned playback or document controls. |
+| `navigation` | 否 | `ReactNode` | Optional pagination below the input document. |
 | `text` | 是 | `string` |  |
 | `fields` | 是 | `SourceMapField[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -21250,6 +23034,13 @@ export type SourceMapField = {
 ```ts
 export type SourceMapProps = {
   title: ReactNode;
+  /** Optional document heading and metadata, separate from the quoted body. */
+  heading?: ReactNode;
+  metadata?: ReactNode;
+  /** Host-owned playback or document controls. */
+  actions?: ReactNode;
+  /** Optional pagination below the input document. */
+  navigation?: ReactNode;
   text: string;
   fields: SourceMapField[];
   locale?: AgentLocale;
@@ -21261,6 +23052,9 @@ export type SourceMapProps = {
 
 - 从结构化字段回看原文，缺少依据时保留空值。
 - quote 必须与原文一致，重复引文请传 offset。需要逐项更正时使用 ExtractionReview。
+- 用 `heading` 和 `metadata` 展示文档标题与来源信息。只有 `text` 正文可作为引文依据，`offset` 从正文起点计数。
+- 点击或用键盘激活原文和字段可双向定位，再次激活取消选中。窄屏下纵向排列，保留选中高亮。
+- 用 `actions` 放置宿主管理的暂停、重播或切换文档按钮。读取中的字段设置 `pending`，核对完成前不展示其值。
 
 ---
 
@@ -21648,7 +23442,7 @@ Source: skills/aideui-skill/references/components/splitter.md
 ## Splitter (value)
 
 ```ts
-({ children, orientation, size, defaultSize, onSizeChange, min, max, collapsible, collapsed, defaultCollapsed, onCollapsedChange, handleLabel, className }: SplitterProps) => JSX.Element
+({ children, orientation, size, defaultSize, keyboardStep, onSizeChange, min, max, collapsible, collapsed, defaultCollapsed, onCollapsedChange, handleLabel, className }: SplitterProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -21657,6 +23451,7 @@ Source: skills/aideui-skill/references/components/splitter.md
 | `orientation` | 否 | `"horizontal" \| "vertical" \| undefined` |  |
 | `size` | 否 | `number \| undefined` | First pane size in percent. |
 | `defaultSize` | 否 | `number \| undefined` |  |
+| `keyboardStep` | 否 | `number \| undefined` | Arrow key increment in percentage points. Defaults to 2. |
 | `onSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `min` | 否 | `number \| undefined` |  |
 | `max` | 否 | `number \| undefined` |  |
@@ -21677,6 +23472,8 @@ export interface SplitterProps {
   /** First pane size in percent. */
   size?: number;
   defaultSize?: number;
+  /** Arrow key increment in percentage points. Defaults to 2. */
+  keyboardStep?: number;
   onSizeChange?: (size: number) => void;
   min?: number;
   max?: number;
@@ -21742,7 +23539,7 @@ Source: skills/aideui-skill/references/components/stat-card.md
 ## StatCard (value)
 
 ```ts
-({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, lowerIsBetter, chart, chartPosition, href, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" | "beside"; href?: string; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
+({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, lowerIsBetter, chart, chartPosition, layout, href, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" | "beside"; layout?: "default" | "usage"; href?: string; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -21758,6 +23555,7 @@ Source: skills/aideui-skill/references/components/stat-card.md
 | `lowerIsBetter` | 否 | `boolean \| undefined` | Invert the trend colors without changing the direction arrow. |
 | `chart` | 否 | `ReactNode` |  |
 | `chartPosition` | 否 | `"below" \| "beside" \| undefined` |  |
+| `layout` | 否 | `"default" \| "usage" \| undefined` | Use a closely grouped value, comparison and sparkline for usage metrics. |
 | `href` | 否 | `string \| undefined` | Link the card title and surface to the metric detail. |
 | `subtitle` | 否 | `string \| undefined` |  |
 | `theme` | 否 | `StatCardTheme \| undefined` |  |
@@ -21791,6 +23589,8 @@ export type StatCardProps = Parameters<typeof StatCard>[0];
 ## 用量趋势
 
 - lowerIsBetter 翻转趋势颜色，方向仍表示实际变化。自定义图表可传 chart，chartPosition 可设为 beside，href 可链接至明细。
+- Agent 用量面板使用 `layout="usage"`，紧凑排列指标名、数值、变化幅度与迷你图。默认布局保持原有尺寸和趋势样式。
+- 支出和令牌用量按天累计，延迟和错误率示例展示日均值。切换 7 天或 30 天，可在指标详情切换图表位置。
 
 ---
 
@@ -21894,12 +23694,13 @@ Source: skills/aideui-skill/references/components/streaming-answer.md
 ## StreamingAnswer (value)
 
 ```ts
-({ text, locale, streaming, status, format, animation, size, duration, motion, sources, sourcesLabel, followUps, followUpsLabel, onFollowUp, onDone, className, }: StreamingAnswerProps) => JSX.Element
+({ text, question, locale, streaming, status, format, animation, size, duration, motion, sources, sourcesLabel, followUps, followUpsLabel, onFollowUp, onDone, className, }: StreamingAnswerProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `text` | 是 | `string` |  |
+| `question` | 否 | `string \| undefined` | Display a question and source cards above the answer instead of a compact transcript. |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `streaming` | 否 | `boolean \| undefined` | Replay a complete string. For a live response, use status instead. |
 | `status` | 否 | `StreamingAnswerStatus \| undefined` | Transport state. Complete drains the display buffer; stopped freezes it. |
@@ -21921,6 +23722,8 @@ Source: skills/aideui-skill/references/components/streaming-answer.md
 ```ts
 export type StreamingAnswerProps = {
   text: string;
+  /** Display a question and source cards above the answer instead of a compact transcript. */
+  question?: string;
   locale?: "zh" | "en";
   /** Replay a complete string. For a live response, use status instead. */
   streaming?: boolean;
@@ -21956,6 +23759,9 @@ export type StreamingAnswerStatus = "streaming" | "complete" | "stopped";
 ```ts
 export type StreamingSource = {
   name: string;
+  icon?: ReactNode;
+  /** Supporting detail shown when the source list is expanded. */
+  note?: string;
   domain?: string;
   href?: string;
 };
@@ -22682,19 +24488,22 @@ export type FlowMessage = {
   detail: ReactNode;
   untrusted?: boolean;
   blocked?: boolean;
+  /** Set to false for an isolated endpoint that cannot carry taint into its response. */
+  propagate?: boolean;
 };
 ```
 
 ## TaintFlow (value)
 
 ```ts
-({ title, actors, messages, locale, className }: TaintFlowProps) => JSX.Element
+({ title, actors, actorMeta, messages, locale, className }: TaintFlowProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `actors` | 是 | `string[]` |  |
+| `actorMeta` | 否 | `Record<string, { icon?: ReactNode; external?: boolean; }> \| undefined` | Actor presentation only. Message flags determine propagation. |
 | `messages` | 是 | `FlowMessage[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -22705,6 +24514,8 @@ export type FlowMessage = {
 export type TaintFlowProps = {
   title: ReactNode;
   actors: string[];
+  /** Actor presentation only. Message flags determine propagation. */
+  actorMeta?: Record<string, { icon?: ReactNode; external?: boolean }>;
   messages: FlowMessage[];
   locale?: AgentLocale;
   className?: string;
@@ -22715,6 +24526,9 @@ export type TaintFlowProps = {
 
 - 用 `TaintFlow` 沿时序检查不可信消息怎样传播，以及护栏在哪里阻止写入。
 - 参与者名称唯一，消息按发生顺序追加。untrusted 标记来源，blocked 阻止传播到接收端。用 Enter 展开消息，详情应预先脱敏。
+- `actorMeta` 可为参与者配图标，并用 `external` 标出外部来源。外部标识只影响显示。实际风险从第一条 `untrusted` 消息开始，摘要持续记录拦截次数。
+- 默认沿消息传递风险。仅对已确认隔离的端点设 `propagate={false}`，例如独立发送回执。该消息仍显示发送方的风险。风险判断与拦截由调用方负责。
+- 窄屏可横向滚动。点击或用键盘展开某条消息可查看来源、目的地、风险状态和详情。
 
 ---
 
@@ -23590,7 +25404,7 @@ export type ReasoningProps = {
 ## ReasoningSource (type)
 
 ```ts
-export type ReasoningSource = { title: string; href?: string; domain?: string };
+export type ReasoningSource = { title: string; href?: string; domain?: string; icon?: ReactNode };
 ```
 
 ## ReasoningStatus (type)
@@ -23615,7 +25429,7 @@ export type ReasoningStep = {
 ## ThinkingIndicator (value)
 
 ```ts
-({ label, phases, phase: controlledPhase, phaseDuration, loop, done, doneLabel, startedAt, locale, size, className, }: ThinkingIndicatorProps) => JSX.Element
+({ label, phases, phase: controlledPhase, phaseDuration, loop, done, doneLabel, motion, variant, startedAt, locale, size, className, }: ThinkingIndicatorProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -23626,6 +25440,8 @@ export type ReasoningStep = {
 | `loop` | 否 | `boolean \| undefined` | Restart the automatic sequence after its last label. |
 | `done` | 否 | `boolean \| undefined` | Stop the sequence and announce completion. |
 | `doneLabel` | 否 | `string \| undefined` | Text announced on completion. |
+| `variant` | 否 | `"pill" \| "plain" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `phaseDuration` | 否 | `number \| undefined` | Milliseconds per phase. |
 | `startedAt` | 否 | `number \| Date \| undefined` | Shows a live timer from this moment. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -23648,6 +25464,8 @@ export type ThinkingIndicatorProps = {
   done?: boolean;
   /** Text announced on completion. */
   doneLabel?: string;
+  variant?: "pill" | "plain";
+  motion?: MotionPreference;
   /** Milliseconds per phase. */
   phaseDuration?: number;
   /** Shows a live timer from this moment. */
@@ -23752,7 +25570,7 @@ export type ThreatFlow = {
 ## ThreatModel (value)
 
 ```ts
-({ zones, flows, onMarkFixed, title, locale, className }: ThreatModelProps) => JSX.Element
+({ zones, flows, onMarkFixed, title, overview, locale, className }: ThreatModelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -23761,6 +25579,7 @@ export type ThreatFlow = {
 | `flows` | 是 | `ThreatFlow[]` |  |
 | `onMarkFixed` | 否 | `((id: string) => void) \| undefined` |  |
 | `title` | 否 | `ReactNode` |  |
+| `overview` | 否 | `boolean \| undefined` | Start with the graph and open details when a node or flow is selected. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -23772,6 +25591,8 @@ export type ThreatModelProps = {
   flows: ThreatFlow[];
   onMarkFixed?: (id: string) => void;
   title?: ReactNode;
+  /** Start with the graph and open details when a node or flow is selected. */
+  overview?: boolean;
   locale?: AgentLocale;
   className?: string;
 };
@@ -23783,9 +25604,21 @@ export type ThreatModelProps = {
 export type TrustZone = {
   id: string;
   label: string;
-  nodes: { id: string; label: string; detail?: string }[];
+  nodes: {
+    id: string;
+    label: string;
+    detail?: string;
+    kind?: "person" | "agent" | "store" | "service" | "payment" | "chat";
+    note?: string;
+  }[];
 };
 ```
+
+## 选型
+
+- 用 `ThreatModel` 检查不同信任区之间的数据传输。节点的 `kind` 决定图标，`note` 展示部署位置、保存期限等补充信息。
+- 默认展示首条未处理风险。传入 `overview` 先看全图，点击节点查看流入和流出，点击连线图标查看传输与脱敏详情。按 Esc 关闭浮层并返回触发按钮。
+- 未加密传输、个人信息未经脱敏跨区传输都会提示风险。`onMarkFixed` 通知宿主，宿主更新 `fixed` 后保留原始记录。标记本身不会更改传输配置。
 
 ---
 
@@ -23923,13 +25756,13 @@ export interface ToastApi {
 ## ToastOptions (type)
 
 ```ts
-export interface ToastOptions { title: string; description?: string; /** Milliseconds; 0 keeps the notification until dismissed. */ duration?: number; status?: "loading" | "success" | "error"; action?: { label: string; onClick: () => void }; }
+export interface ToastOptions { title: string; icon?: ReactNode; description?: string; /** Milliseconds; 0 keeps the notification until dismissed. */ duration?: number; status?: "loading" | "success" | "error"; action?: { label: string; onClick: () => void }; }
 ```
 
 ## ToastProvider (value)
 
 ```ts
-({ children, motion, locale, stacked }: { children: ReactNode; motion?: MotionPreference; locale?: "zh" | "en"; stacked?: boolean; }) => JSX.Element
+({ children, motion, locale, stacked, inline }: { children: ReactNode; motion?: MotionPreference; locale?: "zh" | "en"; stacked?: boolean; inline?: boolean; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -23938,6 +25771,7 @@ export interface ToastOptions { title: string; description?: string; /** Millise
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `stacked` | 否 | `boolean \| undefined` |  |
+| `inline` | 否 | `boolean \| undefined` | Place the notification stack below the children instead of using a global portal. |
 
 ## useToast (value)
 
@@ -23992,6 +25826,8 @@ export type TokenBudgetProps = {
 
 - 用 `TokenBudget` 比较每次模型调用的用量与限额，用方向键逐次查看超出量。
 - 每次运行使用稳定 id 和非负 Token 数。限额和用量单位相同，超限部分单独着色，Home 和 End 跳到首尾。
+- 卡片显示每次运行的平均用量、限额和超限次数。不同模型以图例区分，红色只标出超过限额的用量及告警。
+- 悬停、点击或聚焦柱形可查看精确用量。按 Escape 关闭详情，使用 `action` 插槽放置用量预测或运行记录链接。
 
 ---
 
@@ -24005,20 +25841,33 @@ Source: skills/aideui-skill/references/components/token-flow.md
 ## TokenFlow (value)
 
 ```ts
-({ title, routes, locale, className }: TokenFlowProps) => JSX.Element
+({ title, routes, previous, nodeIcons, animate, locale, className }: TokenFlowProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
 | `routes` | 是 | `TokenRoute[]` |  |
+| `previous` | 否 | `{ tokens: number; cost: number; } \| undefined` | Optional comparison with a previous run, using USD for cost. |
+| `nodeIcons` | 否 | `Record<string, "delivered" \| "user" \| "cancelled" \| "system" \| "turns" \| "tools" \| "files" \| "memory" \| "model" \| "box" \| "retried"> \| undefined` |  |
+| `animate` | 否 | `boolean \| undefined` | Count up and draw the routes on mount unless reduced motion is enabled. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## TokenFlowProps (type)
 
 ```ts
-export type TokenFlowProps = { title: ReactNode; routes: TokenRoute[]; locale?: AgentLocale; className?: string };
+export type TokenFlowProps = {
+  title: ReactNode;
+  routes: TokenRoute[];
+  /** Optional comparison with a previous run, using USD for cost. */
+  previous?: { tokens: number; cost: number };
+  nodeIcons?: Record<string, keyof typeof icons>;
+  /** Count up and draw the routes on mount unless reduced motion is enabled. */
+  animate?: boolean;
+  locale?: AgentLocale;
+  className?: string;
+};
 ```
 
 ## TokenRoute (type)
@@ -24031,6 +25880,9 @@ export type TokenRoute = { source: string; model: string; outcome: string; token
 
 - 用 `TokenFlow` 按来源、模型和结果追踪 Token 与费用，聚焦卡片查看关联路径。
 - 每条路径只计一次，pricePerK 为每千 Token 的美元单价。切换 USD 改变流带宽度，Enter 展开费用明细。
+- `previous` 传入上次运行的 Token 总量与美元费用。切换计量单位时，汇总、占比和路径宽度会一起更新。
+- `nodeIcons` 按节点名称指定图标。模型卡底部的分段条展示各结果的占比，同一模型单价一致时显示每千 Token 单价。
+- 传入 `animate` 播放入场计数与连线动画。开启系统减少动态效果时直接显示结果。展开明细后可按 Esc 收起。
 
 ---
 
@@ -24050,7 +25902,7 @@ export type ForecastWeek = { date: string; value: number; likely: [number, numbe
 ## TokenForecast (value)
 
 ```ts
-({ title, history, forecast, locale, className }: TokenForecastProps) => JSX.Element
+({ title, history, forecast, locale, motion, className }: TokenForecastProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -24059,6 +25911,7 @@ export type ForecastWeek = { date: string; value: number; likely: [number, numbe
 | `history` | 是 | `TokenWeek[]` |  |
 | `forecast` | 是 | `ForecastWeek[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## TokenForecastProps (type)
@@ -24069,6 +25922,7 @@ export type TokenForecastProps = {
   history: TokenWeek[];
   forecast: ForecastWeek[];
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -24087,6 +25941,8 @@ export type TokenWeek = {
 
 - 用 `TokenForecast` 切换半年和全年趋势，逐周查看模型事件、历史用量和预测区间。
 - 按周升序传入历史与预测。预测周数少于 26，likely 在 possible 内。首个 highlight 事件改变线色，使用左右键读取每周数值。
+- 图中实线是历史值，虚线是预测值，深浅两层阴影分别代表较可能和可能的区间。聚焦图表后按 Home 或 End 跳至首周或末周。传入 ISO 日期可按月显示刻度。
+- 期末增幅以最后一个历史周为基准。事件增幅以首个高亮事件周为基准。基准为零时不计算百分比。
 
 ---
 
@@ -24117,6 +25973,7 @@ export type AccessTool = {
   id: string;
   name: string;
   icon?: ReactNode;
+  context?: string;
   allowed: boolean;
   calls: AccessCall[];
 };
@@ -24125,12 +25982,13 @@ export type AccessTool = {
 ## ToolAccessMap (value)
 
 ```ts
-({ agents, onReplay, locale, className }: ToolAccessMapProps) => JSX.Element | null
+({ agents, initialAgentId, onReplay, locale, className }: ToolAccessMapProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
-| `agents` | 是 | `{ id: string; name: string; model: string; task: string; tools: AccessTool[]; }[]` |  |
+| `agents` | 是 | `{ id: string; name: string; model: string; task: string; tools: AccessTool[]; icon?: ReactNode; running?: boolean; }[]` |  |
+| `initialAgentId` | 否 | `string \| undefined` |  |
 | `onReplay` | 否 | `((agentId: string, toolId: string, callId: string, input?: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -24139,7 +25997,8 @@ export type AccessTool = {
 
 ```ts
 export type ToolAccessMapProps = {
-  agents: { id: string; name: string; model: string; task: string; tools: AccessTool[] }[];
+  agents: { id: string; name: string; model: string; task: string; tools: AccessTool[]; icon?: ReactNode; running?: boolean }[];
+  initialAgentId?: string;
   onReplay?: (agentId: string, toolId: string, callId: string, input?: string) => void;
   locale?: AgentLocale;
   className?: string;
@@ -24211,7 +26070,7 @@ Source: skills/aideui-skill/references/components/tool-call.md
 ## ToolCall (value)
 
 ```ts
-({ name, title, summary, status, args, result, error, startedAt, duration, icon, details, onRetry, approvalReason, onApprove, onDeny, defaultOpen, openOnError, variant, locale, motion, size, className }: ToolCallProps) => JSX.Element
+({ name, title, summary, status, args, result, error, startedAt, duration, icon, details, onRetry, approvalReason, approvalBusy, onApprove, onDeny, defaultOpen, openOnError, variant, locale, motion, size, className }: ToolCallProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -24225,10 +26084,11 @@ Source: skills/aideui-skill/references/components/tool-call.md
 | `error` | 否 | `string \| undefined` |  |
 | `startedAt` | 否 | `number \| Date \| undefined` | Start time, for the live timer while running. |
 | `duration` | 否 | `number \| undefined` | Final duration in milliseconds. |
-| `icon` | 否 | `ReactNode` | Replaces the check once the call has finished, e.g. the tool's logo. |
+| `icon` | 否 | `ReactNode` | Tool icon in the card header. In rows it replaces the success check. |
 | `details` | 否 | `ReactNode` | Custom body shown when the row opens, instead of the argument and result blocks. |
 | `onRetry` | 否 | `(() => void) \| undefined` | Shown on errors. |
 | `approvalReason` | 否 | `ReactNode` | Why the agent wants to run this; shown while awaiting approval. |
+| `approvalBusy` | 否 | `boolean \| undefined` | A decision has been sent. Keep its arguments visible while waiting for the host. |
 | `onApprove` | 否 | `(() => void) \| undefined` |  |
 | `onDeny` | 否 | `(() => void) \| undefined` |  |
 | `defaultOpen` | 否 | `boolean \| undefined` |  |
@@ -24242,7 +26102,7 @@ Source: skills/aideui-skill/references/components/tool-call.md
 ## ToolCallGroup (value)
 
 ```ts
-({ children, label, count, status, statusLabel, defaultOpen, locale, motion, className }: ToolCallGroupProps) => JSX.Element
+({ children, label, count, variant, status, statusLabel, defaultOpen, locale, motion, className }: ToolCallGroupProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -24251,6 +26111,7 @@ Source: skills/aideui-skill/references/components/tool-call.md
 | `label` | 否 | `ReactNode` | e.g. "调用了 3 次工具"; defaults from `count`. |
 | `count` | 否 | `number \| undefined` |  |
 | `status` | 否 | `"idle" \| "success" \| "error" \| "running" \| "cancelled" \| undefined` |  |
+| `variant` | 否 | `"rows" \| "cards" \| undefined` | Space outlined ToolCall cards apart, or keep plain rows together. |
 | `statusLabel` | 否 | `ReactNode` | Replaces the status word after the label, e.g. "执行失败". |
 | `defaultOpen` | 否 | `boolean \| undefined` | Uncontrolled default; the group opens itself unless everything succeeded. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -24266,6 +26127,8 @@ export type ToolCallGroupProps = {
   label?: ReactNode;
   count?: number;
   status?: "idle" | "running" | "success" | "error" | "cancelled";
+  /** Space outlined ToolCall cards apart, or keep plain rows together. */
+  variant?: "rows" | "cards";
   /** Replaces the status word after the label, e.g. "执行失败". */
   statusLabel?: ReactNode;
   /** Uncontrolled default; the group opens itself unless everything succeeded. */
@@ -24294,7 +26157,7 @@ export type ToolCallProps = {
   startedAt?: number | Date;
   /** Final duration in milliseconds. */
   duration?: number;
-  /** Replaces the check once the call has finished, e.g. the tool's logo. */
+  /** Tool icon in the card header. In rows it replaces the success check. */
   icon?: ReactNode;
   /** Custom body shown when the row opens, instead of the argument and result blocks. */
   details?: ReactNode;
@@ -24302,6 +26165,8 @@ export type ToolCallProps = {
   onRetry?: () => void;
   /** Why the agent wants to run this; shown while awaiting approval. */
   approvalReason?: ReactNode;
+  /** A decision has been sent. Keep its arguments visible while waiting for the host. */
+  approvalBusy?: boolean;
   onApprove?: () => void;
   onDeny?: () => void;
   defaultOpen?: boolean;
@@ -24333,6 +26198,74 @@ export type ToolCallStatus = "pending" | "running" | "awaiting-approval" | "succ
 
 ---
 
+Source: skills/aideui-skill/references/components/tool-call-lens.md
+
+# tool-call-lens
+
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/tool-call-lens.ts`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## LensCall (type)
+
+```ts
+export type LensCall = {
+  id: string;
+  /** Epoch milliseconds. */
+  at: number;
+  latencyMs: number;
+  status: "ok" | "slow" | "error";
+  tool: string;
+};
+```
+
+## LensPeriod (type)
+
+```ts
+export type LensPeriod = "24h" | "7d" | "30d";
+```
+
+## ToolCallLens (value)
+
+```ts
+({ calls, end, title, agent, defaultPeriod, motion, locale, className }: ToolCallLensProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `calls` | 是 | `readonly LensCall[]` | Calls include the prior period when a comparison is desired. |
+| `end` | 是 | `number` | Exclusive end of the displayed interval in UTC epoch milliseconds. |
+| `title` | 否 | `ReactNode` |  |
+| `agent` | 否 | `string \| undefined` |  |
+| `defaultPeriod` | 否 | `LensPeriod \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## ToolCallLensProps (type)
+
+```ts
+export type ToolCallLensProps = {
+  /** Calls include the prior period when a comparison is desired. */
+  calls: readonly LensCall[];
+  /** Exclusive end of the displayed interval in UTC epoch milliseconds. */
+  end: number;
+  title?: ReactNode;
+  agent?: string;
+  defaultPeriod?: LensPeriod;
+  motion?: MotionPreference;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## 选型
+
+- 用 `ToolCallLens` 查看工具调用的延迟分布。p95 表示至少 95% 的调用能在该时长内完成。要追查单次请求和响应，可用 `ToolCallsNetwork`。
+- `at` 和 `end` 使用 UTC 毫秒时间戳，统计包含起点、排除终点。传入前一周期的记录即可比较 p95。由业务方标记正常、慢调用和错误。
+- 在图上拖选或聚焦后按 Enter 选择时间段。用方向键移动，Shift 加方向键调整范围，Esc 清除。点选结果类型可单独统计，再点一次恢复全部。
+
+---
+
 Source: skills/aideui-skill/references/components/tool-calls-network.md
 
 # tool-calls-network
@@ -24351,17 +26284,23 @@ export type NetworkCall = {
   startMs: number;
   durationMs: number;
   bytes: number;
+  tokens?: number;
+  summary?: string;
   request: unknown;
   response: unknown;
   error?: boolean;
   retries?: unknown[];
+  queuedMs?: number;
+  waitMs?: number;
+  running?: boolean;
+  errorLabel?: string;
 };
 ```
 
 ## ToolCallsNetwork (value)
 
 ```ts
-({ title, calls, live, locale, className }: ToolCallsNetworkProps) => JSX.Element
+({ title, calls, live, windowMs, locale, className }: ToolCallsNetworkProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -24369,6 +26308,7 @@ export type NetworkCall = {
 | `title` | 是 | `ReactNode` |  |
 | `calls` | 是 | `NetworkCall[]` |  |
 | `live` | 否 | `boolean \| undefined` |  |
+| `windowMs` | 否 | `number \| undefined` | Follow the latest call in a moving waterfall window until the user selects a range. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -24379,6 +26319,8 @@ export type ToolCallsNetworkProps = {
   title: ReactNode;
   calls: NetworkCall[];
   live?: boolean;
+  /** Follow the latest call in a moving waterfall window until the user selects a range. */
+  windowMs?: number;
   locale?: AgentLocale;
   className?: string;
 };
@@ -24388,6 +26330,8 @@ export type ToolCallsNetworkProps = {
 
 - 用 `ToolCallsNetwork` 按时间范围、状态或名称过滤调用，排序并查看请求、响应和重试。
 - startMs 为相对起点的毫秒数。live 按开始时间排序时跟随最新调用。仅传入已脱敏、可序列化的请求和响应。
+- 拖动时间窗或两端调整范围，双击还原。键盘聚焦起点或终点后用方向键微调，按 Esc 还原。
+- 用 `summary` 标明每次调用的用途，模型调用传入 `tokens`。设置 `windowMs` 可以让时间窗跟随最新调用。
 
 ---
 
@@ -25416,7 +27360,7 @@ Source: skills/aideui-skill/references/components/tree.md
 ## Tree (value)
 
 ```ts
-({ nodes, ariaLabel, guides, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
+({ nodes, ariaLabel, guides, size, expandedIds, defaultExpandedIds, onExpandedChange, selectedId, onSelect, checkable, checkedIds, defaultCheckedIds, onCheckedChange, motion, className }: TreeProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -25424,6 +27368,7 @@ Source: skills/aideui-skill/references/components/tree.md
 | `nodes` | 是 | `TreeNode[]` |  |
 | `ariaLabel` | 是 | `string` | Accessible name, e.g. "组织架构". |
 | `guides` | 否 | `boolean \| undefined` | Draw indentation guides for expanded groups. |
+| `size` | 否 | `"md" \| "sm" \| undefined` | Use compact 28px rows for a file navigator. |
 | `expandedIds` | 否 | `string[] \| undefined` |  |
 | `defaultExpandedIds` | 否 | `string[] \| undefined` |  |
 | `onExpandedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
@@ -25445,9 +27390,13 @@ export interface TreeNode {
   /** Searchable label for custom node content. */
   textValue?: string;
   icon?: ReactNode;
+  /** Optional replacement for the icon while the folder is open. */
+  expandedIcon?: ReactNode;
   /** Extra text on the right, e.g. a count. */
   meta?: ReactNode;
   children?: TreeNode[];
+  /** Expand an empty children array to show this non-selectable message. */
+  emptyContent?: ReactNode;
   disabled?: boolean;
 }
 ```
@@ -25461,6 +27410,8 @@ export interface TreeProps {
   ariaLabel: string;
   /** Draw indentation guides for expanded groups. */
   guides?: boolean;
+  /** Use compact 28px rows for a file navigator. */
+  size?: "sm" | "md";
   expandedIds?: string[];
   defaultExpandedIds?: string[];
   onExpandedChange?: (ids: string[]) => void;
@@ -25650,7 +27601,7 @@ export type TrendChartProps = {
 ## TrendPoint (type)
 
 ```ts
-export type TrendPoint = { label: string; value: number; previous?: number };
+export type TrendPoint = { label: string; detailLabel?: string; value: number; previous?: number };
 ```
 
 ## 选型
@@ -25710,7 +27661,10 @@ export type UsagePeriod = {
   credits: number;
   categories: { name: string; used: number }[];
   daily: TrendPoint[];
-  limits: { name: string; used: number; max: number }[];
+  /** Reserve empty bars for days that have not elapsed yet. */
+  dailySlots?: number;
+  /** Use Infinity for an unlimited resource. */
+  limits: { name: string; used: number; max: number; unit?: string }[];
 };
 ```
 
@@ -25796,7 +27750,7 @@ Source: skills/aideui-skill/references/components/voice-session.md
 ## VoiceSession (value)
 
 ```ts
-({ title, turn, phase, user, assistant, pauseMs, latency, budgetMs, paused, onPauseChange, onInterrupt, locale, className }: VoiceSessionProps) => JSX.Element
+({ title, turn, phase, user, assistant, assistantFirst, pauseMs, latency, budgetMs, onBudgetChange, elapsedMs, medianMs, noiseReduction, onNoiseReductionChange, recording, onRecordingChange, onDownloadRecording, paused, onPauseChange, onInterrupt, locale, motion, className, }: VoiceSessionProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -25807,12 +27761,22 @@ Source: skills/aideui-skill/references/components/voice-session.md
 | `user` | 是 | `VoiceTrack` |  |
 | `assistant` | 是 | `VoiceTrack` |  |
 | `pauseMs` | 是 | `number` |  |
-| `latency` | 是 | `{ label: string; ms: number; }[]` | Ordered latency measurements in milliseconds. |
+| `latency` | 是 | `{ label: string; ms: number; icon?: ReactNode; }[]` | Ordered latency measurements in milliseconds. |
 | `budgetMs` | 是 | `number` |  |
+| `onBudgetChange` | 否 | `((ms: number) => void) \| undefined` |  |
+| `elapsedMs` | 否 | `number \| undefined` |  |
+| `medianMs` | 否 | `number \| undefined` |  |
+| `noiseReduction` | 否 | `boolean \| undefined` |  |
+| `onNoiseReductionChange` | 否 | `((enabled: boolean) => void) \| undefined` |  |
+| `recording` | 否 | `boolean \| undefined` | The host owns all audio. This component never requests microphone access. |
+| `onRecordingChange` | 否 | `((enabled: boolean) => void) \| undefined` |  |
+| `onDownloadRecording` | 否 | `(() => void) \| undefined` |  |
+| `assistantFirst` | 否 | `boolean \| undefined` | Put the assistant's previous reply before the current user turn. |
 | `paused` | 是 | `boolean` |  |
 | `onPauseChange` | 是 | `(paused: boolean) => void` |  |
 | `onInterrupt` | 是 | `() => void` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## VoiceSessionProps (type)
@@ -25826,12 +27790,24 @@ export type VoiceSessionProps = {
   assistant: VoiceTrack;
   pauseMs: number;
   /** Ordered latency measurements in milliseconds. */
-  latency: { label: string; ms: number }[];
+  latency: { label: string; ms: number; icon?: ReactNode }[];
   budgetMs: number;
+  onBudgetChange?: (ms: number) => void;
+  elapsedMs?: number;
+  medianMs?: number;
+  noiseReduction?: boolean;
+  onNoiseReductionChange?: (enabled: boolean) => void;
+  /** The host owns all audio. This component never requests microphone access. */
+  recording?: boolean;
+  onRecordingChange?: (enabled: boolean) => void;
+  onDownloadRecording?: () => void;
+  /** Put the assistant's previous reply before the current user turn. */
+  assistantFirst?: boolean;
   paused: boolean;
   onPauseChange: (paused: boolean) => void;
   onInterrupt: () => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -25842,6 +27818,9 @@ export type VoiceSessionProps = {
 export type VoiceTrack = {
   name: string;
   transcript: string;
+  /** Upcoming words are dimmed and excluded from the copied transcript. */
+  upcoming?: string;
+  avatar?: ReactNode;
   /** Normalized amplitudes from 0 to 1, one per time slot. */
   samples: number[];
 };
@@ -25983,13 +27962,14 @@ export type WorkflowPhase = {
   end: number;
   kind: "lookup" | "agent" | "approval" | "send" | "waiting" | "crm";
   needsReview?: boolean;
+  failed?: boolean;
 };
 ```
 
 ## WorkflowRunTimeline (value)
 
 ```ts
-({ start, end, now, tracks, onReview, locale, className }: WorkflowRunTimelineProps) => JSX.Element | null
+({ start, end, now, tracks, onReview, locale, motion, className }: WorkflowRunTimelineProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -26000,6 +27980,7 @@ export type WorkflowPhase = {
 | `tracks` | 是 | `WorkflowTrack[]` |  |
 | `onReview` | 否 | `((trackId: string, phaseId: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## WorkflowRunTimelineProps (type)
@@ -26013,6 +27994,7 @@ export type WorkflowRunTimelineProps = {
   tracks: WorkflowTrack[];
   onReview?: (trackId: string, phaseId: string) => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -26020,7 +28002,14 @@ export type WorkflowRunTimelineProps = {
 ## WorkflowTrack (type)
 
 ```ts
-export type WorkflowTrack = { id: string; title: string; phases: WorkflowPhase[]; upcoming?: boolean };
+export type WorkflowTrack = {
+  id: string;
+  title: string;
+  phases: WorkflowPhase[];
+  upcoming?: boolean;
+  /** Optional scheduled end beyond the actual phases. */
+  plannedEnd?: number;
+};
 ```
 
 ## 选型
@@ -26040,7 +28029,7 @@ Source: skills/aideui-skill/references/components/writing-assistant.md
 ## WritingAssistant (value)
 
 ```ts
-({ turns, suggestions, onSend, onDictate, title, welcome, locale, className }: WritingAssistantProps) => JSX.Element
+({ turns, suggestions, onSend, onDictate, onNewChat, title, welcome, locale, motion, className }: WritingAssistantProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -26049,9 +28038,11 @@ Source: skills/aideui-skill/references/components/writing-assistant.md
 | `suggestions` | 是 | `string[]` |  |
 | `onSend` | 是 | `(prompt: string) => void` |  |
 | `onDictate` | 否 | `((events: WritingDictation) => { stop: () => void; abort: () => void; }) \| undefined` | Start recognition only on user request. Return controls to finish or abort. |
+| `onNewChat` | 否 | `(() => void) \| undefined` | Clear the conversation in the host and reset the local draft. |
 | `title` | 否 | `string \| undefined` |  |
 | `welcome` | 否 | `string \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## WritingAssistantProps (type)
@@ -26063,9 +28054,12 @@ export type WritingAssistantProps = {
   onSend: (prompt: string) => void;
   /** Start recognition only on user request. Return controls to finish or abort. */
   onDictate?: (events: WritingDictation) => { stop: () => void; abort: () => void };
+  /** Clear the conversation in the host and reset the local draft. */
+  onNewChat?: () => void;
   title?: string;
   welcome?: string;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```

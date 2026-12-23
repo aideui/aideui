@@ -13,13 +13,14 @@ export type WorkflowPhase = {
   end: number;
   kind: "lookup" | "agent" | "approval" | "send" | "waiting" | "crm";
   needsReview?: boolean;
+  failed?: boolean;
 };
 ```
 
 ## WorkflowRunTimeline (value)
 
 ```ts
-({ start, end, now, tracks, onReview, locale, className }: WorkflowRunTimelineProps) => JSX.Element | null
+({ start, end, now, tracks, onReview, locale, motion, className }: WorkflowRunTimelineProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -30,6 +31,7 @@ export type WorkflowPhase = {
 | `tracks` | 是 | `WorkflowTrack[]` |  |
 | `onReview` | 否 | `((trackId: string, phaseId: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## WorkflowRunTimelineProps (type)
@@ -43,6 +45,7 @@ export type WorkflowRunTimelineProps = {
   tracks: WorkflowTrack[];
   onReview?: (trackId: string, phaseId: string) => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -50,7 +53,14 @@ export type WorkflowRunTimelineProps = {
 ## WorkflowTrack (type)
 
 ```ts
-export type WorkflowTrack = { id: string; title: string; phases: WorkflowPhase[]; upcoming?: boolean };
+export type WorkflowTrack = {
+  id: string;
+  title: string;
+  phases: WorkflowPhase[];
+  upcoming?: boolean;
+  /** Optional scheduled end beyond the actual phases. */
+  plannedEnd?: number;
+};
 ```
 
 ## 选型

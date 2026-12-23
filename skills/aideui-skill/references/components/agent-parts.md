@@ -90,7 +90,7 @@ export type AgentMessagePart =
 ## AgentParts (value)
 
 ```ts
-({ parts, status, renderTool, onOpenFile, onToolApproval, locale, size, className }: AgentPartsProps) => JSX.Element
+({ parts, status, renderTool, toolMeta, motion, onOpenFile, onToolApproval, pendingApprovalId, locale, size, className }: AgentPartsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -98,8 +98,11 @@ export type AgentMessagePart =
 | `parts` | 是 | `AgentMessagePart[]` |  |
 | `status` | 否 | `"error" \| "streaming" \| "ready" \| "submitted" \| undefined` | `useChat` status; "streaming" keeps the last text part animating. |
 | `renderTool` | 否 | `Record<string, (part: AgentToolPart) => ReactNode> \| undefined` | Generative UI: render a tool result with your own component, keyed by tool name. Return null to fall back. |
+| `toolMeta` | 否 | `Record<string, { icon?: ReactNode; summary?: string; duration?: number; }> \| undefined` | Optional card presentation keyed by toolCallId. Duration is in milliseconds. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `onOpenFile` | 否 | `((part: { url: string; filename?: string; mediaType: string; }) => void) \| undefined` |  |
 | `onToolApproval` | 否 | `((response: AgentToolApprovalResponse) => void) \| undefined` | Answer a tool approval request; pass `addToolApprovalResponse` from `useChat`. Without it the request shows as waiting. |
+| `pendingApprovalId` | 否 | `string \| undefined` | Lock only the request whose decision is currently being submitted. |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` | sm suits side panels: 14px answer text, tool calls as a plain list that folds once they finish. |
 | `className` | 否 | `string \| undefined` |  |
@@ -113,9 +116,14 @@ export type AgentPartsProps = {
   status?: "submitted" | "streaming" | "ready" | "error";
   /** Generative UI: render a tool result with your own component, keyed by tool name. Return null to fall back. */
   renderTool?: Record<string, (part: AgentToolPart) => ReactNode>;
+  /** Optional card presentation keyed by toolCallId. Duration is in milliseconds. */
+  toolMeta?: Record<string, { icon?: ReactNode; summary?: string; duration?: number }>;
+  motion?: MotionPreference;
   onOpenFile?: (part: { url: string; filename?: string; mediaType: string }) => void;
   /** Answer a tool approval request; pass `addToolApprovalResponse` from `useChat`. Without it the request shows as waiting. */
   onToolApproval?: (response: AgentToolApprovalResponse) => void;
+  /** Lock only the request whose decision is currently being submitted. */
+  pendingApprovalId?: string;
   locale?: "zh" | "en";
   /** sm suits side panels: 14px answer text, tool calls as a plain list that folds once they finish. */
   size?: "md" | "sm";

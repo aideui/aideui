@@ -5,11 +5,11 @@ import { componentLabel } from "./_labels";
 import { PreviewBlock } from "./_preview-block";
 import { ApiTable, type ApiTableRow } from "./_api-table";
 
-export function ExampleGrid({ children }: { children: ReactNode }) {
+export function ExampleGrid({ children, minItemWidth = 240 }: { children: ReactNode; minItemWidth?: number }) {
   return (
     <div
       className="grid items-start gap-4 [&>*]:min-w-0"
-      style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))" }}
+      style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${minItemWidth}px), 1fr))` }}
     >
       {children}
     </div>

@@ -6,7 +6,7 @@
 ## Splitter (value)
 
 ```ts
-({ children, orientation, size, defaultSize, onSizeChange, min, max, collapsible, collapsed, defaultCollapsed, onCollapsedChange, handleLabel, className }: SplitterProps) => JSX.Element
+({ children, orientation, size, defaultSize, keyboardStep, onSizeChange, min, max, collapsible, collapsed, defaultCollapsed, onCollapsedChange, handleLabel, className }: SplitterProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,6 +15,7 @@
 | `orientation` | 否 | `"horizontal" \| "vertical" \| undefined` |  |
 | `size` | 否 | `number \| undefined` | First pane size in percent. |
 | `defaultSize` | 否 | `number \| undefined` |  |
+| `keyboardStep` | 否 | `number \| undefined` | Arrow key increment in percentage points. Defaults to 2. |
 | `onSizeChange` | 否 | `((size: number) => void) \| undefined` |  |
 | `min` | 否 | `number \| undefined` |  |
 | `max` | 否 | `number \| undefined` |  |
@@ -35,6 +36,8 @@ export interface SplitterProps {
   /** First pane size in percent. */
   size?: number;
   defaultSize?: number;
+  /** Arrow key increment in percentage points. Defaults to 2. */
+  keyboardStep?: number;
   onSizeChange?: (size: number) => void;
   min?: number;
   max?: number;

@@ -32,11 +32,14 @@ export type ChoiceAnswer = { optionId: string } | { optionIds: string[] } | { te
 ## ChoiceCard (value)
 
 ```ts
-({ title, options, multiple, allowText, disabled, answered, onAnswer, onCancel, locale }: ChoiceCardProps) => JSX.Element
+({ title, task, facts, motion, options, multiple, allowText, disabled, answered, onAnswer, onCancel, locale }: ChoiceCardProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
+| `task` | 否 | `string \| undefined` | Context and facts to review before choosing a candidate. |
+| `facts` | 否 | `{ label: string; value: ReactNode; }[] \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `title` | 是 | `string` |  |
 | `options` | 是 | `ChoiceOption[]` |  |
 | `multiple` | 否 | `boolean \| undefined` |  |
@@ -51,6 +54,10 @@ export type ChoiceAnswer = { optionId: string } | { optionIds: string[] } | { te
 
 ```ts
 export type ChoiceCardProps = {
+  /** Context and facts to review before choosing a candidate. */
+  task?: string;
+  facts?: { label: string; value: ReactNode }[];
+  motion?: MotionPreference;
   title: string;
   options: ChoiceOption[];
   multiple?: boolean;
@@ -73,7 +80,7 @@ export type ChoiceOption = { id: string; label: string; description?: string };
 ## Question (value)
 
 ```ts
-({ questions, onSubmit, onCancel, skippable, answers: answered, confirm, disabled, submitLabel, labels, locale, size, className }: QuestionProps) => JSX.Element | null
+(props: QuestionProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -89,6 +96,7 @@ export type ChoiceOption = { id: string; label: string; description?: string };
 | `labels` | 否 | `Partial<Record<"submit" \| "next" \| "previous" \| "sent" \| "skip" \| "skipSubmit" \| "continue" \| "cancel" \| "skipped", string>> \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## QuestionAnswer (type)
@@ -156,6 +164,7 @@ export type QuestionProps = {
   labels?: QuestionLabels;
   locale?: AgentLocale;
   size?: "md" | "sm";
+  motion?: MotionPreference;
   className?: string;
 };
 ```

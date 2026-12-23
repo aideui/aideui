@@ -12,7 +12,7 @@ export type ForecastWeek = { date: string; value: number; likely: [number, numbe
 ## TokenForecast (value)
 
 ```ts
-({ title, history, forecast, locale, className }: TokenForecastProps) => JSX.Element
+({ title, history, forecast, locale, motion, className }: TokenForecastProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -21,6 +21,7 @@ export type ForecastWeek = { date: string; value: number; likely: [number, numbe
 | `history` | 是 | `TokenWeek[]` |  |
 | `forecast` | 是 | `ForecastWeek[]` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## TokenForecastProps (type)
@@ -31,6 +32,7 @@ export type TokenForecastProps = {
   history: TokenWeek[];
   forecast: ForecastWeek[];
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -49,3 +51,5 @@ export type TokenWeek = {
 
 - 用 `TokenForecast` 切换半年和全年趋势，逐周查看模型事件、历史用量和预测区间。
 - 按周升序传入历史与预测。预测周数少于 26，likely 在 possible 内。首个 highlight 事件改变线色，使用左右键读取每周数值。
+- 图中实线是历史值，虚线是预测值，深浅两层阴影分别代表较可能和可能的区间。聚焦图表后按 Home 或 End 跳至首周或末周。传入 ISO 日期可按月显示刻度。
+- 期末增幅以最后一个历史周为基准。事件增幅以首个高亮事件周为基准。基准为零时不计算百分比。

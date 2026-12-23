@@ -44,6 +44,14 @@ export type ReviewRequest = {
   id: string;
   title: string;
   source?: string;
+  /** Agent mark used in the queue and detail heading. */
+  icon?: ReactNode;
+  /** Supporting document names, in display order. */
+  sources?: string[];
+  model?: string;
+  category?: string;
+  ageMinutes?: number;
+  context?: string;
   risk: ApprovalRisk;
   content: string;
   /** First exact match in content is highlighted. */
@@ -56,3 +64,7 @@ export type ReviewRequest = {
 ```ts
 export type ReviewResult = { id: string; action: "approve" | "reject"; content: string; reason?: string };
 ```
+
+## 选型
+
+- 用 ReviewCenter 按风险排序待审项目。宿主保存决定后再移除对应记录，仅在支持撤销时传入 onUndo。编辑或选择拒绝原因期间不能切换项目。

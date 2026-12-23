@@ -6,7 +6,7 @@
 ## CaseModel (value)
 
 ```ts
-({ stages, completed, planned, onAction, locale, className }: CaseModelProps) => JSX.Element
+({ stages, motion, completed, planned, documents, onInspect, onAction, locale, className }: CaseModelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -14,8 +14,11 @@
 | `stages` | 是 | `CaseStage[]` |  |
 | `completed` | 是 | `string[]` |  |
 | `planned` | 是 | `string[]` |  |
+| `documents` | 否 | `{ id: string; label: string; received: boolean; }[] \| undefined` | Named external prerequisites, such as documents received by the case. |
+| `onInspect` | 否 | `((id?: string) => void) \| undefined` | Hold a host-driven run during inspection. Actions move inside the detail card. |
 | `onAction` | 否 | `((id: string, action: "plan" \| "complete") => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## CaseModelProps (type)
@@ -25,8 +28,13 @@ export type CaseModelProps = {
   stages: CaseStage[];
   completed: string[];
   planned: string[];
+  /** Named external prerequisites, such as documents received by the case. */
+  documents?: { id: string; label: string; received: boolean }[];
+  /** Hold a host-driven run during inspection. Actions move inside the detail card. */
+  onInspect?: (id?: string) => void;
   onAction?: (id: string, action: "plan" | "complete") => void;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```
@@ -52,6 +60,9 @@ export type CaseTask = {
   requires?: string[];
   optional?: boolean;
   manual?: boolean;
+  icon?: ReactNode;
+  /** Time spent on this step, in seconds. */
+  seconds?: number;
 };
 ```
 
@@ -59,3 +70,5 @@ export type CaseTask = {
 
 - 按前置条件推进多阶段案例，安排可选任务，查看人工确认和里程碑。
 - 任务和里程碑使用全局唯一的编号。已计划的可选任务也要完成，阶段才能结束。
+- 点击任务或里程碑查看已满足和仍在等待的条件。演示在详情打开时暂停，人工复核需要主动确认。
+- documents 中的材料通过编号参与前置条件判断。使用 onInspect 在查看详情时暂停外部计时。

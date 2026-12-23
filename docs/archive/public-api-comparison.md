@@ -1,6 +1,6 @@
 # 主分支与迁移版本 API 对照
 
-基准 main：e5eef08e16ec6d1c62ac7e54033aba5cace51d84。当前 HEAD：e5eef08e16ec6d1c62ac7e54033aba5cace51d84，包含本地未提交源码。
+基准 main：39135574f6e124d72f22df5f8442f53c68fcdf9e。当前 HEAD：39135574f6e124d72f22df5f8442f53c68fcdf9e，包含本地未提交源码。
 
 通过 TypeScript 编译器解析 core 根入口的公开组件与实际参数类型，包含继承属性。以下是静态接口核对，不代表行为、示例或浏览器验收通过。类型文字变化需人工判断是否为破坏性修改。
 
@@ -9,193 +9,203 @@
 | 组件 | main 参数数 | 当前参数数 | 新增参数 | 删除参数 | 类型变化 |
 |---|---:|---:|---|---|---|
 | ChatBubble | 22 | 22 | — | — | — |
-| ChatInputBar | 62 | 62 | — | — | — |
+| ChatInputBar | 66 | 66 | — | — | — |
 | TopBar | 3 | 3 | — | — | — |
 | PageTitleToolbar | 13 | 13 | — | — | — |
 | AppLayout | 50 | 50 | — | — | — |
 | AskAi | 15 | 15 | — | — | — |
 | ThinkingTrace | 11 | 11 | — | — | — |
-| StreamingAnswer | 16 | 16 | — | — | — |
+| StreamingAnswer | 17 | 17 | — | — | — |
 | ApprovalCard | 11 | 11 | — | — | — |
 | ToolChips | 11 | 11 | — | — | — |
 | AgentTaskRows | 5 | 5 | — | — | — |
-| ContextCards | 6 | 6 | — | — | — |
-| RecommendationCard | 12 | 16 | selectedAlternativeId, accepted, onUndo, compact | — | — |
-| AgentDiffTable | 11 | 11 | — | — | — |
-| AgentCodeBlock | 15 | 17 | highlightLines, lineNumbers | — | — |
-| InsightCards | 8 | 8 | — | — | — |
-| CommandSearch | 12 | 14 | menuShortcuts, onDismiss | — | — |
-| AgentFlowchart | 10 | 10 | — | — | — |
+| ContextCards | 7 | 7 | — | — | — |
+| RecommendationCard | 17 | 17 | — | — | — |
+| AgentDiffTable | 12 | 12 | — | — | — |
+| AgentCodeBlock | 18 | 18 | — | — | — |
+| InsightCards | 9 | 9 | — | — | — |
+| CommandSearch | 16 | 16 | — | — | — |
+| AgentFlowchart | 14 | 14 | — | — | — |
 | Conversation | 6 | 6 | — | — | — |
-| AgentMessage | 7 | 7 | — | — | — |
-| MessageActions | 11 | 15 | retrying, onReadChange, reading, confirmReason | — | — |
+| AgentMessage | 9 | 9 | — | — | — |
+| MessageActions | 17 | 17 | — | — | — |
 | PromptSuggestions | 5 | 5 | — | — | — |
-| ArtifactCard | 9 | 9 | — | — | — |
-| AgentParts | 8 | 8 | — | — | — |
-| ThinkingIndicator | 7 | 11 | phase, loop, done, doneLabel | — | — |
-| Reasoning | 13 | 14 | collapseOnDone | — | — |
-| ToolCall | 22 | 22 | — | — | — |
-| ToolCallGroup | 9 | 9 | — | — | — |
-| Question | 12 | 12 | — | — | — |
-| ChoiceCard | 9 | 9 | — | — | — |
-| Approval | 19 | 20 | onEdit | — | — |
-| ApprovalGates | 0 | 6 | title, requests, onDecide, busy, locale, className | — | — |
+| ArtifactCard | 13 | 13 | — | — | — |
+| AgentParts | 11 | 11 | — | — | — |
+| ThinkingIndicator | 13 | 13 | — | — | — |
+| Reasoning | 14 | 14 | — | — | — |
+| ToolCall | 23 | 23 | — | — | — |
+| ToolCallGroup | 10 | 10 | — | — | — |
+| Question | 13 | 13 | — | — | — |
+| ChoiceCard | 12 | 12 | — | — | — |
+| Approval | 22 | 22 | — | — | — |
+| ApprovalGates | 8 | 8 | — | — | — |
 | ConfirmCard | 10 | 10 | — | — | — |
-| Citation | 4 | 6 | expanded, onExpand | — | — |
-| CitedAnswer | 9 | 9 | — | — | — |
+| Citation | 7 | 7 | — | — | — |
+| CitedAnswer | 13 | 13 | — | — | — |
 | PromptQueue | 8 | 8 | — | — | — |
-| RunControls | 13 | 16 | onQueue, mode, onModeChange | — | — |
+| RunControls | 19 | 19 | — | — | — |
 | AttachmentList | 6 | 6 | — | — | — |
-| AgentWelcome | 6 | 6 | — | — | — |
+| AgentWelcome | 7 | 7 | — | — | — |
 | AgentPanel | 17 | 17 | — | — | — |
-| AgentPlan | 13 | 13 | — | — | — |
-| AgentTrail | 6 | 6 | — | — | — |
+| AgentPlan | 15 | 15 | — | — | — |
+| AgentTrail | 9 | 9 | — | — | — |
 | RunProgress | 2 | 2 | — | — | — |
-| ChangeLedger | 7 | 8 | onRedo | — | — |
-| AgentCheckpoints | 7 | 7 | — | — | — |
-| AutonomySelector | 7 | 7 | — | — | — |
-| AgentInbox | 10 | 11 | view | — | — |
-| RunningNow | 4 | 6 | onPausedChange, onOpenTasks | — | tasks |
-| AwaySummary | 6 | 7 | limit | — | — |
-| ContextUsage | 10 | 13 | compacting, model, onNewChat | — | variant |
-| TraceWaterfall | 9 | 10 | windowMs | — | — |
-| AgentTree | 6 | 8 | layout, onAction | — | — |
-| AgentLanes | 8 | 10 | duration, onDecision | — | lanes |
-| BlockedOnYou | 0 | 10 | title, lanes, blocks, now, windowMs, startMinute, onApprove, busy, locale, className | — | — |
-| ChangeSummary | 0 | 6 | items, title, period, locale, motion, className | — | — |
-| DecisionInbox | 0 | 5 | items, onAnswer, locale, motion, className | — | — |
-| DecisionLoop | 0 | 12 | title, autoPlay, motion, locale, className, event, model, choices, threshold, checks, review, feedback | — | — |
-| DecisionPipeline | 0 | 6 | title, autoPlay, motion, locale, className, runs | — | — |
-| DecisionTable | 0 | 8 | title, autoPlay, motion, locale, className, request, inputs, rules | — | — |
-| DecisionTree | 0 | 6 | title, nodes, onConfirm, busy, locale, className | — | — |
-| DiffTimeline | 0 | 6 | edits, title, autoPlay, motion, locale, className | — | — |
-| GuardrailFunnel | 0 | 5 | ranges, onAllowOnce, title, locale, className | — | — |
-| ProgressTracker | 0 | 8 | items, defaultCompleted, autoPlay, onChange, title, locale, motion, className | — | — |
-| ScheduledRuns | 0 | 8 | days, hours, tasks, initial, onChange, title, locale, className | — | — |
-| SelfReviewLoop | 0 | 7 | rounds, threshold, limit, title, motion, locale, className | — | — |
-| ThreatModel | 0 | 6 | zones, flows, onMarkFixed, title, locale, className | — | — |
-| AIAnswer | 0 | 12 | question, text, sources, wordsPerSecond, followUps, onFollowUp, onFeedback, onRegenerate, onCopy, motion, locale, className | — | — |
-| DeepResearchProgress | 0 | 8 | sources, sections, completed, stopped, onStop, title, locale, className | — | — |
-| EmailDraft | 0 | 8 | subject, recipients, tones, compose, attachments, onSend, locale, className | — | — |
-| FeedbackMemory | 0 | 6 | feedback, rules, limit, onDecide, locale, className | — | — |
-| PermissionRequest | 0 | 11 | requester, action, reason, effect, outcome, onAllow, onDeny, onRevoke, busy, locale, className | — | — |
-| PromptLibrary | 0 | 5 | prompts, onUse, onCopy, locale, className | — | — |
-| ReasoningSummary | 0 | 3 | steps, locale, className | — | — |
-| ResponseStream | 0 | 20 | status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onQueue, mode, onModeChange, onSteer, locale, motion, className, question, text, queue, onRemove | — | — |
-| CommentThread | 0 | 6 | comments, onClose, locale, className, assistant, onReply | — | — |
-| CommentsPanel | 0 | 7 | comments, onClose, locale, className, onComment, onResolve, onRunEdit | — | — |
-| ComputerUse | 0 | 9 | title, location, fields, current, manual, onManualChange, onChange, locale, className | — | — |
-| SetupGuide | 0 | 7 | groups, onToggle, title, onEdit, onClose, locale, className | — | — |
-| TipsPanel | 0 | 5 | tips, onAction, onClose, locale, className | — | — |
-| AgentTimeSplit | 0 | 7 | title, minutes, href, onOpen, locale, motion, className | — | — |
-| BeliefTrail | 0 | 6 | question, sources, read, locale, motion, className | — | — |
-| BreakdownChart | 0 | 5 | title, records, locale, motion, className | — | — |
-| CommitTrail | 0 | 7 | branch, commits, committing, defaultExpanded, locale, motion, className | — | — |
-| CompactBreakdown | 0 | 8 | title, periods, defaultPeriod, formatOptions, onPeriodChange, locale, motion, className | — | — |
-| ConflictRadar | 0 | 10 | title, agents, files, pending, choices, onChoose, onMerge, disabled, locale, className | — | — |
-| KpiChart | 0 | 8 | title, value, change, dates, series, formatOptions, locale, className | — | — |
-| ModelUsage | 0 | 7 | title, records, currency, previous, locale, motion, className | — | — |
-| ParallelAttempts | 0 | 8 | task, attempts, selected, onSelect, currency, locale, motion, className | — | — |
-| RateLimitPlanner | 0 | 8 | title, runs, limit, onChange, onAdd, locale, motion, className | — | — |
-| RerankList | 0 | 9 | query, chunks, keep, evaluated, paused, onPauseChange, locale, motion, className | — | — |
-| RunTransit | 0 | 10 | title, from, to, progress, remaining, state, href, locale, motion, className | — | — |
-| RunWindow | 0 | 11 | title, label, range, value, step, now, onChange, href, locale, motion, className | — | — |
-| TrendChart | 0 | 9 | label, points, variant, activeIndex, onActiveIndexChange, formatOptions, locale, motion, className | — | — |
-| UsageMeter | 0 | 9 | title, subtitle, periods, threshold, onPeriodChange, onUpgrade, locale, motion, className | — | — |
-| AgentFlameGraph | 0 | 5 | title, root, onRetry, locale, className | — | — |
-| AgentMetroMap | 0 | 7 | title, stops, lines, onDecision, locale, motion, className | — | — |
-| AgentOverlapMap | 0 | 5 | title, agents, conflicts, locale, className | — | — |
-| AgentQueue | 0 | 14 | title, jobs, workers, maxWorkers, paused, onReplay, onPausedChange, onWorkersChange, depth, throughput, waitP95, locale, motion, className | — | — |
-| AgentSequence | 0 | 5 | title, participants, messages, locale, className | — | — |
-| AgentStateMachine | 0 | 7 | title, states, transitions, current, onDecision, locale, className | — | — |
-| AgentTiming | 0 | 7 | title, lanes, handoffs, now, duration, locale, className | — | — |
-| BillingSchedule | 0 | 6 | title, value, onChange, currency, locale, className | — | — |
-| CostWaterfall | 0 | 5 | title, steps, locale, className, motion | — | — |
-| CriticalPath | 0 | 5 | title, spans, step, locale, className | — | — |
-| ExperimentCard | 0 | 9 | title, subtitle, metrics, variants, winner, onWinnerChange, locale, motion, className | — | — |
-| FallbackChain | 0 | 5 | title, attempts, response, locale, className | — | — |
-| InferenceTrace | 0 | 11 | title, subtitle, stages, elapsed, firstToken, tokens, duration, finished, motion, locale, className | — | — |
-| JudgeBracket | 0 | 5 | title, answers, verdicts, locale, className | — | — |
-| LatencyRange | 0 | 8 | title, samples, target, windowSize, onOpen, locale, motion, className | — | — |
-| MeteringChart | 0 | 7 | title, days, currency, live, motion, locale, className | — | — |
-| ModelFit | 0 | 9 | title, total, available, models, quantizations, initialQuantization, onQuantizationChange, locale, className | — | — |
-| ModelPull | 0 | 9 | title, layers, stage, bytesPerSecond, error, onRun, onRetry, locale, className | — | — |
-| ModelRouter | 0 | 9 | title, routes, policies, initialPolicy, initialFallback, onDeploy, locale, motion, className | — | — |
-| PetriNet | 0 | 10 | title, places, steps, paused, intervalMs, onPauseChange, onReset, onFire, locale, className | — | — |
-| RepoMap | 0 | 5 | title, files, agents, locale, className | — | — |
-| RewindBranches | 0 | 7 | title, attempts, now, duration, capacity, locale, className | — | — |
-| RootCauseTree | 0 | 4 | title, root, locale, className | — | — |
-| TaintFlow | 0 | 5 | title, actors, messages, locale, className | — | — |
-| TokenBudget | 0 | 6 | title, runs, limit, action, locale, className | — | — |
-| TokenFlow | 0 | 4 | title, routes, locale, className | — | — |
-| TokenForecast | 0 | 5 | title, history, forecast, locale, className | — | — |
-| ToolActivity | 0 | 6 | title, days, tools, action, locale, className | — | — |
-| ToolCallsNetwork | 0 | 5 | title, calls, live, locale, className | — | — |
-| WritingAssistant | 0 | 8 | turns, suggestions, onSend, onDictate, title, welcome, locale, className | — | — |
-| ContextCompaction | 0 | 8 | title, items, limit, threshold, compacting, onCompact, locale, className | — | — |
-| ContextMap | 0 | 6 | agents, value, onChange, onRemove, locale, className | — | — |
-| ReactionBar | 0 | 5 | counts, active, onToggle, locale, className | — | — |
-| VoiceSession | 0 | 13 | title, turn, phase, user, assistant, pauseMs, latency, budgetMs, paused, onPauseChange, onInterrupt, locale, className | — | — |
-| AgentActivityLog | 0 | 5 | title, entries, onDecision, locale, className | — | — |
-| AgentBoard | 0 | 7 | agents, projects, outputs, onOpen, onReview, locale, className | — | — |
-| AgentCrew | 0 | 7 | projects, value, onChange, onSteer, handoff, locale, className | — | — |
-| AgentCursors | 0 | 7 | title, suggestions, layout, preview, onAccept, locale, className | — | — |
-| AgentFindings | 0 | 5 | agents, findings, limit, locale, className | — | — |
-| AgentFleet | 0 | 5 | agents, onTaskAction, onAnswer, locale, className | — | — |
-| AgentIssueStack | 0 | 5 | issues, variant, onChange, locale, className | — | — |
-| AgentMonitor | 0 | 9 | name, model, cost, completed, total, run, onAction, locale, className | — | — |
-| AgentRecap | 0 | 6 | start, end, events, onAction, locale, className | — | — |
-| AgentTaskQueue | 0 | 8 | agent, current, waiting, completedToday, onRemove, onReorder, locale, className | — | — |
-| CaseModel | 0 | 6 | stages, completed, planned, onAction, locale, className | — | — |
-| ExtractionReview | 0 | 4 | documents, onReview, locale, className | — | — |
-| FlowBuilder | 0 | 7 | title, trigger, steps, onChange, onTestStep, locale, className | — | — |
-| MemoryGraph | 0 | 14 | agent, memories, tools, activeTool, disabledMemories, disabledTools, onToggleMemory, onToggleTool, onForget, onFiles, onConnect, onSelectTool, locale, className | — | — |
-| MemoryPanel | 0 | 7 | items, enabled, onEnabledChange, onChange, onAdd, locale, className | — | — |
-| ProjectTaskCard | 0 | 9 | title, due, tasks, status, onStatusChange, onToggle, onOpen, locale, className | — | — |
-| SourceMap | 0 | 5 | title, text, fields, locale, className | — | — |
-| ToolAccessMap | 0 | 4 | agents, onReplay, locale, className | — | — |
-| WorkflowRunTimeline | 0 | 7 | start, end, now, tracks, onReview, locale, className | — | — |
-| AgentBranches | 0 | 9 | title, lead, leadTokens, contextLimit, duration, elapsed, groups, locale, className | — | — |
-| AgentConsensus | 0 | 6 | question, agents, options, rounds, locale, className | — | — |
-| AgentFinder | 0 | 6 | title, entries, onAction, description, locale, className | — | — |
-| AgentGraph | 0 | 8 | nodes, connections, event, callsPerMinute, cost, onReview, locale, className | — | — |
-| AgentHandoff | 0 | 6 | agents, waiting, onAssign, transfers, locale, className | — | — |
-| AgentLoop | 0 | 8 | title, stages, visits, returns, artifacts, complete, locale, className | — | — |
-| AgentMailroom | 0 | 6 | items, teams, movedId, onAssign, locale, className | — | — |
-| AgentOrgChart | 0 | 6 | title, root, onResolve, onEscalate, locale, className | — | — |
-| AgentRouter | 0 | 10 | title, count, request, model, confidence, threshold, destination, agents, locale, className | — | — |
-| AgentWorkbench | 0 | 10 | requester, avatar, prompt, assistant, files, tools, steps, complete, locale, className | — | — |
-| CollaborationStream | 0 | 6 | members, messages, live, onSend, locale, className | — | — |
-| DelegateBoard | 0 | 6 | tasks, agents, startMinute, onChange, locale, className | — | — |
-| FanOutGrid | 0 | 7 | title, tasks, cost, secondsLeft, onRetry, locale, className | — | — |
-| HandoffRelay | 0 | 6 | title, agents, events, intervalMs, locale, className | — | — |
-| HandoffSwimlanes | 0 | 6 | title, lanes, steps, onDecision, locale, className | — | — |
-| ModelPicker | 0 | 9 | models, value, onChange, effort, onEffortChange, webSearch, onWebSearchChange, locale, className | — | — |
-| PromptHistory | 0 | 7 | title, items, summary, onSelect, onResend, locale, className | — | — |
-| IntegrationPicker | 0 | 6 | services, onToggle, onExplore, host, locale, className | — | — |
-| IntegrationSettings | 0 | 9 | name, icon, connectedAt, saved, timezones, onSave, onGenerate, locale, className | — | — |
-| ContextRelay | 0 | 9 | tasks, completed, splitAt, limit, note, transferred, agent, locale, className | — | — |
-| AgentSteering | 0 | 11 | steps, current, paused, queue, onPauseChange, onQueue, onInterrupt, onRemove, title, locale, className | — | — |
-| AgentRoadmap | 0 | 5 | tasks, today, title, locale, className | — | — |
-| PlanVsActual | 0 | 7 | title, steps, now, cost, locale, motion, className | — | — |
-| ReviewCenter | 0 | 8 | title, pending, reviewed, onReview, onUndo, busy, locale, className | — | — |
-| DecisionCard | 0 | 6 | pending, onAnswer, onLater, reveal, locale, className | — | — |
-| Composer | 22 | 22 | — | — | — |
+| ChangeLedger | 8 | 8 | — | — | — |
+| AgentCheckpoints | 10 | 10 | — | — | — |
+| AutonomySelector | 12 | 12 | — | — | — |
+| AgentInbox | 14 | 14 | — | — | — |
+| RunningNow | 7 | 7 | — | — | — |
+| AwaySummary | 11 | 11 | — | — | — |
+| ContextUsage | 21 | 21 | — | — | — |
+| TraceWaterfall | 11 | 11 | — | — | — |
+| AgentTree | 12 | 12 | — | — | — |
+| AgentLanes | 12 | 12 | — | — | — |
+| BlockedOnYou | 11 | 11 | — | — | — |
+| ChangeSummary | 7 | 7 | — | — | — |
+| DecisionInbox | 5 | 5 | — | — | — |
+| DecisionLoop | 20 | 20 | — | — | — |
+| DecisionPipeline | 7 | 7 | — | — | — |
+| DecisionTable | 13 | 13 | — | — | — |
+| DecisionTree | 8 | 8 | — | — | — |
+| DiffTimeline | 8 | 8 | — | — | — |
+| GuardrailFunnel | 9 | 9 | — | — | — |
+| ProgressTracker | 8 | 8 | — | — | — |
+| ScheduledRuns | 9 | 9 | — | — | — |
+| SelfReviewLoop | 7 | 7 | — | — | — |
+| ThreatModel | 7 | 7 | — | — | — |
+| AIAnswer | 16 | 16 | — | — | — |
+| DeepResearchProgress | 14 | 14 | — | — | — |
+| EmailDraft | 14 | 14 | — | — | — |
+| FeedbackMemory | 8 | 8 | — | — | — |
+| PermissionRequest | 14 | 14 | — | — | — |
+| PromptLibrary | 5 | 5 | — | — | — |
+| ReasoningSummary | 5 | 5 | — | — | — |
+| ResponseStream | 24 | 24 | — | — | — |
+| CommentThread | 9 | 9 | — | — | — |
+| CommentsPanel | 9 | 9 | — | — | — |
+| ComputerUse | 13 | 13 | — | — | — |
+| SetupGuide | 8 | 8 | — | — | — |
+| TipsPanel | 6 | 6 | — | — | — |
+| AgentTimeSplit | 12 | 12 | — | — | — |
+| BeliefTrail | 8 | 8 | — | — | — |
+| BreakdownChart | 9 | 9 | — | — | — |
+| CommitTrail | 11 | 11 | — | — | — |
+| CompactBreakdown | 11 | 11 | — | — | — |
+| ConflictRadar | 14 | 14 | — | — | — |
+| KpiChart | 11 | 11 | — | — | — |
+| ModelUsage | 8 | 8 | — | — | — |
+| ParallelAttempts | 8 | 8 | — | — | — |
+| RateLimitPlanner | 10 | 10 | — | — | — |
+| RerankList | 9 | 9 | — | — | — |
+| RunTransit | 10 | 10 | — | — | — |
+| RunWindow | 11 | 11 | — | — | — |
+| TrendChart | 9 | 9 | — | — | — |
+| UsageMeter | 9 | 9 | — | — | — |
+| AgentFlameGraph | 6 | 6 | — | — | — |
+| AgentMetroMap | 7 | 7 | — | — | — |
+| AgentOverlapMap | 6 | 6 | — | — | — |
+| AgentQueue | 20 | 20 | — | — | — |
+| AgentSequence | 6 | 6 | — | — | — |
+| AgentStateMachine | 13 | 13 | — | — | — |
+| AgentTiming | 8 | 8 | — | — | — |
+| BillingSchedule | 8 | 8 | — | — | — |
+| CostWaterfall | 12 | 12 | — | — | — |
+| CriticalPath | 9 | 9 | — | — | — |
+| ExperimentCard | 20 | 20 | — | — | — |
+| FallbackChain | 11 | 11 | — | — | — |
+| InferenceTrace | 13 | 13 | — | — | — |
+| JudgeBracket | 7 | 7 | — | — | — |
+| LatencyRange | 9 | 9 | — | — | — |
+| MeteringChart | 7 | 7 | — | — | — |
+| ModelFit | 11 | 11 | — | — | — |
+| ModelPull | 13 | 13 | — | — | — |
+| ModelRouter | 12 | 12 | — | — | — |
+| PetriNet | 10 | 10 | — | — | — |
+| RepoMap | 6 | 6 | — | — | — |
+| RewindBranches | 8 | 8 | — | — | — |
+| RootCauseTree | 7 | 7 | — | — | — |
+| TaintFlow | 6 | 6 | — | — | — |
+| TokenBudget | 6 | 6 | — | — | — |
+| TokenFlow | 7 | 7 | — | — | — |
+| TokenForecast | 6 | 6 | — | — | — |
+| ToolActivity | 6 | 6 | — | — | — |
+| ToolCallLens | 8 | 8 | — | — | — |
+| ToolCallsNetwork | 6 | 6 | — | — | — |
+| WritingAssistant | 10 | 10 | — | — | — |
+| ContextCompaction | 12 | 12 | — | — | — |
+| ContextMap | 10 | 10 | — | — | — |
+| ReactionBar | 5 | 5 | — | — | — |
+| VoiceSession | 23 | 23 | — | — | — |
+| AgentActivityLog | 8 | 8 | — | — | — |
+| AgentBoard | 9 | 9 | — | — | — |
+| AgentGroup | 10 | 10 | — | — | — |
+| AgentCrew | 8 | 8 | — | — | — |
+| AgentCursors | 10 | 10 | — | — | — |
+| AgentFindings | 8 | 8 | — | — | — |
+| AgentFleet | 8 | 8 | — | — | — |
+| AgentIssueStack | 8 | 8 | — | — | — |
+| AgentMonitor | 15 | 15 | — | — | — |
+| AgentRecap | 7 | 7 | — | — | — |
+| AgentTaskQueue | 14 | 14 | — | — | — |
+| CaseModel | 9 | 9 | — | — | — |
+| ExtractionReview | 5 | 5 | — | — | — |
+| FlowBuilder | 11 | 11 | — | — | — |
+| MemoryGraph | 15 | 15 | — | — | — |
+| MemoryPanel | 7 | 7 | — | — | — |
+| ProjectTaskCard | 10 | 10 | — | — | — |
+| SourceMap | 9 | 9 | — | — | — |
+| ToolAccessMap | 5 | 5 | — | — | — |
+| WorkflowRunTimeline | 8 | 8 | — | — | — |
+| AgentBranches | 15 | 15 | — | — | — |
+| AgentConsensus | 8 | 8 | — | — | — |
+| AgentFinder | 7 | 7 | — | — | — |
+| AgentGraph | 10 | 10 | — | — | — |
+| AgentHandoff | 9 | 9 | — | — | — |
+| AgentLoop | 12 | 12 | — | — | — |
+| AgentMailroom | 9 | 9 | — | — | — |
+| AgentOrgChart | 8 | 8 | — | — | — |
+| AgentRouter | 18 | 18 | — | — | — |
+| AgentWorkbench | 16 | 16 | — | — | — |
+| CollaborationStream | 10 | 10 | — | — | — |
+| DelegateBoard | 8 | 8 | — | — | — |
+| FanOutGrid | 10 | 10 | — | — | — |
+| AgentIsland | 15 | 15 | — | — | — |
+| CacheFlow | 9 | 9 | — | — | — |
+| ConfidenceGate | 10 | 10 | — | — | — |
+| MailCompose | 21 | 21 | — | — | — |
+| ModelCascade | 9 | 9 | — | — | — |
+| AgentTaskCard | 15 | 15 | — | — | — |
+| AgentSwimlaneCard | 15 | 15 | — | — | — |
+| HandoffRelay | 10 | 10 | — | — | — |
+| HandoffSwimlanes | 8 | 8 | — | — | — |
+| ModelPicker | 9 | 9 | — | — | — |
+| HandoffRequest | 15 | 15 | — | — | — |
+| PromptHistory | 7 | 7 | — | — | — |
+| IntegrationPicker | 9 | 9 | — | — | — |
+| IntegrationSettings | 12 | 12 | — | — | — |
+| ContextRelay | 20 | 20 | — | — | — |
+| AgentSteering | 16 | 16 | — | — | — |
+| AgentRoadmap | 6 | 6 | — | — | — |
+| PlanVsActual | 7 | 7 | — | — | — |
+| ReviewCenter | 8 | 8 | — | — | — |
+| DecisionCard | 6 | 6 | — | — | — |
+| Composer | 23 | 23 | — | — | — |
 | ComposerHeader | 2 | 2 | — | — | — |
 | ComposerInput | 5 | 5 | — | — | — |
 | ComposerToolbar | 2 | 2 | — | — | — |
 | ComposerAction | 7 | 7 | — | — | — |
 | ComposerModelMenu | 4 | 4 | — | — | — |
 | ComposerSend | 3 | 3 | — | — | — |
-| ConversationList | 12 | 12 | — | — | — |
-| InlineDiff | 8 | 8 | — | — | — |
+| ConversationList | 13 | 13 | — | — | — |
+| InlineDiff | 10 | 10 | — | — | — |
 
 ## 全部公开组件
 
 | 组件 | main 参数数 | 当前参数数 | 新增参数 | 删除参数 | 类型变化 |
 |---|---:|---:|---|---|---|
-| NotificationBadge | 2 | 4 | max, className | — | — |
-| Label | 4 | 7 | dot, icon, className | — | — |
+| NotificationBadge | 4 | 4 | — | — | — |
+| Label | 7 | 7 | — | — | — |
 | CircleIcon | 4 | 4 | — | — | — |
 | ArtisticIcon | 3 | 3 | — | — | — |
 | Button | 305 | 305 | — | — | — |
@@ -208,10 +218,10 @@
 | Checkbox | 292 | 292 | — | — | — |
 | Checklist | 8 | 8 | — | — | — |
 | ChecklistItem | 10 | 10 | — | — | — |
-| Avatar | 6 | 9 | status, shape, mark | — | color |
-| AvatarGroup | 2 | 3 | max | — | — |
-| SurfaceCard | 287 | 288 | activation | — | — |
-| StatCard | 18 | 22 | lowerIsBetter, chart, chartPosition, href | — | — |
+| Avatar | 9 | 9 | — | — | — |
+| AvatarGroup | 3 | 3 | — | — | — |
+| SurfaceCard | 288 | 288 | — | — | — |
+| StatCard | 23 | 23 | — | — | — |
 | ProjectCard | 13 | 13 | — | — | — |
 | TaskCard | 14 | 14 | — | — | — |
 | UserCard | 11 | 11 | — | — | — |
@@ -228,7 +238,7 @@
 | ActivityCard | 8 | 8 | — | — | — |
 | ContactItem | 11 | 11 | — | — | — |
 | ChatBubble | 22 | 22 | — | — | — |
-| ChatInputBar | 62 | 62 | — | — | — |
+| ChatInputBar | 66 | 66 | — | — | — |
 | CommentItem | 9 | 9 | — | — | — |
 | ReviewItem | 14 | 14 | — | — | — |
 | FilterGroup | 5 | 5 | — | — | — |
@@ -237,12 +247,12 @@
 | HistoryItem | 11 | 11 | — | — | — |
 | HistoryGrouped | 8 | 8 | — | — | — |
 | EventTag | 7 | 7 | — | — | — |
-| CalendarDayCell | 9 | 10 | onDayClick | — | — |
+| CalendarDayCell | 10 | 10 | — | — | — |
 | CalendarWeekRow | 3 | 3 | — | — | — |
 | EventCard | 7 | 7 | — | — | — |
 | SmallCalendar | 7 | 7 | — | — | — |
 | SmallDailyCalendar | 7 | 7 | — | — | — |
-| FullCalendar | 12 | 15 | enableYearView, schedule, now | — | view, onViewChange |
+| FullCalendar | 16 | 16 | — | — | — |
 | MeterChart | 7 | 7 | — | — | — |
 | HalfDonutChart | 7 | 7 | — | — | — |
 | DashedHalfDonutChart | 7 | 7 | — | — | — |
@@ -266,48 +276,48 @@
 | MapCard | 9 | 9 | — | — | — |
 | MenuItem | 15 | 15 | — | — | — |
 | DropdownPanel | 5 | 5 | — | — | — |
-| FilterMenu | 0 | 7 | groups, value, onChange, defaultExpanded, disabled, locale, className | — | — |
-| HoverCard | 0 | 9 | trigger, children, delay, closeDelay, side, align, onOpenChange, className, motion | — | — |
-| DropdownMenu | 11 | 12 | glide | — | — |
-| ContextMenu | 9 | 10 | areaLabel | — | — |
+| FilterMenu | 7 | 7 | — | — | — |
+| HoverCard | 9 | 9 | — | — | — |
+| DropdownMenu | 12 | 12 | — | — | — |
+| ContextMenu | 10 | 10 | — | — | — |
 | IconTrigger | 15 | 15 | — | — | — |
 | ProfileCard | 8 | 8 | — | — | — |
-| NotificationStack | 0 | 6 | items, onDismiss, empty, locale, motion, className | — | — |
+| NotificationStack | 6 | 6 | — | — | — |
 | NotificationItem | 10 | 10 | — | — | — |
 | KebabMenu | 6 | 6 | — | — | — |
 | SidebarMenu | 16 | 16 | — | — | — |
-| TextField | 323 | 323 | — | — | height |
+| TextField | 323 | 323 | — | — | — |
 | TextArea | 301 | 301 | — | — | — |
 | SelectOption | 16 | 16 | — | — | — |
 | MediaUpload | 8 | 8 | — | — | — |
 | ProfileImgUpload | 6 | 6 | — | — | — |
-| FileUpload | 9 | 10 | dropzone | — | — |
+| FileUpload | 16 | 16 | — | — | — |
 | FileCard | 6 | 6 | — | — | — |
 | FileTypeIcon | 3 | 3 | — | — | — |
-| Datepicker | 19 | 23 | disabledDate, weekStartsOn, periodComparison, onComparisonChange | — | — |
-| Toggle | 12 | 13 | descriptionId | — | — |
+| Datepicker | 23 | 23 | — | — | — |
+| Toggle | 13 | 13 | — | — | — |
 | RadioButton | 5 | 5 | — | — | — |
 | RadioWithLabel | 9 | 9 | — | — | — |
 | CheckboxControl | 292 | 292 | — | — | — |
-| CheckboxWithLabel | 13 | 16 | description, errorMessage, card | — | — |
+| CheckboxWithLabel | 16 | 16 | — | — | — |
 | IconSelector | 8 | 8 | — | — | — |
 | IconPicker | 6 | 6 | — | — | — |
 | ColorPicker | 4 | 4 | — | — | — |
 | TextFieldSelectSuffix | 5 | 5 | — | — | — |
-| Combobox | 18 | 21 | onCreate, highlightMatches, footer | — | — |
+| Combobox | 21 | 21 | — | — | — |
 | Autocomplete | 19 | 19 | — | — | — |
-| NumberField | 19 | 21 | largeStep, controls | — | — |
+| NumberField | 21 | 21 | — | — | — |
 | Slider | 17 | 17 | — | — | — |
 | Form | 5 | 5 | — | — | — |
-| FormField | 8 | 10 | marker, count | — | — |
+| FormField | 10 | 10 | — | — | — |
 | Fieldset | 4 | 4 | — | — | — |
 | RadioGroup | 11 | 11 | — | — | — |
 | CheckboxGroup | 12 | 12 | — | — | — |
-| ToggleGroup | 9 | 10 | variant | — | — |
+| ToggleGroup | 10 | 10 | — | — | — |
 | Cascader | 18 | 18 | — | — | — |
 | TimePicker | 17 | 17 | — | — | — |
-| TimeCombobox | 0 | 14 | label, value, defaultValue, onChange, min, max, step, locale, hour12, placeholder, name, disabled, motion, className | — | — |
-| TagInput | 15 | 17 | pasteWhitespace, keyboardSelection | — | — |
+| TimeCombobox | 14 | 14 | — | — | — |
+| TagInput | 17 | 17 | — | — | — |
 | Transfer | 10 | 10 | — | — | — |
 | DateTimePicker | 19 | 19 | — | — | — |
 | PeriodPicker | 18 | 18 | — | — | — |
@@ -318,22 +328,22 @@
 | Collapsible | 8 | 8 | — | — | — |
 | Menubar | 5 | 5 | — | — | — |
 | NavigationMenu | 4 | 4 | — | — | — |
-| ScrollArea | 7 | 9 | fadeEdges, focusOnOverflow | — | — |
-| Tooltip | 8 | 9 | shortcut | — | — |
+| ScrollArea | 9 | 9 | — | — | — |
+| Tooltip | 9 | 9 | — | — | — |
 | TooltipBubble | 3 | 3 | — | — | — |
 | TooltipAnchor | 290 | 290 | — | — | — |
 | TooltipGroup | 3 | 3 | — | — | — |
 | PageDot | 5 | 5 | — | — | — |
-| Pagination | 7 | 8 | boundaries | — | — |
-| StepperForm | 0 | 6 | steps, onComplete, success, locale, motion, className | — | — |
+| Pagination | 8 | 8 | — | — | — |
+| StepperForm | 6 | 6 | — | — | — |
 | Stepper | 9 | 9 | — | — | — |
 | TabBar | 9 | 9 | — | — | — |
-| ButtonGroup | 8 | 10 | draggable, variant | — | — |
+| ButtonGroup | 10 | 10 | — | — | — |
 | SplitButton | 305 | 305 | — | — | — |
 | TopBar | 3 | 3 | — | — | — |
 | PageHeader | 56 | 56 | — | — | — |
-| ColorPopover | 0 | 10 | label, value, defaultValue, alpha, presets, onPreview, onChange, disabled, locale, className | — | — |
-| Breadcrumbs | 8 | 9 | maxItemWidth | — | — |
+| ColorPopover | 10 | 10 | — | — | — |
+| Breadcrumbs | 9 | 9 | — | — | — |
 | Toolbar | 6 | 6 | — | — | — |
 | ToolbarSearchInput | 7 | 7 | — | — | — |
 | ToolbarSelectDropdown | 9 | 9 | — | — | — |
@@ -346,12 +356,12 @@
 | ToolbarPillTabs | 5 | 5 | — | — | — |
 | PageTitleToolbar | 13 | 13 | — | — | — |
 | CurrencyConverter | 20 | 20 | — | — | — |
-| ProfileMenu | 0 | 9 | name, email, trigger, motion, avatar, items, setup, locale, className | — | — |
-| RatingStars | 11 | 12 | clearable | — | — |
-| RatingThumbs | 0 | 4 | value, onChange, disabled, locale | — | — |
+| ProfileMenu | 9 | 9 | — | — | — |
+| RatingStars | 12 | 12 | — | — | — |
+| RatingThumbs | 4 | 4 | — | — | — |
 | ImageGrid | 5 | 5 | — | — | — |
 | ProductRow | 5 | 5 | — | — | — |
-| SpreadsheetTable | 0 | 6 | title, headers, defaultRows, onChange, renderCell, locale | — | — |
+| SpreadsheetTable | 6 | 6 | — | — | — |
 | TableCell | 10 | 10 | — | — | — |
 | DataTable | 45 | 45 | — | — | — |
 | FullWidthTable | 50 | 50 | — | — | — |
@@ -386,186 +396,196 @@
 | AppLayout | 50 | 50 | — | — | — |
 | AskAi | 15 | 15 | — | — | — |
 | ThinkingTrace | 11 | 11 | — | — | — |
-| StreamingAnswer | 16 | 16 | — | — | — |
+| StreamingAnswer | 17 | 17 | — | — | — |
 | ApprovalCard | 11 | 11 | — | — | — |
 | ToolChips | 11 | 11 | — | — | — |
 | AgentTaskRows | 5 | 5 | — | — | — |
-| ContextCards | 6 | 6 | — | — | — |
-| RecommendationCard | 12 | 16 | selectedAlternativeId, accepted, onUndo, compact | — | — |
-| AgentDiffTable | 11 | 11 | — | — | — |
-| AgentCodeBlock | 15 | 17 | highlightLines, lineNumbers | — | — |
-| InsightCards | 8 | 8 | — | — | — |
-| CommandSearch | 12 | 14 | menuShortcuts, onDismiss | — | — |
-| AgentFlowchart | 10 | 10 | — | — | — |
+| ContextCards | 7 | 7 | — | — | — |
+| RecommendationCard | 17 | 17 | — | — | — |
+| AgentDiffTable | 12 | 12 | — | — | — |
+| AgentCodeBlock | 18 | 18 | — | — | — |
+| InsightCards | 9 | 9 | — | — | — |
+| CommandSearch | 16 | 16 | — | — | — |
+| AgentFlowchart | 14 | 14 | — | — | — |
 | Conversation | 6 | 6 | — | — | — |
-| AgentMessage | 7 | 7 | — | — | — |
-| MessageActions | 11 | 15 | retrying, onReadChange, reading, confirmReason | — | — |
+| AgentMessage | 9 | 9 | — | — | — |
+| MessageActions | 17 | 17 | — | — | — |
 | PromptSuggestions | 5 | 5 | — | — | — |
-| ArtifactCard | 9 | 9 | — | — | — |
-| AgentParts | 8 | 8 | — | — | — |
-| ThinkingIndicator | 7 | 11 | phase, loop, done, doneLabel | — | — |
-| Reasoning | 13 | 14 | collapseOnDone | — | — |
-| ToolCall | 22 | 22 | — | — | — |
-| ToolCallGroup | 9 | 9 | — | — | — |
-| Question | 12 | 12 | — | — | — |
-| ChoiceCard | 9 | 9 | — | — | — |
-| Approval | 19 | 20 | onEdit | — | — |
-| ApprovalGates | 0 | 6 | title, requests, onDecide, busy, locale, className | — | — |
+| ArtifactCard | 13 | 13 | — | — | — |
+| AgentParts | 11 | 11 | — | — | — |
+| ThinkingIndicator | 13 | 13 | — | — | — |
+| Reasoning | 14 | 14 | — | — | — |
+| ToolCall | 23 | 23 | — | — | — |
+| ToolCallGroup | 10 | 10 | — | — | — |
+| Question | 13 | 13 | — | — | — |
+| ChoiceCard | 12 | 12 | — | — | — |
+| Approval | 22 | 22 | — | — | — |
+| ApprovalGates | 8 | 8 | — | — | — |
 | ConfirmCard | 10 | 10 | — | — | — |
-| Citation | 4 | 6 | expanded, onExpand | — | — |
-| CitedAnswer | 9 | 9 | — | — | — |
+| Citation | 7 | 7 | — | — | — |
+| CitedAnswer | 13 | 13 | — | — | — |
 | PromptQueue | 8 | 8 | — | — | — |
-| RunControls | 13 | 16 | onQueue, mode, onModeChange | — | — |
+| RunControls | 19 | 19 | — | — | — |
 | AttachmentList | 6 | 6 | — | — | — |
-| AgentWelcome | 6 | 6 | — | — | — |
+| AgentWelcome | 7 | 7 | — | — | — |
 | AgentPanel | 17 | 17 | — | — | — |
-| AgentPlan | 13 | 13 | — | — | — |
-| AgentTrail | 6 | 6 | — | — | — |
+| AgentPlan | 15 | 15 | — | — | — |
+| AgentTrail | 9 | 9 | — | — | — |
 | RunProgress | 2 | 2 | — | — | — |
-| ChangeLedger | 7 | 8 | onRedo | — | — |
-| AgentCheckpoints | 7 | 7 | — | — | — |
-| AutonomySelector | 7 | 7 | — | — | — |
-| AgentInbox | 10 | 11 | view | — | — |
-| RunningNow | 4 | 6 | onPausedChange, onOpenTasks | — | tasks |
-| AwaySummary | 6 | 7 | limit | — | — |
-| ContextUsage | 10 | 13 | compacting, model, onNewChat | — | variant |
-| TraceWaterfall | 9 | 10 | windowMs | — | — |
-| AgentTree | 6 | 8 | layout, onAction | — | — |
-| AgentLanes | 8 | 10 | duration, onDecision | — | lanes |
-| BlockedOnYou | 0 | 10 | title, lanes, blocks, now, windowMs, startMinute, onApprove, busy, locale, className | — | — |
-| ChangeSummary | 0 | 6 | items, title, period, locale, motion, className | — | — |
-| DecisionInbox | 0 | 5 | items, onAnswer, locale, motion, className | — | — |
-| DecisionLoop | 0 | 12 | title, autoPlay, motion, locale, className, event, model, choices, threshold, checks, review, feedback | — | — |
-| DecisionPipeline | 0 | 6 | title, autoPlay, motion, locale, className, runs | — | — |
-| DecisionTable | 0 | 8 | title, autoPlay, motion, locale, className, request, inputs, rules | — | — |
-| DecisionTree | 0 | 6 | title, nodes, onConfirm, busy, locale, className | — | — |
-| DiffTimeline | 0 | 6 | edits, title, autoPlay, motion, locale, className | — | — |
-| GuardrailFunnel | 0 | 5 | ranges, onAllowOnce, title, locale, className | — | — |
-| ProgressTracker | 0 | 8 | items, defaultCompleted, autoPlay, onChange, title, locale, motion, className | — | — |
-| ScheduledRuns | 0 | 8 | days, hours, tasks, initial, onChange, title, locale, className | — | — |
-| SelfReviewLoop | 0 | 7 | rounds, threshold, limit, title, motion, locale, className | — | — |
-| ThreatModel | 0 | 6 | zones, flows, onMarkFixed, title, locale, className | — | — |
-| AIAnswer | 0 | 12 | question, text, sources, wordsPerSecond, followUps, onFollowUp, onFeedback, onRegenerate, onCopy, motion, locale, className | — | — |
-| DeepResearchProgress | 0 | 8 | sources, sections, completed, stopped, onStop, title, locale, className | — | — |
-| EmailDraft | 0 | 8 | subject, recipients, tones, compose, attachments, onSend, locale, className | — | — |
-| FeedbackMemory | 0 | 6 | feedback, rules, limit, onDecide, locale, className | — | — |
-| PermissionRequest | 0 | 11 | requester, action, reason, effect, outcome, onAllow, onDeny, onRevoke, busy, locale, className | — | — |
-| PromptLibrary | 0 | 5 | prompts, onUse, onCopy, locale, className | — | — |
-| ReasoningSummary | 0 | 3 | steps, locale, className | — | — |
-| ResponseStream | 0 | 20 | status, activity, startedAt, duration, error, onStop, onResume, onRetry, onDismiss, onQueue, mode, onModeChange, onSteer, locale, motion, className, question, text, queue, onRemove | — | — |
-| CommentThread | 0 | 6 | comments, onClose, locale, className, assistant, onReply | — | — |
-| CommentsPanel | 0 | 7 | comments, onClose, locale, className, onComment, onResolve, onRunEdit | — | — |
-| ComputerUse | 0 | 9 | title, location, fields, current, manual, onManualChange, onChange, locale, className | — | — |
-| SetupGuide | 0 | 7 | groups, onToggle, title, onEdit, onClose, locale, className | — | — |
-| TipsPanel | 0 | 5 | tips, onAction, onClose, locale, className | — | — |
-| AgentTimeSplit | 0 | 7 | title, minutes, href, onOpen, locale, motion, className | — | — |
-| BeliefTrail | 0 | 6 | question, sources, read, locale, motion, className | — | — |
-| BreakdownChart | 0 | 5 | title, records, locale, motion, className | — | — |
-| CommitTrail | 0 | 7 | branch, commits, committing, defaultExpanded, locale, motion, className | — | — |
-| CompactBreakdown | 0 | 8 | title, periods, defaultPeriod, formatOptions, onPeriodChange, locale, motion, className | — | — |
-| ConflictRadar | 0 | 10 | title, agents, files, pending, choices, onChoose, onMerge, disabled, locale, className | — | — |
-| KpiChart | 0 | 8 | title, value, change, dates, series, formatOptions, locale, className | — | — |
-| ModelUsage | 0 | 7 | title, records, currency, previous, locale, motion, className | — | — |
-| ParallelAttempts | 0 | 8 | task, attempts, selected, onSelect, currency, locale, motion, className | — | — |
-| RateLimitPlanner | 0 | 8 | title, runs, limit, onChange, onAdd, locale, motion, className | — | — |
-| RerankList | 0 | 9 | query, chunks, keep, evaluated, paused, onPauseChange, locale, motion, className | — | — |
-| RunTransit | 0 | 10 | title, from, to, progress, remaining, state, href, locale, motion, className | — | — |
-| RunWindow | 0 | 11 | title, label, range, value, step, now, onChange, href, locale, motion, className | — | — |
-| TrendChart | 0 | 9 | label, points, variant, activeIndex, onActiveIndexChange, formatOptions, locale, motion, className | — | — |
-| UsageMeter | 0 | 9 | title, subtitle, periods, threshold, onPeriodChange, onUpgrade, locale, motion, className | — | — |
-| AgentFlameGraph | 0 | 5 | title, root, onRetry, locale, className | — | — |
-| AgentMetroMap | 0 | 7 | title, stops, lines, onDecision, locale, motion, className | — | — |
-| AgentOverlapMap | 0 | 5 | title, agents, conflicts, locale, className | — | — |
-| AgentQueue | 0 | 14 | title, jobs, workers, maxWorkers, paused, onReplay, onPausedChange, onWorkersChange, depth, throughput, waitP95, locale, motion, className | — | — |
-| AgentSequence | 0 | 5 | title, participants, messages, locale, className | — | — |
-| AgentStateMachine | 0 | 7 | title, states, transitions, current, onDecision, locale, className | — | — |
-| AgentTiming | 0 | 7 | title, lanes, handoffs, now, duration, locale, className | — | — |
-| BillingSchedule | 0 | 6 | title, value, onChange, currency, locale, className | — | — |
-| CostWaterfall | 0 | 5 | title, steps, locale, className, motion | — | — |
-| CriticalPath | 0 | 5 | title, spans, step, locale, className | — | — |
-| ExperimentCard | 0 | 9 | title, subtitle, metrics, variants, winner, onWinnerChange, locale, motion, className | — | — |
-| FallbackChain | 0 | 5 | title, attempts, response, locale, className | — | — |
-| InferenceTrace | 0 | 11 | title, subtitle, stages, elapsed, firstToken, tokens, duration, finished, motion, locale, className | — | — |
-| JudgeBracket | 0 | 5 | title, answers, verdicts, locale, className | — | — |
-| LatencyRange | 0 | 8 | title, samples, target, windowSize, onOpen, locale, motion, className | — | — |
-| MeteringChart | 0 | 7 | title, days, currency, live, motion, locale, className | — | — |
-| ModelFit | 0 | 9 | title, total, available, models, quantizations, initialQuantization, onQuantizationChange, locale, className | — | — |
-| ModelPull | 0 | 9 | title, layers, stage, bytesPerSecond, error, onRun, onRetry, locale, className | — | — |
-| ModelRouter | 0 | 9 | title, routes, policies, initialPolicy, initialFallback, onDeploy, locale, motion, className | — | — |
-| PetriNet | 0 | 10 | title, places, steps, paused, intervalMs, onPauseChange, onReset, onFire, locale, className | — | — |
-| RepoMap | 0 | 5 | title, files, agents, locale, className | — | — |
-| RewindBranches | 0 | 7 | title, attempts, now, duration, capacity, locale, className | — | — |
-| RootCauseTree | 0 | 4 | title, root, locale, className | — | — |
-| TaintFlow | 0 | 5 | title, actors, messages, locale, className | — | — |
-| TokenBudget | 0 | 6 | title, runs, limit, action, locale, className | — | — |
-| TokenFlow | 0 | 4 | title, routes, locale, className | — | — |
-| TokenForecast | 0 | 5 | title, history, forecast, locale, className | — | — |
-| ToolActivity | 0 | 6 | title, days, tools, action, locale, className | — | — |
-| ToolCallsNetwork | 0 | 5 | title, calls, live, locale, className | — | — |
-| WritingAssistant | 0 | 8 | turns, suggestions, onSend, onDictate, title, welcome, locale, className | — | — |
-| ContextCompaction | 0 | 8 | title, items, limit, threshold, compacting, onCompact, locale, className | — | — |
-| ContextMap | 0 | 6 | agents, value, onChange, onRemove, locale, className | — | — |
-| ReactionBar | 0 | 5 | counts, active, onToggle, locale, className | — | — |
-| VoiceSession | 0 | 13 | title, turn, phase, user, assistant, pauseMs, latency, budgetMs, paused, onPauseChange, onInterrupt, locale, className | — | — |
-| AgentActivityLog | 0 | 5 | title, entries, onDecision, locale, className | — | — |
-| AgentBoard | 0 | 7 | agents, projects, outputs, onOpen, onReview, locale, className | — | — |
-| AgentCrew | 0 | 7 | projects, value, onChange, onSteer, handoff, locale, className | — | — |
-| AgentCursors | 0 | 7 | title, suggestions, layout, preview, onAccept, locale, className | — | — |
-| AgentFindings | 0 | 5 | agents, findings, limit, locale, className | — | — |
-| AgentFleet | 0 | 5 | agents, onTaskAction, onAnswer, locale, className | — | — |
-| AgentIssueStack | 0 | 5 | issues, variant, onChange, locale, className | — | — |
-| AgentMonitor | 0 | 9 | name, model, cost, completed, total, run, onAction, locale, className | — | — |
-| AgentRecap | 0 | 6 | start, end, events, onAction, locale, className | — | — |
-| AgentTaskQueue | 0 | 8 | agent, current, waiting, completedToday, onRemove, onReorder, locale, className | — | — |
-| CaseModel | 0 | 6 | stages, completed, planned, onAction, locale, className | — | — |
-| ExtractionReview | 0 | 4 | documents, onReview, locale, className | — | — |
-| FlowBuilder | 0 | 7 | title, trigger, steps, onChange, onTestStep, locale, className | — | — |
-| MemoryGraph | 0 | 14 | agent, memories, tools, activeTool, disabledMemories, disabledTools, onToggleMemory, onToggleTool, onForget, onFiles, onConnect, onSelectTool, locale, className | — | — |
-| MemoryPanel | 0 | 7 | items, enabled, onEnabledChange, onChange, onAdd, locale, className | — | — |
-| ProjectTaskCard | 0 | 9 | title, due, tasks, status, onStatusChange, onToggle, onOpen, locale, className | — | — |
-| SourceMap | 0 | 5 | title, text, fields, locale, className | — | — |
-| ToolAccessMap | 0 | 4 | agents, onReplay, locale, className | — | — |
-| WorkflowRunTimeline | 0 | 7 | start, end, now, tracks, onReview, locale, className | — | — |
-| AgentBranches | 0 | 9 | title, lead, leadTokens, contextLimit, duration, elapsed, groups, locale, className | — | — |
-| AgentConsensus | 0 | 6 | question, agents, options, rounds, locale, className | — | — |
-| AgentFinder | 0 | 6 | title, entries, onAction, description, locale, className | — | — |
-| AgentGraph | 0 | 8 | nodes, connections, event, callsPerMinute, cost, onReview, locale, className | — | — |
-| AgentHandoff | 0 | 6 | agents, waiting, onAssign, transfers, locale, className | — | — |
-| AgentLoop | 0 | 8 | title, stages, visits, returns, artifacts, complete, locale, className | — | — |
-| AgentMailroom | 0 | 6 | items, teams, movedId, onAssign, locale, className | — | — |
-| AgentOrgChart | 0 | 6 | title, root, onResolve, onEscalate, locale, className | — | — |
-| AgentRouter | 0 | 10 | title, count, request, model, confidence, threshold, destination, agents, locale, className | — | — |
-| AgentWorkbench | 0 | 10 | requester, avatar, prompt, assistant, files, tools, steps, complete, locale, className | — | — |
-| CollaborationStream | 0 | 6 | members, messages, live, onSend, locale, className | — | — |
-| DelegateBoard | 0 | 6 | tasks, agents, startMinute, onChange, locale, className | — | — |
-| FanOutGrid | 0 | 7 | title, tasks, cost, secondsLeft, onRetry, locale, className | — | — |
-| HandoffRelay | 0 | 6 | title, agents, events, intervalMs, locale, className | — | — |
-| HandoffSwimlanes | 0 | 6 | title, lanes, steps, onDecision, locale, className | — | — |
-| ModelPicker | 0 | 9 | models, value, onChange, effort, onEffortChange, webSearch, onWebSearchChange, locale, className | — | — |
-| PromptHistory | 0 | 7 | title, items, summary, onSelect, onResend, locale, className | — | — |
-| IntegrationPicker | 0 | 6 | services, onToggle, onExplore, host, locale, className | — | — |
-| IntegrationSettings | 0 | 9 | name, icon, connectedAt, saved, timezones, onSave, onGenerate, locale, className | — | — |
-| ContextRelay | 0 | 9 | tasks, completed, splitAt, limit, note, transferred, agent, locale, className | — | — |
-| AgentSteering | 0 | 11 | steps, current, paused, queue, onPauseChange, onQueue, onInterrupt, onRemove, title, locale, className | — | — |
-| AgentRoadmap | 0 | 5 | tasks, today, title, locale, className | — | — |
-| PlanVsActual | 0 | 7 | title, steps, now, cost, locale, motion, className | — | — |
-| ReviewCenter | 0 | 8 | title, pending, reviewed, onReview, onUndo, busy, locale, className | — | — |
-| DecisionCard | 0 | 6 | pending, onAnswer, onLater, reveal, locale, className | — | — |
-| Composer | 22 | 22 | — | — | — |
+| ChangeLedger | 8 | 8 | — | — | — |
+| AgentCheckpoints | 10 | 10 | — | — | — |
+| AutonomySelector | 12 | 12 | — | — | — |
+| AgentInbox | 14 | 14 | — | — | — |
+| RunningNow | 7 | 7 | — | — | — |
+| AwaySummary | 11 | 11 | — | — | — |
+| ContextUsage | 21 | 21 | — | — | — |
+| TraceWaterfall | 11 | 11 | — | — | — |
+| AgentTree | 12 | 12 | — | — | — |
+| AgentLanes | 12 | 12 | — | — | — |
+| BlockedOnYou | 11 | 11 | — | — | — |
+| ChangeSummary | 7 | 7 | — | — | — |
+| DecisionInbox | 5 | 5 | — | — | — |
+| DecisionLoop | 20 | 20 | — | — | — |
+| DecisionPipeline | 7 | 7 | — | — | — |
+| DecisionTable | 13 | 13 | — | — | — |
+| DecisionTree | 8 | 8 | — | — | — |
+| DiffTimeline | 8 | 8 | — | — | — |
+| GuardrailFunnel | 9 | 9 | — | — | — |
+| ProgressTracker | 8 | 8 | — | — | — |
+| ScheduledRuns | 9 | 9 | — | — | — |
+| SelfReviewLoop | 7 | 7 | — | — | — |
+| ThreatModel | 7 | 7 | — | — | — |
+| AIAnswer | 16 | 16 | — | — | — |
+| DeepResearchProgress | 14 | 14 | — | — | — |
+| EmailDraft | 14 | 14 | — | — | — |
+| FeedbackMemory | 8 | 8 | — | — | — |
+| PermissionRequest | 14 | 14 | — | — | — |
+| PromptLibrary | 5 | 5 | — | — | — |
+| ReasoningSummary | 5 | 5 | — | — | — |
+| ResponseStream | 24 | 24 | — | — | — |
+| CommentThread | 9 | 9 | — | — | — |
+| CommentsPanel | 9 | 9 | — | — | — |
+| ComputerUse | 13 | 13 | — | — | — |
+| SetupGuide | 8 | 8 | — | — | — |
+| TipsPanel | 6 | 6 | — | — | — |
+| AgentTimeSplit | 12 | 12 | — | — | — |
+| BeliefTrail | 8 | 8 | — | — | — |
+| BreakdownChart | 9 | 9 | — | — | — |
+| CommitTrail | 11 | 11 | — | — | — |
+| CompactBreakdown | 11 | 11 | — | — | — |
+| ConflictRadar | 14 | 14 | — | — | — |
+| KpiChart | 11 | 11 | — | — | — |
+| ModelUsage | 8 | 8 | — | — | — |
+| ParallelAttempts | 8 | 8 | — | — | — |
+| RateLimitPlanner | 10 | 10 | — | — | — |
+| RerankList | 9 | 9 | — | — | — |
+| RunTransit | 10 | 10 | — | — | — |
+| RunWindow | 11 | 11 | — | — | — |
+| TrendChart | 9 | 9 | — | — | — |
+| UsageMeter | 9 | 9 | — | — | — |
+| AgentFlameGraph | 6 | 6 | — | — | — |
+| AgentMetroMap | 7 | 7 | — | — | — |
+| AgentOverlapMap | 6 | 6 | — | — | — |
+| AgentQueue | 20 | 20 | — | — | — |
+| AgentSequence | 6 | 6 | — | — | — |
+| AgentStateMachine | 13 | 13 | — | — | — |
+| AgentTiming | 8 | 8 | — | — | — |
+| BillingSchedule | 8 | 8 | — | — | — |
+| CostWaterfall | 12 | 12 | — | — | — |
+| CriticalPath | 9 | 9 | — | — | — |
+| ExperimentCard | 20 | 20 | — | — | — |
+| FallbackChain | 11 | 11 | — | — | — |
+| InferenceTrace | 13 | 13 | — | — | — |
+| JudgeBracket | 7 | 7 | — | — | — |
+| LatencyRange | 9 | 9 | — | — | — |
+| MeteringChart | 7 | 7 | — | — | — |
+| ModelFit | 11 | 11 | — | — | — |
+| ModelPull | 13 | 13 | — | — | — |
+| ModelRouter | 12 | 12 | — | — | — |
+| PetriNet | 10 | 10 | — | — | — |
+| RepoMap | 6 | 6 | — | — | — |
+| RewindBranches | 8 | 8 | — | — | — |
+| RootCauseTree | 7 | 7 | — | — | — |
+| TaintFlow | 6 | 6 | — | — | — |
+| TokenBudget | 6 | 6 | — | — | — |
+| TokenFlow | 7 | 7 | — | — | — |
+| TokenForecast | 6 | 6 | — | — | — |
+| ToolActivity | 6 | 6 | — | — | — |
+| ToolCallLens | 8 | 8 | — | — | — |
+| ToolCallsNetwork | 6 | 6 | — | — | — |
+| WritingAssistant | 10 | 10 | — | — | — |
+| ContextCompaction | 12 | 12 | — | — | — |
+| ContextMap | 10 | 10 | — | — | — |
+| ReactionBar | 5 | 5 | — | — | — |
+| VoiceSession | 23 | 23 | — | — | — |
+| AgentActivityLog | 8 | 8 | — | — | — |
+| AgentBoard | 9 | 9 | — | — | — |
+| AgentGroup | 10 | 10 | — | — | — |
+| AgentCrew | 8 | 8 | — | — | — |
+| AgentCursors | 10 | 10 | — | — | — |
+| AgentFindings | 8 | 8 | — | — | — |
+| AgentFleet | 8 | 8 | — | — | — |
+| AgentIssueStack | 8 | 8 | — | — | — |
+| AgentMonitor | 15 | 15 | — | — | — |
+| AgentRecap | 7 | 7 | — | — | — |
+| AgentTaskQueue | 14 | 14 | — | — | — |
+| CaseModel | 9 | 9 | — | — | — |
+| ExtractionReview | 5 | 5 | — | — | — |
+| FlowBuilder | 11 | 11 | — | — | — |
+| MemoryGraph | 15 | 15 | — | — | — |
+| MemoryPanel | 7 | 7 | — | — | — |
+| ProjectTaskCard | 10 | 10 | — | — | — |
+| SourceMap | 9 | 9 | — | — | — |
+| ToolAccessMap | 5 | 5 | — | — | — |
+| WorkflowRunTimeline | 8 | 8 | — | — | — |
+| AgentBranches | 15 | 15 | — | — | — |
+| AgentConsensus | 8 | 8 | — | — | — |
+| AgentFinder | 7 | 7 | — | — | — |
+| AgentGraph | 10 | 10 | — | — | — |
+| AgentHandoff | 9 | 9 | — | — | — |
+| AgentLoop | 12 | 12 | — | — | — |
+| AgentMailroom | 9 | 9 | — | — | — |
+| AgentOrgChart | 8 | 8 | — | — | — |
+| AgentRouter | 18 | 18 | — | — | — |
+| AgentWorkbench | 16 | 16 | — | — | — |
+| CollaborationStream | 10 | 10 | — | — | — |
+| DelegateBoard | 8 | 8 | — | — | — |
+| FanOutGrid | 10 | 10 | — | — | — |
+| AgentIsland | 15 | 15 | — | — | — |
+| CacheFlow | 9 | 9 | — | — | — |
+| ConfidenceGate | 10 | 10 | — | — | — |
+| MailCompose | 21 | 21 | — | — | — |
+| ModelCascade | 9 | 9 | — | — | — |
+| AgentTaskCard | 15 | 15 | — | — | — |
+| AgentSwimlaneCard | 15 | 15 | — | — | — |
+| HandoffRelay | 10 | 10 | — | — | — |
+| HandoffSwimlanes | 8 | 8 | — | — | — |
+| ModelPicker | 9 | 9 | — | — | — |
+| HandoffRequest | 15 | 15 | — | — | — |
+| PromptHistory | 7 | 7 | — | — | — |
+| IntegrationPicker | 9 | 9 | — | — | — |
+| IntegrationSettings | 12 | 12 | — | — | — |
+| ContextRelay | 20 | 20 | — | — | — |
+| AgentSteering | 16 | 16 | — | — | — |
+| AgentRoadmap | 6 | 6 | — | — | — |
+| PlanVsActual | 7 | 7 | — | — | — |
+| ReviewCenter | 8 | 8 | — | — | — |
+| DecisionCard | 6 | 6 | — | — | — |
+| Composer | 23 | 23 | — | — | — |
 | ComposerHeader | 2 | 2 | — | — | — |
 | ComposerInput | 5 | 5 | — | — | — |
 | ComposerToolbar | 2 | 2 | — | — | — |
 | ComposerAction | 7 | 7 | — | — | — |
 | ComposerModelMenu | 4 | 4 | — | — | — |
 | ComposerSend | 3 | 3 | — | — | — |
-| ConversationList | 12 | 12 | — | — | — |
-| InlineDiff | 8 | 8 | — | — | — |
-| Modal | 12 | 13 | mobileSheet | — | — |
-| Drawer | 15 | 16 | mobileSheet | — | — |
+| ConversationList | 13 | 13 | — | — | — |
+| InlineDiff | 10 | 10 | — | — | — |
+| Modal | 13 | 13 | — | — | — |
+| Drawer | 16 | 16 | — | — | — |
 | Accordion | 6 | 6 | — | — | — |
 | TabsContent | 12 | 12 | — | — | — |
-| ToastProvider | 4 | 4 | — | — | — |
-| OtpInput | 19 | 20 | variant | — | — |
+| ToastProvider | 5 | 5 | — | — | — |
+| OtpInput | 20 | 20 | — | — | — |
 | CalendarCard | 11 | 11 | — | — | — |
 | LiquidTabs | 14 | 14 | — | — | — |
 | AddMember | 16 | 16 | — | — | — |
@@ -580,21 +600,21 @@
 | DivergingBarChart | 9 | 9 | — | — | — |
 | InfoRow | 3 | 3 | — | — | — |
 | Alert | 10 | 10 | — | — | — |
-| Spinner | 3 | 3 | — | — | size |
+| Spinner | 3 | 3 | — | — | — |
 | LoadingOverlay | 4 | 4 | — | — | — |
-| Loading | 0 | 6 | loading, children, fallback, delay, label, className | — | — |
+| Loading | 6 | 6 | — | — | — |
 | Skeleton | 5 | 5 | — | — | — |
-| EmptyState | 6 | 7 | framed | — | — |
+| EmptyState | 7 | 7 | — | — | — |
 | Result | 6 | 6 | — | — | — |
 | Descriptions | 7 | 7 | — | — | — |
 | Timeline | 3 | 3 | — | — | — |
 | Tag | 7 | 7 | — | — | — |
-| Kbd | 3 | 6 | platform, combined, ariaLabel | — | keys |
-| Separator | 3 | 4 | decorative | — | — |
+| Kbd | 6 | 6 | — | — | — |
+| Separator | 4 | 4 | — | — | — |
 | CopyButton | 6 | 6 | — | — | — |
 | Popconfirm | 14 | 14 | — | — | — |
-| Tree | 13 | 14 | guides | — | — |
-| Splitter | 13 | 13 | — | — | — |
+| Tree | 15 | 15 | — | — | — |
+| Splitter | 14 | 14 | — | — | — |
 | Grid | 285 | 285 | — | — | — |
 | GridItem | 282 | 282 | — | — | — |
 | AppSwitcherDropdown | 6 | 6 | — | — | — |
@@ -603,7 +623,7 @@
 
 删除：无。
 
-新增：AIAnswer, AIAnswerProps, AccessCall, AccessTool, ActivityDay, AgentActivityLog, AgentActivityLogProps, AgentBoard, AgentBoardCard, AgentBoardProject, AgentBoardProps, AgentBranch, AgentBranches, AgentBranchesProps, AgentCheck, AgentConflict, AgentConsensus, AgentConsensusProps, AgentCrew, AgentCrewProps, AgentCursors, AgentCursorsProps, AgentFinder, AgentFinderProps, AgentFinding, AgentFindings, AgentFindingsProps, AgentFlameGraph, AgentFlameGraphProps, AgentFleet, AgentFleetProps, AgentGraph, AgentGraphNode, AgentGraphProps, AgentHandoff, AgentHandoffProps, AgentIssue, AgentIssueStack, AgentIssueStackProps, AgentLogEntry, AgentLoop, AgentLoopProps, AgentMailroom, AgentMailroomProps, AgentMetroMap, AgentMetroMapProps, AgentMonitor, AgentMonitorProps, AgentOrgChart, AgentOrgChartProps, AgentOverlapMap, AgentOverlapMapProps, AgentQueue, AgentQueueJob, AgentQueueProps, AgentRecap, AgentRecapProps, AgentRoadmap, AgentRoadmapProps, AgentRouter, AgentRouterProps, AgentSequence, AgentSequenceProps, AgentStateMachine, AgentStateMachineProps, AgentStateNode, AgentSteering, AgentSteeringProps, AgentTaskQueue, AgentTaskQueueProps, AgentTimeSplit, AgentTimeSplitProps, AgentTiming, AgentTimingProps, AgentTransition, AgentWorkbench, AgentWorkbenchProps, ApprovalGates, ApprovalGatesProps, BeliefSource, BeliefTrail, BeliefTrailProps, BillingItem, BillingPhase, BillingSchedule, BillingScheduleProps, BlockedOnYou, BlockedOnYouProps, BreakdownChart, BreakdownChartProps, BreakdownPeriod, BreakdownRecord, BudgetRun, BuilderPath, BuilderStep, CalendarView, CaseModel, CaseModelProps, CaseStage, CaseTask, CauseNode, ChangeSummary, ChangeSummaryProps, CollaborationMessage, CollaborationStream, CollaborationStreamProps, ColorPopover, ColorPopoverProps, CommentThread, CommentThreadProps, CommentsPanel, CommentsPanelProps, CommitEntry, CommitTrail, CommitTrailProps, CompactBreakdown, CompactBreakdownProps, ComputerField, ComputerUse, ComputerUseProps, ConflictFile, ConflictRadar, ConflictRadarProps, ConsensusVote, ContextCompaction, ContextCompactionProps, ContextMap, ContextMapAgent, ContextMapProps, ContextRelay, ContextRelayProps, ContextSlice, CostStep, CostWaterfall, CostWaterfallProps, CrewInstruction, CrewMember, CrewProject, CriticalPath, CriticalPathProps, CriticalSpan, CursorSuggestion, DecisionBranch, DecisionCall, DecisionCard, DecisionCardProps, DecisionChoice, DecisionCondition, DecisionInbox, DecisionInboxProps, DecisionLoop, DecisionLoopProps, DecisionNode, DecisionPipeline, DecisionPipelineProps, DecisionPrompt, DecisionRule, DecisionRun, DecisionTable, DecisionTableProps, DecisionTree, DecisionTreeProps, DeepResearchProgress, DeepResearchProgressProps, DelegateBoard, DelegateBoardProps, DelegateTask, DiffTimeline, DiffTimelineProps, DiscussionComment, DraftMessage, DraftRecipient, DraftTone, EmailDraft, EmailDraftProps, ExperimentCard, ExperimentCardProps, ExperimentMetric, ExperimentVariant, ExtractionDocument, ExtractionField, ExtractionReview, ExtractionReviewProps, FallbackAttempt, FallbackChain, FallbackChainProps, FanOutGrid, FanOutGridProps, FeedbackMemory, FeedbackMemoryProps, FeedbackRule, FilterMenu, FilterMenuGroup, FilterMenuProps, FinderEntry, FlameSpan, FleetAgent, FlowBuilder, FlowBuilderProps, FlowMessage, ForecastWeek, GateRequest, GuardrailFunnel, GuardrailFunnelProps, GuardrailRange, GuardrailSample, GuardrailStage, HandoffPacket, HandoffRelay, HandoffRelayProps, HandoffStep, HandoffSwimlanes, HandoffSwimlanesProps, HoverCard, HoverCardProps, InboxDecision, InferenceStage, InferenceTrace, InferenceTraceProps, IntegrationConfig, IntegrationPicker, IntegrationPickerProps, IntegrationService, IntegrationSettings, IntegrationSettingsProps, JudgeAnswer, JudgeBracket, JudgeBracketProps, JudgeVerdict, KbdProps, KpiChart, KpiChartProps, KpiSeries, LatencyRange, LatencyRangeProps, LatencySample, Loading, LoadingProps, LoopVisit, MailroomItem, MemoryFeedback, MemoryGraph, MemoryGraphProps, MemoryItem, MemoryPanel, MemoryPanelProps, MemorySource, MemoryTool, MeteringChart, MeteringChartProps, MeteringDay, MetricChange, MetroLine, MetroStop, ModelChoice, ModelEffort, ModelFit, ModelFitProps, ModelLayer, ModelPicker, ModelPickerProps, ModelProfile, ModelPull, ModelPullProps, ModelRoute, ModelRouter, ModelRouterProps, ModelUsage, ModelUsageProps, ModelUsageRecord, MonitorStep, NetworkCall, NotificationStack, NotificationStackProps, OrgAssistant, OrgPerson, OverlapAgent, PanelTip, ParallelAttempt, ParallelAttempts, ParallelAttemptsProps, PermissionDuration, PermissionOutcome, PermissionRequest, PermissionRequestProps, PetriNet, PetriNetProps, PetriPlace, PetriStep, PlanVsActual, PlanVsActualProps, PlannedRun, ProfileMenu, ProfileMenuProps, ProgressTracker, ProgressTrackerProps, ProjectTask, ProjectTaskCard, ProjectTaskCardProps, PromptHistory, PromptHistoryItem, PromptHistoryProps, PromptLibrary, PromptLibraryProps, PromptRevision, QueueJob, RateLimitPlanner, RateLimitPlannerProps, RatingThumbs, ReactionBar, ReactionBarProps, ReactionKind, ReasoningActivity, ReasoningSummary, ReasoningSummaryProps, RecapEvent, RelayTask, RepoAgent, RepoFile, RepoMap, RepoMapProps, RerankChunk, RerankList, RerankListProps, ResearchSection, ResearchSource, ResponseStream, ResponseStreamProps, ReviewCenter, ReviewCenterProps, ReviewRequest, ReviewResult, ReviewRound, RewindAttempt, RewindBranches, RewindBranchesProps, RoadmapTask, RootCauseTree, RootCauseTreeProps, RoutingPolicy, RunAllocation, RunInterval, RunTransit, RunTransitProps, RunWindow, RunWindowProps, SavedPrompt, ScheduledRuns, ScheduledRunsProps, ScheduledTask, SelfReviewLoop, SelfReviewLoopProps, SequenceMessage, SequenceParticipant, SetupGroup, SetupGuide, SetupGuideProps, SourceMap, SourceMapField, SourceMapProps, SpreadsheetTable, SpreadsheetTableProps, StackNotice, SteeringNote, SteeringStep, StepperForm, StepperFormProps, TaintFlow, TaintFlowProps, ThreatFlow, ThreatModel, ThreatModelProps, TimeCombobox, TimeComboboxProps, TimedPlanStep, TimelineEdit, TimingHandoff, TimingLane, TipsPanel, TipsPanelProps, TokenBudget, TokenBudgetProps, TokenFlow, TokenFlowProps, TokenForecast, TokenForecastProps, TokenRoute, TokenWeek, ToolAccessMap, ToolAccessMapProps, ToolActivity, ToolActivityProps, ToolCallsNetwork, ToolCallsNetworkProps, TrendChart, TrendChartProps, TrendPoint, TrustZone, UsageMeter, UsageMeterProps, UsagePeriod, VoiceSession, VoiceSessionProps, VoiceTrack, WorkflowPhase, WorkflowRunTimeline, WorkflowRunTimelineProps, WorkflowTrack, WritingAssistant, WritingAssistantProps, WritingDictation, WritingTurn。
+新增：无。
 
 ## 智能体与聊天参数明细
 
@@ -666,7 +686,7 @@
 | onDictate | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | dictateLabel | `string \| undefined` | 否 | "语音输入" |
 | toolsMenuLabel | `string \| undefined` | 否 | "添加内容和工具" |
-| permissions | `ComposerModel[] \| undefined` | 否 | [] |
+| permissions | `(ComposerModel & { alert?: boolean; description?: string; icon?: ReactNode; })[] \| undefined` | 否 | [] |
 | permission | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onPermissionChange | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | permissionMenuLabel | `string \| undefined` | 否 | "权限" |
@@ -675,7 +695,7 @@
 | onStop | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | stopLabel | `string \| undefined` | 否 | "停止生成" |
 | stoppingLabel | `string \| undefined` | 否 | "正在停止…" |
-| models | `ComposerModel[] \| undefined` | 否 | [] |
+| models | `(ComposerModel & { icon?: ReactNode; })[] \| undefined` | 否 | [] |
 | model | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onModelChange | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | modelMenuLabel | `string \| undefined` | 否 | "Model" |
@@ -684,6 +704,10 @@
 | onChange | `((value: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onSend | `((message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | "" |
+| workspaceFooter | `ReactNode` | 否 | 未在参数解构处设置 |
+| workspaceActions | `(ChatInputBarToggle & { heading?: string; description?: string; })[] \| undefined` | 否 | 未在参数解构处设置 |
+| workspaceDictation | `ReactNode` | 否 | 未在参数解构处设置 |
+| dangerPermission | `string \| undefined` | 否 | 未在参数解构处设置 |
 | multiline | `boolean \| undefined` | 否 | false |
 | rows | `number \| undefined` | 否 | 3 |
 | toggles | `ChatInputBarToggle[] \| undefined` | 否 | 未在参数解构处设置 |
@@ -839,6 +863,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | text | `string` | 是 | 未在参数解构处设置 |
+| question | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `"zh" \| "en" \| undefined` | 否 | "zh" |
 | streaming | `boolean \| undefined` | 否 | false |
 | status | `StreamingAnswerStatus \| undefined` | 否 | 未在参数解构处设置 |
@@ -914,6 +939,7 @@
 | total | `number \| undefined` | 否 | 未在参数解构处设置 |
 | allChunksLabel | `string \| undefined` | 否 | locale === "zh" ? "全部片段" : "All chunks" |
 | charactersLabel | `string \| undefined` | 否 | locale === "zh" ? "字符" : "characters" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | "" |
 
 ### RecommendationCard
@@ -924,11 +950,12 @@
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
 | locale | `"zh" \| "en" \| undefined` | 否 | "zh" |
-| body | `string` | 是 | 未在参数解构处设置 |
+| body | `ReactNode` | 是 | 未在参数解构处设置 |
 | confidence | `RecommendationConfidence \| undefined` | 否 | "high" |
 | confidenceLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
 | alternatives | `RecommendationOption[] \| undefined` | 否 | [] |
 | selectedAlternativeId | `string \| undefined` | 否 | 未在参数解构处设置 |
+| recommendedAlternativeId | `string \| undefined` | 否 | 未在参数解构处设置 |
 | acceptLabel | `string \| undefined` | 否 | locale === "zh" ? "接受建议" : "Accept" |
 | accepted | `boolean \| undefined` | 否 | false |
 | onUndo | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
@@ -955,6 +982,7 @@
 | toggleHint | `string \| undefined` | 否 | locale === "zh" ? "点击变更行可取消或重新选择" : "Click changed rows to toggle" |
 | formatApplyLabel | `((count: number) => string) \| undefined` | 否 | 未在参数解构处设置 |
 | formatAppliedLabel | `((count: number) => string) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | "" |
 
 ### AgentCodeBlock
@@ -979,6 +1007,7 @@
 | collapsedRangeIds | `string[] \| undefined` | 否 | 未在参数解构处设置 |
 | defaultCollapsedRangeIds | `string[] \| undefined` | 否 | [] |
 | onCollapsedRangeIdsChange | `((ids: string[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | "" |
 
 ### InsightCards
@@ -994,6 +1023,7 @@
 | onAsk | `((prompt: string, card: InsightCard) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | previousInsightLabel | `string \| undefined` | 否 | locale === "zh" ? "上一条洞察" : "Previous insight" |
 | nextInsightLabel | `string \| undefined` | 否 | locale === "zh" ? "下一条洞察" : "Next insight" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | "" |
 
 ### CommandSearch
@@ -1008,11 +1038,13 @@
 | query | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onQueryChange | `((query: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | menuShortcuts | `boolean \| undefined` | 否 | false |
+| onAsk | `((query: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| showOpenShortcut | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | onDismiss | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onSelect | `((item: CommandSearchItem) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | groupLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `"zh" \| "en" \| undefined` | 否 | "zh" |
-| color | `AccentColor \| undefined` | 否 | "blue" |
+| color | `AccentColor \| undefined` | 否 | "black" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
 | autoFocus | `boolean \| undefined` | 否 | false |
 | className | `string \| undefined` | 否 | "" |
@@ -1032,6 +1064,10 @@
 | kindLabels | `Partial<Record<AgentFlowKind, string>> \| undefined` | 否 | 未在参数解构处设置 |
 | selectedLabel | `string \| undefined` | 否 | locale === "zh" ? "当前节点" : "Selected" |
 | nextLabel | `string \| undefined` | 否 | locale === "zh" ? "下一步" : "Next" |
+| action | `ReactNode` | 否 | 未在参数解构处设置 |
+| note | `ReactNode` | 否 | 未在参数解构处设置 |
+| renderInsert | `((after: AgentFlowNode, before?: AgentFlowNode) => ReactNode) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | "" |
 
 ### Conversation
@@ -1054,6 +1090,8 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | role | `AgentMessageRole` | 是 | 未在参数解构处设置 |
+| layout | `"chat" \| "thread" \| undefined` | 否 | "chat" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | children | `ReactNode` | 是 | 未在参数解构处设置 |
 | name | `string \| undefined` | 否 | 未在参数解构处设置 |
 | avatar | `ReactNode` | 否 | 未在参数解构处设置 |
@@ -1072,12 +1110,14 @@
 | retrying | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | onReadChange | `((reading: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | reading | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| readDisabled | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | confirmReason | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | onFeedback | `((value: MessageFeedback) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | feedback | `MessageFeedback \| undefined` | 否 | 未在参数解构处设置 |
 | versions | `{ current: number; total: number; onChange: (index: number) => void; } \| undefined` | 否 | 未在参数解构处设置 |
 | onEdit | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | feedbackReasons | `string[] \| undefined` | 否 | [] |
+| feedbackDetailReason | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onFeedbackReason | `((reason: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `Locale \| undefined` | 否 | "zh" |
 | labels | `Partial<Record<"next" \| "previous" \| "copy" \| "up" \| "down" \| "copied" \| "retry" \| "edit", string>> \| undefined` | 否 | {} |
@@ -1105,6 +1145,10 @@
 | kind | `ArtifactKind \| undefined` | 否 | "document" |
 | meta | `string \| undefined` | 否 | 未在参数解构处设置 |
 | status | `ArtifactStatus \| undefined` | 否 | "ready" |
+| variant | `"row" \| "card" \| undefined` | 否 | "card" |
+| expanded | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| controls | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | onOpen | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onDownload | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `Locale \| undefined` | 否 | "zh" |
@@ -1120,8 +1164,11 @@
 | parts | `AgentMessagePart[]` | 是 | 未在参数解构处设置 |
 | status | `"error" \| "streaming" \| "ready" \| "submitted" \| undefined` | 否 | "ready" |
 | renderTool | `Record<string, (part: AgentToolPart) => ReactNode> \| undefined` | 否 | {} |
+| toolMeta | `Record<string, { icon?: ReactNode; summary?: string; duration?: number; }> \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | onOpenFile | `((part: { url: string; filename?: string; mediaType: string; }) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onToolApproval | `((response: AgentToolApprovalResponse) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| pendingApprovalId | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `"zh" \| "en" \| undefined` | 否 | "zh" |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -1138,6 +1185,8 @@
 | loop | `boolean \| undefined` | 否 | false |
 | done | `boolean \| undefined` | 否 | false |
 | doneLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| variant | `"pill" \| "plain" \| undefined` | 否 | "pill" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | phaseDuration | `number \| undefined` | 否 | 2200 |
 | startedAt | `number \| Date \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -1184,6 +1233,7 @@
 | details | `ReactNode` | 否 | 未在参数解构处设置 |
 | onRetry | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | approvalReason | `ReactNode` | 否 | 未在参数解构处设置 |
+| approvalBusy | `boolean \| undefined` | 否 | false |
 | onApprove | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onDeny | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | defaultOpen | `boolean \| undefined` | 否 | false |
@@ -1204,6 +1254,7 @@
 | label | `ReactNode` | 否 | 未在参数解构处设置 |
 | count | `number \| undefined` | 否 | 未在参数解构处设置 |
 | status | `"idle" \| "success" \| "error" \| "running" \| "cancelled" \| undefined` | 否 | "success" |
+| variant | `"rows" \| "cards" \| undefined` | 否 | "rows" |
 | statusLabel | `ReactNode` | 否 | 未在参数解构处设置 |
 | defaultOpen | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -1219,14 +1270,15 @@
 | questions | `QuestionItem[]` | 是 | 未在参数解构处设置 |
 | onSubmit | `(answers: Record<string, QuestionAnswer>) => void` | 是 | 未在参数解构处设置 |
 | onCancel | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
-| skippable | `boolean \| undefined` | 否 | false |
+| skippable | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | answers | `Record<string, QuestionAnswer> \| undefined` | 否 | 未在参数解构处设置 |
-| confirm | `boolean \| undefined` | 否 | false |
-| disabled | `boolean \| undefined` | 否 | false |
+| confirm | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| disabled | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | submitLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
-| labels | `Partial<Record<"submit" \| "next" \| "previous" \| "sent" \| "skip" \| "skipSubmit" \| "continue" \| "cancel" \| "skipped", string>> \| undefined` | 否 | {} |
-| locale | `AgentLocale \| undefined` | 否 | "zh" |
-| size | `"md" \| "sm" \| undefined` | 否 | "md" |
+| labels | `Partial<Record<"submit" \| "next" \| "previous" \| "sent" \| "skip" \| "skipSubmit" \| "continue" \| "cancel" \| "skipped", string>> \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
+| size | `"md" \| "sm" \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ChoiceCard
@@ -1235,6 +1287,9 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
+| task | `string \| undefined` | 否 | 未在参数解构处设置 |
+| facts | `{ label: string; value: ReactNode; }[] \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | title | `string` | 是 | 未在参数解构处设置 |
 | options | `ChoiceOption[]` | 是 | 未在参数解构处设置 |
 | multiple | `boolean \| undefined` | 否 | false |
@@ -1255,6 +1310,8 @@
 | description | `ReactNode` | 否 | 未在参数解构处设置 |
 | requester | `ReactNode` | 否 | 未在参数解构处设置 |
 | risk | `ApprovalRisk \| undefined` | 否 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
+| permission | `ReactNode` | 否 | 未在参数解构处设置 |
 | fields | `ApprovalField[] \| undefined` | 否 | [] |
 | preview | `ReactNode` | 否 | 未在参数解构处设置 |
 | scopes | `ApprovalScope[] \| undefined` | 否 | 未在参数解构处设置 |
@@ -1281,7 +1338,9 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | requests | `GateRequest[]` | 是 | 未在参数解构处设置 |
 | onDecide | `(id: string, decision: "approved" \| "denied", message?: string) => void` | 是 | 未在参数解构处设置 |
+| onRequestChanges | `((id: string, note: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | busy | `boolean \| undefined` | 否 | false |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1309,11 +1368,12 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | source | `CitationSource` | 是 | 未在参数解构处设置 |
-| active | `boolean \| undefined` | 否 | false |
+| active | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | expanded | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| controls | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onExpand | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onActiveChange | `((active: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
-| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
 
 ### CitedAnswer
 
@@ -1325,7 +1385,11 @@
 | sources | `CitationSource[]` | 是 | 未在参数解构处设置 |
 | hideSourceList | `boolean \| undefined` | 否 | false |
 | defaultSourcesOpen | `boolean \| undefined` | 否 | true |
+| defaultSourceId | `number \| undefined` | 否 | 未在参数解构处设置 |
 | sourcesLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| pagesRead | `number \| undefined` | 否 | 未在参数解构处设置 |
+| onFollowUp | `((source?: CitationSource) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onCopyQuote | `((quote: string) => void \| Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
@@ -1362,11 +1426,14 @@
 | onRetry | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onDismiss | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onQueue | `((note: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
-| mode | `"chat" \| "act" \| undefined` | 否 | "chat" |
+| multiline | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| mode | `"chat" \| "act" \| undefined` | 否 | 未在参数解构处设置 |
 | onModeChange | `((mode: "chat" \| "act") => void) \| undefined` | 否 | 未在参数解构处设置 |
+| modeExtra | `ReactNode` | 否 | 未在参数解构处设置 |
+| progress | `number \| undefined` | 否 | 未在参数解构处设置 |
 | onSteer | `((note: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
-| locale | `AgentLocale \| undefined` | 否 | "zh" |
-| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AttachmentList
@@ -1391,6 +1458,7 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | description | `ReactNode` | 否 | 未在参数解构处设置 |
 | icon | `ReactNode` | 否 | 未在参数解构处设置 |
+| action | `ReactNode` | 否 | 未在参数解构处设置 |
 | footer | `ReactNode` | 否 | 未在参数解构处设置 |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -1417,7 +1485,7 @@
 | onDeleteSession | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onPinSession | `((id: string, pinned: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | notice | `ReactNode` | 否 | 未在参数解构处设置 |
-| composer | `ReactNode \| { locale?: "zh" \| "en"; motion?: MotionPreference; replyTo?: ComposerReply; onCancelReply?: () => void; attachments?: ReactNode; hasAttachments?: boolean; voiceState?: ComposerVoiceState; voiceLevel?: number; onVoiceStart?: () => void; onVoiceEnd?: () => void; onVoiceCancel?: () => void; quickActions?: ChatInputBarQuickAction[]; quickActionsLabel?: string; hasMessages?: boolean; defaultQuickActionsOpen?: boolean; removeQuickActionLabel?: string; onQuickActionChange?: (action: ChatInputBarQuickAction \| null) => void; commands?: ComposerCommand[]; commandsLabel?: string; emptyCommandsLabel?: string; connectedLabel?: string; onDictate?: () => void; dictateLabel?: string; toolsMenuLabel?: string; permissions?: ComposerModel[]; permission?: string; onPermissionChange?: (id: string) => void; permissionMenuLabel?: string; color?: AccentColor; status?: ComposerStatus; onStop?: () => void; stopLabel?: string; stoppingLabel?: string; models?: ComposerModel[]; model?: string; onModelChange?: (id: string) => void; modelMenuLabel?: string; placeholder?: string; value?: string; onChange?: (value: string) => void; onSend?: (message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void; className?: string; multiline?: boolean; rows?: number; toggles?: ChatInputBarToggle[]; sendLabel?: string; showAttachment?: boolean; onAttach?: () => void; attachLabel?: string; sendOnEnter?: boolean; disabled?: boolean; sendDisabled?: boolean; inputLabel?: string; clearOnSend?: boolean; density?: "default" \| "compact"; sources?: ComposerSource[]; selectedSources?: ComposerSource[]; defaultSelectedSources?: ComposerSource[]; onSourcesChange?: (sources: ComposerSource[]) => void; removeSourceLabel?: string; sourcesLabel?: string; emptySourcesLabel?: string; }` | 是 | 未在参数解构处设置 |
+| composer | `ReactNode \| { locale?: "zh" \| "en"; motion?: MotionPreference; replyTo?: ComposerReply; onCancelReply?: () => void; attachments?: ReactNode; hasAttachments?: boolean; voiceState?: ComposerVoiceState; voiceLevel?: number; onVoiceStart?: () => void; onVoiceEnd?: () => void; onVoiceCancel?: () => void; quickActions?: ChatInputBarQuickAction[]; quickActionsLabel?: string; hasMessages?: boolean; defaultQuickActionsOpen?: boolean; removeQuickActionLabel?: string; onQuickActionChange?: (action: ChatInputBarQuickAction \| null) => void; commands?: ComposerCommand[]; commandsLabel?: string; emptyCommandsLabel?: string; connectedLabel?: string; onDictate?: () => void; dictateLabel?: string; toolsMenuLabel?: string; permissions?: (ComposerModel & { alert?: boolean; description?: string; icon?: ReactNode; })[]; permission?: string; onPermissionChange?: (id: string) => void; permissionMenuLabel?: string; color?: AccentColor; status?: ComposerStatus; onStop?: () => void; stopLabel?: string; stoppingLabel?: string; models?: (ComposerModel & { icon?: ReactNode; })[]; model?: string; onModelChange?: (id: string) => void; modelMenuLabel?: string; placeholder?: string; value?: string; onChange?: (value: string) => void; onSend?: (message: string, action?: ChatInputBarQuickAction, context?: ChatInputBarSendContext) => void; className?: string; workspaceFooter?: ReactNode; workspaceActions?: (ChatInputBarToggle & { heading?: string; description?: string; })[]; workspaceDictation?: ReactNode; dangerPermission?: string; multiline?: boolean; rows?: number; toggles?: ChatInputBarToggle[]; sendLabel?: string; showAttachment?: boolean; onAttach?: () => void; attachLabel?: string; sendOnEnter?: boolean; disabled?: boolean; sendDisabled?: boolean; inputLabel?: string; clearOnSend?: boolean; density?: "default" \| "compact"; sources?: ComposerSource[]; selectedSources?: ComposerSource[]; defaultSelectedSources?: ComposerSource[]; onSourcesChange?: (sources: ComposerSource[]) => void; removeSourceLabel?: string; sourcesLabel?: string; emptySourcesLabel?: string; }` | 是 | 未在参数解构处设置 |
 
 ### AgentPlan
 
@@ -1425,6 +1493,7 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
+| estimate | `ReactNode` | 否 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | description | `ReactNode` | 否 | 未在参数解构处设置 |
 | steps | `PlanStep[]` | 是 | 未在参数解构处设置 |
@@ -1433,6 +1502,7 @@
 | onApprove | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onCancel | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onRetryFrom | `((stepId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onRestart | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | approveLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
@@ -1445,10 +1515,13 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
+| agent | `ReactNode` | 否 | 未在参数解构处设置 |
+| onDecision | `((step: TrailStep, approved: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | steps | `TrailStep[]` | 是 | 未在参数解构处设置 |
 | collapseAfter | `number \| undefined` | 否 | 4 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1483,11 +1556,14 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | checkpoints | `Checkpoint[]` | 是 | 未在参数解构处设置 |
+| task | `string \| undefined` | 否 | 未在参数解构处设置 |
+| cost | `string \| undefined` | 否 | 未在参数解构处设置 |
 | currentId | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onRewind | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AutonomySelector
@@ -1496,6 +1572,11 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| pinned | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| defaultPinned | `string[] \| undefined` | 否 | [] |
+| onPinnedChange | `((ids: string[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| subtitle | `ReactNode` | 否 | 未在参数解构处设置 |
 | value | `AutonomyLevel` | 是 | 未在参数解构处设置 |
 | onChange | `(value: AutonomyLevel) => void` | 是 | 未在参数解构处设置 |
 | actions | `AutonomyAction[] \| undefined` | 否 | [] |
@@ -1510,7 +1591,10 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
-| view | `"list" \| "board" \| undefined` | 否 | "list" |
+| view | `"list" \| "board" \| "grouped" \| undefined` | 否 | "list" |
+| defaultOpenId | `string \| undefined` | 否 | 未在参数解构处设置 |
+| expandedId | `string \| null \| undefined` | 否 | 未在参数解构处设置 |
+| onExpandedChange | `((id: string \| null) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | tasks | `InboxTask[]` | 是 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | onApprove | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
@@ -1529,6 +1613,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | tasks | `(InboxTask & { paused?: boolean; step?: number; total?: number; })[]` | 是 | 未在参数解构处设置 |
+| defaultOpen | `boolean \| undefined` | 否 | false |
 | onPausedChange | `((id: string, paused: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onOpenTasks | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onOpen | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
@@ -1541,11 +1626,15 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
+| collapsed | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultCollapsed | `boolean \| undefined` | 否 | false |
+| onCollapsedChange | `((collapsed: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | awayFor | `number` | 是 | 未在参数解构处设置 |
 | items | `AwayItem[]` | 是 | 未在参数解构处设置 |
-| limit | `number \| undefined` | 否 | 未在参数解构处设置 |
+| limit | `number \| undefined` | 否 | 5 |
 | onDismiss | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1564,6 +1653,14 @@
 | variant | `"inline" \| "card" \| "matrix" \| undefined` | 否 | "card" |
 | compacting | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
+| matrixCells | `number \| undefined` | 否 | 未在参数解构处设置 |
+| matrixColumns | `number \| undefined` | 否 | 未在参数解构处设置 |
+| filesOpen | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onFilesOpenChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| warnAt | `number \| undefined` | 否 | 未在参数解构处设置 |
+| savedTokens | `number \| undefined` | 否 | 未在参数解构处设置 |
+| toolbar | `ReactNode` | 否 | 未在参数解构处设置 |
 | onNewChat | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
@@ -1576,6 +1673,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | spans | `TraceSpan[]` | 是 | 未在参数解构处设置 |
+| defaultCollapsed | `string[] \| undefined` | 否 | [] |
 | windowMs | `number \| undefined` | 否 | 未在参数解构处设置 |
 | now | `number \| undefined` | 否 | 未在参数解构处设置 |
 | selectedId | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -1592,13 +1690,17 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | root | `TreeAgent` | 是 | 未在参数解构处设置 |
+| collapsed | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| defaultCollapsed | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| onCollapsedChange | `((ids: string[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | layout | `"list" \| "tree" \| undefined` | 否 | 未在参数解构处设置 |
 | onAction | `((agent: TreeAgent, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` | 否 | 未在参数解构处设置 |
 | selectedId | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onSelect | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | currency | `string \| undefined` | 否 | 未在参数解构处设置 |
-| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentLanes
@@ -1611,11 +1713,13 @@
 | blocks | `LaneBlock[]` | 是 | 未在参数解构处设置 |
 | now | `number` | 是 | 未在参数解构处设置 |
 | duration | `number \| undefined` | 否 | 未在参数解构处设置 |
+| windowControls | `ReactNode` | 否 | 未在参数解构处设置 |
 | onDecision | `((id: string, approved: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onSelect | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### BlockedOnYou
@@ -1630,9 +1734,10 @@
 | now | `number` | 是 | 未在参数解构处设置 |
 | windowMs | `number \| undefined` | 否 | 未在参数解构处设置 |
 | startMinute | `number \| undefined` | 否 | 0 |
-| onApprove | `(id: string) => void` | 是 | 未在参数解构处设置 |
+| onApprove | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | busy | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ChangeSummary
@@ -1644,6 +1749,7 @@
 | items | `MetricChange[]` | 是 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | period | `ReactNode` | 否 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -1669,15 +1775,23 @@
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | autoPlay | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
-| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 | event | `string` | 是 | 未在参数解构处设置 |
+| source | `string \| undefined` | 否 | 未在参数解构处设置 |
+| expectedAction | `string \| undefined` | 否 | 未在参数解构处设置 |
 | model | `string` | 是 | 未在参数解构处设置 |
+| modelName | `string \| undefined` | 否 | 未在参数解构处设置 |
 | choices | `DecisionChoice[]` | 是 | 未在参数解构处设置 |
-| threshold | `number` | 是 | 未在参数解构处设置 |
-| checks | `{ label: string; passed: boolean; }[] \| undefined` | 否 | [] |
+| subject | `string \| undefined` | 否 | 未在参数解构处设置 |
+| tags | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| checks | `{ label: string; passed: boolean; }[] \| undefined` | 否 | 未在参数解构处设置 |
 | review | `string` | 是 | 未在参数解构处设置 |
 | feedback | `string` | 是 | 未在参数解构处设置 |
+| reviewCount | `number \| undefined` | 否 | 未在参数解构处设置 |
+| threshold | `number` | 是 | 未在参数解构处设置 |
+| onThresholdChange | `((threshold: number) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| events | `RoutingEvent[] \| undefined` | 否 | 未在参数解构处设置 |
 
 ### DecisionPipeline
 
@@ -1691,6 +1805,7 @@
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 | runs | `DecisionRun[]` | 是 | 未在参数解构处设置 |
+| initialStep | `number \| undefined` | 否 | 未在参数解构处设置 |
 
 ### DecisionTable
 
@@ -1701,10 +1816,15 @@
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | autoPlay | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
-| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 | request | `string` | 是 | 未在参数解构处设置 |
-| inputs | `{ label: string; value: string \| number; }[]` | 是 | 未在参数解构处设置 |
+| sourceIcon | `ReactNode` | 否 | 未在参数解构处设置 |
+| version | `string \| undefined` | 否 | 未在参数解构处设置 |
+| recent | `ReactNode` | 否 | 未在参数解构处设置 |
+| inputs | `{ label: string; value: string \| number; display?: string; }[]` | 是 | 未在参数解构处设置 |
+| showResult | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onNextRequest | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | rules | `DecisionRule[]` | 是 | 未在参数解构处设置 |
 
 ### DecisionTree
@@ -1714,9 +1834,11 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
+| queue | `{ index: number; count: number; onChange: (index: number) => void; } \| undefined` | 否 | 未在参数解构处设置 |
 | nodes | `DecisionNode[]` | 是 | 未在参数解构处设置 |
 | onConfirm | `(path: string[], custom?: string) => void` | 是 | 未在参数解构处设置 |
 | busy | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1729,6 +1851,8 @@
 | edits | `TimelineEdit[]` | 是 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | autoPlay | `boolean \| undefined` | 否 | false |
+| maxRows | `number \| undefined` | 否 | 7 |
+| durationSeconds | `number \| undefined` | 否 | 未在参数解构处设置 |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -1740,6 +1864,10 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | ranges | `GuardrailRange[]` | 是 | 未在参数解构处设置 |
+| agent | `string \| undefined` | 否 | 未在参数解构处设置 |
+| status | `ReactNode` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
+| defaultRange | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onAllowOnce | `((requestId: string) => Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -1772,6 +1900,7 @@
 | initial | `RunAllocation[] \| undefined` | 否 | 未在参数解构处设置 |
 | onChange | `((schedule: RunAllocation[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
+| currentSession | `number \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1799,6 +1928,7 @@
 | flows | `ThreatFlow[]` | 是 | 未在参数解构处设置 |
 | onMarkFixed | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
+| overview | `boolean \| undefined` | 否 | false |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1812,10 +1942,14 @@
 | text | `string` | 是 | 未在参数解构处设置 |
 | sources | `CitationSource[]` | 是 | 未在参数解构处设置 |
 | wordsPerSecond | `number \| undefined` | 否 | 未在参数解构处设置 |
+| citationStyle | `"number" \| "domain" \| undefined` | 否 | 未在参数解构处设置 |
 | followUps | `string[] \| undefined` | 否 | 未在参数解构处设置 |
 | onFollowUp | `((question: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onFeedback | `((rating: "up" \| "down" \| null) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onRegenerate | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onStop | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| feedbackReasons | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| onFeedbackReason | `((reason: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onCopy | `((content: string) => void \| Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
@@ -1830,7 +1964,13 @@
 | sources | `ResearchSource[]` | 是 | 未在参数解构处设置 |
 | sections | `ResearchSection[]` | 是 | 未在参数解构处设置 |
 | completed | `number` | 是 | 未在参数解构处设置 |
+| discovered | `number \| undefined` | 否 | 未在参数解构处设置 |
 | stopped | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| elapsedSeconds | `number \| undefined` | 否 | 未在参数解构处设置 |
+| onOpen | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onExplore | `((sectionId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onStop | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -1843,12 +1983,18 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | subject | `string` | 是 | 未在参数解构处设置 |
+| record | `{ reference: string; account: string; badge: string; amount: string; } \| undefined` | 否 | 未在参数解构处设置 |
+| agent | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onDiscard | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onUndoSend | `(() => void \| Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
 | recipients | `DraftRecipient[]` | 是 | 未在参数解构处设置 |
 | tones | `DraftTone[]` | 是 | 未在参数解构处设置 |
 | compose | `(recipient: DraftRecipient, tone: DraftTone) => string` | 是 | 未在参数解构处设置 |
+| bodyAction | `{ label: string; onClick: () => void; } \| undefined` | 否 | 未在参数解构处设置 |
 | attachments | `string[] \| undefined` | 否 | [] |
 | onSend | `(message: DraftMessage) => void \| Promise<void>` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### FeedbackMemory
@@ -1860,8 +2006,10 @@
 | feedback | `MemoryFeedback[]` | 是 | 未在参数解构处设置 |
 | rules | `FeedbackRule[]` | 是 | 未在参数解构处设置 |
 | limit | `number \| undefined` | 否 | 4 |
+| defaultExpanded | `boolean \| undefined` | 否 | false |
 | onDecide | `(ruleId: string, decision: "kept" \| "forgotten") => void` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### PermissionRequest
@@ -1874,6 +2022,9 @@
 | action | `string` | 是 | 未在参数解构处设置 |
 | reason | `string` | 是 | 未在参数解构处设置 |
 | effect | `string` | 是 | 未在参数解构处设置 |
+| riskLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| preview | `{ label: string; total?: number; items: { label: string; detail?: string; }[]; } \| undefined` | 否 | 未在参数解构处设置 |
+| onRequestAgain | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | outcome | `PermissionOutcome` | 是 | 未在参数解构处设置 |
 | onAllow | `(duration: PermissionDuration) => void` | 是 | 未在参数解构处设置 |
 | onDeny | `() => void` | 是 | 未在参数解构处设置 |
@@ -1901,6 +2052,8 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | steps | `ReasoningActivity[]` | 是 | 未在参数解构处设置 |
+| plannedMs | `number \| undefined` | 否 | 未在参数解构处设置 |
+| modelIcons | `Record<string, ReactNode> \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -1920,13 +2073,17 @@
 | onRetry | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onDismiss | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onQueue | `((note: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| multiline | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | mode | `"chat" \| "act" \| undefined` | 否 | 未在参数解构处设置 |
 | onModeChange | `((mode: "chat" \| "act") => void) \| undefined` | 否 | 未在参数解构处设置 |
+| modeExtra | `ReactNode` | 否 | 未在参数解构处设置 |
+| progress | `number \| undefined` | 否 | 未在参数解构处设置 |
 | onSteer | `((note: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 | question | `string` | 是 | 未在参数解构处设置 |
+| assistantName | `string \| undefined` | 否 | "Aide" |
 | text | `string` | 是 | 未在参数解构处设置 |
 | queue | `QueuedPrompt[] \| undefined` | 否 | [] |
 | onRemove | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
@@ -1938,10 +2095,13 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | comments | `DiscussionComment[]` | 是 | 未在参数解构处设置 |
+| title | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onClose | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 | assistant | `string \| undefined` | 否 | "Atlas" |
+| thinking | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | onReply | `(text: string, mentioned: boolean) => void` | 是 | 未在参数解构处设置 |
 
 ### CommentsPanel
@@ -1951,12 +2111,14 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | comments | `DiscussionComment[]` | 是 | 未在参数解构处设置 |
+| title | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onClose | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onComment | `(text: string) => void` | 是 | 未在参数解构处设置 |
 | onResolve | `(id: string, resolved: boolean) => void` | 是 | 未在参数解构处设置 |
 | onRunEdit | `(id: string, instruction: string) => void` | 是 | 未在参数解构处设置 |
+| onUndoEdit | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ComputerUse
 
@@ -1966,6 +2128,10 @@
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
 | location | `string` | 是 | 未在参数解构处设置 |
+| model | `ReactNode` | 否 | 未在参数解构处设置 |
+| children | `ReactNode` | 否 | 未在参数解构处设置 |
+| cursor | `{ x: number; y: number; click?: number; } \| undefined` | 否 | 未在参数解构处设置 |
+| failed | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | fields | `ComputerField[]` | 是 | 未在参数解构处设置 |
 | current | `number` | 是 | 未在参数解构处设置 |
 | manual | `boolean` | 是 | 未在参数解构处设置 |
@@ -1981,6 +2147,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | groups | `SetupGroup[]` | 是 | 未在参数解构处设置 |
+| sequential | `boolean \| undefined` | 否 | false |
 | onToggle | `(groupId: string, taskId: string, done: boolean) => void` | 是 | 未在参数解构处设置 |
 | title | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onEdit | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
@@ -1995,6 +2162,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | tips | `PanelTip[]` | 是 | 未在参数解构处设置 |
+| footerNote | `ReactNode` | 否 | 未在参数解构处设置 |
 | onAction | `(id: string) => void` | 是 | 未在参数解构处设置 |
 | onClose | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -2007,12 +2175,17 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
-| minutes | `{ working: number; tools: number; waiting: number; idle: number; }` | 是 | 未在参数解构处设置 |
+| ticks | `number \| undefined` | 否 | 60 |
+| live | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
+| formatDuration | `((ms: number) => string) \| undefined` | 否 | 未在参数解构处设置 |
 | href | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onOpen | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
+| minutes | `{ working: number; tools: number; waiting: number; idle: number; } \| undefined` | 否 | 未在参数解构处设置 |
+| slices | `undefined \| { id: string; label: string; ms: number; color?: string; }[]` | 否 | 未在参数解构处设置 |
 
 ### BeliefTrail
 
@@ -2021,6 +2194,8 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | question | `ReactNode` | 是 | 未在参数解构处设置 |
+| prior | `number \| undefined` | 否 | .5 |
+| expected | `number \| undefined` | 否 | sources.length |
 | sources | `BeliefSource[]` | 是 | 未在参数解构处设置 |
 | read | `number \| undefined` | 否 | sources.length |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -2035,6 +2210,10 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | records | `BreakdownRecord[]` | 是 | 未在参数解构处设置 |
+| icons | `Record<string, Record<string, ReactNode>> \| undefined` | 否 | 未在参数解构处设置 |
+| defaultMeasure | `string \| undefined` | 否 | "" |
+| defaultSlice | `string \| undefined` | 否 | "" |
+| defaultSegment | `string \| undefined` | 否 | "" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2047,6 +2226,10 @@
 |---|---|---|---|
 | branch | `string` | 是 | 未在参数解构处设置 |
 | commits | `CommitEntry[]` | 是 | 未在参数解构处设置 |
+| branches | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| onBranchChange | `((branch: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| refs | `Record<string, string> \| undefined` | 否 | 未在参数解构处设置 |
+| maxHeight | `number \| undefined` | 否 | 420 |
 | committing | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | defaultExpanded | `string[] \| undefined` | 否 | [] |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -2062,6 +2245,9 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | periods | `BreakdownPeriod[]` | 是 | 未在参数解构处设置 |
 | defaultPeriod | `string \| undefined` | 否 | 未在参数解构处设置 |
+| period | `string \| undefined` | 否 | 未在参数解构处设置 |
+| totalLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| footer | `ReactNode` | 否 | 未在参数解构处设置 |
 | formatOptions | `Intl.NumberFormatOptions \| undefined` | 否 | 未在参数解构处设置 |
 | onPeriodChange | `((label: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -2076,12 +2262,16 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | agents | `string[]` | 是 | 未在参数解构处设置 |
+| descriptions | `Record<string, string> \| undefined` | 否 | 未在参数解构处设置 |
+| merged | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onReset | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | files | `ConflictFile[]` | 是 | 未在参数解构处设置 |
 | pending | `string[] \| undefined` | 否 | [] |
 | choices | `Record<string, string>` | 是 | 未在参数解构处设置 |
 | onChoose | `(path: string, agent: string) => void` | 是 | 未在参数解构处设置 |
 | onMerge | `(resolved: Record<string, string>) => void` | 是 | 未在参数解构处设置 |
 | disabled | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2095,9 +2285,12 @@
 | value | `number` | 是 | 未在参数解构处设置 |
 | change | `number \| undefined` | 否 | 未在参数解构处设置 |
 | dates | `string[]` | 是 | 未在参数解构处设置 |
+| dateLabels | `string[] \| undefined` | 否 | 未在参数解构处设置 |
 | series | `KpiSeries[]` | 是 | 未在参数解构处设置 |
 | formatOptions | `Intl.NumberFormatOptions \| undefined` | 否 | 未在参数解构处设置 |
+| numberLocale | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ModelUsage
@@ -2108,6 +2301,7 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | records | `ModelUsageRecord[]` | 是 | 未在参数解构处设置 |
+| providerIcon | `((provider: string) => ReactNode) \| undefined` | 否 | 未在参数解构处设置 |
 | currency | `string \| undefined` | 否 | "USD" |
 | previous | `Partial<Record<Metric, number>> \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -2140,6 +2334,8 @@
 | limit | `number` | 是 | 未在参数解构处设置 |
 | onChange | `(runs: PlannedRun[]) => void` | 是 | 未在参数解构处设置 |
 | onAdd | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onRemove | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| forecastPercent | `number \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2237,6 +2433,7 @@
 | root | `FlameSpan` | 是 | 未在参数解构处设置 |
 | onRetry | `((span: FlameSpan) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentMetroMap
@@ -2262,6 +2459,7 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | agents | `OverlapAgent[]` | 是 | 未在参数解构处设置 |
 | conflicts | `AgentConflict[]` | 是 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2274,9 +2472,15 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | jobs | `AgentQueueJob[]` | 是 | 未在参数解构处设置 |
 | workers | `number` | 是 | 未在参数解构处设置 |
+| workerNames | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| workerIcons | `ReactNode[] \| undefined` | 否 | 未在参数解构处设置 |
+| limitedFor | `number \| undefined` | 否 | 0 |
+| limitedHistory | `boolean[] \| undefined` | 否 | [] |
 | maxWorkers | `number \| undefined` | 否 | 6 |
 | paused | `boolean` | 是 | 未在参数解构处设置 |
 | onReplay | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onCancel | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onMoveToFront | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onPausedChange | `(paused: boolean) => void` | 是 | 未在参数解构处设置 |
 | onWorkersChange | `(workers: number) => void` | 是 | 未在参数解构处设置 |
 | depth | `number[]` | 是 | 未在参数解构处设置 |
@@ -2296,6 +2500,7 @@
 | participants | `SequenceParticipant[]` | 是 | 未在参数解构处设置 |
 | messages | `SequenceMessage[]` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentStateMachine
@@ -2308,6 +2513,12 @@
 | states | `AgentStateNode[]` | 是 | 未在参数解构处设置 |
 | transitions | `AgentTransition[]` | 是 | 未在参数解构处设置 |
 | current | `string` | 是 | 未在参数解构处设置 |
+| model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| toolIcons | `Record<string, ReactNode> \| undefined` | 否 | 未在参数解构处设置 |
+| outcome | `"done" \| "halted" \| undefined` | 否 | 未在参数解构处设置 |
+| lastTransition | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `"auto" \| "none" \| undefined` | 否 | 未在参数解构处设置 |
+| onInspectChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onDecision | `((state: AgentStateNode, approved: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2324,6 +2535,7 @@
 | now | `number` | 是 | 未在参数解构处设置 |
 | duration | `number` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### BillingSchedule
@@ -2335,7 +2547,9 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | value | `BillingPhase` | 是 | 未在参数解构处设置 |
 | onChange | `(value: BillingPhase) => void` | 是 | 未在参数解构处设置 |
+| catalog | `Omit<BillingItem, "id">[] \| undefined` | 否 | 未在参数解构处设置 |
 | currency | `string \| undefined` | 否 | "USD" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2347,6 +2561,13 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | steps | `CostStep[]` | 是 | 未在参数解构处设置 |
+| task | `string \| undefined` | 否 | 未在参数解构处设置 |
+| order | `"rank" \| "run" \| undefined` | 否 | "rank" |
+| defaultCollapsed | `string[] \| undefined` | 否 | 未在参数解构处设置 |
+| defaultOpenId | `string \| undefined` | 否 | 未在参数解构处设置 |
+| maxHeight | `number \| undefined` | 否 | 436 |
+| mode | `"tokens" \| "cost" \| undefined` | 否 | 未在参数解构处设置 |
+| onModeChange | `((mode: "cost" \| "tokens") => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
@@ -2360,7 +2581,11 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | spans | `CriticalSpan[]` | 是 | 未在参数解构处设置 |
 | step | `number \| undefined` | 否 | 1000 |
+| lanes | `boolean \| undefined` | 否 | false |
+| hint | `ReactNode` | 否 | 未在参数解构处设置 |
+| agentIcons | `Record<string, ReactNode> \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ExperimentCard
@@ -2373,9 +2598,20 @@
 | subtitle | `ReactNode` | 否 | 未在参数解构处设置 |
 | metrics | `ExperimentMetric[]` | 是 | 未在参数解构处设置 |
 | variants | `ExperimentVariant[]` | 是 | 未在参数解构处设置 |
+| status | `string \| undefined` | 否 | 未在参数解构处设置 |
+| trigger | `"hover" \| "click" \| undefined` | 否 | 未在参数解构处设置 |
+| open | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultOpen | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onOpenChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| metric | `string \| undefined` | 否 | 未在参数解构处设置 |
+| defaultMetric | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onMetricChange | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | winner | `string \| undefined` | 否 | 未在参数解构处设置 |
+| defaultWinner | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onClearWinner | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| action | `{ label: string; onClick: (variant: ExperimentVariant) => void; } \| undefined` | 否 | 未在参数解构处设置 |
 | onWinnerChange | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
-| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2388,6 +2624,12 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | attempts | `FallbackAttempt[]` | 是 | 未在参数解构处设置 |
 | response | `ReactNode` | 否 | 未在参数解构处设置 |
+| responseTokens | `number \| undefined` | 否 | 未在参数解构处设置 |
+| collapseResponse | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| durationScaleMs | `number \| undefined` | 否 | 未在参数解构处设置 |
+| route | `string \| undefined` | 否 | 未在参数解构处设置 |
+| request | `ReactNode` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2399,10 +2641,12 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | subtitle | `ReactNode` | 否 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
 | stages | `InferenceStage[]` | 是 | 未在参数解构处设置 |
 | elapsed | `number` | 是 | 未在参数解构处设置 |
 | firstToken | `number \| undefined` | 否 | 未在参数解构处设置 |
 | tokens | `number` | 是 | 未在参数解构处设置 |
+| tokensPerSecond | `number \| undefined` | 否 | 未在参数解构处设置 |
 | duration | `number \| undefined` | 否 | 未在参数解构处设置 |
 | finished | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
@@ -2418,6 +2662,8 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | answers | `JudgeAnswer[]` | 是 | 未在参数解构处设置 |
 | verdicts | `JudgeVerdict[]` | 是 | 未在参数解构处设置 |
+| judging | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onUse | `((answer: JudgeAnswer) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2432,6 +2678,7 @@
 | target | `number` | 是 | 未在参数解构处设置 |
 | windowSize | `number \| undefined` | 否 | 16 |
 | onOpen | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| expanded | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2457,6 +2704,8 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
+| deviceIcon | `ReactNode` | 否 | 未在参数解构处设置 |
+| preview | `boolean \| undefined` | 否 | false |
 | total | `number` | 是 | 未在参数解构处设置 |
 | available | `number` | 是 | 未在参数解构处设置 |
 | models | `ModelProfile[]` | 是 | 未在参数解构处设置 |
@@ -2473,6 +2722,10 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
+| verifiedLayers | `number \| undefined` | 否 | 未在参数解构处设置 |
+| loadPercent | `number \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `"auto" \| "none" \| undefined` | 否 | 未在参数解构处设置 |
 | layers | `ModelLayer[]` | 是 | 未在参数解构处设置 |
 | stage | `"idle" \| "failed" \| "ready" \| "pull" \| "verify" \| "load"` | 是 | 未在参数解构处设置 |
 | bytesPerSecond | `number \| undefined` | 否 | 0 |
@@ -2493,7 +2746,10 @@
 | policies | `RoutingPolicy[]` | 是 | 未在参数解构处设置 |
 | initialPolicy | `string \| undefined` | 否 | 未在参数解构处设置 |
 | initialFallback | `string \| undefined` | 否 | 未在参数解构处设置 |
-| onDeploy | `((config: { policy: string; fallback: string; shares: Record<string, number>; }) => Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
+| initialSource | `string \| undefined` | 否 | 未在参数解构处设置 |
+| environment | `string \| undefined` | 否 | 未在参数解构处设置 |
+| version | `number \| undefined` | 否 | 未在参数解构处设置 |
+| onDeploy | `((config: { policy: string; fallback: string; source?: string; fallbackEnabled?: boolean; shares: Record<string, number>; }) => Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2522,6 +2778,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
+| branch | `string \| undefined` | 否 | 未在参数解构处设置 |
 | files | `RepoFile[]` | 是 | 未在参数解构处设置 |
 | agents | `RepoAgent[]` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -2538,6 +2795,7 @@
 | now | `number` | 是 | 未在参数解构处设置 |
 | duration | `number` | 是 | 未在参数解构处设置 |
 | capacity | `number` | 是 | 未在参数解构处设置 |
+| controls | `ReactNode` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2549,6 +2807,9 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | root | `CauseNode` | 是 | 未在参数解构处设置 |
+| follow | `boolean \| undefined` | 否 | false |
+| onRetry | `((node: CauseNode) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onFix | `((node: CauseNode) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2560,6 +2821,7 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | actors | `string[]` | 是 | 未在参数解构处设置 |
+| actorMeta | `Record<string, { icon?: ReactNode; external?: boolean; }> \| undefined` | 否 | 未在参数解构处设置 |
 | messages | `FlowMessage[]` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2585,6 +2847,9 @@
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | routes | `TokenRoute[]` | 是 | 未在参数解构处设置 |
+| previous | `{ tokens: number; cost: number; } \| undefined` | 否 | 未在参数解构处设置 |
+| nodeIcons | `Record<string, "delivered" \| "user" \| "cancelled" \| "system" \| "turns" \| "tools" \| "files" \| "memory" \| "model" \| "box" \| "retried"> \| undefined` | 否 | 未在参数解构处设置 |
+| animate | `boolean \| undefined` | 否 | false |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2598,6 +2863,7 @@
 | history | `TokenWeek[]` | 是 | 未在参数解构处设置 |
 | forecast | `ForecastWeek[]` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ToolActivity
@@ -2613,6 +2879,21 @@
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
+### ToolCallLens
+
+源码：`core/src/components/ui/agent/tool-call-lens.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| calls | `readonly LensCall[]` | 是 | 未在参数解构处设置 |
+| end | `number` | 是 | 未在参数解构处设置 |
+| title | `ReactNode` | 否 | 未在参数解构处设置 |
+| agent | `string \| undefined` | 否 | 未在参数解构处设置 |
+| defaultPeriod | `LensPeriod \| undefined` | 否 | "7d" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
 ### ToolCallsNetwork
 
 源码：`core/src/components/ui/agent/tool-calls-network.tsx`。
@@ -2622,6 +2903,7 @@
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
 | calls | `NetworkCall[]` | 是 | 未在参数解构处设置 |
 | live | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| windowMs | `number \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2635,9 +2917,11 @@
 | suggestions | `string[]` | 是 | 未在参数解构处设置 |
 | onSend | `(prompt: string) => void` | 是 | 未在参数解构处设置 |
 | onDictate | `((events: WritingDictation) => { stop: () => void; abort: () => void; }) \| undefined` | 否 | 未在参数解构处设置 |
+| onNewChat | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | title | `string \| undefined` | 否 | "Atlas" |
 | welcome | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ContextCompaction
@@ -2650,7 +2934,11 @@
 | items | `ContextSlice[]` | 是 | 未在参数解构处设置 |
 | limit | `number` | 是 | 未在参数解构处设置 |
 | threshold | `number` | 是 | 未在参数解构处设置 |
-| compacting | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| compacting | `boolean \| string[] \| undefined` | 否 | 未在参数解构处设置 |
+| model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| rows | `number \| undefined` | 否 | 7 |
+| motion | `"auto" \| "none" \| undefined` | 否 | "auto" |
+| onReplay | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onCompact | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2664,6 +2952,10 @@
 | agents | `ContextMapAgent[]` | 是 | 未在参数解构处设置 |
 | value | `string` | 是 | 未在参数解构处设置 |
 | onChange | `(agentId: string) => void` | 是 | 未在参数解构处设置 |
+| individual | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| compacting | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onCompact | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onReset | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onRemove | `((agentId: string, segmentId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2692,12 +2984,22 @@
 | user | `VoiceTrack` | 是 | 未在参数解构处设置 |
 | assistant | `VoiceTrack` | 是 | 未在参数解构处设置 |
 | pauseMs | `number` | 是 | 未在参数解构处设置 |
-| latency | `{ label: string; ms: number; }[]` | 是 | 未在参数解构处设置 |
+| latency | `{ label: string; ms: number; icon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
 | budgetMs | `number` | 是 | 未在参数解构处设置 |
+| onBudgetChange | `((ms: number) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| elapsedMs | `number \| undefined` | 否 | 未在参数解构处设置 |
+| medianMs | `number \| undefined` | 否 | 未在参数解构处设置 |
+| noiseReduction | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onNoiseReductionChange | `((enabled: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| recording | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onRecordingChange | `((enabled: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onDownloadRecording | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| assistantFirst | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | paused | `boolean` | 是 | 未在参数解构处设置 |
 | onPauseChange | `(paused: boolean) => void` | 是 | 未在参数解构处设置 |
 | onInterrupt | `() => void` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentActivityLog
@@ -2708,7 +3010,10 @@
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
 | entries | `AgentLogEntry[]` | 是 | 未在参数解构处设置 |
+| streaming | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| action | `ReactNode` | 否 | 未在参数解构处设置 |
 | onDecision | `((id: string, choice: "approved" \| "deferred") => void) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2722,8 +3027,27 @@
 | projects | `AgentBoardProject[]` | 是 | 未在参数解构处设置 |
 | outputs | `AgentBoardCard[]` | 是 | 未在参数解构处设置 |
 | onOpen | `((kind: "agent" \| "project" \| "output", id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| highlight | `{ kind: "agent" \| "project" \| "output"; id: string; } \| null \| undefined` | 否 | 未在参数解构处设置 |
 | onReview | `((projectId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### AgentGroup
+
+源码：`core/src/components/ui/agent/agent-group.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| title | `string` | 是 | 未在参数解构处设置 |
+| lead | `Identity` | 是 | 未在参数解构处设置 |
+| members | `AgentGroupMember[]` | 是 | 未在参数解构处设置 |
+| message | `{ from: string; to: string; text: string; } \| undefined` | 否 | 未在参数解构处设置 |
+| expanded | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultExpanded | `boolean \| undefined` | 否 | true |
+| onExpandedChange | `((expanded: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentCrew
@@ -2736,8 +3060,9 @@
 | value | `string` | 是 | 未在参数解构处设置 |
 | onChange | `(projectId: string) => void` | 是 | 未在参数解构处设置 |
 | onSteer | `((projectId: string, memberId: string, instruction: CrewInstruction) => void) \| undefined` | 否 | 未在参数解构处设置 |
-| handoff | `{ id: string; target: string; } \| undefined` | 否 | 未在参数解构处设置 |
+| handoff | `{ id: string; target: string; source?: string; } \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentCursors
@@ -2750,6 +3075,9 @@
 | suggestions | `CursorSuggestion[]` | 是 | 未在参数解构处设置 |
 | layout | `"table" \| "document" \| undefined` | 否 | "document" |
 | preview | `ReactNode` | 否 | 未在参数解构处设置 |
+| renderDocument | `((edit: (id: string) => ReactNode) => ReactNode) \| undefined` | 否 | 未在参数解构处设置 |
+| renderTable | `((edit: (id: string) => ReactNode) => ReactNode) \| undefined` | 否 | 未在参数解构处设置 |
+| onReject | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onAccept | `((ids: string[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2761,10 +3089,13 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | agents | `AgentCheck[]` | 是 | 未在参数解构处设置 |
+| title | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onOpen | `((finding: AgentFinding) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | findings | `AgentFinding[]` | 是 | 未在参数解构处设置 |
 | limit | `number \| undefined` | 否 | 4 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 
 ### AgentFleet
 
@@ -2773,8 +3104,11 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | agents | `FleetAgent[]` | 是 | 未在参数解构处设置 |
+| defaultAgentId | `string \| undefined` | 否 | 未在参数解构处设置 |
+| cycleMs | `number \| undefined` | 否 | 未在参数解构处设置 |
 | onTaskAction | `((id: string, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onAnswer | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2786,8 +3120,11 @@
 |---|---|---|---|
 | issues | `AgentIssue[]` | 是 | 未在参数解构处设置 |
 | variant | `"stack" \| "cycle" \| undefined` | 否 | "stack" |
+| defaultAutoPlay | `boolean \| undefined` | 否 | true |
 | onChange | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onOpen | `((issue: AgentIssue) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentMonitor
@@ -2801,9 +3138,15 @@
 | cost | `number` | 是 | 未在参数解构处设置 |
 | completed | `MonitorStep[]` | 是 | 未在参数解构处设置 |
 | total | `number` | 是 | 未在参数解构处设置 |
-| run | `{ status: "running" \| "paused"; step: MonitorStep; } \| { status: "approval"; step: MonitorStep; command: string; } \| { status: "done" \| "cancelled"; }` | 是 | 未在参数解构处设置 |
+| visibleSteps | `number \| undefined` | 否 | 1 |
+| summary | `string \| undefined` | 否 | 未在参数解构处设置 |
+| elapsedMs | `number \| undefined` | 否 | 未在参数解构处设置 |
+| onInspect | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onRetry | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| run | `{ status: "running" \| "paused"; step: MonitorStep; } \| { status: "approval"; step: MonitorStep; command: string; } \| { status: "done" \| "cancelled" \| "failed" \| "idle"; }` | 是 | 未在参数解构处设置 |
 | onAction | `((action: "pause" \| "resume" \| "cancel" \| "approve" \| "reject") => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentRecap
@@ -2817,6 +3160,7 @@
 | events | `RecapEvent[]` | 是 | 未在参数解构处设置 |
 | onAction | `((id: string, action: "approve" \| "retry" \| "undo") => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentTaskQueue
@@ -2826,6 +3170,11 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | agent | `string` | 是 | 未在参数解构处设置 |
+| progress | `number \| undefined` | 否 | 未在参数解构处设置 |
+| open | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultOpen | `boolean \| undefined` | 否 | false |
+| onOpenChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onHoldChange | `((held: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | current | `QueueJob \| undefined` | 否 | 未在参数解构处设置 |
 | waiting | `QueueJob[]` | 是 | 未在参数解构处设置 |
 | completedToday | `number` | 是 | 未在参数解构处设置 |
@@ -2833,6 +3182,7 @@
 | onReorder | `((jobs: QueueJob[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 
 ### CaseModel
 
@@ -2843,8 +3193,11 @@
 | stages | `CaseStage[]` | 是 | 未在参数解构处设置 |
 | completed | `string[]` | 是 | 未在参数解构处设置 |
 | planned | `string[]` | 是 | 未在参数解构处设置 |
+| documents | `{ id: string; label: string; received: boolean; }[] \| undefined` | 否 | [] |
+| onInspect | `((id?: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onAction | `((id: string, action: "plan" \| "complete") => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### ExtractionReview
@@ -2854,6 +3207,7 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | documents | `ExtractionDocument[]` | 是 | 未在参数解构处设置 |
+| animate | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | onReview | `((documentId: string, fieldId: string, correction: string \| null) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2868,6 +3222,10 @@
 | trigger | `BuilderStep` | 是 | 未在参数解构处设置 |
 | steps | `BuilderStep[]` | 是 | 未在参数解构处设置 |
 | onChange | `((steps: BuilderStep[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| defaultCompleted | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultChoices | `Record<string, 0 \| 1> \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
+| actions | `ReactNode` | 否 | 未在参数解构处设置 |
 | onTestStep | `((step: BuilderStep) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2882,6 +3240,7 @@
 | memories | `MemorySource[]` | 是 | 未在参数解构处设置 |
 | tools | `MemoryTool[]` | 是 | 未在参数解构处设置 |
 | activeTool | `string \| undefined` | 否 | 未在参数解构处设置 |
+| activeMemory | `string \| undefined` | 否 | 未在参数解构处设置 |
 | disabledMemories | `string[] \| undefined` | 否 | [] |
 | disabledTools | `string[] \| undefined` | 否 | [] |
 | onToggleMemory | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
@@ -2916,9 +3275,10 @@
 | title | `string` | 是 | 未在参数解构处设置 |
 | due | `string` | 是 | 未在参数解构处设置 |
 | tasks | `ProjectTask[]` | 是 | 未在参数解构处设置 |
-| status | `"done" \| "running" \| "planned"` | 是 | 未在参数解构处设置 |
+| status | `"done" \| "running" \| "review" \| "planned"` | 是 | 未在参数解构处设置 |
 | onStatusChange | `(status: ProjectTaskCardProps["status"]) => void` | 是 | 未在参数解构处设置 |
 | onToggle | `(id: string) => void` | 是 | 未在参数解构处设置 |
+| defaultExpanded | `boolean \| undefined` | 否 | false |
 | onOpen | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2930,6 +3290,10 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `ReactNode` | 是 | 未在参数解构处设置 |
+| heading | `ReactNode` | 否 | 未在参数解构处设置 |
+| metadata | `ReactNode` | 否 | 未在参数解构处设置 |
+| actions | `ReactNode` | 否 | 未在参数解构处设置 |
+| navigation | `ReactNode` | 否 | 未在参数解构处设置 |
 | text | `string` | 是 | 未在参数解构处设置 |
 | fields | `SourceMapField[]` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -2941,7 +3305,8 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
-| agents | `{ id: string; name: string; model: string; task: string; tools: AccessTool[]; }[]` | 是 | 未在参数解构处设置 |
+| agents | `{ id: string; name: string; model: string; task: string; tools: AccessTool[]; icon?: ReactNode; running?: boolean; }[]` | 是 | 未在参数解构处设置 |
+| initialAgentId | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onReplay | `((agentId: string, toolId: string, callId: string, input?: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -2958,6 +3323,7 @@
 | tracks | `WorkflowTrack[]` | 是 | 未在参数解构处设置 |
 | onReview | `((trackId: string, phaseId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentBranches
@@ -2973,6 +3339,12 @@
 | duration | `number` | 是 | 未在参数解构处设置 |
 | elapsed | `number` | 是 | 未在参数解构处设置 |
 | groups | `AgentBranch[][]` | 是 | 未在参数解构处设置 |
+| windowSeconds | `number \| undefined` | 否 | 未在参数解构处设置 |
+| loop | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| playing | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onPlayingChange | `((playing: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onSeek | `((seconds: number) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| leadTasks | `string[] \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -2984,8 +3356,10 @@
 |---|---|---|---|
 | question | `string` | 是 | 未在参数解构处设置 |
 | agents | `{ id: string; name: string; }[]` | 是 | 未在参数解构处设置 |
-| options | `{ id: string; name: string; hint?: string; }[]` | 是 | 未在参数解构处设置 |
+| options | `{ id: string; name: string; hint?: string; hintIcon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
 | rounds | `ConsensusVote[][]` | 是 | 未在参数解构处设置 |
+| autoPlay | `boolean \| undefined` | 否 | false |
+| loop | `boolean \| undefined` | 否 | false |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3000,6 +3374,7 @@
 | onAction | `((entry: FinderEntry, action: "pause" \| "restart" \| "retry" \| "remove") => void) \| undefined` | 否 | 未在参数解构处设置 |
 | description | `string \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentGraph
@@ -3014,8 +3389,10 @@
 | callsPerMinute | `number \| undefined` | 否 | 未在参数解构处设置 |
 | cost | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onReview | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onInspect | `((id?: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 
 ### AgentHandoff
 
@@ -3023,10 +3400,13 @@
 
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
-| agents | `{ id: string; name: string; model: string; role: string; task?: string; cost?: string; }[]` | 是 | 未在参数解构处设置 |
+| agents | `{ id: string; name: string; model: string; role: string; task?: string; activity?: string; cost?: string; }[]` | 是 | 未在参数解构处设置 |
 | waiting | `{ id: string; title: string; }[] \| undefined` | 否 | [] |
+| compactQueue | `boolean \| undefined` | 否 | false |
 | onAssign | `((taskId: string, agentId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onRestore | `((packetId: string, item: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | transfers | `{ from: string; to: string; packets: HandoffPacket[]; }[]` | 是 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3037,12 +3417,16 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
-| stages | `{ id: string; name: string; icon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
+| subtitle | `string \| undefined` | 否 | 未在参数解构处设置 |
+| actions | `ReactNode` | 否 | 未在参数解构处设置 |
+| stages | `{ id: string; name: string; icon?: ReactNode; model?: string; tools?: string[]; }[]` | 是 | 未在参数解构处设置 |
 | visits | `LoopVisit[]` | 是 | 未在参数解构处设置 |
 | returns | `{ from: string; to: string; reason: string; }[]` | 是 | 未在参数解构处设置 |
-| artifacts | `{ id: string; name: string; stageId: string; preview: ReactNode; detail: string; }[]` | 是 | 未在参数解构处设置 |
+| artifacts | `{ id: string; name: string; stageId: string; preview: ReactNode; detail: string; status?: "pending" \| "pass" \| "fail"; kind?: string; icon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
+| onInspect | `((opened: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | complete | `boolean \| undefined` | 否 | false |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### AgentMailroom
@@ -3052,9 +3436,12 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | items | `MailroomItem[]` | 是 | 未在参数解构处设置 |
-| teams | `{ id: string; name: string; }[]` | 是 | 未在参数解构处设置 |
+| teams | `{ id: string; name: string; additionalCount?: number; }[]` | 是 | 未在参数解构处设置 |
+| controls | `ReactNode` | 否 | 未在参数解构处设置 |
+| onInspectChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | movedId | `string \| undefined` | 否 | 未在参数解构处设置 |
 | onAssign | `((itemId: string, teamId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3066,8 +3453,10 @@
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
 | root | `OrgPerson` | 是 | 未在参数解构处设置 |
+| onInspectChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onResolve | `((agentId: string, reply?: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onEscalate | `((agentId: string, ownerId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3078,13 +3467,21 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
+| motion | `"auto" \| "none" \| undefined` | 否 | "auto" |
+| phase | `"queued" \| "review" \| "routing" \| "routed" \| undefined` | 否 | "routed" |
+| controls | `ReactNode` | 否 | 未在参数解构处设置 |
+| onInspectChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | count | `number` | 是 | 未在参数解构处设置 |
-| request | `{ id: string; subject: string; sender: string; body: string; }` | 是 | 未在参数解构处设置 |
+| request | `RequestCard` | 是 | 未在参数解构处设置 |
+| history | `(RequestCard & { destination: string; confidence: number; reason?: string; processing?: boolean; })[] \| undefined` | 否 | [] |
+| onReroute | `((requestId: string, agentId: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| assignedTo | `string \| undefined` | 否 | 未在参数解构处设置 |
+| layout | `"lanes" \| "columns" \| undefined` | 否 | "lanes" |
 | model | `string` | 是 | 未在参数解构处设置 |
 | confidence | `number` | 是 | 未在参数解构处设置 |
 | threshold | `number \| undefined` | 否 | 0.8 |
 | destination | `string \| undefined` | 否 | 未在参数解构处设置 |
-| agents | `{ id: string; name: string; model: string; queue: number; activity: string; score?: number; reason?: string; }[]` | 是 | 未在参数解构处设置 |
+| agents | `{ id: string; name: string; model: string; queue: number; activity: string; working?: boolean; score?: number; reason?: string; }[]` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3098,8 +3495,14 @@
 | avatar | `ReactNode` | 否 | 未在参数解构处设置 |
 | prompt | `string` | 是 | 未在参数解构处设置 |
 | assistant | `string` | 是 | 未在参数解构处设置 |
+| subtitle | `string \| undefined` | 否 | 未在参数解构处设置 |
+| model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| approvalPolicy | `string \| undefined` | 否 | 未在参数解构处设置 |
+| startedAt | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onInspectChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `"auto" \| "none" \| undefined` | 否 | 未在参数解构处设置 |
 | files | `{ name: string; detail: string; }[]` | 是 | 未在参数解构处设置 |
-| tools | `{ id: string; icon?: ReactNode; name: string; scope: string; activity: string; }[]` | 是 | 未在参数解构处设置 |
+| tools | `{ id: string; icon?: ReactNode; name: string; scope: string; activity: string; when?: string; }[]` | 是 | 未在参数解构处设置 |
 | steps | `{ label: string; toolId?: string; file?: string; }[]` | 是 | 未在参数解构处设置 |
 | complete | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
@@ -3114,8 +3517,12 @@
 | members | `{ id: string; name: string; icon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
 | messages | `CollaborationMessage[]` | 是 | 未在参数解构处设置 |
 | live | `boolean \| undefined` | 否 | 未在参数解构处设置 |
-| onSend | `((recipient: string, body: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| self | `string \| undefined` | 否 | "me" |
+| maxHeight | `number \| undefined` | 否 | 500 |
+| broadcast | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onSend | `((recipient: string, body: string, replyTo?: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### DelegateBoard
@@ -3127,6 +3534,8 @@
 | tasks | `DelegateTask[]` | 是 | 未在参数解构处设置 |
 | agents | `{ id: string; name: string; model: string; perMinute: number; icon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
 | startMinute | `number` | 是 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
+| actions | `ReactNode` | 否 | 未在参数解构处设置 |
 | onChange | `(tasks: DelegateTask[]) => void` | 是 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
@@ -3138,12 +3547,158 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
-| tasks | `{ id: string; label: string; state: keyof typeof colors; }[]` | 是 | 未在参数解构处设置 |
+| tasks | `{ id: string; label: string; state: State; meta?: string; result?: string; }[]` | 是 | 未在参数解构处设置 |
 | cost | `number` | 是 | 未在参数解构处设置 |
 | secondsLeft | `number \| undefined` | 否 | 未在参数解构处设置 |
+| elapsedSeconds | `number \| undefined` | 否 | 未在参数解构处设置 |
 | onRetry | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| paused | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### AgentIsland
+
+源码：`core/src/components/ui/agent/agent-island.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| name | `string` | 是 | 未在参数解构处设置 |
+| label | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| steps | `{ id: string; label: string; detail?: string; icon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
+| status | `"error" \| "done" \| "stopped" \| "working" \| "paused" \| undefined` | 否 | "working" |
+| elapsed | `number \| undefined` | 否 | 未在参数解构处设置 |
+| progress | `number \| undefined` | 否 | 未在参数解构处设置 |
+| summary | `string \| undefined` | 否 | 未在参数解构处设置 |
+| open | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultOpen | `boolean \| undefined` | 否 | false |
+| onOpenChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onPauseChange | `((paused: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onStop | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### CacheFlow
+
+源码：`core/src/components/ui/agent/cache-flow.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| title | `string` | 是 | 未在参数解构处设置 |
+| subtitle | `string \| undefined` | 否 | 未在参数解构处设置 |
+| ranges | `{ id: string; label: string; description: string; previousHitRate?: number; sources: { id: string; label: string; icon?: ReactNode; rate: number; hitRate: number; }[]; models: { id: string; label: string; share: number; errorRate: number; }[]; }[]` | 是 | 未在参数解构处设置 |
+| range | `string \| undefined` | 否 | 未在参数解构处设置 |
+| defaultRange | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onRangeChange | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### ConfidenceGate
+
+源码：`core/src/components/ui/agent/confidence-gate.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| decisions | `(RoutingInput & { score: number; correct?: boolean; })[]` | 是 | 未在参数解构处设置 |
+| agent | `{ name: string; description: string; }` | 是 | 未在参数解构处设置 |
+| threshold | `number \| undefined` | 否 | 未在参数解构处设置 |
+| defaultThreshold | `number \| undefined` | 否 | 0.85 |
+| min | `number \| undefined` | 否 | 0.5 |
+| onThresholdChange | `((value: number) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| window | `number \| undefined` | 否 | 80 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### MailCompose
+
+源码：`core/src/components/ui/agent/mail-compose.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| from | `MailPerson` | 是 | 未在参数解构处设置 |
+| to | `MailPerson[]` | 是 | 未在参数解构处设置 |
+| contacts | `MailPerson[] \| undefined` | 否 | [] |
+| subject | `string` | 是 | 未在参数解构处设置 |
+| lines | `MailSegment[][]` | 是 | 未在参数解构处设置 |
+| writing | `boolean \| undefined` | 否 | false |
+| speed | `number \| undefined` | 否 | 26 |
+| activity | `string \| undefined` | 否 | 未在参数解构处设置 |
+| models | `string[] \| undefined` | 否 | [] |
+| model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onModelChange | `((name: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onDraft | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onPrompt | `((prompt: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onWritten | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onChange | `((draft: MailDraft) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onRecipientsChange | `((to: MailPerson[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onAttach | `((files: File[]) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onSend | `((mail: MailDraft & { to: MailPerson[]; model?: string; files: File[]; }) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onDiscard | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### ModelCascade
+
+源码：`core/src/components/ui/agent/model-cascade.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| tiers | `{ id: string; name: string; description: string; latencyMs: number; costPer1k: number; human?: boolean; }[]` | 是 | 未在参数解构处设置 |
+| requests | `(RoutingInput & { tier: string; })[]` | 是 | 未在参数解构处设置 |
+| pending | `(RoutingInput & { tier?: string; }) \| undefined` | 否 | 未在参数解构处设置 |
+| modelCostsOnly | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| preview | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| baseline | `string \| undefined` | 否 | 未在参数解构处设置 |
+| window | `number \| undefined` | 否 | 120 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### AgentTaskCard
+
+源码：`core/src/components/ui/agent/agent-task-card.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| title | `string` | 是 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
+| color | `string \| undefined` | 否 | "var(--fg-black)" |
+| subtasks | `AgentTaskStep[]` | 是 | 未在参数解构处设置 |
+| agents | `AgentTaskMember[] \| undefined` | 否 | [] |
+| priority | `"high" \| "low" \| "medium" \| "urgent" \| undefined` | 否 | "medium" |
+| runtime | `number \| undefined` | 否 | 未在参数解构处设置 |
+| status | `"done" \| "todo" \| "in-progress" \| "in-review" \| undefined` | 否 | "todo" |
+| menu | `{ id: string; label: string; danger?: boolean; onSelect?: () => void; }[] \| undefined` | 否 | 未在参数解构处设置 |
+| open | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultOpen | `boolean \| undefined` | 否 | false |
+| onOpenChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### AgentSwimlaneCard
+
+源码：`core/src/components/ui/agent/agent-swimlane-card.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| color | `string \| undefined` | 否 | colors[0] |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+| title | `string` | 是 | 未在参数解构处设置 |
+| menu | `{ id: string; label: string; danger?: boolean; onSelect?: () => void; }[] \| undefined` | 否 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
+| open | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| priority | `"high" \| "low" \| "medium" \| "urgent" \| undefined` | 否 | "medium" |
+| runtime | `number \| undefined` | 否 | 0 |
+| defaultOpen | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onOpenChange | `((open: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
+| agents | `AgentTaskMember[]` | 是 | 未在参数解构处设置 |
+| steps | `SwimlaneStep[]` | 是 | 未在参数解构处设置 |
+| span | `number \| undefined` | 否 | 18 |
 
 ### HandoffRelay
 
@@ -3152,9 +3707,13 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
-| agents | `{ id: string; name: string; role: string; mark: string; }[]` | 是 | 未在参数解构处设置 |
-| events | `{ agentId: string; label: string; seconds: number; cost: number; }[]` | 是 | 未在参数解构处设置 |
-| intervalMs | `number \| undefined` | 否 | 1400 |
+| agents | `{ id: string; name: string; role: string; mark: string; model?: string; activity?: string; tools?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
+| events | `{ agentId: string; label: string; seconds: number; cost: number; icon?: ReactNode; note?: string; }[]` | 是 | 未在参数解构处设置 |
+| intervalMs | `number \| undefined` | 否 | 未在参数解构处设置 |
+| autoPlay | `boolean \| undefined` | 否 | false |
+| result | `string \| undefined` | 否 | 未在参数解构处设置 |
+| loop | `boolean \| undefined` | 否 | false |
+| previewAt | `number \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3165,9 +3724,11 @@
 | 参数 | 类型 | 是否必填 | 源码默认值 |
 |---|---|---|---|
 | title | `string` | 是 | 未在参数解构处设置 |
-| lanes | `{ id: string; name: string; role: string; }[]` | 是 | 未在参数解构处设置 |
+| lanes | `{ id: string; name: string; role: string; kind?: "person" \| "agent" \| "tool"; icon?: ReactNode; }[]` | 是 | 未在参数解构处设置 |
 | steps | `HandoffStep[]` | 是 | 未在参数解构处设置 |
 | onDecision | `((id: string, approve: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| endLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3185,6 +3746,28 @@
 | webSearch | `boolean \| undefined` | 否 | 未在参数解构处设置 |
 | onWebSearchChange | `((enabled: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| className | `string \| undefined` | 否 | 未在参数解构处设置 |
+
+### HandoffRequest
+
+源码：`core/src/components/ui/agent/handoff-request.tsx`。
+
+| 参数 | 类型 | 是否必填 | 源码默认值 |
+|---|---|---|---|
+| customer | `string` | 是 | 未在参数解构处设置 |
+| topic | `string \| undefined` | 否 | 未在参数解构处设置 |
+| icon | `ReactNode` | 否 | 未在参数解构处设置 |
+| ticket | `string \| number \| undefined` | 否 | 未在参数解构处设置 |
+| channel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| channelIcon | `ReactNode` | 否 | 未在参数解构处设置 |
+| waitingSince | `number \| Date \| undefined` | 否 | 未在参数解构处设置 |
+| previewAt | `number \| undefined` | 否 | 未在参数解构处设置 |
+| agents | `HandoffAgent[] \| undefined` | 否 | 未在参数解构处设置 |
+| taken | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| defaultTaken | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onTakeOver | `(() => void \| Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
+| onHandBack | `(() => void \| Promise<void>) \| undefined` | 否 | 未在参数解构处设置 |
+| locale | `AgentLocale \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### PromptHistory
@@ -3210,7 +3793,10 @@
 | services | `IntegrationService[]` | 是 | 未在参数解构处设置 |
 | onToggle | `(id: string, connected: boolean) => void` | 是 | 未在参数解构处设置 |
 | onExplore | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onNavigate | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | host | `string \| undefined` | 否 | "AideUI" |
+| hostIcon | `ReactNode` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3223,10 +3809,13 @@
 | name | `string` | 是 | 未在参数解构处设置 |
 | icon | `ReactNode` | 否 | 未在参数解构处设置 |
 | connectedAt | `string` | 是 | 未在参数解构处设置 |
+| count | `number \| undefined` | 否 | 未在参数解构处设置 |
 | saved | `IntegrationConfig` | 是 | 未在参数解构处设置 |
 | timezones | `string[]` | 是 | 未在参数解构处设置 |
+| timezoneLabels | `Record<string, string> \| undefined` | 否 | 未在参数解构处设置 |
 | onSave | `(config: IntegrationConfig, replacementKey?: string) => void` | 是 | 未在参数解构处设置 |
 | onGenerate | `(() => string) \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3243,6 +3832,17 @@
 | note | `string` | 是 | 未在参数解构处设置 |
 | transferred | `boolean` | 是 | 未在参数解构处设置 |
 | agent | `string \| undefined` | 否 | 未在参数解构处设置 |
+| model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| initialTokens | `number \| undefined` | 否 | 0 |
+| noteTokens | `number \| undefined` | 否 | 0 |
+| writingNote | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| readingNote | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| usage | `readonly [number, number] \| undefined` | 否 | 未在参数解构处设置 |
+| warnAt | `number \| undefined` | 否 | .8 |
+| motion | `MotionPreference \| undefined` | 否 | "auto" |
+| paused | `boolean \| undefined` | 否 | 未在参数解构处设置 |
+| onTogglePause | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
+| onReplay | `(() => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3261,6 +3861,11 @@
 | onInterrupt | `(text: string, queuedId?: string) => void` | 是 | 未在参数解构处设置 |
 | onRemove | `(id: string) => void` | 是 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
+| model | `string \| undefined` | 否 | 未在参数解构处设置 |
+| elapsedMs | `number \| undefined` | 否 | 未在参数解构处设置 |
+| motion | `"auto" \| "none" \| undefined` | 否 | 未在参数解构处设置 |
+| placeholder | `string \| undefined` | 否 | 未在参数解构处设置 |
+| onDraftChange | `((draft: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
@@ -3274,6 +3879,7 @@
 | today | `string` | 是 | 未在参数解构处设置 |
 | title | `ReactNode` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
+| motion | `MotionPreference \| undefined` | 否 | 未在参数解构处设置 |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |
 
 ### PlanVsActual
@@ -3333,6 +3939,7 @@
 | disabled | `boolean \| undefined` | 否 | false |
 | placeholder | `string \| undefined` | 否 | 未在参数解构处设置 |
 | quickActions | `ChatInputBarQuickAction[] \| undefined` | 否 | [] |
+| defaultQuickActionsOpen | `boolean \| undefined` | 否 | true |
 | hasMessages | `boolean \| undefined` | 否 | false |
 | keepOnSend | `boolean \| undefined` | 否 | false |
 | restoreOnError | `boolean \| undefined` | 否 | true |
@@ -3426,6 +4033,7 @@
 | onDelete | `((id: string) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onPin | `((id: string, pinned: boolean) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | searchAfter | `number \| undefined` | 否 | 8 |
+| standalone | `boolean \| undefined` | 否 | false |
 | now | `number \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | motion | `MotionPreference \| undefined` | 否 | "auto" |
@@ -3442,6 +4050,8 @@
 | onApply | `((text: string, decisions: Record<string, InlineDiffDecision>) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | onDecisionsChange | `((decisions: Record<string, InlineDiffDecision>) => void) \| undefined` | 否 | 未在参数解构处设置 |
 | applyLabel | `string \| undefined` | 否 | 未在参数解构处设置 |
+| defaultOpenId | `string \| undefined` | 否 | 未在参数解构处设置 |
+| previewDecisions | `readonly ("accepted" \| "rejected")[] \| undefined` | 否 | 未在参数解构处设置 |
 | locale | `AgentLocale \| undefined` | 否 | "zh" |
 | size | `"md" \| "sm" \| undefined` | 否 | "md" |
 | className | `string \| undefined` | 否 | 未在参数解构处设置 |

@@ -6,12 +6,16 @@
 ## GuardrailFunnel (value)
 
 ```ts
-({ ranges, onAllowOnce, title, locale, className }: GuardrailFunnelProps) => JSX.Element
+({ ranges, onAllowOnce, title, agent, status, motion, defaultRange, locale, className }: GuardrailFunnelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `ranges` | 是 | `GuardrailRange[]` |  |
+| `agent` | 否 | `string \| undefined` |  |
+| `status` | 否 | `ReactNode` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `defaultRange` | 否 | `string \| undefined` |  |
 | `onAllowOnce` | 否 | `((requestId: string) => Promise<void>) \| undefined` | Only exposed for eligible denied tool calls. The host authorizes and consumes the grant. |
 | `title` | 否 | `ReactNode` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
@@ -22,6 +26,10 @@
 ```ts
 export type GuardrailFunnelProps = {
   ranges: GuardrailRange[];
+  agent?: string;
+  status?: ReactNode;
+  motion?: MotionPreference;
+  defaultRange?: string;
   /** Only exposed for eligible denied tool calls. The host authorizes and consumes the grant. */
   onAllowOnce?: (requestId: string) => Promise<void>;
   title?: ReactNode;
@@ -34,6 +42,8 @@ export type GuardrailFunnelProps = {
 
 ```ts
 export type GuardrailRange = {
+  channels?: Breakdown[];
+  delivery?: Breakdown[];
   id: string;
   label: string;
   requests: number;
@@ -48,8 +58,14 @@ export type GuardrailSample = {
   /** Stable request ID shared by overlapping time ranges. */
   id: string;
   summary: string;
+  /** Literal fragment to mark in the summary. */
+  highlight?: string;
+  icon?: ReactNode;
   reason: string;
+  time?: string;
   allowOnce?: boolean;
+  /** Separate review action for blocked input or output. Never uses the tool grant callback. */
+  review?: { label: string; accepted: string; onConfirm: (id: string) => Promise<void> };
 };
 ```
 
@@ -63,5 +79,6 @@ export type GuardrailStage = {
   /** Redacted requests continue through the funnel. */
   affected: number;
   samples: GuardrailSample[];
+  hint?: string;
 };
 ```

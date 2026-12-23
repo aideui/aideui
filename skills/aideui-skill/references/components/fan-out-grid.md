@@ -6,16 +6,19 @@
 ## FanOutGrid (value)
 
 ```ts
-({ title, tasks, cost, secondsLeft, onRetry, locale, className }: FanOutGridProps) => JSX.Element
+({ title, tasks, cost, secondsLeft, elapsedSeconds, onRetry, paused, motion, locale, className }: FanOutGridProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `string` |  |
-| `tasks` | 是 | `{ id: string; label: string; state: keyof typeof colors; }[]` |  |
+| `tasks` | 是 | `{ id: string; label: string; state: State; meta?: string; result?: string; }[]` |  |
 | `cost` | 是 | `number` |  |
 | `secondsLeft` | 否 | `number \| undefined` |  |
+| `elapsedSeconds` | 否 | `number \| undefined` |  |
 | `onRetry` | 否 | `((id: string) => void) \| undefined` |  |
+| `paused` | 否 | `boolean \| undefined` | Pause the activity sheen while retaining interaction feedback. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -24,10 +27,14 @@
 ```ts
 export type FanOutGridProps = {
   title: string;
-  tasks: { id: string; label: string; state: keyof typeof colors }[];
+  tasks: { id: string; label: string; state: State; meta?: string; result?: string }[];
   cost: number;
   secondsLeft?: number;
+  elapsedSeconds?: number;
   onRetry?: (id: string) => void;
+  /** Pause the activity sheen while retaining interaction feedback. */
+  paused?: boolean;
+  motion?: MotionPreference;
   locale?: AgentLocale;
   className?: string;
 };

@@ -6,7 +6,7 @@
 ## BlockedOnYou (value)
 
 ```ts
-({ title, lanes, blocks, now, windowMs, startMinute, onApprove, busy, locale, className }: BlockedOnYouProps) => JSX.Element
+({ title, lanes, blocks, now, windowMs, startMinute, onApprove, busy, locale, motion, className }: BlockedOnYouProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -17,9 +17,10 @@
 | `now` | 是 | `number` | Elapsed milliseconds, updated by the host. |
 | `windowMs` | 否 | `number \| undefined` | Visible range in milliseconds, including future space. |
 | `startMinute` | 否 | `number \| undefined` | Minute of day at the left edge, e.g. 540 for 09:00. |
-| `onApprove` | 是 | `(id: string) => void` | Record the end time on the matching waiting block after approval succeeds. |
+| `onApprove` | 否 | `((id: string) => void) \| undefined` | Record the end time on the matching waiting block after approval succeeds. |
 | `busy` | 否 | `boolean \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## BlockedOnYouProps (type)
@@ -37,9 +38,10 @@ export type BlockedOnYouProps = {
   /** Minute of day at the left edge, e.g. 540 for 09:00. */
   startMinute?: number;
   /** Record the end time on the matching waiting block after approval succeeds. */
-  onApprove: (id: string) => void;
+  onApprove?: (id: string) => void;
   busy?: boolean;
   locale?: AgentLocale;
+  motion?: MotionPreference;
   className?: string;
 };
 ```

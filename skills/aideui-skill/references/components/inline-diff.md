@@ -6,7 +6,7 @@
 ## InlineDiff (value)
 
 ```ts
-({ segments, title, onApply, onDecisionsChange, applyLabel, locale, size, className }: InlineDiffProps) => JSX.Element
+({ segments, title, onApply, onDecisionsChange, applyLabel, defaultOpenId, previewDecisions, locale, size, className }: InlineDiffProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -16,6 +16,8 @@
 | `onApply` | 否 | `((text: string, decisions: Record<string, InlineDiffDecision>) => void) \| undefined` | Called with the text that results from the current decisions. |
 | `onDecisionsChange` | 否 | `((decisions: Record<string, InlineDiffDecision>) => void) \| undefined` |  |
 | `applyLabel` | 否 | `string \| undefined` |  |
+| `defaultOpenId` | 否 | `string \| undefined` | Show one suggestion's actions on mount without moving keyboard focus. |
+| `previewDecisions` | 否 | `readonly ("accepted" \| "rejected")[] \| undefined` | Optional demonstration sequence. Stops on interaction and never calls change or apply callbacks. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `size` | 否 | `"md" \| "sm" \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -36,6 +38,10 @@ export type InlineDiffProps = {
   onApply?: (text: string, decisions: Record<string, InlineDiffDecision>) => void;
   onDecisionsChange?: (decisions: Record<string, InlineDiffDecision>) => void;
   applyLabel?: string;
+  /** Show one suggestion's actions on mount without moving keyboard focus. */
+  defaultOpenId?: string;
+  /** Optional demonstration sequence. Stops on interaction and never calls change or apply callbacks. */
+  previewDecisions?: readonly ("accepted" | "rejected")[];
   locale?: AgentLocale;
   size?: "md" | "sm";
   className?: string;

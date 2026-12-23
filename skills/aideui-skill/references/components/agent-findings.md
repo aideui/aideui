@@ -6,7 +6,7 @@
 ## AgentCheck (type)
 
 ```ts
-export type AgentCheck = { id: string; name: string; task: string; completed: number; total: number };
+export type AgentCheck = { id: string; name: string; task: string; completed: number; total: number; icon?: ReactNode; model?: string };
 ```
 
 ## AgentFinding (type)
@@ -25,31 +25,39 @@ export type AgentFinding = {
 ## AgentFindings (value)
 
 ```ts
-({ agents, findings, limit, locale, className }: AgentFindingsProps) => JSX.Element
+({ agents, findings, title, onOpen, limit, locale, motion, className }: AgentFindingsProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `agents` | 是 | `AgentCheck[]` |  |
+| `title` | 否 | `string \| undefined` |  |
+| `onOpen` | 否 | `((finding: AgentFinding) => void) \| undefined` | Receive the opened finding in place of the default detail dialog. |
 | `findings` | 是 | `AgentFinding[]` | Newest first. Counts include findings outside the visible feed. |
 | `limit` | 否 | `number \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 
 ## AgentFindingsProps (type)
 
 ```ts
 export type AgentFindingsProps = {
   agents: AgentCheck[];
+  title?: string;
+  /** Receive the opened finding in place of the default detail dialog. */
+  onOpen?: (finding: AgentFinding) => void;
   /** Newest first. Counts include findings outside the visible feed. */
   findings: AgentFinding[];
   limit?: number;
   locale?: AgentLocale;
   className?: string;
+  motion?: MotionPreference;
 };
 ```
 
 ## 选型
 
-- 汇总多位助手的检查进度、告警和最新发现。
-- 按时间倒序传入发现，列表显示上限不影响告警总数。
+- 多位助手同时检查同一个项目时，先看总进度和严重告警，再选择助手查看对应的发现。
+- 按时间从新到旧传入 `findings`，用 `agentId` 关联检查助手。`limit` 只控制显示条数，筛选不会改变全部告警的统计。
+- 默认点击发现会打开详情。若需要跳转到代码或自定义处理流程，传入 `onOpen`。

@@ -6,7 +6,7 @@
 ## ContextCompaction (value)
 
 ```ts
-({ title, items, limit, threshold, compacting, onCompact, locale, className }: ContextCompactionProps) => JSX.Element
+({ title, model, items, limit, threshold, rows, motion, compacting, onCompact, onReplay, locale, className }: ContextCompactionProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -15,7 +15,11 @@
 | `items` | 是 | `ContextSlice[]` |  |
 | `limit` | 是 | `number` |  |
 | `threshold` | 是 | `number` | Token count at which the host starts automatic compaction. |
-| `compacting` | 否 | `boolean \| undefined` |  |
+| `compacting` | 否 | `boolean \| string[] \| undefined` |  |
+| `model` | 否 | `string \| undefined` |  |
+| `rows` | 否 | `number \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
+| `onReplay` | 否 | `(() => void) \| undefined` |  |
 | `onCompact` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -29,7 +33,11 @@ export type ContextCompactionProps = {
   limit: number;
   /** Token count at which the host starts automatic compaction. */
   threshold: number;
-  compacting?: boolean;
+  compacting?: boolean | string[];
+  model?: string;
+  rows?: number;
+  motion?: "auto" | "none";
+  onReplay?: () => void;
   onCompact?: () => void;
   locale?: AgentLocale;
   className?: string;
@@ -39,7 +47,7 @@ export type ContextCompactionProps = {
 ## ContextMap (value)
 
 ```ts
-({ agents, value, onChange, onRemove, locale, className }: ContextMapProps) => JSX.Element | null
+({ agents, value, onChange, onRemove, onCompact, onReset, individual, compacting, locale, className }: ContextMapProps) => JSX.Element | null
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -47,6 +55,10 @@ export type ContextCompactionProps = {
 | `agents` | 是 | `ContextMapAgent[]` |  |
 | `value` | 是 | `string` |  |
 | `onChange` | 是 | `(agentId: string) => void` |  |
+| `individual` | 否 | `boolean \| undefined` |  |
+| `compacting` | 否 | `boolean \| undefined` |  |
+| `onCompact` | 否 | `(() => void) \| undefined` |  |
+| `onReset` | 否 | `(() => void) \| undefined` |  |
 | `onRemove` | 否 | `((agentId: string, segmentId: string) => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
@@ -54,7 +66,7 @@ export type ContextCompactionProps = {
 ## ContextMapAgent (type)
 
 ```ts
-export type ContextMapAgent = { id: string; name: string; limit: number; segments: ContextSegment[] };
+export type ContextMapAgent = { id: string; name: string; limit: number; segments: ContextSegment[]; before?: ContextSegment[] };
 ```
 
 ## ContextMapProps (type)
@@ -64,6 +76,10 @@ export type ContextMapProps = {
   agents: ContextMapAgent[];
   value: string;
   onChange: (agentId: string) => void;
+  individual?: boolean;
+  compacting?: boolean;
+  onCompact?: () => void;
+  onReset?: () => void;
   onRemove?: (agentId: string, segmentId: string) => void;
   locale?: AgentLocale;
   className?: string;
@@ -74,6 +90,11 @@ export type ContextMapProps = {
 
 ```ts
 export type ContextSlice = Omit<ContextSegment, "kind"> & {
-  kind: ContextSegmentKind | "user" | "assistant" | "summary";
+  kind: ContextSegmentKind | "user" | "assistant" | "summary" | "tool";
+  apps?: string[];
+  appActions?: ToolAction[];
+  action?: ToolAction;
+  before?: number;
+  count?: number;
 };
 ```

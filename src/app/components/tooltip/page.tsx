@@ -6,7 +6,7 @@ import { PageHeading, Section, SubSection } from "../_shared";
 import { ApiBlock, DocExample, ExampleGrid } from "../_doc-blocks";
 import { CodeBlock, type ApiTableRow } from "../_api-table";
 import {
-  MagniferLinear, ShareLinear, PenLinear, CopyLinear, LikeLinear, RestartCircleLinear, MenuDotsLinear,
+  MagniferLinear, ShareLinear, FilterLinear, PinLinear, PenLinear, CopyLinear, LikeLinear, RestartCircleLinear, MenuDotsLinear,
   InfoCircleBoldDuotone,
   DangerCircleBoldDuotone,
 } from "@aideui/core/icons";
@@ -21,35 +21,38 @@ const CODE_IMPORT = `import { Tooltip, TooltipBubble, TooltipAnchor, PreviewCard
 const CODE_TOOLBAR = `"use client";
 import { useState } from "react";
 import { Tooltip, TooltipGroup } from "@aideui/core";
-import { MagniferLinear, ShareLinear, PenLinear, CopyLinear, LikeLinear, RestartCircleLinear, MenuDotsLinear } from "@aideui/core/icons";
+import { MagniferLinear, ShareLinear, FilterLinear, PinLinear, PenLinear, CopyLinear, LikeLinear, RestartCircleLinear, MenuDotsLinear } from "@aideui/core/icons";
 
 export default function RunToolsDemo() {
   const [action, setAction] = useState("");
   const tools = [
     { label: "搜索运行记录", Icon: MagniferLinear, shortcut: "⌘K" },
-    { label: "编辑任务", Icon: PenLinear, shortcut: "⌘E" },
+    { label: "筛选记录", Icon: FilterLinear },
+    { label: "置顶任务", Icon: PinLinear },
     { label: "分享摘要", Icon: ShareLinear },
     { label: "复制回答", Icon: CopyLinear, shortcut: "⌘C" },
     { label: "有帮助", Icon: LikeLinear },
     { label: "重新生成", Icon: RestartCircleLinear },
     { label: "更多操作", Icon: MenuDotsLinear },
+    { label: "编辑任务", Icon: PenLinear, shortcut: "⌘E" },
   ];
-  const renderTool = ({ label, Icon, shortcut }: typeof tools[number]) =>
-    <Tooltip key={label} content={label} shortcut={shortcut}>
+  const renderTool = ({ label, Icon, shortcut }: typeof tools[number], header: boolean) => (
+    <Tooltip key={label} content={label} shortcut={shortcut} position={header ? "bottom" : "top"}>
       <button type="button" aria-label={label} onClick={() => setAction(label)}
-        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-grey-800 hover:bg-fg-grey-100">
-        <Icon />
+        className={header ? "inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-grey-700 ring-1 ring-fg-grey-200 hover:bg-fg-grey-100" : "inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-fg-grey-700 hover:bg-fg-grey-100"}>
+        <Icon size={15} />
       </button>
-    </Tooltip>;
+    </Tooltip>
+  );
   return <TooltipGroup delay={250} warmWindow={300}>
-    <div className="w-full max-w-96 overflow-hidden rounded-2xl border border-fg-grey-200 bg-background p-3 text-sm text-fg-black">
-      <div className="flex items-center gap-1 border-b border-fg-grey-200 pb-2">
-        <strong className="min-w-0 flex-1 truncate">汇总上周的客户支持工单</strong>
-        {tools.slice(0, 3).map(renderTool)}
+    <div className="w-full max-w-[400px] rounded-[10px] bg-background pb-3 text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+      <div className="flex min-h-[52px] items-center gap-1.5 border-b border-fg-grey-100 pr-3 pl-4">
+        <strong className="min-w-0 flex-1 truncate font-medium">汇总上周的客户支持工单</strong>
+        {tools.slice(0, 4).map(tool => renderTool(tool, true))}
       </div>
-      <p className="py-3">已汇总 14 条工单，其中 3 条提到导出超时。我整理了回复草稿，并关联了计费接口的排查记录。</p>
-      <div className="flex gap-1">{tools.slice(3).map(renderTool)}</div>
-      <p role="status" className="text-xs text-fg-grey-800">{action && "演示操作 · " + action}</p>
+      <p className="px-4 pt-3 pb-2">已汇总 14 条工单，其中 3 条提到导出超时。我整理了回复草稿，并关联了计费接口的排查记录。</p>
+      <div className="flex gap-0.5 px-3.5">{tools.slice(4).map(tool => renderTool(tool, false))}</div>
+      <p role="status" className="px-4 text-xs text-fg-grey-800">{action && "演示操作 · " + action}</p>
     </div>
   </TooltipGroup>;
 }`;
@@ -58,29 +61,32 @@ function RunToolsDemo() {
   const [action, setAction] = useState("");
   const tools = [
     { label: "搜索运行记录", Icon: MagniferLinear, shortcut: "⌘K" },
-    { label: "编辑任务", Icon: PenLinear, shortcut: "⌘E" },
+    { label: "筛选记录", Icon: FilterLinear },
+    { label: "置顶任务", Icon: PinLinear },
     { label: "分享摘要", Icon: ShareLinear },
     { label: "复制回答", Icon: CopyLinear, shortcut: "⌘C" },
     { label: "有帮助", Icon: LikeLinear },
     { label: "重新生成", Icon: RestartCircleLinear },
     { label: "更多操作", Icon: MenuDotsLinear },
+    { label: "编辑任务", Icon: PenLinear, shortcut: "⌘E" },
   ];
-  const renderTool = ({ label, Icon, shortcut }: typeof tools[number]) =>
-    <Tooltip key={label} content={label} shortcut={shortcut}>
+  const renderTool = ({ label, Icon, shortcut }: typeof tools[number], header: boolean) => (
+    <Tooltip key={label} content={label} shortcut={shortcut} position={header ? "bottom" : "top"}>
       <button type="button" aria-label={label} onClick={() => setAction(label)}
-        className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-fg-grey-800 hover:bg-fg-grey-100">
-        <Icon />
+        className={header ? "inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-grey-700 ring-1 ring-fg-grey-200 hover:bg-fg-grey-100" : "inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-fg-grey-700 hover:bg-fg-grey-100"}>
+        <Icon size={15} />
       </button>
-    </Tooltip>;
+    </Tooltip>
+  );
   return <TooltipGroup delay={250} warmWindow={300}>
-    <div className="w-full max-w-96 overflow-hidden rounded-2xl border border-fg-grey-200 bg-background p-3 text-sm text-fg-black">
-      <div className="flex items-center gap-1 border-b border-fg-grey-200 pb-2">
-        <strong className="min-w-0 flex-1 truncate">汇总上周的客户支持工单</strong>
-        {tools.slice(0, 3).map(renderTool)}
+    <div className="w-full max-w-[400px] rounded-[10px] bg-background pb-3 text-[13px] leading-5 text-fg-black shadow-xs ring-1 ring-fg-grey-200">
+      <div className="flex min-h-[52px] items-center gap-1.5 border-b border-fg-grey-100 pr-3 pl-4">
+        <strong className="min-w-0 flex-1 truncate font-medium">汇总上周的客户支持工单</strong>
+        {tools.slice(0, 4).map(tool => renderTool(tool, true))}
       </div>
-      <p className="py-3">已汇总 14 条工单，其中 3 条提到导出超时。我整理了回复草稿，并关联了计费接口的排查记录。</p>
-      <div className="flex gap-1">{tools.slice(3).map(renderTool)}</div>
-      <p role="status" className="text-xs text-fg-grey-800">{action && "演示操作 · " + action}</p>
+      <p className="px-4 pt-3 pb-2">已汇总 14 条工单，其中 3 条提到导出超时。我整理了回复草稿，并关联了计费接口的排查记录。</p>
+      <div className="flex gap-0.5 px-3.5">{tools.slice(4).map(tool => renderTool(tool, false))}</div>
+      <p role="status" className="px-4 text-xs text-fg-grey-800">{action && "演示操作 · " + action}</p>
     </div>
   </TooltipGroup>;
 }

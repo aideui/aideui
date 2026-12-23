@@ -1,0 +1,11 @@
+/* Neutral preview canvas. Keep nested examples and the rest of the site on their own themes. */
+.stage {
+  background: var(--fg-grey-50);
+}
+
+:global([data-theme="dark"]) .stage {
+  --background: #1c1c1f;
+  --accent-foreground: var(--background);
+  background: #1f1f21;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%);
+}

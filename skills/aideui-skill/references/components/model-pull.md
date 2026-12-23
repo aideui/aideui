@@ -6,18 +6,22 @@
 ## ModelLayer (type)
 
 ```ts
-export type ModelLayer = { id: string; name: string; size: number; received: number };
+export type ModelLayer = { id: string; name: string; part?: string; icon?: ReactNode; size: number; received: number };
 ```
 
 ## ModelPull (value)
 
 ```ts
-({ title, layers, stage, bytesPerSecond, error, onRun, onRetry, locale, className }: ModelPullProps) => JSX.Element
+({ icon, verifiedLayers, loadPercent, motion, title, layers, stage, bytesPerSecond, error, onRun, onRetry, locale, className }: ModelPullProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `title` | 是 | `ReactNode` |  |
+| `icon` | 否 | `ReactNode` |  |
+| `verifiedLayers` | 否 | `number \| undefined` |  |
+| `loadPercent` | 否 | `number \| undefined` |  |
+| `motion` | 否 | `"auto" \| "none" \| undefined` |  |
 | `layers` | 是 | `ModelLayer[]` |  |
 | `stage` | 是 | `"idle" \| "failed" \| "ready" \| "pull" \| "verify" \| "load"` |  |
 | `bytesPerSecond` | 否 | `number \| undefined` |  |
@@ -32,6 +36,10 @@ export type ModelLayer = { id: string; name: string; size: number; received: num
 ```ts
 export type ModelPullProps = {
   title: ReactNode;
+  icon?: ReactNode;
+  verifiedLayers?: number;
+  loadPercent?: number;
+  motion?: "none" | "auto";
   layers: ModelLayer[];
   stage: "idle" | "pull" | "verify" | "load" | "ready" | "failed";
   bytesPerSecond?: number;

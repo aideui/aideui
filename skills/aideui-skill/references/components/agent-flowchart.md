@@ -6,7 +6,7 @@
 ## AgentFlowchart (value)
 
 ```ts
-({ locale, title, nodes, edges, selectedId: controlledId, onSelect, kindLabels, selectedLabel, nextLabel, className, }: { title?: string; locale?: "zh" | "en"; nodes: AgentFlowNode[]; edges?: AgentFlowEdge[]; selectedId?: string; onSelect?: (id: string) => void; kindLabels?: Partial<Record<AgentFlowNode["kind"], string>>; selectedLabel?: string; nextLabel?: string; className?: string; }) => JSX.Element
+({ locale, title, nodes, edges, selectedId: controlledId, onSelect, kindLabels, selectedLabel, nextLabel, action, note, renderInsert, motion, className, }: { title?: string; locale?: "zh" | "en"; nodes: AgentFlowNode[]; edges?: AgentFlowEdge[]; selectedId?: string; onSelect?: (id: string) => void; kindLabels?: Partial<Record<AgentFlowNode["kind"], string>>; selectedLabel?: string; nextLabel?: string; action?: ReactNode; note?: ReactNode; renderInsert?: (after: AgentFlowNode, before?: AgentFlowNode) => ReactNode; motion?: MotionPreference; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,6 +20,10 @@
 | `kindLabels` | 否 | `Partial<Record<AgentFlowKind, string>> \| undefined` |  |
 | `selectedLabel` | 否 | `string \| undefined` |  |
 | `nextLabel` | 否 | `string \| undefined` |  |
+| `action` | 否 | `ReactNode` | Optional controls alongside the workflow title. |
+| `note` | 否 | `ReactNode` | Optional run summary to display alongside the current selection. |
+| `renderInsert` | 否 | `((after: AgentFlowNode, before?: AgentFlowNode) => ReactNode) \| undefined` | An insertion control between two steps or at the end of a branch. |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
 ## AgentFlowEdge (type)
@@ -46,6 +50,12 @@ export type AgentFlowNode = {
   kind: AgentFlowKind;
   title: string;
   body?: string;
+  detail?: string;
+  icon?: ReactNode;
+  /** Terminal branch label. Put branch steps after the common sequence. */
+  branch?: string;
+  status?: "ready" | "running" | "passed" | "skipped";
+  elapsed?: string;
   x?: number;
   y?: number;
 };

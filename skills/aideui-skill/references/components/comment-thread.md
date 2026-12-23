@@ -6,18 +6,20 @@
 ## CommentsPanel (value)
 
 ```ts
-({ comments, onClose, onComment, onResolve, onRunEdit, locale, className }: CommentsPanelProps) => JSX.Element
+({ comments, title, onClose, onComment, onResolve, onRunEdit, onUndoEdit, locale, className }: CommentsPanelProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `comments` | 是 | `DiscussionComment[]` |  |
+| `title` | 否 | `string \| undefined` |  |
 | `onClose` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `onComment` | 是 | `(text: string) => void` |  |
 | `onResolve` | 是 | `(id: string, resolved: boolean) => void` |  |
 | `onRunEdit` | 是 | `(id: string, instruction: string) => void` | Only invoked on an explicit click, never on submission of a comment. |
+| `onUndoEdit` | 否 | `((id: string) => void) \| undefined` |  |
 
 ## CommentsPanelProps (type)
 
@@ -27,22 +29,26 @@ export type CommentsPanelProps = DiscussionProps & {
   onResolve: (id: string, resolved: boolean) => void;
   /** Only invoked on an explicit click, never on submission of a comment. */
   onRunEdit: (id: string, instruction: string) => void;
+  onUndoEdit?: (id: string) => void;
 };
 ```
 
 ## CommentThread (value)
 
 ```ts
-({ comments, assistant, onReply, onClose, locale, className }: CommentThreadProps) => JSX.Element
+({ comments, title, thinking, assistant, onReply, onClose, motion, locale, className }: CommentThreadProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
 |---|---|---|---|
 | `comments` | 是 | `DiscussionComment[]` |  |
+| `title` | 否 | `string \| undefined` |  |
 | `onClose` | 否 | `(() => void) \| undefined` |  |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 | `assistant` | 否 | `string \| undefined` | Mention handle without the leading |
+| `thinking` | 否 | `boolean \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
 | `onReply` | 是 | `(text: string, mentioned: boolean) => void` |  |
 
 ## CommentThreadProps (type)
@@ -51,6 +57,8 @@ export type CommentsPanelProps = DiscussionProps & {
 export type CommentThreadProps = DiscussionProps & {
   /** Mention handle without the leading @. */
   assistant?: string;
+  thinking?: boolean;
+  motion?: MotionPreference;
   onReply: (text: string, mentioned: boolean) => void;
 };
 ```
@@ -63,6 +71,9 @@ export type DiscussionComment = {
   author: string;
   text: string;
   time?: string;
+  /** ISO timestamp. Entries without one retain the supplied newest-first order. */
+  createdAt?: string;
+  avatar?: ReactNode;
   assistant?: boolean;
   details?: string;
   resolved?: boolean;

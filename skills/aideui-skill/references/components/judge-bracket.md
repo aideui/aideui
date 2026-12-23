@@ -6,13 +6,13 @@
 ## JudgeAnswer (type)
 
 ```ts
-export type JudgeAnswer = { id: string; name: string; answer: string };
+export type JudgeAnswer = { id: string; name: string; answer: string; icon?: ReactNode; meta?: string };
 ```
 
 ## JudgeBracket (value)
 
 ```ts
-({ title, answers, verdicts, locale, className }: JudgeBracketProps) => JSX.Element
+({ title, answers, verdicts, judging, onUse, locale, className }: JudgeBracketProps) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -20,6 +20,8 @@ export type JudgeAnswer = { id: string; name: string; answer: string };
 | `title` | 是 | `ReactNode` |  |
 | `answers` | 是 | `JudgeAnswer[]` |  |
 | `verdicts` | 是 | `JudgeVerdict[]` |  |
+| `judging` | 否 | `string \| undefined` | Name of the judge currently comparing the next undecided match. |
+| `onUse` | 否 | `((answer: JudgeAnswer) => void) \| undefined` | Explicitly select the winning answer in the final. |
 | `locale` | 否 | `AgentLocale \| undefined` |  |
 | `className` | 否 | `string \| undefined` |  |
 
@@ -30,6 +32,10 @@ export type JudgeBracketProps = {
   title: ReactNode;
   answers: JudgeAnswer[];
   verdicts: JudgeVerdict[];
+  /** Name of the judge currently comparing the next undecided match. */
+  judging?: string;
+  /** Explicitly select the winning answer in the final. */
+  onUse?: (answer: JudgeAnswer) => void;
   locale?: AgentLocale;
   className?: string;
 };
@@ -38,7 +44,7 @@ export type JudgeBracketProps = {
 ## JudgeVerdict (type)
 
 ```ts
-export type JudgeVerdict = { round: number; match: number; winner: string; reason: string };
+export type JudgeVerdict = { round: number; match: number; winner: string; reason: string; scores?: [number, number]; judge?: string };
 ```
 
 ## 选型

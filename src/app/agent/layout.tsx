@@ -8,7 +8,7 @@ export default function AgentLayout({ children }: { children: ReactNode }) {
       <SiteHeader />
       <div className="mx-auto flex w-full max-w-[1440px] flex-1">
         <AgentNav />
-        <main className="min-w-0 flex-1 px-8 py-10 lg:px-12">
+        <main className="min-w-0 flex-1 bg-background px-4 py-9 sm:px-7 lg:my-2 lg:mr-2 lg:rounded-[18px] lg:border lg:border-fg-grey-200">
           <article className="mx-auto flex w-full max-w-5xl flex-col gap-10 [&>*]:min-w-0 [&>*]:max-w-full">{children}</article>
         </main>
       </div>

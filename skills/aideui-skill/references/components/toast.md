@@ -14,13 +14,13 @@ export interface ToastApi {
 ## ToastOptions (type)
 
 ```ts
-export interface ToastOptions { title: string; description?: string; /** Milliseconds; 0 keeps the notification until dismissed. */ duration?: number; status?: "loading" | "success" | "error"; action?: { label: string; onClick: () => void }; }
+export interface ToastOptions { title: string; icon?: ReactNode; description?: string; /** Milliseconds; 0 keeps the notification until dismissed. */ duration?: number; status?: "loading" | "success" | "error"; action?: { label: string; onClick: () => void }; }
 ```
 
 ## ToastProvider (value)
 
 ```ts
-({ children, motion, locale, stacked }: { children: ReactNode; motion?: MotionPreference; locale?: "zh" | "en"; stacked?: boolean; }) => JSX.Element
+({ children, motion, locale, stacked, inline }: { children: ReactNode; motion?: MotionPreference; locale?: "zh" | "en"; stacked?: boolean; inline?: boolean; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -29,6 +29,7 @@ export interface ToastOptions { title: string; description?: string; /** Millise
 | `motion` | 否 | `MotionPreference \| undefined` |  |
 | `locale` | 否 | `"zh" \| "en" \| undefined` |  |
 | `stacked` | 否 | `boolean \| undefined` |  |
+| `inline` | 否 | `boolean \| undefined` | Place the notification stack below the children instead of using a global portal. |
 
 ## useToast (value)
 

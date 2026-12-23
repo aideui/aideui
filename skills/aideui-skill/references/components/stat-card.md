@@ -6,7 +6,7 @@
 ## StatCard (value)
 
 ```ts
-({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, lowerIsBetter, chart, chartPosition, href, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" | "beside"; href?: string; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
+({ title, value, animateValue, locale, numberFormat, motion, trend, trendDirection, lowerIsBetter, chart, chartPosition, layout, href, subtitle, theme, size, icon, badgeVariant, action, onKebabClick, density, width, className, }: { title: string; value: ReactNode; animateValue?: boolean; locale?: string; numberFormat?: Intl.NumberFormatOptions; motion?: MotionPreference; trend?: string; trendDirection?: TrendDirection; lowerIsBetter?: boolean; chart?: ReactNode; chartPosition?: "below" | "beside"; layout?: "default" | "usage"; href?: string; subtitle?: string; theme?: StatCardTheme; size?: StatCardSize; icon?: ReactNode; badgeVariant?: CardBadgeVariant; action?: ReactNode; onKebabClick?: () => void; density?: CardDensity; width?: CardWidth; className?: string; }) => JSX.Element
 ```
 
 | 属性 | 必填 | 类型 | 说明 |
@@ -22,6 +22,7 @@
 | `lowerIsBetter` | 否 | `boolean \| undefined` | Invert the trend colors without changing the direction arrow. |
 | `chart` | 否 | `ReactNode` |  |
 | `chartPosition` | 否 | `"below" \| "beside" \| undefined` |  |
+| `layout` | 否 | `"default" \| "usage" \| undefined` | Use a closely grouped value, comparison and sparkline for usage metrics. |
 | `href` | 否 | `string \| undefined` | Link the card title and surface to the metric detail. |
 | `subtitle` | 否 | `string \| undefined` |  |
 | `theme` | 否 | `StatCardTheme \| undefined` |  |
@@ -55,3 +56,5 @@ export type StatCardProps = Parameters<typeof StatCard>[0];
 ## 用量趋势
 
 - lowerIsBetter 翻转趋势颜色，方向仍表示实际变化。自定义图表可传 chart，chartPosition 可设为 beside，href 可链接至明细。
+- Agent 用量面板使用 `layout="usage"`，紧凑排列指标名、数值、变化幅度与迷你图。默认布局保持原有尺寸和趋势样式。
+- 支出和令牌用量按天累计，延迟和错误率示例展示日均值。切换 7 天或 30 天，可在指标详情切换图表位置。
