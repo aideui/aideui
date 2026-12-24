@@ -1,3 +1,4 @@
+import { ScreenDirectory } from "./_screen-directory";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,7 +17,7 @@ export default function ExamplesIndex() {
           <header className="flex flex-col gap-3">
             <h1 className="wrap-anywhere text-4xl font-bold tracking-fg text-fg-black">React 后台管理系统模板</h1>
             <p className="max-w-3xl text-base leading-7 text-fg-grey-900">
-              打开模板体验示例流程。需要复用其中的功能时，可从页面组件库安装对应区块，或用 Starter 创建完整项目。
+              <Link href="#screens" className="font-medium text-foreground underline underline-offset-4">浏览应用屏幕</Link>，或打开完整模板体验示例流程。需要复用其中的功能时，可从页面组件库安装对应区块，或用 Starter 创建完整项目。
             </p>
           </header>
 
@@ -46,6 +47,8 @@ export default function ExamplesIndex() {
               </Link>
             ))}
           </div>
+
+          <ScreenDirectory />
 
           <section className="grid gap-8 border-t border-fg-grey-200 pt-10 md:grid-cols-2">
             <div className="flex flex-col gap-3">

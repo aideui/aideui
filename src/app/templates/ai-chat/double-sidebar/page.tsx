@@ -75,7 +75,7 @@ const links = [
 const clamp = (n: number) => Math.min(360, Math.max(184, n));
 export default function ProjectChats() {
   const drag = useRef<number | null>(null);
-  const [width, resize] = useState(222);
+  const [width, resize] = useState(270);
   const [drawer, toggle] = useState(false);
   const [project, filter] = useState("全部项目");
   const [index, pick] = useState(0);
@@ -147,7 +147,7 @@ export default function ProjectChats() {
   );
   return (
     <section aria-label="项目会话" className="flex min-w-0 flex-1 text-sm">
-      <div className="hidden shrink-0 min-[900px]:flex" style={{ width: width + 48 }}>
+      <div className="hidden shrink-0 rounded-l-xl bg-background min-[900px]:flex" style={{ width: width + 48 }}>
         {navigation}
       </div>
       <div
@@ -186,8 +186,8 @@ export default function ProjectChats() {
       <Drawer title="项目会话" side="left" open={drawer} closeLabel="收起会话" onOpenChange={toggle}>
         {navigation}
       </Drawer>
-      <div className="@container flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-fg-grey-100 p-4">
+      <div className="@container relative flex min-w-0 flex-1 flex-col">
+        <header className="flex h-12 shrink-0 items-center gap-3 rounded-tr-xl bg-background px-3 @[660px]:mr-[412px]">
           <Button variant="unstyled"
             type="button"
             className="cursor-pointer min-[900px]:hidden"
@@ -215,7 +215,7 @@ function SearchThread({ item }: { item: (typeof results)[number] }) {
   }
   return (
     <div className="flex min-h-0 flex-1">
-      <div className={cn("min-w-0 flex-1 flex-col @[660px]:flex", workspace ? "hidden" : "flex")}>
+      <div className={cn("min-w-0 flex-1 flex-col rounded-br-xl bg-background @[660px]:flex", workspace ? "hidden" : "flex")}>
         <div className="flex-1 space-y-5 overflow-auto p-5 leading-6">
           <p className="ml-auto w-fit rounded-xl bg-fg-grey-100 p-3">{item.title}</p>
           <details>
@@ -260,7 +260,7 @@ function SearchThread({ item }: { item: (typeof results)[number] }) {
       </div>
       <aside
         className={cn(
-          "min-w-0 flex-1 overflow-auto border-l border-fg-grey-100 p-4 @[660px]:block @[660px]:w-[44%] @[660px]:flex-none",
+          "min-w-0 flex-1 overflow-auto border-l border-fg-grey-100 p-4 @[660px]:-mt-12 @[660px]:z-10 @[660px]:ml-1 @[660px]:rounded-xl @[660px]:border @[660px]:bg-background @[660px]:block @[660px]:w-[408px] @[660px]:flex-none",
           workspace ? "block" : "hidden",
         )}
       >

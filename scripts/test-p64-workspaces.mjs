@@ -55,6 +55,9 @@ const entry = `
   import Team35 from "./src/app/templates/agent/usage/page";
   import Team36 from "./src/app/templates/agent/handoffs/page";
   import Team37 from "./src/app/templates/agent/analytics/page";
+  import MailInbox from "./src/app/templates/agent/mail-inbox/page";
+  import FloatingShell from "./src/app/templates/agent/app-shell-floating/page";
+  import IslandShell from "./src/app/templates/agent/app-shell-island/page";
   import Team38 from "./src/app/templates/agent/app-shell-flat/page";
   import Team39 from "./src/app/templates/agent/crm/page";
   import Team63 from "./src/app/templates/agent/settings-security/page";
@@ -112,7 +115,7 @@ const entry = `
     const url = useSyncExternalStore(nav.subscribe, nav.get);
     const [, , group, part, id] = new URL(url, "http://localhost").pathname.split("/");
     if (group === "agent") {
-      const Page = {database: Team11, activity: Team12, agents: Team13, hq: Team14, inbox: Team15, "inbox-board": Team16, "memory": Team17, "permissions": Team18, "schedules": Team19, "skills": Team20, "tasks": Team21, "thread": Team22, "tool-calls": Team23, "orchestration": Team55, "app-shell": Team24, "notifications": Team25, "preferences": Team26, "workflow-builder": Team27, executions: Team29, guardrails: Team30, "investigation": Team31, "roadmap": Team32, "run-detail": Team33, "step-inspector": Team34, "usage": Team35, "handoffs": Team36, "analytics": Team37, "app-shell-flat": Team38, "crm": Team39, "evals": Team40, "folder": Team41, "files": Team42, "integrations": Team43, "kanban": Team44, "onboarding": Team45, "onboarding-tone": Team46, "onboarding-brand": Team58, "onboarding-ready": Team59, "onboarding-website": Team60, "schedule": Team47, "settings-general": Team48, "settings-models": Team49, "settings-profile": Team50, "settings-teams": Team51, "settings-subscription": Team61, "settings-privacy": Team62, "settings-security": Team63, "prompt-explorer": Team52, "brand-regions": Team53, "model-usage": Team54, "releases": Team56, "workload": Team57}[part] ?? Agent;
+      const Page = {"mail-inbox": MailInbox, "app-shell-floating": FloatingShell, "app-shell-island": IslandShell, database: Team11, activity: Team12, agents: Team13, hq: Team14, inbox: Team15, "inbox-board": Team16, "memory": Team17, "permissions": Team18, "schedules": Team19, "skills": Team20, "tasks": Team21, "thread": Team22, "tool-calls": Team23, "orchestration": Team55, "app-shell": Team24, "notifications": Team25, "preferences": Team26, "workflow-builder": Team27, executions: Team29, guardrails: Team30, "investigation": Team31, "roadmap": Team32, "run-detail": Team33, "step-inspector": Team34, "usage": Team35, "handoffs": Team36, "analytics": Team37, "app-shell-flat": Team38, "crm": Team39, "evals": Team40, "folder": Team41, "files": Team42, "integrations": Team43, "kanban": Team44, "onboarding": Team45, "onboarding-tone": Team46, "onboarding-brand": Team58, "onboarding-ready": Team59, "onboarding-website": Team60, "schedule": Team47, "settings-general": Team48, "settings-models": Team49, "settings-profile": Team50, "settings-teams": Team51, "settings-subscription": Team61, "settings-privacy": Team62, "settings-security": Team63, "prompt-explorer": Team52, "brand-regions": Team53, "model-usage": Team54, "releases": Team56, "workload": Team57}[part] ?? Agent;
       return <Page />;
     }
     if (group === "micellaneous-template") {
@@ -732,6 +735,52 @@ test("Orchestration exposes per-agent trace, comparison and run controls", async
   assert.match(field("main output").textContent, /执行中/);
 });
 
+for (const shell of ["app-shell-floating", "app-shell-island"]) {
+  test(shell + " filters sources without copying the query into a note", async () => {
+    await goto("agent/" + shell);
+    await fill(field('[aria-label="搜索来源"]'), "财务");
+    assert.ok(button("财务明细"));
+    assert.ok(!button("尽调提纲"));
+    await tap("笔记");
+    assert.equal(field("main textarea").value, "");
+    assert.ok(button("尽调提纲"));
+  });
+}
+
+test("Mail inbox folds a group and supports keyboard selection and actions", async () => {
+  await goto("agent/mail-inbox");
+  const rows = () => document.querySelectorAll("tbody tr[aria-selected]");
+  assert.equal(rows().length, 11);
+  const group = field("tbody button[aria-expanded]");
+  await click(group);
+  assert.equal(rows().length, 8);
+  await click(group);
+  const row = rows()[0];
+  const press = (key, shiftKey = false) => act(async () => {
+    row.dispatchEvent(new window.KeyboardEvent("keydown", { key, shiftKey, bubbles: true }));
+  });
+  await press(" ");
+  assert.equal(row.getAttribute("aria-selected"), "true");
+  await press("F10", true);
+  assert.match(field('[role="dialog"]').textContent, /邮件操作/);
+});
+
+test("The compact activity navigation searches the full screen catalogue", async () => {
+  await goto("agent/activity");
+  const nav = field('nav[aria-label="智能体工作区"]');
+  assert.equal(nav.querySelectorAll("a").length, 9);
+  assert.match(nav.querySelector('[aria-current="page"]').textContent, /活动记录/);
+  const query = nav.querySelector("input");
+  await fill(query, "mail-inbox");
+  assert.equal(nav.querySelector("a").getAttribute("href"), "/templates/agent/mail-inbox");
+  await fill(query, "");
+  assert.equal(nav.querySelectorAll("a").length, 9);
+  await tap("关闭详情");
+  assert.equal(field("main aside"), null);
+  await click(field('[data-log="1"]'));
+  assert.ok(field("main aside"));
+});
+
 test("Inset workspace preserves notes when opening and closing an artifact", async () => {
   await goto("agent/app-shell");
   await tap("笔记");
@@ -920,6 +969,8 @@ test("CRM rejects invalid amounts and keeps the new company in its view", async 
 
 test("Prompt review distinguishes single-case retry from pending prompt changes", async () => {
   await goto("agent/evals");
+  assert.equal(field("main aside"), null);
+  await click(field('[data-case="0"]'));
   await tap("重跑此用例");
   assert.match(field("main aside").textContent, /已重跑 1 次/);
   await tap("接受引用来源");

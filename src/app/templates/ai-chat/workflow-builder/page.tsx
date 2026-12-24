@@ -32,7 +32,7 @@ export default function Workflow() {
   const [input, select] = useState(false);
   const [table, preview] = useState(false);
   const [confirm, ask] = useState(false);
-  const [width, resize] = useState(300);
+  const [width, resize] = useState(374);
   const drag = useRef<{ x: number; w: number; id: number } | null>(null);
   const track = useRef<HTMLDivElement>(null);
   const busy = state === "building" || state === "testing";

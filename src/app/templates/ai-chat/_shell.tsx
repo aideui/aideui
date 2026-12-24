@@ -26,19 +26,7 @@ import { PROJECTS, THREADS } from "./_data";
 
 export const BASE = "/templates/ai-chat";
 
-const workspacePages = [
-  ["overview", "工作台", WidgetLinear],
-  ["start", "助手首页", ChatRoundLineLinear],
-  ["double-sidebar", "项目会话", FolderLinear],
-  ["agents", "创意团队", ChatRoundLineLinear],
-  ["agent-run", "多智能体执行", ChatRoundLineLinear],
-  ["progress", "任务进展", ClockCircleLinear],
-  ["run", "运行详情", ClockCircleLinear],
-  ["spend-planner", "费用规划", WidgetLinear],
-  ["revenue-analyst", "营收分析", WidgetLinear],
-  ["workflow-builder", "流程搭建", WidgetLinear],
-  ["fix-connection", "修复连接", WidgetLinear],
-] as const;
+import { workspacePages } from "../_shared/screen-links";
 
 const SidebarContext = createContext<{ sidebarOpen: boolean; setSidebarOpen: (open: boolean) => void }>({ sidebarOpen: true, setSidebarOpen: () => undefined });
 
@@ -48,10 +36,13 @@ export function AiChatShell({ children }: { children: ReactNode }) {
   const threadState = useState(THREADS);
   const [threads] = threadState;
   const mobile = useTemplateMobile();
-  const [desktopOpen, setDesktopOpen] = useState(true);
+  const [desktopOpen, setDesktopOpen] = useState<boolean>();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const pathname = usePathname();
-  const sidebarOpen = !mobile && desktopOpen && pathname !== BASE + "/double-sidebar";
+  const rail = pathname === BASE + "/double-sidebar";
+  const split = rail || pathname===BASE+"/agents" || pathname===BASE+"/run";
+  const compact = ["agent-run","revenue-analyst","spend-planner","fix-connection","workflow-builder"].some(id=>pathname===BASE+"/"+id);
+  const sidebarOpen = !mobile && (desktopOpen ?? !compact) && !rail;
   const setSidebarOpen = mobile ? setDrawerOpen : setDesktopOpen;
   if (!mobile && drawerOpen) setDrawerOpen(false);
   const router = useRouter();
@@ -85,26 +76,21 @@ export function AiChatShell({ children }: { children: ReactNode }) {
 
   const navigation = (
     <>
-      <nav className="flex flex-col gap-0.5 px-2">
+      <nav className="flex flex-col pl-2.5 pr-2">
+        <Button variant="unstyled" type="button" onClick={openSearch} className="mb-3 flex h-[30px] items-center gap-2 rounded-lg border border-fg-grey-100 bg-background px-2 text-[13px] text-fg-grey-700 shadow-xs"><MagniferLinear size={15}/>搜索<span className="ml-auto text-xs">⌘K</span></Button>
         <NavRow icon={<PenNewSquareLinear size={18} />} label="新对话" onClick={() => navigate(`${BASE}?new=1`)} active={pathname === BASE && !!params.get("new")} />
-        <NavRow icon={<MagniferLinear size={18} />} label="搜索" hint="⌘K" onClick={openSearch} />
+
         <NavRow icon={<WidgetLinear size={18} />} label="插件" onClick={() => navigate(`${BASE}/plugins`)} active={pathname === `${BASE}/plugins`} />
         <NavRow icon={<ClockCircleLinear size={18} />} label="自动化" onClick={() => navigate(`${BASE}/automations`)} active={pathname === `${BASE}/automations`} />
       </nav>
-      <div className="mt-5 flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-2 pb-4">
-        <section className="flex flex-col gap-0.5">
-          <SectionLabel>助手</SectionLabel>
-          {workspacePages.map(([id, label, Icon]) => (
-            <NavRow key={id} icon={<Icon size={18} />} label={label} onClick={() => navigate(BASE + "/" + id)} active={pathname === BASE + "/" + id} />
-          ))}
-        </section>
+      <div className="mt-2.5 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto pl-2.5 pr-2 pb-4">
         <section className="flex flex-col gap-0.5">
           <SectionLabel>项目</SectionLabel>
           {PROJECTS.map((project) => {
             const projectPath = `${BASE}/projects/${project.id}`;
             return (
               <div key={project.id} className="flex flex-col gap-0.5">
-                <div className={cn("group flex h-9 items-center rounded-xl pr-1 transition-colors hover:bg-fg-grey-100", pathname === projectPath && "bg-fg-grey-200/70")}>
+                <div className={cn("group flex h-[30px] items-center rounded-lg pr-1 transition-colors hover:bg-fg-grey-100", pathname === projectPath && "bg-fg-grey-200/70")}>
                   <Button variant="unstyled" type="button" onClick={() => navigate(projectPath)} className="flex h-full min-w-0 flex-1 items-center gap-2.5 px-2.5 text-left text-sm">
                     <FolderLinear size={18} className="shrink-0 text-fg-grey-700" />
                     <span className={cn("truncate", pathname === projectPath && "font-medium")}>{project.name}</span>
@@ -133,6 +119,12 @@ export function AiChatShell({ children }: { children: ReactNode }) {
             <ThreadRow key={thread.id} title={thread.title} active={thread.id === activeThread} onClick={() => navigate(`${BASE}?thread=${thread.id}`)} />
           ))}
         </section>
+        <section className="flex flex-col gap-0.5">
+          <SectionLabel>助手</SectionLabel>
+          {workspacePages.map(([id, label, Icon]) => (
+            <NavRow key={id} icon={<Icon size={18} />} label={label} onClick={() => navigate(BASE + "/" + id)} active={pathname === BASE + "/" + id} />
+          ))}
+        </section>
       </div>
       <ProfileMenu onOpenSettings={() => { setDrawerOpen(false); setSettingsOpen(true); }} />
     </>
@@ -141,10 +133,10 @@ export function AiChatShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-dvh overflow-hidden bg-fg-grey-50 text-fg-black">
       {sidebarOpen && (
-        <aside className="hidden md:flex w-[264px] shrink-0 flex-col">
-          <div className="flex h-14 items-center justify-between px-4">
-            <Link href={BASE} className="text-base font-semibold tracking-fg">
-              AideUI
+        <aside className="hidden md:flex w-[272px] shrink-0 flex-col">
+          <div className="mt-2.5 mb-3 flex h-7 shrink-0 items-center justify-between px-4">
+            <Link href={BASE} className="flex items-center gap-2 text-sm font-medium">
+              <span className="grid size-5 place-items-center rounded-md bg-foreground text-xs text-background">A</span>AideUI
             </Link>
             <IconAction label="收起侧栏" onClick={() => setSidebarOpen(false)}>
               <SidebarMinimalisticLinear size={18} />
@@ -159,7 +151,7 @@ export function AiChatShell({ children }: { children: ReactNode }) {
         </Drawer>
       )}
 
-      <main className={cn("flex min-w-0 flex-1 overflow-hidden bg-background", sidebarOpen && "my-2 mr-2 rounded-2xl border border-fg-grey-200")}>
+      <main className={cn("flex min-w-0 flex-1 overflow-hidden bg-background", !mobile && "my-2 mr-2", !mobile && !split && "rounded-xl border border-fg-grey-100 shadow-xs", split && !mobile && "bg-transparent", !mobile && !sidebarOpen && !rail && "ml-12", mobile&&!rail&&"m-1.5 rounded-[11px] border border-fg-grey-100")}>
         <SidebarContext.Provider value={{ sidebarOpen, setSidebarOpen }}>
           <ThreadContext.Provider value={threadState}>{children}</ThreadContext.Provider>
         </SidebarContext.Provider>
@@ -362,7 +354,7 @@ export function IconAction({ label, active, onClick, children }: { label: string
 
 function NavRow({ icon, label, hint, active, onClick }: { icon: ReactNode; label: string; hint?: string; active?: boolean; onClick: () => void }) {
   return (
-    <Button variant="unstyled" type="button" onClick={onClick} className={cn("flex h-9 items-center gap-2.5 rounded-xl px-2.5 text-sm text-fg-black transition-colors hover:bg-fg-grey-100", active && "bg-fg-grey-200/70 font-medium")}>
+    <Button variant="unstyled" type="button" onClick={onClick} className={cn("flex h-[30px] items-center gap-2.5 rounded-lg px-2 text-[13px] text-fg-black transition-colors hover:bg-fg-grey-100", active && "bg-fg-grey-200/70 font-medium")}>
       <span className="text-fg-grey-700">{icon}</span>
       <span className="flex-1 text-left">{label}</span>
       {hint && <span className="text-xs text-fg-grey-700">{hint}</span>}
@@ -376,7 +368,7 @@ function ThreadRow({ title, active, indent, onClick }: { title: string; active: 
       type="button"
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={cn("flex h-9 items-center rounded-xl pr-2.5 text-left text-sm transition-colors", indent ? "pl-9" : "pl-2.5", active ? "bg-fg-grey-200/70 font-medium text-fg-black" : "text-fg-grey-900 hover:bg-fg-grey-100")}
+      className={cn("flex h-[30px] items-center rounded-lg pr-2.5 text-left text-sm transition-colors", indent ? "pl-9" : "pl-2.5", active ? "bg-fg-grey-200/70 font-medium text-fg-black" : "text-fg-grey-900 hover:bg-fg-grey-100")}
     >
       <span className="truncate">{title}</span>
     </Button>

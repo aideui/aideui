@@ -4,10 +4,23 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Button, Drawer, cn } from "@aideui/core";
 import { useTemplateCompact } from "../_shared/use-template-mobile";
+import {
+  FolderLinear,
+  PenNewSquareLinear,
+  WidgetLinear,
+  ClockCircleLinear,
+  DocumentTextLinear,
+  MagniferLinear,
+  SidebarMinimalisticLinear,
+} from "@aideui/core/icons";
 import { Mark } from "./_screen";
 
 const sources = ["项目摘要", "财务明细", "尽调提纲", "项目文件夹", "计算示例.ts", "收入图.svg"];
-const tools = ["笔记", "浏览器", "资料库"];
+const tools = [
+  ["笔记", DocumentTextLinear],
+  ["浏览器", WidgetLinear],
+  ["资料库", FolderLinear],
+] as const;
 type Tab = { id: number; title: string; body: string };
 const blank = (id: number): Tab => ({ id, title: "新标签", body: "" });
 function Divider({ left = false, width, change }: { left?: boolean; width: number; change: (w: number) => void }) {
@@ -15,7 +28,7 @@ function Divider({ left = false, width, change }: { left?: boolean; width: numbe
   const min = left ? 180 : 280,
     max = left ? 310 : 520;
   const resize = (value: number) => change(Math.min(max, Math.max(min, value)));
-  const reset = () => change(left ? 216 : 340);
+  const reset = () => change(left ? 272 : 348);
   return (
     <div
       role="separator"
@@ -25,7 +38,7 @@ function Divider({ left = false, width, change }: { left?: boolean; width: numbe
       aria-valuenow={width}
       aria-valuemin={min}
       aria-valuemax={max}
-      className="w-2 shrink-0 cursor-col-resize touch-none rounded-full hover:bg-fg-blue/20 focus-visible:bg-fg-blue/20"
+      className="relative z-10 -mx-1 w-2 shrink-0 cursor-col-resize touch-none rounded-full hover:bg-fg-blue/20 focus-visible:bg-fg-blue/20"
       onDoubleClick={reset}
       onKeyDown={(e) => {
         if (e.key === "Enter") reset();
@@ -47,10 +60,15 @@ function Divider({ left = false, width, change }: { left?: boolean; width: numbe
     />
   );
 }
-export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
+export function WorkspaceShell({ flat = false, variant }: { flat?: boolean; variant?: "floating" | "island" }) {
+  const island = variant === "island";
+  const panel =
+    variant &&
+    "overflow-hidden rounded-xl ring-1 ring-fg-black/[.045] " + (island ? "bg-fg-grey-50" : "bg-background shadow-sm");
+  const [query, search] = useState("");
   const compact = useTemplateCompact();
-  const [left, sizeLeft] = useState(216),
-    [right, sizeRight] = useState(340);
+  const [left, sizeLeft] = useState(272),
+    [right, sizeRight] = useState(348);
   const [nav, toggle] = useState(true),
     [pane, display] = useState(true),
     [drawer, show] = useState<"nav" | "pane">();
@@ -89,41 +107,76 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
     set(tabs.map((t) => (t === active ? { ...t, ...patch } : t)));
   }
   const sidebar = (
-    <div className={cn("flex h-full flex-col gap-4 overflow-auto p-3 text-sm", flat && "bg-fg-grey-50")}>
-      <Link href="/templates/agent" className="flex items-center gap-2 font-semibold">
-        <Mark name="AideUI" />
-        AideUI Agent
-      </Link>
+    <div
+      className={cn("flex h-full flex-col overflow-auto p-2.5", !variant && !flat && "pr-2", flat && "bg-fg-grey-50")}
+    >
+      <div className="mb-3 flex h-7 shrink-0 items-center justify-between px-1.5">
+        <Link href="/templates/agent" className="flex items-center gap-2 font-medium">
+          <span className="grid size-5 place-items-center rounded-md bg-foreground text-xs text-background">A</span>
+          AideUI
+        </Link>
+        <Button variant="unstyled" aria-label="收起侧栏" onClick={() => (compact ? show(undefined) : toggle(false))}>
+          <SidebarMinimalisticLinear size={17} />
+        </Button>
+      </div>
+      <label className="mb-3 flex h-[30px] shrink-0 items-center gap-2 rounded-lg border border-fg-grey-100 bg-background px-2 shadow-xs">
+        <MagniferLinear size={15} />
+        <NativeInput
+          aria-label="搜索项目"
+          type="search"
+          className="min-w-0 flex-1 bg-transparent"
+          placeholder="搜索项目…"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+      </label>
       {(
         [
-          ["thread", "协作会话"],
-          ["tasks", "任务列表"],
-          ["schedules", "计划任务"],
-          ["workflow-builder", "工作流编辑器"],
+          ["thread", "协作会话", PenNewSquareLinear],
+          ["files", "文件夹", FolderLinear],
+          ["integrations", "集成", WidgetLinear],
         ] as const
-      ).map(([path, label]) => (
-        <Link key={path} href={"/templates/agent/" + path} className="px-2 hover:underline">
+      ).map(([path, label, Icon]) => (
+        <Link
+          key={path}
+          href={"/templates/agent/" + path}
+          className="flex h-[30px] shrink-0 items-center gap-2 rounded-lg px-2 tracking-[0.04em] hover:bg-fg-black/[.05]"
+        >
+          <Icon size={16} />
           {label}
         </Link>
       ))}
-      <h2 className="px-2 text-xs text-fg-grey-600">项目</h2>
+      <h2 className="mt-2.5 flex h-[26px] shrink-0 items-center px-2 text-xs text-fg-grey-700">项目</h2>
       <div>
-        {["青山科技", "松谷医疗", "星澜能源"].map((name) => (
-          <Button variant="unstyled"
-            type="button"
-            key={name}
-            aria-pressed={project === name}
-            onClick={() => {
-              choose(name);
-              show(undefined);
-            }}
-            className="w-full cursor-pointer rounded-lg p-2 text-left aria-pressed:bg-fg-grey-100"
-          >
-            {name}
-          </Button>
-        ))}
+        {["青山科技", "松谷医疗", "星澜能源", "行业研究"]
+          .filter((name) => name.includes(query.trim()))
+          .map((name) => (
+            <Button
+              variant="unstyled"
+              type="button"
+              key={name}
+              aria-pressed={project === name}
+              onClick={() => {
+                choose(name);
+                show(undefined);
+              }}
+              className="flex h-[30px] w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-left hover:bg-fg-black/[.035] aria-pressed:bg-fg-black/[.055]"
+            >
+              <FolderLinear size={16} />
+              {name}
+            </Button>
+          ))}
+        <p className="hidden p-2 text-xs text-fg-grey-600 only:block">没有匹配的项目</p>
       </div>
       <div className="mt-auto">
+        <div className="flex flex-wrap gap-3 px-2 py-2 text-xs text-fg-grey-700">
+          <Link href="/templates/agent/tasks">任务列表</Link>
+          <Link className="flex items-center gap-1" href="/templates/agent/schedules">
+            <ClockCircleLinear size={13} />
+            计划任务
+          </Link>
+          <Link href="/templates/agent/workflow-builder">工作流编辑器</Link>
+        </div>
         {menu && (
           <div className="mb-2 space-y-3 rounded-xl border border-fg-grey-100 bg-background p-3">
             <label className="flex justify-between">
@@ -150,7 +203,8 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
             </Link>
           </div>
         )}
-        <Button variant="unstyled"
+        <Button
+          variant="unstyled"
           type="button"
           aria-expanded={menu}
           onClick={() => expand(!menu)}
@@ -163,11 +217,11 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
     </div>
   );
   const workspace = (
-    <div className="flex h-full flex-col gap-4 overflow-auto p-3 text-sm">
+    <div className="flex h-full flex-col overflow-auto px-4 pb-4">
       <div
         className={cn(
-          "flex items-center gap-1",
-          flat && "sticky -top-3 z-10 -mx-3 -mt-3 h-16 shrink-0 border-b border-fg-grey-100 bg-background px-3",
+          "mb-4 -mx-3 flex h-12 shrink-0 items-center gap-1",
+          flat && "sticky top-0 z-10 border-b border-fg-grey-100 bg-background",
         )}
       >
         <div className="flex flex-1 gap-1 overflow-auto">
@@ -175,9 +229,13 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
             <div
               key={t.id}
               ref={t === active ? selectedTab : undefined}
-              className={cn("flex shrink-0 items-center rounded-md", t === active && "bg-fg-grey-100")}
+              className={cn(
+                "flex h-8 min-w-[149px] shrink-0 items-center justify-between rounded-md",
+                t === active && "bg-fg-grey-100",
+              )}
             >
-              <Button variant="unstyled"
+              <Button
+                variant="unstyled"
                 type="button"
                 data-tab={t.id}
                 aria-pressed={t === active}
@@ -186,7 +244,8 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
               >
                 {t.title}
               </Button>
-              <Button variant="unstyled"
+              <Button
+                variant="unstyled"
                 type="button"
                 aria-label={"关闭" + t.title}
                 onClick={() => close(t.id)}
@@ -197,23 +256,44 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
             </div>
           ))}
         </div>
-        <Button variant="unstyled" type="button" aria-label="新建标签" className="cursor-pointer p-2" onClick={() => create()}>
+        <Button
+          variant="unstyled"
+          type="button"
+          aria-label="新建标签"
+          className="cursor-pointer p-2"
+          onClick={() => create()}
+        >
           ＋
         </Button>
       </div>
       {active.title === "新标签" ? (
         <>
-          <h3 className="text-xs text-fg-grey-600">工具</h3>
-          {tools.map((title) => (
-            <Button variant="unstyled"
-              type="button"
-              key={title}
-              className="cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-fg-grey-50"
-              onClick={() => update({ title })}
-            >
-              {title}
-            </Button>
-          ))}
+          <label className="flex h-[34px] shrink-0 items-center gap-2 rounded-[10px] bg-background px-3 shadow-xs ring-1 ring-fg-grey-100">
+            <MagniferLinear size={16} />
+            <NativeInput
+              type="search"
+              aria-label="搜索来源"
+              placeholder="搜索来源…"
+              className="min-w-0 flex-1 bg-transparent"
+              value={active.body}
+              onChange={(e) => update({ body: e.target.value })}
+            />
+          </label>
+          <h3 className="mt-[22px] h-6 shrink-0 text-xs leading-4 text-fg-grey-700">工具</h3>
+          <div className="shrink-0 p-1 overflow-hidden rounded-xl bg-background shadow-xs ring-1 ring-fg-grey-100">
+            {tools.map(([title, Icon]) => (
+              <Button
+                variant="unstyled"
+                type="button"
+                key={title}
+                className="flex h-10 w-full cursor-pointer rounded-lg items-center gap-2 px-3 text-left hover:bg-fg-grey-50"
+                onClick={() => update({ title, body: "" })}
+              >
+                <Icon size={16} />
+                {title}
+              </Button>
+            ))}
+          </div>
         </>
       ) : active.title === "笔记" ? (
         <NativeTextArea
@@ -244,7 +324,8 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
                 {sources
                   .filter((t) => t !== active.title)
                   .map((t) => (
-                    <Button variant="unstyled"
+                    <Button
+                      variant="unstyled"
                       key={t}
                       type="button"
                       className="block cursor-pointer text-fg-blue"
@@ -315,30 +396,46 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
           </article>
         )
       )}
-      <h3 className="text-xs text-fg-grey-600">建议来源</h3>
-      {sources
-        .filter((s) => active.title !== "浏览器" || s.includes(active.body))
-        .map((title) => (
-          <Button variant="unstyled"
-            key={title}
-            type="button"
-            className="cursor-pointer rounded-lg border border-fg-grey-100 p-3 text-left"
-            onClick={() => create(title)}
-          >
-            {title}
-          </Button>
-        ))}
+      <h3 className="mt-[22px] h-6 shrink-0 text-xs leading-4 text-fg-grey-700">建议来源</h3>
+      <div className="shrink-0 p-1 overflow-hidden rounded-xl bg-background shadow-xs ring-1 ring-fg-grey-100">
+        {sources
+          .filter(
+            (s) =>
+              !["新标签", "浏览器"].includes(active.title) ||
+              s.toLowerCase().includes(active.body.trim().toLowerCase()),
+          )
+          .map((title) => (
+            <Button
+              variant="unstyled"
+              key={title}
+              type="button"
+              className="flex min-h-12 w-full cursor-pointer rounded-lg items-center gap-2 px-3 text-left hover:bg-fg-grey-50"
+              onClick={() => create(title)}
+            >
+              {title === "项目文件夹" ? <FolderLinear size={16} /> : <DocumentTextLinear size={16} />}
+              {title}
+            </Button>
+          ))}
+        <p className="hidden p-3 text-xs text-fg-grey-600 only:block">没有匹配的来源</p>
+      </div>
     </div>
   );
   return (
     <main
       data-theme={theme || undefined}
-      className={cn("h-dvh bg-fg-grey-50 text-sm text-fg-black", !flat && "p-2")}
+      className={cn(
+        "h-dvh text-[13px] leading-5 text-fg-black",
+        island ? "bg-background" : "bg-fg-grey-50",
+        compact && !flat && !variant && "p-1.5",
+      )}
     >
       <section className="flex h-full min-w-0">
         {!compact && nav && (
           <>
-            <aside style={{ width: left }} className="shrink-0">
+            <aside
+              style={{ width: variant ? left - 8 : left }}
+              className={cn("shrink-0", panel, variant && "my-2 ml-2")}
+            >
               {sidebar}
             </aside>
             <Divider left width={left} change={sizeLeft} />
@@ -346,14 +443,16 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
         )}
         <div
           className={cn(
-            "flex min-w-0 flex-1 flex-col bg-background",
-            flat ? "border-x border-fg-grey-100" : "rounded-2xl border border-fg-grey-100",
+            "flex min-w-0 flex-1 flex-col",
+            variant ? "bg-transparent" : "bg-background",
+            variant ? "" : flat ? "" : "xl:my-2 rounded-xl border border-fg-grey-100",
+            !pane && !flat && "xl:mr-2",
           )}
         >
           <header
             className={cn(
-              "flex items-center justify-between gap-2 p-3",
-              flat && "h-16 border-b border-fg-grey-100",
+              "flex items-center justify-between gap-2 px-3 h-12",
+              flat && "h-12 border-b border-fg-grey-100",
             )}
           >
             <Button variant="secondary" size="sm" onClick={() => (compact ? show("nav") : toggle(!nav))}>
@@ -364,21 +463,31 @@ export function WorkspaceShell({ flat = false }: { flat?: boolean }) {
               工作区
             </Button>
           </header>
-          <div className="m-auto space-y-4 p-6 text-center">
-            <div className="flex justify-center">
-              <Mark name={project} />
+          <div className={cn("flex min-h-0 flex-1 overflow-auto", flat && "border-x border-fg-grey-100")}>
+            <div className="m-auto space-y-4 p-6 text-center">
+              <div className="flex justify-center">
+                <Mark name={project} />
+              </div>
+              <h2 className="font-medium">{english ? "Explore project materials" : "查看项目资料"}</h2>
+              <p className="text-fg-grey-600">
+                {english ? "Open a sample in the workspace" : "在工作区并排查看示例文档与表格"}
+              </p>
+              <Button onClick={() => create("项目摘要")}>打开项目摘要</Button>
             </div>
-            <h2 className="font-medium">{english ? "Explore project materials" : "查看项目资料"}</h2>
-            <p className="text-fg-grey-600">
-              {english ? "Open a sample in the workspace" : "在工作区并排查看示例文档与表格"}
-            </p>
-            <Button onClick={() => create("项目摘要")}>打开项目摘要</Button>
           </div>
         </div>
         {!compact && pane && (
           <>
             <Divider width={right} change={sizeRight} />
-            <aside className={cn("shrink-0 bg-background", !flat && "rounded-xl")} style={{ width: right }}>
+            <aside
+              className={cn(
+                "shrink-0",
+                panel || "bg-background",
+                !flat && "my-2 ml-1 mr-2",
+                !flat && !variant && "rounded-xl border border-fg-grey-100",
+              )}
+              style={{ width: flat ? right + 12 : right }}
+            >
               {workspace}
             </aside>
           </>

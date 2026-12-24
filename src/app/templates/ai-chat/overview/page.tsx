@@ -56,7 +56,7 @@ export default function Overview() {
     <section aria-label="工作台" className="@container flex min-w-0 flex-1 flex-col text-sm">
       <WorkspaceHeader title="工作台" />
       <div className="min-h-0 flex-1 overflow-auto">
-        <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 @[720px]:py-16">
+        <div className="mx-auto max-w-[880px] space-y-6 px-4 py-8 @[720px]:py-16">
           <h2 className="text-center text-2xl font-semibold">今天想完成什么？</h2>
           <form
             className="mx-auto max-w-2xl space-y-2 rounded-2xl border border-fg-grey-200 p-4 shadow-sm"

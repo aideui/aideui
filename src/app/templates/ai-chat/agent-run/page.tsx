@@ -111,7 +111,7 @@ export default function AgentRunPage() {
       <div className="flex min-h-0 flex-1">
         <div
           className={cn(
-            "min-w-0 flex-1 flex-col gap-4 border-r border-fg-grey-100 p-4 @[820px]:flex @[820px]:w-80 @[820px]:flex-none",
+            "min-w-0 flex-1 flex-col gap-4 border-r border-fg-grey-100 p-4 @[820px]:flex @[820px]:w-[380px] @[820px]:flex-none",
             canvas ? "hidden" : "flex",
           )}
         >

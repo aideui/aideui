@@ -16,7 +16,7 @@ const runId = "dd-sample-035";
 export default function Orchestration() {
   const mobile = useTemplateMobile();
   const [selection, select] = useState<number | null>();
-  const id = selection === undefined && !mobile ? 1 : selection;
+  const id = selection;
   const [elapsed, tick] = useState(24),
     [paused, pause] = useState(false),
     [stopped, stop] = useState(false);

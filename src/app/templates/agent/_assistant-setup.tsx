@@ -272,9 +272,9 @@ export function AssistantSetup({ start }: { start: (typeof stages)[number] }) {
           </div>
         </div>
       ) : (
-        <div className="grid min-h-full items-center gap-8 p-5 @3xl:grid-cols-2 @3xl:p-10">
-          <form
-            className="mx-auto w-full min-w-0 max-w-sm space-y-5"
+        <div className="grid min-h-full items-center gap-8 p-5 @3xl:h-full @3xl:grid-cols-2 @3xl:grid-rows-[minmax(0,1fr)] @3xl:gap-0 @3xl:p-0">
+          <div className="flex min-h-0 flex-col overflow-auto @3xl:h-full @3xl:py-6"><form
+            className="m-auto w-full min-w-0 max-w-[440px] space-y-5 @3xl:w-[85%]"
             onSubmit={(e) => {
               e.preventDefault();
               proceed();
@@ -437,10 +437,10 @@ export function AssistantSetup({ start }: { start: (typeof stages)[number] }) {
             <Button type="submit" className="w-full" disabled={!valid}>
               {step === 3 ? "打开助手面板" : review ? "返回确认" : "继续"}
             </Button>
-          </form>
+          </form></div>
           <aside
             data-preview
-            className="mx-auto w-full min-w-0 max-w-md space-y-6 rounded-2xl bg-fg-grey-50 p-5 @3xl:p-7"
+            className="mx-auto w-full min-w-0 max-w-md space-y-6 rounded-2xl bg-fg-grey-50 p-5 @3xl:h-full @3xl:overflow-auto @3xl:max-w-none @3xl:rounded-none @3xl:px-[12%] @3xl:py-12"
           >
             {step === 0 && knowledge}
             {step !== 2 && identity}

@@ -3,7 +3,6 @@ import { NativeInput } from "@aideui/core/components/ui/native-controls";
 import { useState, useEffect } from "react";
 import { Button, Modal, cn } from "@aideui/core";
 import { AgentScreen, Mark } from "../_screen";
-import { useTemplateMobile } from "../../_shared/use-template-mobile";
 
 import { useReducedMotion } from "motion/react";
 const steps = [
@@ -23,13 +22,12 @@ const positions = [
 const duration = 14;
 const total = (k: 5 | 6) => steps.reduce((s, t) => s + t[k], 0);
 export default function Investigation() {
-  const mobile = useTemplateMobile(),
-    reduced = useReducedMotion();
+  const reduced = useReducedMotion();
   const [selection, select] = useState<number | null>();
   const [elapsed, tick] = useState(duration),
     [decision, decide] = useState("待批准"),
     [sharing, share] = useState(false);
-  const id = selection === undefined && !mobile ? 1 : selection;
+  const id = selection;
   const item = id != null ? steps[id] : undefined;
   useEffect(() => {
     if (reduced && elapsed === duration) return;

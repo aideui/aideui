@@ -23,7 +23,7 @@ export default function Preferences() {
   return (
     <div data-theme={theme || undefined}>
       <AgentScreen slug="preferences">
-        <div className="mx-auto max-w-2xl space-y-7 px-4 py-7">
+        <div className="space-y-9">
           <p className="text-fg-grey-600">调整助手的回复方式。修改仅在当前示例中生效。</p>
           <div className="space-y-4">
             <h2 className="font-semibold">模型与外观</h2>

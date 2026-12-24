@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: e17f8184a09d15718eee98294db530059a8e3c7b0d0b7b1cefdcc76830a0580b
+Source fingerprint: 6256fa6fd8553a63869fb7b91c44a45d3bf08afc9572021e5d14c64bf6264512
 
 ## Adopted rules / 采用规则
 
@@ -1602,6 +1602,8 @@ export function ModuleOverview() {
 - /templates/agent/analytics — src/app/templates/agent/analytics/page.tsx
 - /templates/agent/app-shell — src/app/templates/agent/app-shell/page.tsx
 - /templates/agent/app-shell-flat — src/app/templates/agent/app-shell-flat/page.tsx
+- /templates/agent/app-shell-floating — src/app/templates/agent/app-shell-floating/page.tsx
+- /templates/agent/app-shell-island — src/app/templates/agent/app-shell-island/page.tsx
 - /templates/agent/brand-regions — src/app/templates/agent/brand-regions/page.tsx
 - /templates/agent/crm — src/app/templates/agent/crm/page.tsx
 - /templates/agent/database — src/app/templates/agent/database/page.tsx
@@ -1617,6 +1619,7 @@ export function ModuleOverview() {
 - /templates/agent/integrations — src/app/templates/agent/integrations/page.tsx
 - /templates/agent/investigation — src/app/templates/agent/investigation/page.tsx
 - /templates/agent/kanban — src/app/templates/agent/kanban/page.tsx
+- /templates/agent/mail-inbox — src/app/templates/agent/mail-inbox/page.tsx
 - /templates/agent/memory — src/app/templates/agent/memory/page.tsx
 - /templates/agent/model-usage — src/app/templates/agent/model-usage/page.tsx
 - /templates/agent/notifications — src/app/templates/agent/notifications/page.tsx

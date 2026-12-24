@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@aideui/core";
 import { NativeSelect, NativeTable } from "@aideui/core/components/ui/native-controls";
+import { useTemplateMobile } from "../../_shared/use-template-mobile";
 import { useState } from "react";
 import { cn } from "@aideui/core";
 import { AgentScreen, Mark, colors } from "../_screen";
@@ -45,7 +46,9 @@ export default function Database() {
   const [field, sort] = useState<Field>("days");
   const [desc, reverse] = useState(false);
   const [filter, set] = useState("");
-  const [selected, pick] = useState<Company>();
+  const mobile=useTemplateMobile();
+  const [selection,pick]=useState<Company|null>();
+  const selected=selection===undefined&&!mobile?companies[0]:selection;
   const rows = companies
     .filter((c) => !filter || c.signal === filter)
     .sort((a, b) => {
@@ -65,7 +68,7 @@ export default function Database() {
           value={filter}
           onChange={(e) => {
             set(e.target.value);
-            pick(undefined);
+            pick(null);
           }}
           className="rounded-lg border border-fg-grey-200 bg-background px-3 py-1"
         >
@@ -76,7 +79,7 @@ export default function Database() {
         </NativeSelect>
       }
       detailLabel="公司详情"
-      onClose={() => pick(undefined)}
+      onClose={() => pick(null)}
       detail={
         selected && (
           <div className="space-y-5 leading-6">
@@ -95,7 +98,7 @@ export default function Database() {
         )
       }
     >
-      <div className="p-4">
+      <div className="px-5 pt-4 [scrollbar-gutter:stable] overflow-y-auto h-full">
         <div className="mb-4 flex flex-wrap justify-between gap-1 text-xs text-fg-grey-600">
           <span>跟踪 {rows.length} 家公司</span>
           <span>↑ ↓ 选择，Enter 查看详情</span>
@@ -113,7 +116,7 @@ export default function Database() {
                   >
                     <Button variant="unstyled"
                       type="button"
-                      className="cursor-pointer p-3"
+                      className="h-9 cursor-pointer px-3"
                       onClick={() => {
                         reverse(key === field ? !desc : key !== "name" && key !== "signal" && key !== "days");
                         sort(key);
@@ -132,7 +135,7 @@ export default function Database() {
                   key={c.name}
                   tabIndex={0}
                   aria-selected={selected === c}
-                  className="cursor-pointer border-b border-fg-grey-100 transition-colors hover:bg-fg-grey-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-fg-blue aria-selected:bg-fg-grey-100"
+                  className="h-16 cursor-pointer border-b border-fg-grey-100 transition-colors hover:bg-fg-grey-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-fg-blue aria-selected:bg-fg-grey-100"
                   onClick={() => pick(c)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {

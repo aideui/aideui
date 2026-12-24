@@ -155,7 +155,7 @@ export default function Progress() {
             {panel}
           </Drawer>
         ) : (
-          <aside className="w-80 shrink-0 overflow-y-auto border-l border-fg-grey-100">{panel}</aside>
+          <aside className="w-[300px] shrink-0 overflow-y-auto border-l border-fg-grey-100">{panel}</aside>
         )}
       </div>
       <Modal

@@ -31,7 +31,7 @@ export default function Start() {
     <section aria-label="助手首页" className="flex min-w-0 flex-1 flex-col text-sm">
       <WorkspaceHeader title="助手首页" />
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-2xl">
           {tabs.files.length > 1 && <FileTabs {...tabs} />}
           {tabs.current === "新任务" ? (
             <div className="space-y-5 pt-[12vh]">

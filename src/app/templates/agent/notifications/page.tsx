@@ -34,7 +34,7 @@ export default function Notifications() {
     (night ? send >= start || send < end : send >= start && send < end);
   return (
     <AgentScreen slug="notifications">
-      <div className="mx-auto max-w-2xl space-y-8 px-4 py-7">
+      <div className="space-y-9">
         <p className="text-fg-grey-600">所有提醒都会进入收件箱。以下设置仅在此页预览，不会发送通知。</p>
         <div className="space-y-4">
           <h2 className="font-semibold">摘要</h2>

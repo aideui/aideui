@@ -3,7 +3,6 @@ import { NativeTable } from "@aideui/core/components/ui/native-controls";
 import { useState, useEffect } from "react";
 import { Button, Toggle, cn } from "@aideui/core";
 import { AgentScreen, Mark } from "../_screen";
-import { useTemplateMobile } from "../../_shared/use-template-mobile";
 
 const tools = [
   ["项目库", "获取青山科技项目资料", "返回 12 项项目属性"],
@@ -21,12 +20,11 @@ const initial: Call[] = (["已完成", "执行中", "失败", "待审批", "待�
   .reverse();
 type Selection = { kind: "agent" | "tool" | "call"; id: number };
 export default function Calls() {
-  const mobile = useTemplateMobile();
   const [state, set] = useState({ rules: [0, 0, 0, 1, 1, 3], calls: initial, tick: 0, live: true, paused: false });
   const { rules, calls, paused, live } = state;
   const [selection, select] = useState<Selection | null>();
   const [failed, filter] = useState(false);
-  const current = selection === undefined && !mobile ? { kind: "call", id: 4 } : selection;
+  const current = selection;
   const call = current?.kind === "call" ? calls.find((c) => c.id === current.id) : undefined;
   const tool = call?.tool ?? (current?.kind === "tool" ? current.id : undefined);
   useEffect(() => {

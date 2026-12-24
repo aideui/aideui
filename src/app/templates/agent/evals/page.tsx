@@ -3,7 +3,6 @@ import { NativeSelect, NativeTable } from "@aideui/core/components/ui/native-con
 import { useState, useEffect } from "react";
 import { Button, TrendChart, cn } from "@aideui/core";
 import { AgentScreen } from "../_screen";
-import { useTemplateMobile } from "../../_shared/use-template-mobile";
 
 const patches = [
   ["直接输出业务结论", "每条结论附上来源页码", "引用来源"],
@@ -38,7 +37,6 @@ function evaluate(i: number, choices: number[]) {
 }
 const original = [0, 0, 0];
 export default function Evals() {
-  const mobile = useTemplateMobile();
   const [selection, select] = useState<number | null>(),
     [changes, update] = useState(original),
     [applied, apply] = useState(original);
@@ -47,7 +45,7 @@ export default function Evals() {
   const [retries, retry] = useState<Record<number, number>>({});
   const [versions, save] = useState(baseline),
     [filter, choose] = useState("全部");
-  const id = selection === undefined && !mobile ? 0 : selection;
+  const id = selection;
   const current = id != null ? cases[id] : undefined;
   const running = cursor !== undefined;
   const completed = results.slice(0, cursor ?? cases.length);

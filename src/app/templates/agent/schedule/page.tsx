@@ -20,7 +20,7 @@ for (let day = -2; day <= 9; day++) {
       title: topics[n % topics.length],
       at: new Date(2026, 11, 16 + day, Math.floor(h), (h % 1) * 60).getTime(),
       people: [names[n % 4], names[(n + 1) % 4]],
-      color: colors[i],
+      color: colors[n % colors.length],
     });
   });
 }

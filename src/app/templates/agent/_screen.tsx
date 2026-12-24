@@ -1,90 +1,125 @@
 "use client";
+import { NativeInput } from "@aideui/core/components/ui/native-controls";
 import { Button } from "@aideui/core";
 import Link from "next/link";
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useState, useEffect, useRef, type ReactNode } from "react";
 import { Drawer, cn } from "@aideui/core";
-import {
-  SidebarMinimalisticLinear,
-  FolderLinear,
-  ClockCircleLinear,
-  ChatRoundLineLinear,
-  WidgetLinear,
-  LetterBoldDuotone,
-} from "@aideui/core/icons";
+import { MagniferLinear, SidebarMinimalisticLinear } from "@aideui/core/icons";
 import { useTemplateMobile } from "../_shared/use-template-mobile";
 
-const pages = [
-  ["hq", "团队总览", WidgetLinear],
-  ["inbox", "决策收件箱", LetterBoldDuotone],
-  ["agents", "智能体团队", ChatRoundLineLinear],
-  ["database", "公司库", FolderLinear],
-  ["activity", "活动记录", ClockCircleLinear],
-  ["inbox-board", "任务看板", WidgetLinear],
-  ["memory", "记忆", ChatRoundLineLinear],
-  ["permissions", "权限", FolderLinear],
-  ["schedules", "计划任务", ClockCircleLinear],
-  ["skills", "技能", WidgetLinear],
-  ["tasks", "任务列表", FolderLinear],
-  ["thread", "协作会话", ChatRoundLineLinear],
-  ["tool-calls", "工具调用", WidgetLinear],
-  ["orchestration", "智能体编排", WidgetLinear],
-  ["app-shell", "工作空间", SidebarMinimalisticLinear],
-  ["notifications", "通知设置", LetterBoldDuotone],
-  ["preferences", "个人偏好", WidgetLinear],
-  ["workflow-builder", "工作流编辑器", WidgetLinear],
-  ["executions", "运行时间线", ClockCircleLinear],
-  ["guardrails", "安全规则", WidgetLinear],
-  ["investigation", "事件排查", WidgetLinear],
-  ["roadmap", "交付路线图", ClockCircleLinear],
-  ["run-detail", "运行明细", ClockCircleLinear],
-  ["step-inspector", "步骤检查", FolderLinear],
-  ["usage", "用量分析", WidgetLinear],
-  ["handoffs", "交接泳道", ChatRoundLineLinear],
-  ["analytics", "营收分析", WidgetLinear],
-  ["app-shell-flat", "扁平工作空间", SidebarMinimalisticLinear],
-  ["crm", "客户管线", FolderLinear],
-  ["evals", "评测看板", ClockCircleLinear],
-  ["folder", "文件夹详情", FolderLinear],
-  ["files", "文件总览", FolderLinear],
-  ["integrations", "应用集成", WidgetLinear],
-  ["kanban", "优先级看板", WidgetLinear],
-  ["onboarding", "工作区引导", ChatRoundLineLinear],
-  ["onboarding-tone", "助手语气", ChatRoundLineLinear],
-  ["onboarding-brand", "品牌名称", FolderLinear],
-  ["onboarding-ready", "助手确认", WidgetLinear],
-  ["onboarding-website", "知识来源", FolderLinear],
-  ["schedule", "会议日程", ClockCircleLinear],
-  ["settings-general", "通用设置", WidgetLinear],
-  ["settings-models", "模型设置", WidgetLinear],
-  ["settings-profile", "个人资料", ChatRoundLineLinear],
-  ["settings-teams", "成员与团队", WidgetLinear],
-  ["settings-subscription", "套餐与账单", WidgetLinear],
-  ["settings-privacy", "隐私设置", FolderLinear],
-  ["settings-security", "安全设置", WidgetLinear],
-  ["prompt-explorer", "提示词探索", ChatRoundLineLinear],
-  ["brand-regions", "区域表现", WidgetLinear],
-  ["model-usage", "模型用量", WidgetLinear],
-  ["releases", "灰度发布", WidgetLinear],
-  ["workload", "工作负载", ClockCircleLinear],
-] as const;
+import { pages } from "../_shared/screen-links";
+const personal = ["settings-profile", "preferences", "notifications", "settings-privacy"];
+const workspace = [
+  "settings-general",
+  "settings-teams",
+  "settings-models",
+  "settings-security",
+  "settings-subscription",
+];
+const isSetting = (id: string) => personal.includes(id) || workspace.includes(id);
+const primary = ["thread", "inbox", "tasks", "memory"];
+const operations = ["schedules", "activity", "usage", "permissions"];
+function menuFor(id: string): string[][] {
+  if (isSetting(id)) return [personal, workspace];
+  if (primary.includes(id)) return [primary, ["settings-general"]];
+  if (operations.includes(id) || ["agents", "skills", "inbox-board", "run-detail"].includes(id)) {
+    const first = [...primary];
+    if (id === "agents" || id === "run-detail") first.splice(2, 0, id);
+    if (id === "inbox-board") first[1] = id;
+    return [first, [...(!operations.includes(id) ? ["skills"] : []), ...operations, "settings-general"]];
+  }
+  if (["files", "folder", "integrations"].includes(id))
+    return [
+      ["thread", "files", "integrations"],
+      ["folder", "database", "tasks", "activity"],
+    ];
+  if (["orchestration", "tool-calls"].includes(id))
+    return [
+      ["orchestration", "run-detail", "agents", "tool-calls"],
+      ["database", "files", "settings-general"],
+    ];
+  if (["crm", "schedule", "hq", "kanban", "analytics", "onboarding"].includes(id))
+    return [
+      ["hq", "inbox", "notifications", id === "hq" ? "agents" : id, "crm"].filter((v, i, a) => a.indexOf(v) === i),
+      ["folder", "tasks", "workflow-builder"],
+    ];
+  if (["prompt-explorer", "brand-regions"].includes(id))
+    return [["hq", "prompt-explorer", "brand-regions", "thread", "tasks"]];
+  return [
+    ["hq", "agents", "executions", id, "guardrails", "workflow-builder"]
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .slice(0, 5),
+  ];
+}
+function detailSize(id: string) {
+  if (["permissions", "activity"].includes(id)) return 388;
+  if (id === "thread") return 408;
+  if (["agents", "executions", "guardrails", "inbox-board", "run-detail"].includes(id)) return 348;
+  return 368;
+}
+
 export function AgentLinks({ active }: { active?: string }) {
-  const settings = active?.startsWith("settings-");
-  const links = settings
-    ? pages.filter(([slug]) => slug.startsWith("settings-") || slug === "preferences" || slug === "notifications")
-    : pages;
+  const [query, search] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = list.current;
+    const item = box?.querySelector('[aria-current="page"]');
+    if (!box || !item || query.trim()) return;
+    const bounds = box.getBoundingClientRect(),
+      row = item.getBoundingClientRect();
+    if (row.bottom > bounds.bottom || row.top < bounds.top)
+      box.scrollTop += row.top - bounds.top - (bounds.height - row.height) / 2;
+  }, [active, query]);
+  const settings = active && isSetting(active);
+  const groups = active && !query.trim() ? menuFor(active) : [pages.map(([id]) => id)];
   return (
-    <nav aria-label={settings ? "设置" : "智能体工作区"} className="space-y-1 text-sm">
-      {links.map(([slug, label, Icon]) => (
-        <Link
-          key={slug}
-          href={"/templates/agent/" + slug}
-          aria-current={active === slug ? "page" : undefined}
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-fg-grey-700 hover:bg-fg-grey-100 aria-[current=page]:bg-fg-grey-200 aria-[current=page]:font-medium aria-[current=page]:text-fg-black"
-        >
-          <Icon size={17} />
-          {label}
-        </Link>
-      ))}
+    <nav aria-label={settings ? "设置" : "智能体工作区"} className="flex min-h-0 flex-1 flex-col text-sm">
+      <label className="mb-3 flex h-[30px] shrink-0 items-center gap-2 rounded-lg bg-background px-2 text-[13px] text-fg-grey-700 shadow-xs ring-1 ring-fg-black/[.045] focus-within:ring-foreground">
+        <MagniferLinear size={14} />
+        <NativeInput
+          type="search"
+          aria-label="搜索页面"
+          placeholder="搜索页面…"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+          className="min-w-0 flex-1 bg-transparent text-fg-black"
+        />
+      </label>
+      <div ref={list} className="min-h-0 overflow-auto">
+        {groups.map((ids, index) => (
+          <Fragment key={index}>
+            {(index > 0 || (settings && !query.trim())) && (
+              <h2 className="mt-2.5 flex h-[26px] items-center px-2 text-xs text-fg-grey-700">
+                {settings
+                  ? index
+                    ? "工作区"
+                    : "个人"
+                  : ["folder", "files", "integrations"].includes(active ?? "")
+                    ? "项目"
+                    : "工作区"}
+              </h2>
+            )}
+            {ids.map((id) => {
+              const page = pages.find(([slug]) => slug === id);
+              if (!page) return null;
+              const [slug, label, Icon] = page;
+              if (!(slug + label).includes(query.trim().toLowerCase())) return null;
+              return (
+                <Link
+                  key={slug}
+                  href={"/templates/agent/" + slug}
+                  aria-current={active === slug ? "page" : undefined}
+                  className="flex items-center h-[30px] gap-2.5 rounded-lg px-2 text-[13px] tracking-[0.04em] text-fg-grey-800 motion-safe:transition-colors hover:bg-fg-grey-100 aria-[current=page]:bg-fg-black/[.055] aria-[current=page]:font-medium aria-[current=page]:text-fg-black"
+                >
+                  <Icon size={17} />
+                  {label}
+                </Link>
+              );
+            })}
+          </Fragment>
+        ))}
+        <p className="hidden px-3 py-2 text-xs text-fg-grey-600 only:block">没有匹配的页面</p>
+      </div>
     </nav>
   );
 }
@@ -104,30 +139,83 @@ export function AgentScreen({
   onClose?: () => void;
   detailLabel?: string;
 }) {
+  const setup = slug.startsWith("onboarding-");
+  const settings = isSetting(slug);
+  const [collapsed, collapse] = useState(slug === "step-inspector");
   const [drawer, toggle] = useState(false);
   const mobile = useTemplateMobile();
   const title = pages.find((p) => p[0] === slug)?.[1];
   const nav = (
     <>
-      <Link href="/templates/agent" className="mb-5 flex items-center gap-2 px-3 font-semibold">
-        <ChatRoundLineLinear size={18} />
-        AideUI Agent
-      </Link>
+      <div className="mb-3 flex h-7 shrink-0 items-center justify-between px-2">
+        <Link href="/templates/agent" className="flex items-center gap-2 font-medium">
+          <span className="grid size-5 place-items-center rounded-md bg-foreground text-xs text-background">A</span>
+          {settings ? "设置" : "AideUI"}
+        </Link>
+        <Button
+          variant="unstyled"
+          aria-label="收起导航"
+          className="hidden cursor-pointer p-1 lg:block"
+          onClick={() => collapse(true)}
+        >
+          <SidebarMinimalisticLinear size={17} />
+        </Button>
+      </div>
       <AgentLinks active={slug} />
     </>
   );
   return (
-    <div className="flex h-dvh overflow-hidden bg-background text-sm text-fg-black">
-      <aside className="hidden w-52 shrink-0 overflow-auto border-r border-fg-grey-100 bg-fg-grey-50 px-3 py-5 lg:block">
-        {nav}
-      </aside>
+    <div
+      className={cn(
+        "flex h-dvh overflow-hidden text-[13px] leading-5 text-fg-black",
+        setup ? "bg-background" : "bg-fg-grey-50 lg:py-2 lg:pr-2",
+      )}
+    >
+      {!setup &&
+        (!collapsed ? (
+          <aside className="-my-2 hidden w-[272px] shrink-0 flex-col pl-2.5 pr-2 pt-2.5 pb-2 lg:flex">
+            {nav}
+            <Link
+              href="/templates#screens"
+              className="mt-auto flex h-[34px] shrink-0 items-center gap-2 rounded-lg px-2 hover:bg-fg-grey-100"
+            >
+              <Mark name="林晓" />
+              林晓<span className="ml-auto text-xs text-fg-grey-700">全部屏幕</span>
+            </Link>
+          </aside>
+        ) : (
+          <aside className="hidden w-12 shrink-0 justify-center pt-2 lg:flex">
+            <Button
+              variant="unstyled"
+              aria-label="展开导航"
+              className="h-7 cursor-pointer"
+              onClick={() => collapse(false)}
+            >
+              <SidebarMinimalisticLinear size={17} />
+            </Button>
+          </aside>
+        ))}
       <Drawer open={drawer} onOpenChange={toggle} side="left" title="工作区" closeLabel="关闭导航">
         <div className="p-4">{nav}</div>
       </Drawer>
-      <main className="flex min-w-0 flex-1">
-        <section aria-label={title} className="flex min-w-0 flex-1 flex-col">
-          <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-fg-grey-100 px-4 py-3">
-            <Button variant="unstyled"
+      <main className="flex min-w-0 flex-1 overflow-hidden lg:gap-1">
+        <section
+          aria-label={title}
+          className={cn(
+            "flex min-w-0 flex-1 flex-col overflow-hidden bg-background",
+            !setup &&
+              "max-md:m-1.5 max-md:rounded-[11px] max-md:border max-md:border-fg-grey-100 lg:rounded-xl lg:border lg:border-fg-grey-100 lg:shadow-xs",
+          )}
+        >
+          <header
+            className={cn(
+              "flex shrink-0 flex-wrap items-center gap-3 px-3 py-1.5",
+              setup ? "min-h-14 border-b border-fg-grey-100 px-6" : "min-h-12",
+              settings && "lg:hidden",
+            )}
+          >
+            <Button
+              variant="unstyled"
               type="button"
               aria-label="打开导航"
               className="cursor-pointer lg:hidden"
@@ -135,46 +223,86 @@ export function AgentScreen({
             >
               <SidebarMinimalisticLinear size={18} />
             </Button>
-            <h1 className="mr-auto font-semibold">{title}</h1>
+            <h1
+              className={cn(
+                "font-medium tracking-[0.04em] lg:ml-2",
+                slug === "activity" ? "max-md:sr-only" : "mr-auto",
+              )}
+            >
+              {title}
+            </h1>
             {tools}
           </header>
-          <div className="flex min-h-0 flex-1">
-            <div className="@container min-w-0 flex-1 overflow-auto">{children}</div>
-            {onClose &&
-              (mobile ? (
-                <Drawer
-                  open={!!detail}
-                  onOpenChange={(v) => {
-                    if (!v) onClose();
-                  }}
-                  title={detailLabel}
-                  closeLabel="关闭详情"
+          <div
+            className={cn(
+              "@container min-h-0 min-w-0 flex-1 overflow-auto",
+              settings && !["settings-general", "settings-teams"].includes(slug) && "lg:[scrollbar-gutter:stable]",
+            )}
+          >
+            {settings ? (
+              <div
+                className={cn(
+                  "mx-auto px-4 pb-12 pt-5 lg:px-8 lg:pt-[46px]",
+                  ["settings-subscription", "settings-teams"].includes(slug) ? "max-w-[880px]" : "max-w-[760px]",
+                )}
+              >
+                <h1
+                  className={cn(
+                    "mb-1 hidden text-2xl font-semibold leading-8 lg:block",
+                    slug === "settings-subscription" && "max-w-[316px]",
+                  )}
                 >
-                  <div className="p-4 text-sm">{detail}</div>
-                </Drawer>
-              ) : (
-                <aside
-                  aria-label={detailLabel}
-                  className="w-[32%] min-w-64 max-w-sm shrink-0 overflow-auto border-l border-fg-grey-100 p-4"
-                >
-                  <div className="mb-5 flex items-center justify-between">
-                    <h2 className="font-medium">{detailLabel}</h2>
-                    {detail && (
-                      <Button variant="unstyled"
-                        type="button"
-                        aria-label="关闭详情"
-                        className="cursor-pointer px-2 text-lg"
-                        onClick={onClose}
-                      >
-                        ×
-                      </Button>
-                    )}
-                  </div>
-                  {detail || <p className="mt-36 text-center text-fg-grey-600">选择一项查看详情</p>}
-                </aside>
-              ))}
+                  {title}
+                </h1>
+                {children}
+              </div>
+            ) : (
+              children
+            )}
           </div>
+          {setup && (
+            <footer className="hidden h-12 shrink-0 items-center justify-between border-t border-fg-grey-100 px-6 text-xs text-fg-grey-700 lg:flex">
+              <span>© 2026 AideUI</span>
+              <Link href="/templates">返回模板</Link>
+            </footer>
+          )}
         </section>
+        {onClose &&
+          detail &&
+          (mobile ? (
+            <Drawer
+              open={!!detail}
+              onOpenChange={(v) => {
+                if (!v) onClose();
+              }}
+              title={detailLabel}
+              closeLabel="关闭详情"
+            >
+              <div className="p-4 text-sm">{detail}</div>
+            </Drawer>
+          ) : (
+            <aside
+              aria-label={detailLabel}
+              style={{ width: detailSize(slug) }}
+              className="flex max-w-[40%] shrink-0 flex-col overflow-hidden border-l border-fg-grey-100 bg-background lg:rounded-xl lg:border lg:shadow-xs"
+            >
+              <div className="flex h-12 shrink-0 items-center justify-between px-3">
+                <h2 className="font-medium">{detailLabel}</h2>
+                {detail && (
+                  <Button
+                    variant="unstyled"
+                    type="button"
+                    aria-label="关闭详情"
+                    className="cursor-pointer px-2 text-lg"
+                    onClick={onClose}
+                  >
+                    ×
+                  </Button>
+                )}
+              </div>
+              <div className="min-h-0 flex-1 overflow-auto px-3.5 py-4">{detail}</div>
+            </aside>
+          ))}
       </main>
     </div>
   );
@@ -206,11 +334,7 @@ export const colors = ["text-fg-blue", "text-fg-green-500", "text-fg-violet-500"
 export function Mark({ name, tone = 0 }: { name: string; tone?: number }) {
   const seed = Array.from(name).reduce((n, c) => Math.imul(n ^ c.codePointAt(0)!, 16777619), 2166136261);
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 7 7"
-      className={cn("size-8 shrink-0 rounded-lg bg-fg-grey-50 p-1", colors[tone])}
-    >
+    <svg aria-hidden viewBox="0 0 7 7" className={cn("size-8 shrink-0 rounded-lg bg-fg-grey-50 p-1", colors[tone])}>
       {Array.from({ length: 25 }, (_, i) => {
         const x = i % 5,
           y = Math.floor(i / 5);

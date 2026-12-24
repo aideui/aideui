@@ -47,7 +47,7 @@ export default function Roadmap() {
     [agent, choose] = useState(""),
     [state, filter] = useState(""),
     [selection, select] = useState<number | null>();
-  const id = selection === undefined && !mobile ? 0 : selection;
+  const id = selection;
   const current = id != null ? tasks[id] : undefined;
   const visible = tasks.filter(
     (t) => (!agent || agents[t.agent] === agent) && (!state || states[t.status] === state),

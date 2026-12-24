@@ -72,13 +72,13 @@ export default function Teams() {
     open(name);
   }
   return (
-    <Settings page="teams" wide>
-      <div className="flex gap-2">
+    <Settings page="teams">
+      <div className="mb-[25px] flex gap-2">
         {["成员", "团队"].map((t) => (
           <Button variant="unstyled"
             key={t}
             aria-pressed={tab === t}
-            className="cursor-pointer rounded-lg px-4 py-2 aria-pressed:bg-fg-grey-100"
+            className="h-7 cursor-pointer rounded-lg px-3 aria-pressed:bg-fg-grey-100"
             onClick={() => {
               switchTo(t);
               reset();
@@ -90,7 +90,7 @@ export default function Teams() {
       </div>
       <div
         data-stats
-        className="grid grid-cols-3 divide-x divide-fg-grey-100 rounded-xl border border-fg-grey-100 py-4"
+        className="mb-4 grid min-h-[92px] grid-cols-3 divide-x divide-fg-grey-100 rounded-xl border border-fg-grey-100 py-3"
       >
         {[
           ["已加入", members.filter((m) => !m.pending).length],
@@ -101,11 +101,12 @@ export default function Teams() {
             <p className="text-xs text-fg-grey-600">{key}</p>
             <p className="mt-2 text-lg font-semibold">{n}</p>
             {key === "已用席位" && (
-              <progress aria-label="已用席位" value={members.length} max={20} className="h-1 w-full" />
+              <progress aria-label="已用席位" value={members.length} max={20} className="mt-1 block h-1 w-full" />
             )}
           </div>
         ))}
       </div>
+      <p className="mb-7 flex min-h-10 items-center rounded-[10px] bg-fg-grey-50 px-4 text-fg-grey-700">已用席位包含待接受的邀请，还可邀请 {20-members.length} 位成员。</p>
       {tab === "团队" ? (
         <section className="space-y-4">
           <Button size="sm" onClick={() => show("新建团队")}>
@@ -128,7 +129,7 @@ export default function Teams() {
         </section>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="mb-3 flex flex-wrap items-center gap-2 [&_input]:h-7 [&_input]:max-w-60 [&_input]:py-1 [&_select]:h-7 [&_select]:py-1 [&_button]:h-7">
             <NativeInput
               type="search"
               aria-label="搜索成员"
@@ -221,7 +222,7 @@ export default function Teams() {
               </thead>
               <tbody>
                 {visible.map((m) => (
-                  <tr key={m.mail} className="border-t border-fg-grey-100">
+                  <tr key={m.mail} className="h-14 border-t border-fg-grey-100">
                     <td>
                       <NativeInput
                         type="checkbox"
@@ -232,7 +233,7 @@ export default function Teams() {
                         }
                       />
                     </td>
-                    <td className="py-4 pr-4">
+                    <td className="py-2 pr-4">
                       <div className="flex items-center gap-3">
                         <Mark name={m.name} />
                         <div className="max-w-48">

@@ -1,15 +1,15 @@
 "use client";
 import { NativeInput, NativeSelect, NativeTextArea } from "@aideui/core/components/ui/native-controls";
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import { Button, Modal, cn, isEmailAddress } from "@aideui/core";
+import { Button, Modal, isEmailAddress } from "@aideui/core";
 import { AgentScreen, Mark } from "./_screen";
 
 export const field =
   "min-w-0 w-full rounded-lg border border-fg-grey-200 bg-background px-3 py-2 text-sm text-fg-black";
-export function Settings({ page, children, wide = false }: { page: string; children: ReactNode; wide?: boolean }) {
+export function Settings({ page, children }: { page: string; children: ReactNode }) {
   return (
     <AgentScreen slug={"settings-" + page}>
-      <div className={cn("mx-auto space-y-7 px-4 py-6 @2xl:px-8 @2xl:py-10", wide ? "max-w-5xl" : "max-w-3xl")}>
+      <div className={page==="general"||page==="teams"?"space-y-9 [&>p:first-child]:mb-6":"space-y-9"}>
         <p className="text-xs leading-5 text-fg-grey-600">
           本地演示，刷新后重置。请使用虚构信息，操作不会修改真实账户。
         </p>
@@ -30,7 +30,7 @@ export function Row({ label, hint, children }: { label: string; hint?: string; c
   );
 }
 export function Heading({ children }: { children: ReactNode }) {
-  return <h2 className="text-base font-semibold">{children}</h2>;
+  return <h2 className="text-sm font-semibold leading-5">{children}</h2>;
 }
 export function choices(values: string[]) {
   return values.map((v) => <option key={v}>{v}</option>);
@@ -270,10 +270,9 @@ export function General() {
         </div>
       ) : (
         <>
-          <section>
-            <Heading>工作区信息</Heading>
+          <section aria-label="工作区信息" className="rounded-xl shadow-xs ring-1 ring-fg-grey-100 [&>div]:min-h-[60px] [&>div]:px-4 [&>div]:py-1.5 [&>div:last-child]:border-none @lg:[&>div]:grid-cols-[minmax(0,1fr)_262px] [&_input]:h-[34px] [&_input]:py-1 [&>div>div:last-child]:justify-end">
             <Picture name={draft.name} label="工作区图标" />
-            <Row label="工作区名称">
+            <Row label="工作区名称" hint="用于侧栏和成员邀请">
               <NativeInput
                 aria-label="工作区名称"
                 className={field}

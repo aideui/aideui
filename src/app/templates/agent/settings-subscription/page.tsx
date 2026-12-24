@@ -28,7 +28,7 @@ export default function Billing() {
     ["智能体任务", 84, 100],
   ];
   return (
-    <Settings page="subscription" wide>
+    <Settings page="subscription">
       <section className="rounded-xl border border-fg-grey-200 p-5">
         <div className="grid gap-5 @lg:grid-cols-2">
           <div>
