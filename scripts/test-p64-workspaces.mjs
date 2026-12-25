@@ -156,7 +156,7 @@ window.HTMLElement.prototype.scrollIntoView = window.HTMLElement.prototype.scrol
 globalThis.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
 globalThis.history = window.history;
 Object.assign(globalThis, { localStorage: window.localStorage, sessionStorage: window.sessionStorage, location: window.location });
-window.HTMLElement.prototype.animate = () => ({ cancel() {}, finished: Promise.resolve() });
+window.Element.prototype.animate = () => ({ cancel() {}, finished: Promise.resolve() });
 await act(async () => env.root.render(createElement(App)));
 test.after(() => env.cleanup());
 
@@ -558,14 +558,53 @@ test("Run can be stopped without granting approval", async () => {
   assert.equal(field("main").querySelectorAll("[draggable=true]").length, 4);
 });
 
-test("Assistant home sends the chosen prompt to a local artifact tab", async () => {
+test("Assistant home keeps follow-ups in task history", async () => {
   await goto("ai-chat/start");
-  await tap("制定计划", field("main"));
+  await tap("制定下一周执行计划", field("main"));
   assert.equal(field("main textarea").value, "制定下一周执行计划");
-  await tap("开始", field("main"));
+  await tap("发送消息", field("main"));
   assert.match(field("main").textContent, /周五完成验收/);
+  await fill(field("main textarea"), "准备复盘提纲");
+  await tap("发送消息", field("main"));
+  await tap("返回输入", field("main"));
+  await tap("制定下一周执行计划", field("aside"));
+  assert.match(field("main").textContent, /周五完成验收/);
+  assert.match(field("main").textContent, /核对计划与实际差异/);
   await tap("返回输入", field("main"));
   assert.equal(field("main textarea").value, "");
+  await tap("任务", field("aside"));
+  await fill(field('main input[type="search"]'), "FN-212");
+  assert.equal(field("main").textContent.includes("修复导出测试"), false);
+  const result = [...document.querySelectorAll("main button")].find(b => b.textContent.includes("FN-212"));
+  await click(result);
+  await flush();
+  assert.equal(window.location.hash, "#task/212");
+  const calls = field("main").querySelectorAll('[data-status="success"] button[aria-expanded]');
+  assert.equal(calls.length, 3);
+  await click(calls[0]);
+  await flush();
+  assert.equal(calls[0].getAttribute("aria-expanded"), "true");
+  assert.match(field("main").textContent, /支付监控/);
+  await tap("暂不处理", field("main"));
+  assert.match(field("main").textContent, /任务已暂停/);
+  await tap("确认回滚", field("main"));
+  assert.match(field("main").textContent, /模拟回滚已完成/);
+  await tap("官网改版", field("main"));
+  assert.equal(window.location.hash, "#project/0");
+  assert.match(field("main").textContent, /75%/);
+  await tap("产物 3", field("main"));
+  assert.match(field("main").textContent, /项目计划表/);
+  await tap("项目", field("main"));
+  await tap("新建项目", field("main"));
+  await fill(field('input[aria-label="名称"]'), "模板测试项目");
+  await tap("创建项目");
+  await tap("新任务", field("main"));
+  await tap("生成项目说明文档", field("main"));
+  await tap("发送消息", field("main"));
+  await tap("模板测试项目", field("main"));
+  assert.match(field("main").textContent, /100%/);
+  assert.match(field("main").textContent, /生成项目说明文档/);
+  await tap("新任务", field("aside"));
 });
 
 test("Workflow builder cannot publish an untested workflow", async () => {

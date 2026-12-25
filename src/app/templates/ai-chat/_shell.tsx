@@ -33,6 +33,12 @@ const SidebarContext = createContext<{ sidebarOpen: boolean; setSidebarOpen: (op
 export const useSidebar = () => useContext(SidebarContext);
 
 export function AiChatShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  if (pathname === BASE + "/start") return <>{children}</>;
+  return <ConversationShell>{children}</ConversationShell>;
+}
+
+function ConversationShell({ children }: { children: ReactNode }) {
   const threadState = useState(THREADS);
   const [threads] = threadState;
   const mobile = useTemplateMobile();
