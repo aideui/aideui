@@ -322,9 +322,9 @@ export default function Start() {
           className={cn(
             "shrink-0",
             item.status === "待确认"
-              ? "text-amber-600"
+              ? "text-fg-yellow-800"
               : item.status === "已暂停"
-                ? "text-red-500"
+                ? "text-fg-red"
                 : "text-fg-grey-600",
           )}
         />
@@ -346,14 +346,14 @@ export default function Start() {
         </span>
         <span className="truncate">{name}</span>
         {tasks.some((t) => t.project === name && t.status !== "已完成") && (
-          <span className="ml-auto size-1.5 rounded-full bg-amber-400" />
+          <span className="ml-auto size-1.5 rounded-full bg-fg-yellow-400" />
         )}
       </Button>
     );
   });
   const brand = (
     <span aria-hidden className="grid size-4 grid-cols-2 gap-1">
-      {["bg-foreground", "bg-fg-grey-300", "bg-fg-grey-300", "bg-amber-400"].map((c, i) => (
+      {["bg-foreground", "bg-fg-grey-300", "bg-fg-grey-300", "bg-fg-yellow-400"].map((c, i) => (
         <span key={i} className={cn("rounded-full", c)} />
       ))}
     </span>
@@ -540,7 +540,7 @@ export default function Start() {
                 className="mr-2 flex h-7 items-center gap-1.5 rounded-md px-1 hover:bg-fg-grey-50"
                 aria-label={"模型 " + model}
               >
-                <span className="text-lg text-orange-600">✳</span>
+                <span className="text-lg text-fg-red-500">✳</span>
                 {model}
                 <AltArrowDownLinear size={11} />
               </Button>
@@ -713,7 +713,7 @@ export default function Start() {
                 />
               </label>
               {duplicate && (
-                <p role="alert" className="text-red-500">
+                <p role="alert" className="text-fg-red">
                   名称已存在
                 </p>
               )}

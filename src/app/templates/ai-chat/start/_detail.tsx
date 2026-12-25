@@ -114,7 +114,7 @@ export function Metrics() {
         <div key={key} className="rounded-lg border border-fg-grey-100 p-3">
           <p className="text-xs text-fg-grey-700">{key}</p>
           <strong className="mr-2 text-lg font-medium">{value}</strong>
-          <span className="text-xs text-emerald-600">{delta}</span>
+          <span className="text-xs text-fg-green-600">{delta}</span>
         </div>
       ))}
     </div>
@@ -194,7 +194,7 @@ export function Detail({
                   key={name}
                   className={cn(
                     "block h-8 w-full rounded-md px-2 text-left text-[13px] hover:bg-fg-grey-100",
-                    i === 4 && "text-red-500",
+                    i === 4 && "text-fg-red",
                   )}
                   onClick={async () => {
                     if (!i) {
@@ -223,7 +223,7 @@ export function Detail({
         <article className="mx-auto max-w-2xl pt-10 pb-7 text-sm leading-[22px]">
           <h1 className="break-all text-[22px] font-medium leading-8 tracking-tight">{task.title}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-fg-grey-700">
-            <span className={waiting ? "text-amber-600" : !done ? "text-red-500" : ""}>{task.status}</span>· {task.time}{" "}
+            <span className={waiting ? "text-fg-yellow-800" : !done ? "text-fg-red" : ""}>{task.status}</span>· {task.time}{" "}
             {task.skill && <span>· ✧ {task.skill}</span>} ·{" "}
             <Button variant="unstyled" onClick={() => open("上下文")} className="hover:text-foreground">
               查看任务上下文 ›

@@ -39,7 +39,7 @@ export type Skill = { name: string; prompt: string; description: string; project
 export const pages = ["新任务", "任务", "项目", "产物", "技能", "连接器"];
 export const routes = ["", "tasks", "projects", "artifacts", "skills", "connectors"];
 export const icons = [ChartSquareLinear, CodeLinear, DocumentTextLinear, LetterLinear, FolderLinear];
-export const colors = ["text-blue-500", "text-emerald-600", "text-violet-500", "text-amber-600", "text-rose-500"];
+export const colors = ["text-fg-blue-500", "text-fg-green-600", "text-fg-violet-500", "text-fg-yellow-800", "text-fg-red-500"];
 const line = "flex items-center gap-2 rounded-lg hover:bg-fg-black/[.045] text-left cursor-pointer";
 const muted = "text-xs text-fg-grey-700";
 const chip = "inline-flex h-7 items-center gap-2 rounded-md border border-fg-grey-100 px-2 text-xs shadow-xs";
@@ -200,7 +200,7 @@ function TaskList({ tasks, inside, go }: { tasks: Task[]; inside: boolean; go: (
               <span className="flex items-center gap-2">
                 <span
                   className={
-                    status === "已暂停" ? "text-red-500" : status === "待确认" ? "text-amber-500" : "text-fg-grey-600"
+                    status === "已暂停" ? "text-fg-red" : status === "待确认" ? "text-fg-yellow-800" : "text-fg-grey-600"
                   }
                 >
                   <Icon size={15} />
@@ -234,9 +234,9 @@ function TaskList({ tasks, inside, go }: { tasks: Task[]; inside: boolean; go: (
                       className={cn(
                         "hidden max-w-44 truncate rounded px-1.5 text-xs leading-5 sm:block",
                         t.status === "待确认"
-                          ? "bg-amber-500/10 text-amber-600"
+                          ? "bg-warning/10 text-fg-yellow-800"
                           : needs(t)
-                            ? "bg-red-500/10 text-red-500"
+                            ? "bg-danger/10 text-fg-red"
                             : "bg-fg-grey-100 text-fg-grey-800",
                       )}
                     >
@@ -246,7 +246,7 @@ function TaskList({ tasks, inside, go }: { tasks: Task[]; inside: boolean; go: (
                 </span>
                 {inside ? (
                   <>
-                    <span className={needs(t) ? "text-amber-600" : muted}>{t.status}</span>
+                    <span className={needs(t) ? "text-fg-yellow-800" : muted}>{t.status}</span>
                     <span className={muted}>{t.time}</span>
                     <span className="hidden items-center gap-2 sm:flex">
                       <StarsLinear size={15} />
@@ -488,7 +488,7 @@ export function Workspace({
                         <td>
                           <Progress value={progress(ts)} index={i} />
                         </td>
-                        <td className={count ? "text-amber-600" : muted}>{count ? "● " + count : "–"}</td>
+                        <td className={count ? "text-fg-yellow-800" : muted}>{count ? "● " + count : "–"}</td>
                         <td>
                           <span className="flex items-center gap-2">
                             <Avatar name={p.lead} />
