@@ -35,13 +35,16 @@ const [pack] = JSON.parse(
 // 0.16.0 adds 125 independently importable subpaths, each with JS, map and types.
 // Release pack measured 1,857,825 compressed, 6,560,656 excluding icons,
 // including 3,887,076 bytes of maps. Keep individual JS/CSS and route budgets.
+// Since 0.16.0: 12 new public Agent subpaths and four internal modules
+// (tool-call-lens, tool-call-lens-plot, agent-topology, decision-players).
+// Count JS, map and declaration for each. Do not derive this cap from dist.
 const limits = {
   // Separate budgets for the per-icon modules and their maps/declarations.
   // Packed size is measured across the whole tarball (gzip is not additive).
   packed: 1_880_000,
   iconFiles: 200_000,
   unpacked: 6_620_000,
-  entries: 1_076, // 701 existing files + 125 × 3
+  entries: 1_076 + (12 + 4) * 3,
   sourceMaps: 3_925_000,
   normalJsRaw: 41_000,
   normalJsGzip: 20_000,
@@ -216,6 +219,19 @@ for (const file of jsFiles) {
 
   const absolutePath = path.join(root, file.path);
   const contents = fs.readFileSync(absolutePath);
+  if (packedPaths.has(sourceMap)) {
+    const map = JSON.parse(fs.readFileSync(path.join(root, sourceMap), "utf8"));
+    if (map.sourcesContent?.some(source => source != null)) {
+      errors.push(`embedded source in ${sourceMap}`);
+    }
+    const reference = `//# sourceMappingURL=${path.basename(sourceMap)}`;
+    const code = contents.toString("utf8").trimEnd();
+    // Type-only entries emit only the sourceMappingURL comment.
+    if (!code.endsWith(reference) || map.version !== 3 ||
+        (code !== reference && (!map.sources?.length || !map.mappings))) {
+      errors.push(`invalid or unlinked sourcemap for ${file.path}`);
+    }
+  }
   const raw = contents.byteLength;
   const gzip = gzipSync(contents, { level: 9 }).byteLength;
 

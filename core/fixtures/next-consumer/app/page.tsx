@@ -19,6 +19,8 @@ import { BellBoldDuotone } from "@aideui/core/icons";
 import { PageHeader } from "@aideui/core/components/ui/page-header";
 import { LiquidTabs } from "@aideui/core/components/ui/liquid-tabs";
 import { AddMember } from "@aideui/core/components/ui/add-member";
+import { AgentTree, AgentLanes } from "@aideui/core/components/ui/agent/agent-observe";
+import { DecisionPipeline, DecisionTable } from "@aideui/core/components/ui/agent/decision-playback";
 
 type Row = {
   id: string;
@@ -67,6 +69,25 @@ export default function Home() {
             showFavorite={false}
             askAi={{ onSend: async () => ({ text: "Ask AI consumer response", links: [{ label: "返回首页", href: "/" }] }) }}
             primaryAction={{ label: "新建" }}
+          />
+          <AgentTree root={{ id: "review", name: "Consumer reviewer", status: "done" }} />
+          <AgentLanes
+            title="Consumer lanes"
+            lanes={[{ id: "review", name: "Review" }]}
+            blocks={[{ id: "check", laneId: "review", title: "Check", status: "done", start: 0, end: 100 }]}
+            now={100}
+          />
+          <DecisionPipeline
+            title="Consumer pipeline"
+            autoPlay={false}
+            runs={[{ input: "Request", calls: [{ label: "Review", question: "Ready?", value: "Yes", durationMs: 100, costUsd: 0 }], result: "Ready" }]}
+          />
+          <DecisionTable
+            title="Consumer rules"
+            request="Review"
+            showResult
+            inputs={[{ label: "State", value: "ready" }]}
+            rules={[{ conditions: [["ready"]], output: "Pass", next: "Complete" }]}
           />
           <Grid columns={{ base: 1, md: 12 }} gap={{ base: 8, lg: 24 }}>
             <GridItem span={{ base: "full", md: 8 }}><Button color="purple" iconLeft={<BellBoldDuotone aria-label="AideUI Solar icon" />}>根入口组件</Button></GridItem>

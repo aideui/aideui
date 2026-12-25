@@ -39,6 +39,8 @@ src/index.ts           包导出入口
 
 `package.json` 只发布 `dist/`，另外带上 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`。
 
+每个 JavaScript 入口都带有类型声明和 Source Map。映射文件保留源码路径和行列位置，省略内嵌的 TypeScript 源码。需要在调试器中查看原文件时，请使用与包版本对应的仓库源码。
+
 ## 设计原则
 
 - 组件默认服务后台业务页。字号、字重、颜色、圆角、边框、阴影和间距保持紧凑，方便扫读。

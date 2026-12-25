@@ -103,6 +103,10 @@ function verifyScenario({ scenario, tarballPath }) {
   const html = fs.readFileSync(htmlPath, "utf8");
   for (const marker of [
     "AideUI Core tarball consumer",
+    "Consumer reviewer",
+    "Consumer lanes",
+    "Consumer pipeline",
+    "Consumer rules",
     'aria-label="AideUI Agent"',
     'data-forge-app-layout="true"',
     "工作区",
