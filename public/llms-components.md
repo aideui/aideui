@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 6256fa6fd8553a63869fb7b91c44a45d3bf08afc9572021e5d14c64bf6264512
+Source fingerprint: 1e25d4ab07af26cb975ab34c17dc37a8807f5cda5457d3c112d305a27a6e7a19
 
 ## Adopted rules / 采用规则
 
@@ -89,8 +89,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - AgentIssue [type] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStack [value] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStackProps [type] — core/src/components/ui/agent/agent-issue-stack.tsx
-- AgentLanes [value] — core/src/components/ui/agent/agent-observe.tsx
-- AgentLanesProps [type] — core/src/components/ui/agent/agent-observe.tsx
+- AgentLanes [value] — core/src/internal/agent-topology.tsx
+- AgentLanesProps [type] — core/src/internal/agent-topology.tsx
 - AgentLogEntry [type] — core/src/components/ui/agent/agent-activity-log.tsx
 - AgentLoop [value] — core/src/components/ui/agent/agent-loop.tsx
 - AgentLoopProps [type] — core/src/components/ui/agent/agent-loop.tsx
@@ -158,8 +158,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - AgentTrail [value] — core/src/components/ui/agent/agent-run.tsx
 - AgentTrailProps [type] — core/src/components/ui/agent/agent-run.tsx
 - AgentTransition [type] — core/src/components/ui/agent/agent-state-machine.tsx
-- AgentTree [value] — core/src/components/ui/agent/agent-observe.tsx
-- AgentTreeProps [type] — core/src/components/ui/agent/agent-observe.tsx
+- AgentTree [value] — core/src/internal/agent-topology.tsx
+- AgentTreeProps [type] — core/src/internal/agent-topology.tsx
 - AgentWelcome [value] — core/src/components/ui/agent/agent-welcome.tsx
 - AgentWelcomeProps [type] — core/src/components/ui/agent/agent-welcome.tsx
 - AgentWorkbench [value] — core/src/components/ui/agent/agent-workbench.tsx
@@ -487,23 +487,23 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - DateTimePickerProps [type] — core/src/components/ui/forms/date-time-picker.tsx
 - DebitCard [value] — core/src/components/ui/debit-card.tsx
 - DecisionBranch [type] — core/src/components/ui/agent/decision-tree.tsx
-- DecisionCall [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCall [type] — core/src/internal/decision-players.tsx
 - DecisionCard [value] — core/src/components/ui/agent/decision-card.tsx
 - DecisionCardProps [type] — core/src/components/ui/agent/decision-card.tsx
 - DecisionChoice [type] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionCondition [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCondition [type] — core/src/internal/decision-players.tsx
 - DecisionInbox [value] — core/src/components/ui/agent/decision-summary.tsx
 - DecisionInboxProps [type] — core/src/components/ui/agent/decision-summary.tsx
 - DecisionLoop [value] — core/src/components/ui/agent/decision-playback.tsx
 - DecisionLoopProps [type] — core/src/components/ui/agent/decision-playback.tsx
 - DecisionNode [type] — core/src/components/ui/agent/decision-tree.tsx
-- DecisionPipeline [value] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionPipelineProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionPipeline [value] — core/src/internal/decision-players.tsx
+- DecisionPipelineProps [type] — core/src/internal/decision-players.tsx
 - DecisionPrompt [type] — core/src/components/ui/agent/decision-card.tsx
-- DecisionRule [type] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionRun [type] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionTable [value] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionTableProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionRule [type] — core/src/internal/decision-players.tsx
+- DecisionRun [type] — core/src/internal/decision-players.tsx
+- DecisionTable [value] — core/src/internal/decision-players.tsx
+- DecisionTableProps [type] — core/src/internal/decision-players.tsx
 - DecisionTree [value] — core/src/components/ui/agent/decision-tree.tsx
 - DecisionTreeProps [type] — core/src/components/ui/agent/decision-tree.tsx
 - DeepResearchProgress [value] — core/src/components/ui/agent/deep-research-progress.tsx
@@ -710,7 +710,7 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - LabelColor [type] — core/src/components/ui/badge.tsx
 - LabelSize [type] — core/src/components/ui/badge.tsx
 - LabelVariant [type] — core/src/components/ui/badge.tsx
-- LaneBlock [type] — core/src/components/ui/agent/agent-observe.tsx
+- LaneBlock [type] — core/src/internal/agent-topology.tsx
 - LatencyRange [value] — core/src/components/ui/agent/latency-range.tsx
 - LatencyRangeProps [type] — core/src/components/ui/agent/latency-range.tsx
 - LatencySample [type] — core/src/components/ui/agent/latency-range.tsx
@@ -1185,8 +1185,8 @@ Screen → Blocks → Components. Start dashboards from a real Screen; 86 Blocks
 - TransferItem [type] — core/src/components/ui/forms/transfer.tsx
 - TransferProps [type] — core/src/components/ui/forms/transfer.tsx
 - Tree [value] — core/src/components/ui/tree.tsx
-- TreeAgent [type] — core/src/components/ui/agent/agent-observe.tsx
-- TreeAgentStatus [type] — core/src/components/ui/agent/agent-observe.tsx
+- TreeAgent [type] — core/src/internal/agent-topology.tsx
+- TreeAgentStatus [type] — core/src/internal/agent-topology.tsx
 - TreeNode [type] — core/src/components/ui/tree.tsx
 - TreeProps [type] — core/src/components/ui/tree.tsx
 - TreeSelect [value] — core/src/components/ui/forms/tree-select.tsx
@@ -3550,89 +3550,6 @@ Source: skills/aideui-skill/references/components/agent-observe.md
 自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/agent-observe.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
-## AgentLanes (value)
-
-```ts
-({ lanes, blocks, now, duration, windowControls, onDecision, onSelect, title, locale, size, motion, className }: AgentLanesProps) => JSX.Element
-```
-
-| 属性 | 必填 | 类型 | 说明 |
-|---|---|---|---|
-| `lanes` | 是 | `{ id: string; name: string; model?: string; icon?: ReactNode; }[]` |  |
-| `blocks` | 是 | `LaneBlock[]` |  |
-| `now` | 是 | `number` | Milliseconds since the run began. |
-| `duration` | 否 | `number \| undefined` | Fixed timeline window in milliseconds. It follows now once the run exceeds this duration. |
-| `windowControls` | 否 | `ReactNode` |  |
-| `onDecision` | 否 | `((id: string, approved: boolean) => void) \| undefined` |  |
-| `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
-| `title` | 否 | `ReactNode` |  |
-| `locale` | 否 | `AgentLocale \| undefined` |  |
-| `size` | 否 | `"md" \| "sm" \| undefined` |  |
-| `motion` | 否 | `MotionPreference \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
-
-## AgentLanesProps (type)
-
-```ts
-export type AgentLanesProps = {
-  lanes: { id: string; name: string; model?: string; icon?: ReactNode }[];
-  blocks: LaneBlock[];
-  /** Milliseconds since the run began. */
-  now: number;
-  /** Fixed timeline window in milliseconds. It follows now once the run exceeds this duration. */
-  duration?: number;
-  windowControls?: ReactNode;
-  onDecision?: (id: string, approved: boolean) => void;
-  onSelect?: (id: string) => void;
-  title?: ReactNode;
-  locale?: AgentLocale;
-  size?: "md" | "sm";
-  motion?: import("../../../lib/motion").MotionPreference;
-  className?: string;
-};
-```
-
-## AgentTree (value)
-
-```ts
-(props: AgentTreeProps) => JSX.Element
-```
-
-| 属性 | 必填 | 类型 | 说明 |
-|---|---|---|---|
-| `motion` | 否 | `MotionPreference \| undefined` | Motion preference for the branching tree layout. |
-| `root` | 是 | `TreeAgent` |  |
-| `collapsed` | 否 | `string[] \| undefined` |  |
-| `defaultCollapsed` | 否 | `string[] \| undefined` |  |
-| `onCollapsedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
-| `layout` | 否 | `"list" \| "tree" \| undefined` |  |
-| `onAction` | 否 | `((agent: TreeAgent, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` |  |
-| `selectedId` | 否 | `string \| undefined` |  |
-| `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
-| `currency` | 否 | `string \| undefined` |  |
-| `locale` | 否 | `AgentLocale \| undefined` |  |
-| `className` | 否 | `string \| undefined` |  |
-
-## AgentTreeProps (type)
-
-```ts
-export type AgentTreeProps = {
-  /** Motion preference for the branching tree layout. */
-  motion?: import("../../../lib/motion").MotionPreference;
-  root: TreeAgent;
-  collapsed?: string[];
-  defaultCollapsed?: string[];
-  onCollapsedChange?: (ids: string[]) => void;
-  layout?: "list" | "tree";
-  onAction?: (agent: TreeAgent, action: "approve" | "reject" | "retry" | "dismiss") => void;
-  selectedId?: string;
-  onSelect?: (id: string) => void;
-  currency?: string;
-  locale?: AgentLocale;
-  className?: string;
-};
-```
-
 ## ContextSegment (type)
 
 ```ts
@@ -3717,25 +3634,6 @@ export type ContextUsageProps = {
 };
 ```
 
-## LaneBlock (type)
-
-```ts
-export type LaneBlock = {
-  id: string;
-  laneId: string;
-  /** Id of the upstream block that handed this task over. */
-  fromId?: string;
-  title: string;
-  description?: ReactNode;
-  tools?: ReactNode;
-  /** Milliseconds since the run began. */
-  start: number;
-  /** Omit while it is still running; it then grows to `now`. */
-  end?: number;
-  status: "running" | "waiting" | "done" | "failed";
-};
-```
-
 ## TraceSpan (type)
 
 ```ts
@@ -3795,32 +3693,6 @@ export type TraceWaterfallProps = {
   size?: "md" | "sm";
   className?: string;
 };
-```
-
-## TreeAgent (type)
-
-```ts
-export type TreeAgent = {
-  id: string;
-  name: string;
-  role?: string;
-  model?: string;
-  detail?: string;
-  status: TreeAgentStatus;
-  /** What it is doing right now. */
-  activity?: string;
-  cost?: number;
-  duration?: number;
-  avatar?: ReactNode;
-  toolMarks?: ReactNode[];
-  children?: TreeAgent[];
-};
-```
-
-## TreeAgentStatus (type)
-
-```ts
-export type TreeAgentStatus = "running" | "waiting" | "done" | "failed" | "idle";
 ```
 
 ## 选型
@@ -5546,6 +5418,143 @@ export type TimingLane = {
 - 用 `AgentTiming` 对照多个智能体的活动时间和交接时刻。所有时间使用毫秒，每条泳道按顺序提供不重叠的时间段。
 - now 控制已展示的波形与交接。悬停或聚焦时间段可查看当前累计时长，Esc 关闭详情。
 - 用 Tab 进入图表，左右键切换同一泳道的步骤，上下键跳到相邻泳道中开始时间最接近的步骤。Home 和 End 分别跳到本行首尾。
+
+---
+
+Source: skills/aideui-skill/references/components/agent-topology.md
+
+# agent-topology
+
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/agent-topology.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## AgentLanes (value)
+
+```ts
+({ lanes, blocks, now, duration, windowControls, onDecision, onSelect, title, locale, size, motion, className }: AgentLanesProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `lanes` | 是 | `{ id: string; name: string; model?: string; icon?: ReactNode; }[]` |  |
+| `blocks` | 是 | `LaneBlock[]` |  |
+| `now` | 是 | `number` | Milliseconds since the run began. |
+| `duration` | 否 | `number \| undefined` | Fixed timeline window in milliseconds. It follows now once the run exceeds this duration. |
+| `windowControls` | 否 | `ReactNode` |  |
+| `onDecision` | 否 | `((id: string, approved: boolean) => void) \| undefined` |  |
+| `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
+| `title` | 否 | `ReactNode` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `size` | 否 | `"md" \| "sm" \| undefined` |  |
+| `motion` | 否 | `MotionPreference \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentLanesProps (type)
+
+```ts
+export type AgentLanesProps = {
+  lanes: { id: string; name: string; model?: string; icon?: ReactNode }[];
+  blocks: LaneBlock[];
+  /** Milliseconds since the run began. */
+  now: number;
+  /** Fixed timeline window in milliseconds. It follows now once the run exceeds this duration. */
+  duration?: number;
+  windowControls?: ReactNode;
+  onDecision?: (id: string, approved: boolean) => void;
+  onSelect?: (id: string) => void;
+  title?: ReactNode;
+  locale?: AgentLocale;
+  size?: "md" | "sm";
+  motion?: import("../lib/motion").MotionPreference;
+  className?: string;
+};
+```
+
+## AgentTree (value)
+
+```ts
+(props: AgentTreeProps) => JSX.Element
+```
+
+| 属性 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `motion` | 否 | `MotionPreference \| undefined` | Motion preference for the branching tree layout. |
+| `root` | 是 | `TreeAgent` |  |
+| `collapsed` | 否 | `string[] \| undefined` |  |
+| `defaultCollapsed` | 否 | `string[] \| undefined` |  |
+| `onCollapsedChange` | 否 | `((ids: string[]) => void) \| undefined` |  |
+| `layout` | 否 | `"list" \| "tree" \| undefined` |  |
+| `onAction` | 否 | `((agent: TreeAgent, action: "approve" \| "reject" \| "retry" \| "dismiss") => void) \| undefined` |  |
+| `selectedId` | 否 | `string \| undefined` |  |
+| `onSelect` | 否 | `((id: string) => void) \| undefined` |  |
+| `currency` | 否 | `string \| undefined` |  |
+| `locale` | 否 | `AgentLocale \| undefined` |  |
+| `className` | 否 | `string \| undefined` |  |
+
+## AgentTreeProps (type)
+
+```ts
+export type AgentTreeProps = {
+  /** Motion preference for the branching tree layout. */
+  motion?: import("../lib/motion").MotionPreference;
+  root: TreeAgent;
+  collapsed?: string[];
+  defaultCollapsed?: string[];
+  onCollapsedChange?: (ids: string[]) => void;
+  layout?: "list" | "tree";
+  onAction?: (agent: TreeAgent, action: "approve" | "reject" | "retry" | "dismiss") => void;
+  selectedId?: string;
+  onSelect?: (id: string) => void;
+  currency?: string;
+  locale?: AgentLocale;
+  className?: string;
+};
+```
+
+## LaneBlock (type)
+
+```ts
+export type LaneBlock = {
+  id: string;
+  laneId: string;
+  /** Id of the upstream block that handed this task over. */
+  fromId?: string;
+  title: string;
+  description?: ReactNode;
+  tools?: ReactNode;
+  /** Milliseconds since the run began. */
+  start: number;
+  /** Omit while it is still running; it then grows to `now`. */
+  end?: number;
+  status: "running" | "waiting" | "done" | "failed";
+};
+```
+
+## TreeAgent (type)
+
+```ts
+export type TreeAgent = {
+  id: string;
+  name: string;
+  role?: string;
+  model?: string;
+  detail?: string;
+  status: TreeAgentStatus;
+  /** What it is doing right now. */
+  activity?: string;
+  cost?: number;
+  duration?: number;
+  avatar?: ReactNode;
+  toolMarks?: ReactNode[];
+  children?: TreeAgent[];
+};
+```
+
+## TreeAgentStatus (type)
+
+```ts
+export type TreeAgentStatus = "running" | "waiting" | "done" | "failed" | "idle";
+```
 
 ---
 
@@ -12610,27 +12619,10 @@ Source: skills/aideui-skill/references/components/decision-playback.md
 自动生成；请勿编辑 API 部分。来源：`core/src/components/ui/agent/decision-playback.tsx`；core **0.16.0**。
 默认值和运行行为以源码初始化为准；类型表不推测默认值。
 
-## DecisionCall (type)
-
-```ts
-export type DecisionCall = { kind?: string; confidence?: number; wireValue?: string; label: string; question: string; value: string; durationMs: number; costUsd: number };
-```
-
 ## DecisionChoice (type)
 
 ```ts
 export type DecisionChoice = { label: string; score: number; action: string; destination?: string; count?: number };
-```
-
-## DecisionCondition (type)
-
-```ts
-export type DecisionCondition = null | string[] | {
-  min?: number;
-  max?: number;
-  excludeMin?: boolean;
-  excludeMax?: boolean;
-};
 ```
 
 ## DecisionLoop (value)
@@ -12671,6 +12663,32 @@ export type DecisionLoopProps = PlaybackOptions & RoutingEvent & {
   onThresholdChange?: (threshold: number) => void;
   /** Additional events share the same threshold and loop after feedback. */
   events?: RoutingEvent[];
+};
+```
+
+---
+
+Source: skills/aideui-skill/references/components/decision-players.md
+
+# decision-players
+
+自动生成；请勿编辑 API 部分。来源：`core/src/internal/decision-players.tsx`；core **0.16.0**。
+默认值和运行行为以源码初始化为准；类型表不推测默认值。
+
+## DecisionCall (type)
+
+```ts
+export type DecisionCall = { kind?: string; confidence?: number; wireValue?: string; label: string; question: string; value: string; durationMs: number; costUsd: number };
+```
+
+## DecisionCondition (type)
+
+```ts
+export type DecisionCondition = null | string[] | {
+  min?: number;
+  max?: number;
+  excludeMin?: boolean;
+  excludeMax?: boolean;
 };
 ```
 

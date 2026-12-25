@@ -2,7 +2,7 @@
 
 Package: @aideui/core@0.16.0
 Source: this repository; aideui-skill + generated core exports + real page routes
-Source fingerprint: 6256fa6fd8553a63869fb7b91c44a45d3bf08afc9572021e5d14c64bf6264512
+Source fingerprint: 1e25d4ab07af26cb975ab34c17dc37a8807f5cda5457d3c112d305a27a6e7a19
 
 中文入口：采用正文与英文入口完全同源，保留 API 原名。
 
@@ -371,8 +371,8 @@ export function ModuleOverview() {
 - AgentIssue [type] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStack [value] — core/src/components/ui/agent/agent-issue-stack.tsx
 - AgentIssueStackProps [type] — core/src/components/ui/agent/agent-issue-stack.tsx
-- AgentLanes [value] — core/src/components/ui/agent/agent-observe.tsx
-- AgentLanesProps [type] — core/src/components/ui/agent/agent-observe.tsx
+- AgentLanes [value] — core/src/internal/agent-topology.tsx
+- AgentLanesProps [type] — core/src/internal/agent-topology.tsx
 - AgentLogEntry [type] — core/src/components/ui/agent/agent-activity-log.tsx
 - AgentLoop [value] — core/src/components/ui/agent/agent-loop.tsx
 - AgentLoopProps [type] — core/src/components/ui/agent/agent-loop.tsx
@@ -440,8 +440,8 @@ export function ModuleOverview() {
 - AgentTrail [value] — core/src/components/ui/agent/agent-run.tsx
 - AgentTrailProps [type] — core/src/components/ui/agent/agent-run.tsx
 - AgentTransition [type] — core/src/components/ui/agent/agent-state-machine.tsx
-- AgentTree [value] — core/src/components/ui/agent/agent-observe.tsx
-- AgentTreeProps [type] — core/src/components/ui/agent/agent-observe.tsx
+- AgentTree [value] — core/src/internal/agent-topology.tsx
+- AgentTreeProps [type] — core/src/internal/agent-topology.tsx
 - AgentWelcome [value] — core/src/components/ui/agent/agent-welcome.tsx
 - AgentWelcomeProps [type] — core/src/components/ui/agent/agent-welcome.tsx
 - AgentWorkbench [value] — core/src/components/ui/agent/agent-workbench.tsx
@@ -769,23 +769,23 @@ export function ModuleOverview() {
 - DateTimePickerProps [type] — core/src/components/ui/forms/date-time-picker.tsx
 - DebitCard [value] — core/src/components/ui/debit-card.tsx
 - DecisionBranch [type] — core/src/components/ui/agent/decision-tree.tsx
-- DecisionCall [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCall [type] — core/src/internal/decision-players.tsx
 - DecisionCard [value] — core/src/components/ui/agent/decision-card.tsx
 - DecisionCardProps [type] — core/src/components/ui/agent/decision-card.tsx
 - DecisionChoice [type] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionCondition [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionCondition [type] — core/src/internal/decision-players.tsx
 - DecisionInbox [value] — core/src/components/ui/agent/decision-summary.tsx
 - DecisionInboxProps [type] — core/src/components/ui/agent/decision-summary.tsx
 - DecisionLoop [value] — core/src/components/ui/agent/decision-playback.tsx
 - DecisionLoopProps [type] — core/src/components/ui/agent/decision-playback.tsx
 - DecisionNode [type] — core/src/components/ui/agent/decision-tree.tsx
-- DecisionPipeline [value] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionPipelineProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionPipeline [value] — core/src/internal/decision-players.tsx
+- DecisionPipelineProps [type] — core/src/internal/decision-players.tsx
 - DecisionPrompt [type] — core/src/components/ui/agent/decision-card.tsx
-- DecisionRule [type] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionRun [type] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionTable [value] — core/src/components/ui/agent/decision-playback.tsx
-- DecisionTableProps [type] — core/src/components/ui/agent/decision-playback.tsx
+- DecisionRule [type] — core/src/internal/decision-players.tsx
+- DecisionRun [type] — core/src/internal/decision-players.tsx
+- DecisionTable [value] — core/src/internal/decision-players.tsx
+- DecisionTableProps [type] — core/src/internal/decision-players.tsx
 - DecisionTree [value] — core/src/components/ui/agent/decision-tree.tsx
 - DecisionTreeProps [type] — core/src/components/ui/agent/decision-tree.tsx
 - DeepResearchProgress [value] — core/src/components/ui/agent/deep-research-progress.tsx
@@ -992,7 +992,7 @@ export function ModuleOverview() {
 - LabelColor [type] — core/src/components/ui/badge.tsx
 - LabelSize [type] — core/src/components/ui/badge.tsx
 - LabelVariant [type] — core/src/components/ui/badge.tsx
-- LaneBlock [type] — core/src/components/ui/agent/agent-observe.tsx
+- LaneBlock [type] — core/src/internal/agent-topology.tsx
 - LatencyRange [value] — core/src/components/ui/agent/latency-range.tsx
 - LatencyRangeProps [type] — core/src/components/ui/agent/latency-range.tsx
 - LatencySample [type] — core/src/components/ui/agent/latency-range.tsx
@@ -1467,8 +1467,8 @@ export function ModuleOverview() {
 - TransferItem [type] — core/src/components/ui/forms/transfer.tsx
 - TransferProps [type] — core/src/components/ui/forms/transfer.tsx
 - Tree [value] — core/src/components/ui/tree.tsx
-- TreeAgent [type] — core/src/components/ui/agent/agent-observe.tsx
-- TreeAgentStatus [type] — core/src/components/ui/agent/agent-observe.tsx
+- TreeAgent [type] — core/src/internal/agent-topology.tsx
+- TreeAgentStatus [type] — core/src/internal/agent-topology.tsx
 - TreeNode [type] — core/src/components/ui/tree.tsx
 - TreeProps [type] — core/src/components/ui/tree.tsx
 - TreeSelect [value] — core/src/components/ui/forms/tree-select.tsx
@@ -9247,6 +9247,7 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | `/templates/agent/hq` | `/templates/agent/hq` | src/app/templates/agent/hq/page.tsx |
 | `/templates/agent/inbox` | `/templates/agent/inbox` | src/app/templates/agent/inbox/page.tsx |
 | `/templates/agent/inbox-board` | `/templates/agent/inbox-board` | src/app/templates/agent/inbox-board/page.tsx |
+| `/templates/agent/mail-inbox` | `/templates/agent/mail-inbox` | src/app/templates/agent/mail-inbox/page.tsx |
 | `/templates/agent/memory` | `/templates/agent/memory` | src/app/templates/agent/memory/page.tsx |
 | `/templates/agent/permissions` | `/templates/agent/permissions` | src/app/templates/agent/permissions/page.tsx |
 | `/templates/agent/schedules` | `/templates/agent/schedules` | src/app/templates/agent/schedules/page.tsx |
@@ -9254,6 +9255,8 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | `/templates/agent/handoffs` | `/templates/agent/handoffs` | src/app/templates/agent/handoffs/page.tsx |
 | `/templates/agent/analytics` | `/templates/agent/analytics` | src/app/templates/agent/analytics/page.tsx |
 | `/templates/agent/app-shell-flat` | `/templates/agent/app-shell-flat` | src/app/templates/agent/app-shell-flat/page.tsx |
+| `/templates/agent/app-shell-floating` | `/templates/agent/app-shell-floating` | src/app/templates/agent/app-shell-floating/page.tsx |
+| `/templates/agent/app-shell-island` | `/templates/agent/app-shell-island` | src/app/templates/agent/app-shell-island/page.tsx |
 | `/templates/agent/crm` | `/templates/agent/crm` | src/app/templates/agent/crm/page.tsx |
 | `/templates/agent/evals` | `/templates/agent/evals` | src/app/templates/agent/evals/page.tsx |
 | `/templates/agent/workload` | `/templates/agent/workload` | src/app/templates/agent/workload/page.tsx |

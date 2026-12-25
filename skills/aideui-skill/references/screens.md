@@ -72,6 +72,7 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | `/templates/agent/hq` | `/templates/agent/hq` | src/app/templates/agent/hq/page.tsx |
 | `/templates/agent/inbox` | `/templates/agent/inbox` | src/app/templates/agent/inbox/page.tsx |
 | `/templates/agent/inbox-board` | `/templates/agent/inbox-board` | src/app/templates/agent/inbox-board/page.tsx |
+| `/templates/agent/mail-inbox` | `/templates/agent/mail-inbox` | src/app/templates/agent/mail-inbox/page.tsx |
 | `/templates/agent/memory` | `/templates/agent/memory` | src/app/templates/agent/memory/page.tsx |
 | `/templates/agent/permissions` | `/templates/agent/permissions` | src/app/templates/agent/permissions/page.tsx |
 | `/templates/agent/schedules` | `/templates/agent/schedules` | src/app/templates/agent/schedules/page.tsx |
@@ -79,6 +80,8 @@ corepack pnpm dev --hostname 127.0.0.1 --port 3219
 | `/templates/agent/handoffs` | `/templates/agent/handoffs` | src/app/templates/agent/handoffs/page.tsx |
 | `/templates/agent/analytics` | `/templates/agent/analytics` | src/app/templates/agent/analytics/page.tsx |
 | `/templates/agent/app-shell-flat` | `/templates/agent/app-shell-flat` | src/app/templates/agent/app-shell-flat/page.tsx |
+| `/templates/agent/app-shell-floating` | `/templates/agent/app-shell-floating` | src/app/templates/agent/app-shell-floating/page.tsx |
+| `/templates/agent/app-shell-island` | `/templates/agent/app-shell-island` | src/app/templates/agent/app-shell-island/page.tsx |
 | `/templates/agent/crm` | `/templates/agent/crm` | src/app/templates/agent/crm/page.tsx |
 | `/templates/agent/evals` | `/templates/agent/evals` | src/app/templates/agent/evals/page.tsx |
 | `/templates/agent/workload` | `/templates/agent/workload` | src/app/templates/agent/workload/page.tsx |

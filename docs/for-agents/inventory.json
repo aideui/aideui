@@ -2,10 +2,10 @@
   "package": "@aideui/core",
   "version": "0.16.0",
   "source": "core/src/index.ts",
-  "revision": "39135574f6e124d72f22df5f8442f53c68fcdf9e",
+  "revision": "8699f3851f2c1fdc92a55a683a8ba8f01049a508",
   "dirty": false,
-  "exportFingerprint": "b8853b5c318e0707f116764030ee5db866456c18",
-  "generatedAt": "2026-12-23T18:38:20+08:00",
+  "exportFingerprint": "f6c636842676f4c51d642649a5b8c633ca3c24aa",
+  "generatedAt": "2026-12-25T11:38:16+08:00",
   "generatedAtBasis": "source revision timestamp for reproducibility",
   "componentCount": 1212,
   "oneShotDefaultCount": 24,
@@ -2490,8 +2490,8 @@
     {
       "name": "AgentLanes",
       "kind": "value",
-      "source": "core/src/components/ui/agent/agent-observe.tsx",
-      "module": "agent/agent-observe",
+      "source": "core/src/internal/agent-topology.tsx",
+      "module": "core/src/internal/agent-topology",
       "group": "ui",
       "oneShotDefault": false,
       "signature": "({ lanes, blocks, now, duration, windowControls, onDecision, onSelect, title, locale, size, motion, className }: AgentLanesProps) => JSX.Element",
@@ -2573,8 +2573,8 @@
     {
       "name": "AgentLanesProps",
       "kind": "type",
-      "source": "core/src/components/ui/agent/agent-observe.tsx",
-      "module": "agent/agent-observe",
+      "source": "core/src/internal/agent-topology.tsx",
+      "module": "core/src/internal/agent-topology",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -5555,8 +5555,8 @@
     {
       "name": "AgentTree",
       "kind": "value",
-      "source": "core/src/components/ui/agent/agent-observe.tsx",
-      "module": "agent/agent-observe",
+      "source": "core/src/internal/agent-topology.tsx",
+      "module": "core/src/internal/agent-topology",
       "group": "ui",
       "oneShotDefault": false,
       "signature": "(props: AgentTreeProps) => JSX.Element",
@@ -5638,8 +5638,8 @@
     {
       "name": "AgentTreeProps",
       "kind": "type",
-      "source": "core/src/components/ui/agent/agent-observe.tsx",
-      "module": "agent/agent-observe",
+      "source": "core/src/internal/agent-topology.tsx",
+      "module": "core/src/internal/agent-topology",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -22925,8 +22925,8 @@
     {
       "name": "DecisionCall",
       "kind": "type",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -22999,8 +22999,8 @@
     {
       "name": "DecisionCondition",
       "kind": "type",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -23207,8 +23207,8 @@
     {
       "name": "DecisionPipeline",
       "kind": "value",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "signature": "({ runs, locale, title, ...options }: DecisionPipelineProps) => JSX.Element",
@@ -23260,8 +23260,8 @@
     {
       "name": "DecisionPipelineProps",
       "kind": "type",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -23278,8 +23278,8 @@
     {
       "name": "DecisionRule",
       "kind": "type",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -23287,8 +23287,8 @@
     {
       "name": "DecisionRun",
       "kind": "type",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -23296,8 +23296,8 @@
     {
       "name": "DecisionTable",
       "kind": "value",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "signature": "(props: DecisionTableProps) => JSX.Element",
@@ -23385,8 +23385,8 @@
     {
       "name": "DecisionTableProps",
       "kind": "type",
-      "source": "core/src/components/ui/agent/decision-playback.tsx",
-      "module": "agent/decision-playback",
+      "source": "core/src/internal/decision-players.tsx",
+      "module": "core/src/internal/decision-players",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -37390,8 +37390,8 @@
     {
       "name": "LaneBlock",
       "kind": "type",
-      "source": "core/src/components/ui/agent/agent-observe.tsx",
-      "module": "agent/agent-observe",
+      "source": "core/src/internal/agent-topology.tsx",
+      "module": "core/src/internal/agent-topology",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -64393,8 +64393,8 @@
     {
       "name": "TreeAgent",
       "kind": "type",
-      "source": "core/src/components/ui/agent/agent-observe.tsx",
-      "module": "agent/agent-observe",
+      "source": "core/src/internal/agent-topology.tsx",
+      "module": "core/src/internal/agent-topology",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
@@ -64402,8 +64402,8 @@
     {
       "name": "TreeAgentStatus",
       "kind": "type",
-      "source": "core/src/components/ui/agent/agent-observe.tsx",
-      "module": "agent/agent-observe",
+      "source": "core/src/internal/agent-topology.tsx",
+      "module": "core/src/internal/agent-topology",
       "group": "ui",
       "oneShotDefault": false,
       "props": []
