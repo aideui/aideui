@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { HomeAgentDemo } from "./home-agent-demo";
+import { HomeVideo } from "./home-video";
 
 const templateLoading = () => <p className="home-template-loading" role="status">正在加载模板…</p>;
 const OverviewExample = dynamic(() => import("../templates/(dashboards)/dashboards/ecommerce-1/page"), { loading: templateLoading });
@@ -169,6 +170,7 @@ export function HomeHero({ children }: { children: ReactNode }) {
   const Example = [OverviewExample, FinanceExample, AgentExample, BoardExample][active - 2];
   return <>
     <div className="home-hero-copy">{children}</div>
+    <HomeVideo />
     <section className="home-showcase" aria-label="AideUI 组件与模板示例">
       <div className="home-showcase-heading">
         <TabBar ariaLabel="展示示例" color="black" appearance="dock" tabs={examples.map((example, index) => ({ label: example.label, active: active === index, id: `home-example-${index}`, controls: "home-example-panel" }))} onChange={setActive} />

@@ -198,6 +198,7 @@ import { MicrophoneIcon as SolarMicrophoneLinear } from "@solar-icons/react/line
 import { QuitFullScreenIcon as SolarQuitFullScreenLinear } from "@solar-icons/react/linear/quit-full-screen";
 import { SidebarMinimalisticIcon as SolarSidebarMinimalisticLinear } from "@solar-icons/react/linear/sidebar-minimalistic";
 import { StarsIcon as SolarStarsLinear } from "@solar-icons/react/linear/stars";
+import { VolumeLoudIcon as SolarVolumeLoudLinear } from "@solar-icons/react/linear/volume-loud";
 
 export type AideIconProps = IconProps;
 /** @deprecated Use `AideIconProps`. Kept for compatibility with the Forge UI name; removed in the next major version. */
@@ -414,6 +415,7 @@ export const QuitFullScreenLinear = createAideIcon(SolarQuitFullScreenLinear, "Q
 export const SidebarMinimalisticLinear = createAideIcon(SolarSidebarMinimalisticLinear, "SidebarMinimalisticLinear");
 export const StarsLinear = createAideIcon(SolarStarsLinear, "StarsLinear");
 
+export const VolumeLoudLinear = createAideIcon(SolarVolumeLoudLinear, "VolumeLoudLinear");
 export const SunLinear = createAideIcon(SolarSunLinear, "SunLinear");
 
 export const MoonLinear = createAideIcon(SolarMoonLinear, "MoonLinear");
